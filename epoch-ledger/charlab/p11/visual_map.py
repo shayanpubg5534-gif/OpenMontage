@@ -23,7 +23,8 @@ Map file (JSON):
   region: normalised screen box where the event's change is visible (for `inspect`); "cut" events use the whole frame.
   held: true marks a clause served by the composition already on screen (STANDARD §3B semantic coverage): no new
   change is required or timed. Shots may carry "pace" (hook, character, illustration, diagram, mechanism, emotional,
-  transition) and the map a "text" list ({text, t0, t1, role}) for kit/pacing.py, which judges load and reading time;
+  transition), concepts "action": true (a narrated action; STANDARD §3C) with the event that communicates it marked
+  "shows_action": true, and the map a "text" list ({text, t0, t1, role}) for kit/pacing.py, which judges load and reading time;
   this checker no longer asks for a new event every few seconds.
 
     python3 epoch-ledger/charlab/p11/visual_map.py check MAP.json [--table OUT.md] [--resolved OUT.json]
@@ -128,6 +129,13 @@ def check(m: dict, words: list[dict]) -> dict:
         if not dep: errs.append(f"{k['id']} \"{k['idea']}\" (at '{k['anchor']['word']}' {kt:.2f}s): not depicted by any visual event"); continue
         d = min(abs(e["t"] - kt) for e in dep)
         if d > S["concept_window"]: errs.append(f"{k['id']} \"{k['idea']}\": depicted {d:.2f}s away from '{k['anchor']['word']}' (late or early explanation)")
+    # STANDARD §3C: a concept marked as a narrated action is communicated by an event the director marks
+    # "shows_action" (action, reaction, object, metaphor, diagram or consequence: the method is a creative choice).
+    # A reminder, not a verdict: the beat is judged on the watched film.
+    for k in m.get("concepts", []):
+        if k.get("action") and not any(k["id"] in e.get("depicts", []) and e.get("shows_action") and not e.get("held") and e.get("medium") not in ("cut", "camera")
+                                       for e in r["events"]):
+            warns.append(f"{k['id']} \"{k['idea']}\": a narrated action with no event marked shows_action: is the beat shown or felt, not only its setting?")
     cuts = len(shots) - 1
     if cuts / (m["duration"] / 10) > 4: warns.append(f"{cuts} cuts in {m['duration']}s is more than 4 per 10 s")
     return {"errors": errs, "warnings": warns, "resolved": r}

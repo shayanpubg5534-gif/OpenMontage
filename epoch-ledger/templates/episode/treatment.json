@@ -66,8 +66,19 @@
    "storyboard": [],
    "approved": false,
    "pace": "character",
-   "steps": []
+   "steps": [],
+   "beats": [
+    {
+     "beat": "the key moment of this sequence",
+     "method": "how it lands best (action, reaction, object, metaphor, composition, consequence)",
+     "alternatives": [
+      "another way considered, and why not"
+     ]
+    }
+   ]
   }
  ],
- "_pacing": "STANDARD §3B: give each sequence a pace (hook, character, illustration, diagram, mechanism, emotional, transition) and the steps it must teach; kit.treatment warns when the narration is too compressed."
+ "_pacing": "STANDARD §3B: give each sequence a pace (hook, character, illustration, diagram, mechanism, emotional, transition) and the steps it must teach; kit.treatment warns when the narration is too compressed.",
+ "storytelling": 1,
+ "_storytelling": "STANDARD §3C: list each sequence's beats with the chosen method and an alternative considered. For a revision add \"from\" and \"carry_forward\" (keep / improve / drop with a reason)."
 }

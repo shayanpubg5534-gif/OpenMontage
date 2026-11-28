@@ -16,6 +16,8 @@ checklist to run before asking for approval. It adds no creative rules of its ow
 - [ ] One `kit/finstate.Ledger` holds the sequence's figures (STANDARD §2.1).
 - [ ] Each sequence's `pace` and `steps` are in the treatment, and the narration is long enough for them (no
       "too compressed" warnings left unanswered; STANDARD §3B.10).
+- [ ] Each sequence's `beats` (what must land, the chosen method, alternatives considered) are in the treatment; for
+      a revision, `carry_forward` lists the predecessor's effective decisions (STANDARD §3C).
 - [ ] `python -m kit.pacing plan MAP.json` reviewed: compositions, reading time with captions, competing focal
       points and load per 10 s. Warnings are answered or accepted with a reason (§3B).
 
@@ -44,6 +46,16 @@ diagnostic; these questions are answered by watching.
 - [ ] Did the pace suit each sequence (hook, character, diagram, mechanism, emotional moment, transition)?
 - [ ] Did emotional moments breathe, and did the film stay alive and engaging (not a slideshow)?
 - [ ] Is the narration long enough for what it explains, or was anything crammed?
+
+## Storytelling (STANDARD §3C: answered by watching, not by the checks)
+- [ ] Does every important narrative beat land? Is what happens shown or felt, not only the place where it happens?
+- [ ] Was each method chosen because it communicates best (action, reaction, object, metaphor, composition,
+      consequence), not because it was the first acceptable picture, or added to satisfy a check?
+- [ ] Does each composition add meaning beyond its sentence? Is any hold static rather than developing?
+- [ ] Do the new actions feel natural and purposeful, not like inserted animation?
+- [ ] For a revision: were the predecessor's effective decisions kept or improved (`carry_forward`), and does
+      every drop have a reason that holds up on the watched film?
+- [ ] Did pacing or technical changes remove any storytelling value?
 
 ## Director's review (judged on the rendered frames, not on fields or tests)
 Review a contact sheet of the actual frames (and watch the film) against the treatment, then write a short answer to

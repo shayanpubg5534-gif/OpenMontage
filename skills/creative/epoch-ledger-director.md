@@ -158,6 +158,29 @@ The viewer listens, reads the caption and watches at the same time, once, at nor
     are diagnostics.
   - Then watch the whole film at 1× without pausing and answer QUALITY.md's "First viewing".
 
+## 6B. Storytelling through action and meaning (STANDARD §3C)
+- **For each important beat, find the most effective way it can land.** Before accepting the first workable
+  picture, ask: what would make the viewer *see it happen* or *feel what it means*? Write the chosen method and at
+  least one alternative in the treatment's `beats`.
+- **Means within our art's range:**
+  - a cut on action (his lean → the pen signing);
+  - an insert with the tool entering from the frame edge;
+  - an object carried through the story (a loan folder changing hands, a photograph that becomes a place);
+  - a reaction (her head drops);
+  - a consequence (the FOR SALE sign, the newspaper on their table);
+  - environmental storytelling (the lamp left on);
+  - a metaphor that moves (payments climbing, losses rising);
+  - a composition that reveals in order.
+- **Not every verb is an animation.** Several beats can land in one gesture or one cut; a narrated action can be
+  carried by a reaction or a consequence when that tells it better. Never add motion just to answer a check.
+- **Slow is not static:** let a hold develop through a meaningful change, such as a look, an object arriving or a
+  consequence appearing.
+- **When revising:** list what worked before (`carry_forward`) and keep or improve it. Pacing and technical fixes
+  remove clutter, never story.
+- **Mark it in the plan:** in the narration-to-visual map, mark the concepts that are narrated actions
+  (`"action": true`), and mark the event that communicates each one (`"shows_action": true`). The checker reminds
+  you when an action has no such event. That is a reminder, not a verdict.
+
 ## 7. Accuracy is part of the art
 - Every metaphor keeps the mechanism's real rules. Write what it must not imply, for example:
   - pooled mortgages are not the security itself;

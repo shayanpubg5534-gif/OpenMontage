@@ -12,6 +12,8 @@ skills/creative/epoch-ledger-director.md):
                   "storyboard": [{"frame", "shows"}], "approved": bool,
                   "pace": "hook|character|illustration|diagram|mechanism|emotional|transition", "steps": [...]}]}
                   (pace and steps: STANDARD §3B; the checker warns when the narration is too short for them)
+    "storytelling": 1 → each sequence lists "beats": [{"beat", "method", "alternatives": [...]}] (STANDARD §3C);
+    a revision adds "from": "<previous version>" and "carry_forward": [{"decision", "status": keep|improve|drop, "reason"}]
 
 Concept kinds: literal (the baseline: always considered, chosen only with a reason), metaphor, journey, mechanism,
 human, data, reconstruction, other. The checker confirms the thinking was written down. It cannot judge whether it is
@@ -106,6 +108,21 @@ def review(t: dict, base: Path | None = None, gate: str | None = None) -> dict:
             for f in fr:
                 if base is not None and not (base / f.get("frame", "")).exists(): errs.append(f"{sid}: storyboard frame missing: {f.get('frame')}")
             if not s.get("approved"): errs.append(f"{sid}: storyboard not approved yet (approve hero key frames in one batch before animation)")
+    # STANDARD §3C (opt-in with "storytelling": 1, or for a revision with "from"): beats and carry-forward
+    if t.get("storytelling") or t.get("from"):
+        for s in seqs:
+            if (s.get("hero") or s.get("human_anchor")) and not s.get("beats"):
+                warns.append(f"{s.get('id')}: list its beats (what must land, the chosen method, an alternative considered; STANDARD §3C)")
+            for b in s.get("beats", []):
+                if not b.get("method"): errs.append(f"{s.get('id')}: beat {b.get('beat')!r} needs the chosen 'method'")
+                if not b.get("alternatives"): warns.append(f"{s.get('id')}: beat {b.get('beat')!r}: no alternative considered (look for the stronger idea)")
+    if t.get("from"):
+        cf = t.get("carry_forward") or []
+        if not cf: errs.append(f"revision of {t['from']}: list its effective decisions in 'carry_forward' (keep / improve / drop)")
+        for d in cf:
+            if d.get("status") not in ("keep", "improve", "drop"): errs.append(f"carry_forward {d.get('decision')!r}: status must be keep, improve or drop")
+            if d.get("status") in ("drop", "improve") and len(d.get("reason", "")) < 15:
+                errs.append(f"carry_forward {d.get('decision')!r}: a {d.get('status')} needs a reason (what replaces it, and why it is better)")
     if USED.exists() and t.get("signature"):
         used = json.loads(USED.read_text())
         for ep, sig in used.get("signatures", {}).items():
@@ -147,12 +164,16 @@ def to_markdown(t: dict) -> str:
          f"**Arc:** {t.get('arc', '')}  ", f"**Through-line:** {t.get('through_line', '')}  ",
          f"**Signature device:** {t.get('signature', '')}  ", f"**Motifs:** {', '.join(t.get('motifs', []))}", "",
          "## Worlds", "", "| World | Place | Role in the story | Built as | New |", "|---|---|---|---|---|"]
+    if t.get("carry_forward"):
+        L = L[:-4] + [f"**Revision of:** {t.get('from', '')}", "", "| Carried forward | Status | Reason |", "|---|---|---|"] + \
+            [f"| {d.get('decision', '')} | {d.get('status', '')} | {d.get('reason', '')} |" for d in t["carry_forward"]] + [""] + L[-4:]
     L += [f"| {w['id']} | {w.get('place', '')} | {w.get('role', '')} | {w.get('build', '')} | {'new' if w.get('status') == 'new' else 'reused'} |" for w in t.get("worlds", [])]
     for s in t.get("sequences", []):
         L += ["", f"## {s['id']}{' (hero)' if s.get('hero') else ''}: {s.get('narration', '')}", "",
               f"- **Understand:** {s.get('understand', '')}", f"- **Feel:** {s.get('feel', '')}",
               f"- **Human anchor:** {s.get('human_anchor') or s.get('human_anchor_reason', '')}", "", "| Concept | Kind | Idea | Verdict | Why |", "|---|---|---|---|---|"]
         L += [f"| {c.get('name', '')} | {c.get('kind', '')} | {c.get('idea', '')} | **{c.get('verdict', '')}** | {c.get('why', '')} |" for c in s.get("concepts", [])]
+        if s.get("beats"): L += ["", "**Beats:** " + " · ".join(f"{b.get('beat')} → {b.get('method')}" + (f" (considered: {'; '.join(b['alternatives'])})" if b.get('alternatives') else "") for b in s["beats"])]
         if s.get("pace"): L += ["", f"**Pace:** {s['pace']}" + (f" · **Steps:** " + " → ".join(s.get("steps", [])) if s.get("steps") else "")]
         if s.get("acting"): L += ["", "**Acting:** " + " · ".join(f"{a['who']}: wants {a['wants']}; does {a['does']}; feels {a['feels']}" for a in s["acting"])]
         if s.get("accuracy"): L += ["", "**Accuracy:** " + " ".join(s["accuracy"])]

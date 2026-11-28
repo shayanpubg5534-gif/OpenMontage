@@ -17,3 +17,4 @@ Read `skills/creative/epoch-ledger-director.md` (the full guide) and apply it wi
 Choose the concept first and the means second. Every element serves understanding or feeling.
 
 Pacing: STANDARD §3B (viewer comprehension and visual pacing), the director's guide §6A, and `python -m kit.pacing`.
+Storytelling: STANDARD §3C and the director's guide §6B (beats, the chosen method, alternatives considered; carry_forward when revising).

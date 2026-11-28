@@ -69,6 +69,7 @@ Scenes, compositions, metaphors and the signature device are still authored fres
    Open on the hook — never a logo or title card. Structure for retention: hook → stakes →
    mechanism → turn/reveal → consequence, with a fresh visual question every 30–60 s. Pace each sequence for a first
    viewing at normal speed (STANDARD §3B): develop compositions progressively and give text and diagrams time to be read.
+   Make each important beat land through the most effective action, reaction, object, metaphor or consequence (§3C).
 3. **Reuse first** → check `epoch-ledger/COMPONENTS.md` (component index) before reading
    source or writing new code; update the index in the same commit as any new reusable part.
 4. **Standard** → `epoch-ledger/STANDARD.md` is the authoritative production standard (hard requirements,

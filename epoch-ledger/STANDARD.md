@@ -8,7 +8,8 @@ the craft techniques, or hold machine settings.
 **Precedence:**
 1. §2, the hard requirements.
 2. The user's direction for the episode.
-3. §3, the creative principles, §3A, creative direction, and §3B, viewer comprehension and pacing.
+3. §3, the creative principles, §3A, creative direction, §3B, viewer comprehension and pacing, and §3C, storytelling
+   through action and meaning.
 4. Direction guidance in `skills/creative/epoch-ledger-director.md` (skill `epoch-ledger-director`) and its references in
    `epoch-ledger/direction/`; craft guidance in `skills/creative/epoch-ledger-motion-craft.md`. Both are references,
    not templates.
@@ -217,6 +218,44 @@ numbers below are guidelines adapted to each sequence, and checks of them are di
     - Comprehension is judged by watching the film at 1×, start to finish, without pausing. The director does this
       first, then the user (QUALITY.md, "First viewing").
 
+## 3C. Storytelling through action and meaning (permanent; approved 2026-11-28)
+
+The aim is visual storytelling that works: each important beat communicated as intelligently, naturally and
+effectively as the director can find. It is not the largest number of visible actions or animations.
+
+1. **Communicate the beat; choose the method.**
+   - When the narration says something happens (someone signs, sells, buys, pays, stops paying, files), the viewer
+     must *see it happen or see what it means*.
+   - The director chooses the most effective way: direct action, character interaction, an object moving or changing
+     hands, a cut on action, an insert, a visual metaphor, environmental storytelling, composition and framing, an
+     emotional reaction, a diagram or a consequence.
+   - Showing only the setting where it happens is not enough.
+   - Not every narrated verb needs its own animation. The beat must land; how it lands is a creative decision.
+2. **Look for the stronger idea.** For each important beat, ask how it could communicate its meaning better before
+   settling for the first technically acceptable picture. Consider at least one alternative, and choose with a
+   reason (the treatment's `beats`). Original thinking is expected, not optional.
+3. **Reducing load never removes storytelling value.**
+   - Pacing and technical optimisation remove clutter: extra labels, redundant cuts, decorative motion.
+   - They do not remove meaningful actions, reactions or consequences. When something must go, the story beat is the
+     last to go.
+4. **Slow is not static.** A held composition develops through meaningful actions, reactions, gestures, object
+   interactions and consequences. Motion that carries meaning keeps it alive; motion added for its own sake is
+   clutter (§3B.4).
+5. **Every visual communicates.** Each image should add something beyond the sentence: who acts, what it costs, what
+   connects it to the story. Prefer the image that carries meaning forward (an object the viewer will meet again, a
+   consequence seen on a face) over one that only repeats the words.
+6. **Craft the reveal:** metaphors, framing and composition, transitions that connect ideas (a match on shape,
+   following the object), and the order in which a complex idea unfolds.
+7. **Revisions preserve what worked.**
+   - A new version starts from its predecessor's effective decisions. Each is kept, improved, or dropped with a reason
+     (the treatment's `carry_forward`).
+   - Nothing that worked disappears by accident.
+8. **Checks assist judgement.**
+   - The treatment, narration-to-visual and pacing checks flag what may be missing. They cannot tell whether a beat
+     works.
+   - The director's storytelling review of the watched film decides (QUALITY.md).
+   - A film that passes every check can still tell its story weakly, and fixing that comes first.
+
 ## 4. Capabilities
 
 `epoch-ledger/COMPONENTS.md` indexes the kit:
@@ -234,7 +273,9 @@ Use what serves the scene, and build new parts when nothing fits (then index the
      accuracy notes for any metaphor, the human anchor and the motivated transitions.
 
    Checked by `python -m kit.treatment`, which also writes `treatment.md` for reading. Each sequence also names its
-   `pace` (§3B) and the `steps` it must teach; the checker warns when the narration is too compressed for them.
+   `pace` (§3B) and the `steps` it must teach; the checker warns when the narration is too compressed for them. With
+   `"storytelling": 1` (new episodes), each sequence lists its `beats`: what must be communicated, the chosen method
+   and the alternatives considered (§3C). A revision names its predecessor (`from`) and a `carry_forward` list.
 2. **Storyboard gate.** Key frames of the hero sequences, as stills made with the production tools, are approved in
    one batch before animation. Directed sequences that are not heroes need no storyboard gate unless the look
    changes.
@@ -248,5 +289,5 @@ Use what serves the scene, and build new parts when nothing fits (then index the
    - Pacing (§3B): `python -m kit.pacing plan MAP.json` before building and `python -m kit.pacing film MAP.json OUT.mp4`
      after rendering. These are diagnostics of load and reading time, not proof of comprehension.
    - **Not evidence of creative quality:** motion frequency, cut counts, camera drift, blinking or particles.
-6. **Watch** the render at normal speed from start to finish, with sound and muted. Run the first-viewing review and
-   the director's review (`QUALITY.md`), then ask for approval.
+6. **Watch** the render at normal speed from start to finish, with sound and muted. Run the first-viewing review, the
+   storytelling review and the director's review (`QUALITY.md`), then ask for approval.

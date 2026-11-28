@@ -237,3 +237,10 @@ animation renders. Character problems named in the review (all open):
 | P13R (refined ~74 s narration) | Rendered (`../P13R_REPORT.md`); awaiting the user's first viewing | On approval: promote; calibrate load budgets from the viewing |
 | Text dwell on the rendered film | Measured on the plan only | Detect label appearance in the frames (layout_check) for a film-level reading-time check |
 | Sync measure for small changes | Thin routes and payment dots unmeasurable by region change | A per-event minimum-strength note in `inspect` (report, not fail) |
+
+## Storytelling through action — see `../STORYTELLING_PROPOSAL.md`, `../P13R2_REPORT.md`
+| Item | State | Direction |
+|---|---|---|
+| §3C principles and checks | Implemented (beats, carry_forward, narrated-action reminder, storytelling review) | Watch that beats stay creative choices, not a checklist, on the first full episodes |
+| P13R2 | Rendered; awaiting the user's viewing | On approval: promote; calibrate the pacing load budgets from the viewings of P13R and P13R2 |
+| Hands on objects | The pen signs with the hand out of frame (art limit) | A small set of hand-on-object inserts would let more beats be performed directly (needs approval) |
