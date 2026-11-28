@@ -66,14 +66,17 @@ def test_styleframe_scene_plan_is_valid():
     assert {s["shot"] for s in plan["shots"]} >= {"establishing", "medium", "close-up"}
 
 
-def test_scene_plan_rejects_unconsulted_or_dashboard_shots():
+def test_scene_plan_rejects_dashboard_shots_and_warns_on_pacing():
     shot = {"id": "x", "beat": {"t": "0:00", "narration": "n"}, "understanding": "the viewer learns a thing", "shot": "wide",
             "focal_point": "f", "camera": "c", "lighting": "l", "technique": ["scene3d"], "components": ["S3.box"],
             "graphics": [{"kind": "overlay", "what": "floating KPI panel"}], "rationale": "r", "consulted": ["epoch-ledger/QUALITY.md"]}
-    errs = scene_plan.validate({"shots": [dict(shot, id=f"s{i}") for i in range(4)]})
-    assert any("motion-craft" in e for e in errs)
-    assert any("overlay graphic" in e for e in errs)
-    assert any("consecutive" in e for e in errs)
+    r = scene_plan.review({"shots": [dict(shot, id=f"s{i}") for i in range(4)]})
+    errs, warns = r["errors"], r["warnings"]
+    assert any("overlay graphic" in e for e in errs)                    # objective: unexplained overlay is an error
+    assert not any("consult" in e for e in errs)                        # "consulted" is optional now (STANDARD.md)
+    assert any("consecutive" in w for w in warns)                        # framing rules are warnings, not errors
+    assert not any("consecutive" in e for e in errs)
+    assert scene_plan.validate({"shots": [dict(shot, id=f"s{i}") for i in range(4)]}) == errs
 
 
 # ── assets ──────────────────────────────────────────────────────────────────────────────────────
@@ -114,5 +117,126 @@ console.log(JSON.stringify(r));await b.close();})();""")
 def test_component_index_lists_art_upgrade():
     idx = (EL / "COMPONENTS.md").read_text()
     for sym in ("scene3d.js", "S3.camera", "S3.facade", "S3.art", "S3.sprite", "lightfx.py", "rig3.py", "figure_svg", "closeup_svg", "ik(",
-                "diegetic.py", "whiteboard_chart", "crt_chart", "ticker_board", "gauge", "press_clip", "scene_plan.py", "still.mjs", "LICENSES.md"):
+                "diegetic.py", "whiteboard_chart", "crt_chart", "ticker_board", "gauge", "press_clip", "scene_plan.py", "still.mjs", "LICENSES.md",
+                "finmech.py", "finmotion.js", "FM.coins", "plates.py", "camera3d.py", "reach", "office_v2.py",
+                "finstate.py", "Ledger", "money.py", "cash_pile", "explain.py", "cashflow_bars", "runway_chart", "FM.bills", "office_v3.py"):
         assert sym in idx, sym
+
+
+# ── motion layer (rig3.js, animatable diegetic parts, motion-test plan) ───────────────────────────
+def test_pose_angles_take_the_short_arc():
+    for name in rig3.POSES:
+        ang = rig3.pose_angles(name)
+        assert set(ang) == set(rig3.JOINTS)
+        assert all(-180 <= v <= 180 for v in ang.values()), name
+
+
+def test_figures_expose_animatable_joints():
+    svg = rig3.figure_svg("q", "founder", pose="talk")
+    for j in rig3.JOINTS + ("eyes", "mouth", "brows"):
+        assert f'id="q-{j}"' in svg, j
+    js = (EL / "kit/rig3.js").read_text()
+    for fn in ("rot(", "pose(", "blinks(", "blink(", "breathe(", "talk(", "type(", "idle(", "walk("):
+        assert fn in js, fn
+    assert "Math.random" not in js
+
+
+def test_whiteboard_gap_parts_have_ids():
+    svg = diegetic.whiteboard_gap("T", [("A", 1, "#e07a5f"), ("B", .5, "#f2c66d")], ("REV", .3), uid="g")
+    for part in ("g-seg0", "g-seg1", "g-segl0", "g-rev", "g-gap", "g-gapl", "g-dash", "g-ring", "g-coll0", "g-coll1"):
+        assert f'id="{part}"' in svg, part
+    assert "ILLUSTRATIVE" in svg
+
+
+def test_rejected_previews_fail_and_v3_passes():
+    mt = EL / "episodes/ai-bubble-vs-dot-com/motiontest"
+    old = json.loads((mt / "scene_plan.json").read_text())
+    assert any("holds" in w for w in scene_plan.review(old)["warnings"])      # held one composition across concepts
+    v2 = scene_plan.review(json.loads((mt / "office_v2_plan.json").read_text()))["warnings"]
+    assert any("too short" in w for w in v2) and any("compositions start within 10 s" in w for w in v2)   # too frantic
+    v3 = json.loads((mt / "office_v3_plan.json").read_text())
+    assert scene_plan.validate(v3) == []
+    assert all(set(s["meaning"]) == {"what", "why", "consequence"} for s in v3["shots"])
+
+
+def test_ledger_keeps_every_figure_consistent():
+    from kit.finstate import Ledger
+    led = Ledger(start=13).spend({"ADVERTISING": 2, "PAYROLL": 1, "SERVERS": 1}).earn({"REVENUE": 1})
+    assert led.total_spending == 4 and led.monthly_burn == 3 and led.balance == 10
+    assert 3 <= led.runway_months < 4                                            # "about three months" (matches the close-up)
+    assert led.balance_after(2) == 4 and led.balance_after(2) + 20 == 24
+    pts = led.curve(10, {2: 20})
+    assert pts[0] == (0.0, 10) and (2.0, 4) in pts and (2.0, 24) in pts and pts[-1][1] == 0
+    assert led.fmt(-3) == "-$3M" and led.fmt(20, signed=True) == "+$20M" and led.units(13) == 13
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ov3", EL / "episodes/ai-bubble-vs-dot-com/motiontest/office_v3.py")
+    v3 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v3)
+    assert v3.LED.balance == led.balance and v3.CASH_AT_FUNDING == 4 and v3.CASH_AFTER_FUNDING == 24
+
+
+def test_money_and_explain_parts():
+    from kit import explain, money
+    from kit.finstate import Ledger
+    pile = money.cash_pile("c", 0, 500, 9, capacity=24)
+    assert pile.count('id="c-bd') == 24 and pile.count('opacity="0"') >= 15
+    assert "RECEIVED" in money.wire_slip("w", 0, 0, "$20,000,000", "A", "B") and 'id="w-stamp"' in money.wire_slip("w", 0, 0, "$1", "A", "B")
+    assert 'id="t-sig"' in money.term_sheet("t") and 'id="c-card"' in money.commercial("c", 0, 0, 600, 400)
+    led = Ledger(start=13).spend({"ADVERTISING": 2, "PAYROLL": 1, "SERVERS": 1}).earn({"REVENUE": 1})
+    bars = explain.cashflow_bars("cf", 0, 0, 860, 640, led)
+    for part in ("cf-seg0", "cf-seg2", "cf-in", "cf-gap", "cf-gapl", "cf-outl", "cf-inl"):
+        assert f'id="{part}"' in bars, part
+    assert "-$3M" in bars and "Illustrative" in bars
+    rw = explain.runway_chart("rw", 0, 0, 850, 640, led, months=10, injections={2: 20})
+    for part in ("rw-line", "rw-proj", "rw-runway", "rw-jump", "rw-line2", "rw-next"):
+        assert f'id="{part}"' in rw, part
+    js = (EL / "kit/finmotion.js").read_text()
+    assert "bills(" in js and "pileTo(" in js and "count(" in js
+
+
+def test_characters_look_and_hold_new_stances():
+    svg = rig3.figure_svg("e", "suit", pose="stand2")
+    assert svg.count('class="iris"') == 2 and "e-ec" in svg
+    assert {"stand2", "hips"} <= set(rig3.POSES)
+    js = (EL / "kit/rig3.js").read_text()
+    assert "look(" in js and "write(" in js and "keys(" in js
+
+
+# ── financial mechanisms, plates, camera twin ────────────────────────────────────────────────────
+def test_finmech_parts_expose_animation_ids():
+    from kit import finmech as F
+    t = F.tank_svg("t", 0, 0, 400, 600, level=.5)
+    for part in ("t-fill", "t-fillwrap", "t-needle", "t-lamp", "t-clip"):
+        assert f'id="{part}"' in t, part
+    p = F.glass_pipe("p", [(0, 0), (500, 0), (500, 300)], 40, "SPENDING")
+    assert 'id="p-path"' in p and 'id="p-coins"' in p and "SPENDING" in p
+    g = F.gauge_dial("g", 100, 100, 80, .3)
+    assert 'id="g-needle"' in g and 'id="g-lamp"' in g
+    tv = F.tv_set("v", 0, 0, 500)
+    for part in ("v-off", "v-line", "v-ad", "v-fly", "v-rocket", "v-logo", "v-tag", "v-flame"):
+        assert f'id="{part}"' in tv, part
+    assert F.tank_svg("t", 0, 0, 400, 600) == F.tank_svg("t", 0, 0, 400, 600)
+
+
+def test_finmotion_is_seekable_and_seeded():
+    js = (EL / "kit/finmotion.js").read_text()
+    for fn in ("coins(", "drop(", "level(", "valve(", "needle(", "lamp(", "powerOn(", "pop(", "stampIn("):
+        assert fn in js, fn
+    assert "Math.random" not in js and "setTimeout" not in js and "requestAnimationFrame" not in js
+
+
+def test_camera_twin_matches_scene3d_convention():
+    from kit.camera3d import Camera
+    c = Camera(pos=[0, 1.6, 10], look=[0, 1.6, 0], fov=60)
+    x, y, z = c.project([0, 1.6, 0])
+    assert abs(x - 960) < 1e-6 and abs(y - 540) < 1e-6 and abs(z - 10) < 1e-6
+    assert c.project([0, 1.6, 20]) is None
+    assert "fov: 60" in c.js()
+
+
+def test_reach_ik_lands_the_hand_and_props_attach():
+    a = rig3.reach("stand", (380, 430))
+    hx, hy = rig3.hand_point(a)
+    assert abs(hx - 380) < 1 and abs(hy - 430) < 1
+    mk = rig3.hold(rig3.figure_svg("h", "suit", inner=True), "h", "stamp")
+    assert 'class="prop"' in mk.split('id="h-hand-front"')[1][:400]
+    assert "rotate(" in rig3.figure_svg("h", "suit", angles=a)

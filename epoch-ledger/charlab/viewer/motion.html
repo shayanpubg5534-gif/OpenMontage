@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<!-- Character lab, M3 motion viewer. ?three=<dir with package/>&demo=<demo json>&out=<character build dir>
+     Loads a shot script, builds props, compiles the performance (motion/elmotion.js) and renders frames with the
+     M2.3c flat editorial look (motion/stage.js). window.frame(t, quality) renders one frame; window.qa() measures. -->
+<script>
+const q = new URLSearchParams(location.search);
+document.write(`<script type="importmap">${JSON.stringify({ imports: { three: q.get('three') + '/package/build/three.module.js', 'three/addons/': q.get('three') + '/package/examples/jsm/' } })}<\/script>`);
+</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as EL from '../motion/elmotion.js';
+import { loadShot } from '../motion/runtime.js';
+const q = new URLSearchParams(location.search), OUT = q.get('out');
+const demo = await (await fetch(q.get('demo'))).json();
+const SH = await loadShot({ demo, OUT });
+const { stage, actors, props, compiled, SET, cam, camAt, loadMs, compileMs } = SH;
+window.frame = SH.frame; window.SH = SH;   // P4 profiler access
+// QA: foot pinning, floor contact, knee direction, eye contact, from the compiled performance
+window.qa = () => {
+  const R = {};
+  for (const A of actors) {
+    const D = compiled.actors[A.id], runs = compiled.qa.plants[A.id], r = { plants: 0, slide_mm_mean: 0, slide_mm_worst: 0, floor_mm_min: 99, floor_mm_max: -99, knee_backward_frames: 0, frames: D.frames.length };
+    let n = 0;
+    for (const s of ['l', 'r']) for (const [a, b] of runs[s]) {
+      r.plants++; let prev = null;
+      for (let f = a + 2; f <= b - 2; f++) { EL.apply(compiled, [A], {}, f / EL.FPS); const p = A.wpos(`foot_${s}`), ball = A.wpos(`ball_${s}`);
+        if (prev) { const d = Math.hypot(p.x - prev.x, p.z - prev.z) * 1000; r.slide_mm_mean += d; n++; r.slide_mm_worst = Math.max(r.slide_mm_worst, d); }
+        prev = p; const fl = (Math.min(p.y - A.rest.ankle, ball.y - A.rest.ball)) * 1000; r.floor_mm_min = Math.min(r.floor_mm_min, fl); r.floor_mm_max = Math.max(r.floor_mm_max, fl); }
+    }
+    r.slide_mm_mean = +(r.slide_mm_mean / Math.max(1, n)).toFixed(2); r.slide_mm_worst = +r.slide_mm_worst.toFixed(1);
+    r.floor_mm_min = +r.floor_mm_min.toFixed(1); r.floor_mm_max = +r.floor_mm_max.toFixed(1);
+    let elbowMin = 180, kneeMin = 180;
+    for (let f = 0; f < D.frames.length; f++) { EL.apply(compiled, [A], {}, f / EL.FPS);
+      const fw = A.pelvisFwd.clone().applyQuaternion(A.wquat('pelvis')).setY(0).normalize();
+      for (const s of ['l', 'r']) { const h = A.wpos(`thigh_${s}`), k = A.wpos(`calf_${s}`), an = A.wpos(`foot_${s}`);
+        if (k.clone().sub(h.clone().lerp(an, .5)).dot(fw) < -.012) r.knee_backward_frames++;
+        kneeMin = Math.min(kneeMin, k.clone().sub(h).angleTo(an.clone().sub(k)) * 180 / Math.PI > 0 ? 180 - k.clone().sub(h).angleTo(an.clone().sub(k)) * 180 / Math.PI : 180);
+        const sh = A.wpos(`upperarm_${s}`), el = A.wpos(`lowerarm_${s}`), wr = A.wpos(`hand_${s}`);
+        elbowMin = Math.min(elbowMin, 180 - el.clone().sub(sh).angleTo(wr.clone().sub(el)) * 180 / Math.PI); } }
+    r.knee_min_deg = +kneeMin.toFixed(1); r.elbow_min_deg = +elbowMin.toFixed(1);
+    // eye contact: eye direction error to the partner when looking at a character (after the ±28° clamp)
+    const looks = (demo.actors[A.id].look || []); let errs = [];
+    for (let f = 0; f < D.frames.length; f += 3) { const t = f / EL.FPS; const L = looks.filter(k => k.t <= t).pop();
+      if (!L || typeof L.target !== 'string' || !L.target.startsWith('char:') || t - L.t < .6) continue;
+      EL.apply(compiled, actors, props, t); EL.aimEyes(A);
+      const e = EL.eyeWorld(A), tgt = EL.resolveTarget(L.target, actors, props, A), hf = A.headFwd.clone().applyQuaternion(A.wquat('head'));
+      const need = hf.angleTo(tgt.clone().sub(e)) * 180 / Math.PI; errs.push(Math.max(0, need - 28)); }
+    r.eye_contact_samples = errs.length; r.eye_contact_within_clamp_pct = errs.length ? +(100 * errs.filter(x => x < 1).length / errs.length).toFixed(1) : null;
+    r.head_turn_needed_deg_max = null;
+    R[A.id] = r;
+  }
+  R.raw_retarget_slide = compiled.qa.rawSlide;
+  // contact: palm centre to its prop socket while a reach is fully engaged
+  const contact = {}, trace = {};
+  for (const A of actors) for (const Rr of (demo.actors[A.id].reach || [])) { if (!Rr.prop) continue;
+    let worst = 0, n = 0; const P = props[Rr.prop];
+    for (let f = Math.ceil((Rr.t0 + (Rr.in || .6)) * EL.FPS); f <= Math.min(compiled.frames - 1, Math.floor(Rr.t1 * EL.FPS)); f += 2) {
+      EL.apply(compiled, actors, props, f / EL.FPS); const palm = A.bones[`hand_${Rr.side}`].localToWorld(A.hand[Rr.side].palm.clone());
+      const sk = new THREE.Vector3(...Rr.socket.pos).applyMatrix4(P.obj.matrixWorld); const dd = palm.distanceTo(sk); worst = Math.max(worst, dd); n++; (trace[`${A.id}:${Rr.side}`] = trace[`${A.id}:${Rr.side}`] || []).push([+(f / EL.FPS).toFixed(2), Math.round(dd * 1000)]); }
+    contact[`${A.id}:${Rr.side}:${Rr.prop}`] = { samples: n, worst_mm: +(worst * 1000).toFixed(1) }; }
+  R.hand_contact = contact; R.hand_contact_trace = trace;
+  return R;
+};
+// clothing penetration: body vertices (CPU-skinned) more than `tol` outside the nearest garment surface, ignoring
+// garment edges (cuffs, collars, hems), where skin legitimately continues past the cloth
+window.clothQA = (every = 10, tols = [0, .004]) => {
+  const R = {};
+  for (const A of actors) {
+    const body = A.meshes.find(m => m.isSkinnedMesh && m.userData.kind === 'skin' && m.geometry.attributes.position.count > 5000);
+    const cloths = A.meshes.filter(m => m.isSkinnedMesh && m.userData.kind === 'cloth');
+    const res = {}, where = {}; for (const c of cloths) res[c.name] = { frames: 0, max: tols.map(() => 0), mean: tols.map(() => 0) };
+    const bnd = new Map();
+    for (const c of cloths) { const ix = c.geometry.index.array, ec = new Map();
+      for (let i = 0; i < ix.length; i += 3) for (const [a, b] of [[ix[i], ix[i + 1]], [ix[i + 1], ix[i + 2]], [ix[i + 2], ix[i]]]) { const k = a < b ? a + ',' + b : b + ',' + a; ec.set(k, (ec.get(k) || 0) + 1); }
+      const s = new Set(); for (const [k, n] of ec) if (n === 1) { const [a, b] = k.split(','); s.add(+a); s.add(+b); } bnd.set(c, s); }
+    const D = compiled.actors[A.id];
+    for (let f = 0; f < D.frames.length; f += every) {
+      EL.apply(compiled, actors, props, f / EL.FPS);
+      for (const c of cloths) {
+        const n = c.geometry.attributes.position.count, P = new Float32Array(n * 3), N = new Float32Array(n * 3), v = new THREE.Vector3();
+        for (let i = 0; i < n; i++) { c.getVertexPosition(i, v); v.applyMatrix4(c.matrixWorld); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; }
+        const ix = c.geometry.index.array, a = new THREE.Vector3(), b = new THREE.Vector3(), cc = new THREE.Vector3(), nn = new THREE.Vector3();
+        for (let i = 0; i < ix.length; i += 3) { a.fromArray(P, ix[i] * 3); b.fromArray(P, ix[i + 1] * 3); cc.fromArray(P, ix[i + 2] * 3);
+          nn.subVectors(b, a).cross(cc.clone().sub(a)); for (const j of [ix[i], ix[i + 1], ix[i + 2]]) { N[j * 3] += nn.x; N[j * 3 + 1] += nn.y; N[j * 3 + 2] += nn.z; } }
+        const cell = .02, grid = new Map(), key = (x, y, z) => `${Math.floor(x / cell)},${Math.floor(y / cell)},${Math.floor(z / cell)}`;
+        for (let i = 0; i < n; i++) { const k = key(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); (grid.get(k) || grid.set(k, []).get(k)).push(i); }
+        const cnt = tols.map(() => 0), bn = body.geometry.attributes.position.count;
+        for (let i = 0; i < bn; i++) { body.getVertexPosition(i, v); v.applyMatrix4(body.matrixWorld);
+          let best = -1, bd = .025 * .025; const cx = Math.floor(v.x / cell), cy = Math.floor(v.y / cell), cz = Math.floor(v.z / cell);
+          for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) { const L = grid.get(`${cx + dx},${cy + dy},${cz + dz}`); if (!L) continue;
+            for (const j of L) { const d = (P[j * 3] - v.x) ** 2 + (P[j * 3 + 1] - v.y) ** 2 + (P[j * 3 + 2] - v.z) ** 2; if (d < bd) { bd = d; best = j; } } }
+          if (best < 0 || bnd.get(c).has(best)) continue;
+          { const si = body.geometry.attributes.skinIndex, sw = body.geometry.attributes.skinWeight; let bb = 0, bw = -1;     // skin that is meant to be visible
+            for (let q = 0; q < 4; q++) if (sw.getComponent(i, q) > bw) { bw = sw.getComponent(i, q); bb = si.getComponent(i, q); }
+            if (/^(head|neck_01|hand_|thumb|index|middle|ring|pinky|calf|foot|ball)/.test(body.skeleton.bones[bb].name)) continue; }
+          const nx = N[best * 3], ny = N[best * 3 + 1], nz = N[best * 3 + 2], nl = Math.hypot(nx, ny, nz) || 1;
+          const out = ((v.x - P[best * 3]) * nx + (v.y - P[best * 3 + 1]) * ny + (v.z - P[best * 3 + 2]) * nz) / nl;
+          tols.forEach((tl, k) => { if (out > tl) cnt[k]++; });
+          if (out > tols[tols.length - 1]) { const si = body.geometry.attributes.skinIndex, sw = body.geometry.attributes.skinWeight; let bb = 0, bw = -1;
+            for (let q = 0; q < 4; q++) if (sw.getComponent(i, q) > bw) { bw = sw.getComponent(i, q); bb = si.getComponent(i, q); }
+            const nm = body.skeleton.bones[bb].name; where[nm] = (where[nm] || 0) + 1; } }
+        const r = res[c.name]; r.frames++; tols.forEach((_, k) => { r.max[k] = Math.max(r.max[k], cnt[k]); r.mean[k] += cnt[k]; });
+      }
+    }
+    for (const r of Object.values(res)) r.mean = r.mean.map(x => +(x / Math.max(1, r.frames)).toFixed(1));
+    R[A.id] = { tolerances_m: tols, garments: res, where_bone_vertex_frames: where };
+  }
+  return R;
+};
+// blink completeness: eyeballs painted magenta; count visible magenta pixels in an eye close-up, open vs fully closed
+window.blinkTest = () => {
+  const R = {}, gl2 = stage.renderer.getContext(), W = 640, H = 360;
+  for (const A of actors) {
+    EL.apply(compiled, actors, props, 0); A.root.updateMatrixWorld(true);
+    const eyes = A.meshes.filter(m => m.userData.eyeU), keep = eyes.map(m => m.material);
+    const e = EL.eyeWorld(A), fw = A.headFwd.clone().applyQuaternion(A.wquat('head'));
+    cam.position.copy(e).add(fw.clone().multiplyScalar(.32)); cam.lookAt(e); cam.fov = 20; cam.updateProjectionMatrix();
+    const out = {};
+    for (const [lab, w] of [['open', 0], ['half', .5], ['closed', 1]]) {
+      for (const mesh of A.morphMeshes) for (const [k, j] of Object.entries(mesh.morphTargetDictionary)) mesh.morphTargetInfluences[j] = /eye-(left|right)-closure/.test(k) ? w : 0;
+      eyes.forEach(m => m.material = new THREE.MeshBasicMaterial({ color: 0xff00ff }));
+      stage.renderer.setRenderTarget(null); stage.renderer.setViewport(0, 0, W, H); stage.renderer.setScissorTest(false);
+      stage.renderer.setClearColor(0x000000, 1); stage.renderer.clear(); cam.aspect = W / H; cam.updateProjectionMatrix();
+      stage.renderer.render(stage.scene, cam);
+      const px = new Uint8Array(W * H * 4); gl2.readPixels(0, 0, W, H, gl2.RGBA, gl2.UNSIGNED_BYTE, px);
+      let n = 0; for (let i = 0; i < px.length; i += 4) if (px[i] > 200 && px[i + 1] < 60 && px[i + 2] > 200) n++;
+      out[lab] = n; eyes.forEach((m, i) => m.material = keep[i]);
+    }
+    stage.renderer.setViewport(0, 0, 1920, 1080); cam.aspect = 1920 / 1080; cam.updateProjectionMatrix();
+    R[A.id] = { magenta_eye_pixels: out };
+  }
+  return R;
+};
+// motion smoothness: world-space acceleration of key joints from the compiled frames; spikes are visible pops
+window.analyze = (top = 12) => {
+  const R = {}, J = ['pelvis', 'spine_03', 'head', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r'];
+  for (const A of actors) {
+    const D = compiled.actors[A.id], P = J.map(() => []);
+    for (let f = 0; f < D.frames.length; f++) { EL.apply(compiled, [A], {}, f / EL.FPS); J.forEach((n, k) => P[k].push(A.wpos(n))); }
+    const ev = [], stats = {};
+    J.forEach((n, k) => { const acc = [];
+      for (let f = 1; f < P[k].length - 1; f++) acc.push(P[k][f + 1].clone().add(P[k][f - 1]).sub(P[k][f].clone().multiplyScalar(2)).length() * EL.FPS * EL.FPS);
+      const s = [...acc].sort((a, b) => a - b); stats[n] = { p50: +s[s.length >> 1].toFixed(2), p99: +s[Math.floor(s.length * .99)].toFixed(2), max: +s[s.length - 1].toFixed(2) };
+      // a spike: acceleration far above the joint's own typical level and above an absolute floor (m/s²)
+      acc.forEach((a, i) => { if (a > Math.max(8, 6 * stats[n].p50)) ev.push({ t: +((i + 1) / EL.FPS).toFixed(2), joint: n, acc: +a.toFixed(1) }); }); });
+    ev.sort((a, b) => b.acc - a.acc);
+    R[A.id] = { spikes: ev.length, top: ev.slice(0, top), stats };
+  }
+  return R;
+};
+window.info = { loadMs: Math.round(loadMs), compileMs: Math.round(compileMs), frames: compiled.frames, duration: demo.duration, timing: compiled.qa.timing,
+  seat: Object.fromEntries([...Object.entries(props).filter(([, P]) => P.seatTop).map(([id, P]) => [id, +P.seatTop.toFixed(3)]), ...(SET ? Object.entries(SET.items).filter(([, I]) => I.seatTop).map(([n, I]) => [n, +I.seatTop.toFixed(3)]) : [])]),
+  pelvis: Object.fromEntries(actors.map(A => { const D = compiled.actors[A.id]; return [A.id, [0, Math.floor(D.frames.length / 2), D.frames.length - 1].map(f => { EL.apply(compiled, [A], {}, f / EL.FPS); const p = A.wpos('pelvis'); return [+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2)]; })]; })) };
+window.ready = true;
+</script></body></html>

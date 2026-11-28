@@ -2,8 +2,10 @@
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -141,11 +143,20 @@ def test_render_plan_reports_output_size(tmp_path):
 
 def test_quality_standard_is_wired_into_workflow():
     root = Path(__file__).resolve().parents[2]
+    std = (root / "epoch-ledger" / "STANDARD.md").read_text()
+    for phrase in ("Hard requirements", "Creative principles", "gold", "determinism", "Mouths move only when the character",
+                   "no fixed shot lengths or cut quotas"):
+        assert phrase in std, phrase
     q = (root / "epoch-ledger" / "QUALITY.md").read_text()
-    assert "Semantic visual storytelling" in q and "Introducing something does not explain it" in q
+    assert "STANDARD.md" in q and "qc.mjs" in q
+    for retired in ("Introducing something does not explain it", "Semantic visual storytelling"):   # no competing rulebooks
+        assert retired not in q
     cfg = json.loads((root / "epoch-ledger" / "config" / "production.json").read_text())
-    assert cfg["production"]["quality_standard"]["doc"] == "epoch-ledger/QUALITY.md"
-    assert "QUALITY.md" in (root / "skills" / "creative" / "epoch-ledger.md").read_text()
+    qs = cfg["production"]["quality_standard"]
+    assert qs["doc"] == "epoch-ledger/STANDARD.md" and qs["checklist"] == "epoch-ledger/QUALITY.md"
+    assert cfg["narration"]["voice"] == "bm_george" and cfg["narration"]["speed"] == 0.95   # machine settings preserved
+    for f in ("skills/creative/epoch-ledger.md", ".claude/commands/epoch-ledger.md", "AGENT_GUIDE.md"):
+        assert "STANDARD.md" in (root / f).read_text(), f
 
 
 def test_rig_library_ships_with_helpers():
@@ -182,8 +193,107 @@ def test_component_index_matches_code():
 
 def test_motion_craft_is_discoverable():
     root = Path(__file__).resolve().parents[2]
-    for f in ("AGENT_GUIDE.md", "skills/INDEX.md", "skills/creative/epoch-ledger.md", ".claude/commands/epoch-ledger.md", "epoch-ledger/QUALITY.md"):
+    for f in ("AGENT_GUIDE.md", "skills/INDEX.md", "skills/creative/epoch-ledger.md", ".claude/commands/epoch-ledger.md", "epoch-ledger/STANDARD.md"):
         assert "motion-craft" in (root / f).read_text() or "motion_craft" in (root / f).read_text(), f
     assert (root / ".claude/skills/epoch-ledger-motion-craft/SKILL.md").exists()
     cfg = json.loads((root / "epoch-ledger/config/production.json").read_text())
     assert cfg["production"]["motion_language"]["guidelines_flexible"]["one_third_rule"] == "guideline"
+
+
+def test_assets_digest_follows_nested_references(tmp_path):
+    r = _render_mod()
+    (tmp_path / "index.html").write_text(_doc().replace("vendor/vault3d.js", "vendor/style.css"))
+    (tmp_path / "vendor").mkdir()
+    (tmp_path / "vendor" / "style.css").write_text("@font-face{src:url(face.woff2)}")
+    (tmp_path / "vendor" / "face.woff2").write_bytes(b"1")
+    (tmp_path / "vendor" / "other.woff2").write_bytes(b"1")        # not referenced by anyone
+    k = r.plan(tmp_path, r.FINAL, 4)["chunks"][0]["key"]
+    (tmp_path / "vendor" / "other.woff2").write_bytes(b"2")
+    assert r.plan(tmp_path, r.FINAL, 4)["chunks"][0]["key"] == k   # unreferenced file: cache kept
+    (tmp_path / "vendor" / "face.woff2").write_bytes(b"2")
+    assert r.plan(tmp_path, r.FINAL, 4)["chunks"][0]["key"] != k   # font named only inside the CSS: invalidated
+
+
+def test_render_preflight_clears_stale_and_orphaned_locks(tmp_path):
+    r = _render_mod()
+    locks = tmp_path / "locks"
+    locks.mkdir()
+    dead = subprocess.Popen(["true"])
+    dead.wait()
+    (locks / "render.lock").write_text(json.dumps({"pid": dead.pid, "project": str(tmp_path)}))
+    (locks / f"render.lock.owner-{dead.pid}-abc").write_text("")
+    notes = r.preflight_lock(tmp_path, lock_dir=locks)
+    assert not (locks / "render.lock").exists() and not list(locks.glob("render.lock.owner-*")), notes
+    # an orphaned "hyperframes" process (parent died → reparented) holding the lock for this workspace is stopped
+    out = subprocess.run(["bash", "-c", "(exec -a hyperframes-render sleep 60) >/dev/null 2>&1 & echo $!"], capture_output=True, text=True)
+    pid = int(out.stdout.strip())
+    try:
+        proc = r._proc(pid)
+        if proc is None or proc[0] != 1:
+            pytest.skip("no /proc or orphans are not reparented to pid 1 here")
+        (locks / "render.lock").write_text(json.dumps({"pid": pid, "project": str(tmp_path)}))
+        r.preflight_lock(tmp_path / "other", lock_dir=locks)                 # another workspace: left alone
+        assert r._alive(pid) and (locks / "render.lock").exists()
+        notes = r.preflight_lock(tmp_path, lock_dir=locks)
+        assert not r._alive(pid) and not (locks / "render.lock").exists(), notes
+    finally:
+        try:
+            os.kill(pid, 9)
+        except ProcessLookupError:
+            pass
+
+
+def test_render_watchdog_kills_hung_step(tmp_path):
+    r = _render_mod()
+    t = time.time()
+    assert r._run_guarded(["bash", "-c", "sleep 30 & sleep 30"], tmp_path, timeout=1) == 124
+    assert time.time() - t < 15
+
+
+def test_isolated_document_keeps_only_overlapping_parts():
+    r = _render_mod()
+    html = assemble(title="t", duration=9, audio="narration.wav", vignette=False, scenes=[
+        Scene("s1", 0, 4.2, "<div id='a'>one</div>", js="tl.to('#a',{x:1},0);"),
+        Scene("s2", 4.0, 5.0, "<div id='b'>two</div>", js="tl.to('#b',{x:1},4.5);"),
+    ])
+    comp = r.parse(html)
+    doc = r.isolated_html(html, comp, 4.2, 9.0)
+    assert "id='b'" in doc and "id='a'" not in doc and "tl.to('#a'" not in doc
+    assert "<audio" not in doc                                        # narration is muxed after rendering
+    cross = r.isolated_html(html, comp, 4.0, 4.2)                     # the crossfade overlap keeps both scenes
+    assert "id='a'" in cross and "id='b'" in cross
+    # everything outside clips and regions (shared code, kit helpers) is kept verbatim
+    assert comp.shared.split("<!--clip:")[0] in doc
+
+
+def test_isolate_plan_follows_scenes_and_has_its_own_keys(tmp_path):
+    r = _render_mod()
+    (tmp_path / "index.html").write_text(_doc(duration=10.0))
+    a = r.plan(tmp_path, r.FINAL, 2.0, isolate=True)
+    assert [(c["start"], c["end"]) for c in a["chunks"]] == [(0.0, 5.0), (5.0, 5.3), (5.3, 10.0)] or \
+        all(c["start"] in (0.0, 5.0, 5.3) for c in a["chunks"])
+    b = r.plan(tmp_path, r.FINAL, 2.0, isolate=False)
+    assert not {c["key"] for c in a["chunks"]} & {c["key"] for c in b["chunks"]}   # isolated output cached separately
+    long = r.scene_segments(r.parse(_doc(duration=40.0)), 30, 1200, [0, 150, 300, 600, 900, 1200], 12.0)
+    assert max(b - a for a, b in long) <= 12 * 30 + 1                  # long scenes are split at finer cuts
+
+
+def test_parallel_jobs_use_separate_hyperframes_slots():
+    r = _render_mod()
+    assert "HYPERFRAMES_RENDER_LOCK_DIR" not in r.slot_env(0) or r.slot_env(0)["HYPERFRAMES_RENDER_LOCK_DIR"] == os.environ.get("HYPERFRAMES_RENDER_LOCK_DIR")
+    e1, e2 = r.slot_env(1), r.slot_env(2)
+    assert e1["HYPERFRAMES_RENDER_LOCK_DIR"] != e2["HYPERFRAMES_RENDER_LOCK_DIR"]
+    assert e1.get("HYPERFRAMES_RENDER_LOCK", "") != "off"             # every slot keeps a real lock
+
+
+def test_shot_markup_is_reproducible_across_processes():
+    """Builds must be byte-stable: Python's str hash() is salted per process, so it must never seed visuals
+    (it did for the film grain, which changed every rebuild and invalidated every render cache)."""
+    code = ("import importlib.util,sys,hashlib; sys.path.insert(0,'epoch-ledger');"
+            "s=importlib.util.spec_from_file_location('ov2','epoch-ledger/episodes/ai-bubble-vs-dot-com/motiontest/office_v2.py');"
+            "m=importlib.util.module_from_spec(s); s.loader.exec_module(m);"
+            "print(hashlib.sha256(m.shot('s1','p.png','<i></i>').encode()).hexdigest())")
+    root = Path(__file__).resolve().parents[2]
+    outs = {subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True,
+                           env={**os.environ, "PYTHONHASHSEED": seed}).stdout.strip() for seed in ("1", "2")}
+    assert len(outs) == 1 and "" not in outs, outs

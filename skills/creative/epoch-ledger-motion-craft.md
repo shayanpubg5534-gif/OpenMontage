@@ -8,7 +8,7 @@ description: Motion-design craft for The Epoch Ledger — load when building or 
 Read this when you write a scene brief or build or revise a scene. It turns general motion-design
 practice into series rules and points to the kit functions that implement them. **Rules marked
 "guideline" are defaults, not limits:** break them when the story is clearer for it, and say why
-in the scene brief. `QUALITY.md` still governs, and the four requirements outrank everything here.
+in the brief. `epoch-ledger/STANDARD.md` is the authoritative standard and outranks everything here.
 
 Credits: this guide was informed by a review of the MIT-licensed iart-ai motion-skills packs. All
 wording and code here are original. Nothing was copied from packs without a licence (see
@@ -145,6 +145,24 @@ episode's choices in `art-direction.md`; deviate per scene when the brief says w
 - **Camera in motion:** move the `S3.camera` position or look keys per frame (re-render the SVG) for
   hero moves, or layer the rendered set with `mCamera`/`mParallax` for 2.5D moves; slow, motivated
   pushes, not constant drift.
+
+## 8c. Storytelling and pacing
+
+The rules live in `epoch-ledger/STANDARD.md` §2–3: concept beats with precisely timed key moments, cinematic
+storytelling plus animated charts where they explain the mechanism, uncrowded frames, motivated camera, and
+characters who act like people. Craft notes from the reviewed previews:
+
+- Two rejected extremes: one composition held for 14 s across five ideas, and ten cuts in 14 s. The approved
+  direction is a few connected compositions, each building progressively.
+- Strong devices so far:
+  - an opening pull-back that reveals what the money feeds;
+  - a single small inflow set against large outflows;
+  - a handwritten ledger insert for the arithmetic;
+  - money visibly arriving, then leaving again.
+- Charts (`kit/explain.py`) remain the clearest way to show comparisons and runways. Cut or move to them with a
+  motive, keep the same figures and colours as the story world, and give them reading time.
+- References: `epoch-ledger/experiments/bigcart14/` (BRIEF.md and shots.py; preferred creative direction) and
+  `episodes/ai-bubble-vs-dot-com/motiontest/office_v3.py` (preferred chart treatment).
 
 ## 9. Transitions
 

@@ -61,49 +61,63 @@ Scenes, compositions, metaphors and the signature device are still authored fres
 ## Episode workflow
 
 1. **Research** (animation pipeline research stage): 3–5 sourced data points; finance claims
-   must be correct (cite central-bank, government or academic sources).
+   must be correct (cite central-bank, government or academic sources). Also gather the *explanatory material*
+   (STANDARD §3D):
+   - the mechanism in cause-and-effect steps;
+   - the common misconception;
+   - concrete cases and real numbers that convey scale;
+   - the chain of consequences of the key events;
+   - surprising, verifiable facts.
+1a. **Explanation design** (STANDARD §3D; director's guide §6C): before writing narration, fill the treatment's
+   short `explanation` block:
+   - core ideas;
+   - the misconception;
+   - two or three explanatory approaches for each core idea, the chosen one and why;
+   - the payoffs that will show why the key events mattered.
+
+   A few lines; no approval stage.
 2. **Script** → `epoch-ledger/episodes/<slug>/script.json`: one entry per narration line
    (`id`, `text`, optional `pause_after`). Budget ≈ 150 words per minute at 0.95 speed (the
    pilot measured 156 incl. pauses): 8–10 min ≈ 1,200–1,500 words; 12–13 min ≈ 1,800–1,950.
    Justify any length over 10 minutes in the proposal (what depth or context needs it).
-   Open on the hook — never a logo or title card. Structure for retention: hook → stakes →
-   mechanism → turn/reveal → consequence, with a fresh visual question every 30–60 s.
+   Write the narration from the explanation design: concrete before abstract, cause before effect, set-ups that pay
+   off. Open on the hook — never a logo or title card. Structure for retention: hook → stakes →
+   mechanism → turn/reveal → consequence, with a fresh visual question every 30–60 s. Pace each sequence for a first
+   viewing at normal speed (STANDARD §3B): develop compositions progressively and give text and diagrams time to be read.
+   Make each important beat land through the most effective action, reaction, object, metaphor or consequence (§3C).
 3. **Reuse first** → check `epoch-ledger/COMPONENTS.md` (component index) before reading
    source or writing new code; update the index in the same commit as any new reusable part.
-4. **Motion craft** → load `skills/creative/epoch-ledger-motion-craft.md` (skill
-   `epoch-ledger-motion-craft`) when building scenes: series motion language, composition,
-   kinetic type, diagrams, data, isometric, maps, 3D on CPU, transitions, end screen; helpers in
-   `kit/motion.js`, `kit/motion.py`, `kit/three_kit.js`. Timing rules are flexible guidelines;
-   ambient life, atmosphere, parallax and depth are always part of the look.
-5. **Scene plan** → write `storyboard/scene_plan.json` and pass `python -m kit.scene_plan`
-   (see `QUALITY.md` §0): shot sizes, focal point, camera, lighting, technique, reused components,
-   diegetic graphics and the guides consulted. Art direction v2 tools: `kit/scene3d.js`
-   (perspective sets), `kit/lightfx.py`, `kit/rig3.py` (`figure_svg`, `closeup_svg`),
-   `kit/diegetic.py`; stills via `scripts/still.mjs` for approval before motion.
-6. **Scene briefs + art direction** → before building any scene write its brief (message,
-   what the audience must understand, demonstrating actions, trigger words, cause → mechanism →
-   consequence) and meet all four requirements in `epoch-ledger/QUALITY.md`: design detail,
-   purposeful animation, word-level sync, **semantic storytelling** (show the meaning, not just
-   the subject; every introduced object then operates and transacts). `art-direction.md`: scene table with one distinct primary subject per
-   scene, the word each beat syncs to, the episode's signature device (1–2 beats), and a shot
-   log (world, camera class, action) so no hero world repeats (see `epoch-ledger/QUALITY.md`).
+4. **Standard** → `epoch-ledger/STANDARD.md` is the authoritative production standard (hard requirements,
+   creative principles, process). Craft techniques and the helper library are in
+   `skills/creative/epoch-ledger-motion-craft.md` (skill `epoch-ledger-motion-craft`); they are guidance, not
+   formulas.
+4a. **Direction** (STANDARD §3A) → load `skills/creative/epoch-ledger-director.md` (skill `epoch-ledger-director`).
+   - Write `treatment.json` (template `templates/episode/treatment.json`): thesis (understand and feel), through-line,
+     story worlds, and per sequence the concepts considered (the literal baseline included), the choice and its
+     reason, accuracy notes, the human anchor, acting and motivated transitions.
+   - Run `python -m kit.treatment`; it writes `treatment.md`.
+   - Storyboard the 3–5 hero sequences as stills with the production tools and batch them for approval
+     (`--gate motion`) before animating. Every other sequence is still directed.
+   - Creative quality is judged on the rendered frames (`QUALITY.md` director's review), not on fields or tests.
+5. **Brief + plan** → for each passage write `meaning` (what / why / consequence), the key moments and the shot
+   ideas with reasons, in `storyboard/scene_plan.json` (`"direction": 2` adds world, acting and transition_in per shot); `python -m kit.scene_plan` reports errors (objective
+   problems) and warnings (pacing — answer with a reason). Figures come from one `kit/finstate.Ledger`. Tools:
+   `kit/scene3d.js` + `kit/plates.py` (sets), `kit/lightfx.py`, `kit/rig3.py`/`rig3.js` (characters),
+   `kit/money.py`, `kit/explain.py` (charts), `kit/finmech.py`, `kit/diegetic.py`; stills via `scripts/still.mjs`
+   for approval before motion when the look changes.
 6. **Narration** → `python epoch-ledger/scripts/narrate.py epoch-ledger/episodes/<slug>`
    (per-line TTS, trimmed, breaths, −16 LUFS, Whisper `small.en` words, caption pages, SRT).
-7. **Build** → `episodes/<slug>/build.py` using `kit.assemble.Scene`. **Semantic sync is
-   mandatory:** every object/action starts on the Whisper time of the word that names it
-   (`W("semiconductor", "c05_02")`), never at a line end or on guessed seconds; camera moves
-   start ≈ 1 s before the word. Characters use the jointed rig (`kit/rig.py`, `kit/rig.js`:
-   `rig_svg`, `crowd_look`, `rpose`, `rwalk`, `ambient`, `rexpress`); 3D shots use keyframed
-   cameras (`keyCam`).
-   Reuse `kit.characters`, `kit.sets`, `kit/vault3d.js` (new camera shots per episode),
-   `kit/helpers.js` (`walk`, `blink`, `talk`, `stamp`, `count`).
-8. **Check** → `npx --yes hyperframes@0.9.88 lint` (0 errors) and `snapshot` contact sheets
-   at every beat **and at each synced word time**. Review: overlaps, text over 3D objects,
-   caption band (y ≥ 880) clear, characters fully visible, numbers legible, sync to the named
-   words. Run `node epoch-ledger/scripts/layout_check.mjs WS/index.html --start a --end b`
-   (text collisions, caption band, off-frame labels). Then render a short 540p motion sample of each priority sequence
-   (`render.py range WS --start a --end b --fps 30 --quality draft`) and watch it — run the full
-   checklist in `epoch-ledger/QUALITY.md` before asking for approval.
+7. **Build** → `episodes/<slug>/build.py` using `kit.assemble.Scene`. Land each beat's **key moments** on the
+   Whisper time of the words that name them (`W("semiconductor", "c05_02")` raises if a word is missing, so script
+   edits cannot silently desync); other motion may lead or follow (STANDARD §3). Characters use rig v3
+   (`kit/rig3.py`, `kit/rig3.js`); the older `kit/rig.py`/`rig.js` and `kit.characters` remain for the approved
+   pilot scenes. Reuse `kit/vault3d.js`, `kit/helpers.js` and `kit/motion.js` where they serve the scene.
+8. **Check** → `npx --yes hyperframes@0.9.88 lint` (0 errors); `snapshot` contact sheets at the key moments;
+   `node epoch-ledger/scripts/layout_check.mjs WS/index.html --start a --end b` (text);
+   `node epoch-ledger/scripts/qc.mjs WS/index.html [--video OUT.mp4]` (determinism, black/flash/frozen frames,
+   loudness, timing study). Render a short motion sample of each priority sequence
+   (`render.py range WS --start a --end b`) and watch it with sound and muted, then run
+   `epoch-ledger/QUALITY.md` (the approval checklist) before asking for approval.
 9. **Preview** changed scenes only: `render.py scene WS <id> --preview`.
 10. **Final** → `render.py render WS -o projects/<slug>/renders/final.mp4`. With the
    `remotion` caption engine, then run `remotion_caption_burn` with
@@ -149,10 +163,30 @@ Reusing kit components is expected; looking the same every week is not. Per epis
 Last 5–20 s only: `endscreen_html()` + `mEndScreen()` over a live continuation of the final
 world. There is no logo intro or sting anywhere in an episode.
 
+## Narration and dialogue (permanent standard)
+
+Narration is an independent voice-over, not character dialogue.
+- **Characters never lip-sync to the narrator.** No mouth motion is driven by, or timed to, the
+  Kokoro narration track. A narrated scene with a character on screen has closed or resting mouths.
+- **Narrated scenes are acted, not voiced.** Prioritise natural body language, subtle breathing,
+  blinking, eye movements and gaze that leads the head, emotional expressions, meaningful gestures
+  and interaction with the environment (documents, desks, tools, other people).
+- **Lip sync is opt-in, per line.** It is enabled only when the script gives a character an
+  explicit line of dialogue with an assigned speaking voice (a Kokoro voice distinct from the
+  narrator). Then, and only for that line's time range:
+  - Rig v4: `say(id, start, end)`; nothing else moves a Rig v4 mouth.
+  - Character lab: `charlab/lipsync.py` (line → voice → visemes), `charlab/splice_dialogue.py`
+    (places it between narration lines), and an actor `speech: [{t, src}]` entry in the shot.
+- **Off by default.** Without `say()` calls or a `speech` entry, no mouth moves. The lip-sync tools
+  stay in the kit as an optional capability; do not remove them, and do not add them to
+  narrator-only scenes.
+- Captions still follow the voice: narration and dialogue alike.
+
 ## Known limits (say them up front)
 
 - Characters are clean flat-cartoon vector, not painterly; hands are simple shapes; the rig
-  has elbows/knees/neck but no fingers or facial morphs; mouths flap rather than lip-sync.
+  has elbows/knees/neck but no fingers or facial morphs; mouths flap rather than lip-sync, and only on
+  scripted dialogue (see "Narration and dialogue").
 - 3D is low-poly procedural geometry (no downloaded models, no GPU): good lighting, shadows and
   camera work, but not photoreal.
 - No free music source in the cloud environment; no GPU, so CPU rendering ≈ 14 min per minute

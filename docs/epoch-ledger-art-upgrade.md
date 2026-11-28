@@ -85,3 +85,96 @@ The full Epoch Ledger suite has 51 tests, all passing.
 - The close-up rig is drawn three-quarter facing right; flip it to face left. A frontal
   close-up is a future addition.
 - Local AI image generation and Manim are deferred, as agreed.
+
+## Motion test (24.7 s, approved style frames in motion)
+
+Source: `epoch-ledger/episodes/ai-bubble-vs-dot-com/motiontest/`. It has three parts:
+
+- `make_motiontest.py` builds the composition.
+- `sfx_motiontest.py` makes the original synthesised effects.
+- `scene_plan.json` is the shot plan; it passes the validator.
+
+The builder captures each style frame's own `page()` call, so the stills and the motion can never
+drift apart. Render with `epoch-ledger/scripts/render.py render projects/ai-bubble-vs-dot-com/motiontest -o ...`.
+
+The narration is the episode's own lines, unedited: c03_03–c03_05 (contiguous), then c03_10.
+Captions are in the approved pilot style.
+
+| Shot | Time | Narration-locked actions |
+|---|---|---|
+| Establishing | 0–5.4 s | The market-board line climbs on "rising". Gold glints flow through the capital pipe into BigCart. The furnace chimney smoke and gold embers thicken on "struggling". The founder walks to BigCart's door. Commuters walk, talk and blink. A three-layer parallax dolly moves the sky, set and foreground at different rates. A label states that the companies are fictional. |
+| Medium | 5.4–19.15 s | The whiteboard diagram builds on its words: ADS on "advertising", STAFF on "employees", SERVERS on "infrastructure"; REVENUE on "revenue", circled on "sustain"; the level line on "depended"; INVESTOR CASH fills the gap on "investors". The manager (the founder) points at each part, turns to the team and nods on "capital". One staffer puts his hand to his forehead on "without earning enough"; another shakes his head. Typing, a phone call, and a carton of BigCart merchandise carried past on "advertising" keep the room alive. |
+| Close-up | 19.15–24.7 s | Brows knit on "without". The eyelids grow heavy on "no longer". The phone comes down on "finance". The cash line hits bottom and the runway counts from 3 to 0 months. The office lights behind him go out one by one on "operations". The CRT flicker drives the red key light. |
+
+**Render performance:**
+- First render: 741 frames at 1080p30 ("looks" quality), split into two chunks rendered with `--jobs 2` on 4 vCPU.
+- Wall time was 9 min 35 s, about 23× real time. The revision render took 10 min 26 s, about 25× real time.
+- The textured street and office sets cost about 1.1 s per frame. The close-up costs about 0.5 s per frame.
+- Rough extrapolation for the 18.3-minute film at this density: 6–8 hours. Scene caching means
+  only changed scenes re-render.
+- Ways to cut the cost: render static set layers once to PNG per shot, keep camera moves as
+  transforms over cached plates, and draft at 540p.
+
+## Office sequence v2: narration-driven choreography (redesign after the rejected motion test)
+
+The user rejected the first motion test because it was mostly static illustrations with small movements: one
+whiteboard composition held for about 14 s while the narration covered five concepts. The redesign gives each
+beat its own visible action:
+
+1. The founder spins the cash tank's valve on "spending".
+2. A match cut follows the coins into a TV, which plays the ad, on "advertising".
+3. The payroll pipe drops coins that turn into pay envelopes on staff desks while they type and a new hire walks in, on "employees".
+4. A technician slides a server into a rack, which lights up, on "infrastructure".
+5. A pull-out to the whole money machine shows three outflows against a trickle of revenue, the tank falling, and MONEY OUT / money in kinetic type, on "without earning enough revenue".
+6. The gauge falls into the red and the alarm starts, on "sustain".
+7. In the Summit boardroom, the investors deliberate.
+8. A stamp slams FUNDED in an insert, on "investors".
+9. The capital valve opens, on "continuing".
+10. The investor pipe pours in and the tank refills, on "capital".
+
+Source: `epoch-ledger/episodes/ai-bubble-vs-dot-com/motiontest/office_v2.py`, with `sfx_office_v2.py` for sound
+and `office_v2_plan.json` for the shot plan.
+
+**Reusable capabilities added after the audit:**
+- `kit/finmech.py` and `kit/finmotion.js`: financial mechanisms and the motion of props and objects.
+- `R3.keys` with `rig3.reach`, `hold` and `hand_point`: action sequences with anticipation, contact and follow-through, and props held in hands.
+- `kit/plates.py` and `kit/camera3d.py`: cached backgrounds with live foreground layers on a shared camera.
+- `FM.stampIn`, `FM.powerOn` and `FM.pop`: object transformations and reveals.
+- The scene-plan `MAX_HOLD` rule, plus the motion-craft §8c rules for narration-triggered choreography and the mute test.
+
+**Gaps that remain:**
+- True shape morphing (flubber-style path interpolation) is not implemented. Transformations use swaps, pops and masks.
+- Cloth and secondary motion on characters is limited to joint keys.
+- There is no lip-sync.
+
+**Performance:** 420 frames at 1080p30 rendered in 143 s, about 0.34 s per frame. That is about 3× faster per frame than
+the first motion test's textured shots (about 1.1 s per frame), because the sets are cached plates.
+
+## Office sequence v3: meaning-first standard (current reference)
+
+v2 was rejected for frantic pacing, a coin tank that read as cheese, repetitive pipes and valves, and an
+investor agreement that looked the same as money arriving. v3 restructures c03_04–05 into three connected beats
+across four compositions:
+
+1. **Spending** (one office shot, 4.6 s). Bills fly from BigCart's cash pile to a TV commercial, to staff pay
+   envelopes, and to a server rack being wheeled in. The counter falls from $13M to $9M.
+2. **Shortfall** (charts, 4 s). Money out ($4M) against money in ($1M) gives a $3M monthly shortfall, and the
+   cash line runs out in about three months.
+3. **Agreement** (boardroom, 2.45 s). The term sheet is signed, then a handshake ("1 Agreement signed").
+4. **Money received** (2.9 s). A $20M wire arrives, the cash pile and counter go from $4M to $24M, and the same
+   chart jumps, then falls toward "next round needed" ("2 Money received").
+
+**System-level changes:**
+- `kit/finstate.py`: a Ledger that is the single source of truth for every figure.
+- `kit/money.py`: banknotes and bundles, cash piles, wire slip, term sheet, and a real commercial.
+- `kit/explain.py`: cash-flow bars and a runway chart.
+- `FM.bills`, `FM.pileTo` and `FM.count`.
+- Rig: eye direction (`R3.look`), signing (`R3.write`), and the `stand2` and `hips` stances.
+- `kit/scene_plan.py`:
+  - `meaning` (what, why, consequence) is required for every timed shot;
+  - `MIN_SHOT` of 2 s, with inserts allowed at 0.5 s when they carry an `insert_reason`;
+  - `MAX_CUTS_PER_10S` of 4;
+  - the rejected v1 and v2 plans are kept as negative tests.
+- Motion-craft §8c is rewritten as "meaning-first visual storytelling", and the QUALITY checklist is updated.
+
+**Performance:** 420 frames at 1080p30 rendered in 124 s, about 0.30 s per frame, with cached plates.
