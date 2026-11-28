@@ -242,5 +242,11 @@ animation renders. Character problems named in the review (all open):
 | Item | State | Direction |
 |---|---|---|
 | §3C principles and checks | Implemented (beats, carry_forward, narrated-action reminder, storytelling review) | Watch that beats stay creative choices, not a checklist, on the first full episodes |
-| P13R2 | Rendered; awaiting the user's viewing | On approval: promote; calibrate the pacing load budgets from the viewings of P13R and P13R2 |
+| P13R2 | Accepted by the user as a development preview (not promoted; no P13R3) | On approval: promote; calibrate the pacing load budgets from the viewings of P13R and P13R2 |
 | Hands on objects | The pen signs with the hand out of frame (art limit) | A small set of hand-on-object inserts would let more beats be performed directly (needs approval) |
+
+## Explanatory intelligence — see STANDARD §3D
+| Item | State | Direction |
+|---|---|---|
+| §3D principles and workflow | Implemented (research material, step 1a explanation design, treatment `explanation` reminders, guide §6C, Explanation review) | On the first full episode, check the explanation block stays a few lines of thinking, not paperwork |
+| Payoff of key events (Lehman feedback) | Recorded as a worked example in `direction/CONCEPT_NOTES.md` (links to verify in research) | Next crisis episode: show why the failure mattered (money funds, interbank freeze, commercial paper), not only that it happened |

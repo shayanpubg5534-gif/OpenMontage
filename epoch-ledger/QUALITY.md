@@ -16,6 +16,9 @@ checklist to run before asking for approval. It adds no creative rules of its ow
 - [ ] One `kit/finstate.Ledger` holds the sequence's figures (STANDARD §2.1).
 - [ ] Each sequence's `pace` and `steps` are in the treatment, and the narration is long enough for them (no
       "too compressed" warnings left unanswered; STANDARD §3B.10).
+- [ ] Before the script: the treatment's `explanation` block names the core ideas, the likely misconception, the
+      approaches considered with the chosen one, and the planned payoffs (STANDARD §3D). The narration is written from
+      it.
 - [ ] Each sequence's `beats` (what must land, the chosen method, alternatives considered) are in the treatment; for
       a revision, `carry_forward` lists the predecessor's effective decisions (STANDARD §3C).
 - [ ] `python -m kit.pacing plan MAP.json` reviewed: compositions, reading time with captions, competing focal
@@ -56,6 +59,18 @@ diagnostic; these questions are answered by watching.
 - [ ] For a revision: were the predecessor's effective decisions kept or improved (`carry_forward`), and does
       every drop have a reason that holds up on the watched film?
 - [ ] Did pacing or technical changes remove any storytelling value?
+
+## Explanation (STANDARD §3D: answered by watching, as a curious viewer who did not know the subject)
+- [ ] After watching, could the viewer explain *why* and *how*, not only *what* happened?
+- [ ] Where the understanding turns, is there a moment of real insight (an example, analogy, demonstration or
+      payoff that makes it click), or only an illustration of the sentence?
+- [ ] Does every analogy or metaphor share the mechanism's causal structure? Would reasoning inside it lead to a true
+      conclusion, and is any place where it breaks acknowledged?
+- [ ] Are cause and effect shown (what drives what, and why), not just events in sequence?
+- [ ] Are scale, connections and consequences made visible where they matter?
+- [ ] Do major events, revelations and the conclusion pay off what was set up, including *why* they mattered?
+- [ ] Was anything explained in a generic or obvious way where a sharper approach was available? Was simplicity
+      kept where it was the strongest choice?
 
 ## Director's review (judged on the rendered frames, not on fields or tests)
 Review a contact sheet of the actual frames (and watch the film) against the treatment, then write a short answer to

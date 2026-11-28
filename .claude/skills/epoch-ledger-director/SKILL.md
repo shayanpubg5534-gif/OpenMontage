@@ -18,3 +18,4 @@ Choose the concept first and the means second. Every element serves understandin
 
 Pacing: STANDARD §3B (viewer comprehension and visual pacing), the director's guide §6A, and `python -m kit.pacing`.
 Storytelling: STANDARD §3C and the director's guide §6B (beats, the chosen method, alternatives considered; carry_forward when revising).
+Explanation: STANDARD §3D and the director's guide §6C (design the explanation before the narration: core ideas, misconception, approaches, payoffs).

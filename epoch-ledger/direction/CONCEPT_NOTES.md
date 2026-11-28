@@ -40,6 +40,13 @@ ourselves.
   arithmetic).
 
 ## Contagion and interconnection
+- **Why a failure matters (payoff thinking):** show the links that carry a failure outward, not only the failure.
+  Lehman Brothers (filed 15 September 2008) is the worked example:
+  - its short-term debt sat with others, and the Reserve Primary money-market fund "broke the buck" the next day;
+  - banks hoarded cash and stopped lending to each other;
+  - the commercial-paper market seized;
+  - and the strain reached firms and households far from Wall Street.
+  - Verify each link for the episode's own sources before using it.
 - **Strategies:**
   - a network of institutions as lit windows on a night map, going dark in sequence;
   - a ledger of claims where one missing line breaks the next.

@@ -8,8 +8,8 @@ the craft techniques, or hold machine settings.
 **Precedence:**
 1. §2, the hard requirements.
 2. The user's direction for the episode.
-3. §3, the creative principles, §3A, creative direction, §3B, viewer comprehension and pacing, and §3C, storytelling
-   through action and meaning.
+3. §3, the creative principles, §3A, creative direction, §3B, viewer comprehension and pacing, §3C, storytelling
+   through action and meaning, and §3D, explanatory intelligence.
 4. Direction guidance in `skills/creative/epoch-ledger-director.md` (skill `epoch-ledger-director`) and its references in
    `epoch-ledger/direction/`; craft guidance in `skills/creative/epoch-ledger-motion-craft.md`. Both are references,
    not templates.
@@ -256,6 +256,48 @@ effectively as the director can find. It is not the largest number of visible ac
    - The director's storytelling review of the watched film decides (QUALITY.md).
    - A film that passes every check can still tell its story weakly, and fixing that comes first.
 
+## 3D. Explanatory intelligence (permanent; approved 2026-11-28)
+
+Beautiful visuals and good storytelling are necessary but not sufficient. The Epoch Ledger also aims for brilliant
+explanation: the moment a viewer thinks "I never understood it that way before". Work as director, educator,
+researcher and visual storyteller at once, not as a system that converts narration into synchronised animation.
+
+1. **Understand it before explaining it.**
+   - Before narration or visuals, find the episode's core mechanisms: what causes what, through which links, and why
+     it mattered.
+   - Name the misconception the audience probably holds.
+   - Research supplies the raw material for insight (concrete cases, real numbers for scale, chains of consequence,
+     surprising facts), not only sourced data points.
+2. **Consider several explanations, choose the strongest.**
+   - For each core idea, weigh two or three explanatory approaches: a concrete example, an analogy, a mechanism made
+     visible, a story, a comparison of scale, data.
+   - Choose the one that makes the mechanism clearest and most memorable, with a reason.
+   - Avoid the obvious or generic explanation when a more insightful one exists. Choose simplicity when it is
+     genuinely the strongest.
+3. **Analogies and metaphors must share the mechanism, not the surface.**
+   - A good analogy has the same causal structure as the real thing, so that reasoning inside it gives true answers.
+   - Know where it breaks, and say so when that matters (e.g. "in this simplified example").
+   - An analogy that makes the viewer conclude something false is rejected, however vivid.
+4. **Explain cause and effect, not sentences.** Show what drives what: the link from one step to the next, the
+   condition that makes it happen, the feedback that amplifies it. A sequence of illustrated sentences is not an
+   explanation.
+5. **Make consequences, scale and connections visible.**
+   - Demonstrate how big (scale against something familiar), how far it spreads (relationships, networks, chains of
+     consequence) and to whom it happens (the human anchor, §3A.6).
+   - An event's significance is part of the event. Show *why* it mattered, not only *that* it happened.
+6. **Set up and pay off.**
+   - Plant early what will matter later (an object, a person, a number, a place), and return to it changed when the
+     consequence arrives.
+   - Major events, revelations and conclusions get a payoff worthy of them: the moment the explanation comes together.
+7. **Combine media when it serves understanding.** Character storytelling, cinematic illustration, 3D environments,
+   diagrams, maps and animated data can hand an idea to one another (a person's loss becomes a map of losses becomes a
+   chart). Combine them when the combination explains more than any one alone, never for variety's sake.
+8. **No quotas.**
+   - Not every sentence needs an extraordinary visual, and no metaphor is mandatory.
+   - Aim for a few genuinely insightful moments per episode, placed where the understanding turns, with clear,
+     well-paced storytelling between them (§3B, §3C).
+   - These principles shape thinking. They add no approval stage.
+
 ## 4. Capabilities
 
 `epoch-ledger/COMPONENTS.md` indexes the kit:
@@ -267,6 +309,11 @@ Use what serves the scene, and build new parts when nothing fits (then index the
 
 ## 5. Process
 
+0. **Research and explanation design** (§3D), before the script:
+   - The research brief collects sourced facts *and* explanatory material: concrete cases, numbers that convey scale,
+     chains of consequence, misconceptions.
+   - The treatment's short `explanation` block (core ideas, the misconception, the approaches considered and the one
+     chosen, the planned payoffs) is written first, and the narration is written from it.
 1. **Treatment** (§3A). One concise `treatment.json` per episode:
    - thesis (understand, feel), emotional arc, through-line, worlds, motifs and signature device;
    - per sequence: the concepts considered (including the literal baseline), the chosen concept and why, the
@@ -290,4 +337,4 @@ Use what serves the scene, and build new parts when nothing fits (then index the
      after rendering. These are diagnostics of load and reading time, not proof of comprehension.
    - **Not evidence of creative quality:** motion frequency, cut counts, camera drift, blinking or particles.
 6. **Watch** the render at normal speed from start to finish, with sound and muted. Run the first-viewing review, the
-   storytelling review and the director's review (`QUALITY.md`), then ask for approval.
+   storytelling and explanation reviews and the director's review (`QUALITY.md`), then ask for approval.

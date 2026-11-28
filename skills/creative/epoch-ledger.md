@@ -61,12 +61,27 @@ Scenes, compositions, metaphors and the signature device are still authored fres
 ## Episode workflow
 
 1. **Research** (animation pipeline research stage): 3–5 sourced data points; finance claims
-   must be correct (cite central-bank, government or academic sources).
+   must be correct (cite central-bank, government or academic sources). Also gather the *explanatory material*
+   (STANDARD §3D):
+   - the mechanism in cause-and-effect steps;
+   - the common misconception;
+   - concrete cases and real numbers that convey scale;
+   - the chain of consequences of the key events;
+   - surprising, verifiable facts.
+1a. **Explanation design** (STANDARD §3D; director's guide §6C): before writing narration, fill the treatment's
+   short `explanation` block:
+   - core ideas;
+   - the misconception;
+   - two or three explanatory approaches for each core idea, the chosen one and why;
+   - the payoffs that will show why the key events mattered.
+
+   A few lines; no approval stage.
 2. **Script** → `epoch-ledger/episodes/<slug>/script.json`: one entry per narration line
    (`id`, `text`, optional `pause_after`). Budget ≈ 150 words per minute at 0.95 speed (the
    pilot measured 156 incl. pauses): 8–10 min ≈ 1,200–1,500 words; 12–13 min ≈ 1,800–1,950.
    Justify any length over 10 minutes in the proposal (what depth or context needs it).
-   Open on the hook — never a logo or title card. Structure for retention: hook → stakes →
+   Write the narration from the explanation design: concrete before abstract, cause before effect, set-ups that pay
+   off. Open on the hook — never a logo or title card. Structure for retention: hook → stakes →
    mechanism → turn/reveal → consequence, with a fresh visual question every 30–60 s. Pace each sequence for a first
    viewing at normal speed (STANDARD §3B): develop compositions progressively and give text and diagrams time to be read.
    Make each important beat land through the most effective action, reaction, object, metaphor or consequence (§3C).

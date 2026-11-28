@@ -20,6 +20,10 @@ and only then to work out how to build it.
   metaphors, compositions and techniques. `direction/used_devices.json` flags a reused device.
 
 ## 1. The working order (concise by design: 2–3 episodes a week)
+0. **Design the explanation before the narration** (§6C, STANDARD §3D):
+   - core ideas, the misconception, two or three approaches and the chosen one, and the planned payoffs;
+   - this goes in the treatment's short `explanation` block, and the script is written from it;
+   - when a script already exists, review it against this block and propose changes before directing.
 1. **Read the script as an argument.** What is the episode's claim, and what is its emotional shape (curiosity,
    tension, a reveal, consequence)? Write the thesis as two lines: understand and feel.
 2. **Find the through-line.** What can the audience follow from start to end?
@@ -180,6 +184,66 @@ The viewer listens, reads the caption and watches at the same time, once, at nor
 - **Mark it in the plan:** in the narration-to-visual map, mark the concepts that are narrated actions
   (`"action": true`), and mark the event that communicates each one (`"shows_action": true`). The checker reminds
   you when an action has no such event. That is a reminder, not a verdict.
+
+## 6C. Explanatory intelligence (STANDARD §3D)
+Think as a director, an educator, a researcher and a visual storyteller together. The work happens *before* the
+narration: the explanation is designed, then written.
+
+**1. Find the idea.** For each core idea of the episode, write one line each:
+- what actually causes what (the mechanism);
+- what the audience probably believes instead (the misconception);
+- why it mattered (the consequence and its reach).
+
+If you cannot write these, research more before writing narration.
+
+**2. Generate, then choose.** Sketch two or three ways to make the idea click, then pick the strongest, with a reason:
+- **a concrete case:** one family, one bank, one ship, one day, followed closely;
+- **an analogy or metaphor with the same causal structure:** reasoning inside it gives true answers;
+- **the mechanism made visible:** the parts moving in their real order;
+- **a demonstration of scale:** against something the viewer knows (a city, a lifetime's wages, a stadium);
+- **a chain of consequence:** this caused that, which caused that;
+- **a comparison:** before/after, with/without, here/there;
+- **data that tells a story:** one honest chart at the right moment.
+
+Prefer the approach that a curious viewer would *repeat to a friend*. Keep the plain one when it is clearest.
+
+**3. Test the analogy.**
+- Does it share the mechanism, not just the look?
+- What would a viewer wrongly conclude from it?
+- Where does it break, and must the film say so?
+
+The P13 building passes because floors paid from the top and flooded from the bottom behave like tranche priority
+and loss allocation, and the film says "in this simplified example".
+
+**4. Show cause and effect.**
+- Link each step to the next on screen (the thread, the flow, the object handed on), so the viewer sees *why* the next
+  thing happens.
+- A row of separately illustrated sentences is not an explanation.
+
+**5. Make consequences, scale and connections visible.** When an event matters, show the reach of its consequences.
+Example: feedback on the P13 ending, for future work, not a change to P13R2.
+- The front page tells the viewer that Lehman failed.
+- A stronger payoff would also show *why it mattered*:
+  - its debts sat with other firms, including a money-market fund that "broke the buck" the next day;
+  - lenders stopped lending to each other, and short-term credit froze;
+  - so the failure spread from one firm to the system, and back to the street the family lives on.
+- That could be the town map seen again, its lights going out lender by lender, or the thread from their kitchen
+  table, now visibly connected to the institutions that fail.
+- (Check every such link against sources before using it.)
+
+**6. Set up and pay off.**
+- Plant early what will matter later: the gold house, the pen, a number, a place. Return to it changed at the turn or
+  the conclusion.
+- The biggest moments (a crash, a revelation, the ending) should be where the whole explanation comes together.
+
+**7. Combine media when it explains more.** A person's loss becomes a map of losses, which becomes a chart. Hand the
+idea from one form to the next on a motivated transition. Never add a medium for variety alone.
+
+**8. Keep it in proportion.**
+- A few genuine insights per episode, where the understanding turns, carried by clear and well-paced storytelling
+  (§3B, §3C).
+- No quotas and no mandatory metaphors.
+- The explanation block is a few lines, not a document.
 
 ## 7. Accuracy is part of the art
 - Every metaphor keeps the mechanism's real rules. Write what it must not imply, for example:

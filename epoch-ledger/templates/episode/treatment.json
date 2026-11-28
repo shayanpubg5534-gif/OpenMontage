@@ -80,5 +80,27 @@
  ],
  "_pacing": "STANDARD §3B: give each sequence a pace (hook, character, illustration, diagram, mechanism, emotional, transition) and the steps it must teach; kit.treatment warns when the narration is too compressed.",
  "storytelling": 1,
- "_storytelling": "STANDARD §3C: list each sequence's beats with the chosen method and an alternative considered. For a revision add \"from\" and \"carry_forward\" (keep / improve / drop with a reason)."
+ "_storytelling": "STANDARD §3C: list each sequence's beats with the chosen method and an alternative considered. For a revision add \"from\" and \"carry_forward\" (keep / improve / drop with a reason).",
+ "explanation": {
+  "core_ideas": [
+   {
+    "idea": "the episode's central idea",
+    "mechanism": "what causes what, step by step",
+    "misconception": "what most viewers believe instead",
+    "approaches": [
+     "a concrete case followed closely",
+     "an analogy with the same causal structure",
+     "the mechanism made visible"
+    ],
+    "chosen": "the approach a curious viewer would repeat to a friend",
+    "kind": "case",
+    "why": "why it explains best (or why simplicity wins here)",
+    "breaks": ""
+   }
+  ],
+  "payoffs": [
+   "where the key event shows why it mattered: its consequences, scale and reach"
+  ]
+ },
+ "_explanation": "STANDARD §3D: design the explanation before writing the narration (a few lines; no approval stage)."
 }

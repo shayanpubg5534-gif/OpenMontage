@@ -12,6 +12,8 @@ skills/creative/epoch-ledger-director.md):
                   "storyboard": [{"frame", "shows"}], "approved": bool,
                   "pace": "hook|character|illustration|diagram|mechanism|emotional|transition", "steps": [...]}]}
                   (pace and steps: STANDARD §3B; the checker warns when the narration is too short for them)
+    "explanation": {"core_ideas": [{"idea", "mechanism", "misconception", "approaches": [...], "chosen", "kind", "why",
+    "breaks"}], "payoffs": [...]} → the explanation designed before the narration (STANDARD §3D; reminders only)
     "storytelling": 1 → each sequence lists "beats": [{"beat", "method", "alternatives": [...]}] (STANDARD §3C);
     a revision adds "from": "<previous version>" and "carry_forward": [{"decision", "status": keep|improve|drop, "reason"}]
 
@@ -116,6 +118,22 @@ def review(t: dict, base: Path | None = None, gate: str | None = None) -> dict:
             for b in s.get("beats", []):
                 if not b.get("method"): errs.append(f"{s.get('id')}: beat {b.get('beat')!r} needs the chosen 'method'")
                 if not b.get("alternatives"): warns.append(f"{s.get('id')}: beat {b.get('beat')!r}: no alternative considered (look for the stronger idea)")
+    # STANDARD §3D (new episodes, "storytelling": 1): the explanation designed before the narration. Reminders only:
+    # the checker cannot judge insight; it only asks that the thinking happened.
+    if t.get("storytelling"):
+        ex = t.get("explanation") or {}
+        ideas = ex.get("core_ideas") or []
+        if not ideas:
+            warns.append("explanation: name the core ideas (mechanism, misconception, approaches considered, the chosen one) before writing narration (STANDARD §3D)")
+        for i in ideas:
+            nm = i.get("idea", "?")
+            if not i.get("mechanism"): warns.append(f"explanation {nm!r}: state the mechanism as cause and effect")
+            if len(i.get("approaches") or []) < 2: warns.append(f"explanation {nm!r}: consider at least two explanatory approaches before choosing")
+            if not i.get("chosen") or not i.get("why"): warns.append(f"explanation {nm!r}: name the chosen approach and why it is the strongest")
+            if i.get("kind") in ("analogy", "metaphor") and not i.get("breaks"):
+                warns.append(f"explanation {nm!r}: an analogy must share the mechanism; say where it breaks ('breaks')")
+        if ideas and not ex.get("payoffs"):
+            warns.append("explanation: plan the payoffs (where the key events show why they mattered)")
     if t.get("from"):
         cf = t.get("carry_forward") or []
         if not cf: errs.append(f"revision of {t['from']}: list its effective decisions in 'carry_forward' (keep / improve / drop)")
@@ -164,6 +182,12 @@ def to_markdown(t: dict) -> str:
          f"**Arc:** {t.get('arc', '')}  ", f"**Through-line:** {t.get('through_line', '')}  ",
          f"**Signature device:** {t.get('signature', '')}  ", f"**Motifs:** {', '.join(t.get('motifs', []))}", "",
          "## Worlds", "", "| World | Place | Role in the story | Built as | New |", "|---|---|---|---|---|"]
+    ex = t.get("explanation") or {}
+    if ex.get("core_ideas"):
+        L = L[:-4] + ["## Explanation", ""] + [f"- **{i.get('idea', '')}:** {i.get('mechanism', '')} *Misconception:* {i.get('misconception', '')} "
+                                              f"*Considered:* {'; '.join(i.get('approaches', []))}. *Chosen:* {i.get('chosen', '')} ({i.get('why', '')})"
+                                              + (f" *Breaks:* {i['breaks']}" if i.get('breaks') else "") for i in ex["core_ideas"]] + \
+            ([f"- **Payoffs:** " + " · ".join(ex.get("payoffs", []))] if ex.get("payoffs") else []) + [""] + L[-4:]
     if t.get("carry_forward"):
         L = L[:-4] + [f"**Revision of:** {t.get('from', '')}", "", "| Carried forward | Status | Reason |", "|---|---|---|"] + \
             [f"| {d.get('decision', '')} | {d.get('status', '')} | {d.get('reason', '')} |" for d in t["carry_forward"]] + [""] + L[-4:]
