@@ -600,7 +600,7 @@
   {
    "id": "c05_20b",
    "chapter": 5,
-   "text": "When the telecom market collapsed, customers such as Winstar went bankrupt, and Lucent took about two and a half billion dollars of charges on that financing.",
+   "text": "When the telecom market collapsed, customers such as Winstar went bankrupt, and Lucent took about two point six billion dollars of charges on that financing.",
    "pause_after": 0.6
   },
   {
@@ -857,7 +857,7 @@
   {
    "id": "c07_11c",
    "chapter": 7,
-   "text": "Today, the AI build-out is leaning more and more on borrowing. And the European Central Bank estimates that big tech firms have also committed more than four trillion dollars to future payments, for things like data-centre capacity, that work like debt but, under American accounting rules, do not appear as liabilities.",
+   "text": "Today, the AI build-out is leaning more and more on borrowing. And the European Central Bank estimates that big tech firms also have more than four trillion dollars of future commitments that do not appear as liabilities under American accounting rules. Some are fixed payments, such as future leases and purchases. Others fall due only if certain conditions arise.",
    "pause_after": 0.6
   },
   {
@@ -1169,7 +1169,7 @@
   }
  ],
  "revision": {
-  "status": "locked — approved by the user 2026-12-03",
+  "status": "locked — approved 2026-12-03; post-lock source safeguards applied",
   "from": "script_final.json",
   "from_sha256": "afdde9193106ebd3dc28dd1bda6c44097cd2a280696a9b9d5881c682d0abea1d",
   "history": [
@@ -1181,6 +1181,10 @@
    "artifacts/script_revision_log.md",
    "artifacts/editorial_pass_log.md",
    "artifacts/script_lock_log.md"
-  ]
+  ],
+  "locked_v1": {
+   "file": "script_locked_v1.json",
+   "sha256": "4e8a8f65f662d34ba7951a4110bb9bca83803bf5b7084d815d21163dfc76ae66"
+  }
  }
 }

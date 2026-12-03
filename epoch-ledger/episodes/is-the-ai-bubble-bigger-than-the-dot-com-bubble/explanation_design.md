@@ -79,7 +79,7 @@ lines in chapter 3, then answered again for AI in chapters 7 and 8.
   14 deals, so neither does the film.
 - **Precedent (verified, Lucent annual report):** Lucent financed its own customers, sometimes as a condition of
   winning business. Financing commitments, **loans and third-party guarantees together** (the filing's table is shown
-  split into the two), reached $8.1B by Sept 2000, then came about $2.5B of charges on that financing ($1.8B in FY2001, $765M in FY2002) as customers
+  split into the two), reached $8.1B by Sept 2000, then came about $2.6B of charges on that financing ($1.8B in FY2001 + $765M in FY2002 ≈ $2.565B) as customers
   such as Winstar went bankrupt. This is the hand-off from AI back to the dot-com era. Shown with the filing as
   evidence.
 
@@ -146,9 +146,9 @@ lines in chapter 3, then answered again for AI in chapters 7 and 8.
   - Narration: bigger spending does not by itself mean a bigger bubble.
 - **Market value:** today's leaders earn large profits, and the IMF finds valuation pressure has eased.
 - **Debt:** dot-com was largely equity-financed (with telecom borrowing). Today borrowing is rising. The ECB's
-  > $4T are contractual commitments to pay for future data-centre and chip capacity that are debt-like but not
-  recognised as liabilities under US accounting; recognised lease liabilities are already on balance sheet and are not
-  part of this figure. No claim that AI is more debt-financed than the whole dot-com boom (no comparable data).
+  > $4T (Q2 2026) are commitments not recognised as liabilities under US accounting: fixed ones (future lease
+  payments and fixed contractual purchases) and contingent ones (backstops and obligations payable only if conditions
+  arise). Shown as two hatched blocks, never as debt. No claim that AI is more debt-financed than the whole dot-com boom (no comparable data).
 - **The gap:** it depends on profits not yet earned, illustrated by the original railway analogy.
 - **Verdict:** bigger as an investment boom; weaker evidence as a share-price bubble; different as a financial risk
   because it leans increasingly on borrowing, some of it hard to see, though the IMF expects banks to stay broadly resilient. Whether it is a bubble
