@@ -81,6 +81,9 @@ viewer watches the change happen.
 - A flow is tokens (coins, notes, packets, parcels) travelling a visible path from the giver to the receiver;
   the receiver's level changes as they arrive.
 - When a shot has a pause in the narration, let the last change finish and hold; do not fill pauses with motion.
+- Draw paths with `production/explain.py` (`draw`, `trace`, `arrow_grow`, `flow`, `ride`, `type_on`). With pathLength 1,
+  tween the `stroke-dashoffset` **attribute** (`attr`), never the CSS property: GSAP rounds CSS pixel values, so a
+  0–1 offset jumps in one frame (found in the Act 1 audit). Hide a round-capped path until its draw starts.
 - Never animate `clip-path` strings with GSAP here (they jump); tween width/height inside an overflow-hidden box or
   use stroke dash offsets. A second reveal of the same element must be a plain `tl.to` (`act1.mv`), never another
   `rev`, whose start-state `tl.set` would override the first reveal.

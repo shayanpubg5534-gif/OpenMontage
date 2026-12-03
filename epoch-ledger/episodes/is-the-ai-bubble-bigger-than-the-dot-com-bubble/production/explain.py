@@ -20,18 +20,20 @@ def js(o) -> str:
 def path(idd: str, d: str, col: str, w: float = 5, extra: str = "") -> str:
     """an SVG path ready for draw(): hidden until drawn"""
     return (f'<path id="{idd}" pathLength="1" d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" '
-            f'stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" {extra}/>')
+            f'stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0" {extra}/>')
 
 
 def draw(sel: str, at: float, a: float, dur: float, ease: str = "none", to: float = 0.0) -> str:
-    """draw a path() from nothing (set at the shot start) to `to` (0 = complete)"""
-    return (f"tl.set('{sel}', {{ strokeDashoffset: 1 }}, {a:.3f});"
-            f" tl.fromTo('{sel}', {{ strokeDashoffset: 1 }}, {{ strokeDashoffset: {to}, duration: {dur:.3f}, ease: '{ease}', immediateRender: false }}, {at:.3f});")
+    """draw a path() from nothing (set at the shot start) to `to` (0 = complete). Tweens the attribute, not the CSS
+    property: GSAP rounds CSS pixel values, which would make a pathLength-1 dash jump from 1 to 0 in one frame.
+    The path is hidden until its draw starts (a round line cap would otherwise show a dot at its start)."""
+    return (f"tl.set('{sel}', {{ attr: {{ 'stroke-dashoffset': 1 }}, opacity: 0 }}, {a:.3f}); tl.set('{sel}', {{ opacity: 1 }}, {at:.3f});"
+            f" tl.fromTo('{sel}', {{ attr: {{ 'stroke-dashoffset': 1 }} }}, {{ attr: {{ 'stroke-dashoffset': {to} }}, duration: {dur:.3f}, ease: '{ease}', immediateRender: false }}, {at:.3f});")
 
 
 def draw_more(sel: str, at: float, dur: float, to: float = 0.0, ease: str = "none") -> str:
     """continue drawing a partly drawn path"""
-    return f"tl.to('{sel}', {{ strokeDashoffset: {to}, duration: {dur:.3f}, ease: '{ease}' }}, {at:.3f});"
+    return f"tl.to('{sel}', {{ attr: {{ 'stroke-dashoffset': {to} }}, duration: {dur:.3f}, ease: '{ease}' }}, {at:.3f});"
 
 
 def arrow(idd: str, x0: float, y0: float, x1: float, y1: float, col: str, w: float = 8, head: float = 22) -> str:

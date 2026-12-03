@@ -296,8 +296,8 @@ def s03c(sid, a, b):
            rev(f"#{sid}-gar", {"opacity": 0}, {"opacity": 1}, t_ent - .25, a, .5),
            X.type_on(f"{sid}-w3", "www.yourstore.com", t_ent + .1, 1.1),
            X.draw(f"#{sid}-ul", W("recognised", 99.15) + .05, a, .6, "power1.inOut"),
-           rev(f"#{sid}-w1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, t_enor - .3, a, .8, "power1.inOut"),
-           rev(f"#{sid}-w2", {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, t_enor + .45, a, .25),
+           X.draw(f"#{sid}-w1", t_enor - .8, a, 1.15, "power1.inOut"),
+           X.draw(f"#{sid}-w2", t_enor + .3, a, .3),
            rev(f"#{sid}-w4", {"opacity": 0}, {"opacity": 1}, t_enor + .6, a, .4)]
     return html, "\n".join(js_)
 
@@ -434,9 +434,9 @@ def s04a(sid, a, b):
            # "instead of valuing businesses primarily on their profits": the old yardstick prints, then is marked
            print_(3, t_ins - .1, .8),
            X.sweep(f"#{sid}-hl3", t_pri - .1, a, .7),
-           X.draw(f"#{sid}-ring", t_pro - .15, a, .6, "power1.inOut"),
+           X.draw(f"#{sid}-ring", t_pro - .15, a, 1.0, "power1.inOut"),
            # "investors": struck out
-           X.draw(f"#{sid}-xl", t_inv - .1, a, .45, "power1.in"),
+           X.draw(f"#{sid}-xl", t_inv - .35, a, .7, "power1.inOut"),
            # "increasingly valued them on their potential": the new yardstick is written in by hand
            X.type_on(f"{sid}-h0", "Value per customer: $1,800", t_inc, .85),
            X.type_on(f"{sid}-h1", "× 1.2 million customers by 2001", t_val - .05, .95),
@@ -488,7 +488,7 @@ def s04b(sid, a, b):
            f"tl.set('#{sid} .us', {{ opacity: .12 }}, {a:.3f}); tl.to('#{sid} .us', {{ opacity: 1, duration: .15, stagger: {(b - t_usr - .6) / 40:.3f}, ease: 'none' }}, {t_usr:.3f});",
            rev(f"#{sid}-k2", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_shr - .3, a, .35),
            count(f"{sid}-shr", 8, 31, t_shr, b - t_shr - .4, "Math.round(v) + '%'", "power1.in"),
-           rev(f"#{sid}-pie", {"strokeDashoffset": 92}, {"strokeDashoffset": 69}, t_shr, a, b - t_shr - .4, "power1.in"),
+           X.draw(f"#{sid}-pie", t_shr, a, b - t_shr - .4, "power1.in", 69).replace("'stroke-dashoffset': 1 ", "'stroke-dashoffset': 92 "),
            # "important indicators of success": the three green figures glow
            f"tl.to('#{sid}-vis, #{sid}-usr, #{sid}-shr', {{ textShadow: '0 0 22px rgba(63,191,122,.9)', duration: .3, stagger: .12 }}, {t_suc - .3:.3f});",
            f"tl.set('#{sid}-vis, #{sid}-usr, #{sid}-shr', {{ textShadow: '0 0 0px rgba(63,191,122,0)' }}, {a:.3f});",
@@ -695,7 +695,8 @@ def s04f(sid, a, b):
            # "more orders meant bigger losses and yet a higher price": the loop, phrase by phrase, each with its bar
            rev(f"#{sid}-q0", {"opacity": 0, "x": -14}, {"opacity": 1, "x": 0}, t_more - .1, a, .35), *grow("ob", "o", 100_000, 1_000_000, 1, t_more - .1, fmt_o),
            rev(f"#{sid}-q1", {"opacity": 0, "x": -14}, {"opacity": 1, "x": 0}, t_big - .1, a, .35), *grow("lb", "l", 500, 5_000, 1, t_los - .3, fmt_l),
-           rev(f"#{sid}-q2", {"opacity": 0, "x": -14}, {"opacity": 1, "x": 0}, t_yet + .1, a, .35), *grow("vb", "v", 400, 2_000, 1, t_pri - .45, fmt_v, 1.0)]
+           rev(f"#{sid}-q2", {"opacity": 0, "x": -14}, {"opacity": 1, "x": 0}, t_yet + .1, a, .35), *grow("vb", "v", 400, 2_000, 1, t_pri - .45, fmt_v, 1.3),
+           rev(f"#{sid}-v", {"scale": 1}, {"scale": 1.15}, W("company.", 177.3) - .05, a, .35, "back.out(3)")]
     return html, "\n".join(js_)
 
 
@@ -857,7 +858,8 @@ def s05b(sid, a, b):
                   for m, n in ((1, "Jan 1999"), (4, "Apr"), (7, "Jul"), (10, "Oct")))
     BX = X1 + 40
     svg = (f'<svg class="full" viewBox="0 0 1920 1080"><g class="ax">{grid}{mon}</g>'
-           f'<line id="{sid}-ref" x1="{X0}" x2="{X1}" y1="{sy(v0):.0f}" y2="{sy(v0):.0f}" stroke="{MUTED}" stroke-width="3" stroke-dasharray="10 10"/>'
+           f'<path id="{sid}-ref" d="M{X0},{sy(v0):.0f} H{X1}" stroke="{MUTED}" stroke-width="3" stroke-dasharray="10 10" mask="url(#{sid}-rm)"/>'
+           f'<mask id="{sid}-rm" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">' + X.path(f"{sid}-rmp", f"M{X0},{sy(v0):.0f} H{X1}", "#fff", 12) + '</mask>'
            f'<path id="{sid}-ln" d="M{PTS[0][0]},{PTS[0][1]}" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linejoin="round"/>'
            f'<circle id="{sid}-s0" cx="{PTS[0][0]}" cy="{PTS[0][1]}" r="11" fill="{CREAM}"/>'
            f'<g id="{sid}-br" opacity="0"><line id="{sid}-bs" x1="{BX}" x2="{BX}" y1="{sy(v0):.0f}" y2="{sy(v0):.0f}" stroke="{GREEN}" stroke-width="6"/>'
@@ -886,7 +888,7 @@ def s05b(sid, a, b):
     js_ = [# "The NASDAQ composite": the chart builds, gridline by gridline, and the start point is set down
            f"tl.set('#{sid} .gl', {{ scaleX: 0, transformOrigin: '0% 50%' }}, {a:.3f}); tl.to('#{sid} .gl', {{ scaleX: 1, duration: .5, stagger: .08, ease: 'power2.out' }}, {t_nq - .2:.3f});",
            f"tl.set('#{sid} .gt', {{ opacity: 0 }}, {a:.3f}); tl.to('#{sid} .gt', {{ opacity: 1, duration: .3, stagger: .05 }}, {t_nq:.3f});",
-           rev(f"#{sid}-ref", {"opacity": 0}, {"opacity": 1}, t_nq + .5, a, .4),
+           X.draw(f"#{sid}-rmp", W("stocks,", 210.85) - .1, a, 1.1, "power1.inOut"),
            rev(f"#{sid}-s0", {"scale": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "transformOrigin": "50% 50%"}, t_nq + .5, a, .35, "back.out(3)"),
            rev(f"#{sid}-sl", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, t_nq + .7, a, .4),
            # "heavily influenced by technology stocks": the tag writes on; "technology" lights up
@@ -931,13 +933,15 @@ def s05c(sid, a, b):
     """beneath a rising share price: a company spending faster than it earns, kept alive by investors"""
     tk = (f'<div id="{sid}-sp" style="position:absolute;left:1420px;top:110px;width:400px;padding:14px 20px;background:#0c1420;border:2px solid #2a3a56;border-radius:10px">'
           f'<div style="font:700 22px Inter;color:{MUTED};letter-spacing:.1em">CLKW SHARE PRICE</div>'
-          f'<div id="{sid}-spv" style="font:800 56px Fraunces;color:{GREEN}">$41</div></div>')
+          f'<div style="display:flex;align-items:flex-end;gap:16px"><div id="{sid}-spv" style="font:800 56px Fraunces;color:{GREEN}">$41</div>'
+          f'<svg width="200" height="60" viewBox="0 0 200 60">' + X.path(f"{sid}-spk", "M0,54 L20,50 L38,52 L58,44 L76,46 L96,36 L116,38 L136,26 L156,24 L176,12 L198,4", GREEN, 4) + '</svg></div></div>')
     html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + tank(sid, f"{sid}-lv", full=False) + tk
             + f'<div id="{sid}-ttl" style="position:absolute;left:110px;top:110px" class="kick">BENEATH THE RISING PRICES</div>'
             + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration · a fictional company", 56, 30))
     t_ris, t_str = W("rising", 218), W("struggling", 221)
     t_ad, t_em, t_inf, t_rev, t_inv = W("advertising", 223.5), W("employees", 225), W("infrastructure", 226), W("revenue", 228), W("investors", 232.5)
-    js_ = [count(f"{sid}-spv", 41, 118, t_ris - .2, b - t_ris, "'$' + Math.round(v)", "power1.in"),
+    js_ = [count(f"{sid}-spv", 41, 118, t_ris - .2, b - t_ris, "'$' + Math.round(v)", "none"),
+           X.draw(f"#{sid}-spk", t_ris - .2, a, b - t_ris, "none"),
            rev(f"#{sid}-ttl", {"opacity": 0}, {"opacity": 1}, t_ris - .1, a, .4),
            rev(f"#{sid}-lv", {"scaleY": .6}, {"scaleY": .45}, t_str - .3, a, .6, "power1.inOut")]
     for i, t in enumerate((t_ad, t_em, t_inf)):
@@ -1003,7 +1007,7 @@ def s06a(sid, a, b):
            mv(f"#{sid}-halo", {"opacity": 0, "scale": .2}, t_dis, 1.2, "power2.in"),
            # "investors began to worry": a note arrives and their doubts are written on it
            rev(f"#{sid}-w0", {"opacity": 0, "y": 40, "rotation": -8}, {"opacity": 1, "y": 0, "rotation": -3}, t_inv - .2, a, .45, "back.out(1.6)"),
-           X.type_on(f"{sid}-wt0", "“Is it really worth 200 times sales?”", t_wor - .1, t_val + .3 - (t_wor - .1)),
+           X.type_on(f"{sid}-wt0", "“Is it really worth 200 times sales?”", t_inv + .35, t_val + .3 - (t_inv + .35)),
            rev(f"#{sid}-w1", {"opacity": 0, "y": 40, "rotation": 8}, {"opacity": 1, "y": 0, "rotation": 2}, t_pro - .55, a, .45, "back.out(1.6)"),
            X.type_on(f"{sid}-wt1", "“When will it ever make a profit?”", t_pro - .2, 1.3),
            # "stock prices started falling": the fall is traced from the peak, its value riding the tip
@@ -1144,7 +1148,7 @@ def s06e(sid, a, b):
               f'stroke-dasharray="1 1" stroke-dashoffset="1"/>'
               f'<path id="{sid}-cn" pathLength="1" d="M{110 + PW},{232 + PH / 2} C{X0 - 60},{232 + PH / 2} {X0 - 80},{sy(vp)} {X0 - 14},{sy(vp)}" fill="none" stroke="{MUTED}" stroke-width="3" '
               f'stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>')
-    svg = (f'<svg class="full" viewBox="0 0 1920 1080"><line id="{sid}-ax" x1="{X0}" x2="{X1}" y1="{Y0}" y2="{Y0}" stroke="#55607a" stroke-width="3"/>'
+    svg = (f'<svg class="full" viewBox="0 0 1920 1080">' + X.path(f"{sid}-ax", f"M{X0},{Y0} H{X1}", "#55607a", 3) + ''
            f'<line id="{sid}-pkl" x1="{X0}" x2="{X1}" y1="{sy(vp):.1f}" y2="{sy(vp):.1f}" stroke="{GOLD}" stroke-width="2" stroke-dasharray="8 8" opacity="0"/>'
            f'<path id="{sid}-ln" d="M{sx(0):.1f},{sy(S[0][1]):.1f}" fill="none" stroke="{CORAL}" stroke-width="5" stroke-linejoin="round"/>'
            f'<circle id="{sid}-mk" cx="{sx(0):.1f}" cy="{sy(S[0][1]):.1f}" r="12" fill="{CREAM}" opacity="0"/></svg>')
@@ -1169,8 +1173,8 @@ def s06e(sid, a, b):
           f" const keep = v / 100; nt.forEach((e, i) => {{ e.style.opacity = Math.max(.07, Math.min(1, keep - i)); }}); val.style.color = v < 5000 ? '{CORAL}' : '{GREEN}';")
     dur = t_22 + .1 - (t_inv - .1)
     js_ = [# "investing $10,000": the notes are dealt in as the sum counts up
-           f"tl.set('#{sid} .nt', {{ opacity: 0, y: -30 }}, {a:.3f}); tl.to('#{sid} .nt', {{ opacity: 1, y: 0, duration: .15, stagger: .012 }}, {t_10 - .3:.3f});",
-           count(f"{sid}-val", 0, 10000, t_10 - .3, 1.35, "'$' + Math.round(v).toLocaleString('en-US')", "none"),
+           f"tl.set('#{sid} .nt', {{ opacity: 0, y: -30 }}, {a:.3f}); tl.to('#{sid} .nt', {{ opacity: 1, y: 0, duration: .15, stagger: .016 }}, {W("Imagine", 278.9) + .05:.3f});",
+           count(f"{sid}-val", 0, 10000, W("Imagine", 278.9) + .05, 1.75, "'$' + Math.round(v).toLocaleString('en-US')", "none"),
            # "near the peak": the index's peak level is marked
            rev(f"#{sid}-pkl", {"opacity": 0}, {"opacity": 1}, t_pk - .3, a, .4),
            rev(f"#{sid}-mk", {"opacity": 0, "scale": .3, "transformOrigin": "50% 50%"}, {"opacity": 1, "scale": 1, "transformOrigin": "50% 50%"}, t_pk - .2, a, .35, "back.out(3)"),
@@ -1178,7 +1182,7 @@ def s06e(sid, a, b):
            # "in a portfolio that tracked the index": the notes are bound into a portfolio, connected to the index
            X.draw(f"#{sid}-pf", t_por - .2, a, .8, "power1.inOut"),
            rev(f"#{sid}-pfl", {"opacity": 0}, {"opacity": 1}, t_por + .2, a, .4),
-           X.draw(f"#{sid}-cn", t_tr - .1, a, .6, "power1.inOut"),
+           X.draw(f"#{sid}-cn", t_tr - .1, a, .6, "power1.inOut"), X.draw(f"#{sid}-ax", W("index.", 284.58) - .2, a, 1.0, "power1.inOut"),
            # "ignoring dividends and fees": both are named, then struck out
            rev(f"#{sid}-ch0", {"opacity": 0, "y": 12}, {"opacity": 1, "y": 0}, t_ig - .1, a, .35),
            rev(f"#{sid}-ch1", {"opacity": 0, "y": 12}, {"opacity": 1, "y": 0}, t_ig + .25, a, .35),
@@ -1206,7 +1210,8 @@ def s07a(sid, a, b):
     lft = (f'<div style="position:absolute;left:150px;top:220px"><div class="kick" style="color:{GREEN}">AMERICANS USING THE INTERNET</div>'
            f'<div style="font:600 24px Inter;color:{MUTED};margin-top:8px">out of every ten · World Bank (ITU)</div></div>'
            f'<div style="position:absolute;left:150px;top:720px"><span id="{sid}-yr" style="font:800 64px Fraunces;color:{CREAM}">2000</span>'
-           f'<span id="{sid}-pc" style="font:800 64px Fraunces;color:{GREEN};margin-left:30px">0%</span></div>')
+           f'<span id="{sid}-pc" style="font:800 64px Fraunces;color:{GREEN};margin-left:30px">0%</span></div>'
+           f'<div id="{sid}-dl" style="position:absolute;left:150px;top:806px;font:600 26px Inter;color:{MUTED};white-space:nowrap"></div>')
     X0, X1, Y0, Y1 = 1060, 1800, 720, 330
     S = [(t, v) for t, v in DAILY if date(2000, 1, 3) <= t <= date(2002, 12, 31)]
     o0, o1 = S[0][0].toordinal(), S[-1][0].toordinal()
@@ -1245,13 +1250,13 @@ def s07a(sid, a, b):
         f" const f = () => {{ F.forEach((e, i) => {{ e.style.width = (Math.max(0, Math.min(1, o.n - i)) * 96) + 'px'; }}); pc.textContent = Math.round(o.n * 10) + '%'; }};"
         f" tl.fromTo(o, {{ n: {n0} }}, {{ n: {n1}, duration: {dur:.3f}, ease: '{ease}', immediateRender: false, onUpdate: f }}, {t:.3f}); }})();")
     js_ = [f"tl.set('#{sid} .pf', {{ width: 0 }}, {a:.3f});",
-           X.write(f"#{sid}-kk", 520, t_yet - .1, a, .7),
+           X.write(f"#{sid}-kk", 520, t_cr, a, .8),
            # "after the crash": the index traced from January 2000, its value riding the tip, landing on "crash"
            rev(f"#{sid}-hd, #{sid}-iv", {"opacity": 0}, {"opacity": 1}, t_yet, a, .2),
            X.trace(f"{sid}-l1", P1, t_yet, t_cr - t_yet + .1, "power1.in", on()),
            # "the internet continued growing": the people, and an arrow that grows upward
-           rev(f"#{sid}-pp", {"opacity": .25}, {"opacity": 1}, t_int - .2, a, .5),
-           X.arrow_grow(f"{sid}-ga", 790, 640, 790, 380, t_gr - .9, a, 1.1, "power2.out"),
+           rev(f"#{sid}-pp", {"opacity": .25}, {"opacity": 1}, t_cr + .5, a, .9),
+           X.arrow_grow(f"{sid}-ga", 790, 640, 790, 380, t_int - .1, a, t_gr + .1 - (t_int - .1), "power1.inOut"),
            rev(f"#{sid}-gl", {"opacity": 0, "x": -10}, {"opacity": 1, "x": 0}, t_gr - .1, a, .4),
            # "in 2000, about four in ten": the people fill one by one to 4.3, with the counter
            mv(f"#{sid}-yr", {"color": GOLD}, t_in - .1, .3), mv(f"#{sid}-yr", {"color": CREAM}, t_in + .6, .4),
@@ -1261,12 +1266,13 @@ def s07a(sid, a, b):
            f"tl.set('#{sid}-pp .pf', {{ filter: 'brightness(1)' }}, {a:.3f});",
            # "by 2002, as the NASDAQ reached its lowest point": the year rolls, the index falls to its low while the
            # pictogram keeps filling, landing on "six"
-           count(f"{sid}-yr", 2000, 2002, t_by - .2, .7, "Math.round(v)", "power1.inOut"),
+           count(f"{sid}-yr", 2000, 2002, t_by - 1.2, 1.4, "Math.floor(v + .02)", "none"),
            X.trace(f"{sid}-l2", P2, t_by, t_low - t_by + .2, "none", on()),
            rev(f"#{sid}-lo, #{sid}-ll", {"opacity": 0, "scale": .6}, {"opacity": 1, "scale": 1}, t_low + .15, a, .4, "back.out(2)"),
            mv(f"#{sid}-hd, #{sid}-iv", {"opacity": 0}, t_low + .2, .3),
            X.trace(f"{sid}-l3", P3, t_low + .4, .8),
-           fill(W0, W2, t_by, t_six + .1 - t_by, "power1.inOut")]
+           fill(W0, W2, t_by, t_six + .3 - t_by, "power1.inOut"),
+           X.type_on(f"{sid}-dl", f"2000 → 2002: {WB00:.1f}% → {WB02:.1f}% of Americans online", t_six + .45, 1.1)]
     return html, "\n".join(js_)
 
 
