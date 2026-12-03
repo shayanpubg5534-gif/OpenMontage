@@ -62,6 +62,11 @@ def _cut(name):
     return getattr(O, name)
 
 
+def _a1(sid):
+    import act1
+    return act1.CUTS[sid]
+
+
 def _v(name):
     import opening_v3 as O
     return getattr(O, name)
@@ -125,88 +130,144 @@ S("s02h", _cut("N0"), "diagram", ED + " · the calendar; a 1990s screen", ["kine
   "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it", None,
   [("to", "the timeline at 2026", "x", ""), ("travel", "the counter runs back to 1995", "g", "K", -.1), ("time", "a 1990s dial-up dialog: Dialing…", "f", "", .25),
    ("new", "Connected at 28,800 bps · 1995: 9% online", "f", "K", -.1)], "follow the calendar back", pace="illustration")
-# ── q03 · the strand's reach (planned) ───────────────────────────────────────────────────────────────────────────
-S("q03a", "c02_01", "establishing", "w1", ["scene3d", "peeps", "map"], "the strand leaving the trench",
-  "In the 1990s the internet went from a specialist network to something ordinary people used",
-  [dict(who="Dale", wants="to close the splice case", does="seals the splice case and lowers it into the trench", feels="satisfaction")],
-  [("during", "dawn, 1999: Dale seals a splice case at the trench", "x", ""), ("specialized", "the camera rises off the trench along the strand", "k", ""),
-   ("ordinary", "a house along the route: a window lights with a home computer screen", "i", "K")])
-S("q03b", "c02_02", "map", "abstract: a map of the US (illustrative routes)", ["map", "diagram"], "routes drawing between towns",
-  "A business could reach customers anywhere without a shop; information travelled almost instantly", None,
-  [("for", "a US map: fibre routes draw town to town (illustrative)", "x", ""), ("customers", "parcel routes run from one warehouse to many doors", "g", "K"),
-   ("instantly", "a pulse of light crosses the map in a blink", "g", "K")], "the camera rises from one trench to the network it joins")
-S("q03c", "c02_04", "map", "abstract: a map of the US", ["map", "diagram"], "high-street shops dimming",
-  "Whole industries looked open to disruption", None, [("entire", "high-street shop icons sit along the old roads", "x", ""), ("disruption", "the shops dim as the online routes brighten", "g", "K")])
-S("q03d", "c02_05", "diagram", "abstract: the new businesses on the map", ["diagram", "motion.js"], "four new businesses lighting",
-  "Entrepreneurs saw the opportunity: online shopping, advertising, banking and communication", None,
-  [("entrepreneurs", "four new start-up windows open on the map", "x", "K"), ("shopping", "a basket lights", "g", ""), ("advertising", "a banner lights", "g", ""),
-   ("banking", "a bank card lights", "g", ""), ("communication", "an envelope lights", "g", ""), ("economies", "lines link them across the map", "g", "")])
-S("q03e", "c02_07", "diagram", "abstract: the new businesses on the map", ["diagram", "motion.js"], "brass money flowing in",
-  "Investors wanted in: money flowed into internet companies at a remarkable pace", None,
-  [("investors", "brass streams appear at the map's edge", "x", ""), ("money", "the brass streams pour into the start-up windows", "g", "K"), ("remarkable", "the flow speeds up", "g", "")])
-# ── q04 · the packing floor (planned) ────────────────────────────────────────────────────────────────────────────
-S("q04a", "c02_09", "diagram", "w3", ["diagram", "scene3d"], "two columns: profits and potential",
-  "Investors began valuing companies on potential, not profits", None,
-  [("but", "on the store's wall: two measuring columns, PROFITS and POTENTIAL", "x", ""), ("profits", "the profits column stays empty", "g", "K"), ("potential", "the potential column climbs in brass", "g", "K")],
-  "the board from the opening, now explained")
-S("q04b", "c02_11", "wide", "w3", ["scene3d", "peeps", "diagram"], "counters ticking up over a losing floor",
-  "Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first",
-  [dict(who="shift lead", wants="to hit the visitor target", does="ticks the visitor count on her clipboard and waves another bay into use", feels="drive")],
-  [("website", "screens on the floor: visitors, users, share tick up", "x", "K"), ("losing", "a coral loss counter turns beside them", "g", "K"),
-   ("later", "a 'profit: later' tag swings on the board", "p", ""), ("expansion", "a new bay lights up; the lead waves it into use", "c", "A")])
-S("q04c", "c02_14", "medium-close", "w3", ["scene3d", "peeps", "diegetic"], "one carton with two tags",
-  f"One order: a ${ORDER_SALE}-dollar sale that costs ${ORDER_COST} to deliver", [dict(who="packer", wants="to get the order out", does="tapes the carton shut and slaps on the label", feels="busy")],
-  [("imagine", "a carton on the bench; the packer tapes it shut", "x", "A"), ("20", "a green $20 sale tag", "p", "K"), ("costs", "a coral $25 delivery tag", "p", "K"),
-   ("deliver", "a $5 coin drops into the loss tray", "p", "K")], "close in on one order")
-S("q04d", "c02_15", "wide", "w3", ["scene3d", "peeps", "diegetic"], "the loss counter and valuation board climbing together",
-  "More orders meant bigger losses, and a higher price for the company",
-  [dict(who="packer", wants="to keep up with the line", does="slides carton after carton to the van, glancing up at the climbing board", feels="pride turning to doubt")],
-  [("under", "the floor wide: the line runs", "x", ""), ("survive", "the packer glances at the loss tray", "c", ""), ("expansion", "the conveyor speeds up", "p", "A"),
-   ("valuation", "the brass valuation board climbs", "f", "K"), ("losses", "the coral loss counter climbs with it", "f", "K"), ("higher", "both climb together", "f", "")])
-S("q04e", "c02_17", "medium", "w3", ["scene3d", "diagram"], "the road to 'profits'",
-  "The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference", None,
-  [("expectation", "a road from the dock to a green 'profits' sign far off", "x", "K"), ("reasonable", "some cartons carry a sound green seal", "g", "K"),
-   ("speculation", "others are brass foam", "g", "K"), ("rising", "the board climbs and blurs the two together", "g", "K")])
-# ── q05 · the statement on the table (planned) ───────────────────────────────────────────────────────────────────
-S("q05a", "c03_01", "medium", "w2", ["peeps", "2.5d"], "Dale opening the welcome statement",
-  "By 2000 the fever peaked: Dale put $10,000 into a tech fund",
-  [dict(who="Dale", wants="to share in the boom he is building", does="opens the fund's welcome letter at the kitchen table and smiles", feels="hope")],
-  [("by", "kitchen, 2000, morning: Dale with an envelope", "x", ""), ("fever", "he opens it: $10,000 invested", "c", "A")], "from the store's board to one family's stake")
-S("q05b", "c03_02", "chart", "w2", ["standalone-chart"], "the Nasdaq 1999 line climbing up the wall",
-  f"The Nasdaq Composite rose about 86% in 1999 (daily closes {F['nasdaq_1998'].fmt()} → {F['nasdaq_1999'].fmt()})", None,
-  [("the", "the statement's rule line extends onto the kitchen wall", "x", ""), ("nasdaq", "the real Nasdaq daily line climbs through 1999", "g", "K"),
-   ("86", "+85.6% in 1999 (daily closes)", "g", "K")], "the printed line becomes the real one")
-S("q05c", "c03_03", "wide", "w3", ["scene3d", "diagram"], "a cash tank kept full from outside",
-  "Underneath, many businesses spent more than they earned and survived only on new investment", None,
-  [("but", "the store's cash tank, with three taps open", "x", ""), ("advertising", "the advertising tap", "g", ""), ("employees", "payroll", "g", ""),
-   ("infrastructure", "servers: the tank drains", "g", "K"), ("investors", "a brass pipe from outside tops it up", "g", "K")])
-# ── q06 · the floor goes dark; the statement arrives (planned) ───────────────────────────────────────────────────
-S("q06a", "c03_06", "medium", "w3", ["scene3d", "peeps", "lightfx", "diegetic"], "the brass pipe slowing, its valve shutting, the bays going dark",
-  "Confidence went, prices fell; without new money companies could not pay their way, and shut",
-  [dict(who="shift lead", wants="good news", does="watches the board fall, lowers her clipboard and looks to the tank as its valve shuts", feels="dread"),
-   dict(who="packer", wants="to keep his job", does="carries a box of his things past the stopped line toward the door", feels="loss")],
-  [("then", "the floor; the brass pipe into the cash tank slows", "x", ""), ("disappear", "the pipe sputters", "p", "K"), ("falling", "the board's line falls", "f", "K"),
-   ("existential", "the camera pushes in to the tank's brass valve as it shuts", "p", "K"), ("capital", "the tank level drops to the floor", "p", "K"),
-   ("companies", "pulling back, bay lights go off one by one", "f", "K"), ("employees", "the packer carries his things past the stopped line", "c", "A")])
-S("q06d", "c03_12", "chart", "w2", ["standalone-chart", "peeps", "diegetic"], "the Nasdaq line falling down the wall to the statement",
-  f"Peak to low the Nasdaq lost about 78% (daily closes {F['nasdaq_peak'].fmt()}, 10 Mar 2000 → {F['nasdaq_low'].fmt()}, 9 Oct 2002): $10,000 at the peak became about ${STAKE_LEFT:,} (index level only)",
-  [dict(who="Dale", wants="to be wrong about the number", does="sets the statement down and rubs his face", feels="loss")],
-  [("between", "on the kitchen wall: the line at its peak", "x", "K"), ("bottom", "the line falls to the low", "g", "K"), ("78", "−77.9%", "g", "K"),
-   ("imagine", "the line runs down the wall onto the statement on the table: $10,000", "k", ""), ("ignoring", "the figure counts down", "g", "K"),
-   ("2200", f"${STAKE_LEFT:,}; Dale sets it down and rubs his face", "c", "A")])
-# ── q07 · two real lines, one window (planned) ───────────────────────────────────────────────────────────────────
-S("q07a", "c03_15", "chart", "w2", ["standalone-chart", "2.5d"], "houses lighting along the street",
-  f"The internet kept growing: US users rose from {F['net_2000'].fmt()} (2000) to {F['net_2002'].fmt()} (2002)", None,
-  [("yet", "the kitchen window at night", "x", ""), ("growing", "houses on the street light up", "g", "K"), ("four", f"a green line: {F['net_2000'].fmt()}, 2000", "g", "K"),
-   ("six", f"… {F['net_2002'].fmt()}, 2002, beside the falling Nasdaq on its own axis", "g", "K")])
-S("q07b", "c03_17", "wide", "w2", ["2.5d", "peeps"], "a delivery van and a billboard on the street",
-  "Online shopping and advertising kept growing into real businesses", [dict(who="Ines (17)", wants="her parcel", does="takes a delivery at the door", feels="ordinary")],
-  [("online", "a delivery van stops at a lit house; Ines takes the parcel", "c", "A"), ("advertising", "a lit billboard", "p", "K"), ("successful", "the street's windows all lit", "g", "")])
-S("q07c", "c03_18", "diagram", "abstract: the two lines", ["diagram"], "the green line staying, the brass outline popping",
-  "The internet was real; the financial expectations were the illusion", None,
-  [("the", "the two lines side by side", "x", ""), ("illusion", "the green line holds", "g", "K"), ("unrealistic", "the brass outline swells above it", "g", "K"),
-   ("were", "the brass outline bursts; the green line is untouched", "g", ""), ("distinction", "a divider drawn between them: real / expected", "g", "K"),
-   ("artificial", "dissolve toward 2026", "k", "")])
+# ── q03 · the internet reaches homes and businesses (built: act1.py, editorial direction) ─────────────────────────
+S("s03a", _a1("s03a"), "medium", ED + " · an illustrative computer", ["diegetic", "kinetic-type"], "the screen: a lab terminal becomes a home desktop",
+  "In the early 1990s the internet was a specialists' network; by the mid-1990s ordinary people used it at home", None,
+  [("during", "a beige computer in a cold lab: a green terminal types research-network commands (RECREATION)", "x", ""),
+   ("specialized", "the terminal fades behind a map of linked labs and universities: a network for specialists", "g", "K", -.15),
+   ("ordinary", "the screen wipes to a home desktop and browser; the room warms into a living room", "f", "K", -.2)],
+  "from 2026 back to the 1990s through a 1990s screen", pace="illustration")
+S("s03b", _a1("s03b"), "diagram", ED + " · a fictional web shop; an illustrative globe", ["diegetic", "map"], "the web shop and the turning globe",
+  "A business could reach customers around the world without a single shop, and information crossed the world almost at once", None,
+  [("for", "a fictional 1990s web shop beside a turning globe", "x", ""), ("customers", "order arcs fly to the shop from cities around the world; its order count climbs", "g", "K", -.1),
+   ("store", "a struck-through shopfront: no shop on any street", "f", "K", -.3), ("information", "pulses race out to every city in a blink", "g", "K", .1)],
+  "from one home computer to everyone it could now reach", pace="illustration")
+S("s03c", _a1("s03c"), "diagram", ED + " · fictional shops; a fictional plan", ["diagram"], "the high street, then the whiteboard plan",
+  "Whole industries looked open to disruption, and entrepreneurs saw an enormous opportunity", None,
+  [("entire", "a high street: books, travel agent, records, bank, classifieds", "x", ""), ("industries", "the shops rise into place one by one", "g", "", -.2),
+   ("vulnerable", "a browser window sweeps along the street; each shop it passes tilts and greys", "g", "K", -.35),
+   ("entrepreneurs", "a garage desk: www.yourstore.com is written on a whiteboard", "p", "K", -.25),
+   ("enormous", "a growth arrow draws itself up the board: sell to everyone, everywhere", "g", "K", -.3)],
+  "from the businesses at risk to the people who saw the gap", pace="illustration")
+S("s03d", _a1("s03d"), "diagram", ED + " · four fictional 1990s sites", ["diegetic"], "four screens, each doing its job",
+  "Online shopping, advertising, banking and communication promised to change how economies worked", None,
+  [("online", "four 1990s browser windows open one by one (RECREATION)", "x", ""), ("shopping", "a shop page: Add to cart, Cart: 1 item", "f", "K", -.35),
+   ("advertising", "a news page: the banner ad rotates, ad views count up", "f", "K", -.35), ("banking", "a bank page: $200 moves from checking to savings, Done", "f", "K", -.35),
+   ("communication", "a mail window: the envelope flies off, delivered in seconds", "f", "K", -.35), ("economies", "the four windows settle together", "f", "", -.2)],
+  "the opportunity, shown as four working screens", pace="illustration")
+S("s03e", _a1("s03e"), "diagram", ED + " · five fictional .com companies", ["diagram"], "coins pouring into five towers",
+  "Investors wanted in: money poured into internet companies faster and faster", None,
+  [("investors", "investors on the left; five .com companies' cash towers begin to fill", "x", ""), ("wanted", "the towers fill a little", "g", "", .25),
+   ("money", "coins stream from the investors into the towers; the towers rise", "g", "K", -.2),
+   ("remarkable", "the coin stream speeds up to a flood", "g", "K", -.35)], "from what the companies did to who paid for them", pace="illustration")
+# ── q04 · a business that loses money per order (built: act1.py) ─────────────────────────────────────────────────
+S("s04a", _a1("s04a"), "insert", ED + " · a fictional analyst's report", ["diegetic"], "the report, re-marked",
+  "Investors stopped valuing companies on profits and started valuing them on potential", None,
+  [("but", "a 1999 equity research report on a fictional grocer lands on the desk (RECREATION)", "x", ""), ("unusual", "its figures: a $58 million loss", "p", "H"),
+   ("profits", "the line price ÷ earnings, 'not meaningful (no earnings)', is highlighted", "p", "K", -.2),
+   ("investors", "a red pen strikes the earnings method out", "p", "A"),
+   ("potential", "handwritten in blue: value per customer × customers = $2.2 billion; the new yardstick", "p", "K", -.35)],
+  "a new measuring stick, written over the old one", pace="illustration",
+  insert="the change of method is clearest as a real-looking document being re-marked")
+S("s04b", _a1("s04b"), "diagram", ED + " · a fictional investor dashboard", ["diegetic"], "three green tiles and a red one",
+  "Visitors, users and market share became the measures of success, even while the company lost money", None,
+  [("website", "a fictional company's investor dashboard, 1999", "x", ""), ("website", "a dashboard tile: visitors per month climbs", "f", "K", -.2), ("user", "a second tile: registered users climbs", "f", "K", -.3),
+   ("market", "a third tile: market share climbs", "f", "K", -.3), ("losing", "a red tile: net income sinks to −$58M", "f", "K", -.35)],
+  "the measures investors watched, side by side with the one they ignored", pace="illustration")
+S("s04c", _a1("s04c"), "diagram", ED + " · a fictional plan board", ["diagram"], "the PROFIT note moving right",
+  "Profit could come later; expansion came first", None,
+  [("many", "a plan board with years 1999 → 2003 and a green PROFIT note in 2000", "x", ""), ("profitability", "the PROFIT note is peeled off and moved to 2001", "p", "K", -.2),
+   ("later", "moved again, to 2002", "p", "K", -.15), ("expansion", "yellow EXPAND notes pop up across the board; PROFIT is pushed off the edge", "p", "K", -.35)],
+  "the plan board makes 'later' a physical move", pace="illustration")
+S("s04d", _a1("s04d"), "diagram", ED + " · one order, followed", ["diagram"], "the carton passing three costs",
+  f"One order: a ${ORDER_SALE} sale that costs ${ORDER_COST} to deliver, so each order loses $5", None,
+  [("imagine", "an empty track and a ledger: EACH ORDER", "x", ""), ("order", "a carton appears on the track", "p", "K", -.3),
+   ("$20", "the customer pays +$20", "f", "K", -.1),
+   ("$25", "the carton travels past the goods (−$15), the warehouse (−$4) and delivery (−$6); the ledger counts to $25", "p", "K", -.35),
+   ("deliver", "per order: −$5, in red; the carton leaves", "f", "K")], "close in on one order", pace="illustration")
+S("s04e", _a1("s04e"), "diagram", ED + " · fictional figures", ["diagram"], "the coin pile shrinking",
+  "Normally investors would ask whether a business losing money on every order could survive", None,
+  [("under", "orders tick up; the cash pile loses a coin with each batch", "x", ""), ("question", "a note: 'When does the money run out?'", "p", "K", -.3),
+   ("survive", "the cash figure turns red as it nears zero", "f", "K", -.35)], "from one order to thousands of them", pace="illustration")
+S("s04f", _a1("s04f"), "diagram", ED + " · fictional figures", ["standalone-chart"], "three bars growing together",
+  "During the boom, growth attracted investment: more orders meant bigger losses and yet a higher price", None,
+  [("but", "three empty bars: orders, losses, valuation", "x", ""), ("expansion", "10,000 orders, −$50K, $50M", "g", "K", -.3),
+   ("investment", "+ new money from investors", "f", "K", -.2), ("valuation", "100,000 orders, −$500K, $400M", "g", "K", -.3),
+   ("more", "more orders → bigger losses → a higher price", "f", "K", -.1), ("higher", "1,000,000 orders, −$5M, $2.0B", "g", "K", -.35)],
+  "the mechanism behind the boom, in three linked bars", pace="mechanism")
+S("s04g", _a1("s04g"), "chart", ED + " · two hypothetical companies", ["standalone-chart"], "cost per order splitting into two futures",
+  "The bet was that size would cut costs below the price: sometimes reasonable, sometimes only speculation", None,
+  [("the", "a chart: cost per order at $25 against a $20 price", "x", ""), ("expectation", "a dashed gold path: the expectation that costs fall with scale", "g", "K", .25),
+   ("follow", "the zone below $20 lights: profit on each order", "g", "K", -.3), ("reasonable", "a green line follows the expectation down through $20", "g", "K", -.25),
+   ("speculation", "a red line stays at $25: it never did", "g", "K", -.35)], "the expectation drawn as a path, then tested", pace="mechanism")
+S("s04h", _a1("s04h"), "chart", ED + " · two hypothetical companies", ["standalone-chart"], "two price lines becoming one",
+  "As prices kept rising, the sound companies and the speculative ones became hard to tell apart", None,
+  [("and", "two share prices draw: the company whose costs fell, the one whose costs never did", "x", ""),
+   ("distinguishing", "their labels blur away as the lines converge", "g", "K", -.1), ("difficult", "one gold line: which is which?", "g", "K", -.35)],
+  "the two futures from the last shot, now as share prices", pace="illustration")
+# ── q05 · fever pitch (built: act1.py) ───────────────────────────────────────────────────────────────────────────
+S("s05a", _a1("s05a"), "diagram", ED + " · a calendar; fictional tickers", ["kinetic-type", "diagram"], "the calendar page and the gauge",
+  "By the start of 2000, enthusiasm for internet companies was at fever pitch", None,
+  [("by", "31 December 1999 on a calendar; a ticker tape of green .com prices runs", "x", ""), ("2000", "the page flips to 1 January 2000", "p", "K", -.25),
+   ("enthusiasm", "an enthusiasm gauge climbs; the tape speeds up", "g", "K", -.1), ("fever", "the gauge hits FEVER PITCH", "g", "K", -.25)],
+  "the calendar carries us to 2000", pace="transition")
+S("s05b", _a1("s05b"), "chart", ED + " · Nasdaq data", ["standalone-chart"], "the 1999 line and the +85.6% counter",
+  f"The Nasdaq Composite, heavy in technology stocks, rose 85.6% in 1999 (daily closes {F['nasdaq_1998'].fmt()} → {F['nasdaq_1999'].fmt()})", None,
+  [("the", "a chart: 2,192.69 on 31 Dec 1998", "x", ""), ("technology", "a tag: an index heavily weighted toward technology stocks", "f", "K", -.2),
+   ("climbed", "the real daily line draws through 1999 as a counter runs up", "g", "K", -.3),
+   ("86%", "a gain bracket marks the climb: +85.6%", "g", "K", -.1), ("alone", "4,069.31 on 31 Dec 1999", "g", "K", -.1)],
+  "from the gauge to the real number behind it", pace="illustration")
+S("s05c", _a1("s05c"), "diagram", ED + " · a fictional company", ["diagram"], "the cash tank",
+  "Beneath the rising prices, many companies spent more than they earned and lived on investors' money", None,
+  [("but", "a fictional company's cash tank; its share price ticks up in the corner", "x", ""), ("rising", "BENEATH THE RISING PRICES: the share price keeps climbing", "f", "K", -.2),
+   ("struggling", "the tank level is low and falling", "g", "K", -.3), ("advertising", "the advertising pipe opens; cash flows out", "g", "K", -.2),
+   ("employees", "the payroll pipe opens", "g", "K", -.2), ("infrastructure", "the infrastructure pipe opens; the tank drains", "g", "K", -.2),
+   ("revenue", "revenue arrives as a thin trickle", "g", "K", -.2), ("investors", "the investor valve opens; a gold stream refills the tank", "g", "K", -.3)],
+  "under the share price, the mechanism that kept it alive", pace="mechanism")
+# ── q06 · the crash (built: act1.py) ─────────────────────────────────────────────────────────────────────────────
+S("s06a", _a1("s06a"), "chart", ED + " · Nasdaq data", ["standalone-chart"], "the line to the peak, then the turn",
+  f"Confidence went; investors worried about valuations and profits; prices fell from the 10 March 2000 peak ({F['nasdaq_peak'].fmt()})", None,
+  [("then", "the Nasdaq daily line climbs from November 1999", "x", ""), ("confidence", "the line reaches its peak: 5,048.62, 10 March 2000", "g", "K", .25),
+   ("valuations", "a note: 'Is it really worth 200 times sales?'", "p", "K", -.3), ("profitability", "a note: 'When will it ever make a profit?'", "p", "K", -.3),
+   ("falling", "the line turns down in red from the peak", "g", "K", -.35)], "from the money going in to confidence going out", pace="illustration")
+S("s06b", _a1("s06b"), "diagram", ED + " · a fictional company", ["diagram"], "the tank running dry",
+  "Without fresh capital, companies that lived on investors' money could not keep running", None,
+  [("for", "the cash tank again, full, with the investor stream still running", "x", ""), ("declining", "the investor valve closes; the gold stream stops", "g", "K"),
+   ("existential", "months of cash left counts down, turning red", "f", "K", -.2),    ("operations", "the outflows stop: OUT OF CASH", "g", "K", -.35)], "the same tank, with its lifeline cut", pace="mechanism")
+S("s06c", _a1("s06c"), "diagram", ED + " · illustrative office, staff and account", ["diagram"], "three panels",
+  "Companies shut, employees lost their jobs, investors' savings vanished", None,
+  [("companies", "an office building, every window lit", "x", ""), ("shutting", "its lights go out window by window; CLOSED", "g", "K", -.3),
+   ("employees", "staff walk out carrying boxes", "g", "K", -.2), ("savings", "a brokerage statement counts down from $48,200 and blurs away: savings gone", "f", "K", -.3)], "the consequences of the empty tank", pace="illustration")
+S("s06d", _a1("s06d"), "chart", ED + " · Nasdaq data", ["standalone-chart"], "the drawdown filling down",
+  f"From the March 2000 peak to the 2002 bottom the Nasdaq lost about 78% (daily closes {F['nasdaq_peak'].fmt()} → {F['nasdaq_low'].fmt()})", None,
+  [("between", "a chart: 0% at the 10 March 2000 peak", "x", ""), ("peak", "the gap below the peak fills in day by day as a date ticker runs", "g", "K", .25),
+   ("bottom", "the low: 9 Oct 2002, 1,114.11", "g", "K", .2), ("78%", "−77.9%", "g", "K", -.1)], "the fall, measured from the top", pace="illustration")
+S("s06e", _a1("s06e"), "diagram", ED + " · Nasdaq data; illustrative notes", ["diagram", "standalone-chart"], "100 notes and the index path",
+  f"$10,000 invested at the peak in an index tracker would have fallen to about ${STAKE_LEFT:,} (index level only, no dividends or fees)", None,
+  [("imagine", "IMAGINE: $10,000 near the peak", "x", ""), ("$10,000", "100 $100 notes deal onto the table", "p", "K", -.3),
+   ("tracked", "the index's real path from the peak to the low draws beside them", "g", "K", -.2),
+   ("ignoring", "Illustration: index level only, no dividends or fees", "f", "K", -.1),
+   ("fallen", "a marker runs down the path; notes fade as the value drops", "g", "K", -.35), ("$2,200", "about $2,200 left", "f", "K", .25)],
+  "from the index to one person's money", pace="illustration")
+# ── q07 · the internet kept growing (built: act1.py) ─────────────────────────────────────────────────────────────
+S("s07a", _a1("s07a"), "chart", ED + " · World Bank and Nasdaq data", ["standalone-chart"], "ten people and the falling index",
+  f"After the crash the internet kept growing: US use went from {F['net_2000'].fmt()} (2000) to {F['net_2002'].fmt()} (2002) while the Nasdaq hit its low", None,
+  [("yet", "AFTER THE CRASH: ten outline figures beside a Nasdaq chart", "x", ""), ("crash", "the index line falls through 2000–01", "g", "K", -.35),
+   ("growing", "the ten figures brighten", "g", "K", -.35), ("four", "4.3 of 10 figures fill green: 43%, 2000", "g", "K", -.3),
+   ("2002", "the year turns to 2002; the index keeps falling", "g", "K"), ("lowest", "its lowest close: 1,114.11, 9 Oct 2002", "g", "K", .1),
+   ("six", "5.9 of 10 figures fill: 59%, 2002", "g", "K", -.3)], "the two lines from the opening, now side by side", pace="illustration")
+S("s07b", _a1("s07b"), "chart", ED + " · Census data", ["standalone-chart"], "five rising bars and the crash band",
+  "Online shopping kept growing: US retail e-commerce sales rose from $27.2 billion (2000) to $70.3 billion (2004)", None,
+  [("online", "bars rise year by year: US retail e-commerce sales", "x", ""), ("kept", "2002, 2003…", "g", "", .1), ("growing", "2004: $70.3B", "g", "K", .1),
+   ("successful", "×2.6 in four years", "f", "K", -.2), ("speculation", "the years the Nasdaq fell 78% are shaded: sales grew straight through them", "g", "K", -.35)],
+  "from people online to what they bought", pace="illustration")
+S("s07c", _a1("s07c"), "chart", ED + " · World Bank and Nasdaq data", ["standalone-chart", "diagram"], "the two panels; the bubble popping",
+  "The internet was real; the unrealistic financial expectations were the illusion, and that distinction is the lens for AI", None,
+  [("the", "THE TECHNOLOGY: US internet use draws 1995 → 2003", "x", ""), ("illusion", "real, and still growing: the line strengthens", "g", "K", -.1),
+   ("unrealistic", "THE EXPECTATIONS: the Nasdaq's rise and fall draws", "g", "K", .25), ("expectations", "a gold bubble outline swells around the peak", "g", "K"),
+   ("were", "the bubble bursts; the index line dims", "g", "K", -.05), ("distinction", "a divider draws between the two panels", "g", "K", -.2),
+   ("artificial", "AI today: the technology and the expectations must be judged separately", "f", "K", -.3)],
+  "the lesson, set up as the question for AI", pace="illustration")
 # ── q08 · one request, followed down (planned) ───────────────────────────────────────────────────────────────────
 S("q08a", "c04_01", "medium", "w2", ["peeps", "2.5d"], "Dale, 71, asking his phone",
   "AI became something ordinary people could use: ask a machine to write, code or draw",
@@ -510,7 +571,7 @@ def build():
                      "transition_in": {"motive": motive or "continuity: the same world, the camera moves to the next thing the narration names"},
                      **({"acting": acting} if acting else {}), **({"insert_reason": insert} if insert else {}),
                      "camera": cam, "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-                     "components": tech, "status": "built" if q["id"] in ("q01", "q02", "q11") else "planned",
+                     "components": tech, "status": "built" if q["id"] in ("q01", "q02", "q03", "q04", "q05", "q06", "q07", "q11") else "planned",
                      **({"hold_reason": "a mechanism or chart that develops step by step on its words within one composition"} if b - a > 6 else {})})
     # every clause the narrator speaks is shown: an authored event, or an explicit hold of the composition on screen
     from importlib import util

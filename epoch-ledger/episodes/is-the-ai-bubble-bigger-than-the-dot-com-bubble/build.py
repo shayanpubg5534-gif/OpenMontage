@@ -8,7 +8,7 @@
 The opening (q01–q02) is one top-level clip per shot (production/opening_v3.py, the mixed-media editorial direction
 approved 2026-12-03), so render.py caches and renders it shot by shot and an isolated chunk loads only its own 3D scene.
 Other sequences are one clip each. Every time comes from the locked narration (production/common.py).
-Sequences produced so far: q01, q02 (the opening, H1) and q11 (circular financing lead, H3). Original implementation.
+Sequences produced so far: q01, q02 (the opening, H1), q03–q07 (Act 1, production/act1.py) and q11 (circular financing lead, H3). Original implementation.
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ from kit.treatment import require  # noqa: E402
 from preflight import require as preflight  # noqa: E402
 import common as C  # noqa: E402
 import opening_v3  # noqa: E402
+import act1  # noqa: E402
 import financing  # noqa: E402
 
 require(HERE)   # STANDARD §3A: no animation before the treatment checks and the hero storyboard is approved
@@ -71,6 +72,8 @@ def scenes() -> list[Scene]:
     out = []
     for sid, a, b, html, js in opening_v3.build():
         out.append(Scene(sid, round(a, 3), round(b - a, 3), html, js="{\n" + js + "\n}"))
+    for sid, a, b, html, js in act1.build():
+        out.append(Scene(sid, round(a, 3), round(b - a, 3), html, js="{\n" + js + "\n}"))
     sid, a, b, board, over, js = financing.build()
     out.append(Scene(sid, a, round(b - a, 3), f'<div class="shot" id="{sid}" style="opacity:0">{board}{over}</div>', js="{\n" + js + "\n}"))
     return out
@@ -82,7 +85,7 @@ def main() -> None:
     sc = scenes()
     resolution = os.environ.get("EPOCH_RESOLUTION", "1440p")
     page = assemble(title="Is the AI Bubble Bigger Than the Dot-Com Bubble?", duration=round(C.D, 3), scenes=sc,
-                    caption_pages=C.PAGES, extra_css=C.CSS + opening_v3.CSS, resolution=resolution, vignette=True,
+                    caption_pages=C.PAGES, extra_css=C.CSS + opening_v3.CSS + act1.CSS, resolution=resolution, vignette=True,
                     head_scripts=["vendor/scene3d.js", "vendor/depth.js", "vendor/peeps.js"], ready_gate=["peeps"] + sorted(set(opening_v3.GATES.values())), ready_timeout=180,
                     shared_js="const TEX = 'plates/tex/';\n" + C.SHARED_JS)
     # people (Open Peeps, kit/peeps.js): one tween poses everyone; the render waits until every layer is rasterised

@@ -138,7 +138,7 @@
   {
    "id": "s02h",
    "t0": 66.213,
-   "t1": 73.632,
+   "t1": 73.732,
    "pace": "illustration",
    "medium": "kinetic-type",
    "introduces": [
@@ -147,52 +147,51 @@
    "purpose": "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it"
   },
   {
-   "id": "q03a",
-   "t0": 73.632,
+   "id": "s03a",
+   "t0": 73.732,
    "t1": 83.165,
    "pace": "illustration",
-   "medium": "scene3d",
+   "medium": "diegetic",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "In the 1990s the internet went from a specialist network to something ordinary people used"
+   "purpose": "In the early 1990s the internet was a specialists' network; by the mid-1990s ordinary people used it at home"
   },
   {
-   "id": "q03b",
+   "id": "s03b",
    "t0": 83.165,
    "t1": 93.204,
    "pace": "illustration",
-   "medium": "map",
+   "medium": "diegetic",
    "introduces": [
     "information"
    ],
-   "purpose": "A business could reach customers anywhere without a shop; information travelled almost instantly"
+   "purpose": "A business could reach customers around the world without a single shop, and information crossed the world almost at once"
   },
   {
-   "id": "q03c",
+   "id": "s03c",
    "t0": 93.204,
-   "t1": 97.98,
-   "pace": "illustration",
-   "medium": "map",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "Whole industries looked open to disruption"
-  },
-  {
-   "id": "q03d",
-   "t0": 97.98,
-   "t1": 112.335,
+   "t1": 102.492,
    "pace": "illustration",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Entrepreneurs saw the opportunity: online shopping, advertising, banking and communication"
+   "purpose": "Whole industries looked open to disruption, and entrepreneurs saw an enormous opportunity"
   },
   {
-   "id": "q03e",
+   "id": "s03d",
+   "t0": 102.492,
+   "t1": 112.335,
+   "pace": "illustration",
+   "medium": "diegetic",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Online shopping, advertising, banking and communication promised to change how economies worked"
+  },
+  {
+   "id": "s03e",
    "t0": 112.335,
    "t1": 120.819,
    "pace": "illustration",
@@ -200,160 +199,222 @@
    "introduces": [
     "information"
    ],
-   "purpose": "Investors wanted in: money flowed into internet companies at a remarkable pace"
+   "purpose": "Investors wanted in: money poured into internet companies faster and faster"
   },
   {
-   "id": "q04a",
+   "id": "s04a",
    "t0": 120.819,
    "t1": 131.413,
-   "pace": "mechanism",
+   "pace": "illustration",
+   "medium": "diegetic",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Investors stopped valuing companies on profits and started valuing them on potential"
+  },
+  {
+   "id": "s04b",
+   "t0": 131.413,
+   "t1": 140.386,
+   "pace": "illustration",
+   "medium": "diegetic",
+   "introduces": [
+    "information",
+    "consequence"
+   ],
+   "purpose": "Visitors, users and market share became the measures of success, even while the company lost money"
+  },
+  {
+   "id": "s04c",
+   "t0": 140.386,
+   "t1": 148.33,
+   "pace": "illustration",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Investors began valuing companies on potential, not profits"
+   "purpose": "Profit could come later; expansion came first"
   },
   {
-   "id": "q04b",
-   "t0": 131.413,
-   "t1": 148.33,
-   "pace": "mechanism",
-   "medium": "scene3d",
-   "introduces": [
-    "action",
-    "information"
-   ],
-   "purpose": "Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first"
-  },
-  {
-   "id": "q04c",
+   "id": "s04d",
    "t0": 148.33,
    "t1": 158.024,
-   "pace": "mechanism",
-   "medium": "scene3d",
-   "introduces": [
-    "action",
-    "information"
-   ],
-   "purpose": "One order: a $20-dollar sale that costs $25 to deliver"
-  },
-  {
-   "id": "q04d",
-   "t0": 158.024,
-   "t1": 178.081,
-   "pace": "mechanism",
-   "medium": "scene3d",
-   "introduces": [
-    "action",
-    "information",
-    "consequence"
-   ],
-   "purpose": "More orders meant bigger losses, and a higher price for the company"
-  },
-  {
-   "id": "q04e",
-   "t0": 178.081,
-   "t1": 200.579,
-   "pace": "mechanism",
-   "medium": "scene3d",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference"
-  },
-  {
-   "id": "q05a",
-   "t0": 200.579,
-   "t1": 207.16,
-   "pace": "diagram",
-   "medium": "peeps",
-   "introduces": [
-    "action",
-    "information"
-   ],
-   "purpose": "By 2000 the fever peaked: Dale put $10,000 into a tech fund"
-  },
-  {
-   "id": "q05b",
-   "t0": 207.16,
-   "t1": 217.339,
-   "pace": "diagram",
-   "medium": "standalone-chart",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "The Nasdaq Composite rose about 86% in 1999 (daily closes 2,192.69 → 4,069.31)"
-  },
-  {
-   "id": "q05c",
-   "t0": 217.339,
-   "t1": 235.893,
-   "pace": "diagram",
-   "medium": "scene3d",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "Underneath, many businesses spent more than they earned and survived only on new investment"
-  },
-  {
-   "id": "q06a",
-   "t0": 235.893,
-   "t1": 268.018,
-   "pace": "emotional",
-   "medium": "scene3d",
-   "introduces": [
-    "action",
-    "information",
-    "consequence"
-   ],
-   "purpose": "Confidence went, prices fell; without new money companies could not pay their way, and shut"
-  },
-  {
-   "id": "q06d",
-   "t0": 268.018,
-   "t1": 292.349,
-   "pace": "emotional",
-   "medium": "standalone-chart",
-   "introduces": [
-    "action",
-    "information",
-    "consequence"
-   ],
-   "purpose": "Peak to low the Nasdaq lost about 78% (daily closes 5,048.62, 10 Mar 2000 → 1,114.11, 9 Oct 2002): $10,000 at the peak became about $2,207 (index level only)"
-  },
-  {
-   "id": "q07a",
-   "t0": 292.349,
-   "t1": 310.108,
-   "pace": "diagram",
-   "medium": "standalone-chart",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)"
-  },
-  {
-   "id": "q07b",
-   "t0": 310.108,
-   "t1": 321.694,
-   "pace": "diagram",
-   "medium": "2.5d",
-   "introduces": [
-    "action",
-    "information"
-   ],
-   "purpose": "Online shopping and advertising kept growing into real businesses"
-  },
-  {
-   "id": "q07c",
-   "t0": 321.694,
-   "t1": 338.136,
-   "pace": "diagram",
+   "pace": "illustration",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "The internet was real; the financial expectations were the illusion"
+   "purpose": "One order: a $20 sale that costs $25 to deliver, so each order loses $5"
+  },
+  {
+   "id": "s04e",
+   "t0": 158.024,
+   "t1": 164.258,
+   "pace": "illustration",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Normally investors would ask whether a business losing money on every order could survive"
+  },
+  {
+   "id": "s04f",
+   "t0": 164.258,
+   "t1": 178.081,
+   "pace": "mechanism",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information",
+    "consequence"
+   ],
+   "purpose": "During the boom, growth attracted investment: more orders meant bigger losses and yet a higher price"
+  },
+  {
+   "id": "s04g",
+   "t0": 178.081,
+   "t1": 192.018,
+   "pace": "mechanism",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "The bet was that size would cut costs below the price: sometimes reasonable, sometimes only speculation"
+  },
+  {
+   "id": "s04h",
+   "t0": 192.018,
+   "t1": 200.579,
+   "pace": "illustration",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "As prices kept rising, the sound companies and the speculative ones became hard to tell apart"
+  },
+  {
+   "id": "s05a",
+   "t0": 200.579,
+   "t1": 207.16,
+   "pace": "transition",
+   "medium": "kinetic-type",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "By the start of 2000, enthusiasm for internet companies was at fever pitch"
+  },
+  {
+   "id": "s05b",
+   "t0": 207.16,
+   "t1": 217.339,
+   "pace": "illustration",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "The Nasdaq Composite, heavy in technology stocks, rose 85.6% in 1999 (daily closes 2,192.69 → 4,069.31)"
+  },
+  {
+   "id": "s05c",
+   "t0": 217.339,
+   "t1": 235.893,
+   "pace": "mechanism",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Beneath the rising prices, many companies spent more than they earned and lived on investors' money"
+  },
+  {
+   "id": "s06a",
+   "t0": 235.893,
+   "t1": 247.614,
+   "pace": "illustration",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information",
+    "consequence"
+   ],
+   "purpose": "Confidence went; investors worried about valuations and profits; prices fell from the 10 March 2000 peak (5,048.62)"
+  },
+  {
+   "id": "s06b",
+   "t0": 247.614,
+   "t1": 260.727,
+   "pace": "mechanism",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Without fresh capital, companies that lived on investors' money could not keep running"
+  },
+  {
+   "id": "s06c",
+   "t0": 260.727,
+   "t1": 268.018,
+   "pace": "illustration",
+   "medium": "diagram",
+   "introduces": [
+    "information",
+    "consequence"
+   ],
+   "purpose": "Companies shut, employees lost their jobs, investors' savings vanished"
+  },
+  {
+   "id": "s06d",
+   "t0": 268.018,
+   "t1": 278.648,
+   "pace": "illustration",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information",
+    "consequence"
+   ],
+   "purpose": "From the March 2000 peak to the 2002 bottom the Nasdaq lost about 78% (daily closes 5,048.62 → 1,114.11)"
+  },
+  {
+   "id": "s06e",
+   "t0": 278.648,
+   "t1": 292.349,
+   "pace": "illustration",
+   "medium": "diagram",
+   "introduces": [
+    "information",
+    "consequence"
+   ],
+   "purpose": "$10,000 invested at the peak in an index tracker would have fallen to about $2,207 (index level only, no dividends or fees)"
+  },
+  {
+   "id": "s07a",
+   "t0": 292.349,
+   "t1": 310.108,
+   "pace": "illustration",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "After the crash the internet kept growing: US use went from 43.1% (2000) to 58.8% (2002) while the Nasdaq hit its low"
+  },
+  {
+   "id": "s07b",
+   "t0": 310.108,
+   "t1": 321.694,
+   "pace": "illustration",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Online shopping kept growing: US retail e-commerce sales rose from $27.2 billion (2000) to $70.3 billion (2004)"
+  },
+  {
+   "id": "s07c",
+   "t0": 321.694,
+   "t1": 338.136,
+   "pace": "illustration",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "The internet was real; the unrealistic financial expectations were the illusion, and that distinction is the lens for AI"
   },
   {
    "id": "q08a",
@@ -1128,292 +1189,544 @@
    }
   },
   {
-   "id": "k_q03a_ordinary",
-   "idea": "a house along the route: a window lights with a home computer screen",
+   "id": "k_s03a_specialized",
+   "idea": "the terminal fades behind a map of linked labs and universities: a network for specialists",
+   "anchor": {
+    "word": "specialized",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s03a_ordinary",
+   "idea": "the screen wipes to a home desktop and browser; the room warms into a living room",
    "anchor": {
     "word": "ordinary",
     "n": 1
    }
   },
   {
-   "id": "k_q03b_customers",
-   "idea": "parcel routes run from one warehouse to many doors",
+   "id": "k_s03b_customers",
+   "idea": "order arcs fly to the shop from cities around the world; its order count climbs",
    "anchor": {
     "word": "customers",
     "n": 1
    }
   },
   {
-   "id": "k_q03b_instantly",
-   "idea": "a pulse of light crosses the map in a blink",
+   "id": "k_s03b_store",
+   "idea": "a struck-through shopfront: no shop on any street",
    "anchor": {
-    "word": "instantly",
+    "word": "store",
     "n": 1
    }
   },
   {
-   "id": "k_q03c_disruption",
-   "idea": "the shops dim as the online routes brighten",
+   "id": "k_s03b_information",
+   "idea": "pulses race out to every city in a blink",
    "anchor": {
-    "word": "disruption",
+    "word": "information",
     "n": 1
    }
   },
   {
-   "id": "k_q03d_entrepreneurs",
-   "idea": "four new start-up windows open on the map",
+   "id": "k_s03c_vulnerable",
+   "idea": "a browser window sweeps along the street; each shop it passes tilts and greys",
+   "anchor": {
+    "word": "vulnerable",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s03c_entrepreneurs",
+   "idea": "a garage desk: www.yourstore.com is written on a whiteboard",
    "anchor": {
     "word": "entrepreneurs",
     "n": 1
    }
   },
   {
-   "id": "k_q03e_money",
-   "idea": "the brass streams pour into the start-up windows",
+   "id": "k_s03c_enormous",
+   "idea": "a growth arrow draws itself up the board: sell to everyone, everywhere",
+   "anchor": {
+    "word": "enormous",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s03d_shopping",
+   "idea": "a shop page: Add to cart, Cart: 1 item",
+   "anchor": {
+    "word": "shopping",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s03d_advertising",
+   "idea": "a news page: the banner ad rotates, ad views count up",
+   "anchor": {
+    "word": "advertising",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s03d_banking",
+   "idea": "a bank page: $200 moves from checking to savings, Done",
+   "anchor": {
+    "word": "banking",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s03d_communication",
+   "idea": "a mail window: the envelope flies off, delivered in seconds",
+   "anchor": {
+    "word": "communication",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s03e_money",
+   "idea": "coins stream from the investors into the towers; the towers rise",
    "anchor": {
     "word": "money",
     "n": 2
    }
   },
   {
-   "id": "k_q04a_profits",
-   "idea": "the profits column stays empty",
+   "id": "k_s03e_remarkable",
+   "idea": "the coin stream speeds up to a flood",
+   "anchor": {
+    "word": "remarkable",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s04a_profits",
+   "idea": "the line price ÷ earnings, 'not meaningful (no earnings)', is highlighted",
    "anchor": {
     "word": "profits",
     "n": 1
    }
   },
   {
-   "id": "k_q04a_potential",
-   "idea": "the potential column climbs in brass",
+   "id": "k_s04a_investors",
+   "idea": "a red pen strikes the earnings method out",
+   "anchor": {
+    "word": "investors",
+    "n": 5
+   },
+   "action": true
+  },
+  {
+   "id": "k_s04a_potential",
+   "idea": "handwritten in blue: value per customer × customers = $2.2 billion; the new yardstick",
    "anchor": {
     "word": "potential",
     "n": 1
    }
   },
   {
-   "id": "k_q04b_website",
-   "idea": "screens on the floor: visitors, users, share tick up",
+   "id": "k_s04b_website",
+   "idea": "a dashboard tile: visitors per month climbs",
    "anchor": {
     "word": "website",
     "n": 1
    }
   },
   {
-   "id": "k_q04b_losing",
-   "idea": "a coral loss counter turns beside them",
+   "id": "k_s04b_user",
+   "idea": "a second tile: registered users climbs",
+   "anchor": {
+    "word": "user",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s04b_market",
+   "idea": "a third tile: market share climbs",
+   "anchor": {
+    "word": "market",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s04b_losing",
+   "idea": "a red tile: net income sinks to −$58M",
    "anchor": {
     "word": "losing",
     "n": 1
    }
   },
   {
-   "id": "k_q04b_expansion",
-   "idea": "a new bay lights up; the lead waves it into use",
+   "id": "k_s04c_profitability",
+   "idea": "the PROFIT note is peeled off and moved to 2001",
+   "anchor": {
+    "word": "profitability",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s04c_later",
+   "idea": "moved again, to 2002",
+   "anchor": {
+    "word": "later",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s04c_expansion",
+   "idea": "yellow EXPAND notes pop up across the board; PROFIT is pushed off the edge",
    "anchor": {
     "word": "expansion",
     "n": 1
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_q04c_imagine",
-   "idea": "a carton on the bench; the packer tapes it shut",
+   "id": "k_s04d_order",
+   "idea": "a carton appears on the track",
    "anchor": {
-    "word": "imagine",
+    "word": "order",
     "n": 1
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_q04c_20",
-   "idea": "a green $20 sale tag",
+   "id": "k_s04d_20",
+   "idea": "the customer pays +$20",
    "anchor": {
     "word": "20",
     "n": 1
    }
   },
   {
-   "id": "k_q04c_costs",
-   "idea": "a coral $25 delivery tag",
+   "id": "k_s04d_25",
+   "idea": "the carton travels past the goods (−$15), the warehouse (−$4) and delivery (−$6); the ledger counts to $25",
    "anchor": {
-    "word": "costs",
+    "word": "25",
     "n": 1
    }
   },
   {
-   "id": "k_q04c_deliver",
-   "idea": "a $5 coin drops into the loss tray",
+   "id": "k_s04d_deliver",
+   "idea": "per order: −$5, in red; the carton leaves",
    "anchor": {
     "word": "deliver",
     "n": 1
    }
   },
   {
-   "id": "k_q04d_expansion",
-   "idea": "the conveyor speeds up",
+   "id": "k_s04e_question",
+   "idea": "a note: 'When does the money run out?'",
+   "anchor": {
+    "word": "question",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s04e_survive",
+   "idea": "the cash figure turns red as it nears zero",
+   "anchor": {
+    "word": "survive",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s04f_expansion",
+   "idea": "10,000 orders, −$50K, $50M",
    "anchor": {
     "word": "expansion",
     "n": 2
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_q04d_valuation",
-   "idea": "the brass valuation board climbs",
+   "id": "k_s04f_investment",
+   "idea": "+ new money from investors",
+   "anchor": {
+    "word": "investment",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s04f_valuation",
+   "idea": "100,000 orders, −$500K, $400M",
    "anchor": {
     "word": "valuation",
     "n": 1
    }
   },
   {
-   "id": "k_q04d_losses",
-   "idea": "the coral loss counter climbs with it",
+   "id": "k_s04f_more",
+   "idea": "more orders → bigger losses → a higher price",
    "anchor": {
-    "word": "losses",
+    "word": "more",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s04f_higher",
+   "idea": "1,000,000 orders, −$5M, $2.0B",
+   "anchor": {
+    "word": "higher",
     "n": 1
    }
   },
   {
-   "id": "k_q04e_expectation",
-   "idea": "a road from the dock to a green 'profits' sign far off",
+   "id": "k_s04g_expectation",
+   "idea": "a dashed gold path: the expectation that costs fall with scale",
    "anchor": {
     "word": "expectation",
     "n": 1
    }
   },
   {
-   "id": "k_q04e_reasonable",
-   "idea": "some cartons carry a sound green seal",
+   "id": "k_s04g_follow",
+   "idea": "the zone below $20 lights: profit on each order",
+   "anchor": {
+    "word": "follow",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s04g_reasonable",
+   "idea": "a green line follows the expectation down through $20",
    "anchor": {
     "word": "reasonable",
     "n": 1
    }
   },
   {
-   "id": "k_q04e_speculation",
-   "idea": "others are brass foam",
+   "id": "k_s04g_speculation",
+   "idea": "a red line stays at $25: it never did",
    "anchor": {
     "word": "speculation",
     "n": 1
    }
   },
   {
-   "id": "k_q04e_rising",
-   "idea": "the board climbs and blurs the two together",
+   "id": "k_s04h_distinguishing",
+   "idea": "their labels blur away as the lines converge",
    "anchor": {
-    "word": "rising",
+    "word": "distinguishing",
     "n": 1
    }
   },
   {
-   "id": "k_q05a_fever",
-   "idea": "he opens it: $10,000 invested",
+   "id": "k_s04h_difficult",
+   "idea": "one gold line: which is which?",
+   "anchor": {
+    "word": "difficult",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s05a_2000",
+   "idea": "the page flips to 1 January 2000",
+   "anchor": {
+    "word": "2000",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s05a_enthusiasm",
+   "idea": "an enthusiasm gauge climbs; the tape speeds up",
+   "anchor": {
+    "word": "enthusiasm",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s05a_fever",
+   "idea": "the gauge hits FEVER PITCH",
    "anchor": {
     "word": "fever",
     "n": 1
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_q05b_nasdaq",
-   "idea": "the real Nasdaq daily line climbs through 1999",
+   "id": "k_s05b_technology",
+   "idea": "a tag: an index heavily weighted toward technology stocks",
    "anchor": {
-    "word": "nasdaq",
+    "word": "technology",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s05b_climbed",
+   "idea": "the real daily line draws through 1999 as a counter runs up",
+   "anchor": {
+    "word": "climbed",
     "n": 1
    }
   },
   {
-   "id": "k_q05b_86",
-   "idea": "+85.6% in 1999 (daily closes)",
+   "id": "k_s05b_86",
+   "idea": "a gain bracket marks the climb: +85.6%",
    "anchor": {
     "word": "86",
     "n": 1
    }
   },
   {
-   "id": "k_q05c_infrastructure",
-   "idea": "servers: the tank drains",
+   "id": "k_s05b_alone",
+   "idea": "4,069.31 on 31 Dec 1999",
+   "anchor": {
+    "word": "alone",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s05c_rising",
+   "idea": "BENEATH THE RISING PRICES: the share price keeps climbing",
+   "anchor": {
+    "word": "rising",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s05c_struggling",
+   "idea": "the tank level is low and falling",
+   "anchor": {
+    "word": "struggling",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s05c_advertising",
+   "idea": "the advertising pipe opens; cash flows out",
+   "anchor": {
+    "word": "advertising",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s05c_employees",
+   "idea": "the payroll pipe opens",
+   "anchor": {
+    "word": "employees",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s05c_infrastructure",
+   "idea": "the infrastructure pipe opens; the tank drains",
    "anchor": {
     "word": "infrastructure",
     "n": 1
    }
   },
   {
-   "id": "k_q05c_investors",
-   "idea": "a brass pipe from outside tops it up",
+   "id": "k_s05c_revenue",
+   "idea": "revenue arrives as a thin trickle",
+   "anchor": {
+    "word": "revenue",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s05c_investors",
+   "idea": "the investor valve opens; a gold stream refills the tank",
    "anchor": {
     "word": "investors",
     "n": 7
    }
   },
   {
-   "id": "k_q06a_disappear",
-   "idea": "the pipe sputters",
+   "id": "k_s06a_confidence",
+   "idea": "the line reaches its peak: 5,048.62, 10 March 2000",
    "anchor": {
-    "word": "disappear",
+    "word": "confidence",
     "n": 1
    }
   },
   {
-   "id": "k_q06a_falling",
-   "idea": "the board's line falls",
+   "id": "k_s06a_valuations",
+   "idea": "a note: 'Is it really worth 200 times sales?'",
+   "anchor": {
+    "word": "valuations",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s06a_profitability",
+   "idea": "a note: 'When will it ever make a profit?'",
+   "anchor": {
+    "word": "profitability",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s06a_falling",
+   "idea": "the line turns down in red from the peak",
    "anchor": {
     "word": "falling",
     "n": 1
    }
   },
   {
-   "id": "k_q06a_existential",
-   "idea": "the camera pushes in to the tank's brass valve as it shuts",
+   "id": "k_s06b_declining",
+   "idea": "the investor valve closes; the gold stream stops",
+   "anchor": {
+    "word": "declining",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s06b_existential",
+   "idea": "months of cash left counts down, turning red",
    "anchor": {
     "word": "existential",
     "n": 1
    }
   },
   {
-   "id": "k_q06a_capital",
-   "idea": "the tank level drops to the floor",
+   "id": "k_s06b_operations",
+   "idea": "the outflows stop: OUT OF CASH",
    "anchor": {
-    "word": "capital",
-    "n": 2
+    "word": "operations",
+    "n": 1
    }
   },
   {
-   "id": "k_q06a_companies",
-   "idea": "pulling back, bay lights go off one by one",
+   "id": "k_s06c_shutting",
+   "idea": "its lights go out window by window; CLOSED",
    "anchor": {
-    "word": "companies",
-    "n": 6
+    "word": "shutting",
+    "n": 1
    }
   },
   {
-   "id": "k_q06a_employees",
-   "idea": "the packer carries his things past the stopped line",
+   "id": "k_s06c_employees",
+   "idea": "staff walk out carrying boxes",
    "anchor": {
     "word": "employees",
     "n": 2
-   },
-   "action": true
-  },
-  {
-   "id": "k_q06d_between",
-   "idea": "on the kitchen wall: the line at its peak",
-   "anchor": {
-    "word": "between",
-    "n": 2
    }
   },
   {
-   "id": "k_q06d_bottom",
-   "idea": "the line falls to the low",
+   "id": "k_s06c_savings",
+   "idea": "a brokerage statement counts down from $48,200 and blurs away: savings gone",
+   "anchor": {
+    "word": "savings",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s06d_peak",
+   "idea": "the gap below the peak fills in day by day as a date ticker runs",
+   "anchor": {
+    "word": "peak",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s06d_bottom",
+   "idea": "the low: 9 Oct 2002, 1,114.11",
    "anchor": {
     "word": "bottom",
     "n": 1
    }
   },
   {
-   "id": "k_q06d_78",
+   "id": "k_s06d_78",
    "idea": "−77.9%",
    "anchor": {
     "word": "78",
@@ -1421,85 +1734,163 @@
    }
   },
   {
-   "id": "k_q06d_ignoring",
-   "idea": "the figure counts down",
+   "id": "k_s06e_10000",
+   "idea": "100 $100 notes deal onto the table",
+   "anchor": {
+    "word": "10000",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s06e_tracked",
+   "idea": "the index's real path from the peak to the low draws beside them",
+   "anchor": {
+    "word": "tracked",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s06e_ignoring",
+   "idea": "Illustration: index level only, no dividends or fees",
    "anchor": {
     "word": "ignoring",
     "n": 1
    }
   },
   {
-   "id": "k_q06d_2200",
-   "idea": "$2,207; Dale sets it down and rubs his face",
+   "id": "k_s06e_fallen",
+   "idea": "a marker runs down the path; notes fade as the value drops",
+   "anchor": {
+    "word": "fallen",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s06e_2200",
+   "idea": "about $2,200 left",
    "anchor": {
     "word": "2200",
     "n": 1
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_q07a_growing",
-   "idea": "houses on the street light up",
+   "id": "k_s07a_crash",
+   "idea": "the index line falls through 2000–01",
+   "anchor": {
+    "word": "crash",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s07a_growing",
+   "idea": "the ten figures brighten",
    "anchor": {
     "word": "growing",
     "n": 1
    }
   },
   {
-   "id": "k_q07a_four",
-   "idea": "a green line: 43.1%, 2000",
+   "id": "k_s07a_four",
+   "idea": "4.3 of 10 figures fill green: 43%, 2000",
    "anchor": {
     "word": "four",
     "n": 1
    }
   },
   {
-   "id": "k_q07a_six",
-   "idea": "… 58.8%, 2002, beside the falling Nasdaq on its own axis",
+   "id": "k_s07a_2002",
+   "idea": "the year turns to 2002; the index keeps falling",
+   "anchor": {
+    "word": "2002",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s07a_lowest",
+   "idea": "its lowest close: 1,114.11, 9 Oct 2002",
+   "anchor": {
+    "word": "lowest",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s07a_six",
+   "idea": "5.9 of 10 figures fill: 59%, 2002",
    "anchor": {
     "word": "six",
     "n": 1
    }
   },
   {
-   "id": "k_q07b_online",
-   "idea": "a delivery van stops at a lit house; Ines takes the parcel",
+   "id": "k_s07b_growing",
+   "idea": "2004: $70.3B",
    "anchor": {
-    "word": "online",
-    "n": 3
-   },
-   "action": true
-  },
-  {
-   "id": "k_q07b_advertising",
-   "idea": "a lit billboard",
-   "anchor": {
-    "word": "advertising",
-    "n": 3
+    "word": "growing",
+    "n": 2
    }
   },
   {
-   "id": "k_q07c_illusion",
-   "idea": "the green line holds",
+   "id": "k_s07b_successful",
+   "idea": "×2.6 in four years",
+   "anchor": {
+    "word": "successful",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s07b_speculation",
+   "idea": "the years the Nasdaq fell 78% are shaded: sales grew straight through them",
+   "anchor": {
+    "word": "speculation",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s07c_illusion",
+   "idea": "real, and still growing: the line strengthens",
    "anchor": {
     "word": "illusion",
     "n": 1
    }
   },
   {
-   "id": "k_q07c_unrealistic",
-   "idea": "the brass outline swells above it",
+   "id": "k_s07c_unrealistic",
+   "idea": "THE EXPECTATIONS: the Nasdaq's rise and fall draws",
    "anchor": {
     "word": "unrealistic",
     "n": 1
    }
   },
   {
-   "id": "k_q07c_distinction",
-   "idea": "a divider drawn between them: real / expected",
+   "id": "k_s07c_expectations",
+   "idea": "a gold bubble outline swells around the peak",
+   "anchor": {
+    "word": "expectations",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s07c_were",
+   "idea": "the bubble bursts; the index line dims",
+   "anchor": {
+    "word": "were",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s07c_distinction",
+   "idea": "a divider draws between the two panels",
    "anchor": {
     "word": "distinction",
     "n": 1
+   }
+  },
+  {
+   "id": "k_s07c_artificial",
+   "idea": "AI today: the technology and the expectations must be judged separately",
+   "anchor": {
+    "word": "artificial",
+    "n": 2
    }
   },
   {
@@ -3406,14 +3797,14 @@
    ]
   },
   {
-   "id": "q03a.1",
+   "id": "s03a.1",
    "anchor": {
     "word": "during",
     "n": 1
    },
-   "offset": -0.23,
-   "shot": "q03a",
-   "what": "dawn, 1999: Dale seals a splice case at the trench",
+   "offset": -0.13,
+   "shot": "s03a",
+   "what": "a beige computer in a cold lab: a green terminal types research-network commands (RECREATION)",
    "medium": "cut",
    "region": [
     0,
@@ -3423,32 +3814,15 @@
    ]
   },
   {
-   "id": "q03a.2",
+   "id": "s03a.2",
    "anchor": {
     "word": "specialized",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03a",
-   "what": "the camera rises off the trench along the strand",
-   "medium": "camera",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q03a.3",
-   "anchor": {
-    "word": "ordinary",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q03a",
-   "what": "a house along the route: a window lights with a home computer screen",
-   "medium": "insert",
+   "offset": -0.15,
+   "shot": "s03a",
+   "what": "the terminal fades behind a map of linked labs and universities: a network for specialists",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -3456,18 +3830,38 @@
     1
    ],
    "depicts": [
-    "k_q03a_ordinary"
+    "k_s03a_specialized"
    ]
   },
   {
-   "id": "q03b.1",
+   "id": "s03a.3",
+   "anchor": {
+    "word": "ordinary",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s03a",
+   "what": "the screen wipes to a home desktop and browser; the room warms into a living room",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s03a_ordinary"
+   ]
+  },
+  {
+   "id": "s03b.1",
    "anchor": {
     "word": "for",
     "n": 1
    },
    "offset": -0.23,
-   "shot": "q03b",
-   "what": "a US map: fibre routes draw town to town (illustrative)",
+   "shot": "s03b",
+   "what": "a fictional 1990s web shop beside a turning globe",
    "medium": "cut",
    "region": [
     0,
@@ -3477,14 +3871,14 @@
    ]
   },
   {
-   "id": "q03b.2",
+   "id": "s03b.2",
    "anchor": {
     "word": "customers",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03b",
-   "what": "parcel routes run from one warehouse to many doors",
+   "offset": -0.1,
+   "shot": "s03b",
+   "what": "order arcs fly to the shop from cities around the world; its order count climbs",
    "medium": "diagram",
    "region": [
     0,
@@ -3493,18 +3887,38 @@
     1
    ],
    "depicts": [
-    "k_q03b_customers"
+    "k_s03b_customers"
    ]
   },
   {
-   "id": "q03b.3",
+   "id": "s03b.3",
    "anchor": {
-    "word": "instantly",
+    "word": "store",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03b",
-   "what": "a pulse of light crosses the map in a blink",
+   "offset": -0.3,
+   "shot": "s03b",
+   "what": "a struck-through shopfront: no shop on any street",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s03b_store"
+   ]
+  },
+  {
+   "id": "s03b.4",
+   "anchor": {
+    "word": "information",
+    "n": 1
+   },
+   "offset": 0.1,
+   "shot": "s03b",
+   "what": "pulses race out to every city in a blink",
    "medium": "diagram",
    "region": [
     0,
@@ -3513,18 +3927,18 @@
     1
    ],
    "depicts": [
-    "k_q03b_instantly"
+    "k_s03b_information"
    ]
   },
   {
-   "id": "q03c.1",
+   "id": "s03c.1",
    "anchor": {
     "word": "entire",
     "n": 1
    },
    "offset": -0.23,
-   "shot": "q03c",
-   "what": "high-street shop icons sit along the old roads",
+   "shot": "s03c",
+   "what": "a high street: books, travel agent, records, bank, classifieds",
    "medium": "cut",
    "region": [
     0,
@@ -3534,14 +3948,31 @@
    ]
   },
   {
-   "id": "q03c.2",
+   "id": "s03c.2",
    "anchor": {
-    "word": "disruption",
+    "word": "industries",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03c",
-   "what": "the shops dim as the online routes brighten",
+   "offset": -0.2,
+   "shot": "s03c",
+   "what": "the shops rise into place one by one",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s03c.3",
+   "anchor": {
+    "word": "vulnerable",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s03c",
+   "what": "a browser window sweeps along the street; each shop it passes tilts and greys",
    "medium": "diagram",
    "region": [
     0,
@@ -3550,19 +3981,19 @@
     1
    ],
    "depicts": [
-    "k_q03c_disruption"
+    "k_s03c_vulnerable"
    ]
   },
   {
-   "id": "q03d.1",
+   "id": "s03c.4",
    "anchor": {
     "word": "entrepreneurs",
     "n": 1
    },
-   "offset": -0.23,
-   "shot": "q03d",
-   "what": "four new start-up windows open on the map",
-   "medium": "cut",
+   "offset": -0.25,
+   "shot": "s03c",
+   "what": "a garage desk: www.yourstore.com is written on a whiteboard",
+   "medium": "prop",
    "region": [
     0,
     0,
@@ -3570,87 +4001,136 @@
     1
    ],
    "depicts": [
-    "k_q03d_entrepreneurs"
+    "k_s03c_entrepreneurs"
    ]
   },
   {
-   "id": "q03d.2",
+   "id": "s03c.5",
+   "anchor": {
+    "word": "enormous",
+    "n": 2
+   },
+   "offset": -0.3,
+   "shot": "s03c",
+   "what": "a growth arrow draws itself up the board: sell to everyone, everywhere",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s03c_enormous"
+   ]
+  },
+  {
+   "id": "s03d.1",
+   "anchor": {
+    "word": "online",
+    "n": 1
+   },
+   "offset": -0.23,
+   "shot": "s03d",
+   "what": "four 1990s browser windows open one by one (RECREATION)",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s03d.2",
    "anchor": {
     "word": "shopping",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03d",
-   "what": "a basket lights",
-   "medium": "diagram",
+   "offset": -0.35,
+   "shot": "s03d",
+   "what": "a shop page: Add to cart, Cart: 1 item",
+   "medium": "graphic",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s03d_shopping"
    ]
   },
   {
-   "id": "q03d.3",
+   "id": "s03d.3",
    "anchor": {
     "word": "advertising",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03d",
-   "what": "a banner lights",
-   "medium": "diagram",
+   "offset": -0.35,
+   "shot": "s03d",
+   "what": "a news page: the banner ad rotates, ad views count up",
+   "medium": "graphic",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s03d_advertising"
    ]
   },
   {
-   "id": "q03d.4",
+   "id": "s03d.4",
    "anchor": {
     "word": "banking",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03d",
-   "what": "a bank card lights",
-   "medium": "diagram",
+   "offset": -0.35,
+   "shot": "s03d",
+   "what": "a bank page: $200 moves from checking to savings, Done",
+   "medium": "graphic",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s03d_banking"
    ]
   },
   {
-   "id": "q03d.5",
+   "id": "s03d.5",
    "anchor": {
     "word": "communication",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03d",
-   "what": "an envelope lights",
-   "medium": "diagram",
+   "offset": -0.35,
+   "shot": "s03d",
+   "what": "a mail window: the envelope flies off, delivered in seconds",
+   "medium": "graphic",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s03d_communication"
    ]
   },
   {
-   "id": "q03d.6",
+   "id": "s03d.6",
    "anchor": {
     "word": "economies",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03d",
-   "what": "lines link them across the map",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s03d",
+   "what": "the four windows settle together",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -3659,14 +4139,14 @@
    ]
   },
   {
-   "id": "q03e.1",
+   "id": "s03e.1",
    "anchor": {
     "word": "investors",
     "n": 4
    },
    "offset": -0.23,
-   "shot": "q03e",
-   "what": "brass streams appear at the map's edge",
+   "shot": "s03e",
+   "what": "investors on the left; five .com companies' cash towers begin to fill",
    "medium": "cut",
    "region": [
     0,
@@ -3676,14 +4156,31 @@
    ]
   },
   {
-   "id": "q03e.2",
+   "id": "s03e.2",
+   "anchor": {
+    "word": "wanted",
+    "n": 1
+   },
+   "offset": 0.25,
+   "shot": "s03e",
+   "what": "the towers fill a little",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s03e.3",
    "anchor": {
     "word": "money",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q03e",
-   "what": "the brass streams pour into the start-up windows",
+   "offset": -0.2,
+   "shot": "s03e",
+   "what": "coins stream from the investors into the towers; the towers rise",
    "medium": "diagram",
    "region": [
     0,
@@ -3692,35 +4189,38 @@
     1
    ],
    "depicts": [
-    "k_q03e_money"
+    "k_s03e_money"
    ]
   },
   {
-   "id": "q03e.3",
+   "id": "s03e.4",
    "anchor": {
     "word": "remarkable",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q03e",
-   "what": "the flow speeds up",
+   "offset": -0.35,
+   "shot": "s03e",
+   "what": "the coin stream speeds up to a flood",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s03e_remarkable"
    ]
   },
   {
-   "id": "q04a.1",
+   "id": "s04a.1",
    "anchor": {
     "word": "but",
     "n": 3
    },
    "offset": -0.23,
-   "shot": "q04a",
-   "what": "on the store's wall: two measuring columns, PROFITS and POTENTIAL",
+   "shot": "s04a",
+   "what": "a 1999 equity research report on a fictional grocer lands on the desk (RECREATION)",
    "medium": "cut",
    "region": [
     0,
@@ -3730,15 +4230,33 @@
    ]
   },
   {
-   "id": "q04a.2",
+   "id": "s04a.2",
+   "anchor": {
+    "word": "unusual",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "s04a",
+   "what": "its figures: a $58 million loss",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "held": true
+  },
+  {
+   "id": "s04a.3",
    "anchor": {
     "word": "profits",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04a",
-   "what": "the profits column stays empty",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s04a",
+   "what": "the line price ÷ earnings, 'not meaningful (no earnings)', is highlighted",
+   "medium": "prop",
    "region": [
     0,
     0,
@@ -3746,19 +4264,40 @@
     1
    ],
    "depicts": [
-    "k_q04a_profits"
+    "k_s04a_profits"
    ]
   },
   {
-   "id": "q04a.3",
+   "id": "s04a.4",
+   "anchor": {
+    "word": "investors",
+    "n": 5
+   },
+   "offset": 0.0,
+   "shot": "s04a",
+   "what": "a red pen strikes the earnings method out",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04a_investors"
+   ],
+   "shows_action": true
+  },
+  {
+   "id": "s04a.5",
    "anchor": {
     "word": "potential",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04a",
-   "what": "the potential column climbs in brass",
-   "medium": "diagram",
+   "offset": -0.35,
+   "shot": "s04a",
+   "what": "handwritten in blue: value per customer × customers = $2.2 billion; the new yardstick",
+   "medium": "prop",
    "region": [
     0,
     0,
@@ -3766,39 +4305,36 @@
     1
    ],
    "depicts": [
-    "k_q04a_potential"
+    "k_s04a_potential"
    ]
   },
   {
-   "id": "q04b.1",
+   "id": "s04b.1",
    "anchor": {
     "word": "website",
     "n": 1
    },
    "offset": -0.23,
-   "shot": "q04b",
-   "what": "screens on the floor: visitors, users, share tick up",
+   "shot": "s04b",
+   "what": "a fictional company's investor dashboard, 1999",
    "medium": "cut",
    "region": [
     0,
     0,
     1,
     1
-   ],
-   "depicts": [
-    "k_q04b_website"
    ]
   },
   {
-   "id": "q04b.2",
+   "id": "s04b.2",
    "anchor": {
-    "word": "losing",
+    "word": "website",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04b",
-   "what": "a coral loss counter turns beside them",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s04b",
+   "what": "a dashboard tile: visitors per month climbs",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -3806,36 +4342,116 @@
     1
    ],
    "depicts": [
-    "k_q04b_losing"
+    "k_s04b_website"
    ]
   },
   {
-   "id": "q04b.3",
+   "id": "s04b.3",
    "anchor": {
-    "word": "later",
+    "word": "user",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s04b",
+   "what": "a second tile: registered users climbs",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04b_user"
+   ]
+  },
+  {
+   "id": "s04b.4",
+   "anchor": {
+    "word": "market",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q04b",
-   "what": "a 'profit: later' tag swings on the board",
+   "offset": -0.3,
+   "shot": "s04b",
+   "what": "a third tile: market share climbs",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04b_market"
+   ]
+  },
+  {
+   "id": "s04b.5",
+   "anchor": {
+    "word": "losing",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s04b",
+   "what": "a red tile: net income sinks to −$58M",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04b_losing"
+   ]
+  },
+  {
+   "id": "s04c.1",
+   "anchor": {
+    "word": "many",
+    "n": 1
+   },
+   "offset": -0.23,
+   "shot": "s04c",
+   "what": "a plan board with years 1999 → 2003 and a green PROFIT note in 2000",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s04c.2",
+   "anchor": {
+    "word": "profitability",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s04c",
+   "what": "the PROFIT note is peeled off and moved to 2001",
    "medium": "prop",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s04c_profitability"
    ]
   },
   {
-   "id": "q04b.4",
+   "id": "s04c.3",
    "anchor": {
-    "word": "expansion",
-    "n": 1
+    "word": "later",
+    "n": 2
    },
-   "offset": 0.0,
-   "shot": "q04b",
-   "what": "a new bay lights up; the lead waves it into use",
-   "medium": "character-action",
+   "offset": -0.15,
+   "shot": "s04c",
+   "what": "moved again, to 2002",
+   "medium": "prop",
    "region": [
     0,
     0,
@@ -3843,41 +4459,76 @@
     1
    ],
    "depicts": [
-    "k_q04b_expansion"
-   ],
-   "shows_action": true
+    "k_s04c_later"
+   ]
   },
   {
-   "id": "q04c.1",
+   "id": "s04c.4",
+   "anchor": {
+    "word": "expansion",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s04c",
+   "what": "yellow EXPAND notes pop up across the board; PROFIT is pushed off the edge",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04c_expansion"
+   ]
+  },
+  {
+   "id": "s04d.1",
    "anchor": {
     "word": "imagine",
     "n": 1
    },
    "offset": -0.23,
-   "shot": "q04c",
-   "what": "a carton on the bench; the packer tapes it shut",
+   "shot": "s04d",
+   "what": "an empty track and a ledger: EACH ORDER",
    "medium": "cut",
    "region": [
     0,
     0,
     1,
     1
-   ],
-   "depicts": [
-    "k_q04c_imagine"
-   ],
-   "shows_action": true
+   ]
   },
   {
-   "id": "q04c.2",
+   "id": "s04d.2",
+   "anchor": {
+    "word": "order",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s04d",
+   "what": "a carton appears on the track",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04d_order"
+   ]
+  },
+  {
+   "id": "s04d.3",
    "anchor": {
     "word": "20",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04c",
-   "what": "a green $20 sale tag",
-   "medium": "prop",
+   "offset": -0.1,
+   "shot": "s04d",
+   "what": "the customer pays +$20",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -3885,18 +4536,18 @@
     1
    ],
    "depicts": [
-    "k_q04c_20"
+    "k_s04d_20"
    ]
   },
   {
-   "id": "q04c.3",
+   "id": "s04d.4",
    "anchor": {
-    "word": "costs",
+    "word": "25",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04c",
-   "what": "a coral $25 delivery tag",
+   "offset": -0.35,
+   "shot": "s04d",
+   "what": "the carton travels past the goods (−$15), the warehouse (−$4) and delivery (−$6); the ledger counts to $25",
    "medium": "prop",
    "region": [
     0,
@@ -3905,19 +4556,19 @@
     1
    ],
    "depicts": [
-    "k_q04c_costs"
+    "k_s04d_25"
    ]
   },
   {
-   "id": "q04c.4",
+   "id": "s04d.5",
    "anchor": {
     "word": "deliver",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q04c",
-   "what": "a $5 coin drops into the loss tray",
-   "medium": "prop",
+   "shot": "s04d",
+   "what": "per order: −$5, in red; the carton leaves",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -3925,18 +4576,18 @@
     1
    ],
    "depicts": [
-    "k_q04c_deliver"
+    "k_s04d_deliver"
    ]
   },
   {
-   "id": "q04d.1",
+   "id": "s04e.1",
    "anchor": {
     "word": "under",
     "n": 1
    },
    "offset": -0.23,
-   "shot": "q04d",
-   "what": "the floor wide: the line runs",
+   "shot": "s04e",
+   "what": "orders tick up; the cash pile loses a coin with each batch",
    "medium": "cut",
    "region": [
     0,
@@ -3946,31 +4597,14 @@
    ]
   },
   {
-   "id": "q04d.2",
+   "id": "s04e.2",
    "anchor": {
-    "word": "survive",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q04d",
-   "what": "the packer glances at the loss tray",
-   "medium": "character-action",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q04d.3",
-   "anchor": {
-    "word": "expansion",
+    "word": "question",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q04d",
-   "what": "the conveyor speeds up",
+   "offset": -0.3,
+   "shot": "s04e",
+   "what": "a note: 'When does the money run out?'",
    "medium": "prop",
    "region": [
     0,
@@ -3979,19 +4613,18 @@
     1
    ],
    "depicts": [
-    "k_q04d_expansion"
-   ],
-   "shows_action": true
+    "k_s04e_question"
+   ]
   },
   {
-   "id": "q04d.4",
+   "id": "s04e.3",
    "anchor": {
-    "word": "valuation",
+    "word": "survive",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04d",
-   "what": "the brass valuation board climbs",
+   "offset": -0.35,
+   "shot": "s04e",
+   "what": "the cash figure turns red as it nears zero",
    "medium": "graphic",
    "region": [
     0,
@@ -4000,75 +4633,192 @@
     1
    ],
    "depicts": [
-    "k_q04d_valuation"
+    "k_s04e_survive"
    ]
   },
   {
-   "id": "q04d.5",
+   "id": "s04f.1",
    "anchor": {
-    "word": "losses",
-    "n": 1
+    "word": "but",
+    "n": 4
    },
-   "offset": 0.0,
-   "shot": "q04d",
-   "what": "the coral loss counter climbs with it",
-   "medium": "graphic",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q04d_losses"
-   ]
-  },
-  {
-   "id": "q04d.6",
-   "anchor": {
-    "word": "higher",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q04d",
-   "what": "both climb together",
-   "medium": "graphic",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q04e.1",
-   "anchor": {
-    "word": "expectation",
-    "n": 1
-   },
-   "offset": -0.25,
-   "shot": "q04e",
-   "what": "a road from the dock to a green 'profits' sign far off",
+   "offset": -0.23,
+   "shot": "s04f",
+   "what": "three empty bars: orders, losses, valuation",
    "medium": "cut",
    "region": [
     0,
     0,
     1,
     1
-   ],
-   "depicts": [
-    "k_q04e_expectation"
    ]
   },
   {
-   "id": "q04e.2",
+   "id": "s04f.2",
+   "anchor": {
+    "word": "expansion",
+    "n": 2
+   },
+   "offset": -0.3,
+   "shot": "s04f",
+   "what": "10,000 orders, −$50K, $50M",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04f_expansion"
+   ]
+  },
+  {
+   "id": "s04f.3",
+   "anchor": {
+    "word": "investment",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s04f",
+   "what": "+ new money from investors",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04f_investment"
+   ]
+  },
+  {
+   "id": "s04f.4",
+   "anchor": {
+    "word": "valuation",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s04f",
+   "what": "100,000 orders, −$500K, $400M",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04f_valuation"
+   ]
+  },
+  {
+   "id": "s04f.5",
+   "anchor": {
+    "word": "more",
+    "n": 2
+   },
+   "offset": -0.1,
+   "shot": "s04f",
+   "what": "more orders → bigger losses → a higher price",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04f_more"
+   ]
+  },
+  {
+   "id": "s04f.6",
+   "anchor": {
+    "word": "higher",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s04f",
+   "what": "1,000,000 orders, −$5M, $2.0B",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04f_higher"
+   ]
+  },
+  {
+   "id": "s04g.1",
+   "anchor": {
+    "word": "the",
+    "n": 14
+   },
+   "offset": -0.23,
+   "shot": "s04g",
+   "what": "a chart: cost per order at $25 against a $20 price",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s04g.2",
+   "anchor": {
+    "word": "expectation",
+    "n": 1
+   },
+   "offset": 0.25,
+   "shot": "s04g",
+   "what": "a dashed gold path: the expectation that costs fall with scale",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04g_expectation"
+   ]
+  },
+  {
+   "id": "s04g.3",
+   "anchor": {
+    "word": "follow",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s04g",
+   "what": "the zone below $20 lights: profit on each order",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04g_follow"
+   ]
+  },
+  {
+   "id": "s04g.4",
    "anchor": {
     "word": "reasonable",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04e",
-   "what": "some cartons carry a sound green seal",
+   "offset": -0.25,
+   "shot": "s04g",
+   "what": "a green line follows the expectation down through $20",
    "medium": "diagram",
    "region": [
     0,
@@ -4077,18 +4827,18 @@
     1
    ],
    "depicts": [
-    "k_q04e_reasonable"
+    "k_s04g_reasonable"
    ]
   },
   {
-   "id": "q04e.3",
+   "id": "s04g.5",
    "anchor": {
     "word": "speculation",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04e",
-   "what": "others are brass foam",
+   "offset": -0.35,
+   "shot": "s04g",
+   "what": "a red line stays at $25: it never did",
    "medium": "diagram",
    "region": [
     0,
@@ -4097,18 +4847,35 @@
     1
    ],
    "depicts": [
-    "k_q04e_speculation"
+    "k_s04g_speculation"
    ]
   },
   {
-   "id": "q04e.4",
+   "id": "s04h.1",
    "anchor": {
-    "word": "rising",
+    "word": "and",
+    "n": 7
+   },
+   "offset": -0.23,
+   "shot": "s04h",
+   "what": "two share prices draw: the company whose costs fell, the one whose costs never did",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s04h.2",
+   "anchor": {
+    "word": "distinguishing",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q04e",
-   "what": "the board climbs and blurs the two together",
+   "offset": -0.1,
+   "shot": "s04h",
+   "what": "their labels blur away as the lines converge",
    "medium": "diagram",
    "region": [
     0,
@@ -4117,18 +4884,38 @@
     1
    ],
    "depicts": [
-    "k_q04e_rising"
+    "k_s04h_distinguishing"
    ]
   },
   {
-   "id": "q05a.1",
+   "id": "s04h.3",
+   "anchor": {
+    "word": "difficult",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s04h",
+   "what": "one gold line: which is which?",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04h_difficult"
+   ]
+  },
+  {
+   "id": "s05a.1",
    "anchor": {
     "word": "by",
     "n": 1
    },
    "offset": -0.23,
-   "shot": "q05a",
-   "what": "kitchen, 2000, morning: Dale with an envelope",
+   "shot": "s05a",
+   "what": "31 December 1999 on a calendar; a ticker tape of green .com prices runs",
    "medium": "cut",
    "region": [
     0,
@@ -4138,15 +4925,15 @@
    ]
   },
   {
-   "id": "q05a.2",
+   "id": "s05a.2",
    "anchor": {
-    "word": "fever",
+    "word": "2000",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q05a",
-   "what": "he opens it: $10,000 invested",
-   "medium": "character-action",
+   "offset": -0.25,
+   "shot": "s05a",
+   "what": "the page flips to 1 January 2000",
+   "medium": "prop",
    "region": [
     0,
     0,
@@ -4154,19 +4941,58 @@
     1
    ],
    "depicts": [
-    "k_q05a_fever"
-   ],
-   "shows_action": true
+    "k_s05a_2000"
+   ]
   },
   {
-   "id": "q05b.1",
+   "id": "s05a.3",
+   "anchor": {
+    "word": "enthusiasm",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s05a",
+   "what": "an enthusiasm gauge climbs; the tape speeds up",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s05a_enthusiasm"
+   ]
+  },
+  {
+   "id": "s05a.4",
+   "anchor": {
+    "word": "fever",
+    "n": 1
+   },
+   "offset": -0.25,
+   "shot": "s05a",
+   "what": "the gauge hits FEVER PITCH",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s05a_fever"
+   ]
+  },
+  {
+   "id": "s05b.1",
    "anchor": {
     "word": "the",
     "n": 18
    },
    "offset": -0.23,
-   "shot": "q05b",
-   "what": "the statement's rule line extends onto the kitchen wall",
+   "shot": "s05b",
+   "what": "a chart: 2,192.69 on 31 Dec 1998",
    "medium": "cut",
    "region": [
     0,
@@ -4176,14 +5002,34 @@
    ]
   },
   {
-   "id": "q05b.2",
+   "id": "s05b.2",
    "anchor": {
-    "word": "nasdaq",
+    "word": "technology",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s05b",
+   "what": "a tag: an index heavily weighted toward technology stocks",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s05b_technology"
+   ]
+  },
+  {
+   "id": "s05b.3",
+   "anchor": {
+    "word": "climbed",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q05b",
-   "what": "the real Nasdaq daily line climbs through 1999",
+   "offset": -0.3,
+   "shot": "s05b",
+   "what": "the real daily line draws through 1999 as a counter runs up",
    "medium": "diagram",
    "region": [
     0,
@@ -4192,18 +5038,18 @@
     1
    ],
    "depicts": [
-    "k_q05b_nasdaq"
+    "k_s05b_climbed"
    ]
   },
   {
-   "id": "q05b.3",
+   "id": "s05b.4",
    "anchor": {
     "word": "86",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q05b",
-   "what": "+85.6% in 1999 (daily closes)",
+   "offset": -0.1,
+   "shot": "s05b",
+   "what": "a gain bracket marks the climb: +85.6%",
    "medium": "diagram",
    "region": [
     0,
@@ -4212,18 +5058,38 @@
     1
    ],
    "depicts": [
-    "k_q05b_86"
+    "k_s05b_86"
    ]
   },
   {
-   "id": "q05c.1",
+   "id": "s05b.5",
+   "anchor": {
+    "word": "alone",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s05b",
+   "what": "4,069.31 on 31 Dec 1999",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s05b_alone"
+   ]
+  },
+  {
+   "id": "s05c.1",
    "anchor": {
     "word": "but",
     "n": 5
    },
    "offset": -0.23,
-   "shot": "q05c",
-   "what": "the store's cash tank, with three taps open",
+   "shot": "s05c",
+   "what": "a fictional company's cash tank; its share price ticks up in the corner",
    "medium": "cut",
    "region": [
     0,
@@ -4233,48 +5099,94 @@
    ]
   },
   {
-   "id": "q05c.2",
+   "id": "s05c.2",
+   "anchor": {
+    "word": "rising",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s05c",
+   "what": "BENEATH THE RISING PRICES: the share price keeps climbing",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s05c_rising"
+   ]
+  },
+  {
+   "id": "s05c.3",
+   "anchor": {
+    "word": "struggling",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s05c",
+   "what": "the tank level is low and falling",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s05c_struggling"
+   ]
+  },
+  {
+   "id": "s05c.4",
    "anchor": {
     "word": "advertising",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q05c",
-   "what": "the advertising tap",
+   "offset": -0.2,
+   "shot": "s05c",
+   "what": "the advertising pipe opens; cash flows out",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s05c_advertising"
    ]
   },
   {
-   "id": "q05c.3",
+   "id": "s05c.5",
    "anchor": {
     "word": "employees",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q05c",
-   "what": "payroll",
+   "offset": -0.2,
+   "shot": "s05c",
+   "what": "the payroll pipe opens",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s05c_employees"
    ]
   },
   {
-   "id": "q05c.4",
+   "id": "s05c.6",
    "anchor": {
     "word": "infrastructure",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q05c",
-   "what": "servers: the tank drains",
+   "offset": -0.2,
+   "shot": "s05c",
+   "what": "the infrastructure pipe opens; the tank drains",
    "medium": "diagram",
    "region": [
     0,
@@ -4283,18 +5195,38 @@
     1
    ],
    "depicts": [
-    "k_q05c_infrastructure"
+    "k_s05c_infrastructure"
    ]
   },
   {
-   "id": "q05c.5",
+   "id": "s05c.7",
+   "anchor": {
+    "word": "revenue",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s05c",
+   "what": "revenue arrives as a thin trickle",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s05c_revenue"
+   ]
+  },
+  {
+   "id": "s05c.8",
    "anchor": {
     "word": "investors",
     "n": 7
    },
-   "offset": 0.0,
-   "shot": "q05c",
-   "what": "a brass pipe from outside tops it up",
+   "offset": -0.3,
+   "shot": "s05c",
+   "what": "the investor valve opens; a gold stream refills the tank",
    "medium": "diagram",
    "region": [
     0,
@@ -4303,18 +5235,18 @@
     1
    ],
    "depicts": [
-    "k_q05c_investors"
+    "k_s05c_investors"
    ]
   },
   {
-   "id": "q06a.1",
+   "id": "s06a.1",
    "anchor": {
     "word": "then",
     "n": 1
    },
    "offset": -0.23,
-   "shot": "q06a",
-   "what": "the floor; the brass pipe into the cash tank slows",
+   "shot": "s06a",
+   "what": "the Nasdaq daily line climbs from November 1999",
    "medium": "cut",
    "region": [
     0,
@@ -4324,155 +5256,14 @@
    ]
   },
   {
-   "id": "q06a.2",
+   "id": "s06a.2",
    "anchor": {
-    "word": "disappear",
+    "word": "confidence",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "the pipe sputters",
-   "medium": "prop",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06a_disappear"
-   ]
-  },
-  {
-   "id": "q06a.3",
-   "anchor": {
-    "word": "falling",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "the board's line falls",
-   "medium": "graphic",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06a_falling"
-   ]
-  },
-  {
-   "id": "q06a.4",
-   "anchor": {
-    "word": "existential",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "the camera pushes in to the tank's brass valve as it shuts",
-   "medium": "prop",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06a_existential"
-   ]
-  },
-  {
-   "id": "q06a.5",
-   "anchor": {
-    "word": "capital",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "the tank level drops to the floor",
-   "medium": "prop",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06a_capital"
-   ]
-  },
-  {
-   "id": "q06a.6",
-   "anchor": {
-    "word": "companies",
-    "n": 6
-   },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "pulling back, bay lights go off one by one",
-   "medium": "graphic",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06a_companies"
-   ]
-  },
-  {
-   "id": "q06a.7",
-   "anchor": {
-    "word": "employees",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "the packer carries his things past the stopped line",
-   "medium": "character-action",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06a_employees"
-   ],
-   "shows_action": true
-  },
-  {
-   "id": "q06d.1",
-   "anchor": {
-    "word": "between",
-    "n": 2
-   },
-   "offset": -0.23,
-   "shot": "q06d",
-   "what": "on the kitchen wall: the line at its peak",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06d_between"
-   ]
-  },
-  {
-   "id": "q06d.2",
-   "anchor": {
-    "word": "bottom",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q06d",
-   "what": "the line falls to the low",
+   "offset": 0.25,
+   "shot": "s06a",
+   "what": "the line reaches its peak: 5,048.62, 10 March 2000",
    "medium": "diagram",
    "region": [
     0,
@@ -4481,17 +5272,288 @@
     1
    ],
    "depicts": [
-    "k_q06d_bottom"
+    "k_s06a_confidence"
    ]
   },
   {
-   "id": "q06d.3",
+   "id": "s06a.3",
+   "anchor": {
+    "word": "valuations",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s06a",
+   "what": "a note: 'Is it really worth 200 times sales?'",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06a_valuations"
+   ]
+  },
+  {
+   "id": "s06a.4",
+   "anchor": {
+    "word": "profitability",
+    "n": 2
+   },
+   "offset": -0.3,
+   "shot": "s06a",
+   "what": "a note: 'When will it ever make a profit?'",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06a_profitability"
+   ]
+  },
+  {
+   "id": "s06a.5",
+   "anchor": {
+    "word": "falling",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s06a",
+   "what": "the line turns down in red from the peak",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06a_falling"
+   ]
+  },
+  {
+   "id": "s06b.1",
+   "anchor": {
+    "word": "for",
+    "n": 4
+   },
+   "offset": -0.23,
+   "shot": "s06b",
+   "what": "the cash tank again, full, with the investor stream still running",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s06b.2",
+   "anchor": {
+    "word": "declining",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "s06b",
+   "what": "the investor valve closes; the gold stream stops",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06b_declining"
+   ]
+  },
+  {
+   "id": "s06b.3",
+   "anchor": {
+    "word": "existential",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s06b",
+   "what": "months of cash left counts down, turning red",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06b_existential"
+   ]
+  },
+  {
+   "id": "s06b.4",
+   "anchor": {
+    "word": "operations",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s06b",
+   "what": "the outflows stop: OUT OF CASH",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06b_operations"
+   ]
+  },
+  {
+   "id": "s06c.1",
+   "anchor": {
+    "word": "companies",
+    "n": 6
+   },
+   "offset": -0.23,
+   "shot": "s06c",
+   "what": "an office building, every window lit",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s06c.2",
+   "anchor": {
+    "word": "shutting",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s06c",
+   "what": "its lights go out window by window; CLOSED",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06c_shutting"
+   ]
+  },
+  {
+   "id": "s06c.3",
+   "anchor": {
+    "word": "employees",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s06c",
+   "what": "staff walk out carrying boxes",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06c_employees"
+   ]
+  },
+  {
+   "id": "s06c.4",
+   "anchor": {
+    "word": "savings",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s06c",
+   "what": "a brokerage statement counts down from $48,200 and blurs away: savings gone",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06c_savings"
+   ]
+  },
+  {
+   "id": "s06d.1",
+   "anchor": {
+    "word": "between",
+    "n": 2
+   },
+   "offset": -0.23,
+   "shot": "s06d",
+   "what": "a chart: 0% at the 10 March 2000 peak",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s06d.2",
+   "anchor": {
+    "word": "peak",
+    "n": 1
+   },
+   "offset": 0.25,
+   "shot": "s06d",
+   "what": "the gap below the peak fills in day by day as a date ticker runs",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06d_peak"
+   ]
+  },
+  {
+   "id": "s06d.3",
+   "anchor": {
+    "word": "bottom",
+    "n": 1
+   },
+   "offset": 0.2,
+   "shot": "s06d",
+   "what": "the low: 9 Oct 2002, 1,114.11",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06d_bottom"
+   ]
+  },
+  {
+   "id": "s06d.4",
    "anchor": {
     "word": "78",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q06d",
+   "offset": -0.1,
+   "shot": "s06d",
    "what": "−77.9%",
    "medium": "diagram",
    "region": [
@@ -4501,76 +5563,18 @@
     1
    ],
    "depicts": [
-    "k_q06d_78"
+    "k_s06d_78"
    ]
   },
   {
-   "id": "q06d.4",
+   "id": "s06e.1",
    "anchor": {
     "word": "imagine",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q06d",
-   "what": "the line runs down the wall onto the statement on the table: $10,000",
-   "medium": "camera",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q06d.5",
-   "anchor": {
-    "word": "ignoring",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q06d",
-   "what": "the figure counts down",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06d_ignoring"
-   ]
-  },
-  {
-   "id": "q06d.6",
-   "anchor": {
-    "word": "2200",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q06d",
-   "what": "$2,207; Dale sets it down and rubs his face",
-   "medium": "character-action",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q06d_2200"
-   ],
-   "shows_action": true
-  },
-  {
-   "id": "q07a.1",
-   "anchor": {
-    "word": "yet",
-    "n": 2
-   },
    "offset": -0.23,
-   "shot": "q07a",
-   "what": "the kitchen window at night",
+   "shot": "s06e",
+   "what": "IMAGINE: $10,000 near the peak",
    "medium": "cut",
    "region": [
     0,
@@ -4580,95 +5584,14 @@
    ]
   },
   {
-   "id": "q07a.2",
+   "id": "s06e.2",
    "anchor": {
-    "word": "growing",
+    "word": "10000",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q07a",
-   "what": "houses on the street light up",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q07a_growing"
-   ]
-  },
-  {
-   "id": "q07a.3",
-   "anchor": {
-    "word": "four",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q07a",
-   "what": "a green line: 43.1%, 2000",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q07a_four"
-   ]
-  },
-  {
-   "id": "q07a.4",
-   "anchor": {
-    "word": "six",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q07a",
-   "what": "… 58.8%, 2002, beside the falling Nasdaq on its own axis",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q07a_six"
-   ]
-  },
-  {
-   "id": "q07b.1",
-   "anchor": {
-    "word": "online",
-    "n": 3
-   },
-   "offset": 0.0,
-   "shot": "q07b",
-   "what": "a delivery van stops at a lit house; Ines takes the parcel",
-   "medium": "character-action",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q07b_online"
-   ],
-   "shows_action": true
-  },
-  {
-   "id": "q07b.2",
-   "anchor": {
-    "word": "advertising",
-    "n": 3
-   },
-   "offset": 0.0,
-   "shot": "q07b",
-   "what": "a lit billboard",
+   "offset": -0.3,
+   "shot": "s06e",
+   "what": "100 $100 notes deal onto the table",
    "medium": "prop",
    "region": [
     0,
@@ -4677,35 +5600,98 @@
     1
    ],
    "depicts": [
-    "k_q07b_advertising"
+    "k_s06e_10000"
    ]
   },
   {
-   "id": "q07b.3",
+   "id": "s06e.3",
    "anchor": {
-    "word": "successful",
+    "word": "tracked",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q07b",
-   "what": "the street's windows all lit",
+   "offset": -0.2,
+   "shot": "s06e",
+   "what": "the index's real path from the peak to the low draws beside them",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s06e_tracked"
    ]
   },
   {
-   "id": "q07c.1",
+   "id": "s06e.4",
    "anchor": {
-    "word": "the",
-    "n": 28
+    "word": "ignoring",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s06e",
+   "what": "Illustration: index level only, no dividends or fees",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06e_ignoring"
+   ]
+  },
+  {
+   "id": "s06e.5",
+   "anchor": {
+    "word": "fallen",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s06e",
+   "what": "a marker runs down the path; notes fade as the value drops",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06e_fallen"
+   ]
+  },
+  {
+   "id": "s06e.6",
+   "anchor": {
+    "word": "2200",
+    "n": 1
+   },
+   "offset": 0.25,
+   "shot": "s06e",
+   "what": "about $2,200 left",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06e_2200"
+   ]
+  },
+  {
+   "id": "s07a.1",
+   "anchor": {
+    "word": "yet",
+    "n": 2
    },
    "offset": -0.23,
-   "shot": "q07c",
-   "what": "the two lines side by side",
+   "shot": "s07a",
+   "what": "AFTER THE CRASH: ten outline figures beside a Nasdaq chart",
    "medium": "cut",
    "region": [
     0,
@@ -4715,14 +5701,245 @@
    ]
   },
   {
-   "id": "q07c.2",
+   "id": "s07a.2",
+   "anchor": {
+    "word": "crash",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s07a",
+   "what": "the index line falls through 2000–01",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07a_crash"
+   ]
+  },
+  {
+   "id": "s07a.3",
+   "anchor": {
+    "word": "growing",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s07a",
+   "what": "the ten figures brighten",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07a_growing"
+   ]
+  },
+  {
+   "id": "s07a.4",
+   "anchor": {
+    "word": "four",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s07a",
+   "what": "4.3 of 10 figures fill green: 43%, 2000",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07a_four"
+   ]
+  },
+  {
+   "id": "s07a.5",
+   "anchor": {
+    "word": "2002",
+    "n": 2
+   },
+   "offset": 0.0,
+   "shot": "s07a",
+   "what": "the year turns to 2002; the index keeps falling",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07a_2002"
+   ]
+  },
+  {
+   "id": "s07a.6",
+   "anchor": {
+    "word": "lowest",
+    "n": 1
+   },
+   "offset": 0.1,
+   "shot": "s07a",
+   "what": "its lowest close: 1,114.11, 9 Oct 2002",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07a_lowest"
+   ]
+  },
+  {
+   "id": "s07a.7",
+   "anchor": {
+    "word": "six",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s07a",
+   "what": "5.9 of 10 figures fill: 59%, 2002",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07a_six"
+   ]
+  },
+  {
+   "id": "s07b.1",
+   "anchor": {
+    "word": "online",
+    "n": 3
+   },
+   "offset": -0.23,
+   "shot": "s07b",
+   "what": "bars rise year by year: US retail e-commerce sales",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07b.2",
+   "anchor": {
+    "word": "kept",
+    "n": 1
+   },
+   "offset": 0.1,
+   "shot": "s07b",
+   "what": "2002, 2003…",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07b.3",
+   "anchor": {
+    "word": "growing",
+    "n": 2
+   },
+   "offset": 0.1,
+   "shot": "s07b",
+   "what": "2004: $70.3B",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07b_growing"
+   ]
+  },
+  {
+   "id": "s07b.4",
+   "anchor": {
+    "word": "successful",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s07b",
+   "what": "×2.6 in four years",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07b_successful"
+   ]
+  },
+  {
+   "id": "s07b.5",
+   "anchor": {
+    "word": "speculation",
+    "n": 2
+   },
+   "offset": -0.35,
+   "shot": "s07b",
+   "what": "the years the Nasdaq fell 78% are shaded: sales grew straight through them",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07b_speculation"
+   ]
+  },
+  {
+   "id": "s07c.1",
+   "anchor": {
+    "word": "the",
+    "n": 28
+   },
+   "offset": -0.23,
+   "shot": "s07c",
+   "what": "THE TECHNOLOGY: US internet use draws 1995 → 2003",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07c.2",
    "anchor": {
     "word": "illusion",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q07c",
-   "what": "the green line holds",
+   "offset": -0.1,
+   "shot": "s07c",
+   "what": "real, and still growing: the line strengthens",
    "medium": "diagram",
    "region": [
     0,
@@ -4731,18 +5948,18 @@
     1
    ],
    "depicts": [
-    "k_q07c_illusion"
+    "k_s07c_illusion"
    ]
   },
   {
-   "id": "q07c.3",
+   "id": "s07c.3",
    "anchor": {
     "word": "unrealistic",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q07c",
-   "what": "the brass outline swells above it",
+   "offset": 0.25,
+   "shot": "s07c",
+   "what": "THE EXPECTATIONS: the Nasdaq's rise and fall draws",
    "medium": "diagram",
    "region": [
     0,
@@ -4751,35 +5968,38 @@
     1
    ],
    "depicts": [
-    "k_q07c_unrealistic"
+    "k_s07c_unrealistic"
    ]
   },
   {
-   "id": "q07c.4",
+   "id": "s07c.4",
+   "anchor": {
+    "word": "expectations",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "s07c",
+   "what": "a gold bubble outline swells around the peak",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07c_expectations"
+   ]
+  },
+  {
+   "id": "s07c.5",
    "anchor": {
     "word": "were",
     "n": 5
    },
-   "offset": 0.0,
-   "shot": "q07c",
-   "what": "the brass outline bursts; the green line is untouched",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q07c.5",
-   "anchor": {
-    "word": "distinction",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q07c",
-   "what": "a divider drawn between them: real / expected",
+   "offset": -0.05,
+   "shot": "s07c",
+   "what": "the bubble bursts; the index line dims",
    "medium": "diagram",
    "region": [
     0,
@@ -4788,24 +6008,47 @@
     1
    ],
    "depicts": [
-    "k_q07c_distinction"
+    "k_s07c_were"
    ]
   },
   {
-   "id": "q07c.6",
+   "id": "s07c.6",
    "anchor": {
-    "word": "artificial",
-    "n": 2
+    "word": "distinction",
+    "n": 1
    },
-   "offset": 0.0,
-   "shot": "q07c",
-   "what": "dissolve toward 2026",
-   "medium": "camera",
+   "offset": -0.2,
+   "shot": "s07c",
+   "what": "a divider draws between the two panels",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s07c_distinction"
+   ]
+  },
+  {
+   "id": "s07c.7",
+   "anchor": {
+    "word": "artificial",
+    "n": 2
+   },
+   "offset": -0.3,
+   "shot": "s07c",
+   "what": "AI today: the technology and the expectations must be judged separately",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07c_artificial"
    ]
   },
   {
@@ -8672,170 +9915,38 @@
    ]
   },
   {
-   "id": "q04b.hc37",
-   "anchor": {
-    "word": "user",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q04b",
-   "what": "held: Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q04d.hc45",
-   "anchor": {
-    "word": "but",
-    "n": 4
-   },
-   "offset": 0.0,
-   "shot": "q04d",
-   "what": "held: More orders meant bigger losses, and a higher price for the company",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q04e.hc49",
-   "anchor": {
-    "word": "profits",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q04e",
-   "what": "held: The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q04e.hc51",
+   "id": "s04g.hc51",
    "anchor": {
     "word": "sometimes",
     "n": 2
    },
    "offset": 0.0,
-   "shot": "q04e",
-   "what": "held: The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q04e.hc54",
-   "anchor": {
-    "word": "distinguishing",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q04e",
-   "what": "held: The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q05b.hc58",
-   "anchor": {
-    "word": "heavily",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q05b",
-   "what": "held: The Nasdaq Composite rose about 86% in 1999 (daily closes 2,192.69 → 4,069.31)",
+   "shot": "s04g",
+   "what": "held: The bet was that size would cut costs below the price: sometimes reasonable, sometimes only speculation",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q05c.hc61",
+   "id": "s06b.hc70",
    "anchor": {
-    "word": "many",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q05c",
-   "what": "held: Underneath, many businesses spent more than they earned and survived only on new investment",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q06a.hc66",
-   "anchor": {
-    "word": "investors",
-    "n": 8
-   },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "held: Confidence went, prices fell; without new money companies could not pay their way, and shut",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q06a.hc68",
-   "anchor": {
-    "word": "for",
-    "n": 4
-   },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "held: Confidence went, prices fell; without new money companies could not pay their way, and shut",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q06a.hc71",
-   "anchor": {
-    "word": "they",
+    "word": "without",
     "n": 3
    },
    "offset": 0.0,
-   "shot": "q06a",
-   "what": "held: Confidence went, prices fell; without new money companies could not pay their way, and shut",
-   "medium": "camera",
+   "shot": "s06b",
+   "what": "held: Without fresh capital, companies that lived on investors' money could not keep running",
+   "medium": "graphic",
    "held": true
   },
   {
-   "id": "q06a.hc74",
-   "anchor": {
-    "word": "investors",
-    "n": 9
-   },
-   "offset": 0.0,
-   "shot": "q06a",
-   "what": "held: Confidence went, prices fell; without new money companies could not pay their way, and shut",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q07a.hc82",
+   "id": "s07a.hc82",
    "anchor": {
     "word": "in",
     "n": 8
    },
    "offset": 0.0,
-   "shot": "q07a",
-   "what": "held: The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q07a.hc84",
-   "anchor": {
-    "word": "by",
-    "n": 3
-   },
-   "offset": 0.0,
-   "shot": "q07a",
-   "what": "held: The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q07a.hc85",
-   "anchor": {
-    "word": "as",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q07a",
-   "what": "held: The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
+   "shot": "s07a",
+   "what": "held: After the crash the internet kept growing: US use went from 43.1% (2000) to 58.8% (2002) while the Nasdaq hit its low",
    "medium": "graphic",
    "held": true
   },

@@ -442,7 +442,7 @@
    "id": "s02h",
    "sequence": "q02",
    "beat": {
-    "t": "66.213-73.632",
+    "t": "66.213-73.732",
     "narration": "To understand the answer, we need to travel back to a time when the internet was still new."
    },
    "understanding": "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it",
@@ -480,820 +480,950 @@
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q03a",
+   "id": "s03a",
    "sequence": "q03",
    "beat": {
-    "t": "73.632-83.165",
+    "t": "73.732-83.165",
     "narration": "During the early 1990s, the internet began to change from a specialized network into something ordinary people could use."
    },
-   "understanding": "In the 1990s the internet went from a specialist network to something ordinary people used",
-   "shot": "establishing",
-   "focal_point": "the strand leaving the trench",
+   "understanding": "In the early 1990s the internet was a specialists' network; by the mid-1990s ordinary people used it at home",
+   "shot": "medium",
+   "focal_point": "the screen: a lab terminal becomes a home desktop",
    "technique": [
-    "scene3d",
-    "peeps",
-    "map"
+    "diegetic",
+    "kinetic-type"
    ],
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "the camera rises off the trench along the strand",
+     "what": "the terminal fades behind a map of linked labs and universities: a network for specialists",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "illustration",
-   "rationale": "q03 · The strand's reach: In the 1990s the internet went from a specialist network to something ordinary people used",
+   "rationale": "q03 · The strand's reach: In the early 1990s the internet was a specialists' network; by the mid-1990s ordinary people used it at home",
    "meaning": {
-    "what": "In the 1990s the internet went from a specialist network to something ordinary people used",
+    "what": "In the early 1990s the internet was a specialists' network; by the mid-1990s ordinary people used it at home",
     "why": "Why the internet looked like an enormous opportunity.",
     "consequence": "The optimism of 1999."
    },
-   "world": "w1",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · an illustrative computer",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "from 2026 back to the 1990s through a 1990s screen"
    },
-   "acting": [
-    {
-     "who": "Dale",
-     "wants": "to close the splice case",
-     "does": "seals the splice case and lowers it into the trench",
-     "feels": "satisfaction"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): the camera rises off the trench along the strand",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps",
-    "map"
+    "diegetic",
+    "kinetic-type"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q03b",
+   "id": "s03b",
    "sequence": "q03",
    "beat": {
     "t": "83.165-93.204",
     "narration": "For the first time, a business could reach customers around the world without opening a single store, and information could travel almost instantly."
    },
-   "understanding": "A business could reach customers anywhere without a shop; information travelled almost instantly",
-   "shot": "map",
-   "focal_point": "routes drawing between towns",
-   "technique": [
-    "map",
-    "diagram"
-   ],
-   "graphics": [
-    {
-     "kind": "standalone",
-     "what": "parcel routes run from one warehouse to many doors",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "illustration",
-   "rationale": "q03 · The strand's reach: A business could reach customers anywhere without a shop; information travelled almost instantly",
-   "meaning": {
-    "what": "A business could reach customers anywhere without a shop; information travelled almost instantly",
-    "why": "Why the internet looked like an enormous opportunity.",
-    "consequence": "The optimism of 1999."
-   },
-   "world": "abstract: a map of the US (illustrative routes)",
-   "transition_in": {
-    "motive": "the camera rises from one trench to the network it joins"
-   },
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "map",
-    "diagram"
-   ],
-   "status": "planned",
-   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
-  },
-  {
-   "id": "q03c",
-   "sequence": "q03",
-   "beat": {
-    "t": "93.204-97.980",
-    "narration": "Entire industries suddenly appeared vulnerable to disruption."
-   },
-   "understanding": "Whole industries looked open to disruption",
-   "shot": "map",
-   "focal_point": "high-street shops dimming",
-   "technique": [
-    "map",
-    "diagram"
-   ],
-   "graphics": [
-    {
-     "kind": "standalone",
-     "what": "the shops dim as the online routes brighten",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "illustration",
-   "rationale": "q03 · The strand's reach: Whole industries looked open to disruption",
-   "meaning": {
-    "what": "Whole industries looked open to disruption",
-    "why": "Why the internet looked like an enormous opportunity.",
-    "consequence": "The optimism of 1999."
-   },
-   "world": "abstract: a map of the US",
-   "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
-   },
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "map",
-    "diagram"
-   ],
-   "status": "planned"
-  },
-  {
-   "id": "q03d",
-   "sequence": "q03",
-   "beat": {
-    "t": "97.980-112.335",
-    "narration": "Entrepreneurs recognised an enormous opportunity. Online shopping, digital advertising, internet banking, and electronic communication promise to change the way economies operated."
-   },
-   "understanding": "Entrepreneurs saw the opportunity: online shopping, advertising, banking and communication",
+   "understanding": "A business could reach customers around the world without a single shop, and information crossed the world almost at once",
    "shot": "diagram",
-   "focal_point": "four new businesses lighting",
+   "focal_point": "the web shop and the turning globe",
    "technique": [
-    "diagram",
-    "motion.js"
+    "diegetic",
+    "map"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a basket lights",
+     "what": "order arcs fly to the shop from cities around the world; its order count climbs",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "illustration",
-   "rationale": "q03 · The strand's reach: Entrepreneurs saw the opportunity: online shopping, advertising, banking and communication",
+   "rationale": "q03 · The strand's reach: A business could reach customers around the world without a single shop, and information crossed the world almost at once",
    "meaning": {
-    "what": "Entrepreneurs saw the opportunity: online shopping, advertising, banking and communication",
+    "what": "A business could reach customers around the world without a single shop, and information crossed the world almost at once",
     "why": "Why the internet looked like an enormous opportunity.",
     "consequence": "The optimism of 1999."
    },
-   "world": "abstract: the new businesses on the map",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a fictional web shop; an illustrative globe",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "from one home computer to everyone it could now reach"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diagram",
-    "motion.js"
+    "diegetic",
+    "map"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q03e",
+   "id": "s03c",
+   "sequence": "q03",
+   "beat": {
+    "t": "93.204-102.492",
+    "narration": "Entire industries suddenly appeared vulnerable to disruption. Entrepreneurs recognised an enormous opportunity."
+   },
+   "understanding": "Whole industries looked open to disruption, and entrepreneurs saw an enormous opportunity",
+   "shot": "diagram",
+   "focal_point": "the high street, then the whiteboard plan",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the shops rise into place one by one",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q03 · The strand's reach: Whole industries looked open to disruption, and entrepreneurs saw an enormous opportunity",
+   "meaning": {
+    "what": "Whole industries looked open to disruption, and entrepreneurs saw an enormous opportunity",
+    "why": "Why the internet looked like an enormous opportunity.",
+    "consequence": "The optimism of 1999."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · fictional shops; a fictional plan",
+   "transition_in": {
+    "motive": "from the businesses at risk to the people who saw the gap"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s03d",
+   "sequence": "q03",
+   "beat": {
+    "t": "102.492-112.335",
+    "narration": "Online shopping, digital advertising, internet banking, and electronic communication promise to change the way economies operated."
+   },
+   "understanding": "Online shopping, advertising, banking and communication promised to change how economies worked",
+   "shot": "diagram",
+   "focal_point": "four screens, each doing its job",
+   "technique": [
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a shop page: Add to cart, Cart: 1 item",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q03 · The strand's reach: Online shopping, advertising, banking and communication promised to change how economies worked",
+   "meaning": {
+    "what": "Online shopping, advertising, banking and communication promised to change how economies worked",
+    "why": "Why the internet looked like an enormous opportunity.",
+    "consequence": "The optimism of 1999."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · four fictional 1990s sites",
+   "transition_in": {
+    "motive": "the opportunity, shown as four working screens"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diegetic"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s03e",
    "sequence": "q03",
    "beat": {
     "t": "112.335-120.819",
     "narration": "Investors wanted to be part of that future. money began flowing into internet companies at a remarkable pace."
    },
-   "understanding": "Investors wanted in: money flowed into internet companies at a remarkable pace",
+   "understanding": "Investors wanted in: money poured into internet companies faster and faster",
    "shot": "diagram",
-   "focal_point": "brass money flowing in",
+   "focal_point": "coins pouring into five towers",
    "technique": [
-    "diagram",
-    "motion.js"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the brass streams pour into the start-up windows",
+     "what": "the towers fill a little",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "illustration",
-   "rationale": "q03 · The strand's reach: Investors wanted in: money flowed into internet companies at a remarkable pace",
+   "rationale": "q03 · The strand's reach: Investors wanted in: money poured into internet companies faster and faster",
    "meaning": {
-    "what": "Investors wanted in: money flowed into internet companies at a remarkable pace",
+    "what": "Investors wanted in: money poured into internet companies faster and faster",
     "why": "Why the internet looked like an enormous opportunity.",
     "consequence": "The optimism of 1999."
    },
-   "world": "abstract: the new businesses on the map",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · five fictional .com companies",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "from what the companies did to who paid for them"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diagram",
-    "motion.js"
+    "diagram"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q04a",
+   "id": "s04a",
    "sequence": "q04",
    "beat": {
     "t": "120.819-131.413",
     "narration": "but something unusual happened. Instead of valuing businesses primarily on their profits, investors increasingly valued them on their potential."
    },
-   "understanding": "Investors began valuing companies on potential, not profits",
-   "shot": "diagram",
-   "focal_point": "two columns: profits and potential",
+   "understanding": "Investors stopped valuing companies on profits and started valuing them on potential",
+   "shot": "insert",
+   "focal_point": "the report, re-marked",
    "technique": [
-    "diagram",
-    "scene3d"
-   ],
-   "graphics": [
-    {
-     "kind": "standalone",
-     "what": "the profits column stays empty",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "mechanism",
-   "rationale": "q04 · The packing floor: Investors began valuing companies on potential, not profits",
-   "meaning": {
-    "what": "Investors began valuing companies on potential, not profits",
-    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
-    "consequence": "The absurdity, felt, not mocked."
-   },
-   "world": "w3",
-   "transition_in": {
-    "motive": "the board from the opening, now explained"
-   },
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "diagram",
-    "scene3d"
-   ],
-   "status": "planned",
-   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
-  },
-  {
-   "id": "q04b",
-   "sequence": "q04",
-   "beat": {
-    "t": "131.413-148.330",
-    "narration": "Website visitors, user growth and market share became important indicators of success, even when companies were losing money. Many businesses believed that profitability could come later. The immediate priority was expansion."
-   },
-   "understanding": "Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first",
-   "shot": "wide",
-   "focal_point": "counters ticking up over a losing floor",
-   "technique": [
-    "scene3d",
-    "peeps",
-    "diagram"
+    "diegetic"
    ],
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "a coral loss counter turns beside them",
+     "what": "its figures: a $58 million loss",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q04 · The packing floor: Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first",
+   "pace": "illustration",
+   "rationale": "q04 · The packing floor: Investors stopped valuing companies on profits and started valuing them on potential",
    "meaning": {
-    "what": "Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first",
+    "what": "Investors stopped valuing companies on profits and started valuing them on potential",
     "why": "A business that loses money per order loses more as it grows, yet its price rose.",
     "consequence": "The absurdity, felt, not mocked."
    },
-   "world": "w3",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a fictional analyst's report",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "a new measuring stick, written over the old one"
    },
-   "acting": [
-    {
-     "who": "shift lead",
-     "wants": "to hit the visitor target",
-     "does": "ticks the visitor count on her clipboard and waves another bay into use",
-     "feels": "drive"
-    }
-   ],
+   "insert_reason": "the change of method is clearest as a real-looking document being re-marked",
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps",
-    "diagram"
+    "diegetic"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q04c",
+   "id": "s04b",
+   "sequence": "q04",
+   "beat": {
+    "t": "131.413-140.386",
+    "narration": "Website visitors, user growth and market share became important indicators of success, even when companies were losing money."
+   },
+   "understanding": "Visitors, users and market share became the measures of success, even while the company lost money",
+   "shot": "diagram",
+   "focal_point": "three green tiles and a red one",
+   "technique": [
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a dashboard tile: visitors per month climbs",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q04 · The packing floor: Visitors, users and market share became the measures of success, even while the company lost money",
+   "meaning": {
+    "what": "Visitors, users and market share became the measures of success, even while the company lost money",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a fictional investor dashboard",
+   "transition_in": {
+    "motive": "the measures investors watched, side by side with the one they ignored"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diegetic"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s04c",
+   "sequence": "q04",
+   "beat": {
+    "t": "140.386-148.330",
+    "narration": "Many businesses believed that profitability could come later. The immediate priority was expansion."
+   },
+   "understanding": "Profit could come later; expansion came first",
+   "shot": "diagram",
+   "focal_point": "the PROFIT note moving right",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the PROFIT note is peeled off and moved to 2001",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q04 · The packing floor: Profit could come later; expansion came first",
+   "meaning": {
+    "what": "Profit could come later; expansion came first",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a fictional plan board",
+   "transition_in": {
+    "motive": "the plan board makes 'later' a physical move"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s04d",
    "sequence": "q04",
    "beat": {
     "t": "148.330-158.024",
     "narration": "Imagine launching an online store that loses money on every order. Each $20 sale costs $25 to deliver."
    },
-   "understanding": "One order: a $20-dollar sale that costs $25 to deliver",
-   "shot": "medium-close",
-   "focal_point": "one carton with two tags",
+   "understanding": "One order: a $20 sale that costs $25 to deliver, so each order loses $5",
+   "shot": "diagram",
+   "focal_point": "the carton passing three costs",
    "technique": [
-    "scene3d",
-    "peeps",
-    "diegetic"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "a green $20 sale tag",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "mechanism",
-   "rationale": "q04 · The packing floor: One order: a $20-dollar sale that costs $25 to deliver",
-   "meaning": {
-    "what": "One order: a $20-dollar sale that costs $25 to deliver",
-    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
-    "consequence": "The absurdity, felt, not mocked."
-   },
-   "world": "w3",
-   "transition_in": {
-    "motive": "close in on one order"
-   },
-   "acting": [
-    {
-     "who": "packer",
-     "wants": "to get the order out",
-     "does": "tapes the carton shut and slaps on the label",
-     "feels": "busy"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "scene3d",
-    "peeps",
-    "diegetic"
-   ],
-   "status": "planned",
-   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
-  },
-  {
-   "id": "q04d",
-   "sequence": "q04",
-   "beat": {
-    "t": "158.024-178.081",
-    "narration": "Under normal circumstances, investors would question whether such a business could survive. But during the dot -com boom, rapid expansion could attract additional investment and push a company's valuation even higher. More orders meant bigger losses and yet a higher price for the company."
-   },
-   "understanding": "More orders meant bigger losses, and a higher price for the company",
-   "shot": "wide",
-   "focal_point": "the loss counter and valuation board climbing together",
-   "technique": [
-    "scene3d",
-    "peeps",
-    "diegetic"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "the packer glances at the loss tray",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "mechanism",
-   "rationale": "q04 · The packing floor: More orders meant bigger losses, and a higher price for the company",
-   "meaning": {
-    "what": "More orders meant bigger losses, and a higher price for the company",
-    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
-    "consequence": "The absurdity, felt, not mocked."
-   },
-   "world": "w3",
-   "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
-   },
-   "acting": [
-    {
-     "who": "packer",
-     "wants": "to keep up with the line",
-     "does": "slides carton after carton to the van, glancing up at the climbing board",
-     "feels": "pride turning to doubt"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "scene3d",
-    "peeps",
-    "diegetic"
-   ],
-   "status": "planned",
-   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
-  },
-  {
-   "id": "q04e",
-   "sequence": "q04",
-   "beat": {
-    "t": "178.081-200.579",
-    "narration": "The expectation was that once the company became large enough, profits would eventually follow. sometimes that expectation was reasonable. Sometimes, it was little more than speculation. and as stock prices continued rising, distinguishing between the two became increasingly difficult."
-   },
-   "understanding": "The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
-   "shot": "medium",
-   "focal_point": "the road to 'profits'",
-   "technique": [
-    "scene3d",
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "some cartons carry a sound green seal",
+     "what": "a carton appears on the track",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q04 · The packing floor: The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
+   "pace": "illustration",
+   "rationale": "q04 · The packing floor: One order: a $20 sale that costs $25 to deliver, so each order loses $5",
    "meaning": {
-    "what": "The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
+    "what": "One order: a $20 sale that costs $25 to deliver, so each order loses $5",
     "why": "A business that loses money per order loses more as it grows, yet its price rose.",
     "consequence": "The absurdity, felt, not mocked."
    },
-   "world": "w3",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · one order, followed",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "close in on one order"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
     "diagram"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q05a",
+   "id": "s04e",
+   "sequence": "q04",
+   "beat": {
+    "t": "158.024-164.258",
+    "narration": "Under normal circumstances, investors would question whether such a business could survive."
+   },
+   "understanding": "Normally investors would ask whether a business losing money on every order could survive",
+   "shot": "diagram",
+   "focal_point": "the coin pile shrinking",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a note: 'When does the money run out?'",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q04 · The packing floor: Normally investors would ask whether a business losing money on every order could survive",
+   "meaning": {
+    "what": "Normally investors would ask whether a business losing money on every order could survive",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · fictional figures",
+   "transition_in": {
+    "motive": "from one order to thousands of them"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s04f",
+   "sequence": "q04",
+   "beat": {
+    "t": "164.258-178.081",
+    "narration": "But during the dot -com boom, rapid expansion could attract additional investment and push a company's valuation even higher. More orders meant bigger losses and yet a higher price for the company."
+   },
+   "understanding": "During the boom, growth attracted investment: more orders meant bigger losses and yet a higher price",
+   "shot": "diagram",
+   "focal_point": "three bars growing together",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "10,000 orders, −$50K, $50M",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q04 · The packing floor: During the boom, growth attracted investment: more orders meant bigger losses and yet a higher price",
+   "meaning": {
+    "what": "During the boom, growth attracted investment: more orders meant bigger losses and yet a higher price",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · fictional figures",
+   "transition_in": {
+    "motive": "the mechanism behind the boom, in three linked bars"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s04g",
+   "sequence": "q04",
+   "beat": {
+    "t": "178.081-192.018",
+    "narration": "The expectation was that once the company became large enough, profits would eventually follow. sometimes that expectation was reasonable. Sometimes, it was little more than speculation."
+   },
+   "understanding": "The bet was that size would cut costs below the price: sometimes reasonable, sometimes only speculation",
+   "shot": "chart",
+   "focal_point": "cost per order splitting into two futures",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a dashed gold path: the expectation that costs fall with scale",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q04 · The packing floor: The bet was that size would cut costs below the price: sometimes reasonable, sometimes only speculation",
+   "meaning": {
+    "what": "The bet was that size would cut costs below the price: sometimes reasonable, sometimes only speculation",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · two hypothetical companies",
+   "transition_in": {
+    "motive": "the expectation drawn as a path, then tested"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s04h",
+   "sequence": "q04",
+   "beat": {
+    "t": "192.018-200.579",
+    "narration": "and as stock prices continued rising, distinguishing between the two became increasingly difficult."
+   },
+   "understanding": "As prices kept rising, the sound companies and the speculative ones became hard to tell apart",
+   "shot": "chart",
+   "focal_point": "two price lines becoming one",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "their labels blur away as the lines converge",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q04 · The packing floor: As prices kept rising, the sound companies and the speculative ones became hard to tell apart",
+   "meaning": {
+    "what": "As prices kept rising, the sound companies and the speculative ones became hard to tell apart",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · two hypothetical companies",
+   "transition_in": {
+    "motive": "the two futures from the last shot, now as share prices"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s05a",
    "sequence": "q05",
    "beat": {
     "t": "200.579-207.160",
     "narration": "By the beginning of 2000, enthusiasm for internet companies had reached fever pitch."
    },
-   "understanding": "By 2000 the fever peaked: Dale put $10,000 into a tech fund",
-   "shot": "medium",
-   "focal_point": "Dale opening the welcome statement",
+   "understanding": "By the start of 2000, enthusiasm for internet companies was at fever pitch",
+   "shot": "diagram",
+   "focal_point": "the calendar page and the gauge",
    "technique": [
-    "peeps",
-    "2.5d"
+    "kinetic-type",
+    "diagram"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "he opens it: $10,000 invested",
+     "kind": "standalone",
+     "what": "the page flips to 1 January 2000",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "diagram",
-   "rationale": "q05 · The statement on the table: By 2000 the fever peaked: Dale put $10,000 into a tech fund",
+   "pace": "transition",
+   "rationale": "q05 · The statement on the table: By the start of 2000, enthusiasm for internet companies was at fever pitch",
    "meaning": {
-    "what": "By 2000 the fever peaked: Dale put $10,000 into a tech fund",
+    "what": "By the start of 2000, enthusiasm for internet companies was at fever pitch",
     "why": "Prices rose fastest when businesses were weakest.",
     "consequence": "Euphoria with a crack in it."
    },
-   "world": "w2",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a calendar; fictional tickers",
    "transition_in": {
-    "motive": "from the store's board to one family's stake"
+    "motive": "the calendar carries us to 2000"
    },
-   "acting": [
-    {
-     "who": "Dale",
-     "wants": "to share in the boom he is building",
-     "does": "opens the fund's welcome letter at the kitchen table and smiles",
-     "feels": "hope"
-    }
-   ],
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "peeps",
-    "2.5d"
+    "kinetic-type",
+    "diagram"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q05b",
+   "id": "s05b",
    "sequence": "q05",
    "beat": {
     "t": "207.160-217.339",
     "narration": "The NASDAQ composite, heavily influenced by technology stocks, had climbed roughly 86% in 1999 alone."
    },
-   "understanding": "The Nasdaq Composite rose about 86% in 1999 (daily closes 2,192.69 → 4,069.31)",
+   "understanding": "The Nasdaq Composite, heavy in technology stocks, rose 85.6% in 1999 (daily closes 2,192.69 → 4,069.31)",
    "shot": "chart",
-   "focal_point": "the Nasdaq 1999 line climbing up the wall",
+   "focal_point": "the 1999 line and the +85.6% counter",
    "technique": [
     "standalone-chart"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the real Nasdaq daily line climbs through 1999",
+     "what": "a tag: an index heavily weighted toward technology stocks",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "diagram",
-   "rationale": "q05 · The statement on the table: The Nasdaq Composite rose about 86% in 1999 (daily closes 2,192.69 → 4,069.31)",
+   "pace": "illustration",
+   "rationale": "q05 · The statement on the table: The Nasdaq Composite, heavy in technology stocks, rose 85.6% in 1999 (daily closes 2,192.69 → 4,069.31)",
    "meaning": {
-    "what": "The Nasdaq Composite rose about 86% in 1999 (daily closes 2,192.69 → 4,069.31)",
+    "what": "The Nasdaq Composite, heavy in technology stocks, rose 85.6% in 1999 (daily closes 2,192.69 → 4,069.31)",
     "why": "Prices rose fastest when businesses were weakest.",
     "consequence": "Euphoria with a crack in it."
    },
-   "world": "w2",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · Nasdaq data",
    "transition_in": {
-    "motive": "the printed line becomes the real one"
+    "motive": "from the gauge to the real number behind it"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
     "standalone-chart"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q05c",
+   "id": "s05c",
    "sequence": "q05",
    "beat": {
     "t": "217.339-235.893",
     "narration": "But beneath the rising stock prices, many businesses were struggling. They were spending heavily on advertising, employees and infrastructure without earning enough revenue to sustain themselves. Their survival depended on investors continuing to provide capital."
    },
-   "understanding": "Underneath, many businesses spent more than they earned and survived only on new investment",
-   "shot": "wide",
-   "focal_point": "a cash tank kept full from outside",
+   "understanding": "Beneath the rising prices, many companies spent more than they earned and lived on investors' money",
+   "shot": "diagram",
+   "focal_point": "the cash tank",
    "technique": [
-    "scene3d",
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the advertising tap",
+     "what": "BENEATH THE RISING PRICES: the share price keeps climbing",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "diagram",
-   "rationale": "q05 · The statement on the table: Underneath, many businesses spent more than they earned and survived only on new investment",
+   "pace": "mechanism",
+   "rationale": "q05 · The statement on the table: Beneath the rising prices, many companies spent more than they earned and lived on investors' money",
    "meaning": {
-    "what": "Underneath, many businesses spent more than they earned and survived only on new investment",
+    "what": "Beneath the rising prices, many companies spent more than they earned and lived on investors' money",
     "why": "Prices rose fastest when businesses were weakest.",
     "consequence": "Euphoria with a crack in it."
    },
-   "world": "w3",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a fictional company",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "under the share price, the mechanism that kept it alive"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
     "diagram"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q06a",
+   "id": "s06a",
    "sequence": "q06",
    "beat": {
-    "t": "235.893-268.018",
-    "narration": "then confidence began to disappear. investors began to worry about company valuations and profitability. Stock prices started falling. For businesses that depended on external financing, declining investor confidence became an existential threat. Without fresh capital, they could no longer finance their operations. Companies began shutting down, employees lost their jobs, investors watched their savings evaporate."
+    "t": "235.893-247.614",
+    "narration": "then confidence began to disappear. investors began to worry about company valuations and profitability. Stock prices started falling."
    },
-   "understanding": "Confidence went, prices fell; without new money companies could not pay their way, and shut",
-   "shot": "medium",
-   "focal_point": "the brass pipe slowing, its valve shutting, the bays going dark",
+   "understanding": "Confidence went; investors worried about valuations and profits; prices fell from the 10 March 2000 peak (5,048.62)",
+   "shot": "chart",
+   "focal_point": "the line to the peak, then the turn",
    "technique": [
-    "scene3d",
-    "peeps",
-    "lightfx",
-    "diegetic"
+    "standalone-chart"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "the pipe sputters",
+     "kind": "standalone",
+     "what": "the line reaches its peak: 5,048.62, 10 March 2000",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "emotional",
-   "rationale": "q06 · The packing floor goes dark, the statement arrives: Confidence went, prices fell; without new money companies could not pay their way, and shut",
+   "pace": "illustration",
+   "rationale": "q06 · The packing floor goes dark, the statement arrives: Confidence went; investors worried about valuations and profits; prices fell from the 10 March 2000 peak (5,048.62)",
    "meaning": {
-    "what": "Confidence went, prices fell; without new money companies could not pay their way, and shut",
+    "what": "Confidence went; investors worried about valuations and profits; prices fell from the 10 March 2000 peak (5,048.62)",
     "why": "Without fresh capital, the money-losing businesses died, and the index fell 78%.",
     "consequence": "Loss in the home."
    },
-   "world": "w3",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · Nasdaq data",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "from the money going in to confidence going out"
    },
-   "acting": [
-    {
-     "who": "shift lead",
-     "wants": "good news",
-     "does": "watches the board fall, lowers her clipboard and looks to the tank as its valve shuts",
-     "feels": "dread"
-    },
-    {
-     "who": "packer",
-     "wants": "to keep his job",
-     "does": "carries a box of his things past the stopped line toward the door",
-     "feels": "loss"
-    }
-   ],
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps",
-    "lightfx",
-    "diegetic"
+    "standalone-chart"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q06d",
+   "id": "s06b",
    "sequence": "q06",
    "beat": {
-    "t": "268.018-292.349",
-    "narration": "Between its peak in March 2000 and the subsequent market bottom in 2002, the NASDAQ lost roughly 78% of its value. Imagine investing $10,000 near the peak in a portfolio that tracked the index. Ignoring dividends and fees, that investment would have fallen to about $2,200."
+    "t": "247.614-260.727",
+    "narration": "For businesses that depended on external financing, declining investor confidence became an existential threat. Without fresh capital, they could no longer finance their operations."
    },
-   "understanding": "Peak to low the Nasdaq lost about 78% (daily closes 5,048.62, 10 Mar 2000 → 1,114.11, 9 Oct 2002): $10,000 at the peak became about $2,207 (index level only)",
-   "shot": "chart",
-   "focal_point": "the Nasdaq line falling down the wall to the statement",
+   "understanding": "Without fresh capital, companies that lived on investors' money could not keep running",
+   "shot": "diagram",
+   "focal_point": "the tank running dry",
    "technique": [
-    "standalone-chart",
-    "peeps",
-    "diegetic"
+    "diagram"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "the line falls to the low",
+     "kind": "standalone",
+     "what": "the investor valve closes; the gold stream stops",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "emotional",
-   "rationale": "q06 · The packing floor goes dark, the statement arrives: Peak to low the Nasdaq lost about 78% (daily closes 5,048.62, 10 Mar 2000 → 1,114.11, 9 Oct 2002): $10,000 at the peak became about $2,207 (index level only)",
+   "pace": "mechanism",
+   "rationale": "q06 · The packing floor goes dark, the statement arrives: Without fresh capital, companies that lived on investors' money could not keep running",
    "meaning": {
-    "what": "Peak to low the Nasdaq lost about 78% (daily closes 5,048.62, 10 Mar 2000 → 1,114.11, 9 Oct 2002): $10,000 at the peak became about $2,207 (index level only)",
+    "what": "Without fresh capital, companies that lived on investors' money could not keep running",
     "why": "Without fresh capital, the money-losing businesses died, and the index fell 78%.",
     "consequence": "Loss in the home."
    },
-   "world": "w2",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a fictional company",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "the same tank, with its lifeline cut"
    },
-   "acting": [
-    {
-     "who": "Dale",
-     "wants": "to be wrong about the number",
-     "does": "sets the statement down and rubs his face",
-     "feels": "loss"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): the line runs down the wall onto the statement on the table: $10,000",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "standalone-chart",
-    "peeps",
-    "diegetic"
+    "diagram"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q07a",
+   "id": "s06c",
+   "sequence": "q06",
+   "beat": {
+    "t": "260.727-268.018",
+    "narration": "Companies began shutting down, employees lost their jobs, investors watched their savings evaporate."
+   },
+   "understanding": "Companies shut, employees lost their jobs, investors' savings vanished",
+   "shot": "diagram",
+   "focal_point": "three panels",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "its lights go out window by window; CLOSED",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q06 · The packing floor goes dark, the statement arrives: Companies shut, employees lost their jobs, investors' savings vanished",
+   "meaning": {
+    "what": "Companies shut, employees lost their jobs, investors' savings vanished",
+    "why": "Without fresh capital, the money-losing businesses died, and the index fell 78%.",
+    "consequence": "Loss in the home."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustrative office, staff and account",
+   "transition_in": {
+    "motive": "the consequences of the empty tank"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s06d",
+   "sequence": "q06",
+   "beat": {
+    "t": "268.018-278.648",
+    "narration": "Between its peak in March 2000 and the subsequent market bottom in 2002, the NASDAQ lost roughly 78% of its value."
+   },
+   "understanding": "From the March 2000 peak to the 2002 bottom the Nasdaq lost about 78% (daily closes 5,048.62 → 1,114.11)",
+   "shot": "chart",
+   "focal_point": "the drawdown filling down",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the gap below the peak fills in day by day as a date ticker runs",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q06 · The packing floor goes dark, the statement arrives: From the March 2000 peak to the 2002 bottom the Nasdaq lost about 78% (daily closes 5,048.62 → 1,114.11)",
+   "meaning": {
+    "what": "From the March 2000 peak to the 2002 bottom the Nasdaq lost about 78% (daily closes 5,048.62 → 1,114.11)",
+    "why": "Without fresh capital, the money-losing businesses died, and the index fell 78%.",
+    "consequence": "Loss in the home."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · Nasdaq data",
+   "transition_in": {
+    "motive": "the fall, measured from the top"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s06e",
+   "sequence": "q06",
+   "beat": {
+    "t": "278.648-292.349",
+    "narration": "Imagine investing $10,000 near the peak in a portfolio that tracked the index. Ignoring dividends and fees, that investment would have fallen to about $2,200."
+   },
+   "understanding": "$10,000 invested at the peak in an index tracker would have fallen to about $2,207 (index level only, no dividends or fees)",
+   "shot": "diagram",
+   "focal_point": "100 notes and the index path",
+   "technique": [
+    "diagram",
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "100 $100 notes deal onto the table",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q06 · The packing floor goes dark, the statement arrives: $10,000 invested at the peak in an index tracker would have fallen to about $2,207 (index level only, no dividends or fees)",
+   "meaning": {
+    "what": "$10,000 invested at the peak in an index tracker would have fallen to about $2,207 (index level only, no dividends or fees)",
+    "why": "Without fresh capital, the money-losing businesses died, and the index fell 78%.",
+    "consequence": "Loss in the home."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · Nasdaq data; illustrative notes",
+   "transition_in": {
+    "motive": "from the index to one person's money"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "standalone-chart"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s07a",
    "sequence": "q07",
    "beat": {
     "t": "292.349-310.108",
     "narration": "Yet something remarkable happened after the crash. The internet continued growing. In 2000, about four in 10 Americans used the internet. By 2002, as the NASDAQ reached its lowest point, nearly six in 10 did."
    },
-   "understanding": "The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
+   "understanding": "After the crash the internet kept growing: US use went from 43.1% (2000) to 58.8% (2002) while the Nasdaq hit its low",
    "shot": "chart",
-   "focal_point": "houses lighting along the street",
+   "focal_point": "ten people and the falling index",
    "technique": [
-    "standalone-chart",
-    "scene3d"
+    "standalone-chart"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "houses on the street light up",
+     "what": "the index line falls through 2000–01",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "diagram",
-   "rationale": "q07 · Two real lines, one window: The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
+   "pace": "illustration",
+   "rationale": "q07 · Two real lines, one window: After the crash the internet kept growing: US use went from 43.1% (2000) to 58.8% (2002) while the Nasdaq hit its low",
    "meaning": {
-    "what": "The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
+    "what": "After the crash the internet kept growing: US use went from 43.1% (2000) to 58.8% (2002) while the Nasdaq hit its low",
     "why": "Use kept rising while prices collapsed: the technology was real, the expectations were not.",
     "consequence": "The penny drops."
    },
-   "world": "w2",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · World Bank and Nasdaq data",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "the two lines from the opening, now side by side"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "standalone-chart",
-    "scene3d"
+    "standalone-chart"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q07b",
+   "id": "s07b",
    "sequence": "q07",
    "beat": {
     "t": "310.108-321.694",
     "narration": "Online shopping and digital advertising kept growing and businesses built successful models around technologies that had once attracted excessive speculation."
    },
-   "understanding": "Online shopping and advertising kept growing into real businesses",
-   "shot": "wide",
-   "focal_point": "a delivery van and a billboard on the street",
+   "understanding": "Online shopping kept growing: US retail e-commerce sales rose from $27.2 billion (2000) to $70.3 billion (2004)",
+   "shot": "chart",
+   "focal_point": "five rising bars and the crash band",
    "technique": [
-    "2.5d",
-    "peeps"
+    "standalone-chart"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "a lit billboard",
+     "kind": "standalone",
+     "what": "2002, 2003…",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "diagram",
-   "rationale": "q07 · Two real lines, one window: Online shopping and advertising kept growing into real businesses",
+   "pace": "illustration",
+   "rationale": "q07 · Two real lines, one window: Online shopping kept growing: US retail e-commerce sales rose from $27.2 billion (2000) to $70.3 billion (2004)",
    "meaning": {
-    "what": "Online shopping and advertising kept growing into real businesses",
+    "what": "Online shopping kept growing: US retail e-commerce sales rose from $27.2 billion (2000) to $70.3 billion (2004)",
     "why": "Use kept rising while prices collapsed: the technology was real, the expectations were not.",
     "consequence": "The penny drops."
    },
-   "world": "w2",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · Census data",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "from people online to what they bought"
    },
-   "acting": [
-    {
-     "who": "Ines (17)",
-     "wants": "her parcel",
-     "does": "takes a delivery at the door",
-     "feels": "ordinary"
-    }
-   ],
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "2.5d",
-    "peeps"
+    "standalone-chart"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q07c",
+   "id": "s07c",
    "sequence": "q07",
    "beat": {
     "t": "321.694-338.136",
     "narration": "The internet was not the illusion. the unrealistic financial expectations surrounding many internet companies were. and that distinction is essential to understanding artificial intelligence today."
    },
-   "understanding": "The internet was real; the financial expectations were the illusion",
-   "shot": "diagram",
-   "focal_point": "the green line staying, the brass outline popping",
+   "understanding": "The internet was real; the unrealistic financial expectations were the illusion, and that distinction is the lens for AI",
+   "shot": "chart",
+   "focal_point": "the two panels; the bubble popping",
    "technique": [
+    "standalone-chart",
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the green line holds",
+     "what": "real, and still growing: the line strengthens",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "diagram",
-   "rationale": "q07 · Two real lines, one window: The internet was real; the financial expectations were the illusion",
+   "pace": "illustration",
+   "rationale": "q07 · Two real lines, one window: The internet was real; the unrealistic financial expectations were the illusion, and that distinction is the lens for AI",
    "meaning": {
-    "what": "The internet was real; the financial expectations were the illusion",
+    "what": "The internet was real; the unrealistic financial expectations were the illusion, and that distinction is the lens for AI",
     "why": "Use kept rising while prices collapsed: the technology was real, the expectations were not.",
     "consequence": "The penny drops."
    },
-   "world": "abstract: the two lines",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · World Bank and Nasdaq data",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "the lesson, set up as the question for AI"
    },
-   "camera": "camera moves with a motive (depth.js / scene3d): dissolve toward 2026",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
+    "standalone-chart",
     "diagram"
    ],
-   "status": "planned",
+   "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {

@@ -72,6 +72,10 @@ Labels are short: `TAG · what · period · source`. Example: `ESTIMATE · AI in
 - https://fred.stlouisfed.org/series/UNRATE — 3.8% (Apr 2000) → 6.3% (Jun 2003). ACTUAL. (c07_11b)
 - https://fred.stlouisfed.org/series/USREC — recession Mar–Nov 2001.
 
+### 9. US Census Bureau, Quarterly Retail E-Commerce Sales (not seasonally adjusted), via FRED
+- https://fred.stlouisfed.org/series/ECOMNSA — $ millions; saved `data/census_ecommerce_retail_sales_quarterly_ECOMNSA.csv`
+  (retrieved 2026-12-03). Calendar-year sums: $27.2B (2000) → $43.5B (2002) → $70.3B (2004). ACTUAL, current dollars. (c03_17)
+
 ## YouTube description: references
 
 ```
