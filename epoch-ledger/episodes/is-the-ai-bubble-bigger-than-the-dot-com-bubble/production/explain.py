@@ -78,7 +78,8 @@ def flow(sid: str, idd: str, d: str, n: int, token: str, at: float, a: float, ev
            f" p = Math.max(0, Math.min(1, p)); const q = P.getPointAtLength(e(p) * L); g.setAttribute('transform', 'translate(' + q.x + ',' + q.y + ')');"
            f" g.setAttribute('opacity', on ? 1 : 0); }}); }};"
            f" tl.set(o, {{ t: 0, onUpdate: f }}, {a:.3f});"
-           f" tl.fromTo(o, {{ t: 0 }}, {{ t: {total:.3f}, duration: {total:.3f}, ease: 'none', immediateRender: false, onUpdate: f }}, {at:.3f}); }})();")
+           f" tl.fromTo(o, {{ t: 0 }}, {{ t: {total:.3f}, duration: {total:.3f}, ease: 'none', immediateRender: false, onUpdate: f }}, {at:.3f});"
+           + ("" if keep else f" tl.set(T, {{ attr: {{ opacity: 0 }} }}, {at + total + .02:.3f});") + " })();")
     return svg, jsx
 
 

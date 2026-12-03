@@ -678,7 +678,7 @@ def s04f(sid, a, b):
     html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + f'<div style="position:absolute;left:110px;top:96px" class="kick">THE BOOM\'S LOGIC</div>'
             + html_bars + inv + loop_ + f'<svg class="full" viewBox="0 0 1920 1080">{fsvg}</svg>' + grain(sid, .12)
             + EF.badge("EXPLAINER", "Illustration · fictional figures; losses = orders × $5 · bars not to scale", 56, 30))
-    fmt_o, fmt_l, fmt_v = ("Math.round(v).toLocaleString('en-US')", "v >= 1000 ? '−$' + (v / 1000).toFixed(1) + 'M' : '−$' + Math.round(v) + 'K'",
+    fmt_o, fmt_l, fmt_v = ("Math.round(v).toLocaleString('en-US')", "v < .5 ? '0' : v >= 1000 ? '−$' + (v / 1000).toFixed(1) + 'M' : '−$' + Math.round(v) + 'K'",
                            "v >= 1000 ? '$' + (v / 1000).toFixed(1) + 'B' : '$' + Math.round(v) + 'M'")
     def grow(col, cid, v0, v1, f, t, fmt, dur=.8):
         return [count(f"{sid}-{cid}", v0, v1, t, dur, fmt), f"tl.to('#{sid}-{col}', {{ scaleY: {f:.3f}, duration: {dur}, ease: 'power2.inOut' }}, {t:.3f});"]
@@ -1361,7 +1361,7 @@ def s07c(sid, a, b):
             f'<div style="font:600 24px Inter;color:{MUTED};margin-top:6px">US internet use, % of people · World Bank (ITU)</div></div>'
             f'<div id="{sid}-t2" style="position:absolute;left:{RX0}px;top:220px;width:700px"><div class="kick" style="color:{GOLD}">THE EXPECTATIONS</div>'
             f'<div style="font:600 24px Inter;color:{MUTED};margin-top:6px">Nasdaq Composite, daily closes</div></div>'
-            f'<div id="{sid}-ok" style="position:absolute;left:{lsx(2003) - 220:.0f}px;top:{lsy(WB[2003]) - 80:.0f}px;font:700 30px Inter;color:{GREEN}">real, and still growing</div>'
+            f'<div id="{sid}-ok" style="position:absolute;left:{lsx(2003) - 280:.0f}px;top:{lsy(WB[2003]) - 80:.0f}px;font:700 30px Inter;color:{GREEN}">real, and still growing</div>'
             f'<div id="{sid}-q0" style="position:absolute;left:120px;top:150px;font:800 30px Inter;color:{GREEN};white-space:nowrap"></div>'
             f'<div id="{sid}-q1" style="position:absolute;left:965px;top:150px;font:800 30px Inter;color:{GOLD};white-space:nowrap"></div>')
     html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + svg + coms + labs + grain(sid, .12)
