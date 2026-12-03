@@ -17,13 +17,14 @@ approved 2026-11-24). Its builder reproduces the approved composition byte-for-b
 
 | Path | What it is |
 |---|---|
-| `kit/characters.py` | Maya (walk / bust / phone poses) and the loan officer — outlined, two-tone shaded SVG rigs with blink lids and pivot-ready limbs |
-| `kit/rig.py`, `kit/rig.js` | Jointed character rig v2 (elbows, knees, neck, props), varied crowd looks, pose library, natural walk, seeded ambient acting, expressions |
+| `kit/peeps.py`, `kit/peeps.js` | **People (production): Open Peeps 2.5D** — the artist's own parts with locked identities and wardrobe continuity; lit layers, contact and cast shadows, face swaps, blinks, nods, weight shifts, walk paths and cut-out joints in HyperFrames scenes (asset-gated). Approved implementations: `config/capabilities.json`; mandatory `scripts/preflight.py` |
+| `kit/characters.py` | *(legacy)* Maya (walk / bust / phone poses) and the loan officer — outlined, two-tone shaded SVG rigs with blink lids and pivot-ready limbs |
+| `kit/rig.py`, `kit/rig.js` | *(legacy)* Jointed character rig v2 (elbows, knees, neck, props), varied crowd looks, pose library, natural walk, seeded ambient acting, expressions |
 | `kit/motion.js`, `kit/motion.py`, `kit/three_kit.js` | **Motion kit**: kinetic type, draw-on, diagrams, focus/context, flows, counters, bars, ambient life, parallax, stutter, end screen; isometric, Natural Earth maps and routes; 3D camera keys, procedural surfaces, flow fields (guide: `skills/creative/epoch-ledger-motion-craft.md`) |
 | `scripts/layout_check.mjs` | Text-collision QA over the timeline (no rendering) |
 | `kit/scene3d.js` | **Art direction v2**: illustrated vector-3D engine: real perspective camera, sun/sky/lamp lighting, fog, soft shadows, CC0 textures, art mapped on surfaces, depth-sorted character sprites |
 | `kit/lightfx.py` | Skies, haze, light shafts, bloom, depth of field, colour grade + grain |
-| `kit/rig3.py` | Character rig v3: 7.5-head figures with detailed faces, hands, costumes, IK poses; `closeup_svg` modelled close-ups |
+| `kit/rig3.py` | *(legacy)* Character rig v3: 7.5-head figures with detailed faces, hands, costumes, IK poses; `closeup_svg` modelled close-ups |
 | `kit/diegetic.py` | Financial data on objects: whiteboard chart, CRT chart, market board, gauge, press clipping |
 | `kit/treatment.py` | Creative treatment checker (STANDARD §3A): thesis, through-line, worlds, concepts incl. the literal baseline, accuracy, acting, transitions, human anchor; hero storyboard gate (`--gate motion`); writes `treatment.md` |
 | `direction/` | Creative references (not templates): `VISUAL_LANGUAGE.md`, `CONCEPT_NOTES.md`, `used_devices.json` (signatures and metaphors already used) |

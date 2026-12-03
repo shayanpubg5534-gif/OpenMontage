@@ -20,9 +20,11 @@ HERE = Path(__file__).resolve().parent
 KIT_ROOT = HERE.parents[1]
 sys.path.insert(0, str(KIT_ROOT))
 sys.path.insert(0, str(HERE / "production"))
+sys.path.insert(0, str(KIT_ROOT / "scripts"))
 
 from kit.assemble import Scene, assemble  # noqa: E402
 from kit.treatment import require  # noqa: E402
+from preflight import require as preflight  # noqa: E402
 import common as C  # noqa: E402
 import opening  # noqa: E402
 import financing  # noqa: E402
@@ -35,7 +37,7 @@ opening.PLATES = financing.PLATES = C.PLATES
 
 def prepare(ws: Path) -> None:
     (ws / "vendor").mkdir(parents=True, exist_ok=True)
-    for f in ("scene3d.js", "rig4.js", "depth.js"):
+    for f in ("scene3d.js", "rig4.js", "depth.js", "peeps.js"):
         shutil.copy(KIT_ROOT / "kit" / f, ws / "vendor" / f)
     src = C.WS
     if ws != src:
@@ -75,6 +77,7 @@ def scenes() -> list[Scene]:
 
 def main() -> None:
     prepare(WS)
+    preflight(HERE, [WS])   # PRODUCTION_AUDIT.md B: runtime, assets, capabilities, plans; stops and names what is missing
     sc = scenes()
     resolution = os.environ.get("EPOCH_RESOLUTION", "1440p")
     page = assemble(title="Is the AI Bubble Bigger Than the Dot-Com Bubble?", duration=round(C.D, 3), scenes=sc,

@@ -19,8 +19,9 @@ import sys
 from pathlib import Path
 
 SHOT_SIZES = ("establishing", "wide", "medium", "medium-close", "close-up", "insert", "chart", "map", "diagram")
-TECHNIQUES = ("scene3d", "rig3", "rig", "lightfx", "diegetic", "motion.js", "three_kit", "iso", "map", "standalone-chart",
+TECHNIQUES = ("peeps", "scene3d", "rig3", "rig", "lightfx", "diegetic", "motion.js", "three_kit", "iso", "map", "standalone-chart",
               "2.5d", "kinetic-type", "diagram", "photo-archive")
+LEGACY_TECHNIQUES = ("rig3", "rig")
 GRAPHIC_KINDS = ("diegetic", "standalone", "overlay", "caption")
 REQUIRED_GUIDES = ("skills/creative/epoch-ledger-motion-craft.md", "epoch-ledger/COMPONENTS.md", "epoch-ledger/QUALITY.md")
 MAX_HOLD = 6.0   # seconds one composition carries narration before the checker asks for a hold_reason
@@ -56,6 +57,10 @@ def review(plan: dict) -> dict:
         for t in s.get("technique", []):
             if t not in TECHNIQUES:
                 errs.append(f"{sid}: unknown technique {t!r}")
+            # people are Open Peeps 2.5D (config/capabilities.json "characters"); the custom rigs are legacy and need an
+            # approved exception recorded in the decision log (PRODUCTION_AUDIT.md A1)
+            if plan.get("direction") == 2 and t in LEGACY_TECHNIQUES and not s.get("legacy_exception"):
+                errs.append(f"{sid}: technique {t!r} is legacy (use 'peeps'); cite an approved decision as legacy_exception")
         for g in s.get("graphics", []):
             if g.get("kind") not in GRAPHIC_KINDS:
                 errs.append(f"{sid}: graphic kind {g.get('kind')!r} not in {GRAPHIC_KINDS}")

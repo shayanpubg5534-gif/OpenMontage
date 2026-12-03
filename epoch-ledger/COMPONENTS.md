@@ -50,6 +50,8 @@ and are copied/promoted into `kit/` when a second episode needs them.
 
 ## Art direction v2: illustrated 3D, light, characters, diegetic data (plan first: `kit/scene_plan.py`)
 
+The rig v3/v4 character rows in this section are **legacy** (people are Open Peeps 2.5D, above); sets, light, depth and diegetic data remain production.
+
 Use these for new or regenerated scenes. Approval stills live in `episodes/ai-bubble-vs-dot-com/styleframes/`
 (`sf1_establishing.py`, `sf2_medium.py`, `sf3_closeup.py`, shared `common.py`; outputs in `styleframes/out/`).
 
@@ -88,7 +90,21 @@ Use these for new or regenerated scenes. Approval stills live in `episodes/ai-bu
 | CC0 textures + `LICENSES.md` | `kit/assets/textures/`, `kit/assets/LICENSES.md` | brick, wood_floor, plaster, asphalt, concrete, carpet (Poly Haven, CC0); every new asset gets its own licence row |
 | `still.mjs` | `scripts/still.mjs` | `node scripts/still.mjs page.html out.png` — 1920×1080 style-frame stills (no video render) |
 
-## Characters and acting
+## People (production): Open Peeps 2.5D — `config/capabilities.json` "characters"
+
+The approved way to show people. The artist's own multicolour hand-drawn parts (Open Peeps, CC0; source restored by
+`scripts/restore_assets.py`), never redrawn or warped. Promoted from P10 (joints, faces, light, shadows) and P12
+(identity and wardrobe continuity) by `PRODUCTION_AUDIT.md` A1.
+
+| Component | Where | Use |
+|---|---|---|
+| `Cast`, `blinks`, `composer`, `MissingAsset` | `kit/peeps.py` | `Cast(BODIES, IDENTITIES)` locks each person (head parts, skin, hair, wardrobe by garment role) and validates every variant; only bodies that depict the same garments; `add_js(sid, cid, body, host, x, y, height, faces, blinks, nods, tilts, shifts, joints, path, rig, light)` places them in a shot; a missing source raises (no fallback) |
+| `Peeps.add`, `Peeps.bind`, `Peeps.ready`, `Peeps.frame` | `kit/peeps.js` (head script, `ready_gate=["peeps"]`) | rasterises each person once into lit layers (contact + cast shadow, body, one head per expression, rig pieces); per frame only transforms: face swaps, blinks, nods, tilts, breathing, weight shifts, a walk path, jointed limbs |
+| rig specs | `charlab/p10/rigs/*.json` | cut-out joints for a specific pose (`pointing_finger-1`: elbow; `robot_dance-1`); a new gesture = a new rig cut for its pose |
+| `wardrobe2.mjs --probe` | `charlab/p10/wardrobe2.mjs` | a body's fill indices, for its garment-role map |
+| `preflight.py`, `capabilities.json` | `scripts/`, `config/` | mandatory before scene builds: runtime, assets, capabilities, plans |
+
+## Legacy characters and acting (custom rigs; only with an approved exception in the decision log)
 
 | Component | Where | Use |
 |---|---|---|
