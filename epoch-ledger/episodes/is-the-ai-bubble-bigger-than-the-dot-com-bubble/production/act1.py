@@ -716,7 +716,7 @@ def s04g(sid, a, b):
            f'<text x="{X1 + 16}" y="{sy(20) + 9:.0f}" class="ax" style="fill:{GREEN}">price $20</text>'
            f'<line x1="{X0}" x2="{X1}" y1="{Y0}" y2="{Y0}" stroke="#55607a" stroke-width="3"/><line x1="{X0}" x2="{X0}" y1="{Y1 - 20}" y2="{Y0}" stroke="#55607a" stroke-width="3"/>'
            + "".join(f'<text x="{X0 - 16}" y="{sy(v) + 9:.0f}" text-anchor="end" class="ax">${v}</text>' for v in (10, 15, 20, 25, 30))
-           + f'<text x="{X1}" y="{Y0 + 44}" text-anchor="end" class="ax">company size (orders) →</text>'
+           + f'<text x="{X0}" y="{Y0 + 44}" text-anchor="start" class="ax">company size (orders) →</text>'
            f'<path id="{sid}-p0" pathLength="1" d="{base}" fill="none" stroke="{CORAL}" stroke-width="7" stroke-dasharray="1 1" stroke-dashoffset="1"/>'
            f'<path id="{sid}-pe" d="{good}" fill="none" stroke="{GOLD}" stroke-width="5" stroke-dasharray="16 12" mask="url(#{sid}-mk)"/>'
            f'<path id="{sid}-pg" pathLength="1" d="{good}" fill="none" stroke="{GREEN}" stroke-width="7" stroke-dasharray="1 1" stroke-dashoffset="1"/>'
@@ -1302,9 +1302,10 @@ def s07b(sid, a, b):
              f'border-left:3px dashed {CORAL};border-right:3px dashed {CORAL}"></div>'
              f'<div style="position:absolute;left:14px;top:102px;width:{xb - xa - 20:.0f}px;font:700 24px Inter;color:{CORAL};white-space:nowrap">the Nasdaq falls 78%<br>Mar 2000 – Oct 2002</div></div>'
              f'<svg class="full" viewBox="0 0 1920 1080"><path id="{sid}-nq" d="M{NP[0][0]},{NP[0][1]}" fill="none" stroke="{CORAL}" stroke-width="4" stroke-linejoin="round"/>'
-             + X.arrow(f"{sid}-ga", sx(0) + BW / 2, top(2000) - 80, sx(4) + BW / 2 - 10, top(2004) - 30, TEAL, 8, 24) + '</svg>')
-    gro = (f'<div id="{sid}-gr" style="position:absolute;left:{sx(0) + BW / 2 - 200:.0f}px;top:{top(2000) - 170:.0f}px;font:800 64px Fraunces;color:{TEAL};opacity:0;white-space:nowrap">×1.0</div>'
-           f'<div id="{sid}-g4" style="position:absolute;left:1150px;top:330px;width:200px;text-align:left;font:600 24px Inter;color:{CREAM};opacity:0">in four years</div>')
+             + X.arrow(f"{sid}-ga", sx(0) + BW / 2, top(2000) - 80, sx(4) - 28, top(2004) + 6, TEAL, 8, 24) + '</svg>')
+    gro = (f'<div id="{sid}-gr" style="position:absolute;left:{sx(0) + BW / 2 - 200:.0f}px;top:{top(2000) - 170:.0f}px;font:800 64px Fraunces;color:{TEAL};opacity:0;white-space:nowrap"><span id="{sid}-grv">×1.0</span>'
+           f'<div id="{sid}-g4" style="font:600 24px Inter;color:{CREAM};opacity:0">in four years</div></div>'
+           '')
     html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("ONLINE SHOPPING KEPT GROWING", "US retail e-commerce sales, per year", 110, 96, 1600, 46)
             + f'<div class="srcl" style="left:110px;top:196px">US Census Bureau, Quarterly Retail E-Commerce Sales (ECOMNSA), summed by year · digital advertising not shown</div>'
             + bars + shade + gro + f'<div style="position:absolute;left:{X0}px;top:{Y0}px;width:{sx(4) + BW - X0}px;height:3px;background:#55607a"></div>'
@@ -1319,8 +1320,8 @@ def s07b(sid, a, b):
     g = ECOM[2004] / ECOM[2000]
     assert round(g, 1) == 2.6
     js_ += [rev(f"#{sid}-gr", {"opacity": 0}, {"opacity": 1}, t_bui - .1, a, .2),
-            X.arrow_grow(f"{sid}-ga", sx(0) + BW / 2, top(2000) - 80, sx(4) + BW / 2 - 10, top(2004) - 30, t_bui - .1, a, t_tec - t_bui + .1, "power1.inOut",
-                         ride=f"{sid}-gr", ride_dx=-200, ride_dy=-90, count=(f"{sid}-gr", 1.0, g, "'×' + v.toFixed(1)")),
+            X.arrow_grow(f"{sid}-ga", sx(0) + BW / 2, top(2000) - 80, sx(4) - 28, top(2004) + 6, t_bui - .1, a, t_tec - t_bui + .1, "power1.inOut",
+                         ride=f"{sid}-gr", ride_dx=-190, ride_dy=-120, count=(f"{sid}-grv", 1.0, g, "'×' + v.toFixed(1)")),
             rev(f"#{sid}-g4", {"opacity": 0, "y": 8}, {"opacity": 1, "y": 0}, t_tec + .1, a, .4),
             # "technologies that had once attracted excessive speculation": the crash years sweep in, the index falling inside
             X.write(f"#{sid}-sh", round(xb - xa), t_onc - .25, a, .9, "power1.inOut"),
