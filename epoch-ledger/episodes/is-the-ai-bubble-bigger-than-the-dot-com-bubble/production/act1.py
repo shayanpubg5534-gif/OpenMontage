@@ -56,6 +56,11 @@ once, loop = MO.once, MO.loop
 NQ, WB = O.NQ, O.WB
 
 
+def mv(sel, to, at, dur=.5, ease="power2.out"):
+    """a follow-up move on an element already revealed (no tl.set at the shot start, which would override the reveal's start state)"""
+    return f"tl.to('{sel}', {js(dict(to, duration=dur, ease=ease))}, {at:.3f});"
+
+
 def count(el, v0, v1, at, dur, fmt, ease="power2.inOut"):
     return O.count(el, v0, v1, at, dur, fmt).replace("ease: 'power2.inOut'", f"ease: '{ease}'")
 
@@ -157,15 +162,15 @@ def s03a(sid, a, b):
            f"tl.to('#{sid} .tl', {{ opacity: 1, duration: .05, stagger: .42 }}, {a + .3:.3f});",
            rev(f"#{sid}-mon", {"scale": .92, "y": 30}, {"scale": 1, "y": 0}, a, a, 2.2, "power1.out"),
            rev(f"#{sid}-net", {"opacity": 0}, {"opacity": 1}, t_spec - .15, a, .4),
-           rev(f"#{sid}-term", {"opacity": 1}, {"opacity": .12}, t_spec - .15, a, .4),
+           mv(f"#{sid}-term", {"opacity": .12}, t_spec - .15, .4),
            rev(f"#{sid}-k1", {"opacity": 0, "x": -20}, {"opacity": 1, "x": 0}, t_spec - .1, a, .4),
            # "ordinary people": the screen wipes to a desktop, the room warms into a home
            rev(f"#{sid}-desk", {"height": 0}, {"height": 420}, t_ord - .2, a, .6, "steps(12)"),
            rev(f"#{sid}-home", {"opacity": 0}, {"opacity": 1}, t_ord - .1, a, .9),
-           rev(f"#{sid}-k1", {"opacity": 1}, {"opacity": 0}, t_ord - .1, a, .4),
+           mv(f"#{sid}-k1", {"opacity": 0}, t_ord - .1, .4),
            rev(f"#{sid}-k2", {"opacity": 0, "x": 20}, {"opacity": 1, "x": 0}, t_ord + .2, a, .45),
            rev(f"#{sid}-br", {"scale": .2, "opacity": 0, "transformOrigin": "0% 0%"}, {"scale": 1, "opacity": 1, "transformOrigin": "0% 0%"}, t_ord + .5, a, .4),
-           rev(f"#{sid}-mon", {"x": 0}, {"x": -160}, t_ord - .1, a, 1.2, "power2.inOut")]
+           mv(f"#{sid}-mon", {"x": -160}, t_ord - .1, 1.2, "power2.inOut")]
     return html, "\n".join(js_)
 
 
@@ -182,8 +187,9 @@ def s03b(sid, a, b):
                  f'<div style="font:14px \'Liberation Sans\';color:#555">a million titles · we ship worldwide</div><hr>'
                  + "".join(f'<div style="display:flex;justify-content:space-between"><span style="color:#0000ee;text-decoration:underline">{t}</span><b>${p}</b></div>'
                            for t, p in [("The Long Voyage", "14.95"), ("Garden Year", "21.00"), ("Pocket Atlas", "9.50"), ("Night Kitchen", "17.25")])
-                 + f'<div style="margin-top:10px;font:bold 15px \'Liberation Sans\'">Orders today: <span id="{sid}-ord" style="color:#008000">0</span></div></div>', 430, 330, 120, 300, f"{sid}-shop")
-    store = (f'<div id="{sid}-st" style="position:absolute;left:190px;top:700px;width:300px;opacity:0;text-align:center;font:600 22px Inter;color:{MUTED}">'
+                 + f'<div style="margin-top:10px;font:bold 15px \'Liberation Sans\'">Orders today: <span id="{sid}-ord" style="color:#008000">0</span></div></div>', 430, 330, 110, 250, f"{sid}-shop")
+    shop = f'<div style="position:absolute;left:0;top:0;transform:scale(1.45);transform-origin:110px 250px">{shop}</div>'
+    store = (f'<div id="{sid}-st" style="position:absolute;left:240px;top:740px;width:300px;opacity:0;text-align:center;font:600 22px Inter;color:{MUTED}">'
              f'<svg width="120" height="90" viewBox="0 0 120 90"><path d="M10 30 L20 6 H100 L110 30Z M14 30 V86 H106 V30" fill="none" stroke="#7a8498" stroke-width="4"/>'
              f'<rect x="46" y="52" width="28" height="34" fill="none" stroke="#7a8498" stroke-width="4"/><path d="M6 86 L114 4" stroke="{CORAL}" stroke-width="6"/></svg>'
              f'<div>no shop on any street</div></div>')
@@ -346,7 +352,7 @@ def s03e(sid, a, b):
         + EF.badge("EXPLAINER", "Illustration · fictional companies", 56, 30)
     t_inv, t_mon, t_rem = W("investors", 112.5), W("money", 115.9), W("remarkable", 119.3)
     js_ = [*[rev(f"#{sid}-f{i}", {"scaleY": .04}, {"scaleY": .18 + .1 * ((i * 3) % 5) / 4}, t_inv + .2, a, 1.2, "power1.out") for i in range(5)],
-           *[rev(f"#{sid}-f{i}", {"scaleY": .18 + .1 * ((i * 3) % 5) / 4}, {"scaleY": .7 + .25 * ((i * 2) % 5) / 4}, t_mon + .2, a, b - t_mon - .4, "power2.in") for i in range(5)]]
+           *[mv(f"#{sid}-f{i}", {"scaleY": .7 + .25 * ((i * 2) % 5) / 4}, t_mon + .2, b - t_mon - .4, "power2.in") for i in range(5)]]
     # coins: each flies from the investors to a tower; spacing shrinks toward "remarkable pace"
     t, k = t_mon - .2, 0
     while t < b - .5 and k < 40:
@@ -370,7 +376,7 @@ def s04a(sid, a, b):
              f'<div style="font:italic 26px \'Liberation Serif\';color:#444">Groceries to your door, ordered online</div><hr style="border:0;border-top:2px solid #333;margin:18px 0">'
              f'<table style="width:100%;font:26px \'Liberation Serif\'">{tbl}'
              f'<tr id="{sid}-pe"><td style="padding:6px 0"><b>Valuation: price ÷ earnings</b></td><td align="right"><b>not meaningful (no earnings)</b></td></tr></table>'
-             f'<svg id="{sid}-x" width="900" height="80" style="position:absolute;left:40px;top:318px;overflow:visible">'
+             f'<svg id="{sid}-x" width="900" height="80" style="position:absolute;left:40px;top:332px;overflow:visible">'
              f'<path id="{sid}-xl" pathLength="1" d="M10 40 C 300 30 600 52 880 34" stroke="#c0261a" stroke-width="7" fill="none" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>'
              f'<div id="{sid}-pot" style="margin-top:30px;width:0;overflow:hidden;white-space:nowrap;font:italic 700 34px/1.35 \'Liberation Serif\';color:#1a3aa0">'
              f'Value per customer: $1,800<br>× 1.2 million customers by 2001<br><span style="font-size:42px">= $2.2 billion. Target ↑</span></div></div>')
@@ -427,7 +433,7 @@ def s04c(sid, a, b):
     axis = "".join(f'<div style="position:absolute;left:{X0 + i * DX}px;top:330px;width:2px;height:440px;background:#b8b0a0"></div>'
                    f'<div style="position:absolute;left:{X0 + i * DX - 60}px;top:780px;width:120px;text-align:center;font:700 30px Inter;color:#4a4438">{y}</div>' for i, y in enumerate(yrs))
     note = lambda idd, x, y, txt, col, rot: (f'<div id="{sid}-{idd}" style="position:absolute;left:{x}px;top:{y}px;width:220px;height:130px;background:{col};'
-                                             f'box-shadow:0 8px 16px rgba(0,0,0,.25);transform:rotate({rot}deg);font:800 30px/130px \'Liberation Sans\';text-align:center;color:#2a2418">{txt}</div>')
+                                             f'box-shadow:0 8px 16px rgba(0,0,0,.25);transform:rotate({rot}deg);display:flex;align-items:center;justify-content:center;font:800 28px/1.1 \'Liberation Sans\';text-align:center;color:#2a2418">{txt}</div>')
     profit = note("pf", X0 + 1 * DX + 40, 360, "PROFIT", "#9fe0a8", -2)
     exp = [("NEW CITIES", 60, 520, 2), ("TV ADS", 300, 610, -3), ("WAREHOUSES", 110, 660, 1), ("HIRE 400", 420, 470, 3), ("FREE DELIVERY", 640, 560, -2), ("NEW CITIES", 820, 650, 2)]
     expn = "".join(note(f"e{i}", x + X0 - 80, y, t, "#ffd86a", r) for i, (t, x, y, r) in enumerate(exp))
@@ -453,15 +459,15 @@ def coin_svg(c, r=26):
 
 def s04d(sid, a, b):
     """one order followed through: the customer pays $20; the goods, the warehouse and the delivery cost $25"""
-    box = (f'<div id="{sid}-box" style="position:absolute;left:250px;top:520px;width:120px;height:100px;background:#c9a35a;border:4px solid #7a5a20;border-radius:6px">'
+    box = (f'<div id="{sid}-box" style="position:absolute;left:250px;top:630px;width:120px;height:100px;background:#c9a35a;border:4px solid #7a5a20;border-radius:6px">'
            f'<div style="position:absolute;left:52px;top:0;width:14px;height:100%;background:#e0c080"></div></div>')
-    path = (f'<div style="position:absolute;left:180px;top:640px;width:1560px;height:8px;background:#2a3446;border-radius:4px"></div>'
-            + "".join(f'<div id="{sid}-st{i}" style="position:absolute;left:{560 + i * 380}px;top:420px;width:300px;text-align:center">'
+    path = (f'<div style="position:absolute;left:180px;top:750px;width:1560px;height:8px;background:#2a3446;border-radius:4px"></div>'
+            + "".join(f'<div id="{sid}-st{i}" style="position:absolute;left:{560 + i * 380}px;top:530px;width:300px;text-align:center">'
                       f'<div style="font:700 28px Inter;color:{CREAM}">{n}</div>'
                       f'<div style="font:800 54px Fraunces;color:{CORAL};margin-top:6px">−${v}</div></div>' for i, (n, v) in enumerate(COST_PARTS)))
-    cust = (f'<div style="position:absolute;left:150px;top:220px;width:340px;text-align:center"><div style="font:700 28px Inter;color:{CREAM}">the customer pays</div>'
+    cust = (f'<div style="position:absolute;left:150px;top:300px;width:340px;text-align:center"><div style="font:700 28px Inter;color:{CREAM}">the customer pays</div>'
             f'<div id="{sid}-pay" style="font:800 84px Fraunces;color:{GREEN}">+${PRICE}</div></div>')
-    led = (f'<div id="{sid}-led" style="position:absolute;left:1220px;top:150px;width:560px;padding:26px 30px;background:#101826;border:2px solid #2a3a56;border-radius:14px">'
+    led = (f'<div id="{sid}-led" style="position:absolute;left:1220px;top:130px;width:560px;padding:26px 30px;background:#101826;border:2px solid #2a3a56;border-radius:14px">'
            f'<div style="font:700 24px Inter;color:{MUTED};letter-spacing:.1em">EACH ORDER</div>'
            f'<div style="display:flex;justify-content:space-between;font:700 34px Inter;color:{CREAM};margin-top:10px"><span>price</span><span style="color:{GREEN}">${PRICE}</span></div>'
            f'<div style="display:flex;justify-content:space-between;font:700 34px Inter;color:{CREAM}"><span>cost to deliver</span><span id="{sid}-cst" style="color:{CORAL}">$0</span></div>'
@@ -518,25 +524,28 @@ def s04f(sid, a, b):
     stages = [(10_000, 50, 50), (100_000, 500, 400), (1_000_000, 5_000, 2_000)]   # orders, losses $k, valuation $M (illustrative)
     for o, l, _v in stages:
         assert o * (COST - PRICE) == l * 1000
-    col = lambda x, ttl, idd, col_: (f'<div style="position:absolute;left:{x}px;top:240px;width:470px;text-align:center">'
-                                     f'<div style="font:700 26px Inter;color:{MUTED};letter-spacing:.1em">{ttl}</div>'
-                                     f'<div id="{sid}-{idd}" style="font:800 76px Fraunces;color:{col_};margin-top:6px">0</div></div>')
-    bars = (f'<div style="position:absolute;left:160px;top:430px;width:1600px;height:3px;background:#55607a"></div>'
-            f'<div id="{sid}-lb" style="position:absolute;left:790px;top:432px;width:340px;height:330px;background:linear-gradient(180deg,{CORAL},#8a2a1a);transform-origin:50% 0"></div>'
-            f'<div id="{sid}-ob" style="position:absolute;left:225px;top:100px;width:340px;height:330px;background:linear-gradient(0deg,#3a6a9a,{BLUE});transform-origin:50% 100%"></div>'
-            f'<div id="{sid}-vb" style="position:absolute;left:1355px;top:100px;width:340px;height:330px;background:linear-gradient(0deg,#b98a2a,{GOLD});transform-origin:50% 100%"></div>')
-    hdr = (col(160, "ORDERS PER YEAR", "o", BLUE) + col(725, "LOSSES PER YEAR", "l", CORAL) + col(1290, "COMPANY VALUATION", "v", GOLD))
-    inv = (f'<div id="{sid}-inv" style="position:absolute;left:1290px;top:800px;width:470px;text-align:center;font:700 28px Inter;color:{GOLD};opacity:0">'
+    BASE, UP, DN = 560, 270, 240             # baseline; tallest up-bar; deepest down-bar
+    cx = [395, 960, 1525]                    # column centres: orders, losses, valuation
+    lab = lambda x, y, ttl, idd, col_: (f'<div style="position:absolute;left:{x - 260}px;top:{y}px;width:520px;text-align:center">'
+                                        f'<div style="font:700 24px Inter;color:{MUTED};letter-spacing:.1em">{ttl}</div>'
+                                        f'<div id="{sid}-{idd}" style="font:800 68px Fraunces;color:{col_};margin-top:2px">0</div></div>')
+    bar = lambda x, idd, grad, up: (f'<div id="{sid}-{idd}" style="position:absolute;left:{x - 150}px;top:{BASE - UP if up else BASE + 3}px;width:300px;'
+                                    f'height:{UP if up else DN}px;background:{grad};transform-origin:50% {"100%" if up else "0"}"></div>')
+    html_bars = (f'<div style="position:absolute;left:160px;top:{BASE}px;width:1600px;height:3px;background:#55607a"></div>'
+                 + bar(cx[0], "ob", f"linear-gradient(0deg,#3a6a9a,{BLUE})", True) + bar(cx[1], "lb", f"linear-gradient(180deg,{CORAL},#8a2a1a)", False)
+                 + bar(cx[2], "vb", f"linear-gradient(0deg,#b98a2a,{GOLD})", True)
+                 + lab(cx[0], BASE + 20, "ORDERS PER YEAR", "o", BLUE) + lab(cx[1], BASE - 130, "LOSSES PER YEAR", "l", CORAL)
+                 + lab(cx[2], BASE + 20, "COMPANY VALUATION", "v", GOLD))
+    inv = (f'<div id="{sid}-inv" style="position:absolute;left:{cx[2] - 260}px;top:{BASE + 150}px;width:520px;text-align:center;font:700 28px Inter;color:{GOLD};opacity:0">'
            f'+ new money from investors</div>')
-    loop_ = (f'<div id="{sid}-lp" style="position:absolute;left:160px;top:820px;width:1100px;font:600 30px Inter;color:{CREAM};opacity:0">'
+    loop_ = (f'<div id="{sid}-lp" style="position:absolute;left:110px;top:150px;width:1700px;font:700 34px Inter;color:{CREAM};opacity:0">'
              f'more orders → bigger losses → <span style="color:{GOLD}">a higher price</span></div>')
-    html = bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + bars + hdr + inv + loop_ + grain(sid, .12) \
-        + EF.badge("EXPLAINER", "Illustration · fictional figures; losses = orders × $5", 56, 30)
-    hdr_y = 240
+    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + f'<div style="position:absolute;left:110px;top:96px" class="kick">THE BOOM\'S LOGIC</div>'
+            + html_bars + inv + loop_ + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration · fictional figures; losses = orders × $5 · bars not to scale", 56, 30))
     t_exp, t_inv, t_val, t_more, t_hp = W("expansion", 166.5), W("investment", 168.8), W("valuation", 171), W("more", 173.3), W("higher", 176.1)
-    fmt_o, fmt_l, fmt_v = ("Math.round(v).toLocaleString('en-US')", "v >= 1000 ? '−$' + (v / 1000).toFixed(v < 9999 ? 1 : 0) + 'M' : '−$' + Math.round(v) + 'K'",
+    fmt_o, fmt_l, fmt_v = ("Math.round(v).toLocaleString('en-US')", "v >= 1000 ? '−$' + (v / 1000).toFixed(1) + 'M' : '−$' + Math.round(v) + 'K'",
                            "v >= 1000 ? '$' + (v / 1000).toFixed(1) + 'B' : '$' + Math.round(v) + 'M'")
-    ts = [t_exp - .3, t_val - .3, t_hp - .4]
+    ts = [t_exp - .3, t_val - .3, t_hp - .35]
     js_ = [f"tl.set('#{sid}-ob, #{sid}-lb, #{sid}-vb', {{ scaleY: 0 }}, {a:.3f});"]
     prev = (0, 0, 0)
     for k, ((o, l, v), t) in enumerate(zip(stages, ts)):
@@ -548,7 +557,6 @@ def s04f(sid, a, b):
         prev = (o, l, v)
     js_ += [rev(f"#{sid}-inv", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, t_inv - .2, a, .4),
             rev(f"#{sid}-lp", {"opacity": 0}, {"opacity": 1}, t_more - .1, a, .5)]
-    _ = hdr_y
     return html, "\n".join(js_)
 
 
@@ -587,7 +595,7 @@ def s04g(sid, a, b):
            rev(f"#{sid}-pg", {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, t_rea - .9, a, 1.2, "power1.inOut"),
            rev(f"#{sid}-x", {"scale": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "transformOrigin": "50% 50%"}, t_rea - .2, a, .3, "back.out(3)"),
            rev(f"#{sid}-lg", {"opacity": 0}, {"opacity": 1}, t_rea, a, .4),
-           rev(f"#{sid}-le", {"opacity": 1}, {"opacity": 0}, t_rea - .3, a, .3),
+           mv(f"#{sid}-le", {"opacity": 0}, t_rea - .3, .3),
            rev(f"#{sid}-pb", {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, t_spe - 1.0, a, 1.2, "power1.inOut"),
            rev(f"#{sid}-lb", {"opacity": 0}, {"opacity": 1}, t_spe, a, .4)]
     return html, "\n".join(js_)
@@ -598,11 +606,11 @@ def s04h(sid, a, b):
     X0, X1, Y0, Y1 = 260, 1660, 760, 260
     import random
     rnd = random.Random(7)
-    pts_a, pts_b, va, vb = [], [], 10.0, 11.0
+    pts_a, pts_b, va, vb = [], [], 14.0, 6.0
     for k in range(61):
-        va *= 1.032 + rnd.uniform(-.03, .03)
-        vb *= 1.032 + rnd.uniform(-.03, .03)
-        vb += (va - vb) * min(1, k / 40)          # the two converge into one path
+        va *= 1.03 + rnd.uniform(-.025, .025)
+        vb *= 1.03 + rnd.uniform(-.025, .025)
+        vb += (va - vb) * (.02 + .16 * min(1, k / 45))   # the speculative one catches up until the two are one path
         pts_a.append(va); pts_b.append(vb)
     vmax = max(pts_a + pts_b) * 1.08
     sx = lambda k: X0 + k / 60 * (X1 - X0)
@@ -613,8 +621,8 @@ def s04h(sid, a, b):
            f'<path id="{sid}-a" pathLength="1" d="{pa}" fill="none" stroke="{GREEN}" stroke-width="7" stroke-dasharray="1 1" stroke-dashoffset="1"/>'
            f'<path id="{sid}-b" pathLength="1" d="{pb}" fill="none" stroke="{CORAL}" stroke-width="7" stroke-dasharray="1 1" stroke-dashoffset="1"/>'
            f'<path id="{sid}-c" d="{pa}" fill="none" stroke="{GOLD}" stroke-width="9" opacity="0"/></svg>')
-    la = (f'<div id="{sid}-la" style="position:absolute;left:{sx(14):.0f}px;top:{sy(pts_a[14]) - 120:.0f}px;font:700 28px Inter;color:{GREEN}">costs falling</div>'
-          f'<div id="{sid}-lb" style="position:absolute;left:{sx(14):.0f}px;top:{sy(pts_b[14]) + 30:.0f}px;font:700 28px Inter;color:{CORAL}">costs never falling</div>'
+    la = (f'<div id="{sid}-la" style="position:absolute;left:{sx(8):.0f}px;top:{sy(pts_a[8]) - 60:.0f}px;font:700 28px Inter;color:{GREEN}">costs falling</div>'
+          f'<div id="{sid}-lb" style="position:absolute;left:{sx(8):.0f}px;top:{sy(pts_b[8]) + 16:.0f}px;font:700 28px Inter;color:{CORAL}">costs never falling</div>'
           f'<div id="{sid}-lc" style="position:absolute;left:{sx(44):.0f}px;top:{sy(pts_a[44]) - 120:.0f}px;font:700 30px Inter;color:{GOLD};opacity:0">which is which?</div>')
     html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("TWO SHARE PRICES", "Rising prices hide the difference", 110, 80, 1500, 52)
             + svg + la + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration · two hypothetical companies", 56, 30))
@@ -661,7 +669,7 @@ def s05a(sid, a, b):
 
 def s05b(sid, a, b):
     """1999 on the Nasdaq, day by day: 2,192.69 → 4,069.31 (DATA)"""
-    X0, X1, Y0, Y1, VM = 260, 1500, 790, 300, 4500
+    X0, X1, Y0, Y1, VM = 260, 1400, 790, 320, 4500
     d, S, sx, sy = nq_path(date(1998, 12, 31), date(1999, 12, 31), X0, X1, Y0, Y1, VM)
     v0, v1 = S[0][1], S[-1][1]
     assert (round(v0, 2), round(v1, 2)) == (2192.69, 4069.31)
@@ -680,10 +688,10 @@ def s05b(sid, a, b):
             f'<div id="{sid}-el" style="position:absolute;left:{X1 - 230}px;top:{sy(v1) - 110:.0f}px;font:600 26px Inter;color:{GOLD};text-align:right;width:220px">31 Dec 1999<br><b style="font-size:34px">4,069.31</b></div>'
             f'<div style="position:absolute;left:{X1 + 80}px;top:{(sy(v0) + sy(v1)) / 2 - 70:.0f}px"><div id="{sid}-pc" style="font:800 96px Fraunces;color:{GREEN}">+0%</div>'
             f'<div style="font:600 26px Inter;color:{CREAM}">in one year</div></div>'
-            f'<div id="{sid}-tg" style="position:absolute;left:{X0 + 30}px;top:200px;padding:10px 18px;border:2px solid #3a4a66;border-radius:8px;font:600 26px Inter;color:{CREAM}">'
+            f'<div id="{sid}-tg" style="position:absolute;left:{X0 + 30}px;top:250px;padding:10px 18px;border:2px solid #3a4a66;border-radius:8px;font:600 26px Inter;color:{CREAM}">'
             f'an index heavily weighted toward <b style="color:{GOLD}">technology</b> stocks</div>')
-    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("THE NASDAQ COMPOSITE", "1999, one trading day at a time", 110, 60, 1500, 48)
-            + f'<div class="srcl" style="left:110px;top:160px">Daily closing values · Source: Nasdaq (COMP)</div>'
+    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("THE NASDAQ COMPOSITE", "1999, one trading day at a time", 110, 96, 1500, 48)
+            + f'<div class="srcl" style="left:110px;top:196px">Daily closing values · Source: Nasdaq (COMP)</div>'
             + svg + labs + grain(sid, .12) + EF.badge("DATA", "Nasdaq Composite, daily closes", 56, 30))
     t_tec, t_cl, t_86, t_al = W("technology", 210), W("climbed", 212), W("86%", 212.5), W("alone", 215.8)
     js_ = [rev(f"#{sid}-tg", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, t_tec - .2, a, .4),
@@ -769,9 +777,9 @@ def s06a(sid, a, b):
     lab = (f'<div id="{sid}-pl" style="position:absolute;left:{sx(pk) + 24:.0f}px;top:{sy(vp) - 76:.0f}px;font:600 26px Inter;color:{GOLD}">10 Mar 2000 · peak<br><b style="font-size:34px">5,048.62</b></div>')
     note = lambda i, x, y, t, r: (f'<div id="{sid}-w{i}" style="position:absolute;left:{x}px;top:{y}px;width:330px;padding:16px 20px;background:#f3ead8;color:#1a1a1a;'
                                   f'transform:rotate({r}deg);box-shadow:0 10px 24px rgba(0,0,0,.45);font:italic 30px/1.3 \'Liberation Serif\'">{t}</div>')
-    notes = note(0, 330, 360, "“Is it really worth 200 times sales?”", -3) + note(1, 330, 540, "“When will it ever make a profit?”", 2)
-    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("THE NASDAQ COMPOSITE", "Confidence turns", 110, 60, 1500, 48)
-            + f'<div class="srcl" style="left:110px;top:160px">Daily closing values · Source: Nasdaq (COMP) · the notes are illustrative</div>'
+    notes = note(0, 330, 590, "“Is it really worth 200 times sales?”", -3) + note(1, 760, 620, "“When will it ever make a profit?”", 2)
+    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("THE NASDAQ COMPOSITE", "Confidence turns", 110, 96, 1500, 48)
+            + f'<div class="srcl" style="left:110px;top:196px">Daily closing values · Source: Nasdaq (COMP) · the notes are illustrative</div>'
             + svg + lab + notes + grain(sid, .12) + EF.badge("DATA", "Nasdaq Composite, daily closes", 56, 30))
     t_con, t_val, t_pro, t_fal = W("confidence", 236.2), W("valuations", 241.9), W("profitability", 243.4), W("falling", 246.3)
     js_ = [rev(f"#{sid}-up", {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, a + .1, a, t_con - a + .6, "power1.in"),
@@ -844,7 +852,7 @@ def s06c(sid, a, b):
 
 def s06d(sid, a, b):
     """the drawdown: how far the index stood below its 10 March 2000 close, every day to the October 2002 bottom (DATA)"""
-    X0, X1, Y0, Y1 = 260, 1660, 300, 790          # Y0 = 0 %, Y1 = −100 %
+    X0, X1, Y0, Y1 = 260, 1460, 300, 790          # Y0 = 0 %, Y1 = −100 %
     pk, lo = date(2000, 3, 10), date(2002, 10, 9)
     vp = NQ["2000-03-10"]
     S = [(t, v / vp - 1) for t, v in DAILY if pk <= t <= lo]
@@ -869,8 +877,8 @@ def s06d(sid, a, b):
             f'<div id="{sid}-dt" style="position:absolute;left:{X0}px;top:{Y1 + 70}px;font:700 30px \'Liberation Mono\',monospace;color:{CREAM}"></div>'
             f'<div id="{sid}-pc" style="position:absolute;left:{X1 + 60}px;top:{sy(S[-1][1]) - 70:.0f}px;font:800 96px Fraunces;color:{CORAL};opacity:0">−77.9%</div>'
             f'<div id="{sid}-lo" style="position:absolute;left:{X1 + 64}px;top:{sy(S[-1][1]) + 40:.0f}px;font:600 26px Inter;color:{CREAM};opacity:0">9 Oct 2002<br>1,114.11</div>')
-    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("BELOW THE PEAK", "How far the Nasdaq stood below its March 2000 high", 110, 60, 1600, 46)
-            + f'<div class="srcl" style="left:110px;top:156px">Daily closing values · Source: Nasdaq (COMP) · close to close, 10 Mar 2000 → 9 Oct 2002</div>'
+    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("BELOW THE PEAK", "How far the Nasdaq stood below its March 2000 high", 110, 96, 1600, 46)
+            + f'<div class="srcl" style="left:110px;top:196px">Daily closing values · Source: Nasdaq (COMP) · close to close, 10 Mar 2000 → 9 Oct 2002</div>'
             + svg + labs + grain(sid, .12) + EF.badge("DATA", "Nasdaq Composite, daily closes", 56, 30))
     t_pk, t_bot, t_02, t_78 = W("peak", 268.5), W("bottom", 272), W("2002", 272.5), W("78%", 276)
     dates = [t.strftime("%-d %b %Y") for t, _ in S]
@@ -896,7 +904,7 @@ def s06e(sid, a, b):
     sx = lambda k: X0 + k / (len(S) - 1) * (X1 - X0)
     sy = lambda v: Y0 - v / 5500 * (Y0 - Y1)
     ln = "M" + " L".join(f"{sx(k):.1f},{sy(v):.1f}" for k, (_, v) in enumerate(S))
-    notes = "".join(f'<div class="nt" id="{sid}-n{i}" style="position:absolute;left:{110 + (i % 10) * 98}px;top:{300 + (i // 10) * 50}px;width:88px;height:40px;'
+    notes = "".join(f'<div class="nt" id="{sid}-n{i}" style="position:absolute;left:{110 + (i % 10) * 98}px;top:{230 + (i // 10) * 46}px;width:88px;height:38px;'
                     f'background:linear-gradient(135deg,#cfe3c0,#8fb07a);border:2px solid #4a6a3a;border-radius:3px;font:800 20px/36px Inter;color:#2a4a2a;text-align:center">$100</div>'
                     for i in range(100))
     svg = (f'<svg class="full" viewBox="0 0 1920 1080"><line x1="{X0}" x2="{X1}" y1="{Y0}" y2="{Y0}" stroke="#55607a" stroke-width="3"/>'
@@ -904,9 +912,9 @@ def s06e(sid, a, b):
            f'<circle id="{sid}-mk" cx="{sx(0):.1f}" cy="{sy(S[0][1]):.1f}" r="11" fill="{CREAM}"/></svg>')
     labs = (f'<div style="position:absolute;left:{X0}px;top:{Y0 + 16}px;font:600 22px Inter;color:{MUTED}">Nasdaq Composite · 10 Mar 2000 → 9 Oct 2002</div>'
             f'<div id="{sid}-ix" style="position:absolute;left:{X0}px;top:250px;font:700 28px Inter;color:{CORAL}">a portfolio that tracks the index</div>'
-            f'<div style="position:absolute;left:110px;top:840px"><span id="{sid}-val" style="font:800 80px Fraunces;color:{GREEN}">$10,000</span>'
+            f'<div style="position:absolute;left:110px;top:720px"><span id="{sid}-val" style="font:800 80px Fraunces;color:{GREEN}">$10,000</span>'
             f'<span id="{sid}-ab" style="font:700 34px Inter;color:{CREAM};margin-left:26px;opacity:0">≈ $2,207 · about $2,200</span></div>'
-            f'<div id="{sid}-ig" style="position:absolute;left:1180px;top:840px;width:620px;font:600 24px/1.35 Inter;color:{MUTED};opacity:0">'
+            f'<div id="{sid}-ig" style="position:absolute;left:1180px;top:800px;width:620px;font:600 24px/1.35 Inter;color:{MUTED};opacity:0">'
             f'Illustration: index level only, no dividends or fees</div>')
     html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("IMAGINE", "$10,000 near the peak", 110, 80, 1000, 52)
             + notes + svg + labs + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration from Nasdaq daily closes · price index only", 56, 30))
@@ -1006,8 +1014,8 @@ def s07b(sid, a, b):
              f'<div style="position:absolute;left:14px;top:12px;font:700 24px Inter;color:{CORAL}">the Nasdaq falls 78%<br>Mar 2000 – Oct 2002</div></div>')
     gro = (f'<div id="{sid}-gr" style="position:absolute;left:1700px;top:300px;width:200px;font:800 76px Fraunces;color:{TEAL}">×{ECOM[2004] / ECOM[2000]:.1f}'
            f'<div style="font:600 24px Inter;color:{CREAM}">in four years</div></div>')
-    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("ONLINE SHOPPING KEPT GROWING", "US retail e-commerce sales, per year", 110, 60, 1600, 46)
-            + f'<div class="srcl" style="left:110px;top:156px">US Census Bureau, Quarterly Retail E-Commerce Sales (ECOMNSA), summed by year · digital advertising not shown</div>'
+    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("ONLINE SHOPPING KEPT GROWING", "US retail e-commerce sales, per year", 110, 96, 1600, 46)
+            + f'<div class="srcl" style="left:110px;top:196px">US Census Bureau, Quarterly Retail E-Commerce Sales (ECOMNSA), summed by year · digital advertising not shown</div>'
             + shade + bars + gro + f'<div style="position:absolute;left:{X0}px;top:{Y0}px;width:{sx(4) + BW - X0}px;height:3px;background:#55607a"></div>'
             + grain(sid, .12) + EF.badge("DATA", "US Census Bureau · retail e-commerce sales", 56, 30))
     t_on, t_kg, t_suc, t_spe = W("online", 310.2), W("growing", 313.4), W("successful", 315.5), W("speculation", 320.2)
@@ -1060,14 +1068,14 @@ def s07c(sid, a, b):
     js_ = [rev(f"#{sid}-wl", {"strokeDasharray": "0 4000"}, {"strokeDasharray": "4000 0"}, a + .1, a, 1.4, "power1.inOut"),
            rev(f"#{sid}-t1", {"opacity": 0}, {"opacity": 1}, a + .1, a, .4),
            rev(f"#{sid}-ok", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, t_ill - .1, a, .4),
-           rev(f"#{sid}-wl", {"strokeWidth": 6}, {"strokeWidth": 10}, t_ill - .1, a, .4),
+           mv(f"#{sid}-wl", {"strokeWidth": 10}, t_ill - .1, .4),
            rev(f"#{sid}-nl", {"strokeDasharray": "0 6000"}, {"strokeDasharray": "6000 0"}, t_exp - 1.3, a, 1.4, "power1.inOut"),
            rev(f"#{sid}-t2", {"opacity": 0}, {"opacity": 1}, t_exp - 1.3, a, .4),
            rev(f"#{sid}-bb", {"scale": .3, "opacity": 0, "transformOrigin": "50% 50%"}, {"scale": 1, "opacity": 1, "transformOrigin": "50% 50%"}, t_exp, a, 1.6, "power1.out"),
-           rev(f"#{sid}-bb", {"scale": 1, "opacity": 1}, {"scale": 1.25, "opacity": 0}, t_were - .05, a, .25, "power2.out"),
+           mv(f"#{sid}-bb", {"scale": 1.25, "opacity": 0}, t_were - .05, .25),
            f"tl.set('#{sid} .sd', {{ opacity: 0, scale: 1, transformOrigin: '50% 50%' }}, {a:.3f});"
            f" tl.fromTo('#{sid} .sd', {{ opacity: 1, scale: 1 }}, {{ opacity: 0, scale: 1.5, duration: .6, ease: 'power2.out', immediateRender: false }}, {t_were:.3f});",
-           rev(f"#{sid}-nl", {"opacity": 1}, {"opacity": .45}, t_were + .2, a, .6),
+           mv(f"#{sid}-nl", {"opacity": .45}, t_were + .2, .6),
            rev(f"#{sid}-dv", {"strokeDashoffset": 600, "strokeDasharray": "10 10", "opacity": 0}, {"strokeDashoffset": 0, "opacity": 1}, t_dis - .2, a, .6),
            rev(f"#{sid}-ai", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_ai - .3, a, .5)]
     return html, "\n".join(js_)
