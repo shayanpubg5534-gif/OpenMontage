@@ -58,72 +58,72 @@ def S(*a, insert=None, pace=None):
 
 
 def _cut(name):
-    import opening as O
+    import opening_v3 as O
     return getattr(O, name)
 
 
-# ── q01 · hook: right about the technology, and still the value fell (built: opening.py) ─────────────────────────
-S("s01a", 0.0, "wide", "w3", ["scene3d", "peeps", "lightfx"], "the packer passing a sealed carton; the share-price board",
-  "In 1999 people believed in the internet: a busy online store's floor, its share price climbing",
-  [dict(who="packer", wants="to keep the line moving", does="passes a sealed carton from his palm onto the conveyor, then looks up at the climbing share-price board", feels="pride")],
-  [("in", "the packing floor at full tilt: cartons riding the line", "x", ""), ("investors", "the share-price board starts to climb", "f", "K"),
-   ("internet", "a packer tips a sealed carton from his palm onto the moving line", "c", "A", .2), ("change", "the packer looks up at the price as it ticks higher; the lead nods", "c", "K", -.2)], "the film opens")
-S("s01b", _cut("CUT_RIGHT"), "medium-close", "w1", ["scene3d", "peeps"], "one glass fibre in Dale's hand",
-  "They were right: the technology was real, and it was being laid in the ground",
-  [dict(who="Dale", wants="to finish the splice before sunrise", does="draws one glass fibre out of the bundle; it catches the sun", feels="quiet pride")],
-  [("they", "cut to the 1999 trench: Dale crouched at the bundle", "x", ""), ("right", "the fibre in his hand flares in the low sun", "p", "K", -.15)],
-  "match on belief: from the store that sold online to the cable that carried it")
-S("s01c", _cut("CUT_LEDGER"), "chart", "w6", ["standalone-chart", "diagram"], "the falling brass line",
-  f"The market value of US companies' shares fell from {F['z1_peak'].fmt()} to {F['z1_low'].fmt()}, a fall of about $7.6 trillion (Fed Z.1)", None,
-  [("trillions", "the ledger page: a brass line grows out of its rule lines", "x", ""), ("market", f"the line peaks: {F['z1_peak'].fmt()} trillion, Q1 2000", "g", "K"),
-   ("dollars", "the line falls", "g", ""), ("disappearing", "the gap is measured: −$7.6 trillion", "g", "K")], "the strand's light becomes the ledger's brass line")
-S("s01d", _cut("CUT_DARK"), "medium", "w3", ["scene3d", "peeps", "lightfx"], "the packer under the failing lamps",
-  "Companies collapsed: the same store, 2001, stops; the lamps go out",
-  [dict(who="packer", wants="to keep working", does="looks up as the lamps die, sets his carton down on the dead belt, his shoulders drop", feels="disbelief, then defeat")],
-  [("companies", "the same floor, 2001: the line has stopped", "x", ""), ("collapsed", "the board crashes and the lamps clunk off; he sets the carton down", "c", "A")],
-  "the same place two years later: what the belief built, switched off")
-S("s01e", _cut("CUT_KITCHEN"), "medium-close", "w2", ["peeps", "2.5d"], "Dale's face over the statement",
-  "Investors lost fortunes: Dale, at his kitchen table, reads his statement",
-  [dict(who="Dale", wants="for the number to be wrong", does="reads the statement on the table, lowers his head and shuts his eyes", feels="shame and loss")],
-  [("investors", "the statement on the kitchen table: its line falls", "x", ""), ("fortunes", "Dale lowers his head and shuts his eyes", "c", "A")],
-  "from the company's loss to one investor's: the human cost")
-S("s01f", _cut("CUT_WIDE"), "establishing", "w1", ["scene3d", "peeps"], "the trench running to the horizon",
-  "One of the greatest technological revolutions: the fibre build-out, coast to coast", [dict(who="Dale", wants="to see how far it goes", does="sits on the spoil at the trench edge and looks down its length", feels="awe")],
-  [("one", "wide: the trench runs to the horizon; the camera cranes up", "x", ""), ("greatest", "Dale looks down the line in awe", "c", "K"),
-   ("history", "the crane-up reveals the full length of the route", "k", "")], "back to the trench, wider: the scale of what was being built")
-S("s01g", _cut("CUT_LOWER"), "medium", "w1", ["scene3d", "peeps", "lightfx"], "Dale feeding the dark bundle into the duct",
-  "…and it became associated with a spectacular financial disaster: the strand goes into the ground, dark",
-  [dict(who="Dale", wants="to land the bundle", does="feeds the dark bundle down into the duct hand over hand, stops on 'disasters' and looks up as the sun goes in", feels="unease")],
-  [("associated", "Dale feeds the dark bundle into the duct, hand over hand", "c", "A"), ("spectacular", "cloud crosses the sun", "f", ""),
-   ("disasters", "he stops and looks up at the darkening sky", "c", "K", .2)], "closer again: the same work, now under the shadow of what followed")
-# ── q02 · the daughter's trench, 2026 (built: opening.py) ──────────────────────────────────────────────────────────
-S("s02a", _cut("CUT_HER"), "medium", "w4", ["scene3d", "peeps", "lightfx"], "Ines pulling cable",
-  "Twenty-seven years later, his daughter lays cable for AI data centres: another revolution, more money",
-  [dict(who="Ines", wants="to land the cable before the crane needs the bay", does="pulls high-voltage cable into the duct hand over hand, stops and looks up as the halls light", feels="pride, and the size of it")],
-  [("more", "match cut: the same framing, 2026, night; Ines pulls cable", "x", ""), ("extraordinary", "she leans into the pull", "c", "A"),
-   ("artificial", "the halls behind her light up; she stops and looks up", "c", "K")], "match cut on the trench: father to daughter, 1999 to 2026")
-S("s02b", _cut("CUT_BUILD"), "establishing", "w4", ["scene3d", "three_kit"], "the roof truss rising on the crane",
-  "Technology giants are building enormous data centres", None,
-  [("technology", "aerial over the halls under construction", "x", ""), ("constructing", "a roof truss rises on the crane", "d", "K")], "she looks up; we rise to what she sees")
-S("s02c", _cut("CUT_CHIPS"), "insert", "w4", ["diagram", "2.5d"], "the server tray's processors",
-  "Chip makers are selling advanced processors: a tray of them slides into a rack", None,
-  [("semiconductor", "a server tray with four processors slides toward the rack", "x", ""), ("processors", "the rack's lights come on", "p", "K")],
-  "inside the hall: what the building is for", "insert: the processors are the product being sold; their scale needs a close-up")
-S("s02d", _cut("CUT_BETS"), "diagram", "abstract: the investors' bet, beyond any one place", ["diagram", "motion.js"], "brass lines reaching the industries",
-  "Investors are betting that AI will change nearly every industry (brass: expected, not earned)", None,
-  [("investors", "a pile of investors' money", "x", ""), ("future", "a brass line reaches health care", "g", "K"), ("intelligent", "…manufacturing", "g", ""),
-   ("transform", "…farming", "g", ""), ("every", "…transport; all four glow", "g", "K")], "from the hardware to the money betting on it")
-S("s02e", _cut("CUT_BENEATH"), "establishing", "w4", ["scene3d", "diagram"], "the old strand under the new cables",
-  "Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark", None,
-  [("but", "the campus at night", "x", ""), ("beneath", "the frame sinks below the ground: new cables, then the old dark strand", "k", "K")], "'beneath', literally")
-S("s02f", _cut("CUT_SPLIT"), "wide", "w4", ["scene3d", "peeps"], "Ines, small under the halls; then the split",
-  "The question: a new revolution, or a repeat of an expensive mistake?",
-  [dict(who="Ines", wants="to take in what she is building", does="stands on the campus looking up at the halls; the frame widens until she is small", feels="the size of it, and doubt")],
-  [("is", "Ines on the lit campus, looking up at the halls", "x", ""), ("humanity", "the frame widens until she is small", "k", "K"),
-   ("repeating", "the dark 2001 floor wipes in beside the campus", "g", "K")], "up from the strand to the people above it")
-S("s02g", _cut("CUT_BACK"), "establishing", "w1", ["scene3d", "diagram"], "the old strand, then the 1999 trench",
-  "To answer it we go back to 1999", None,
-  [("to", "down to the old strand", "x", ""), ("travel", "the strand dissolves into the 1999 trench at dawn", "k", "K")], "follow the strand back in time")
+def _v(name):
+    import opening_v3 as O
+    return getattr(O, name)
+
+
+# ── q01 · hook: right about the technology, and still the value fell (built: opening_v3.py, editorial direction) ──
+ED = "abstract: editorial documentary (approved mixed-media direction, 2026-12-03)"
+S("s01a", 0.0, "medium", ED + " · a 1999 online brokerage page", ["diegetic", "kinetic-type"], "the account total and the IPO calendar",
+  "In 1999 ordinary investors traded internet shares online: the page, the rising account, the .com IPOs, an order going in", None,
+  [("in", "a 1999 brokerage page loads in a Navigator-style browser (RECREATION)", "x", ""), ("investors", "the account total is already on the page", "f", "H"),
+   ("internet", "the camera moves to the IPO calendar; SkyLattice.com lights up", "k", "KM", -.2), ("change", "the cursor presses Place Order: Order Sent", "f", "K", -.05)], "the film opens")
+S("s01b", _cut("B0"), "chart", ED + " · World Bank data", ["standalone-chart"], "75% by 2015",
+  f"They were right: US internet use went from {round(_v('WB')[1999])}% in 1999 to {round(_v('WB')[2015])}% in 2015 (World Bank)", None,
+  [("they", "a chart of US internet use draws 1990 → 2015", "x", ""), ("right", "75% by 2015 lands at the end of the line", "g", "K", .25)],
+  "from what investors believed to what came true", pace="hook")
+S("s01c", _cut("C0"), "chart", ED + " · Federal Reserve data", ["standalone-chart"], "the column draining",
+  f"The market value of US companies' shares fell from {F['z1_peak'].fmt()} to {F['z1_low'].fmt()}, about $7.6 trillion (Fed Z.1)", None,
+  [("trillions", "a gold column rises: $16.26 trillion, Q1 2000", "x", "K", -.3), ("disappearing", "the column drains to $8.67 trillion; −$7.6 trillion gone", "g", "K", -.2)],
+  "'but': from the technology that worked to the money that vanished")
+S("s01d", _cut("D0"), "insert", ED + " · documents on a desk", ["diegetic"], "the headline, then the statement",
+  "Companies collapsed (Winstar's Chapter 11, a real filing) and investors lost fortunes (a fictional investor's statement, −90.8%)", None,
+  [("companies", "a newspaper drops onto the desk: Winstar Files for Chapter 11", "x", ""), ("collapsed", "the headline reads: Winstar Files for Chapter 11", "p", "K", -.3),
+   ("investors", "an investor's statement slides over the paper", "p", "K", -.35), ("fortunes", "the account value counts down to $37,867.55: −90.8%", "f", "K", -.15)],
+  "from the market's loss to the companies and people inside it",
+  insert="documents make the collapse concrete: a real failure and one account's loss, legible on a phone")
+S("s01f", _cut("F0"), "chart", ED + " · Nasdaq data", ["standalone-chart"], "the Nasdaq line: rise, peak, fall",
+  "The internet boom and bust in one line: the Nasdaq rose to 5,048.62 (10 Mar 2000) and fell 77.9% to 1,114.11 (9 Oct 2002)", None,
+  [("and", "the Nasdaq line draws its rise through the 1990s", "x", ""), ("associated", "the peak: 5,048.62 on 10 March 2000", "g", "K", -.15),
+   ("spectacular", "the line turns down from the peak", "g", "", -.1),
+   ("disasters", "the line falls to 1,114.11: −77.9% in 31 months", "g", "K", -.05)], "one line holds both the revolution and the disaster")
+# ── q02 · the AI build-out, 2026 (built: opening_v3.py) ──────────────────────────────────────────────────────────
+S("s02a", _cut("G0"), "diagram", ED + " · the calendar", ["kinetic-type"], "the year counter",
+  "More than two decades later: the calendar runs from 2002 to 2026", None,
+  [("more", "a year counter at 2002 on a timeline", "x", ""), ("two", "the counter runs to 2026", "g", "K", -.1)], "the time jump, stated", pace="transition")
+S("s02b", _cut("H0"), "wide", ED + " · an AI data hall (generic)", ["three_kit", "kinetic-type"], "the hall, then the $5.5 trillion",
+  "Another technological revolution, attracting extraordinary money: a forecast $5.5 trillion of capital spending by seven big US tech firms to 2030 (all capex, not only AI); its name is artificial intelligence", None,
+  [("another", "a dim AI data hall; the camera glides along the racks", "x", ""), ("extraordinary", "$5.5 trillion counts up (FORECAST, ECB)", "f", "K", -.25),
+   ("artificial", "the hall's lights come up: Artificial intelligence", "d", "K", -.05),
+   ("constructing", "the camera cranes up over row after row of racks", "k", "KM", -.35), ("enormous", "the crane reveals racks rows deep, to the far wall", "d", "K", -.1)],
+  "from 2026 on the calendar to the place the money goes", pace="illustration")
+S("s02d", _cut("J0"), "insert", ED + " · an AI accelerator (generic)", ["three_kit"], "the dies and memory",
+  "Semiconductor companies sell advanced processors: an accelerator opens to show its compute dies and memory", None,
+  [("semiconductor", "an AI accelerator package, studio-lit; its heat spreader lifts away", "x", ""),
+   ("advanced", "callout: two compute dies", "f", "", -.1), ("processors", "callout: high-bandwidth memory", "f", "K", .2)],
+  "inside the halls: what they are filled with", pace="illustration", insert="the processor is the product being sold; its parts need a close-up")
+S("s02e", _cut("K0"), "medium", ED + " · a fictional investing app; the industries", ["diegetic", "kinetic-type"], "the order, then the industries",
+  "Investors are betting that AI will transform nearly every industry: an expectation, not a result", None,
+  [("investors", "a phone: a fictional AI fund order", "x", ""), ("betting", "Confirm order: Order placed", "f", "K", .1), ("future", "THE BET: AI transforms nearly every industry", "f", "K", -.1),
+   ("transform", "the industries light one by one until nearly every one is lit", "f", "K", -.1)], "from the hardware to the money betting on it", pace="illustration")
+S("s02f", _cut("L0"), "chart", ED + " · ECB data", ["standalone-chart", "kinetic-type"], "the two bars beneath the $5.5T",
+  "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)", None,
+  [("but", "$5.5 trillion, a line beneath it", "x", ""), ("beneath", "the frame moves down beneath the figure", "k", "KM", -.05),
+   ("investment", "two bars: AI chips last 1–3 years; servers are depreciated over 6", "g", "", -.1),
+   ("uncomfortable", "a question mark in the gap", "g", "K", -.1)], "'beneath', as a move down under the headline figure", pace="illustration")
+S("s02g", _cut("M0"), "wide", ED + " · split screen", ["diagram", "standalone-chart"], "the two panels",
+  "The question: building the next great economic revolution, or repeating one of the most expensive financial mistakes?", None,
+  [("is", "the campus plan fills the frame: 2026", "x", ""), ("building", "Building the next great economic revolution?", "f", "K", -.2),
+   ("repeating", "the 2000 panel slides in beside it", "g", "K", -.35), ("expensive", "the Nasdaq line falls: −77.9%", "g", "K")], "the two answers side by side", pace="illustration")
+S("s02h", _cut("N0"), "diagram", ED + " · the calendar; a 1990s screen", ["kinetic-type", "diegetic"], "the counter, then the dial-up dialog",
+  "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it", None,
+  [("to", "the timeline at 2026", "x", ""), ("travel", "the counter runs back to 1995", "g", "K", -.1), ("time", "a 1990s dial-up dialog: Dialing…", "f", "", -.25),
+   ("new", "Connected at 28,800 bps · 1995: 9% online", "f", "K", -.1)], "follow the calendar back", pace="illustration")
 # ── q03 · the strand's reach (planned) ───────────────────────────────────────────────────────────────────────────
 S("q03a", "c02_01", "establishing", "w1", ["scene3d", "peeps", "map"], "the strand leaving the trench",
   "In the 1990s the internet went from a specialist network to something ordinary people used",
@@ -203,7 +203,8 @@ S("q07b", "c03_17", "wide", "w2", ["2.5d", "peeps"], "a delivery van and a billb
   [("online", "a delivery van stops at a lit house; Ines takes the parcel", "c", "A"), ("advertising", "a lit billboard", "p", "K"), ("successful", "the street's windows all lit", "g", "")])
 S("q07c", "c03_18", "diagram", "abstract: the two lines", ["diagram"], "the green line staying, the brass outline popping",
   "The internet was real; the financial expectations were the illusion", None,
-  [("the", "the two lines side by side", "x", ""), ("illusion", "the green line holds", "g", "K"), ("unrealistic", "the brass outline above it bursts", "g", "K"),
+  [("the", "the two lines side by side", "x", ""), ("illusion", "the green line holds", "g", "K"), ("unrealistic", "the brass outline swells above it", "g", "K"),
+   ("were", "the brass outline bursts; the green line is untouched", "g", ""), ("distinction", "a divider drawn between them: real / expected", "g", "K"),
    ("artificial", "dissolve toward 2026", "k", "")])
 # ── q08 · one request, followed down (planned) ───────────────────────────────────────────────────────────────────
 S("q08a", "c04_01", "medium", "w2", ["peeps", "2.5d"], "Dale, 71, asking his phone",
@@ -212,7 +213,8 @@ S("q08a", "c04_01", "medium", "w2", ["peeps", "2.5d"], "Dale, 71, asking his pho
   [("the", "the kitchen, 2026: Dale with a phone", "x", ""), ("accessible", "he asks it; it answers", "c", "A"), ("write", "a letter writes itself", "g", ""),
    ("code", "code", "g", ""), ("draw", "a drawing", "g", "K"), ("services", "a business icon lights", "g", "")])
 S("q08b", "c04_05", "establishing", "w4", ["scene3d", "three_kit"], "the request travelling underground",
-  "AI needs more than software: a vast physical system", None, [("but", "the request leaves the house as a pulse", "x", ""), ("physical", "it runs along the fibre into the campus", "k", "K")],
+  "AI needs more than software: a vast physical system", None, [("but", "the request leaves the house as a pulse", "x", ""), ("behind", "the request drops behind the screen into a network map", "g", ""),
+   ("physical", "it runs along the fibre into the campus", "k", "KM")],
   "follow the request out of the phone")
 S("q08c", "c04_07", "close-up", "w4", ["three_kit", "scene3d"], "processor → rack → chiller → substation",
   "Processors, servers, cooling and power, each revealed on its word", None,
@@ -288,7 +290,8 @@ S("q13a", "c05_18", "diagram", "w5", ["diagram"], "a handshake between two stati
   [("such", "two stations linked", "x", ""), ("fraud", "no alarm: the link stays neutral", "g", "K"), ("partnerships", "a shared project lights between them", "g", "K")])
 S("q13b", "c05_20", "insert", "w8", ["photo-archive", "diegetic"], "Lucent's 2002 annual report on the evidence desk",
   f"It has gone wrong before: Lucent financed its own customers, {F['lucent_commit'].fmt()} in loans and guarantees by September 2000", None,
-  [("but", "the evidence desk: Lucent's 2002 annual report", "x", ""), ("lucent", "the filing opens", "p", "K"), ("81", f"the commitments table: {F['lucent_commit'].fmt()}", "g", "K")],
+  [("but", "the evidence desk: Lucent's 2002 annual report", "x", ""), ("lucent", "the filing opens", "p", "K"), ("including", "an arrow from Lucent to its customers, start-ups among them: loans", "g", ""),
+   ("condition", "a margin note: financing as a condition of the sale", "g", ""), ("81", f"the commitments table: {F['lucent_commit'].fmt()}", "g", "K")],
   "from a hypothetical to the record", "insert: the source document itself is the evidence")
 S("q13c", "c05_20b", "insert", "w8", ["diegetic", "2.5d"], "coral charge stamps",
   f"When telecom collapsed, customers like Winstar went bankrupt; Lucent took about $2.6B of charges ({F['lucent_ch01'].fmt()} + {F['lucent_ch02'].fmt()})", None,
@@ -337,8 +340,9 @@ S("q16b", "c06_12", "diagram", "w4", ["diagram", "scene3d"], "a loan timeline ag
    ("improved", "the new chip's line climbs", "g", ""), ("deteriorated", "the old investment's line sags", "g", "K")])
 S("q16c", "c06_16", "diagram", "w4", ["diagram", "scene3d"], "four timelines on the hall floor",
   f"Buildings and power last decades; chips about {F['chip_life_lo'].fmt()}–{F['chip_life_hi'].fmt()} years (ESTIMATE); servers now depreciated over {F['server_life_2026'].fmt()} years, up from {F['server_life_2020'].fmt()}", None,
-  [("building", "the building's baseline runs for decades", "g", "K"), ("chips", "the chip band: 1–3 years", "g", "K"), ("accounts", "the accounting ruler at 6 years", "g", "K"),
-   ("three", "…up from 3 in 2020", "g", ""), ("obsolete", "the chip fades early; a write-down stamp", "g", "K"), ("debt", "the debt bar runs on past it", "g", "K"),
+  [("building", "the building's baseline runs for decades", "g", "K"), ("chips", "the chip band starts beside it", "g", "K"), ("life", "the chip band ends at 1–3 years (ESTIMATE, cited by the ECB)", "g", ""),
+   ("though", "past it, older chips continue as a faint band: less demanding work", "g", ""), ("accounts", "the accounting ruler at 6 years", "g", "K"),
+   ("three", "…up from 3 in 2020", "g", "", 0, 1), ("lowers", "the yearly expense bar shrinks; reported profit rises", "g", ""), ("obsolete", "the chip fades early; a write-down stamp", "g", "K"), ("debt", "the debt bar runs on past it", "g", "K"),
    ("tension", "all four lines side by side", "g", "")])
 # ── q17 · four ledger columns at dawn (planned) ──────────────────────────────────────────────────────────────────
 S("q17a", "c07_01", "diagram", "w6", ["diagram"], "four empty columns",
@@ -347,15 +351,17 @@ S("q17a", "c07_01", "diagram", "w6", ["diagram"], "four empty columns",
    ("difference", "column 4: price vs value", "g", "K")])
 S("q17b", "c07_06a", "chart", "w6", ["standalone-chart"], "two bars: >3% and 1.10%",
   f"AI investment needs: more than {F['ai_gdp'].fmt(0)} of US GDP a year 2025–32 (ESTIMATE) vs {F['net_gdp'].fmt(2)} for the internet boom 1996–2003; not an exact comparison", None,
-  [("start", "the infrastructure column opens", "x", ""), ("3", ">3% a year (ESTIMATE)", "g", "K"), ("11", "1.10% (1996–2003)", "g", "K"), ("projection", "a 'projection' hatching", "g", "K"),
-   ("larger", "the bars compared", "g", "")])
+  [("start", "the infrastructure column opens", "x", ""), ("3", ">3% a year (ESTIMATE)", "g", "K"), ("comparison", "the internet-boom column opens beside it", "g", ""), ("11", "1.10% (1996–2003)", "g", "K"), ("projection", "a 'projection' hatching", "g", "K"),
+   ("suggest", "both bars set against one scale: the size of the economy", "g", ""), ("larger", "the bars compared", "g", "")])
 S("q17c", "c07_11", "close-up", "w6", ["diegetic", "standalone-chart"], "a brass valuation gauge on the ledger desk, its needle easing",
   "Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)", None,
-  [("but", "column 2 opens", "x", ""), ("eased", "the valuation gauge eases", "g", "K")])
+  [("but", "column 2 opens", "x", ""), ("market", "a valuation gauge on the desk, its needle high", "g", ""),
+   ("imf", "the IMF source card", "g", ""), ("eased", "the valuation gauge eases", "g", "K")])
 S("q17d", "c07_11b", "chart", "w6", ["standalone-chart"], "shares vs borrowing; a hatched hidden bar",
   f"The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than {F['offbs'].fmt()} of commitments off the balance sheet", None,
-  [("debt", "column 3 opens", "x", ""), ("shares", "1999: mostly brass shares", "g", "K"), ("unemployment", "unemployment rises from under 4% to over 6%", "g", "K"),
-   ("today", "today: a growing coral bar", "g", "K"), ("4", "a hatched bar of hidden commitments", "g", "K", 0, 1)])
+  [("debt", "column 3 opens", "x", ""), ("shares", "1999: mostly brass shares", "g", "K"), ("recession", "a shallow recession dip", "g", ""), ("unemployment", "unemployment rises from under 4% to over 6%", "g", "K"),
+   ("today", "today: a growing coral bar", "g", "K"), ("4", "a hatched bar of hidden commitments", "g", "K", 0, 1),
+   ("leases", "the hatched bar splits: fixed leases and purchases", "g", ""), ("conditions", "…and commitments due only if conditions arise", "g", "")])
 S("q17e", "c07_11d", "chart", "w6", ["standalone-chart"], "an outline column",
   "The last measure depends on profits not yet earned", None, [("the", "column 4 is an outline", "x", "K")])
 # ── q18 · three scales (planned) ────────────────────────────────────────────────────────────────────────────────
@@ -365,7 +371,8 @@ S("q18a", "c07_12", "wide", "abstract: two railways", ["2.5d", "diagram"], "two 
 S("q18b", "c07_16", "diagram", "w6", ["diagram"], "three brass balance scales",
   "Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different", None,
   [("so", "three balance scales on the ledger", "x", ""), ("investment", "scale 1 tips: investment boom", "g", "K"), ("share", "scale 2 barely moves", "g", "K"),
-   ("risk", "scale 3: hidden coral borrowing against a 'banks resilient' weight", "g", "K"), ("returns", "the final pan stays open, empty", "g", "K")])
+   ("risk", "scale 3 appears: financial risk", "g", "K"),
+   ("borrowing", "coral borrowing weights land on scale 3, some hatched: hard to see", "g", ""), ("resilient", "a 'banks broadly resilient (IMF)' counterweight", "g", ""), ("returns", "the final pan stays open, empty", "g", "K")])
 # ── q19 · the strand lights (planned) ───────────────────────────────────────────────────────────────────────────
 S("q19a", "c08_01", "diagram", "w6", ["diagram"], "two eras side by side",
   "Differences: then weak start-ups; now profitable giants with many revenue streams", None,
@@ -377,7 +384,7 @@ S("q19c", "c08_11", "wide", "w1", ["scene3d", "peeps", "three_kit"], "the strand
   "The fibre overbuilt in 1999 lost money for some, then carried the digital economy; AI may do the same",
   [dict(who="Dale (71)", wants="to see his work", does="stands at the old trench verge and watches", feels="vindication and loss")],
   [("during", "Dale's old trench, now a quiet verge, 2026", "x", ""), ("slowly", "the strand lies dark (3D section)", "d", "K"), ("eventually", "light pulses through it", "d", "K"),
-   ("possible", "the light runs to Ines's campus", "k", "K"), ("society", "the campus halls go live", "d", "K")])
+   ("possible", "the light runs to Ines's campus", "k", "KM"), ("society", "the campus halls go live", "d", "K")])
 S("q19d", "c08_16", "medium-close", "w1", ["peeps"], "Dale's face",
   "Technological success and investment success are not the same", [dict(who="Dale (71)", wants="to accept it", does="nods slowly", feels="peace")],
   [("technological", "Dale watches the light", "c", "K")])
@@ -488,6 +495,8 @@ def build():
                     ev["shows_action"] = True
             if "H" in flags:
                 ev["held"] = True
+            if "M" in flags:       # a camera move with a stated motive (STANDARD §3B.12)
+                ev["motivated"] = what
             events.append(ev)
             first = first or ev
         gfx = [{"kind": "standalone" if any(t in tech for t in ("standalone-chart", "diagram", "map")) and not acting else "diegetic",

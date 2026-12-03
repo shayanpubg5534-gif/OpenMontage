@@ -15,24 +15,23 @@
    "t0": 0.0,
    "t1": 6.56,
    "pace": "hook",
-   "medium": "scene3d",
+   "medium": "diegetic",
    "introduces": [
     "context",
     "information"
    ],
-   "purpose": "In 1999 people believed in the internet: a busy online store's floor, its share price climbing"
+   "purpose": "In 1999 ordinary investors traded internet shares online: the page, the rising account, the .com IPOs, an order going in"
   },
   {
    "id": "s01b",
    "t0": 6.56,
    "t1": 8.994,
    "pace": "hook",
-   "medium": "scene3d",
+   "medium": "standalone-chart",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "They were right: the technology was real, and it was being laid in the ground"
+   "purpose": "They were right: US internet use went from 36% in 1999 to 75% in 2015 (World Bank)"
   },
   {
    "id": "s01c",
@@ -44,138 +43,108 @@
     "information",
     "consequence"
    ],
-   "purpose": "The market value of US companies' shares fell from $16.3T to $8.7T, a fall of about $7.6 trillion (Fed Z.1)"
+   "purpose": "The market value of US companies' shares fell from $16.3T to $8.7T, about $7.6 trillion (Fed Z.1)"
   },
   {
    "id": "s01d",
    "t0": 13.439,
-   "t1": 15.649,
+   "t1": 17.689,
    "pace": "hook",
-   "medium": "scene3d",
+   "medium": "diegetic",
    "introduces": [
-    "action",
     "information",
     "consequence"
    ],
-   "purpose": "Companies collapsed: the same store, 2001, stops; the lamps go out"
-  },
-  {
-   "id": "s01e",
-   "t0": 15.649,
-   "t1": 17.889,
-   "pace": "hook",
-   "medium": "peeps",
-   "introduces": [
-    "action",
-    "information",
-    "consequence"
-   ],
-   "purpose": "Investors lost fortunes: Dale, at his kitchen table, reads his statement"
+   "purpose": "Companies collapsed (Winstar's Chapter 11, a real filing) and investors lost fortunes (a fictional investor's statement, −90.8%)"
   },
   {
    "id": "s01f",
-   "t0": 17.889,
-   "t1": 21.509,
-   "pace": "hook",
-   "medium": "scene3d",
-   "introduces": [
-    "action",
-    "information"
-   ],
-   "purpose": "One of the greatest technological revolutions: the fibre build-out, coast to coast"
-  },
-  {
-   "id": "s01g",
-   "t0": 21.509,
+   "t0": 17.689,
    "t1": 26.563,
    "pace": "hook",
-   "medium": "scene3d",
+   "medium": "standalone-chart",
    "introduces": [
-    "action",
     "information",
     "consequence"
    ],
-   "purpose": "…and it became associated with a spectacular financial disaster: the strand goes into the ground, dark"
+   "purpose": "The internet boom and bust in one line: the Nasdaq rose to 5,048.62 (10 Mar 2000) and fell 77.9% to 1,114.11 (9 Oct 2002)"
   },
   {
    "id": "s02a",
    "t0": 26.563,
-   "t1": 36.481,
-   "pace": "character",
-   "medium": "scene3d",
+   "t1": 28.603,
+   "pace": "transition",
+   "medium": "kinetic-type",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "Twenty-seven years later, his daughter lays cable for AI data centres: another revolution, more money"
+   "purpose": "More than two decades later: the calendar runs from 2002 to 2026"
   },
   {
    "id": "s02b",
-   "t0": 36.481,
+   "t0": 28.603,
    "t1": 40.961,
-   "pace": "character",
-   "medium": "scene3d",
+   "pace": "illustration",
+   "medium": "three_kit",
    "introduces": [
     "information"
    ],
-   "purpose": "Technology giants are building enormous data centres"
-  },
-  {
-   "id": "s02c",
-   "t0": 40.961,
-   "t1": 45.241,
-   "pace": "character",
-   "medium": "diagram",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "Chip makers are selling advanced processors: a tray of them slides into a rack"
+   "purpose": "Another technological revolution, attracting extraordinary money: a forecast $5.5 trillion of capital spending by seven big US tech firms to 2030 (all capex, not only AI); its name is artificial intelligence"
   },
   {
    "id": "s02d",
+   "t0": 40.961,
+   "t1": 45.241,
+   "pace": "illustration",
+   "medium": "three_kit",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Semiconductor companies sell advanced processors: an accelerator opens to show its compute dies and memory"
+  },
+  {
+   "id": "s02e",
    "t0": 45.241,
    "t1": 52.253,
-   "pace": "character",
+   "pace": "illustration",
+   "medium": "diegetic",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Investors are betting that AI will transform nearly every industry: an expectation, not a result"
+  },
+  {
+   "id": "s02f",
+   "t0": 52.253,
+   "t1": 57.643,
+   "pace": "illustration",
+   "medium": "standalone-chart",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)"
+  },
+  {
+   "id": "s02g",
+   "t0": 57.643,
+   "t1": 66.213,
+   "pace": "illustration",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Investors are betting that AI will change nearly every industry (brass: expected, not earned)"
+   "purpose": "The question: building the next great economic revolution, or repeating one of the most expensive financial mistakes?"
   },
   {
-   "id": "s02e",
-   "t0": 52.253,
-   "t1": 57.643,
-   "pace": "character",
-   "medium": "scene3d",
-   "introduces": [
-    "information",
-    "consequence"
-   ],
-   "purpose": "Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark"
-  },
-  {
-   "id": "s02f",
-   "t0": 57.643,
-   "t1": 66.213,
-   "pace": "character",
-   "medium": "scene3d",
-   "introduces": [
-    "action",
-    "information"
-   ],
-   "purpose": "The question: a new revolution, or a repeat of an expensive mistake?"
-  },
-  {
-   "id": "s02g",
+   "id": "s02h",
    "t0": 66.213,
    "t1": 73.632,
-   "pace": "character",
-   "medium": "scene3d",
+   "pace": "illustration",
+   "medium": "kinetic-type",
    "introduces": [
     "information"
    ],
-   "purpose": "To answer it we go back to 1999"
+   "purpose": "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it"
   },
   {
    "id": "q03a",
@@ -933,25 +902,16 @@
  ],
  "concepts": [
   {
-   "id": "k_s01a_investors",
-   "idea": "the share-price board starts to climb",
+   "id": "k_s01a_internet",
+   "idea": "the camera moves to the IPO calendar; SkyLattice.com lights up",
    "anchor": {
-    "word": "investors",
+    "word": "internet",
     "n": 1
    }
   },
   {
-   "id": "k_s01a_internet",
-   "idea": "a packer tips a sealed carton from his palm onto the moving line",
-   "anchor": {
-    "word": "internet",
-    "n": 1
-   },
-   "action": true
-  },
-  {
    "id": "k_s01a_change",
-   "idea": "the packer looks up at the price as it ticks higher; the lead nods",
+   "idea": "the cursor presses Place Order: Order Sent",
    "anchor": {
     "word": "change",
     "n": 1
@@ -959,23 +919,23 @@
   },
   {
    "id": "k_s01b_right",
-   "idea": "the fibre in his hand flares in the low sun",
+   "idea": "75% by 2015 lands at the end of the line",
    "anchor": {
     "word": "right",
     "n": 1
    }
   },
   {
-   "id": "k_s01c_market",
-   "idea": "the line peaks: $16.3T trillion, Q1 2000",
+   "id": "k_s01c_trillions",
+   "idea": "a gold column rises: $16.26 trillion, Q1 2000",
    "anchor": {
-    "word": "market",
+    "word": "trillions",
     "n": 1
    }
   },
   {
    "id": "k_s01c_disappearing",
-   "idea": "the gap is measured: −$7.6 trillion",
+   "idea": "the column drains to $8.67 trillion; −$7.6 trillion gone",
    "anchor": {
     "word": "disappearing",
     "n": 1
@@ -983,59 +943,63 @@
   },
   {
    "id": "k_s01d_collapsed",
-   "idea": "the board crashes and the lamps clunk off; he sets the carton down",
+   "idea": "the headline reads: Winstar Files for Chapter 11",
    "anchor": {
     "word": "collapsed",
-    "n": 1
-   },
-   "action": true
-  },
-  {
-   "id": "k_s01e_fortunes",
-   "idea": "Dale lowers his head and shuts his eyes",
-   "anchor": {
-    "word": "fortunes",
-    "n": 1
-   },
-   "action": true
-  },
-  {
-   "id": "k_s01f_greatest",
-   "idea": "Dale looks down the line in awe",
-   "anchor": {
-    "word": "greatest",
     "n": 1
    }
   },
   {
-   "id": "k_s01g_associated",
-   "idea": "Dale feeds the dark bundle into the duct, hand over hand",
+   "id": "k_s01d_investors",
+   "idea": "an investor's statement slides over the paper",
+   "anchor": {
+    "word": "investors",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s01d_fortunes",
+   "idea": "the account value counts down to $37,867.55: −90.8%",
+   "anchor": {
+    "word": "fortunes",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s01f_associated",
+   "idea": "the peak: 5,048.62 on 10 March 2000",
    "anchor": {
     "word": "associated",
     "n": 1
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_s01g_disasters",
-   "idea": "he stops and looks up at the darkening sky",
+   "id": "k_s01f_disasters",
+   "idea": "the line falls to 1,114.11: −77.9% in 31 months",
    "anchor": {
     "word": "disasters",
     "n": 1
    }
   },
   {
-   "id": "k_s02a_extraordinary",
-   "idea": "she leans into the pull",
+   "id": "k_s02a_two",
+   "idea": "the counter runs to 2026",
+   "anchor": {
+    "word": "two",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s02b_extraordinary",
+   "idea": "$5.5 trillion counts up (FORECAST, ECB)",
    "anchor": {
     "word": "extraordinary",
     "n": 1
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_s02a_artificial",
-   "idea": "the halls behind her light up; she stops and looks up",
+   "id": "k_s02b_artificial",
+   "idea": "the hall's lights come up: Artificial intelligence",
    "anchor": {
     "word": "artificial",
     "n": 1
@@ -1043,65 +1007,105 @@
   },
   {
    "id": "k_s02b_constructing",
-   "idea": "a roof truss rises on the crane",
+   "idea": "the camera cranes up over row after row of racks",
    "anchor": {
     "word": "constructing",
     "n": 1
    }
   },
   {
-   "id": "k_s02c_processors",
-   "idea": "the rack's lights come on",
+   "id": "k_s02b_enormous",
+   "idea": "the crane reveals racks rows deep, to the far wall",
+   "anchor": {
+    "word": "enormous",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s02d_processors",
+   "idea": "callout: high-bandwidth memory",
    "anchor": {
     "word": "processors",
     "n": 1
    }
   },
   {
-   "id": "k_s02d_future",
-   "idea": "a brass line reaches health care",
+   "id": "k_s02e_betting",
+   "idea": "Confirm order: Order placed",
+   "anchor": {
+    "word": "betting",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s02e_future",
+   "idea": "THE BET: AI transforms nearly every industry",
    "anchor": {
     "word": "future",
     "n": 1
    }
   },
   {
-   "id": "k_s02d_every",
-   "idea": "…transport; all four glow",
+   "id": "k_s02e_transform",
+   "idea": "the industries light one by one until nearly every one is lit",
    "anchor": {
-    "word": "every",
+    "word": "transform",
     "n": 1
    }
   },
   {
-   "id": "k_s02e_beneath",
-   "idea": "the frame sinks below the ground: new cables, then the old dark strand",
+   "id": "k_s02f_beneath",
+   "idea": "the frame moves down beneath the figure",
    "anchor": {
     "word": "beneath",
     "n": 1
    }
   },
   {
-   "id": "k_s02f_humanity",
-   "idea": "the frame widens until she is small",
+   "id": "k_s02f_uncomfortable",
+   "idea": "a question mark in the gap",
    "anchor": {
-    "word": "humanity",
+    "word": "uncomfortable",
     "n": 1
    }
   },
   {
-   "id": "k_s02f_repeating",
-   "idea": "the dark 2001 floor wipes in beside the campus",
+   "id": "k_s02g_building",
+   "idea": "Building the next great economic revolution?",
+   "anchor": {
+    "word": "building",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s02g_repeating",
+   "idea": "the 2000 panel slides in beside it",
    "anchor": {
     "word": "repeating",
     "n": 1
    }
   },
   {
-   "id": "k_s02g_travel",
-   "idea": "the strand dissolves into the 1999 trench at dawn",
+   "id": "k_s02g_expensive",
+   "idea": "the Nasdaq line falls: −77.9%",
+   "anchor": {
+    "word": "expensive",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s02h_travel",
+   "idea": "the counter runs back to 1995",
    "anchor": {
     "word": "travel",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s02h_new",
+   "idea": "Connected at 28,800 bps · 1995: 9% online",
+   "anchor": {
+    "word": "new",
     "n": 1
    }
   },
@@ -1466,9 +1470,17 @@
   },
   {
    "id": "k_q07c_unrealistic",
-   "idea": "the brass outline above it bursts",
+   "idea": "the brass outline swells above it",
    "anchor": {
     "word": "unrealistic",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_q07c_distinction",
+   "idea": "a divider drawn between them: real / expected",
+   "anchor": {
+    "word": "distinction",
     "n": 1
    }
   },
@@ -2127,7 +2139,7 @@
   },
   {
    "id": "k_q16c_chips",
-   "idea": "the chip band: 1–3 years",
+   "idea": "the chip band starts beside it",
    "anchor": {
     "word": "chips",
     "n": 7
@@ -2295,7 +2307,7 @@
   },
   {
    "id": "k_q18b_risk",
-   "idea": "scale 3: hidden coral borrowing against a 'banks resilient' weight",
+   "idea": "scale 3 appears: financial risk",
    "anchor": {
     "word": "risk",
     "n": 1
@@ -2562,7 +2574,7 @@
    },
    "offset": -0.08,
    "shot": "s01a",
-   "what": "the packing floor at full tilt: cartons riding the line",
+   "what": "a 1999 brokerage page loads in a Navigator-style browser (RECREATION)",
    "medium": "cut",
    "region": [
     0,
@@ -2579,7 +2591,7 @@
    },
    "offset": 0.0,
    "shot": "s01a",
-   "what": "the share-price board starts to climb",
+   "what": "the account total is already on the page",
    "medium": "graphic",
    "region": [
     0,
@@ -2587,9 +2599,7 @@
     1,
     1
    ],
-   "depicts": [
-    "k_s01a_investors"
-   ]
+   "held": true
   },
   {
    "id": "s01a.3",
@@ -2597,10 +2607,10 @@
     "word": "internet",
     "n": 1
    },
-   "offset": 0.2,
+   "offset": -0.2,
    "shot": "s01a",
-   "what": "a packer tips a sealed carton from his palm onto the moving line",
-   "medium": "character-action",
+   "what": "the camera moves to the IPO calendar; SkyLattice.com lights up",
+   "medium": "camera",
    "region": [
     0,
     0,
@@ -2610,7 +2620,7 @@
    "depicts": [
     "k_s01a_internet"
    ],
-   "shows_action": true
+   "motivated": "the camera moves to the IPO calendar; SkyLattice.com lights up"
   },
   {
    "id": "s01a.4",
@@ -2618,10 +2628,10 @@
     "word": "change",
     "n": 1
    },
-   "offset": -0.2,
+   "offset": -0.05,
    "shot": "s01a",
-   "what": "the packer looks up at the price as it ticks higher; the lead nods",
-   "medium": "character-action",
+   "what": "the cursor presses Place Order: Order Sent",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -2640,7 +2650,7 @@
    },
    "offset": -0.23,
    "shot": "s01b",
-   "what": "cut to the 1999 trench: Dale crouched at the bundle",
+   "what": "a chart of US internet use draws 1990 → 2015",
    "medium": "cut",
    "region": [
     0,
@@ -2655,10 +2665,10 @@
     "word": "right",
     "n": 1
    },
-   "offset": -0.15,
+   "offset": 0.25,
    "shot": "s01b",
-   "what": "the fibre in his hand flares in the low sun",
-   "medium": "prop",
+   "what": "75% by 2015 lands at the end of the line",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -2675,27 +2685,10 @@
     "word": "trillions",
     "n": 1
    },
-   "offset": -0.25,
+   "offset": -0.28,
    "shot": "s01c",
-   "what": "the ledger page: a brass line grows out of its rule lines",
+   "what": "a gold column rises: $16.26 trillion, Q1 2000",
    "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "s01c.2",
-   "anchor": {
-    "word": "market",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s01c",
-   "what": "the line peaks: $16.3T trillion, Q1 2000",
-   "medium": "diagram",
    "region": [
     0,
     0,
@@ -2703,35 +2696,18 @@
     1
    ],
    "depicts": [
-    "k_s01c_market"
+    "k_s01c_trillions"
    ]
   },
   {
-   "id": "s01c.3",
-   "anchor": {
-    "word": "dollars",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s01c",
-   "what": "the line falls",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "s01c.4",
+   "id": "s01c.2",
    "anchor": {
     "word": "disappearing",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.2,
    "shot": "s01c",
-   "what": "the gap is measured: −$7.6 trillion",
+   "what": "the column drains to $8.67 trillion; −$7.6 trillion gone",
    "medium": "diagram",
    "region": [
     0,
@@ -2751,7 +2727,7 @@
    },
    "offset": -0.23,
    "shot": "s01d",
-   "what": "the same floor, 2001: the line has stopped",
+   "what": "a newspaper drops onto the desk: Winstar Files for Chapter 11",
    "medium": "cut",
    "region": [
     0,
@@ -2766,10 +2742,10 @@
     "word": "collapsed",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.3,
    "shot": "s01d",
-   "what": "the board crashes and the lamps clunk off; he sets the carton down",
-   "medium": "character-action",
+   "what": "the headline reads: Winstar Files for Chapter 11",
+   "medium": "prop",
    "region": [
     0,
     0,
@@ -2778,36 +2754,18 @@
    ],
    "depicts": [
     "k_s01d_collapsed"
-   ],
-   "shows_action": true
+   ]
   },
   {
-   "id": "s01e.1",
+   "id": "s01d.3",
    "anchor": {
     "word": "investors",
     "n": 2
    },
-   "offset": -0.25,
-   "shot": "s01e",
-   "what": "the statement on the kitchen table: its line falls",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "s01e.2",
-   "anchor": {
-    "word": "fortunes",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s01e",
-   "what": "Dale lowers his head and shuts his eyes",
-   "medium": "character-action",
+   "offset": -0.35,
+   "shot": "s01d",
+   "what": "an investor's statement slides over the paper",
+   "medium": "prop",
    "region": [
     0,
     0,
@@ -2815,19 +2773,38 @@
     1
    ],
    "depicts": [
-    "k_s01e_fortunes"
+    "k_s01d_investors"
+   ]
+  },
+  {
+   "id": "s01d.4",
+   "anchor": {
+    "word": "fortunes",
+    "n": 1
+   },
+   "offset": -0.15,
+   "shot": "s01d",
+   "what": "the account value counts down to $37,867.55: −90.8%",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
    ],
-   "shows_action": true
+   "depicts": [
+    "k_s01d_fortunes"
+   ]
   },
   {
    "id": "s01f.1",
    "anchor": {
-    "word": "one",
+    "word": "and",
     "n": 1
    },
    "offset": -0.08,
    "shot": "s01f",
-   "what": "wide: the trench runs to the horizon; the camera cranes up",
+   "what": "the Nasdaq line draws its rise through the 1990s",
    "medium": "cut",
    "region": [
     0,
@@ -2839,13 +2816,13 @@
   {
    "id": "s01f.2",
    "anchor": {
-    "word": "greatest",
+    "word": "associated",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.15,
    "shot": "s01f",
-   "what": "Dale looks down the line in awe",
-   "medium": "character-action",
+   "what": "the peak: 5,048.62 on 10 March 2000",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -2853,57 +2830,19 @@
     1
    ],
    "depicts": [
-    "k_s01f_greatest"
+    "k_s01f_associated"
    ]
   },
   {
    "id": "s01f.3",
    "anchor": {
-    "word": "history",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s01f",
-   "what": "the crane-up reveals the full length of the route",
-   "medium": "camera",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "s01g.1",
-   "anchor": {
-    "word": "associated",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s01g",
-   "what": "Dale feeds the dark bundle into the duct, hand over hand",
-   "medium": "character-action",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_s01g_associated"
-   ],
-   "shows_action": true
-  },
-  {
-   "id": "s01g.2",
-   "anchor": {
     "word": "spectacular",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "s01g",
-   "what": "cloud crosses the sun",
-   "medium": "graphic",
+   "offset": -0.1,
+   "shot": "s01f",
+   "what": "the line turns down from the peak",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -2912,15 +2851,15 @@
    ]
   },
   {
-   "id": "s01g.3",
+   "id": "s01f.4",
    "anchor": {
     "word": "disasters",
     "n": 1
    },
-   "offset": 0.2,
-   "shot": "s01g",
-   "what": "he stops and looks up at the darkening sky",
-   "medium": "character-action",
+   "offset": -0.05,
+   "shot": "s01f",
+   "what": "the line falls to 1,114.11: −77.9% in 31 months",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -2928,7 +2867,7 @@
     1
    ],
    "depicts": [
-    "k_s01g_disasters"
+    "k_s01f_disasters"
    ]
   },
   {
@@ -2939,7 +2878,7 @@
    },
    "offset": -0.23,
    "shot": "s02a",
-   "what": "match cut: the same framing, 2026, night; Ines pulls cable",
+   "what": "a year counter at 2002 on a timeline",
    "medium": "cut",
    "region": [
     0,
@@ -2951,13 +2890,13 @@
   {
    "id": "s02a.2",
    "anchor": {
-    "word": "extraordinary",
+    "word": "two",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.1,
    "shot": "s02a",
-   "what": "she leans into the pull",
-   "medium": "character-action",
+   "what": "the counter runs to 2026",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -2965,39 +2904,18 @@
     1
    ],
    "depicts": [
-    "k_s02a_extraordinary"
-   ],
-   "shows_action": true
-  },
-  {
-   "id": "s02a.3",
-   "anchor": {
-    "word": "artificial",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s02a",
-   "what": "the halls behind her light up; she stops and looks up",
-   "medium": "character-action",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_s02a_artificial"
+    "k_s02a_two"
    ]
   },
   {
    "id": "s02b.1",
    "anchor": {
-    "word": "technology",
+    "word": "another",
     "n": 1
    },
-   "offset": -0.25,
+   "offset": -0.23,
    "shot": "s02b",
-   "what": "aerial over the halls under construction",
+   "what": "a dim AI data hall; the camera glides along the racks",
    "medium": "cut",
    "region": [
     0,
@@ -3009,12 +2927,32 @@
   {
    "id": "s02b.2",
    "anchor": {
-    "word": "constructing",
+    "word": "extraordinary",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.25,
    "shot": "s02b",
-   "what": "a roof truss rises on the crane",
+   "what": "$5.5 trillion counts up (FORECAST, ECB)",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02b_extraordinary"
+   ]
+  },
+  {
+   "id": "s02b.3",
+   "anchor": {
+    "word": "artificial",
+    "n": 1
+   },
+   "offset": -0.05,
+   "shot": "s02b",
+   "what": "the hall's lights come up: Artificial intelligence",
    "medium": "3d",
    "region": [
     0,
@@ -3023,36 +2961,19 @@
     1
    ],
    "depicts": [
-    "k_s02b_constructing"
+    "k_s02b_artificial"
    ]
   },
   {
-   "id": "s02c.1",
+   "id": "s02b.4",
    "anchor": {
-    "word": "semiconductor",
+    "word": "constructing",
     "n": 1
    },
-   "offset": -0.25,
-   "shot": "s02c",
-   "what": "a server tray with four processors slides toward the rack",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "s02c.2",
-   "anchor": {
-    "word": "processors",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s02c",
-   "what": "the rack's lights come on",
-   "medium": "prop",
+   "offset": -0.35,
+   "shot": "s02b",
+   "what": "the camera cranes up over row after row of racks",
+   "medium": "camera",
    "region": [
     0,
     0,
@@ -3060,18 +2981,39 @@
     1
    ],
    "depicts": [
-    "k_s02c_processors"
+    "k_s02b_constructing"
+   ],
+   "motivated": "the camera cranes up over row after row of racks"
+  },
+  {
+   "id": "s02b.5",
+   "anchor": {
+    "word": "enormous",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s02b",
+   "what": "the crane reveals racks rows deep, to the far wall",
+   "medium": "3d",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02b_enormous"
    ]
   },
   {
    "id": "s02d.1",
    "anchor": {
-    "word": "investors",
-    "n": 3
+    "word": "semiconductor",
+    "n": 1
    },
    "offset": -0.25,
    "shot": "s02d",
-   "what": "a pile of investors' money",
+   "what": "an AI accelerator package, studio-lit; its heat spreader lifts away",
    "medium": "cut",
    "region": [
     0,
@@ -3083,67 +3025,30 @@
   {
    "id": "s02d.2",
    "anchor": {
-    "word": "future",
+    "word": "advanced",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.1,
    "shot": "s02d",
-   "what": "a brass line reaches health care",
-   "medium": "diagram",
+   "what": "callout: two compute dies",
+   "medium": "graphic",
    "region": [
     0,
     0,
     1,
     1
-   ],
-   "depicts": [
-    "k_s02d_future"
    ]
   },
   {
    "id": "s02d.3",
    "anchor": {
-    "word": "intelligent",
+    "word": "processors",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": 0.2,
    "shot": "s02d",
-   "what": "…manufacturing",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "s02d.4",
-   "anchor": {
-    "word": "transform",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s02d",
-   "what": "…farming",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "s02d.5",
-   "anchor": {
-    "word": "every",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s02d",
-   "what": "…transport; all four glow",
-   "medium": "diagram",
+   "what": "callout: high-bandwidth memory",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -3151,18 +3056,18 @@
     1
    ],
    "depicts": [
-    "k_s02d_every"
+    "k_s02d_processors"
    ]
   },
   {
    "id": "s02e.1",
    "anchor": {
-    "word": "but",
-    "n": 2
+    "word": "investors",
+    "n": 3
    },
-   "offset": -0.23,
+   "offset": -0.25,
    "shot": "s02e",
-   "what": "the campus at night",
+   "what": "a phone: a fictional AI fund order",
    "medium": "cut",
    "region": [
     0,
@@ -3174,13 +3079,13 @@
   {
    "id": "s02e.2",
    "anchor": {
-    "word": "beneath",
+    "word": "betting",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": 0.1,
    "shot": "s02e",
-   "what": "the frame sinks below the ground: new cables, then the old dark strand",
-   "medium": "camera",
+   "what": "Confirm order: Order placed",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -3188,18 +3093,58 @@
     1
    ],
    "depicts": [
-    "k_s02e_beneath"
+    "k_s02e_betting"
+   ]
+  },
+  {
+   "id": "s02e.3",
+   "anchor": {
+    "word": "future",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s02e",
+   "what": "THE BET: AI transforms nearly every industry",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02e_future"
+   ]
+  },
+  {
+   "id": "s02e.4",
+   "anchor": {
+    "word": "transform",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s02e",
+   "what": "the industries light one by one until nearly every one is lit",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02e_transform"
    ]
   },
   {
    "id": "s02f.1",
    "anchor": {
-    "word": "is",
+    "word": "but",
     "n": 2
    },
    "offset": -0.23,
    "shot": "s02f",
-   "what": "Ines on the lit campus, looking up at the halls",
+   "what": "$5.5 trillion, a line beneath it",
    "medium": "cut",
    "region": [
     0,
@@ -3211,12 +3156,12 @@
   {
    "id": "s02f.2",
    "anchor": {
-    "word": "humanity",
+    "word": "beneath",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.05,
    "shot": "s02f",
-   "what": "the frame widens until she is small",
+   "what": "the frame moves down beneath the figure",
    "medium": "camera",
    "region": [
     0,
@@ -3225,18 +3170,36 @@
     1
    ],
    "depicts": [
-    "k_s02f_humanity"
-   ]
+    "k_s02f_beneath"
+   ],
+   "motivated": "the frame moves down beneath the figure"
   },
   {
    "id": "s02f.3",
    "anchor": {
-    "word": "repeating",
+    "word": "investment",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.1,
    "shot": "s02f",
-   "what": "the dark 2001 floor wipes in beside the campus",
+   "what": "two bars: AI chips last 1–3 years; servers are depreciated over 6",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s02f.4",
+   "anchor": {
+    "word": "uncomfortable",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s02f",
+   "what": "a question mark in the gap",
    "medium": "diagram",
    "region": [
     0,
@@ -3245,18 +3208,18 @@
     1
    ],
    "depicts": [
-    "k_s02f_repeating"
+    "k_s02f_uncomfortable"
    ]
   },
   {
    "id": "s02g.1",
    "anchor": {
-    "word": "to",
+    "word": "is",
     "n": 2
    },
    "offset": -0.23,
    "shot": "s02g",
-   "what": "down to the old strand",
+   "what": "the campus plan fills the frame: 2026",
    "medium": "cut",
    "region": [
     0,
@@ -3268,13 +3231,13 @@
   {
    "id": "s02g.2",
    "anchor": {
-    "word": "travel",
+    "word": "building",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.2,
    "shot": "s02g",
-   "what": "the strand dissolves into the 1999 trench at dawn",
-   "medium": "camera",
+   "what": "Building the next great economic revolution?",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -3282,7 +3245,121 @@
     1
    ],
    "depicts": [
-    "k_s02g_travel"
+    "k_s02g_building"
+   ]
+  },
+  {
+   "id": "s02g.3",
+   "anchor": {
+    "word": "repeating",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s02g",
+   "what": "the 2000 panel slides in beside it",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02g_repeating"
+   ]
+  },
+  {
+   "id": "s02g.4",
+   "anchor": {
+    "word": "expensive",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "s02g",
+   "what": "the Nasdaq line falls: −77.9%",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02g_expensive"
+   ]
+  },
+  {
+   "id": "s02h.1",
+   "anchor": {
+    "word": "to",
+    "n": 2
+   },
+   "offset": -0.23,
+   "shot": "s02h",
+   "what": "the timeline at 2026",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s02h.2",
+   "anchor": {
+    "word": "travel",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s02h",
+   "what": "the counter runs back to 1995",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02h_travel"
+   ]
+  },
+  {
+   "id": "s02h.3",
+   "anchor": {
+    "word": "time",
+    "n": 1
+   },
+   "offset": -0.25,
+   "shot": "s02h",
+   "what": "a 1990s dial-up dialog: Dialing…",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s02h.4",
+   "anchor": {
+    "word": "new",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s02h",
+   "what": "Connected at 28,800 bps · 1995: 9% online",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02h_new"
    ]
   },
   {
@@ -4622,7 +4699,7 @@
    },
    "offset": 0.0,
    "shot": "q07c",
-   "what": "the brass outline above it bursts",
+   "what": "the brass outline swells above it",
    "medium": "diagram",
    "region": [
     0,
@@ -4636,6 +4713,43 @@
   },
   {
    "id": "q07c.4",
+   "anchor": {
+    "word": "were",
+    "n": 5
+   },
+   "offset": 0.0,
+   "shot": "q07c",
+   "what": "the brass outline bursts; the green line is untouched",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q07c.5",
+   "anchor": {
+    "word": "distinction",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q07c",
+   "what": "a divider drawn between them: real / expected",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_q07c_distinction"
+   ]
+  },
+  {
+   "id": "q07c.6",
    "anchor": {
     "word": "artificial",
     "n": 2
@@ -4780,6 +4894,23 @@
   {
    "id": "q08b.2",
    "anchor": {
+    "word": "behind",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q08b",
+   "what": "the request drops behind the screen into a network map",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q08b.3",
+   "anchor": {
     "word": "physical",
     "n": 1
    },
@@ -4795,7 +4926,8 @@
    ],
    "depicts": [
     "k_q08b_physical"
-   ]
+   ],
+   "motivated": "it runs along the fibre into the campus"
   },
   {
    "id": "q08c.1",
@@ -6107,6 +6239,40 @@
   {
    "id": "q13b.3",
    "anchor": {
+    "word": "including",
+    "n": 2
+   },
+   "offset": 0.0,
+   "shot": "q13b",
+   "what": "an arrow from Lucent to its customers, start-ups among them: loans",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q13b.4",
+   "anchor": {
+    "word": "condition",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q13b",
+   "what": "a margin note: financing as a condition of the sale",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q13b.5",
+   "anchor": {
     "word": "81",
     "n": 1
    },
@@ -6896,7 +7062,7 @@
    },
    "offset": 0.0,
    "shot": "q16c",
-   "what": "the chip band: 1–3 years",
+   "what": "the chip band starts beside it",
    "medium": "diagram",
    "region": [
     0,
@@ -6910,6 +7076,40 @@
   },
   {
    "id": "q16c.3",
+   "anchor": {
+    "word": "life",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q16c",
+   "what": "the chip band ends at 1–3 years (ESTIMATE, cited by the ECB)",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q16c.4",
+   "anchor": {
+    "word": "though",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q16c",
+   "what": "past it, older chips continue as a faint band: less demanding work",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q16c.5",
    "anchor": {
     "word": "accounts",
     "n": 1
@@ -6929,12 +7129,12 @@
    ]
   },
   {
-   "id": "q16c.4",
+   "id": "q16c.6",
    "anchor": {
     "word": "three",
-    "n": 1
+    "n": 2
    },
-   "offset": 0.0,
+   "offset": 0,
    "shot": "q16c",
    "what": "…up from 3 in 2020",
    "medium": "diagram",
@@ -6946,7 +7146,24 @@
    ]
   },
   {
-   "id": "q16c.5",
+   "id": "q16c.7",
+   "anchor": {
+    "word": "lowers",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q16c",
+   "what": "the yearly expense bar shrinks; reported profit rises",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q16c.8",
    "anchor": {
     "word": "obsolete",
     "n": 1
@@ -6966,7 +7183,7 @@
    ]
   },
   {
-   "id": "q16c.6",
+   "id": "q16c.9",
    "anchor": {
     "word": "debt",
     "n": 3
@@ -6986,7 +7203,7 @@
    ]
   },
   {
-   "id": "q16c.7",
+   "id": "q16c.10",
    "anchor": {
     "word": "tension",
     "n": 1
@@ -7139,6 +7356,23 @@
   {
    "id": "q17b.3",
    "anchor": {
+    "word": "comparison",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q17b",
+   "what": "the internet-boom column opens beside it",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q17b.4",
+   "anchor": {
     "word": "11",
     "n": 1
    },
@@ -7157,7 +7391,7 @@
    ]
   },
   {
-   "id": "q17b.4",
+   "id": "q17b.5",
    "anchor": {
     "word": "projection",
     "n": 1
@@ -7177,7 +7411,24 @@
    ]
   },
   {
-   "id": "q17b.5",
+   "id": "q17b.6",
+   "anchor": {
+    "word": "suggest",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q17b",
+   "what": "both bars set against one scale: the size of the economy",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q17b.7",
    "anchor": {
     "word": "larger",
     "n": 1
@@ -7212,6 +7463,40 @@
   },
   {
    "id": "q17c.2",
+   "anchor": {
+    "word": "market",
+    "n": 8
+   },
+   "offset": 0.0,
+   "shot": "q17c",
+   "what": "a valuation gauge on the desk, its needle high",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q17c.3",
+   "anchor": {
+    "word": "imf",
+    "n": 2
+   },
+   "offset": 0.0,
+   "shot": "q17c",
+   "what": "the IMF source card",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q17c.4",
    "anchor": {
     "word": "eased",
     "n": 1
@@ -7270,6 +7555,23 @@
   {
    "id": "q17d.3",
    "anchor": {
+    "word": "recession",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q17d",
+   "what": "a shallow recession dip",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q17d.4",
+   "anchor": {
     "word": "unemployment",
     "n": 1
    },
@@ -7288,7 +7590,7 @@
    ]
   },
   {
-   "id": "q17d.4",
+   "id": "q17d.5",
    "anchor": {
     "word": "today",
     "n": 3
@@ -7308,7 +7610,7 @@
    ]
   },
   {
-   "id": "q17d.5",
+   "id": "q17d.6",
    "anchor": {
     "word": "4",
     "n": 3
@@ -7325,6 +7627,40 @@
    ],
    "depicts": [
     "k_q17d_4"
+   ]
+  },
+  {
+   "id": "q17d.7",
+   "anchor": {
+    "word": "leases",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q17d",
+   "what": "the hatched bar splits: fixed leases and purchases",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q17d.8",
+   "anchor": {
+    "word": "conditions",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q17d",
+   "what": "…and commitments due only if conditions arise",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
    ]
   },
   {
@@ -7469,7 +7805,7 @@
    },
    "offset": 0.0,
    "shot": "q18b",
-   "what": "scale 3: hidden coral borrowing against a 'banks resilient' weight",
+   "what": "scale 3 appears: financial risk",
    "medium": "diagram",
    "region": [
     0,
@@ -7483,6 +7819,40 @@
   },
   {
    "id": "q18b.5",
+   "anchor": {
+    "word": "borrowing",
+    "n": 4
+   },
+   "offset": 0.0,
+   "shot": "q18b",
+   "what": "coral borrowing weights land on scale 3, some hatched: hard to see",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q18b.6",
+   "anchor": {
+    "word": "resilient",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "q18b",
+   "what": "a 'banks broadly resilient (IMF)' counterweight",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q18b.7",
    "anchor": {
     "word": "returns",
     "n": 3
@@ -7710,7 +8080,8 @@
    ],
    "depicts": [
     "k_q19c_possible"
-   ]
+   ],
+   "motivated": "the light runs to Ines's campus"
   },
   {
    "id": "q19c.5",
@@ -8258,27 +8629,15 @@
    ]
   },
   {
-   "id": "s02e.hc15",
+   "id": "s02f.hc15",
    "anchor": {
     "word": "boom",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "s02e",
-   "what": "held: Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "s02e.hc16",
-   "anchor": {
-    "word": "lies",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s02e",
-   "what": "held: Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark",
-   "medium": "camera",
+   "shot": "s02f",
+   "what": "held: Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)",
+   "medium": "graphic",
    "held": true
   },
   {
@@ -8447,18 +8806,6 @@
    "shot": "q07a",
    "what": "held: The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
    "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q08b.hc96",
-   "anchor": {
-    "word": "behind",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q08b",
-   "what": "held: AI needs more than software: a vast physical system",
-   "medium": "camera",
    "held": true
   },
   {
@@ -8714,30 +9061,6 @@
    "held": true
   },
   {
-   "id": "q13b.hc169",
-   "anchor": {
-    "word": "including",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q13b",
-   "what": "held: It has gone wrong before: Lucent financed its own customers, $8.1B in loans and guarantees by September 2000",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q13b.hc170",
-   "anchor": {
-    "word": "sometimes",
-    "n": 3
-   },
-   "offset": 0.0,
-   "shot": "q13b",
-   "what": "held: It has gone wrong before: Lucent financed its own customers, $8.1B in loans and guarantees by September 2000",
-   "medium": "camera",
-   "held": true
-  },
-  {
    "id": "q13b.hc171",
    "anchor": {
     "word": "by",
@@ -8918,46 +9241,10 @@
    "held": true
   },
   {
-   "id": "q16c.hc221",
-   "anchor": {
-    "word": "though",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
-   "medium": "graphic",
-   "held": true
-  },
-  {
    "id": "q16c.hc223",
    "anchor": {
     "word": "most",
     "n": 5
-   },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q16c.hc224",
-   "anchor": {
-    "word": "up",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q16c.hc225",
-   "anchor": {
-    "word": "that",
-    "n": 26
    },
    "offset": 0.0,
    "shot": "q16c",
@@ -9026,18 +9313,6 @@
    "held": true
   },
   {
-   "id": "q17b.hc241",
-   "anchor": {
-    "word": "for",
-    "n": 12
-   },
-   "offset": 0.0,
-   "shot": "q17b",
-   "what": "held: AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
-   "medium": "graphic",
-   "held": true
-  },
-  {
    "id": "q17b.hc244",
    "anchor": {
     "word": "so",
@@ -9062,46 +9337,10 @@
    "held": true
   },
   {
-   "id": "q17c.hc248",
-   "anchor": {
-    "word": "market",
-    "n": 8
-   },
-   "offset": 0.0,
-   "shot": "q17c",
-   "what": "held: Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q17c.hc249",
-   "anchor": {
-    "word": "the",
-    "n": 104
-   },
-   "offset": 0.0,
-   "shot": "q17c",
-   "what": "held: Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)",
-   "medium": "camera",
-   "held": true
-  },
-  {
    "id": "q17d.hc253",
    "anchor": {
     "word": "though",
     "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "held: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q17d.hc254",
-   "anchor": {
-    "word": "the",
-    "n": 108
    },
    "offset": 0.0,
    "shot": "q17d",
@@ -9137,30 +9376,6 @@
    "id": "q17d.hc260",
    "anchor": {
     "word": "some",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "held: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q17d.hc261",
-   "anchor": {
-    "word": "such",
-    "n": 4
-   },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "held: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q17d.hc262",
-   "anchor": {
-    "word": "others",
     "n": 1
    },
    "offset": 0.0,
@@ -9230,34 +9445,10 @@
    "held": true
   },
   {
-   "id": "q18b.hc275",
-   "anchor": {
-    "word": "it",
-    "n": 10
-   },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "held: Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
-   "medium": "graphic",
-   "held": true
-  },
-  {
    "id": "q18b.hc276",
    "anchor": {
     "word": "some",
     "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "held: Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q18b.hc277",
-   "anchor": {
-    "word": "although",
-    "n": 1
    },
    "offset": 0.0,
    "shot": "q18b",

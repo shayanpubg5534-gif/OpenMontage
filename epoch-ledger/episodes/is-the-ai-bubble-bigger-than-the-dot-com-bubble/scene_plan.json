@@ -10,46 +10,36 @@
     "t": "0.000-6.560",
     "narration": "In 1999, investors believed the internet was going to change the world."
    },
-   "understanding": "In 1999 people believed in the internet: a busy online store's floor, its share price climbing",
-   "shot": "wide",
-   "focal_point": "the packer passing a sealed carton; the share-price board",
+   "understanding": "In 1999 ordinary investors traded internet shares online: the page, the rising account, the .com IPOs, an order going in",
+   "shot": "medium",
+   "focal_point": "the account total and the IPO calendar",
    "technique": [
-    "scene3d",
-    "peeps",
-    "lightfx"
+    "diegetic",
+    "kinetic-type"
    ],
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "the share-price board starts to climb",
+     "what": "the account total is already on the page",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "hook",
-   "rationale": "q01 · The strand and the falling sky: In 1999 people believed in the internet: a busy online store's floor, its share price climbing",
+   "rationale": "q01 · The strand and the falling sky: In 1999 ordinary investors traded internet shares online: the page, the rising account, the .com IPOs, an order going in",
    "meaning": {
-    "what": "In 1999 people believed in the internet: a busy online store's floor, its share price climbing",
+    "what": "In 1999 ordinary investors traded internet shares online: the page, the rising account, the .com IPOs, an order going in",
     "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
     "consequence": "Vertigo: being right about the future and losing anyway."
    },
-   "world": "w3",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a 1999 online brokerage page",
    "transition_in": {
     "motive": "the film opens"
    },
-   "acting": [
-    {
-     "who": "packer",
-     "wants": "to keep the line moving",
-     "does": "passes a sealed carton from his palm onto the conveyor, then looks up at the climbing share-price board",
-     "feels": "pride"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "camera": "camera moves with a motive (depth.js / scene3d): the camera moves to the IPO calendar; SkyLattice.com lights up",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps",
-    "lightfx"
+    "diegetic",
+    "kinetic-type"
    ],
    "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
@@ -61,44 +51,34 @@
     "t": "6.560-8.994",
     "narration": "They were right. but that didn't"
    },
-   "understanding": "They were right: the technology was real, and it was being laid in the ground",
-   "shot": "medium-close",
-   "focal_point": "one glass fibre in Dale's hand",
+   "understanding": "They were right: US internet use went from 36% in 1999 to 75% in 2015 (World Bank)",
+   "shot": "chart",
+   "focal_point": "75% by 2015",
    "technique": [
-    "scene3d",
-    "peeps"
+    "standalone-chart"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "the fibre in his hand flares in the low sun",
+     "kind": "standalone",
+     "what": "75% by 2015 lands at the end of the line",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "hook",
-   "rationale": "q01 · The strand and the falling sky: They were right: the technology was real, and it was being laid in the ground",
+   "rationale": "q01 · The strand and the falling sky: They were right: US internet use went from 36% in 1999 to 75% in 2015 (World Bank)",
    "meaning": {
-    "what": "They were right: the technology was real, and it was being laid in the ground",
+    "what": "They were right: US internet use went from 36% in 1999 to 75% in 2015 (World Bank)",
     "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
     "consequence": "Vertigo: being right about the future and losing anyway."
    },
-   "world": "w1",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · World Bank data",
    "transition_in": {
-    "motive": "match on belief: from the store that sold online to the cable that carried it"
+    "motive": "from what investors believed to what came true"
    },
-   "acting": [
-    {
-     "who": "Dale",
-     "wants": "to finish the splice before sunrise",
-     "does": "draws one glass fibre out of the bundle; it catches the sun",
-     "feels": "quiet pride"
-    }
-   ],
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps"
+    "standalone-chart"
    ],
    "status": "built"
   },
@@ -109,36 +89,34 @@
     "t": "8.994-13.439",
     "narration": "stop trillions of dollars in market value from disappearing."
    },
-   "understanding": "The market value of US companies' shares fell from $16.3T to $8.7T, a fall of about $7.6 trillion (Fed Z.1)",
+   "understanding": "The market value of US companies' shares fell from $16.3T to $8.7T, about $7.6 trillion (Fed Z.1)",
    "shot": "chart",
-   "focal_point": "the falling brass line",
+   "focal_point": "the column draining",
    "technique": [
-    "standalone-chart",
-    "diagram"
+    "standalone-chart"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the line peaks: $16.3T trillion, Q1 2000",
+     "what": "the column drains to $8.67 trillion; −$7.6 trillion gone",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "hook",
-   "rationale": "q01 · The strand and the falling sky: The market value of US companies' shares fell from $16.3T to $8.7T, a fall of about $7.6 trillion (Fed Z.1)",
+   "rationale": "q01 · The strand and the falling sky: The market value of US companies' shares fell from $16.3T to $8.7T, about $7.6 trillion (Fed Z.1)",
    "meaning": {
-    "what": "The market value of US companies' shares fell from $16.3T to $8.7T, a fall of about $7.6 trillion (Fed Z.1)",
+    "what": "The market value of US companies' shares fell from $16.3T to $8.7T, about $7.6 trillion (Fed Z.1)",
     "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
     "consequence": "Vertigo: being right about the future and losing anyway."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · Federal Reserve data",
    "transition_in": {
-    "motive": "the strand's light becomes the ledger's brass line"
+    "motive": "'but': from the technology that worked to the money that vanished"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "standalone-chart",
-    "diagram"
+    "standalone-chart"
    ],
    "status": "built"
   },
@@ -146,97 +124,38 @@
    "id": "s01d",
    "sequence": "q01",
    "beat": {
-    "t": "13.439-15.649",
-    "narration": "Companies collapsed,"
+    "t": "13.439-17.689",
+    "narration": "Companies collapsed, investors lost fortunes,"
    },
-   "understanding": "Companies collapsed: the same store, 2001, stops; the lamps go out",
-   "shot": "medium",
-   "focal_point": "the packer under the failing lamps",
+   "understanding": "Companies collapsed (Winstar's Chapter 11, a real filing) and investors lost fortunes (a fictional investor's statement, −90.8%)",
+   "shot": "insert",
+   "focal_point": "the headline, then the statement",
    "technique": [
-    "scene3d",
-    "peeps",
-    "lightfx"
+    "diegetic"
    ],
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "the board crashes and the lamps clunk off; he sets the carton down",
+     "what": "the headline reads: Winstar Files for Chapter 11",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "hook",
-   "rationale": "q01 · The strand and the falling sky: Companies collapsed: the same store, 2001, stops; the lamps go out",
+   "rationale": "q01 · The strand and the falling sky: Companies collapsed (Winstar's Chapter 11, a real filing) and investors lost fortunes (a fictional investor's statement, −90.8%)",
    "meaning": {
-    "what": "Companies collapsed: the same store, 2001, stops; the lamps go out",
+    "what": "Companies collapsed (Winstar's Chapter 11, a real filing) and investors lost fortunes (a fictional investor's statement, −90.8%)",
     "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
     "consequence": "Vertigo: being right about the future and losing anyway."
    },
-   "world": "w3",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · documents on a desk",
    "transition_in": {
-    "motive": "the same place two years later: what the belief built, switched off"
+    "motive": "from the market's loss to the companies and people inside it"
    },
-   "acting": [
-    {
-     "who": "packer",
-     "wants": "to keep working",
-     "does": "looks up as the lamps die, sets his carton down on the dead belt, his shoulders drop",
-     "feels": "disbelief, then defeat"
-    }
-   ],
+   "insert_reason": "documents make the collapse concrete: a real failure and one account's loss, legible on a phone",
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps",
-    "lightfx"
-   ],
-   "status": "built"
-  },
-  {
-   "id": "s01e",
-   "sequence": "q01",
-   "beat": {
-    "t": "15.649-17.889",
-    "narration": "investors lost fortunes, and"
-   },
-   "understanding": "Investors lost fortunes: Dale, at his kitchen table, reads his statement",
-   "shot": "medium-close",
-   "focal_point": "Dale's face over the statement",
-   "technique": [
-    "peeps",
-    "2.5d"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "Dale lowers his head and shuts his eyes",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "hook",
-   "rationale": "q01 · The strand and the falling sky: Investors lost fortunes: Dale, at his kitchen table, reads his statement",
-   "meaning": {
-    "what": "Investors lost fortunes: Dale, at his kitchen table, reads his statement",
-    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
-    "consequence": "Vertigo: being right about the future and losing anyway."
-   },
-   "world": "w2",
-   "transition_in": {
-    "motive": "from the company's loss to one investor's: the human cost"
-   },
-   "acting": [
-    {
-     "who": "Dale",
-     "wants": "for the number to be wrong",
-     "does": "reads the statement on the table, lowers his head and shuts his eyes",
-     "feels": "shame and loss"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "peeps",
-    "2.5d"
+    "diegetic"
    ],
    "status": "built"
   },
@@ -244,399 +163,318 @@
    "id": "s01f",
    "sequence": "q01",
    "beat": {
-    "t": "17.889-21.509",
-    "narration": "one of the greatest technological revolutions in history became"
+    "t": "17.689-26.563",
+    "narration": "and one of the greatest technological revolutions in history became associated with one of its most spectacular financial disasters."
    },
-   "understanding": "One of the greatest technological revolutions: the fibre build-out, coast to coast",
-   "shot": "establishing",
-   "focal_point": "the trench running to the horizon",
+   "understanding": "The internet boom and bust in one line: the Nasdaq rose to 5,048.62 (10 Mar 2000) and fell 77.9% to 1,114.11 (9 Oct 2002)",
+   "shot": "chart",
+   "focal_point": "the Nasdaq line: rise, peak, fall",
    "technique": [
-    "scene3d",
-    "peeps"
+    "standalone-chart"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "Dale looks down the line in awe",
+     "kind": "standalone",
+     "what": "the peak: 5,048.62 on 10 March 2000",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "hook",
-   "rationale": "q01 · The strand and the falling sky: One of the greatest technological revolutions: the fibre build-out, coast to coast",
+   "rationale": "q01 · The strand and the falling sky: The internet boom and bust in one line: the Nasdaq rose to 5,048.62 (10 Mar 2000) and fell 77.9% to 1,114.11 (9 Oct 2002)",
    "meaning": {
-    "what": "One of the greatest technological revolutions: the fibre build-out, coast to coast",
+    "what": "The internet boom and bust in one line: the Nasdaq rose to 5,048.62 (10 Mar 2000) and fell 77.9% to 1,114.11 (9 Oct 2002)",
     "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
     "consequence": "Vertigo: being right about the future and losing anyway."
    },
-   "world": "w1",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · Nasdaq data",
    "transition_in": {
-    "motive": "back to the trench, wider: the scale of what was being built"
+    "motive": "one line holds both the revolution and the disaster"
    },
-   "acting": [
-    {
-     "who": "Dale",
-     "wants": "to see how far it goes",
-     "does": "sits on the spoil at the trench edge and looks down its length",
-     "feels": "awe"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): the crane-up reveals the full length of the route",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "scene3d",
-    "peeps"
-   ],
-   "status": "built"
-  },
-  {
-   "id": "s01g",
-   "sequence": "q01",
-   "beat": {
-    "t": "21.509-26.563",
-    "narration": "associated with one of its most spectacular financial disasters."
-   },
-   "understanding": "…and it became associated with a spectacular financial disaster: the strand goes into the ground, dark",
-   "shot": "medium",
-   "focal_point": "Dale feeding the dark bundle into the duct",
-   "technique": [
-    "scene3d",
-    "peeps",
-    "lightfx"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "cloud crosses the sun",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "hook",
-   "rationale": "q01 · The strand and the falling sky: …and it became associated with a spectacular financial disaster: the strand goes into the ground, dark",
-   "meaning": {
-    "what": "…and it became associated with a spectacular financial disaster: the strand goes into the ground, dark",
-    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
-    "consequence": "Vertigo: being right about the future and losing anyway."
-   },
-   "world": "w1",
-   "transition_in": {
-    "motive": "closer again: the same work, now under the shadow of what followed"
-   },
-   "acting": [
-    {
-     "who": "Dale",
-     "wants": "to land the bundle",
-     "does": "feeds the dark bundle down into the duct hand over hand, stops on 'disasters' and looks up as the sun goes in",
-     "feels": "unease"
-    }
-   ],
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps",
-    "lightfx"
-   ],
-   "status": "built"
-  },
-  {
-   "id": "s02a",
-   "sequence": "q02",
-   "beat": {
-    "t": "26.563-36.481",
-    "narration": "More than two decades later, another technological revolution is attracting extraordinary amounts of money. artificial intelligence."
-   },
-   "understanding": "Twenty-seven years later, his daughter lays cable for AI data centres: another revolution, more money",
-   "shot": "medium",
-   "focal_point": "Ines pulling cable",
-   "technique": [
-    "scene3d",
-    "peeps",
-    "lightfx"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "she leans into the pull",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "character",
-   "rationale": "q02 · The daughter's trench: Twenty-seven years later, his daughter lays cable for AI data centres: another revolution, more money",
-   "meaning": {
-    "what": "Twenty-seven years later, his daughter lays cable for AI data centres: another revolution, more money",
-    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
-    "consequence": "Awe at the scale, and a first unease."
-   },
-   "world": "w4",
-   "transition_in": {
-    "motive": "match cut on the trench: father to daughter, 1999 to 2026"
-   },
-   "acting": [
-    {
-     "who": "Ines",
-     "wants": "to land the cable before the crane needs the bay",
-     "does": "pulls high-voltage cable into the duct hand over hand, stops and looks up as the halls light",
-     "feels": "pride, and the size of it"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "scene3d",
-    "peeps",
-    "lightfx"
+    "standalone-chart"
    ],
    "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "s02b",
+   "id": "s02a",
    "sequence": "q02",
    "beat": {
-    "t": "36.481-40.961",
-    "narration": "Technology giants are constructing enormous data centers."
+    "t": "26.563-28.603",
+    "narration": "More than two decades later,"
    },
-   "understanding": "Technology giants are building enormous data centres",
-   "shot": "establishing",
-   "focal_point": "the roof truss rising on the crane",
+   "understanding": "More than two decades later: the calendar runs from 2002 to 2026",
+   "shot": "diagram",
+   "focal_point": "the year counter",
    "technique": [
-    "scene3d",
-    "three_kit"
+    "kinetic-type"
    ],
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "a roof truss rises on the crane",
+     "what": "the counter runs to 2026",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "character",
-   "rationale": "q02 · The daughter's trench: Technology giants are building enormous data centres",
+   "pace": "transition",
+   "rationale": "q02 · The daughter's trench: More than two decades later: the calendar runs from 2002 to 2026",
    "meaning": {
-    "what": "Technology giants are building enormous data centres",
+    "what": "More than two decades later: the calendar runs from 2002 to 2026",
     "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
     "consequence": "Awe at the scale, and a first unease."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · the calendar",
    "transition_in": {
-    "motive": "she looks up; we rise to what she sees"
+    "motive": "the time jump, stated"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "three_kit"
+    "kinetic-type"
    ],
    "status": "built"
   },
   {
-   "id": "s02c",
+   "id": "s02b",
    "sequence": "q02",
    "beat": {
-    "t": "40.961-45.241",
-    "narration": "Semiconductor companies are selling advanced processors."
+    "t": "28.603-40.961",
+    "narration": "another technological revolution is attracting extraordinary amounts of money. artificial intelligence. Technology giants are constructing enormous data centers."
    },
-   "understanding": "Chip makers are selling advanced processors: a tray of them slides into a rack",
-   "shot": "insert",
-   "focal_point": "the server tray's processors",
+   "understanding": "Another technological revolution, attracting extraordinary money: a forecast $5.5 trillion of capital spending by seven big US tech firms to 2030 (all capex, not only AI); its name is artificial intelligence",
+   "shot": "wide",
+   "focal_point": "the hall, then the $5.5 trillion",
    "technique": [
-    "diagram",
-    "scene3d"
+    "three_kit",
+    "kinetic-type"
    ],
    "graphics": [
     {
-     "kind": "standalone",
-     "what": "the rack's lights come on",
+     "kind": "diegetic",
+     "what": "$5.5 trillion counts up (FORECAST, ECB)",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "character",
-   "rationale": "q02 · The daughter's trench: Chip makers are selling advanced processors: a tray of them slides into a rack",
+   "pace": "illustration",
+   "rationale": "q02 · The daughter's trench: Another technological revolution, attracting extraordinary money: a forecast $5.5 trillion of capital spending by seven big US tech firms to 2030 (all capex, not only AI); its name is artificial intelligence",
    "meaning": {
-    "what": "Chip makers are selling advanced processors: a tray of them slides into a rack",
+    "what": "Another technological revolution, attracting extraordinary money: a forecast $5.5 trillion of capital spending by seven big US tech firms to 2030 (all capex, not only AI); its name is artificial intelligence",
     "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
     "consequence": "Awe at the scale, and a first unease."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · an AI data hall (generic)",
    "transition_in": {
-    "motive": "inside the hall: what the building is for"
+    "motive": "from 2026 on the calendar to the place the money goes"
    },
-   "insert_reason": "insert: the processors are the product being sold; their scale needs a close-up",
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "camera": "camera moves with a motive (depth.js / scene3d): the camera cranes up over row after row of racks",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diagram",
-    "scene3d"
+    "three_kit",
+    "kinetic-type"
    ],
-   "status": "built"
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
    "id": "s02d",
    "sequence": "q02",
    "beat": {
-    "t": "45.241-52.253",
-    "narration": "Investors are betting on a future where intelligent machines transform nearly every industry."
+    "t": "40.961-45.241",
+    "narration": "Semiconductor companies are selling advanced processors."
    },
-   "understanding": "Investors are betting that AI will change nearly every industry (brass: expected, not earned)",
-   "shot": "diagram",
-   "focal_point": "brass lines reaching the industries",
+   "understanding": "Semiconductor companies sell advanced processors: an accelerator opens to show its compute dies and memory",
+   "shot": "insert",
+   "focal_point": "the dies and memory",
    "technique": [
-    "diagram",
-    "motion.js"
+    "three_kit"
    ],
    "graphics": [
     {
-     "kind": "standalone",
-     "what": "a brass line reaches health care",
+     "kind": "diegetic",
+     "what": "callout: two compute dies",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "character",
-   "rationale": "q02 · The daughter's trench: Investors are betting that AI will change nearly every industry (brass: expected, not earned)",
+   "pace": "illustration",
+   "rationale": "q02 · The daughter's trench: Semiconductor companies sell advanced processors: an accelerator opens to show its compute dies and memory",
    "meaning": {
-    "what": "Investors are betting that AI will change nearly every industry (brass: expected, not earned)",
+    "what": "Semiconductor companies sell advanced processors: an accelerator opens to show its compute dies and memory",
     "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
     "consequence": "Awe at the scale, and a first unease."
    },
-   "world": "abstract: the investors' bet, beyond any one place",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · an AI accelerator (generic)",
+   "transition_in": {
+    "motive": "inside the halls: what they are filled with"
+   },
+   "insert_reason": "the processor is the product being sold; its parts need a close-up",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "three_kit"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s02e",
+   "sequence": "q02",
+   "beat": {
+    "t": "45.241-52.253",
+    "narration": "Investors are betting on a future where intelligent machines transform nearly every industry."
+   },
+   "understanding": "Investors are betting that AI will transform nearly every industry: an expectation, not a result",
+   "shot": "medium",
+   "focal_point": "the order, then the industries",
+   "technique": [
+    "diegetic",
+    "kinetic-type"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "Confirm order: Order placed",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q02 · The daughter's trench: Investors are betting that AI will transform nearly every industry: an expectation, not a result",
+   "meaning": {
+    "what": "Investors are betting that AI will transform nearly every industry: an expectation, not a result",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · a fictional investing app; the industries",
    "transition_in": {
     "motive": "from the hardware to the money betting on it"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diagram",
-    "motion.js"
+    "diegetic",
+    "kinetic-type"
    ],
    "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
-  },
-  {
-   "id": "s02e",
-   "sequence": "q02",
-   "beat": {
-    "t": "52.253-57.643",
-    "narration": "But beneath this historic investment, boom, lies an uncomfortable question."
-   },
-   "understanding": "Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark",
-   "shot": "establishing",
-   "focal_point": "the old strand under the new cables",
-   "technique": [
-    "scene3d",
-    "diagram"
-   ],
-   "graphics": [
-    {
-     "kind": "standalone",
-     "what": "the frame sinks below the ground: new cables, then the old dark strand",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "character",
-   "rationale": "q02 · The daughter's trench: Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark",
-   "meaning": {
-    "what": "Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark",
-    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
-    "consequence": "Awe at the scale, and a first unease."
-   },
-   "world": "w4",
-   "transition_in": {
-    "motive": "'beneath', literally"
-   },
-   "camera": "camera moves with a motive (depth.js / scene3d): the frame sinks below the ground: new cables, then the old dark strand",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "scene3d",
-    "diagram"
-   ],
-   "status": "built"
   },
   {
    "id": "s02f",
    "sequence": "q02",
    "beat": {
-    "t": "57.643-66.213",
-    "narration": "is humanity building its next great economic revolution or repeating one of its most expensive financial mistakes?"
+    "t": "52.253-57.643",
+    "narration": "But beneath this historic investment, boom, lies an uncomfortable question."
    },
-   "understanding": "The question: a new revolution, or a repeat of an expensive mistake?",
-   "shot": "wide",
-   "focal_point": "Ines, small under the halls; then the split",
+   "understanding": "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)",
+   "shot": "chart",
+   "focal_point": "the two bars beneath the $5.5T",
    "technique": [
-    "scene3d",
-    "peeps"
+    "standalone-chart",
+    "kinetic-type"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "the frame widens until she is small",
+     "kind": "standalone",
+     "what": "the frame moves down beneath the figure",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "character",
-   "rationale": "q02 · The daughter's trench: The question: a new revolution, or a repeat of an expensive mistake?",
+   "pace": "illustration",
+   "rationale": "q02 · The daughter's trench: Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)",
    "meaning": {
-    "what": "The question: a new revolution, or a repeat of an expensive mistake?",
+    "what": "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)",
     "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
     "consequence": "Awe at the scale, and a first unease."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · ECB data",
    "transition_in": {
-    "motive": "up from the strand to the people above it"
+    "motive": "'beneath', as a move down under the headline figure"
    },
-   "acting": [
-    {
-     "who": "Ines",
-     "wants": "to take in what she is building",
-     "does": "stands on the campus looking up at the halls; the frame widens until she is small",
-     "feels": "the size of it, and doubt"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): the frame widens until she is small",
+   "camera": "camera moves with a motive (depth.js / scene3d): the frame moves down beneath the figure",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps"
+    "standalone-chart",
+    "kinetic-type"
    ],
-   "status": "built",
-   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+   "status": "built"
   },
   {
    "id": "s02g",
    "sequence": "q02",
    "beat": {
-    "t": "66.213-73.632",
-    "narration": "To understand the answer, we need to travel back to a time when the internet was still new."
+    "t": "57.643-66.213",
+    "narration": "is humanity building its next great economic revolution or repeating one of its most expensive financial mistakes?"
    },
-   "understanding": "To answer it we go back to 1999",
-   "shot": "establishing",
-   "focal_point": "the old strand, then the 1999 trench",
+   "understanding": "The question: building the next great economic revolution, or repeating one of the most expensive financial mistakes?",
+   "shot": "wide",
+   "focal_point": "the two panels",
    "technique": [
-    "scene3d",
-    "diagram"
+    "diagram",
+    "standalone-chart"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the strand dissolves into the 1999 trench at dawn",
+     "what": "Building the next great economic revolution?",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "character",
-   "rationale": "q02 · The daughter's trench: To answer it we go back to 1999",
+   "pace": "illustration",
+   "rationale": "q02 · The daughter's trench: The question: building the next great economic revolution, or repeating one of the most expensive financial mistakes?",
    "meaning": {
-    "what": "To answer it we go back to 1999",
+    "what": "The question: building the next great economic revolution, or repeating one of the most expensive financial mistakes?",
     "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
     "consequence": "Awe at the scale, and a first unease."
    },
-   "world": "w1",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · split screen",
    "transition_in": {
-    "motive": "follow the strand back in time"
+    "motive": "the two answers side by side"
    },
-   "camera": "camera moves with a motive (depth.js / scene3d): the strand dissolves into the 1999 trench at dawn",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "diagram"
+    "diagram",
+    "standalone-chart"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s02h",
+   "sequence": "q02",
+   "beat": {
+    "t": "66.213-73.632",
+    "narration": "To understand the answer, we need to travel back to a time when the internet was still new."
+   },
+   "understanding": "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it",
+   "shot": "diagram",
+   "focal_point": "the counter, then the dial-up dialog",
+   "technique": [
+    "kinetic-type",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the counter runs back to 1995",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q02 · The daughter's trench: To answer it we go back to when the internet was new: 1995, when 9% of Americans used it",
+   "meaning": {
+    "what": "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · the calendar; a 1990s screen",
+   "transition_in": {
+    "motive": "follow the calendar back"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "kinetic-type",
+    "diegetic"
    ],
    "status": "built",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
@@ -1524,7 +1362,7 @@
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "it runs along the fibre into the campus",
+     "what": "the request drops behind the screen into a network map",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -2761,7 +2599,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the chip band: 1–3 years",
+     "what": "the chip band starts beside it",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -2880,7 +2718,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the valuation gauge eases",
+     "what": "a valuation gauge on the desk, its needle high",
      "why": "the narration's idea made visible on its word"
     }
    ],
