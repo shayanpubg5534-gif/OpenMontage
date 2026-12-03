@@ -79,7 +79,13 @@ Facts on screen:
 
 ## 7. After approval
 
-1. Rebuild the opening (q01–q02) on these worlds against the locked narration. Keep the financial charts, captions and narration exactly as they are.
+1. Rebuild the opening (q01–q02) on these worlds against the locked narration, with adaptive, narration-driven pacing
+   (STANDARD §3B.12):
+   - a meaningful development about every 2–4 s in the hook;
+   - a visual response to every narration idea;
+   - no zooms, idle motion or blinking lights counted as developments.
+
+   Any archival material is sourced and verified under §3E. Keep the financial charts, captions and narration exactly as they are.
 2. Complete the on-screen figure timing manifest (`figures.json`).
 3. Run `text_bounds.mjs` on the whole episode, including the s02e label.
 4. Review hand contacts on rendered frames.

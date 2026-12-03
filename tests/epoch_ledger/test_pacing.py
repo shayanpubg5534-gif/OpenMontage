@@ -117,3 +117,45 @@ def test_narration_states_the_example_is_simplified():
     assert "simplified example" in lines and "In the real crisis, many senior securities lost money too" in lines
     for stage in ("doesn't keep the loan", "sells it on", "single pool", "security is issued", "paid first", "losses rise from the bottom"):
         assert stage in lines
+
+
+# §3B.12 adaptive, narration-driven pacing (2026-12-03)
+def test_decoration_and_unmotivated_camera_are_not_developments():
+    assert not PC.is_development({"medium": "zoom"}) and not PC.is_development({"medium": "blink"})
+    assert not PC.is_development({"medium": "idle"}) and not PC.is_development({"medium": "camera"})
+    assert PC.is_development({"medium": "camera", "motivated": "travels to the dock the narration names"})
+    assert PC.is_development({"medium": "data"}) and PC.is_development({"medium": "archival"})
+
+
+def test_hook_gap_without_development_is_flagged_even_with_zooms():
+    P = plan([{"id": "H", "t0": 0, "t1": 12, "pace": "hook"}],
+             events=[{"id": f"z{i}", "t": float(i), "medium": "zoom"} for i in range(1, 12)])
+    f = PC.check_plan(P)["findings"]
+    assert any(x["severity"] == "high" and "no meaningful development" in x["msg"] for x in f)
+
+
+def test_hook_on_target_cadence_passes_and_too_dense_is_flagged():
+    ok = plan([{"id": "H", "t0": 0, "t1": 12, "pace": "hook"}], events=[{"id": f"e{i}", "t": t, "medium": "graphic"} for i, t in enumerate((3, 6, 9))])
+    assert not [x for x in PC.check_plan(ok)["findings"] if "development" in x["msg"]]
+    busy = plan([{"id": "H", "t0": 0, "t1": 12, "pace": "hook"}], events=[{"id": f"e{i}", "t": i * .8 + .4, "medium": "graphic"} for i in range(14)])
+    assert any("denser than" in x["msg"] for x in PC.check_plan(busy)["findings"])
+
+
+def test_long_scene_allowed_when_it_develops():
+    P = plan([{"id": "M", "t0": 0, "t1": 20, "pace": "mechanism"}], events=[{"id": f"d{i}", "t": t, "medium": "diagram"} for i, t in enumerate((5, 10, 15))])
+    assert not [x for x in PC.check_plan(P)["findings"] if "development" in x["msg"]]
+
+
+def test_every_narration_idea_needs_a_timely_visual_response():
+    P = plan([{"id": "A", "t0": 0, "t1": 10, "pace": "illustration"}], events=[{"id": "e", "t": 6.0, "medium": "graphic", "depicts": ["k2"]}])
+    P["concepts"] = [{"id": "k1", "idea": "valuations soar", "t": 2.0}, {"id": "k2", "idea": "the firm closes", "t": 2.0}]
+    f = PC.check_plan(P)["findings"]
+    assert any(x["severity"] == "high" and x["where"] == "k1" for x in f)          # no response at all
+    assert any(x["severity"] == "medium" and x["where"] == "k2" for x in f)        # a response, but 4 s late
+
+
+def test_adaptive_pacing_and_asset_rules_are_in_the_standard():
+    std = (REPO / "epoch-ledger/STANDARD.md").read_text()
+    for k in ("Adaptive, narration-driven pacing", "about every 2–4 seconds", "repeated zooms, idle characters",
+              "## 3E. External assets", "Switch, don't stall", "download integrity"):
+        assert k in std, k

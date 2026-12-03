@@ -218,6 +218,21 @@ numbers below are guidelines adapted to each sequence, and checks of them are di
     - Comprehension is judged by watching the film at 1×, start to finish, without pausing. The director does this
       first, then the user (QUALITY.md, "First viewing").
 
+12. **Adaptive, narration-driven pacing (approved 2026-12-03).** There is no rigid cut interval: the narration drives
+    the picture.
+    - **Every new narration idea gets a visual response:** a new composition, purposeful animation, a data reveal, an
+      archival image, a UI interaction or a motivated camera move. It lands on its words.
+    - **Opening hook:** a meaningful visual development about every 2–4 seconds.
+    - **Longer scenes** are allowed when comprehension needs them, provided the visual information keeps developing.
+    - **Not developments:** repeated zooms, idle characters, decorative motion, blinking lights and arbitrary camera
+      moves. A camera move counts only when it carries a stated motivation (`"motivated"` in the visual map).
+    - **Checked by** `python -m kit.pacing plan MAP.json`:
+      - the longest gap without a development, per pace (hook and transition ≈ 4 s, illustration ≈ 6 s, character
+        and diagram ≈ 8 s, emotional and mechanism ≈ 10 s);
+      - the hook's mean interval (2–4 s);
+      - a timely response to every narration idea (`concepts` with `depicts`).
+      These are diagnostics, judged with a first viewing at 1×.
+
 ## 3C. Storytelling through action and meaning (permanent; approved 2026-11-28)
 
 The aim is visual storytelling that works: each important beat communicated as intelligently, naturally and
@@ -297,6 +312,27 @@ researcher and visual storyteller at once, not as a system that converts narrati
    - Aim for a few genuinely insightful moments per episode, placed where the understanding turns, with clear,
      well-paced storytelling between them (§3B, §3C).
    - These principles shape thinking. They add no approval stage.
+
+## 3E. External assets (permanent; approved 2026-12-03)
+
+Archival photographs, footage, documents and other third-party media are used only when they add truth or context that
+an illustration cannot.
+
+1. **Several legitimate sources.** Search more than one source through their public APIs, for example Wikimedia
+   Commons, the Library of Congress, NARA, Openverse, the Internet Archive and NASA. Keyed services are used only when
+   their free key is configured. Use `python3 epoch-ledger/scripts/source_assets.py search "…"`.
+2. **Verify before use**, with `source_assets.py verify EP/assets.json`. Each entry must pass all of these:
+   - **commercial use is permitted:** public domain, CC0, PDM, CC BY or CC BY-SA, or a named free licence. NC, ND,
+     rights reserved and unknown licences are refused;
+   - **attribution** is recorded when the licence requires it, and is shown in the credits;
+   - **historical accuracy:** what the asset depicts and its date are confirmed against an independent source;
+   - **download integrity:** an HTTP success, a real media file rather than a landing page, a file that decodes, the
+     minimum resolution, and a recorded SHA-256.
+3. **Switch, don't stall.** When a source is inaccessible (blocked, rate-limited, failing), move to an appropriate
+   alternative source or to an original illustration. Never retry it in a loop, and never silently insert a
+   low-quality placeholder.
+4. **Storage.** Downloaded third-party files go only to the private renders repository. The public repository keeps the
+   register and the verification report.
 
 ## 4. Capabilities
 

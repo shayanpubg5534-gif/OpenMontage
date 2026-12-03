@@ -41,6 +41,23 @@ PACE = {"hook": (1.5, 4), "character": (5, 8), "illustration": (3, 5), "diagram"
 LOAD_BUDGET = {"hook": 14, "transition": 14, "character": 9, "illustration": 9, "diagram": 10, "mechanism": 10, "emotional": 6}
 COMP_BUDGET = {"hook": 4, "transition": 4, "character": 2, "illustration": 2, "diagram": 2, "mechanism": 1.5, "emotional": 1.5}
 FILM_CHANGE_BUDGET = {"hook": 6, "transition": 6, "character": 3, "illustration": 3, "diagram": 3, "mechanism": 3, "emotional": 2}
+# Adaptive, narration-driven pacing (STANDARD §3B.12, 2026-12-03): no fixed cut interval. A *meaningful visual
+# development* is a new composition, purposeful animation, data reveal, archival image, UI interaction or a camera move
+# that carries a stated motivation. Repeated zooms, idle characters, decorative motion and blinking lights never count.
+DEVELOPMENT = {"cut", "graphic", "diagram", "character-action", "prop", "3d", "insert", "data", "archival", "ui", "reveal"}
+NOT_DEVELOPMENT = {"ambient", "zoom", "idle", "decor", "blink", "loop"}
+DEV_GAP = {"hook": 4.0, "transition": 4.0, "illustration": 6.0, "character": 8.0, "diagram": 8.0, "emotional": 10.0, "mechanism": 10.0}
+HOOK_TARGET = (2.0, 4.0)                                       # the opening hook: a development about every 2–4 s
+IDEA_SYNC = (-1.0, 1.5)                                        # a response lands from 1 s before to 1.5 s after its idea
+
+
+def is_development(e) -> bool:
+    m = e.get("medium")
+    if m in NOT_DEVELOPMENT or e.get("held"): return False
+    if m == "camera": return bool(str(e.get("motivated", "")).strip())
+    return m in DEVELOPMENT
+
+
 READ_PACES = ("diagram", "mechanism", "illustration")         # where calm motion matters most for reading
 MOTION_BUSY = 9.0                                              # mean |Δ| (0–255, 10 fps, 160×90) that reads as busy
 MAJOR = 12.0                                                   # one frame step this large reads as a new picture
@@ -75,10 +92,16 @@ def load_plan(path: Path) -> dict:
     ev = []
     for e in m.get("events", []):
         t = e["t"] if "t" in e else _at(words, {**e["anchor"], "offset": e.get("offset", 0.0)})
-        ev.append({"id": e.get("id"), "t": t, "medium": e.get("medium"), "held": bool(e.get("held"))})
+        ev.append({"id": e.get("id"), "t": t, "medium": e.get("medium"), "held": bool(e.get("held")),
+                   "motivated": e.get("motivated", ""), "depicts": e.get("depicts", []), "shot": e.get("shot")})
+    concepts = []
+    for k in m.get("concepts", []):
+        try: t = k["t"] if "t" in k else _at(words, {**k["anchor"], "offset": k.get("offset", 0.0)})
+        except (KeyError, ValueError): t = None
+        concepts.append({"id": k["id"], "idea": k.get("idea", ""), "t": t})
     text = [{"text": x["text"], "t0": _at(words, x["t0"]), "t1": _at(words, x["t1"]), "role": x.get("role", "key")} for x in m.get("text", [])]
     dur = m.get("duration") or max(s["t1"] for s in shots)
-    return {"duration": dur, "shots": sorted(shots, key=lambda s: s["t0"]), "events": sorted(ev, key=lambda e: e["t"]), "text": text, "words": words}
+    return {"duration": dur, "shots": sorted(shots, key=lambda s: s["t0"]), "events": sorted(ev, key=lambda e: e["t"]), "text": text, "words": words, "concepts": concepts}
 
 
 def _pace_at(P, t):
@@ -141,7 +164,47 @@ def check_plan(P: dict) -> dict:
         add("high" if r["peak"] > 1.5 else "medium", f"{r['a']}–{r['b'] + 10}s", f"cognitive load {r['peak']:.1f}× the budget for its pace (compositions, elements, motion, text and captions together)")
     for r in _ranges(over_comp):
         add("high" if r["peak"] > 2 else "medium", f"{r['a']}–{r['b'] + 10}s", f"new compositions {r['peak']:.1f}× the budget for its pace: develop within a composition instead of replacing it")
-    return {"findings": F, "series": series, "summary": _summary(F)}
+    cadence = check_development(P, add)
+    return {"findings": F, "series": series, "cadence": cadence, "summary": _summary(F)}
+
+
+def check_development(P: dict, add) -> list:
+    """§3B.12: meaningful developments at a pace-adapted cadence, and a visual response to every narration idea."""
+    dev = [e for e in P["events"] if is_development(e)]
+    for e in P["events"]:
+        if e.get("medium") in NOT_DEVELOPMENT:
+            add("info", e["id"], f"'{e['medium']}' is decoration, not a development: it does not serve a narration idea")
+        elif e.get("medium") == "camera" and not str(e.get("motivated", "")).strip() and not e.get("held"):
+            add("info", e["id"], "camera move without a stated motivation: not counted as a development")
+    rows = []
+    for s in P["shots"]:
+        p = s["pace"] or "illustration"; lim = DEV_GAP.get(p, 6.0)
+        ts = sorted({s["t0"]} | {e["t"] for e in dev if s["t0"] <= e["t"] < s["t1"]})
+        gaps = [(b - a, a) for a, b in zip(ts, ts[1:] + [s["t1"]])]
+        worst, at = max(gaps)
+        rows.append({"shot": s["id"], "pace": p, "developments": len(ts), "longest_gap_s": round(worst, 2), "at": round(at, 2)})
+        if worst > 1.5 * lim:
+            add("high", f"{s['id']} {at:.1f}s", f"{worst:.1f} s with no meaningful development ({p}: at most ≈{lim:.0f} s); develop the picture or move on")
+        elif worst > lim:
+            add("medium", f"{s['id']} {at:.1f}s", f"{worst:.1f} s with no meaningful development ({p}: at most ≈{lim:.0f} s)")
+    # the opening hook as a whole: about one development every 2–4 s
+    hook = [s for s in P["shots"] if (s["pace"] or "") == "hook"]
+    if hook:
+        a, b = min(s["t0"] for s in hook), max(s["t1"] for s in hook)
+        n = len({round(s["t0"], 2) for s in hook} | {round(e["t"], 2) for e in dev if a <= e["t"] < b})
+        mean = (b - a) / max(n, 1)
+        if mean < HOOK_TARGET[0]: add("medium", f"hook {a:.1f}–{b:.1f}s", f"one development every {mean:.1f} s on average: denser than the {HOOK_TARGET[0]:.0f}–{HOOK_TARGET[1]:.0f} s target; let each idea land")
+        if mean > HOOK_TARGET[1]: add("medium", f"hook {a:.1f}–{b:.1f}s", f"one development every {mean:.1f} s on average (target {HOOK_TARGET[0]:.0f}–{HOOK_TARGET[1]:.0f} s)")
+        rows.append({"shot": "hook", "pace": "hook", "developments": n, "mean_interval_s": round(mean, 2)})
+    # every narration idea gets a visual response, on time
+    for k in P.get("concepts", []):
+        resp = [e for e in dev if k["id"] in (e.get("depicts") or [])]
+        if not resp:
+            add("high", k["id"], f"narration idea with no visual response: \"{k['idea'][:70]}\"")
+        elif k["t"] is not None and not any(IDEA_SYNC[0] <= e["t"] - k["t"] <= IDEA_SYNC[1] for e in resp):
+            d = min((e["t"] - k["t"] for e in resp), key=abs)
+            add("medium", k["id"], f"visual response {d:+.1f} s from its idea (allowed {IDEA_SYNC[0]:+.1f} to {IDEA_SYNC[1]:+.1f} s)")
+    return rows
 
 
 def _summary(F):
