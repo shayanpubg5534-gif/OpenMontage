@@ -1149,7 +1149,8 @@ def s06e(sid, a, b):
               f'<path id="{sid}-cn" pathLength="1" d="M{110 + PW},{232 + PH / 2} C{X0 - 60},{232 + PH / 2} {X0 - 80},{sy(vp)} {X0 - 14},{sy(vp)}" fill="none" stroke="{MUTED}" stroke-width="3" '
               f'stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>')
     svg = (f'<svg class="full" viewBox="0 0 1920 1080">' + X.path(f"{sid}-ax", f"M{X0},{Y0} H{X1}", "#55607a", 3) + ''
-           f'<line id="{sid}-pkl" x1="{X0}" x2="{X1}" y1="{sy(vp):.1f}" y2="{sy(vp):.1f}" stroke="{GOLD}" stroke-width="2" stroke-dasharray="8 8" opacity="0"/>'
+           f'<path id="{sid}-pkl" d="M{X1},{sy(vp):.1f} H{X0}" stroke="{GOLD}" stroke-width="2" stroke-dasharray="8 8" mask="url(#{sid}-pkm)"/>'
+           f'<mask id="{sid}-pkm" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">' + X.path(f"{sid}-pkmp", f"M{X1},{sy(vp):.1f} H{X0}", "#fff", 10) + '</mask>'
            f'<path id="{sid}-ln" d="M{sx(0):.1f},{sy(S[0][1]):.1f}" fill="none" stroke="{CORAL}" stroke-width="5" stroke-linejoin="round"/>'
            f'<circle id="{sid}-mk" cx="{sx(0):.1f}" cy="{sy(S[0][1]):.1f}" r="12" fill="{CREAM}" opacity="0"/></svg>')
     chip = lambda i, x, t: (f'<div id="{sid}-ch{i}" style="position:absolute;left:{x}px;top:240px;padding:8px 18px;border:2px solid #55607a;border-radius:24px;font:700 26px Inter;color:{MUTED};opacity:0">'
@@ -1176,7 +1177,7 @@ def s06e(sid, a, b):
            f"tl.set('#{sid} .nt', {{ opacity: 0, y: -30 }}, {a:.3f}); tl.to('#{sid} .nt', {{ opacity: 1, y: 0, duration: .15, stagger: .016 }}, {W("Imagine", 278.9) + .05:.3f});",
            count(f"{sid}-val", 0, 10000, W("Imagine", 278.9) + .05, 1.75, "'$' + Math.round(v).toLocaleString('en-US')", "none"),
            # "near the peak": the index's peak level is marked
-           rev(f"#{sid}-pkl", {"opacity": 0}, {"opacity": 1}, t_pk - .3, a, .4),
+           X.draw(f"#{sid}-pkmp", W("near", 281.16) - .1, a, 1.1, "power1.inOut"),
            rev(f"#{sid}-mk", {"opacity": 0, "scale": .3, "transformOrigin": "50% 50%"}, {"opacity": 1, "scale": 1, "transformOrigin": "50% 50%"}, t_pk - .2, a, .35, "back.out(3)"),
            rev(f"#{sid}-pkt", {"opacity": 0, "x": -10}, {"opacity": 1, "x": 0}, t_pk, a, .4),
            # "in a portfolio that tracked the index": the notes are bound into a portfolio, connected to the index
