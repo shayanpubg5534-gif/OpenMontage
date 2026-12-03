@@ -56,3 +56,27 @@ Reached directly: Nasdaq API, ECB, FRED (CSV), World Bank, jsDelivr, Hugging Fac
 but the GFSR PDFs were read through the fetch service and their text extracted locally. Not reachable: nber.org,
 sec.gov, openai.com, wikipedia, news sites, umn.edu. Adding `www.nber.org` and `www.sec.gov` to the environment would
 close the two 🔎 items that matter (NBER totals, Lucent filing).
+
+## E. Verified after the proposal (for the revised script)
+
+Re-checked 2026-12-03 after `www.sec.gov` and `www.nber.org` were added to the environment.
+
+| Line(s) | Fact | Status | Source and wording |
+|---|---|---|---|
+| c05_20a–b | Lucent extended customer financing "as a condition of obtaining or bidding on infrastructure projects", to "established companies as well as start up companies"; commitments "increased to $8.1 billion at September 30, 2000"; charges for customer financings "of approximately $1.8 billion and $765 million during fiscal 2001 and 2002"; Winstar filed for Chapter 11 on 18 Apr 2001 | ✅ | Lucent Technologies Annual Report 2002, Exhibit 13 to Form 10-K (SEC EDGAR). Replaces the 🔎 row in §B (the secondary $1.3B/$2.2B/$8.4B figures are not used). Note: the commitments include third-party guarantees as well as loans; narration says "lent money… financing commitments", which covers both |
+| c07_07, c07_09 | NBER WP 35865 abstract: ≈3.2% of GDP a year over 2025–2032 is the cost of completing a 188 GW build-out | ✅ (abstract) | nber.org abstract page opened. The PDF still returns 403, so only the abstract is used; the narration's "projection of what a full build-out would require" rests on it |
+| c07_11b | US unemployment 3.8% (Apr 2000) → 6.3% (Jun 2003); NBER recession Mar–Nov 2001 | ✅ | FRED UNRATE, USREC |
+| c07_11a | Valuation pressure eased as earnings grew | ✅ | IMF GFSR Oct 2026 ch. 1 (valuation measures) |
+| c07_18 | Banks broadly resilient under the AI-correction stress scenario, though a significant share would be vulnerable | ✅ | IMF GFSR Oct 2026 ch. 1 stress test. The verdict states only "broadly resilient" |
+| c05_17a | Nvidia has taken stakes in AI companies including CoreWeave, OpenAI and Anthropic | ✅ | ECB FSR Nov 2026 box. The film claims nothing further about these companies (e.g. whether they buy Nvidia chips) |
+| c07_11c | > $4 trillion of off-balance-sheet commitments (e.g. leases) | ✅ | ECB FSR Nov 2026 box, Chart A |
+| — | **S9, Panic of 1873:** excluded from narration. Only secondary sources were reached, and it would pull the argument away from AI vs dot-com. The Northern Pacific's 2.24% appears only as a qualified bar in the ch 7 comparison | — | — |
+
+### Still unresolved (none blocks the script; each affects on-screen material only)
+1. ChatGPT's launch date is from secondary sources only, so no date is narrated or shown.
+2. Estimates of unused fibre in 2002 conflict, so no percentage is shown.
+3. "They may keep working for years" (the chips' physical life) is hedged general knowledge, not a sourced figure.
+4. The NBER paper's full text is unread (403); only the abstract is used.
+5. The IMF's $650B of debt includes debt raised by the financially weaker firms themselves; the narration says "borrowing", not "lending by the chip makers".
+6. Captions: Whisper heard "2003" as "2000 in three" in the archived take; the `tts` field now spells years out, and captions keep `text`.
+7. Disclosure: the producing assistant is built by Anthropic. Anthropic appears only because the ECB names it, alongside CoreWeave and OpenAI, under the same evidentiary standard as every other company.

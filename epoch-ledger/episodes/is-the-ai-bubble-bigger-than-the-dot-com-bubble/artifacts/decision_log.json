@@ -1,143 +1,301 @@
 {
- "version": "1.0",
- "project_id": "is-the-ai-bubble-bigger-than-the-dot-com-bubble",
- "decisions": [
-  {
-   "decision_id": "d-001",
-   "stage": "proposal",
-   "category": "pipeline_selection",
-   "subject": "Pipeline",
-   "options_considered": [
+  "version": "1.0",
+  "project_id": "is-the-ai-bubble-bigger-than-the-dot-com-bubble",
+  "decisions": [
     {
-     "option_id": "animation",
-     "label": "animation pipeline + Epoch Ledger series kit",
-     "score": 1,
-     "reason": "Series standard"
+      "decision_id": "d-001",
+      "stage": "proposal",
+      "category": "pipeline_selection",
+      "subject": "Pipeline",
+      "options_considered": [
+        {
+          "option_id": "animation",
+          "label": "animation pipeline + Epoch Ledger series kit",
+          "score": 1,
+          "reason": "Series standard"
+        },
+        {
+          "option_id": "documentary-montage",
+          "label": "documentary-montage",
+          "score": 0.2,
+          "reason": "Needs archival footage",
+          "rejected_because": "Series is illustrated/3D, not footage-led"
+        }
+      ],
+      "selected": "animation",
+      "reason": "Epoch Ledger runs on the animation pipeline (epoch-ledger/config/production.json).",
+      "user_approved": true
     },
     {
-     "option_id": "documentary-montage",
-     "label": "documentary-montage",
-     "score": 0.2,
-     "reason": "Needs archival footage",
-     "rejected_because": "Series is illustrated/3D, not footage-led"
-    }
-   ],
-   "selected": "animation",
-   "reason": "Epoch Ledger runs on the animation pipeline (epoch-ledger/config/production.json).",
-   "user_approved": true
-  },
-  {
-   "decision_id": "d-002",
-   "stage": "proposal",
-   "category": "voice_selection",
-   "subject": "Narration TTS provider",
-   "options_considered": [
-    {
-     "option_id": "kokoro_bm_george",
-     "label": "Kokoro bm_george @ 0.95",
-     "score": 1,
-     "reason": "Pre-approved series voice; free, local; verified working 2026-12-03"
-    }
-   ],
-   "selected": "kokoro_bm_george",
-   "reason": "Pre-approved (epoch-ledger/config/production.json narration); user asked to preserve the voice.",
-   "user_approved": true
-  },
-  {
-   "decision_id": "d-003",
-   "stage": "proposal",
-   "category": "composition_mode",
-   "subject": "Composition authoring mode",
-   "options_considered": [
-    {
-     "option_id": "atelier",
-     "label": "atelier (series kit engine, scenes authored for this film)",
-     "score": 1,
-     "reason": "Hero documentary"
+      "decision_id": "d-002",
+      "stage": "proposal",
+      "category": "voice_selection",
+      "subject": "Narration TTS provider",
+      "options_considered": [
+        {
+          "option_id": "kokoro_bm_george",
+          "label": "Kokoro bm_george @ 0.95",
+          "score": 1,
+          "reason": "Pre-approved series voice; free, local; verified working 2026-12-03"
+        }
+      ],
+      "selected": "kokoro_bm_george",
+      "reason": "Pre-approved (epoch-ledger/config/production.json narration); user asked to preserve the voice.",
+      "user_approved": true
     },
     {
-     "option_id": "templated",
-     "label": "templated scene types",
-     "score": 0.1,
-     "reason": "Fast",
-     "rejected_because": "Generic look; series standard requires atelier"
-    }
-   ],
-   "selected": "atelier",
-   "reason": "Pre-approved series decision.",
-   "user_approved": true
-  },
-  {
-   "decision_id": "d-004",
-   "stage": "proposal",
-   "category": "playbook_override",
-   "subject": "Visual playbook",
-   "options_considered": [
-    {
-     "option_id": "epoch_ledger",
-     "label": "Epoch Ledger series look (palette, Fraunces/Inter, gold-highlight captions)",
-     "score": 1,
-     "reason": "Channel identity"
-    }
-   ],
-   "selected": "epoch_ledger",
-   "reason": "Pre-approved; preserve channel identity.",
-   "user_approved": true
-  },
-  {
-   "decision_id": "d-005",
-   "stage": "proposal",
-   "category": "music_source",
-   "subject": "Music",
-   "options_considered": [
-    {
-     "option_id": "none",
-     "label": "No music",
-     "score": 1,
-     "reason": "Series standard (STANDARD \u00a72.6)"
+      "decision_id": "d-003",
+      "stage": "proposal",
+      "category": "composition_mode",
+      "subject": "Composition authoring mode",
+      "options_considered": [
+        {
+          "option_id": "atelier",
+          "label": "atelier (series kit engine, scenes authored for this film)",
+          "score": 1,
+          "reason": "Hero documentary"
+        },
+        {
+          "option_id": "templated",
+          "label": "templated scene types",
+          "score": 0.1,
+          "reason": "Fast",
+          "rejected_because": "Generic look; series standard requires atelier"
+        }
+      ],
+      "selected": "atelier",
+      "reason": "Pre-approved series decision.",
+      "user_approved": true
     },
     {
-     "option_id": "music_library",
-     "label": "Track from music_library/",
-     "score": 0,
-     "reason": "User-supplied",
-     "rejected_because": "music_library/ does not exist on this machine"
-    }
-   ],
-   "selected": "none",
-   "reason": "Pre-approved: no background music.",
-   "user_approved": true
-  },
-  {
-   "decision_id": "d-006",
-   "stage": "proposal",
-   "category": "render_runtime_selection",
-   "subject": "Composition runtime",
-   "options_considered": [
-    {
-     "option_id": "hyperframes",
-     "label": "HyperFrames 0.9.88 + Three.js",
-     "score": 0.9,
-     "reason": "Series kit, scene cache, 3D; verified rendering 1080p30 on 2026-12-03"
+      "decision_id": "d-004",
+      "stage": "proposal",
+      "category": "playbook_override",
+      "subject": "Visual playbook",
+      "options_considered": [
+        {
+          "option_id": "epoch_ledger",
+          "label": "Epoch Ledger series look (palette, Fraunces/Inter, gold-highlight captions)",
+          "score": 1,
+          "reason": "Channel identity"
+        }
+      ],
+      "selected": "epoch_ledger",
+      "reason": "Pre-approved; preserve channel identity.",
+      "user_approved": true
     },
     {
-     "option_id": "remotion",
-     "label": "Remotion",
-     "score": 0.4,
-     "reason": "Available; used for the approved caption burn pass",
-     "rejected_because": "Series kit, scene cache and Three.js worlds are built on HyperFrames"
+      "decision_id": "d-005",
+      "stage": "proposal",
+      "category": "music_source",
+      "subject": "Music",
+      "options_considered": [
+        {
+          "option_id": "none",
+          "label": "No music",
+          "score": 1,
+          "reason": "Series standard (STANDARD §2.6)"
+        },
+        {
+          "option_id": "music_library",
+          "label": "Track from music_library/",
+          "score": 0,
+          "reason": "User-supplied",
+          "rejected_because": "music_library/ does not exist on this machine"
+        }
+      ],
+      "selected": "none",
+      "reason": "Pre-approved: no background music.",
+      "user_approved": true
     },
     {
-     "option_id": "ffmpeg",
-     "label": "ffmpeg only",
-     "score": 0.0,
-     "reason": "Available",
-     "rejected_because": "No composition capability"
+      "decision_id": "d-006",
+      "stage": "proposal",
+      "category": "render_runtime_selection",
+      "subject": "Composition runtime",
+      "options_considered": [
+        {
+          "option_id": "hyperframes",
+          "label": "HyperFrames 0.9.88 + Three.js",
+          "score": 0.9,
+          "reason": "Series kit, scene cache, 3D; verified rendering 1080p30 on 2026-12-03"
+        },
+        {
+          "option_id": "remotion",
+          "label": "Remotion",
+          "score": 0.4,
+          "reason": "Available; used for the approved caption burn pass",
+          "rejected_because": "Series kit, scene cache and Three.js worlds are built on HyperFrames"
+        },
+        {
+          "option_id": "ffmpeg",
+          "label": "ffmpeg only",
+          "score": 0.0,
+          "reason": "Available",
+          "rejected_because": "No composition capability"
+        }
+      ],
+      "selected": "hyperframes",
+      "reason": "Pre-approved series runtime; re-presented to the user at this proposal per the hard rule.",
+      "user_approved": false
+    },
+    {
+      "decision_id": "d-007",
+      "stage": "proposal",
+      "category": "concept_selection",
+      "subject": "Creative concept",
+      "options_considered": [
+        {
+          "option_id": "A",
+          "label": "The Strand",
+          "score": 0.9,
+          "reason": "Continuity device (dark fibre → lit strand) and illustrative family"
+        },
+        {
+          "option_id": "B",
+          "label": "Colour-coded ledger",
+          "score": 0.7,
+          "reason": "Clear money grammar",
+          "rejected_because": "Adopted as colour grammar only, not as the concept"
+        },
+        {
+          "option_id": "C",
+          "label": "Documentary evidence",
+          "score": 0.7,
+          "reason": "Real filings and charts",
+          "rejected_because": "Adopted as evidence layer only, not as the concept"
+        }
+      ],
+      "selected": "A",
+      "reason": "User approved A with B's colour grammar (brass = expected/promised, green = earned cash, coral = debt) and C's documentary evidence. Family labelled illustrative and subordinate to the financial explanation.",
+      "user_approved": true
+    },
+    {
+      "decision_id": "d-008",
+      "stage": "proposal",
+      "category": "render_runtime_selection",
+      "subject": "Composition runtime",
+      "options_considered": [
+        {
+          "option_id": "hyperframes",
+          "label": "HyperFrames 0.9.88 + Three.js",
+          "score": 0.9,
+          "reason": "Series kit, scene cache, 3D; verified rendering 1080p30 on 2026-12-03"
+        },
+        {
+          "option_id": "remotion",
+          "label": "Remotion",
+          "score": 0.4,
+          "reason": "Available; used for the approved caption burn pass",
+          "rejected_because": "Series kit, scene cache and Three.js worlds are built on HyperFrames"
+        },
+        {
+          "option_id": "ffmpeg",
+          "label": "ffmpeg only",
+          "score": 0.0,
+          "reason": "Available",
+          "rejected_because": "No composition capability"
+        }
+      ],
+      "selected": "hyperframes",
+      "reason": "Revision of d-006: user approved HyperFrames + Three.js.",
+      "user_approved": true
+    },
+    {
+      "decision_id": "d-009",
+      "stage": "proposal",
+      "category": "provider_selection",
+      "subject": "Caption engine",
+      "options_considered": [
+        {
+          "option_id": "hyperframes",
+          "label": "Native HyperFrames captions",
+          "score": 0.85,
+          "reason": "One render pass; same gold-highlight look and Whisper sync"
+        },
+        {
+          "option_id": "remotion",
+          "label": "Remotion caption burn pass",
+          "score": 0.6,
+          "reason": "Previously approved pilot path",
+          "rejected_because": "Second full-length pass at 1440p"
+        }
+      ],
+      "selected": "hyperframes",
+      "reason": "User approved native HyperFrames captions provided look and sync match the approved style. config/production.json is changed at production, not now.",
+      "user_approved": true
+    },
+    {
+      "decision_id": "d-010",
+      "stage": "proposal",
+      "category": "capability_extension",
+      "subject": "Output resolution",
+      "options_considered": [
+        {
+          "option_id": "native_1440p",
+          "label": "Native 2560×1440 @ 30 fps",
+          "score": 0.9,
+          "reason": "User requirement; no upscaling"
+        },
+        {
+          "option_id": "1080p_upscale",
+          "label": "1080p rendered, upscaled",
+          "score": 0.2,
+          "reason": "Faster",
+          "rejected_because": "User forbids upscaling"
+        }
+      ],
+      "selected": "native_1440p",
+      "reason": "User approved native 1440p final with low-res previews. Render time, resources, session limits, caching, checkpointing and resumability must be confirmed with a measured benchmark before the final render.",
+      "user_approved": true
+    },
+    {
+      "decision_id": "d-011",
+      "stage": "script",
+      "category": "capability_extension",
+      "subject": "Optional historical additions",
+      "options_considered": [
+        {
+          "option_id": "S10",
+          "label": "Telecom vendor financing (Lucent)",
+          "score": 0.85,
+          "reason": "Verified in Lucent's FY2002 annual report on SEC EDGAR"
+        },
+        {
+          "option_id": "S9",
+          "label": "Panic of 1873",
+          "score": 0.3,
+          "reason": "Interesting precedent",
+          "rejected_because": "Only secondary sources reached; would distract from AI vs dot-com"
+        }
+      ],
+      "selected": "S10",
+      "reason": "User prioritised S10 if verified (it is) and S9 only if verified and valuable (it is not, for narration). Northern Pacific 2.24% kept only as a qualified comparison bar.",
+      "user_approved": false
+    },
+    {
+      "decision_id": "d-012",
+      "stage": "script",
+      "category": "approval_policy",
+      "subject": "Script revision",
+      "options_considered": [
+        {
+          "option_id": "revised",
+          "label": "script_revised.json, 2,737 words, ≈25 min",
+          "score": 0.85,
+          "reason": "Applies every accuracy refinement; keeps S2, S4, S6 and the full c05_07–11 mechanism"
+        },
+        {
+          "option_id": "original",
+          "label": "script.json, 1,986 words, ≈18 min",
+          "score": 0.4,
+          "reason": "Preserved unchanged",
+          "rejected_because": "Lacks the required financial distinctions"
+        }
+      ],
+      "selected": "revised",
+      "reason": "Awaiting user approval at the explanation-design and revised-script review stage. Original preserved (sha256 b6c1fc2f…, identical to the archive).",
+      "user_approved": false
     }
-   ],
-   "selected": "hyperframes",
-   "reason": "Pre-approved series runtime; re-presented to the user at this proposal per the hard rule.",
-   "user_approved": false
-  }
- ]
+  ]
 }

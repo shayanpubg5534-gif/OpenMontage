@@ -1,152 +1,154 @@
 {
- "version": "1.0",
- "concept_options": [
-  {
-   "id": "A",
-   "title": "The Strand",
-   "hook": "In 1999, investors believed the internet was going to change the world. They were right.",
-   "narrative_structure": "story",
-   "visual_approach": "2.5D rig-v3 characters in new story places, selective 3D, honest real-data charts, mechanism diagrams; signature device: the dark/lit fibre strand",
-   "target_duration_seconds": 1155,
-   "why_this_works": "Human consequence plus exact mechanisms; the script already ends on generations",
-   "target_platform": "youtube",
-   "suggested_playbook": "epoch_ledger",
-   "grounded_in": [
-    "ECB FSR Nov 2026",
-    "IMF GFSR Oct 2026",
-    "Nasdaq",
-    "World Bank",
-    "Federal Reserve Z.1"
-   ],
-   "key_points": [
-    "Internet use rose from 43% to 59% while the Nasdaq lost 78% (2000-02)",
-    "Circular deals: $300B equity + $650B debt for $1.4T promised revenue (IMF)",
-    "AI investment > 3% of US GDP a year vs 1.10% for the internet boom (ECB)",
-    "Dot-com was equity-financed and the recession shallow; AI is turning to debt (ECB)"
-   ],
-   "core_message": "Technological success and investment success are not the same thing; a bubble's size is the gap between expectations and earnings, and who must absorb it."
-  },
-  {
-   "id": "B",
-   "title": "The Gap",
-   "hook": "Same hook",
-   "narrative_structure": "data_narrative",
-   "visual_approach": "Mostly diagrams and charts",
-   "target_duration_seconds": 1155,
-   "why_this_works": "Precise and cheap, but abstract; risks cards-as-main-visual",
-   "target_platform": "youtube",
-   "suggested_playbook": "epoch_ledger",
-   "grounded_in": [
-    "ECB FSR Nov 2026",
-    "IMF GFSR Oct 2026",
-    "Nasdaq",
-    "World Bank",
-    "Federal Reserve Z.1"
-   ],
-   "key_points": [
-    "Internet use rose from 43% to 59% while the Nasdaq lost 78% (2000-02)",
-    "Circular deals: $300B equity + $650B debt for $1.4T promised revenue (IMF)",
-    "AI investment > 3% of US GDP a year vs 1.10% for the internet boom (ECB)",
-    "Dot-com was equity-financed and the recession shallow; AI is turning to debt (ECB)"
-   ],
-   "core_message": "Technological success and investment success are not the same thing; a bubble's size is the gap between expectations and earnings, and who must absorb it."
-  },
-  {
-   "id": "C",
-   "title": "Two Ledgers",
-   "hook": "Same hook",
-   "narrative_structure": "timeline",
-   "visual_approach": "Reconstructed documents and archival texture",
-   "target_duration_seconds": 1155,
-   "why_this_works": "Authoritative, weaker on mechanisms and people",
-   "target_platform": "youtube",
-   "suggested_playbook": "epoch_ledger",
-   "grounded_in": [
-    "ECB FSR Nov 2026",
-    "IMF GFSR Oct 2026",
-    "Nasdaq",
-    "World Bank",
-    "Federal Reserve Z.1"
-   ],
-   "key_points": [
-    "Internet use rose from 43% to 59% while the Nasdaq lost 78% (2000-02)",
-    "Circular deals: $300B equity + $650B debt for $1.4T promised revenue (IMF)",
-    "AI investment > 3% of US GDP a year vs 1.10% for the internet boom (ECB)",
-    "Dot-com was equity-financed and the recession shallow; AI is turning to debt (ECB)"
-   ],
-   "core_message": "Technological success and investment success are not the same thing; a bubble's size is the gap between expectations and earnings, and who must absorb it."
-  }
- ],
- "selected_concept": {
-  "concept_id": "A",
-  "rationale": "Recommended; awaiting user selection"
- },
- "production_plan": {
-  "pipeline": "animation",
-  "playbook": "epoch_ledger",
-  "stages": [
-   {
-    "stage": "script",
-    "tools": [],
-    "approach": "Apply approved script changes; restore tts overrides"
-   },
-   {
-    "stage": "scene_plan",
-    "tools": [],
-    "approach": "treatment.json, hero storyboard stills (one batch), scene_plan.json direction 2, pacing plan"
-   },
-   {
-    "stage": "assets",
-    "tools": [
-     {
-      "tool_name": "kokoro_tts",
-      "role": "narration bm_george 0.95",
-      "available": true,
-      "estimated_cost_usd": 0
-     },
-     {
-      "tool_name": "transcriber",
-      "role": "Whisper small.en word timings",
-      "available": true,
-      "estimated_cost_usd": 0
-     }
-    ],
-    "approach": "scripts/narrate.py after the script is final"
-   },
-   {
-    "stage": "compose",
-    "tools": [
-     {
-      "tool_name": "video_compose",
-      "role": "HyperFrames 0.9.88 + Three.js via epoch-ledger/scripts/render.py",
-      "available": true,
-      "estimated_cost_usd": 0
-     }
-    ],
-    "approach": "scene-cached 1080p30 render; QC, layout, figure, pacing checks"
-   }
-  ]
- },
- "cost_estimate": {
-  "total_estimated_usd": 0,
-  "line_items": [
-   {
-    "tool": "kokoro_tts",
-    "operation": "narration",
-    "quantity": 1,
-    "estimated_usd": 0,
-    "notes": "local"
-   },
-   {
-    "tool": "video_compose",
-    "operation": "HyperFrames render ~4.5 h CPU",
-    "quantity": 1,
-    "estimated_usd": 0
-   }
+  "version": "1.0",
+  "concept_options": [
+    {
+      "id": "A",
+      "title": "The Strand",
+      "hook": "In 1999, investors believed the internet was going to change the world. They were right.",
+      "narrative_structure": "story",
+      "visual_approach": "2.5D rig-v3 characters in new story places, selective 3D, honest real-data charts, mechanism diagrams; signature device: the dark/lit fibre strand",
+      "target_duration_seconds": 1155,
+      "why_this_works": "Human consequence plus exact mechanisms; the script already ends on generations",
+      "target_platform": "youtube",
+      "suggested_playbook": "epoch_ledger",
+      "grounded_in": [
+        "ECB FSR Nov 2026",
+        "IMF GFSR Oct 2026",
+        "Nasdaq",
+        "World Bank",
+        "Federal Reserve Z.1"
+      ],
+      "key_points": [
+        "Internet use rose from 43% to 59% while the Nasdaq lost 78% (2000-02)",
+        "Circular deals: $300B equity + $650B debt for $1.4T promised revenue (IMF)",
+        "AI investment > 3% of US GDP a year vs 1.10% for the internet boom (ECB)",
+        "Dot-com was equity-financed and the recession shallow; AI is turning to debt (ECB)"
+      ],
+      "core_message": "Technological success and investment success are not the same thing; a bubble's size is the gap between expectations and earnings, and who must absorb it."
+    },
+    {
+      "id": "B",
+      "title": "The Gap",
+      "hook": "Same hook",
+      "narrative_structure": "data_narrative",
+      "visual_approach": "Mostly diagrams and charts",
+      "target_duration_seconds": 1155,
+      "why_this_works": "Precise and cheap, but abstract; risks cards-as-main-visual",
+      "target_platform": "youtube",
+      "suggested_playbook": "epoch_ledger",
+      "grounded_in": [
+        "ECB FSR Nov 2026",
+        "IMF GFSR Oct 2026",
+        "Nasdaq",
+        "World Bank",
+        "Federal Reserve Z.1"
+      ],
+      "key_points": [
+        "Internet use rose from 43% to 59% while the Nasdaq lost 78% (2000-02)",
+        "Circular deals: $300B equity + $650B debt for $1.4T promised revenue (IMF)",
+        "AI investment > 3% of US GDP a year vs 1.10% for the internet boom (ECB)",
+        "Dot-com was equity-financed and the recession shallow; AI is turning to debt (ECB)"
+      ],
+      "core_message": "Technological success and investment success are not the same thing; a bubble's size is the gap between expectations and earnings, and who must absorb it."
+    },
+    {
+      "id": "C",
+      "title": "Two Ledgers",
+      "hook": "Same hook",
+      "narrative_structure": "timeline",
+      "visual_approach": "Reconstructed documents and archival texture",
+      "target_duration_seconds": 1155,
+      "why_this_works": "Authoritative, weaker on mechanisms and people",
+      "target_platform": "youtube",
+      "suggested_playbook": "epoch_ledger",
+      "grounded_in": [
+        "ECB FSR Nov 2026",
+        "IMF GFSR Oct 2026",
+        "Nasdaq",
+        "World Bank",
+        "Federal Reserve Z.1"
+      ],
+      "key_points": [
+        "Internet use rose from 43% to 59% while the Nasdaq lost 78% (2000-02)",
+        "Circular deals: $300B equity + $650B debt for $1.4T promised revenue (IMF)",
+        "AI investment > 3% of US GDP a year vs 1.10% for the internet boom (ECB)",
+        "Dot-com was equity-financed and the recession shallow; AI is turning to debt (ECB)"
+      ],
+      "core_message": "Technological success and investment success are not the same thing; a bubble's size is the gap between expectations and earnings, and who must absorb it."
+    }
   ],
-  "budget_verdict": "within_budget"
- },
- "approval": {
-  "status": "pending"
- }
+  "selected_concept": {
+    "concept_id": "A",
+    "rationale": "Recommended; awaiting user selection"
+  },
+  "production_plan": {
+    "pipeline": "animation",
+    "playbook": "epoch_ledger",
+    "stages": [
+      {
+        "stage": "script",
+        "tools": [],
+        "approach": "Apply approved script changes; restore tts overrides"
+      },
+      {
+        "stage": "scene_plan",
+        "tools": [],
+        "approach": "treatment.json, hero storyboard stills (one batch), scene_plan.json direction 2, pacing plan"
+      },
+      {
+        "stage": "assets",
+        "tools": [
+          {
+            "tool_name": "kokoro_tts",
+            "role": "narration bm_george 0.95",
+            "available": true,
+            "estimated_cost_usd": 0
+          },
+          {
+            "tool_name": "transcriber",
+            "role": "Whisper small.en word timings",
+            "available": true,
+            "estimated_cost_usd": 0
+          }
+        ],
+        "approach": "scripts/narrate.py after the script is final"
+      },
+      {
+        "stage": "compose",
+        "tools": [
+          {
+            "tool_name": "video_compose",
+            "role": "HyperFrames 0.9.88 + Three.js via epoch-ledger/scripts/render.py",
+            "available": true,
+            "estimated_cost_usd": 0
+          }
+        ],
+        "approach": "scene-cached render; low-res previews, native 2560x1440@30 final (benchmark first); native HyperFrames captions; QC, layout, figure, pacing checks"
+      }
+    ],
+    "render_runtime": "hyperframes"
+  },
+  "cost_estimate": {
+    "total_estimated_usd": 0,
+    "line_items": [
+      {
+        "tool": "kokoro_tts",
+        "operation": "narration",
+        "quantity": 1,
+        "estimated_usd": 0,
+        "notes": "local"
+      },
+      {
+        "tool": "video_compose",
+        "operation": "HyperFrames render ~4.5 h CPU",
+        "quantity": 1,
+        "estimated_usd": 0
+      }
+    ],
+    "budget_verdict": "within_budget"
+  },
+  "approval": {
+    "status": "approved_with_changes",
+    "user_notes": "Approved Concept A with B's colour grammar and C's evidence; HyperFrames + Three.js; native HyperFrames captions; native 2560x1440@30 final. Refinements: keep S2/S4/S6, selective trims (keep full c05_07-11 mechanism), restore pronunciation, financial distinctions (investment/revenue/commitments; equity vs debt incl. household/pension effects; four lives of chips; qualified comparisons; three-part verdict), S10 if verified, S9 only if verified and valuable, editorial independence. No fixed duration target. Stop before treatment/storyboard/narration."
+  }
 }
