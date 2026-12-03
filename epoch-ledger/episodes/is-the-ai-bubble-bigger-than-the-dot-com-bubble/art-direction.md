@@ -62,6 +62,15 @@ viewer watches the change happen.
    process (a flow, a machine at work).
 7. **Reading time.** Figures and labels stay up long enough to read; dramatic pauses are kept on purpose.
 8. **Polish.** The opening's motion quality, explanatory intelligence and finish hold for the whole film.
+9. **Premium editorial charts.** A chart that stays must look designed, not default: an editorial composition
+   (a headline that states the point, annotation on the data itself, a leading marker riding the line's tip with
+   its value, real dates, source line), richer storytelling around it (what the number means for a company, a
+   person, a portfolio) and progressive build. No bare axes with a line that simply appears.
+10. **Archival imagery is optional.** Licensed archival photos or footage may be used selectively where they add
+    authenticity, and only with verified permission for commercial reuse (licence recorded in `sources.md`).
+    High-quality original recreations, clearly labelled RECREATION, are an accepted alternative.
+11. **Scope.** All of the above applies to the whole documentary (every act, every later revision), in this and any
+    future session, without the user restating it.
 
 **Motion guidelines (how)**
 

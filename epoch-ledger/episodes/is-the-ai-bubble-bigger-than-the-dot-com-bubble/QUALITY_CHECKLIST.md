@@ -12,7 +12,10 @@ necessary but **not sufficient**: motion quality is judged on the rendered foota
 2. Decide the medium per idea: environment, physical object, document/screen, chart (real data, or a mechanism a
    chart explains best), 3D (only where it explains better). Check the neighbouring shots for repetition: no run
    of tile/slide-like compositions.
-3. Every change of value is a process: line draws along its data, bar grows/shrinks, arrow extends with its head,
+3. Chart design: editorial headline that states the point, annotation on the data, leading marker with live
+   value, source line; consider archival imagery only with verified commercial-reuse licence (else a labelled
+   recreation).
+4. Every change of value is a process: line draws along its data, bar grows/shrinks, arrow extends with its head,
    counter counts in sync, flow tokens travel origin → destination.
 
 ## B. Before delivering an act (on the delivered MP4)
@@ -27,6 +30,9 @@ necessary but **not sufficient**: motion quality is judged on the rendered foota
      delivery notes.
    - POP lines: an element appearing complete in one frame must be fixed unless it is deliberate (a typed
      character, a stamp, a hard cut inside a shot).
+3b. **Engagement:** watch every shot's strip as a viewer: is there something new to look at with every idea, is the
+   composition editorial rather than a slide (tiles, bare axes, fade-in labels), does each chart carry annotation
+   and a moving marker or counter? Rework the passages that fail.
 4. **Intermediate states:** generate strips (`--strips DIR --step 0.5`) and look at every shot's strip against its
    narration: arrows, lines, bars and flows are seen part-way through their motion, numbers part-way through
    counting, and each change starts on its word.
