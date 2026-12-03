@@ -110,7 +110,7 @@ S("s02d", _cut("J0"), "insert", ED + " · an AI accelerator (generic)", ["three_
 S("s02e", _cut("K0"), "medium", ED + " · a fictional investing app; the industries", ["diegetic", "kinetic-type"], "the order, then the industries",
   "Investors are betting that AI will transform nearly every industry: an expectation, not a result", None,
   [("investors", "a phone: a fictional AI fund order", "x", ""), ("betting", "Confirm order: Order placed", "f", "K", .1), ("future", "THE BET: AI transforms nearly every industry", "f", "K", -.1),
-   ("transform", "the industries light one by one until nearly every one is lit", "f", "K", -.1)], "from the hardware to the money betting on it", pace="illustration")
+   ("transform", "a pulse leaves an AI chip along a circuit; each industry comes alive as it arrives: a scan finds a spot, a robot arm works a line, a drone greens a field…", "g", "K", -.15)], "from the hardware to the money betting on it", pace="illustration")
 S("s02f", _cut("L0"), "chart", ED + " · ECB data", ["standalone-chart", "kinetic-type"], "the two bars beneath the $5.5T",
   "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)", None,
   [("but", "$5.5 trillion, a line beneath it", "x", ""), ("beneath", "the frame moves down beneath the figure", "k", "KM", -.05),
@@ -118,7 +118,7 @@ S("s02f", _cut("L0"), "chart", ED + " · ECB data", ["standalone-chart", "kineti
    ("uncomfortable", "a question mark in the gap", "g", "K", -.1)], "'beneath', as a move down under the headline figure", pace="illustration")
 S("s02g", _cut("M0"), "wide", ED + " · split screen", ["diagram", "standalone-chart"], "the two panels",
   "The question: building the next great economic revolution, or repeating one of the most expensive financial mistakes?", None,
-  [("is", "the campus plan fills the frame: 2026", "x", ""), ("building", "Building the next great economic revolution?", "f", "K", -.2),
+  [("is", "an AI campus at work: power pulses in, cooling vapour rises", "x", ""), ("building", "a crane lowers the roof onto a new hall; it powers up", "g", "KA", -.2),
    ("repeating", "the 2000 panel slides in beside it", "g", "K", -.35), ("expensive", "the Nasdaq line falls: −77.9%", "g", "K")], "the two answers side by side", pace="illustration")
 S("s02h", _cut("N0"), "diagram", ED + " · the calendar; a 1990s screen", ["kinetic-type", "diegetic"], "the counter, then the dial-up dialog",
   "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it", None,

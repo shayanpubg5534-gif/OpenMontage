@@ -27,6 +27,7 @@ from datetime import date
 import common as C
 import editorial as E
 import editorial_frames as EF
+import opening_v3_motion as MO
 import styleframes as SF
 from common import W, line
 
@@ -414,21 +415,17 @@ def shot_k(sid: str, a: float, b: float):
              f'<div id="{sid}-btn" style="margin:12px 26px;height:74px;border-radius:37px;background:#1e9e62;color:#fff;font:700 26px/74px Inter;text-align:center">Confirm order</div>'
              f'<div id="{sid}-ok" style="position:absolute;left:0;right:0;bottom:0;height:300px;background:#14171f;color:#fff;text-align:center;padding-top:60px;font:700 30px Inter;transform:translateY(300px)">'
              f'<div style="font:800 64px Inter;color:#3fe08a">&#10003;</div>Order placed</div></div></div>')
-    tiles = "".join(f'<div class="ind" id="{sid}-i{i}"><span>{n}</span></div>' for i, n in enumerate(INDUSTRIES))
-    right = (f'<div style="position:absolute;left:720px;top:170px;width:1080px">'
+    right = (f'<div style="position:absolute;left:700px;top:150px;width:1120px">'
              f'<div id="{sid}-hd"><div class="kick">THE BET</div><div class="ttl" style="font-size:60px">AI transforms nearly every industry</div>'
-             f'<div style="margin-top:14px;display:inline-block;font:700 22px Inter;letter-spacing:.12em;color:#0b0e15;background:{GOLD};padding:6px 14px;border-radius:5px">AN EXPECTATION, NOT A RESULT</div></div>'
-             f'<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px">{tiles}</div></div>')
-    html = (bg("radial-gradient(ellipse 80% 80% at 60% 40%,#1a2338 0%,#0b1019 70%,#06080d 100%)") + phone + right + grain(sid, .12)
-            + EF.badge("RECREATION", "Fictional app and fund · the industries are what investors expect, not results", 56, 30))
+             f'<div style="margin-top:14px;display:inline-block;font:700 22px Inter;letter-spacing:.12em;color:#0b0e15;background:{GOLD};padding:6px 14px;border-radius:5px">AN EXPECTATION, NOT A RESULT</div></div></div>')
     t_bet, t_fut, t_int, t_every = W("betting", 46), W("future", 46), W("transform", 48), W("every", 50)
-    n = len(INDUSTRIES)
+    ind_html, ind_js = MO.industries(sid, a, b, t_fut + .3, t_int - .15, t_every + .1, left=700, top=410)
+    html = (bg("radial-gradient(ellipse 80% 80% at 60% 40%,#1a2338 0%,#0b1019 70%,#06080d 100%)") + phone + right + ind_html + grain(sid, .12)
+            + EF.badge("RECREATION", "Fictional app and fund · illustrations of what investors expect, not results", 56, 30))
     js_ = [rev(f"#{sid}-ph", {"y": 60, "opacity": 0}, {"y": 0, "opacity": 1}, a + .1, a, .5),
            rev(f"#{sid}-btn", {"scale": 1}, {"scale": .94}, t_bet - .1, a, .12),
            rev(f"#{sid}-ok", {"y": 0}, {"y": -300}, t_bet + .1, a, .4, "power3.out"),
-           rev(f"#{sid}-hd", {"opacity": 0, "x": 30}, {"opacity": 1, "x": 0}, t_fut - .1, a, .45),
-           f"tl.set('#{sid} .ind', {{ opacity: .18 }}, {a:.3f});",
-           f"tl.fromTo('#{sid} .ind', {{ opacity: .18, borderColor: '#2a3346' }}, {{ opacity: 1, borderColor: '{GOLD}', duration: .3, stagger: {(t_every - t_int - .1) / (n - 1):.3f}, immediateRender: false }}, {t_int - .1:.3f});"]
+           rev(f"#{sid}-hd", {"opacity": 0, "x": 30}, {"opacity": 1, "x": 0}, t_fut - .1, a, .45)] + ind_js
     return html, "\n".join(js_)
 
 
@@ -468,11 +465,12 @@ def shot_m(sid: str, a: float, b: float):
     S = [(t, v) for t, v in EF.nasdaq_daily() if date(1998, 1, 1) <= t <= date(2002, 10, 9)]
     x0, x1 = S[0][0].toordinal(), S[-1][0].toordinal()
     d = "M" + " L".join(f"{(t.toordinal() - x0) / (x1 - x0) * 700:.1f},{380 - v / 5500 * 380:.1f}" for t, v in S[::3] + [S[-1]])
+    t_bld, t_rep, t_exp = W("building", 58), W("repeating", 62), W("expensive", 63)
+    camp_svg, camp_js = MO.campus(sid, a, b, t_bld)
     left = (f'<div id="{sid}-L" style="position:absolute;left:0;top:0;width:960px;height:1080px;background:linear-gradient(160deg,#10243a,#081321);overflow:hidden">'
-            f'<svg width="960" height="1080" viewBox="0 0 960 1080" style="position:absolute;opacity:.85">'
-            + "".join(f'<rect x="{110 + c * 150}" y="{300 + r * 120}" width="120" height="86" fill="rgba(120,180,240,.12)" stroke="#9fd0ff" stroke-width="2.5"/>' for r in range(3) for c in range(5))
-            + f'</svg><div style="position:absolute;left:110px;top:700px;width:760px"><div class="kick" style="color:#9fd0ff">2026</div>'
-            f'<div class="ttl" style="font-size:56px">Building the next great economic revolution?</div></div></div>')
+            f'<div id="{sid}-sc" style="position:absolute;left:480px;top:0;width:960px;height:1080px"><div id="{sid}-cw" style="position:absolute;left:0;top:0;width:960px;height:700px">{camp_svg}</div>'
+            f'<div style="position:absolute;left:110px;top:700px;width:760px"><div class="kick" style="color:#9fd0ff">2026 · AN AI CAMPUS (ILLUSTRATIVE)</div>'
+            f'<div class="ttl" style="font-size:56px">Building the next great economic revolution?</div></div></div></div>')
     right = (f'<div id="{sid}-R" style="position:absolute;left:960px;top:0;width:960px;height:1080px;background:linear-gradient(200deg,#2a1414,#120909);overflow:hidden">'
              f'<svg width="760" height="420" viewBox="0 0 700 380" style="position:absolute;left:110px;top:220px;overflow:visible">'
              f'<path id="{sid}-nl" d="{d}" pathLength="1" fill="none" stroke="{CORAL}" stroke-width="5" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>'
@@ -482,10 +480,11 @@ def shot_m(sid: str, a: float, b: float):
              f'<div class="ttl" style="font-size:56px">…or repeating one of the most expensive financial mistakes?</div></div></div>')
     html = (bg("#06080d") + left + right + f'<div id="{sid}-bar" style="position:absolute;left:958px;top:0;width:4px;height:1080px;background:{CREAM}"></div>'
             + grain(sid, .12) + EF.badge("DATA", "Nasdaq daily closes · the campus is illustrative", 56, 30))
-    t_bld, t_rep, t_exp = W("building", 58), W("repeating", 62), W("expensive", 63)
-    js_ = [rev(f"#{sid}-L", {"width": 1920}, {"width": 1920}, a, a, .01),
+    js_ = camp_js + [rev(f"#{sid}-L", {"width": 1920}, {"width": 1920}, a, a, .01),
            rev(f"#{sid}-R, #{sid}-bar", {"opacity": 0, "x": 300}, {"opacity": 0, "x": 300}, a, a, .01),
-           rev(f"#{sid}-L svg", {"scale": 1.15, "transformOrigin": "50% 40%"}, {"scale": 1, "transformOrigin": "50% 40%"}, t_bld - .2, a, 1.4, "power2.out"),
+           f"tl.fromTo('#{sid}-sc', {{ x: 0 }}, {{ x: -480, duration: .6, ease: 'power3.inOut', immediateRender: false }}, {t_rep - .35:.3f});",
+           f"tl.set('#{sid}-cw', {{ scale: 1.25, y: -95, transformOrigin: '52% 10%' }}, {a:.3f});",
+           f"tl.fromTo('#{sid}-cw', {{ scale: 1.25, y: -95, transformOrigin: '52% 10%' }}, {{ scale: .96, y: 10, transformOrigin: '52% 10%', duration: .6, ease: 'power3.inOut', immediateRender: false }}, {t_rep - .35:.3f});",
            f"tl.fromTo('#{sid}-L', {{ width: 1920 }}, {{ width: 960, duration: .6, ease: 'power3.inOut', immediateRender: false }}, {t_rep - .35:.3f});",
            f"tl.fromTo('#{sid}-R, #{sid}-bar', {{ opacity: 0, x: 300 }}, {{ opacity: 1, x: 0, duration: .6, ease: 'power3.out', immediateRender: false }}, {t_rep - .35:.3f});",
            rev(f"#{sid}-nl", {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, t_rep + .1, a, 1.2, "power1.in"),

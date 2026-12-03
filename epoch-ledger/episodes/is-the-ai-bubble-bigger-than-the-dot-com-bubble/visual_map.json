@@ -1047,7 +1047,7 @@
   },
   {
    "id": "k_s02e_transform",
-   "idea": "the industries light one by one until nearly every one is lit",
+   "idea": "a pulse leaves an AI chip along a circuit; each industry comes alive as it arrives: a scan finds a spot, a robot arm works a line, a drone greens a field…",
    "anchor": {
     "word": "transform",
     "n": 1
@@ -1071,11 +1071,12 @@
   },
   {
    "id": "k_s02g_building",
-   "idea": "Building the next great economic revolution?",
+   "idea": "a crane lowers the roof onto a new hall; it powers up",
    "anchor": {
     "word": "building",
     "n": 1
-   }
+   },
+   "action": true
   },
   {
    "id": "k_s02g_repeating",
@@ -3122,10 +3123,10 @@
     "word": "transform",
     "n": 1
    },
-   "offset": -0.1,
+   "offset": -0.15,
    "shot": "s02e",
-   "what": "the industries light one by one until nearly every one is lit",
-   "medium": "graphic",
+   "what": "a pulse leaves an AI chip along a circuit; each industry comes alive as it arrives: a scan finds a spot, a robot arm works a line, a drone greens a field…",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -3219,7 +3220,7 @@
    },
    "offset": -0.23,
    "shot": "s02g",
-   "what": "the campus plan fills the frame: 2026",
+   "what": "an AI campus at work: power pulses in, cooling vapour rises",
    "medium": "cut",
    "region": [
     0,
@@ -3236,8 +3237,8 @@
    },
    "offset": -0.2,
    "shot": "s02g",
-   "what": "Building the next great economic revolution?",
-   "medium": "graphic",
+   "what": "a crane lowers the roof onto a new hall; it powers up",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -3246,7 +3247,8 @@
    ],
    "depicts": [
     "k_s02g_building"
-   ]
+   ],
+   "shows_action": true
   },
   {
    "id": "s02g.3",
