@@ -45,7 +45,11 @@ def prepare(ws: Path) -> None:
         for f in ("hyperframes.json", "package.json", "meta.json"):
             if not (ws / f).exists():
                 shutil.copy(src / f, ws / f)
-        for f in ("vendor/gsap.min.js",):
+        # every runtime the scene heads load must be present in every workspace (a draft without three.min.js
+        # silently drops all Three.js layers: PRODUCTION_AUDIT.md, item C1)
+        for f in ("vendor/gsap.min.js", "vendor/three.min.js"):
+            if not (src / f).exists():
+                raise SystemExit(f"missing runtime {src / f}: run scripts/vendor.sh {src}")
             shutil.copy(src / f, ws / f)
         if not (ws / "narration.wav").exists():
             (ws / "narration.wav").symlink_to(src / "narration.wav")

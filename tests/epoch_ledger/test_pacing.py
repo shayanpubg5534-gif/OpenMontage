@@ -12,6 +12,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "epoch-ledger"), str(REPO / "epoch-ledger/charlab/p11")]
 from kit import pacing as PC, treatment as TR  # noqa: E402
 import visual_map as VM  # noqa: E402
+from tests.epoch_ledger.pilot import needs_pilot_narration
 
 R = REPO / "epoch-ledger/charlab/p13r"
 
@@ -53,6 +54,7 @@ def test_motion_counts_toward_load():
     assert lb > lc                                                              # camera moves are not free
 
 
+@needs_pilot_narration("p12")
 def test_regression_p13_as_delivered_is_flagged():
     P = PC.load_plan(R / "pacing_p13_as_delivered.json"); f = PC.check_plan(P)["findings"]
     assert sum(x["severity"] == "high" for x in f) >= 10
@@ -71,6 +73,7 @@ def test_p13r_film_measures_against_p13():
     assert not any(x["severity"] == "high" for x in b["findings"])            # measured on the rendered P13R MP4
 
 
+@needs_pilot_narration("p12")
 def test_p13r_plan_is_far_lighter_than_p13_and_its_map_checks():
     p13 = PC.check_plan(PC.load_plan(R / "pacing_p13_as_delivered.json"))["summary"]
     p13r = PC.check_plan(PC.load_plan(R / "map_p13r.json"))["summary"]
