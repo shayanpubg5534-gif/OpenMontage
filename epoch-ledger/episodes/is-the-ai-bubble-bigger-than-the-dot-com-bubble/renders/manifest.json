@@ -1,0 +1,221 @@
+{
+ "note": "Scene render manifest (committed). Clips and narration audio live in a private store, never in this public repo.",
+ "scenes": {
+  "q01": {
+   "scene": "q01",
+   "start": 0.0,
+   "end": 26.563,
+   "fps": 30,
+   "width": 2560,
+   "height": 1440,
+   "settings": {
+    "fps": 30,
+    "quality": "looks"
+   },
+   "hyperframes": "0.9.88",
+   "source_hash": "c1592dfeeb392ed0049582f2061efd5b7241639478ad2c0126e4dcd3cb38c517",
+   "timing_hash": "b73cb096b078f96dc08015c02bf86f004493890ed7e645b31cf3579d7093b6d0",
+   "frames": 797,
+   "chunks": [
+    {
+     "key": "71d2b9c921022690e924b74a",
+     "start": 0.0,
+     "end": 8.3667,
+     "frames": 251,
+     "bytes": 11753928,
+     "sha256": "ca608df21234333e694ef78100cf9fdaa08d809f62a6c868ccb6ec70588ee95f",
+     "asset": "dir:chunk-71d2b9c921022690e924b74a.mp4"
+    },
+    {
+     "key": "8597ac7efced4e516b6db85e",
+     "start": 8.3667,
+     "end": 17.7667,
+     "frames": 282,
+     "bytes": 13682269,
+     "sha256": "be66fe93b0a5cf8074fa30d150b3258375bf1ef60ffa20edbe57cb58a90a31af",
+     "asset": "dir:chunk-8597ac7efced4e516b6db85e.mp4"
+    },
+    {
+     "key": "df4cda4e1f07c0c4180847f7",
+     "start": 17.7667,
+     "end": 26.5667,
+     "frames": 264,
+     "bytes": 11951718,
+     "sha256": "60ba8120436a52177db143a21965b3362ee77a2969161cd00a385d6c4898e9e1",
+     "asset": "dir:chunk-df4cda4e1f07c0c4180847f7.mp4"
+    }
+   ],
+   "validated": "2026-12-03T04:27:54Z"
+  },
+  "q02": {
+   "scene": "q02",
+   "start": 26.563,
+   "end": 73.576,
+   "fps": 30,
+   "width": 2560,
+   "height": 1440,
+   "settings": {
+    "fps": 30,
+    "quality": "looks"
+   },
+   "hyperframes": "0.9.88",
+   "source_hash": "61bb84e1dcf9c19217afefba58e073ae4dfc13a00c12d4ad7b77b56232ad5e76",
+   "timing_hash": "21464453ef5bf670223b04bbc8389fcca92e8bfa73f2784e7fd0138779b1ca91",
+   "frames": 2006,
+   "chunks": [
+    {
+     "key": "df4cda4e1f07c0c4180847f7",
+     "start": 17.7667,
+     "end": 26.5667,
+     "frames": 264,
+     "bytes": 11951718,
+     "sha256": "60ba8120436a52177db143a21965b3362ee77a2969161cd00a385d6c4898e9e1",
+     "asset": "dir:chunk-df4cda4e1f07c0c4180847f7.mp4"
+    },
+    {
+     "key": "a07062b928679405d6f4ce59",
+     "start": 26.5667,
+     "end": 36.7667,
+     "frames": 306,
+     "bytes": 12312494,
+     "sha256": "24a6ed93b471d0409d9d18d25e75c11c38309947a2674a12cb2b2df014d7a601",
+     "asset": "dir:chunk-a07062b928679405d6f4ce59.mp4"
+    },
+    {
+     "key": "eb7073cf9c262846d647d53f",
+     "start": 36.7667,
+     "end": 52.2,
+     "frames": 463,
+     "bytes": 13200205,
+     "sha256": "f87397e9bf72853257c867bd14696d6708341f9688badc7a15c72fcf32cce588",
+     "asset": "dir:chunk-eb7073cf9c262846d647d53f.mp4"
+    },
+    {
+     "key": "e78f3ee461165b66515fa775",
+     "start": 52.2,
+     "end": 62.0,
+     "frames": 294,
+     "bytes": 8431167,
+     "sha256": "5cfb577cbcfc8985ca0eec9a1c14379f86cc4ef0a6e0d897d01984245e33136a",
+     "asset": "dir:chunk-e78f3ee461165b66515fa775.mp4"
+    },
+    {
+     "key": "61d055716e5d0114018ec033",
+     "start": 62.0,
+     "end": 73.5667,
+     "frames": 347,
+     "bytes": 8881675,
+     "sha256": "0f362d03fc82d5df6378e081e755635746f498ff469665307355bdeac20fa226",
+     "asset": "dir:chunk-61d055716e5d0114018ec033.mp4"
+    },
+    {
+     "key": "68d6e98e9e433a5f293d4583",
+     "start": 73.5667,
+     "end": 84.6333,
+     "frames": 332,
+     "bytes": 722209,
+     "sha256": "48fa5001d0d623f9d902230d71c31ce214eb7405719832639dcd2cc1be08b34c",
+     "asset": "dir:chunk-68d6e98e9e433a5f293d4583.mp4"
+    }
+   ],
+   "validated": "2026-12-03T04:28:11Z"
+  },
+  "q11": {
+   "scene": "q11",
+   "start": 518.151,
+   "end": 578.1479999999999,
+   "fps": 30,
+   "width": 2560,
+   "height": 1440,
+   "settings": {
+    "fps": 30,
+    "quality": "looks"
+   },
+   "hyperframes": "0.9.88",
+   "source_hash": "7847c884240d66da55b8493ba962fd5de9579ea6c7eeb30337581bae61e1f674",
+   "timing_hash": "0d2b721201da86fd6d058d82f365c43e4362f17cf2a7bfe346426f24523a1ff5",
+   "frames": 2472,
+   "chunks": [
+    {
+     "key": "84259af9927cf38883d811cf",
+     "start": 506.4667,
+     "end": 518.1667,
+     "frames": 351,
+     "bytes": 693705,
+     "sha256": "e53e72e4c9b9c9f0cc9e3e4ef526a1a5ef41c194e9baedc59aa08f4d6a1f60da",
+     "asset": "dir:chunk-84259af9927cf38883d811cf.mp4"
+    },
+    {
+     "key": "4c2c57fb980b47d2b604d81f",
+     "start": 518.1667,
+     "end": 529.8667,
+     "frames": 351,
+     "bytes": 11356919,
+     "sha256": "3cf2ba20bc5a43e893fd13efd465c78a48afc5ea5cbd6e38e68d183f12aa90e0",
+     "asset": "dir:chunk-4c2c57fb980b47d2b604d81f.mp4"
+    },
+    {
+     "key": "8b8cd14ebc169b49015f45d1",
+     "start": 529.8667,
+     "end": 543.2,
+     "frames": 400,
+     "bytes": 9104243,
+     "sha256": "c0f16bfc5763a5d252294a28ad2638375c0dd99a2d01c9f94be2026d3506eb4a",
+     "asset": "dir:chunk-8b8cd14ebc169b49015f45d1.mp4"
+    },
+    {
+     "key": "520cb8b53d3716d873d8cf33",
+     "start": 543.2,
+     "end": 555.2333,
+     "frames": 361,
+     "bytes": 5680676,
+     "sha256": "681304db9d334c76a4f77e685d2f629d150262db41aca249a009adbd32def4c4",
+     "asset": "dir:chunk-520cb8b53d3716d873d8cf33.mp4"
+    },
+    {
+     "key": "44c409b3eca6c8d54557046b",
+     "start": 555.2333,
+     "end": 565.5333,
+     "frames": 309,
+     "bytes": 5395823,
+     "sha256": "f077bca13e509aaf95ed138746a4414eaea19157b834a25cdbb00d1429bb9d16",
+     "asset": "dir:chunk-44c409b3eca6c8d54557046b.mp4"
+    },
+    {
+     "key": "bbe7559d44e0cc490575bd20",
+     "start": 565.5333,
+     "end": 578.1333,
+     "frames": 378,
+     "bytes": 3743888,
+     "sha256": "ca84c541220984af4a49898d6c6fadf230930454759a869efa9152c865e1beab",
+     "asset": "dir:chunk-bbe7559d44e0cc490575bd20.mp4"
+    },
+    {
+     "key": "b1a240110fc67a299aaa738d",
+     "start": 578.1333,
+     "end": 588.8667,
+     "frames": 322,
+     "bytes": 810817,
+     "sha256": "27defbc75dfd94634d56e4a768ff59ba33d7664de1171eee0446f57776856b38",
+     "asset": "dir:chunk-b1a240110fc67a299aaa738d.mp4"
+    }
+   ],
+   "validated": "2026-12-03T04:28:40Z"
+  }
+ },
+ "inputs": {
+  "narration": {
+   "file": "narration.flac",
+   "sha256": "6ebb41ab3c8588ec3707b451852697123917613427efd4670efb1512398281ee",
+   "bytes": 43718475,
+   "wav_sha256": "d148c3617554572bb410c761ba61271ac63d7b05b84adc0ace604fcc8a91a069",
+   "duration": 1394.59,
+   "asset": "dir:narration-d148c3617554.flac",
+   "timing_files": {
+    "narration_timing.json": "630b7fde4b3cedb071ee350b13e74cf07081ef58d40ff48e1e3d6000e01416f7",
+    "words.json": "100b60b9db71352f6091e90cad2aab1ac9c66ec5e95c0d7a7b1119198661baa0",
+    "caption_phrases.json": "19e2a09f70abc884eb2cd440467e87b75d86e620b3f471cc53e1c9a09ff7379b"
+   }
+  }
+ }
+}
