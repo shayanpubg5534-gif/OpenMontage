@@ -41,16 +41,16 @@ def place_label(lid, key, h, text, sub="", col=None):
             + (f"<small>{sub}</small>" if sub else "") + "</div>")
 
 
-def ledger(lid, x, y, title, rows):
+def ledger(lid, x, y, title, rows, w=590):
     """rows: (row id, label, sublabel, value, colour, extra style)"""
     r = "".join(f'<div class="lr" id="{row[0]}" style="opacity:0;display:none;{row[5]}"><span>{row[1]}{f"<i>{row[2]}</i>" if row[2] else ""}</span>'
                 f'<b style="color:{row[4]}">{row[3]}</b>{row[6] if len(row) > 6 else ""}</div>' for row in rows)
-    return f'<div class="ledger" id="{lid}" style="left:{x}px;top:{y}px;opacity:0"><div class="lh">{title}</div>{r}</div>'
+    return f'<div class="ledger" id="{lid}" style="left:{x}px;top:{y}px;width:{w}px;opacity:0"><div class="lh">{title}</div>{r}</div>'
 
 
 def SIDE(sid, text, col, bg="rgba(12,16,28,.86)"):
     """A note pinned beside a ledger row (outside the card, so the row itself stays uncluttered)."""
-    return (f'<div id="{sid}" style="position:absolute;left:618px;top:50%;transform:translateY(-50%);opacity:0;padding:8px 18px;border-radius:10px;'
+    return (f'<div id="{sid}" style="position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);opacity:0;padding:8px 18px;border-radius:10px;'
             f'background:{bg};color:{col};font:700 30px Inter;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45)">{text}</div>')
 
 
@@ -107,8 +107,8 @@ def build():
              f'<path id="f-origin" d="{path_d(loop)}" pathLength="1" fill="none" stroke="{BRASS}" stroke-width="16" stroke-linecap="round" filter="url(#fb)" stroke-dasharray="1 1" stroke-dashoffset="1" opacity=".9"/>'
              f'<path id="f-td" d="{path_d(r_td)}" pathLength="1" fill="none" stroke="{EARNED}" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>'
              f'</svg>')
-    labels = (place_label("lb-chip", "chip", 9, "Chip maker") + place_label("lb-cloud", "cloud", 8, "Cloud company")
-              + place_label("lb-dev", "dev", 17, "AI developer") + place_label("lb-town", "town", 6, "Paying customers", "businesses and people", EARNED).replace("opacity:0;", "opacity:0;transform:translate(-96%,-100%);"))
+    labels = (place_label("lb-chip", "chip", 4, "Chip maker").replace("opacity:0;", "opacity:0;transform:translate(-20%,-100%);") + place_label("lb-cloud", "cloud", 8, "Cloud company")
+              + place_label("lb-dev", "dev", 15, "AI developer") + place_label("lb-town", "town", 6, "Paying customers", "businesses and people", EARNED).replace("opacity:0;", "opacity:0;transform:translate(-96%,-100%);"))
     glows = (glow_at("g-dev", [P(ST["dev"], h) for h in (4, 8, 12)], "#ffe6b0", 70)
              + glow_at("g-cloud", [P([ST["cloud"][0] + dx, 0, ST["cloud"][2]], 3) for dx in (-8, 0, 8)], "#bfe8ff", 80)
              + glow_at("g-chip", [P([ST["chip"][0] + dx, 0, ST["chip"][2] + 4], 2) for dx in (-6, 0, 6)], "#ffe2a0", 80))
@@ -123,8 +123,9 @@ def build():
     chip_books = ledger("ld-chip", 56, 120, "CHIP MAKER’S BOOKS", [
         ("lr-stake", "Stake in AI developer", "asset · an investment, not a sale", "+$1B", "#8a5a10", "background:#fbe9c0", SIDE("tw1", "1 · its investment", "#ffd2b8")),
         ("lr-rev0", "Revenue from the deal", "", "—", "#9a9080", ""),
-        ("lr-chiprev", "Revenue: chips sold", "", "earned", EARNED, "", SIDE("origin-tag", "part began as its own investment", "#14213d", BRASS)),
-        ("lr-orders", "Orders it expected", "not yet booked", "expected", "#8a5a10", "border:3px dashed #c4963e;margin:6px 10px;border-radius:8px;background:transparent", SIDE("tw2", "2 · the orders it expected", "#ffd2b8"))])
+        ("lr-chiprev", "Revenue: chips sold", "", "earned", EARNED, ""),
+        ("lr-origin", "↳ partly funded by its own $1B", "", "", BRASS, "background:#f6dfa6;font-size:24px;font-weight:700;padding:8px 22px"),
+        ("lr-orders", "Orders it expected", "not yet booked", "expected", "#8a5a10", "border:3px dashed #c4963e;margin:6px 10px;border-radius:8px;background:transparent", SIDE("tw2", "2 · the orders it expected", "#ffd2b8"))], w=520)
     cloud_books = ledger("ld-cloud", 1224, 120, "CLOUD COMPANY’S BOOKS", [
         ("lr-cloudrev", "Revenue: computing provided", "", "earned", EARNED, "")])
     key = (f'<div id="cmp" style="position:absolute;right:56px;top:120px;display:flex;flex-direction:column;align-items:flex-end;gap:18px;opacity:0">'
@@ -142,6 +143,8 @@ def build():
         ap(fade_in(f"#{k}", t0 + .4 + i * .35, .5))
     ap(f"tl.to('#f-pre', {{ opacity: .75, duration: .8 }}, {T['finance']:.3f}); tl.to('#f-pre', {{ opacity: 0, duration: .6 }}, {T['imagine'] - .1:.3f});")
     ap(fade_in("#q11-tag", T["imagine"]))
+    ap(fade_out("#lb-town", T["imagine"] + .2))
+    ap(fade_in("#lb-town", T["analysts"] + .4))
     # c05_13 · the $1B leaves the chip maker for the developer; shares come back; booked as an asset, revenue "—"
     ap(f"tl.to('#tk-1b', {{ opacity: 1, duration: .35 }}, {T['invest']:.3f});")
     ap(f"along('#tk-1b', {json.dumps(r_cd)}, {T['invest']:.3f}, {T['shares'] - .2:.3f}, {{ ease: 'power1.inOut', scale: [1.15, .95] }});")
@@ -154,6 +157,7 @@ def build():
     ap(f"tl.set('#lr-stake', {{ display: 'flex' }}, {T['investment'] - .2:.3f}); tl.fromTo('#lr-stake', {{ opacity: 0, x: -20 }}, {{ opacity: 1, x: 0, duration: .5 }}, {T['investment'] - .2:.3f});")
     ap(f"tl.set('#lr-rev0', {{ display: 'flex' }}, {T['notasale']:.3f}); tl.fromTo('#lr-rev0', {{ opacity: 0, x: -20 }}, {{ opacity: 1, x: 0, duration: .5 }}, {T['notasale']:.3f});")
     ap(fade_out("#n-forshares", T["dev2"] - .3))
+    ap(f"tl.to('#lb-cloud', {{ opacity: .45, duration: .4 }}, {T['invest']:.3f}); tl.to('#lb-cloud', {{ opacity: 1, duration: .4 }}, {T['part']:.3f});")
     # c05_14 · the developer pays the cloud for computing: revenue on the cloud's books as computing is provided
     ap(f"tl.to('#tk-1b', {{ scale: .7, opacity: .55, duration: .5 }}, {T['part']:.3f});")
     ap(f"tl.to('#tk-pay1', {{ opacity: 1, duration: .3 }}, {T['part']:.3f});")
@@ -178,7 +182,7 @@ def build():
     # c05_15a · both sales are genuine (the green entries pulse); part of the money began as the chip maker's investment
     ap(f"tl.to(['#lr-cloudrev', '#lr-chiprev'], {{ backgroundColor: '#d6f3e0', duration: .4, yoyo: true, repeat: 1 }}, {T['genuine']:.3f});")
     ap(f"tl.to('#f-origin', {{ attr: {{ 'stroke-dashoffset': 0 }}, duration: {T['own'] - T['money']:.3f}, ease: 'none' }}, {T['money']:.3f});")
-    ap(f"tl.fromTo('#origin-tag', {{ opacity: 0, x: -10 }}, {{ opacity: 1, x: 0, duration: .45 }}, {T['own']:.3f});")
+    ap(f"tl.set('#lr-origin', {{ display: 'flex' }}, {T['own']:.3f}); tl.fromTo('#lr-origin', {{ opacity: 0, x: -10 }}, {{ opacity: 1, x: 0, duration: .45 }}, {T['own']:.3f});")
     ap(f"tl.to('#f-origin', {{ opacity: .35, duration: .8 }}, {T['each2'] - .2:.3f});")
     # c05_16 · each company may benefit: the windows brighten across the three
     ap(f"tl.to(['#g-dev', '#g-cloud', '#g-chip'], {{ opacity: .8, duration: .9, stagger: .25 }}, {T['benefit'] - .3:.3f});")
@@ -203,9 +207,9 @@ def build():
     mv = lambda t, d, tr, ri, do, e="sine.inOut": (f"DL.move('{sid}', {t:.3f}, {d:.3f}, {{ truck: {tr}, rise: {ri}, dolly: {do}, focal: {FOCAL}, ease: '{e}' }});")
     ap(f"DL.set('{sid}', {t0:.3f}, {{ dolly: 0, focal: {FOCAL} }});")
     ap(mv(t0, T["imagine"] - t0, 0, 1, 3))
-    ap(mv(T["imagine"], T["shares"] - T["imagine"], -4, 4, 8))                    # toward the chip maker and the developer
+    ap(mv(T["imagine"], T["shares"] - T["imagine"], -1.5, 4, 7))                    # toward the chip maker and the developer
     ap(mv(T["dev2"] - .4, T["services"] - T["dev2"] + .4, 0, 7, 6))             # follow the payment to the cloud
-    ap(mv(T["provider"], T["manufacturer"] - T["provider"], -4, 6, 7))          # back to the chip maker
+    ap(mv(T["provider"], T["manufacturer"] - T["provider"], -1.5, 5, 6))          # back to the chip maker
     ap(mv(T["genuine"] - .3, 2.2, -1, 2, 3))                                      # pull back to see the whole loop
     ap(mv(T["analysts"], T["customers"] - T["analysts"] + .5, 4, 2, 3))          # take in the town
     ap(mv(T["struggles"] - .3, 1.8, 0, 3, 7))                                     # settle on the developer

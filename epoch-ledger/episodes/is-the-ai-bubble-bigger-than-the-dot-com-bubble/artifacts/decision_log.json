@@ -399,6 +399,36 @@
    "selected": "pending_user",
    "reason": "Manifest, validation and recovery are implemented with interchangeable stores (release / private git / folder); the real cross-session store needs the user's action.",
    "user_approved": false
+  },
+  {
+   "decision_id": "d-017",
+   "stage": "production",
+   "category": "render_storage",
+   "subject": "Private store adopted",
+   "decision": "Private repository openmontage-renders (branch claude/pensive-darwin-9kc9yq, folder ep1/) is the persistent store for chunks, narration and segment audio; verified private, round-trip push/clone, 400 SHA-256 checksums, and recovery of all 15 q01/q02/q11 chunks + narration into a fresh clone (byte-identical, planner reuses 5,011 frames).",
+   "approved_by": "user (repository created 2026-12-03)"
+  },
+  {
+   "decision_id": "d-018",
+   "stage": "production",
+   "category": "characters",
+   "subject": "Episode-specific character designs",
+   "decision": "Cast redesigned with new optional rig4 look parameters (face shape, eye shape, nose, brows, freckles, stubble, moustache, curls, cap, hi-vis); no artwork or looks copied from the previous episode. Shared rig/animation infrastructure only. pack2 changed from long hair to cropped to avoid resembling the previous episode's Maya. Cast sheet: production/castsheet.py."
+  },
+  {
+   "decision_id": "d-019",
+   "stage": "production",
+   "category": "creative",
+   "subject": "Opening restructured: one subject per narration beat",
+   "decision": "q01-q02 rebuilt (packing floor, ledger chart, dark floor, kitchen, trench, rack, industries, cutaway, split, return); the fibre strand links beats instead of standing in for them. q11 kept its explanatory approach; labels, hierarchy and environment fixed."
+  },
+  {
+   "decision_id": "d-020",
+   "stage": "production",
+   "category": "narration",
+   "subject": "Pronunciation: 'processors' (c01_07)",
+   "decision": "User approved the proposed correction. Pronunciation-only tts override on c01_07; caption text unchanged; only that line re-voiced (Kokoro bm_george 0.95); +0.155 s shift after it; total 1394.75 s. Other four items retained as user directed.",
+   "approved_by": "user 2026-12-03"
   }
  ]
 }

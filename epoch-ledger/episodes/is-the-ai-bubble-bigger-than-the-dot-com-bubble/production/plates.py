@@ -60,11 +60,14 @@ WORLD = {
     "trench": (W.TRENCH, "trench", W.TRENCH_LIGHT, []),
     "campus": (W.CAMPUS, "campus", W.CAMPUS_LIGHT, CAMPUS_GLOWS),
     "chain": (W.CHAIN, "chain", W.CHAIN_LIGHT, CHAIN_GLOWS),
+    "floor": (W.FLOOR, "floor", W.FLOOR_LIGHT, [(l, 30, "#fff0cc") for l in W.FLOOR_LAMPS]),
 }
 
 
 def page(shot: Shot) -> str:
     js, fn, light, glows = WORLD[shot.world]
+    if shot.world == "floor" and shot.opts.get("dark"):
+        light, glows = W.FLOOR_LIGHT_DARK, [(l, 30, "#fff0cc") for l in W.FLOOR_LAMPS if l[2] < -40]
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}}
 .full{{position:absolute;left:0;top:0;width:1920px;height:1080px}}</style><script src="scene3d.js"></script></head><body>
 {shot.sky}<svg id="set" class="full" viewBox="0 0 1920 1080"></svg>{shot.post}

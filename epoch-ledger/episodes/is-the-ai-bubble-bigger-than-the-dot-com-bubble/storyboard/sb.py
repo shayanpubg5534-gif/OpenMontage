@@ -39,22 +39,32 @@ def look(skin, hair, style, jacket, shirt, trousers, shoes, **x):
     d.update(x)
     return d
 
-SK_DALE = ("#e8b48c", "#c8946e", "#ffd2ae")
-SK_INES = ("#c98f63", "#a86f48", "#e8b088")
-VEST = "#d9c43a"                                     # safety-yellow work vest: the same trade colour in both eras
-CAST = {
-    "dale99": {"look": look(SK_DALE, "#6a4a2a", "short", VEST, "#5d7a9c", "#4a4038", "#3a2a1c", beard=1, hairHi="#8a6a44"),
-               "build": {"shW": 1.06, "waistW": 1.06, "torso": 1.0}, "hat": "#f2f0e8"},
-    "dale00": {"look": look(SK_DALE, "#6a4a2a", "short", "#6b5a3e", "#d8d2c4", "#4a4038", "#3a2a1c", beard=1, hairHi="#8a6a44"),
-               "build": {"shW": 1.06, "waistW": 1.06, "torso": 1.0}},                      # at home, 2000: work jacket off the job
-    "dale02": {"look": look(SK_DALE, "#6a4a2a", "short", None, "#7a8a6a", "#4a4038", "#3a2a1c", beard=1, hairHi="#8a6a44"),
-               "build": {"shW": 1.06, "waistW": 1.06, "torso": 1.0}},                      # at home, 2002
-    "dale26": {"look": look(SK_DALE, "#b9b3a8", "short", "#6b5a3e", "#d8d2c4", "#3d3a36", "#2a2018", beard=1, glasses=1, hairHi="#d8d2c8"),
-               "build": {"shW": 1.02, "waistW": 1.1, "torso": .98}},
-    "ines26": {"look": look(SK_INES, "#2a1a12", "bun", VEST, "#3a3f48", "#2e3440", "#2a2420", lashes=1, lips="#8a4a3e", hairHi="#5a3a28"),
-               "build": {"shW": .9, "waistW": .86, "hipW": 1.05, "torso": .96, "head": .97}, "hat": "#f2f0e8"},
-    "ines09": {"look": look(SK_INES, "#2a1a12", "long", None, TEAL, "#3a4a6a", "#c9c2b4", lashes=1, hairHi="#5a3a28"),
+SK_DALE = ("#eab48e", "#c98d68", "#ffd5b4")          # fair, sun-reddened
+SK_INES = ("#b97c55", "#97603d", "#d99c72")          # warm brown; she has her father's freckles
+DALE_FACE = dict(faceW=1.06, jaw=.97, eyes="hooded", browW=1.45, nose="broad", freckles=1, cheeks="#d0705a", moustache="horseshoe")
+INES_FACE = dict(faceW=.95, jaw=.8, eyes="almond", nose="button", freckles=1, lips="#7a3a30", lashes=1)
+HIVIS = "#e8732a"                                    # her hi-vis jacket (2026); his canvas work jacket (1999)
+CAST = {   # this episode's own designs (rig v4 skeleton; face, hair, clothes and silhouettes are new — see production/castsheet.py)
+    "dale99": {"look": look(SK_DALE, "#b08a48", "cropped", "#9a7440", "#9a3328", "#3d5470", "#4a3020", hairHi="#d8b46a", sleeves="rolled", **DALE_FACE),
+               "build": {"shW": 1.12, "waistW": 1.12, "torso": 1.0, "chestD": 1.08}, "cap": "#2f4a6a"},
+    "dale00": {"look": look(SK_DALE, "#b08a48", "cropped", None, "#9a3328", "#3d5470", "#4a3020", hairHi="#d8b46a", **DALE_FACE),
+               "build": {"shW": 1.12, "waistW": 1.12, "torso": 1.0, "chestD": 1.08}},                      # at home, 2000: flannel shirt
+    "dale02": {"look": look(SK_DALE, "#b08a48", "cropped", None, "#7a7a76", "#3d5470", "#4a3020", hairHi="#d8b46a", **DALE_FACE),
+               "build": {"shW": 1.12, "waistW": 1.12, "torso": 1.0, "chestD": 1.08}},                      # at home, 2002: grey sweatshirt
+    "dale26": {"look": look(SK_DALE, "#c8c2b6", "cropped", "#5a6a5a", "#d8d2c4", "#3d3a36", "#2a2018", hairHi="#e8e4dc", glasses=1,
+                            **dict(DALE_FACE, cheeks="#c8806a")),
+               "build": {"shW": 1.06, "waistW": 1.2, "torso": .97, "chestD": 1.08}},
+    "ines26": {"look": look(SK_INES, "#3a2016", "curls", HIVIS, "#2d3340", "#3a4250", "#2a2420", hairHi="#7a4428", glasses=1, **INES_FACE),
+               "build": {"shW": .92, "waistW": .84, "hipW": 1.0, "torso": 1.02, "head": .96}, "hat": "#2f6fb3", "hivis": 1},
+    "ines09": {"look": look(SK_INES, "#3a2016", "curls", None, TEAL, "#3a4a6a", "#c9c2b4", hairHi="#7a4428", **dict(INES_FACE, lashes=0)),
                "build": {"shW": .74, "waistW": .76, "torso": .66, "uarm": .66, "farm": .66, "thigh": .64, "shin": .64, "head": 1.12, "neck": .7}},
+    # the online store's packers, 1999: store polo (teal-blue), lanyard; one wiry and young, one tall with a long braid
+    "pack1": {"look": look(("#d9a47c", "#b8835c", "#f2c29c"), "#1e1a18", "buzz", None, "#2a6a8a", "#5a5248", "#2a2420", sleeves="rolled",
+                            faceW=.94, jaw=.84, eyes="round", eyeSize=1.08, nose="button", stubble=1),
+              "build": {"shW": .94, "waistW": .9, "torso": 1.0, "head": 1.02}},
+    "pack2": {"look": look(("#7a4a30", "#5e3622", "#9a6446"), "#141012", "cropped", None, "#2a6a8a", "#3a3e48", "#1a1a1c",
+                            faceW=1.0, jaw=.88, eyes="almond", nose="broad", lips="#5a2a22", lashes=1),
+              "build": {"shW": .92, "waistW": .86, "hipW": 1.04, "torso": 1.04, "thigh": 1.04, "shin": 1.04}},
 }
 
 # ── page ───────────────────────────────────────────────────────────────────────────────────────────────────────

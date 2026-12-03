@@ -289,8 +289,82 @@ function chain(sc, o) {
   for (let j = -3; j <= 3; j++) { const z = t[2] + j * 4.6; sc.box([t[0] - 1.6, 0, z - 1.8], [t[0] + 1.6, 2.8, z + 1.8], { color: '#a89a86' });
     sc.box([t[0] + 1.61, .3, z - 1.4], [t[0] + 1.66, 1.6, z + 1.4], { color: '#ffe2a0', emissive: 1.0 }, { shadow: false, bias: .05 }); }
   sc.box([t[0] + 15, 0, t[2] - 12], [t[0] + 22, 3, t[2] - 7], { color: '#b88a6a' });
+  // traffic: lorries and vans on the chain roads (lit cabs, headlights), cars in the town street
+  const vehicle = (x, z, ang, len, col) => { const ca = Math.cos(ang), sa = Math.sin(ang), hw = .7;
+    const P = (u, v) => [x + ca * u - sa * v, z + sa * u + ca * v];
+    const box = (u0, u1, h0, h1, m) => { const a = P(u0, -hw), b = P(u1, hw); sc.box([Math.min(a[0], b[0]), h0, Math.min(a[1], b[1])], [Math.max(a[0], b[0]), h1, Math.max(a[1], b[1])], m, { shadow: false }); };
+    box(-len / 2, len / 2 - 1, .3, 1.9, { color: col }); box(len / 2 - 1, len / 2, .3, 1.4, { color: '#2a2e38' });
+    const h = P(len / 2 + .05, 0); sc.box([h[0] - .25, .5, h[1] - .25], [h[0] + .25, .8, h[1] + .25], { color: '#fff6d0', emissive: 1.4 }, { shadow: false }); };
+  Object.entries(ROADS).forEach(([nm, pts], ri) => { for (let i = 0; i < pts.length - 1; i++) { if ((i + ri) % 2) continue;
+    const a = pts[i], b = pts[i + 1], f = .35 + .3 * R(); vehicle(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[1] - a[1], b[0] - a[0]), nm === 'cloud_chip' ? 4 : 2.6, ['#d8d4c8', '#c8a040', '#8a3a2a'][ri % 3]); } });
+  for (let j = -3; j <= 3; j += 2) vehicle(t[0] - 2.6, t[2] + j * 4.6 + 1, Math.PI / 2, 2, ['#a83a2a', '#2f5a8a', '#d8d4c8', '#3a3a3e'][(j + 3) / 2]);
+  // the cloud company's security fence and gate lights; a water tower and playing field by the town
+  for (let x = d[0] - 20; x < d[0] + 20; x += 1.2) sc.cyl([x, 0, d[2] + 16], .04, 0, 1.2, { color: '#8a8a8a' }, { seg: 4, shadow: false });
+  [-2, 2].forEach(dx => sc.box([d[0] + dx - .2, 2, d[2] + 16], [d[0] + dx + .2, 2.4, d[2] + 16.4], { color: '#bfe8ff', emissive: 1.4 }, { shadow: false }));
+  sc.cyl([t[0] + 20, 0, t[2] + 10], .25, 0, 7, { color: '#8a8a90' }, { seg: 6 }); sc.cyl([t[0] + 20, 7, t[2] + 10], 1.6, 7, 9.2, { color: '#a8b0b8', gloss: .3 }, { seg: 14 });
+  sc.quad([t[0] - 22, .02, t[2] + 2], [t[0] - 14, .02, t[2] + 2], [t[0] - 14, .02, t[2] - 8], [t[0] - 22, .02, t[2] - 8], { color: '#4a6a3a', outline: false }, { bias: .01 });
   return sc;
 }
 """
-CHAIN_LIGHT = ("const L = { sky: '#4a5a8a', ground: '#1e2a22', ambient: .78, sun: { dir: [-.45, .75, .5], intensity: .55, color: '#a8bce8' },"
+CHAIN_LIGHT = ("const L = { sky: '#4a5a8a', ground: '#1e2a22', ambient: .9, sun: { dir: [-.45, .75, .5], intensity: .55, color: '#a8bce8' },"
                " fog: { color: '#18223a', near: 90, far: 300, max: .5 }, shadowOpacity: .38, shadowColor: '#05060c' };")
+
+
+# ── w3 · a fictional online store's packing floor, 1999 (lit) / 2001 (dark) ─────────────────────────────────────────
+FLOOR_BOARD = ([-3.05, 7.75, -7.94], [3.05, 5.75, -7.94])     # share-price board face: top-left, bottom-right
+FLOOR_LAMPS = [[s * 4.5, 8.3, z] for z in range(6, -58, -8) for s in (-1, 1)]
+FLOOR = HELPERS + r"""
+function floor(sc, o) {
+  o = o || {}; const dark = !!o.dark, r = H.rnd(31);
+  const conc = { color: '#9a968c' }, wall = { color: '#8a8478' }, steel = { color: '#3a5f86' }, truss = { color: '#5a5e66' };
+  // concrete slab in strips (sorting), painted aisle lines, the walls and roof
+  H.zs(16, -62).forEach(([a, b]) => { sc.box([-14, -.2, b], [14, 0, a], conc, { shadow: false });
+    [-2.2, 2.2].forEach(x => sc.box([x - .08, 0, b], [x + .08, .005, a], { color: '#d8b23a' }, { shadow: false, bias: .02 })); });
+  sc.quad([-14, 0, -62], [14, 0, -62], [14, 10, -62], [-14, 10, -62], wall);
+  H.zs(16, -62).forEach(([a, b]) => { sc.quad([-14, 0, a], [-14, 0, b], [-14, 10, b], [-14, 10, a], wall, { allowBack: true });
+    sc.quad([14, 0, b], [14, 0, a], [14, 10, a], [14, 10, b], wall, { allowBack: true });
+    sc.quad([-14, 10, a], [14, 10, a], [14, 10, b], [-14, 10, b], { color: '#2e3038' }, { allowBack: true, shadow: false }); });
+  // wall panels ribs and a band of high windows (dark outside before dawn / at night)
+  for (let z = 14; z > -62; z -= 4) [-13.98, 13.98].forEach(x => sc.box([x - .04, 0, z - .1], [x + .04, 10, z + .1], { color: '#767064' }, { shadow: false, bias: .02 }));
+  for (let z = 12; z > -60; z -= 8) [-13.97, 13.97].forEach(x => sc.box([x - .02, 7.6, z - 3], [x + .02, 8.8, z], { color: dark ? '#1a2030' : '#c8d8e8', emissive: dark ? 0 : .4 }, { shadow: false, bias: .03 }));
+  // columns and roof trusses
+  for (let z = 10; z > -60; z -= 8) { [-6.5, 6.5].forEach(x => sc.box([x - .18, 0, z - .18], [x + .18, 10, z + .18], steel));
+    sc.box([-14, 9.2, z - .12], [14, 9.45, z + .12], truss, { shadow: false }); sc.box([-14, 8.5, z - .1], [14, 8.65, z + .1], truss, { shadow: false });
+    for (let x = -13; x < 13; x += 2) sc.box([x, 8.6, z - .06], [x + .1, 9.3, z + .06], truss, { shadow: false }); }
+  // shelving bays both sides, loaded with cartons (some gaps)
+  for (let z = 8; z > -50; z -= 8) for (const s of [-1, 1]) {
+    const x0 = s < 0 ? -13.2 : 8.4, x1 = s < 0 ? -8.4 : 13.2;
+    for (const y of [0, 2.2, 4.4]) sc.box([x0, y + 1.95, z - 6.6], [x1, y + 2.05, z - .4], { color: '#c0602a' }, { shadow: false });
+    [x0, x1].forEach(x => [z - .4, z - 6.6].forEach(zz => sc.box([x - .06, 0, zz - .06], [x + .06, 6.6, zz + .06], { color: '#2f5a8a' }, { shadow: false })));
+    for (const y of [0, 2.2, 4.4]) for (let k = 0; k < 4; k++) if (r() > (dark ? .45 : .12)) {
+      const w = .9 + r() * .3, h = .8 + r() * .6, zz = z - .8 - k * 1.5;
+      sc.box([x0 + .2 + r() * .3, y ? y - .15 : 0, zz - w], [x0 + 1.3 + r() * .3, (y ? y - .15 : 0) + h, zz], { color: r() < .5 ? '#b88e5a' : '#a8804e' }); }
+  }
+  // the conveyor line down the middle: frame, belt, rollers, legs; packing tables beside it
+  H.zs(12, -54).forEach(([a, b]) => { sc.box([-.75, .85, b], [.75, .95, a], { color: '#2a2c30' }, { shadow: false }); sc.box([-.8, .7, b], [-.7, 1.02, a], { color: '#8a9098' }); sc.box([.7, .7, b], [.8, 1.02, a], { color: '#8a9098' }); });
+  for (let z = 12; z > -54; z -= 3) [-.65, .65].forEach(x => sc.box([x - .05, 0, z - .05], [x + .05, .8, z + .05], { color: '#5a5e66' }, { shadow: false }));
+  for (let z = 6; z > -44; z -= 12) [-1, 1].forEach(s => { const x = s * 2.9;
+    sc.box([x - 1, .9, z - 1.8], [x + 1, 1.0, z], { color: '#c8b088' }); [[-.9, -.1], [.9, -1.7]].forEach(([dx, dz]) => sc.box([x + dx - .05, 0, z + dz - .05], [x + dx + .05, .9, z + dz + .05], { color: '#5a5e66' }, { shadow: false }));
+    sc.box([x - .7, 1.0, z - 1.4], [x - .1, 1.4, z - .9], { color: '#b88e5a' });
+    sc.cyl([x + .5, 1.0, z - .6], .14, 1.0, 1.08, { color: '#c8a060' }, { seg: 10, shadow: false }); });
+  // dock doors at the far end: two open, daylight / night beyond; a delivery van backed into one
+  [[-5, true], [0, false], [5, true]].forEach(([x, open]) => {
+    sc.quad([x - 2, 0, -61.9], [x + 2, 0, -61.9], [x + 2, 4.4, -61.9], [x - 2, 4.4, -61.9], open ? { color: dark ? '#2a3450' : '#f6e8c8', emissive: dark ? .3 : 1.2 } : { color: '#6a6e76' }, { bias: .05 });
+    if (!open) for (let y = .4; y < 4.4; y += .45) sc.box([x - 2, y, -61.88], [x + 2, y + .04, -61.86], { color: '#4a4e56' }, { shadow: false, bias: .06 }); });
+  sc.box([-6.6, .35, -61.5], [-3.4, 3.4, -55.2], { color: '#e8e4dc', gloss: .2 }); sc.box([-6.62, 1.7, -55.22], [-3.38, 2.3, -55.18], { color: '#2f7d5b' }, { shadow: false, bias: .05 });
+  [-56.4, -60.2].forEach(zz => [-6.5, -3.5].forEach(x => sc.wheel([x, .42, zz], .42, .3, 'x', { color: '#1c1c1e' })));
+  // pallets and a pallet jack in the aisle
+  sc.box([3.2, 0, -8], [4.4, .15, -6.8], { color: '#a8804e' }); sc.box([3.3, .15, -7.9], [4.3, 1.1, -6.9], { color: '#b88e5a' });
+  sc.box([-4.6, 0, -20], [-3.4, .12, -18.4], { color: '#c0602a' }); sc.box([-4.1, .12, -18.4], [-3.9, 1.2, -18.2], { color: '#2a2a2a' });
+  // the share-price board hung from the trusses over the line (its numbers are live, drawn over the plate)
+  sc.box([-3.2, 5.6, -8.25], [3.2, 7.9, -7.95], { color: '#141820' }); sc.box([-3.3, 5.5, -8.3], [3.3, 5.6, -7.9], { color: '#8a9098' }, { shadow: false });
+  [-2.6, 2.6].forEach(x => sc.box([x - .03, 7.9, -8.12], [x + .03, 9.2, -8.08], { color: '#5a5e66' }, { shadow: false }));
+  // overhead lamps (fixtures; lit ones glow)
+  for (let z = 6; z > -58; z -= 8) for (const s of [-1, 1]) { const x = s * 4.5, y = 8.3, on = !dark || z < -40; sc.box([x - 1.1, y, z - .3], [x + 1.1, y + .18, z + .3], { color: on ? '#fff3d0' : '#3a3c42', emissive: on ? 1.3 : 0 }, { shadow: false }); }
+  return sc;
+}
+"""
+FLOOR_LIGHT = ("const L = { sky: '#9a9a96', ground: '#4a4640', ambient: .7, points: " + str([{"pos": [x, 7.9, z], "color": "#fff0cc", "intensity": 1.5, "range": 13} for x, _, z in FLOOR_LAMPS])
+               .replace("'", '"') + ", fog: { color: '#3a3a40', near: 45, far: 120, max: .35 }, shadowOpacity: .28 };")
+FLOOR_LIGHT_DARK = ("const L = { sky: '#5a6070', ground: '#262628', ambient: .64, points: " + str([{"pos": [x, 7.9, z], "color": "#fff0cc", "intensity": 1.5, "range": 13} for x, _, z in FLOOR_LAMPS if z < -40] + [{"pos": [-5, 3, -60], "color": "#a8b8e0", "intensity": 1.2, "range": 16}])
+                    .replace("'", '"') + ", fog: { color: '#1a1c24', near: 30, far: 100, max: .5 }, shadowOpacity: .32 };")

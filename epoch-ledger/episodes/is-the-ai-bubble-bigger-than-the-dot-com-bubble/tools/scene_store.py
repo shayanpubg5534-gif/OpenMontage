@@ -158,13 +158,17 @@ class ReleaseStore:
         return True
 
 
+TRAILER = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+           "Claude-Session: https://claude.ai/code/session_01M6wjYrAn2gzx2o8v331nr1")
+
+
 class GitStore(DirStore):
     """A clone of a private repository: files are committed and pushed after each put."""
 
     def put(self, src: Path, name: str) -> str:
         super().put(src, name)
         subprocess.run(["git", "-C", str(self.root), "add", name], check=True)
-        subprocess.run(["git", "-C", str(self.root), "commit", "-q", "-m", f"render: {name}"], check=False)
+        subprocess.run(["git", "-C", str(self.root), "commit", "-q", "-m", f"render: {name}\n\n{TRAILER}"], check=False)
         subprocess.run(["git", "-C", str(self.root), "push", "-q"], check=True)
         return f"git:{name}"
 

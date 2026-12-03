@@ -1,5 +1,5 @@
 {
- "total": 1394.59,
+ "total": 1394.75,
  "segments": [
   {
    "id": "c01_01",
@@ -58,11 +58,11 @@
   {
    "id": "c01_07",
    "text": "Technology giants are constructing enormous data centres. Semiconductor companies are selling advanced processors. Investors are betting on a future where intelligent machines transform nearly every industry.",
-   "spoken": "Technology giants are constructing enormous data centres. Semiconductor companies are selling advanced processors. Investors are betting on a future where intelligent machines transform nearly every industry.",
-   "key": "6a3e0aedbf9f",
-   "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6a3e0aedbf9f.wav",
+   "spoken": "Technology giants are constructing enormous data centres. Semiconductor companies are selling advanced process-ors. Investors are betting on a future where intelligent machines transform nearly every industry.",
+   "key": "6b2b18eaa485",
+   "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6b2b18eaa485.wav",
    "start": 36.781,
-   "end": 51.897
+   "end": 52.053
   },
   {
    "id": "c01_08",
@@ -70,8 +70,8 @@
    "spoken": "But beneath this historic investment boom lies an uncomfortable question.",
    "key": "dbce85842a7b",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_dbce85842a7b.wav",
-   "start": 52.347,
-   "end": 57.287
+   "start": 52.503,
+   "end": 57.443
   },
   {
    "id": "c01_09",
@@ -79,8 +79,8 @@
    "spoken": "Is humanity building its next great economic revolution, or repeating one of its most expensive financial mistakes?",
    "key": "be82c3cc3721",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_be82c3cc3721.wav",
-   "start": 57.737,
-   "end": 65.857
+   "start": 57.893,
+   "end": 66.013
   },
   {
    "id": "c01_10",
@@ -88,8 +88,8 @@
    "spoken": "To understand the answer, we need to travel back to a time when the internet was still new.",
    "key": "2bcadd2a60bd",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_2bcadd2a60bd.wav",
-   "start": 66.307,
-   "end": 71.926
+   "start": 66.463,
+   "end": 72.082
   },
   {
    "id": "c02_01",
@@ -97,8 +97,8 @@
    "spoken": "During the early 1990s, the internet began to change from a specialized network into something ordinary people could use.",
    "key": "deb9d9db30a1",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_deb9d9db30a1.wav",
-   "start": 73.726,
-   "end": 82.81
+   "start": 73.882,
+   "end": 82.965
   },
   {
    "id": "c02_02",
@@ -106,8 +106,8 @@
    "spoken": "For the first time, a business could reach customers around the world without opening a single store, and information could travel almost instantly.",
    "key": "a8cc206a69d5",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_a8cc206a69d5.wav",
-   "start": 83.26,
-   "end": 92.848
+   "start": 83.415,
+   "end": 93.004
   },
   {
    "id": "c02_04",
@@ -115,8 +115,8 @@
    "spoken": "Entire industries suddenly appeared vulnerable to disruption.",
    "key": "58630575a694",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_58630575a694.wav",
-   "start": 93.298,
-   "end": 97.625
+   "start": 93.454,
+   "end": 97.78
   },
   {
    "id": "c02_05",
@@ -124,8 +124,8 @@
    "spoken": "Entrepreneurs recognized an enormous opportunity.",
    "key": "bd672d6df7b4",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_bd672d6df7b4.wav",
-   "start": 98.075,
-   "end": 101.986
+   "start": 98.23,
+   "end": 102.142
   },
   {
    "id": "c02_06",
@@ -133,8 +133,8 @@
    "spoken": "Online shopping, digital advertising, internet banking and electronic communication promised to change the way economies operated.",
    "key": "dd5d347e01db",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_dd5d347e01db.wav",
-   "start": 102.586,
-   "end": 111.979
+   "start": 102.742,
+   "end": 112.135
   },
   {
    "id": "c02_07",
@@ -142,8 +142,8 @@
    "spoken": "Investors wanted to be part of that future.",
    "key": "1ae156f493b9",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1ae156f493b9.wav",
-   "start": 112.429,
-   "end": 115.404
+   "start": 112.585,
+   "end": 115.559
   },
   {
    "id": "c02_08",
@@ -151,8 +151,8 @@
    "spoken": "Money began flowing into internet companies at a remarkable pace.",
    "key": "37aef4dc461d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_37aef4dc461d.wav",
-   "start": 115.854,
-   "end": 120.463
+   "start": 116.009,
+   "end": 120.619
   },
   {
    "id": "c02_09",
@@ -160,8 +160,8 @@
    "spoken": "But something unusual happened.",
    "key": "1a757c04b99d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1a757c04b99d.wav",
-   "start": 120.913,
-   "end": 123.075
+   "start": 121.069,
+   "end": 123.231
   },
   {
    "id": "c02_10",
@@ -169,8 +169,8 @@
    "spoken": "Instead of valuing businesses primarily on their profits, investors increasingly valued them on their potential.",
    "key": "4a552b2ed80b",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_4a552b2ed80b.wav",
-   "start": 123.675,
-   "end": 131.058
+   "start": 123.831,
+   "end": 131.214
   },
   {
    "id": "c02_11",
@@ -178,8 +178,8 @@
    "spoken": "Website visitors, user growth and market share became important indicators of success, even when companies were losing money.",
    "key": "a85c36cceacc",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_a85c36cceacc.wav",
-   "start": 131.508,
-   "end": 140.031
+   "start": 131.663,
+   "end": 140.186
   },
   {
    "id": "c02_12",
@@ -187,8 +187,8 @@
    "spoken": "Many businesses believed that profitability could come later.",
    "key": "5adae883d65e",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_5adae883d65e.wav",
-   "start": 140.481,
-   "end": 144.605
+   "start": 140.636,
+   "end": 144.761
   },
   {
    "id": "c02_13",
@@ -196,8 +196,8 @@
    "spoken": "The immediate priority was expansion.",
    "key": "7c84726d800d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_7c84726d800d.wav",
-   "start": 145.055,
-   "end": 147.824
+   "start": 145.211,
+   "end": 147.98
   },
   {
    "id": "c02_14",
@@ -205,8 +205,8 @@
    "spoken": "Imagine launching an online store that loses money on every order: each twenty-dollar sale costs twenty-five dollars to deliver.",
    "key": "e846fd536f20",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_e846fd536f20.wav",
-   "start": 148.424,
-   "end": 157.668
+   "start": 148.58,
+   "end": 157.824
   },
   {
    "id": "c02_15",
@@ -214,8 +214,8 @@
    "spoken": "Under normal circumstances, investors would question whether such a business could survive.",
    "key": "461b56ffbc9a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_461b56ffbc9a.wav",
-   "start": 158.118,
-   "end": 163.902
+   "start": 158.274,
+   "end": 164.058
   },
   {
    "id": "c02_16",
@@ -223,8 +223,8 @@
    "spoken": "But during the dot-com boom, rapid expansion could attract additional investment and push a company's valuation even higher.",
    "key": "6b01e01dd575",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6b01e01dd575.wav",
-   "start": 164.352,
-   "end": 172.753
+   "start": 164.508,
+   "end": 172.909
   },
   {
    "id": "c02_16a",
@@ -232,8 +232,8 @@
    "spoken": "More orders meant bigger losses, and yet a higher price for the company.",
    "key": "de30896bd450",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_de30896bd450.wav",
-   "start": 173.203,
-   "end": 177.725
+   "start": 173.359,
+   "end": 177.881
   },
   {
    "id": "c02_17",
@@ -241,8 +241,8 @@
    "spoken": "The expectation was that once the company became large enough, profits would eventually follow.",
    "key": "1de5a898e985",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1de5a898e985.wav",
-   "start": 178.175,
-   "end": 184.483
+   "start": 178.331,
+   "end": 184.639
   },
   {
    "id": "c02_18",
@@ -250,8 +250,8 @@
    "spoken": "Sometimes, that expectation was reasonable.",
    "key": "de88c59fdbc8",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_de88c59fdbc8.wav",
-   "start": 184.933,
-   "end": 187.986
+   "start": 185.089,
+   "end": 188.141
   },
   {
    "id": "c02_19",
@@ -259,8 +259,8 @@
    "spoken": "Sometimes, it was little more than speculation.",
    "key": "a6bb11d54094",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_a6bb11d54094.wav",
-   "start": 188.586,
-   "end": 191.662
+   "start": 188.741,
+   "end": 191.818
   },
   {
    "id": "c02_20",
@@ -268,8 +268,8 @@
    "spoken": "And as stock prices continued rising, distinguishing between the two became increasingly difficult.",
    "key": "bfb21c81b971",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_bfb21c81b971.wav",
-   "start": 192.112,
-   "end": 198.873
+   "start": 192.268,
+   "end": 199.029
   },
   {
    "id": "c03_01",
@@ -277,8 +277,8 @@
    "spoken": "By the beginning of 2000, enthusiasm for internet companies had reached fever pitch.",
    "key": "0bca995c3018",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_0bca995c3018.wav",
-   "start": 200.673,
-   "end": 206.805
+   "start": 200.829,
+   "end": 206.96
   },
   {
    "id": "c03_02",
@@ -286,8 +286,8 @@
    "spoken": "The Nasdaq Composite, heavily influenced by technology stocks, had climbed roughly eighty-six percent in 1999 alone.",
    "key": "8d88d931d352",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_8d88d931d352.wav",
-   "start": 207.255,
-   "end": 216.983
+   "start": 207.41,
+   "end": 217.139
   },
   {
    "id": "c03_03",
@@ -295,8 +295,8 @@
    "spoken": "But beneath the rising stock prices, many businesses were struggling.",
    "key": "83b77ad204ff",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_83b77ad204ff.wav",
-   "start": 217.433,
-   "end": 221.752
+   "start": 217.589,
+   "end": 221.907
   },
   {
    "id": "c03_04",
@@ -304,8 +304,8 @@
    "spoken": "They were spending heavily on advertising, employees and infrastructure without earning enough revenue to sustain themselves.",
    "key": "0b1852df478f",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_0b1852df478f.wav",
-   "start": 222.202,
-   "end": 230.266
+   "start": 222.357,
+   "end": 230.421
   },
   {
    "id": "c03_05",
@@ -313,8 +313,8 @@
    "spoken": "Their survival depended on investors continuing to provide capital.",
    "key": "c3a4a044e05d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_c3a4a044e05d.wav",
-   "start": 230.716,
-   "end": 235.537
+   "start": 230.871,
+   "end": 235.693
   },
   {
    "id": "c03_06",
@@ -322,8 +322,8 @@
    "spoken": "Then confidence began to disappear.",
    "key": "cc7028ef9b38",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_cc7028ef9b38.wav",
-   "start": 235.987,
-   "end": 238.669
+   "start": 236.143,
+   "end": 238.825
   },
   {
    "id": "c03_07",
@@ -331,8 +331,8 @@
    "spoken": "Investors began to worry about company valuations and profitability.",
    "key": "289c35dd5bb4",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_289c35dd5bb4.wav",
-   "start": 239.269,
-   "end": 244.448
+   "start": 239.425,
+   "end": 244.604
   },
   {
    "id": "c03_08",
@@ -340,8 +340,8 @@
    "spoken": "Stock prices started falling.",
    "key": "546b09f38a67",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_546b09f38a67.wav",
-   "start": 244.898,
-   "end": 247.108
+   "start": 245.054,
+   "end": 247.264
   },
   {
    "id": "c03_09",
@@ -349,8 +349,8 @@
    "spoken": "For businesses that depended on external financing, declining investor confidence became an existential threat.",
    "key": "f90fb009b17e",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f90fb009b17e.wav",
-   "start": 247.708,
-   "end": 255.449
+   "start": 247.864,
+   "end": 255.605
   },
   {
    "id": "c03_10",
@@ -358,8 +358,8 @@
    "spoken": "Without fresh capital, they could no longer finance their operations.",
    "key": "a0985050b441",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_a0985050b441.wav",
-   "start": 255.899,
-   "end": 260.372
+   "start": 256.055,
+   "end": 260.527
   },
   {
    "id": "c03_11",
@@ -367,8 +367,8 @@
    "spoken": "Companies began shutting down. Employees lost their jobs. Investors watched their savings evaporate.",
    "key": "15a445b8318a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_15a445b8318a.wav",
-   "start": 260.822,
-   "end": 267.662
+   "start": 260.977,
+   "end": 267.818
   },
   {
    "id": "c03_12",
@@ -376,8 +376,8 @@
    "spoken": "Between its peak in March 2000 and the subsequent market bottom in 2002, the Nasdaq lost roughly seventy-eight percent of its value.",
    "key": "6b0538d5e14b",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6b0538d5e14b.wav",
-   "start": 268.112,
-   "end": 278.293
+   "start": 268.268,
+   "end": 278.448
   },
   {
    "id": "c03_13",
@@ -385,8 +385,8 @@
    "spoken": "Imagine investing ten thousand dollars near the peak in a portfolio that tracked the index.",
    "key": "f5cb4a7df2ba",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f5cb4a7df2ba.wav",
-   "start": 278.743,
-   "end": 285.019
+   "start": 278.898,
+   "end": 285.174
   },
   {
    "id": "c03_14",
@@ -394,8 +394,8 @@
    "spoken": "Ignoring dividends and fees, that investment would have fallen to about two thousand two hundred dollars.",
    "key": "3c64df13c48b",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_3c64df13c48b.wav",
-   "start": 285.469,
-   "end": 291.994
+   "start": 285.624,
+   "end": 292.149
   },
   {
    "id": "c03_15",
@@ -403,8 +403,8 @@
    "spoken": "Yet something remarkable happened after the crash.",
    "key": "f0a7f81b581c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f0a7f81b581c.wav",
-   "start": 292.444,
-   "end": 295.52
+   "start": 292.599,
+   "end": 295.676
   },
   {
    "id": "c03_16",
@@ -412,8 +412,8 @@
    "spoken": "The internet continued growing.",
    "key": "310496e1c507",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_310496e1c507.wav",
-   "start": 295.97,
-   "end": 298.256
+   "start": 296.126,
+   "end": 298.412
   },
   {
    "id": "c03_16a",
@@ -421,8 +421,8 @@
    "spoken": "In 2000, about four in ten Americans used the internet. By 2002, as the Nasdaq reached its lowest point, nearly six in ten did.",
    "key": "901f0c2128c7",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_901f0c2128c7.wav",
-   "start": 298.856,
-   "end": 309.752
+   "start": 299.012,
+   "end": 309.908
   },
   {
    "id": "c03_17",
@@ -430,8 +430,8 @@
    "spoken": "Online shopping and digital advertising kept growing, and businesses built successful models around technologies that had once attracted excessive speculation.",
    "key": "fefa3b4627af",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_fefa3b4627af.wav",
-   "start": 310.202,
-   "end": 321.339
+   "start": 310.358,
+   "end": 321.494
   },
   {
    "id": "c03_18",
@@ -439,8 +439,8 @@
    "spoken": "The internet was not the illusion.",
    "key": "6c20ab93dfea",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6c20ab93dfea.wav",
-   "start": 321.789,
-   "end": 324.081
+   "start": 321.944,
+   "end": 324.236
   },
   {
    "id": "c03_19",
@@ -448,8 +448,8 @@
    "spoken": "The unrealistic financial expectations surrounding many internet companies were.",
    "key": "476f4fcf99aa",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_476f4fcf99aa.wav",
-   "start": 324.681,
-   "end": 330.325
+   "start": 324.836,
+   "end": 330.48
   },
   {
    "id": "c03_20",
@@ -457,8 +457,8 @@
    "spoken": "And that distinction is essential to understanding artificial intelligence today.",
    "key": "3f3353a7a243",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_3f3353a7a243.wav",
-   "start": 330.775,
-   "end": 336.43
+   "start": 330.93,
+   "end": 336.586
   },
   {
    "id": "c04_01",
@@ -466,8 +466,8 @@
    "spoken": "The modern AI boom accelerated sharply once generative AI systems became widely accessible.",
    "key": "0616f120f4b0",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_0616f120f4b0.wav",
-   "start": 338.23,
-   "end": 345.666
+   "start": 338.386,
+   "end": 345.821
   },
   {
    "id": "c04_02",
@@ -475,8 +475,8 @@
    "spoken": "Suddenly, ordinary people could ask a machine to write, code, draw or help with complex tasks, and businesses began exploring how it could cut costs and create new services.",
    "key": "01b2cf43ed35",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_01b2cf43ed35.wav",
-   "start": 346.116,
-   "end": 357.879
+   "start": 346.271,
+   "end": 358.034
   },
   {
    "id": "c04_05",
@@ -484,8 +484,8 @@
    "spoken": "But artificial intelligence requires more than software.",
    "key": "6fa43ba448b9",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6fa43ba448b9.wav",
-   "start": 358.329,
-   "end": 362.136
+   "start": 358.484,
+   "end": 362.291
   },
   {
    "id": "c04_06",
@@ -493,8 +493,8 @@
    "spoken": "Behind every advanced AI system lies a vast physical infrastructure.",
    "key": "846df548d205",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_846df548d205.wav",
-   "start": 362.586,
-   "end": 367.661
+   "start": 362.741,
+   "end": 367.817
   },
   {
    "id": "c04_07",
@@ -502,8 +502,8 @@
    "spoken": "Specialized processors perform enormous numbers of calculations.",
    "key": "d0c874c6103c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_d0c874c6103c.wav",
-   "start": 368.111,
-   "end": 372.81
+   "start": 368.267,
+   "end": 372.966
   },
   {
    "id": "c04_08",
@@ -511,8 +511,8 @@
    "spoken": "Servers operate inside sophisticated data centres.",
    "key": "d5729c246afb",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_d5729c246afb.wav",
-   "start": 373.26,
-   "end": 377.133
+   "start": 373.416,
+   "end": 377.289
   },
   {
    "id": "c04_09",
@@ -520,8 +520,8 @@
    "spoken": "Cooling systems prevent equipment from overheating.",
    "key": "35f3f9ef235f",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_35f3f9ef235f.wav",
-   "start": 377.733,
-   "end": 381.186
+   "start": 377.889,
+   "end": 381.341
   },
   {
    "id": "c04_10",
@@ -529,8 +529,8 @@
    "spoken": "Electricity networks supply the energy necessary to keep these facilities running.",
    "key": "3515b8575b65",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_3515b8575b65.wav",
-   "start": 381.786,
-   "end": 387.408
+   "start": 381.941,
+   "end": 387.564
   },
   {
    "id": "c04_11",
@@ -538,8 +538,8 @@
    "spoken": "Building this infrastructure requires substantial investment.",
    "key": "c7f9aba8292a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_c7f9aba8292a.wav",
-   "start": 387.858,
-   "end": 391.906
+   "start": 388.014,
+   "end": 392.062
   },
   {
    "id": "c04_12",
@@ -547,8 +547,8 @@
    "spoken": "In November twenty twenty-six, the European Central Bank highlighted estimates suggesting that cumulative capital expenditure by seven major American technology companies, Alphabet, Amazon, Broadcom, Meta, Microsoft, Nvidia and Oracle, could reach approximately five point five trillion dollars by twenty thirty.",
    "key": "010271f9d41d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_010271f9d41d.wav",
-   "start": 392.506,
-   "end": 414.621
+   "start": 392.662,
+   "end": 414.777
   },
   {
    "id": "c04_13",
@@ -556,8 +556,8 @@
    "spoken": "That is a forecast based on analysts' estimates, not money already spent. Estimates vary widely, and they include all of these companies' capital spending, not only spending on AI.",
    "key": "fabf4499d23f",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_fabf4499d23f.wav",
-   "start": 415.071,
-   "end": 427.571
+   "start": 415.227,
+   "end": 427.727
   },
   {
    "id": "c04_14",
@@ -565,8 +565,8 @@
    "spoken": "Even so, it shows the sheer scale of the expansion.",
    "key": "0ac112eef80c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_0ac112eef80c.wav",
-   "start": 428.021,
-   "end": 431.551
+   "start": 428.177,
+   "end": 431.706
   },
   {
    "id": "c04_15",
@@ -574,8 +574,8 @@
    "spoken": "Companies are spending today because they expect AI services to generate substantial economic value tomorrow.",
    "key": "fffcf388b60c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_fffcf388b60c.wav",
-   "start": 432.001,
-   "end": 439.991
+   "start": 432.156,
+   "end": 440.146
   },
   {
    "id": "c04_16",
@@ -583,8 +583,8 @@
    "spoken": "But spending money and earning profitable returns on that money are two very different things.",
    "key": "f8936c4624f7",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f8936c4624f7.wav",
-   "start": 440.441,
-   "end": 446.317
+   "start": 440.596,
+   "end": 446.472
   },
   {
    "id": "c05_01",
@@ -592,8 +592,8 @@
    "spoken": "To understand the financial risks, imagine a simplified artificial intelligence economy.",
    "key": "61627bc26593",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_61627bc26593.wav",
-   "start": 448.117,
-   "end": 454.49
+   "start": 448.272,
+   "end": 454.645
   },
   {
    "id": "c05_02",
@@ -601,8 +601,8 @@
    "spoken": "A semiconductor manufacturer produces advanced computing chips.",
    "key": "1afa6c508295",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1afa6c508295.wav",
-   "start": 454.94,
-   "end": 459.528
+   "start": 455.095,
+   "end": 459.683
   },
   {
    "id": "c05_03",
@@ -610,8 +610,8 @@
    "spoken": "A cloud computing company purchases those chips and installs them inside a data centre.",
    "key": "53df1a49e90c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_53df1a49e90c.wav",
-   "start": 459.978,
-   "end": 466.174
+   "start": 460.133,
+   "end": 466.33
   },
   {
    "id": "c05_04",
@@ -619,8 +619,8 @@
    "spoken": "An AI developer rents computing capacity from that cloud company to train and operate its models.",
    "key": "5756161c9d9a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_5756161c9d9a.wav",
-   "start": 466.624,
-   "end": 474.215
+   "start": 466.78,
+   "end": 474.37
   },
   {
    "id": "c05_05",
@@ -628,8 +628,8 @@
    "spoken": "Finally, businesses and individual customers pay to use the resulting AI services.",
    "key": "55d3c21c558d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_55d3c21c558d.wav",
-   "start": 474.665,
-   "end": 480.704
+   "start": 474.82,
+   "end": 480.86
   },
   {
    "id": "c05_06",
@@ -637,8 +637,8 @@
    "spoken": "Money moves through the system, supporting revenue at every stage.",
    "key": "ac4e986b6e2c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_ac4e986b6e2c.wav",
-   "start": 481.154,
-   "end": 485.547
+   "start": 481.31,
+   "end": 485.703
   },
   {
    "id": "c05_06a",
@@ -646,8 +646,8 @@
    "spoken": "In this simplified chain, only the final customers bring in new revenue from outside. Investors and lenders can also put money in, but that is funding, not sales.",
    "key": "560c5d5ba900",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_560c5d5ba900.wav",
-   "start": 485.997,
-   "end": 497.654
+   "start": 486.153,
+   "end": 497.81
   },
   {
    "id": "c05_07",
@@ -655,8 +655,8 @@
    "spoken": "When customer demand expands, the entire network can benefit.",
    "key": "6eec7ee304d8",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6eec7ee304d8.wav",
-   "start": 498.254,
-   "end": 502.706
+   "start": 498.41,
+   "end": 502.862
   },
   {
    "id": "c05_08",
@@ -664,8 +664,8 @@
    "spoken": "Chip manufacturers sell more processors.",
    "key": "aed8904b4db9",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_aed8904b4db9.wav",
-   "start": 503.156,
-   "end": 506.155
+   "start": 503.312,
+   "end": 506.31
   },
   {
    "id": "c05_09",
@@ -673,8 +673,8 @@
    "spoken": "Cloud companies rent more computing capacity.",
    "key": "0f582b90073d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_0f582b90073d.wav",
-   "start": 506.755,
-   "end": 510.19
+   "start": 506.91,
+   "end": 510.346
   },
   {
    "id": "c05_10",
@@ -682,8 +682,8 @@
    "spoken": "AI developers attract more customers.",
    "key": "e05f6e7e622b",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_e05f6e7e622b.wav",
-   "start": 510.79,
-   "end": 513.761
+   "start": 510.946,
+   "end": 513.917
   },
   {
    "id": "c05_11",
@@ -691,8 +691,8 @@
    "spoken": "And investors anticipate higher future profits.",
    "key": "4bf44a369e13",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_4bf44a369e13.wav",
-   "start": 514.361,
-   "end": 517.851
+   "start": 514.517,
+   "end": 518.006
   },
   {
    "id": "c05_12",
@@ -700,8 +700,8 @@
    "spoken": "But what happens when businesses within this ecosystem also finance one another?",
    "key": "d95823332c63",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_d95823332c63.wav",
-   "start": 518.451,
-   "end": 524.184
+   "start": 518.606,
+   "end": 524.339
   },
   {
    "id": "c05_13",
@@ -709,8 +709,8 @@
    "spoken": "Imagine a chip manufacturer investing one billion dollars in an AI developer, in exchange for shares. That is an investment, not a sale.",
    "key": "dfd3eb150dea",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_dfd3eb150dea.wav",
-   "start": 524.634,
-   "end": 534.771
+   "start": 524.789,
+   "end": 534.927
   },
   {
    "id": "c05_14",
@@ -718,8 +718,8 @@
    "spoken": "That developer uses part of its funding to purchase computing services.",
    "key": "24bf3888cdf3",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_24bf3888cdf3.wav",
-   "start": 535.221,
-   "end": 540.129
+   "start": 535.377,
+   "end": 540.285
   },
   {
    "id": "c05_15",
@@ -727,8 +727,8 @@
    "spoken": "The computing provider then purchases more chips from the original manufacturer.",
    "key": "2d4dd2194a2b",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_2d4dd2194a2b.wav",
-   "start": 540.579,
-   "end": 545.841
+   "start": 540.735,
+   "end": 545.996
   },
   {
    "id": "c05_15a",
@@ -736,8 +736,8 @@
    "spoken": "Each of these sales is genuine revenue. But part of the money paying for those chips began as the chip maker's own investment.",
    "key": "f91695cdfdf7",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f91695cdfdf7.wav",
-   "start": 546.291,
-   "end": 554.881
+   "start": 546.446,
+   "end": 555.036
   },
   {
    "id": "c05_16",
@@ -745,8 +745,8 @@
    "spoken": "Each company may benefit from the resulting activity.",
    "key": "44aa2710e854",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_44aa2710e854.wav",
-   "start": 555.331,
-   "end": 558.959
+   "start": 555.486,
+   "end": 559.115
   },
   {
    "id": "c05_17",
@@ -754,8 +754,8 @@
    "spoken": "But analysts must ask how much demand is ultimately supported by paying customers, rather than continued financing from within the industry itself.",
    "key": "7ebec8a11fd3",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_7ebec8a11fd3.wav",
-   "start": 559.409,
-   "end": 569.97
+   "start": 559.565,
+   "end": 570.126
   },
   {
    "id": "c05_17e",
@@ -763,8 +763,8 @@
    "spoken": "And if the developer struggles, the chip maker can lose twice: on its investment, and on the orders it expected.",
    "key": "4b9a61158a60",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_4b9a61158a60.wav",
-   "start": 570.42,
-   "end": 577.648
+   "start": 570.576,
+   "end": 577.804
   },
   {
    "id": "c05_17a",
@@ -772,8 +772,8 @@
    "spoken": "In the real AI industry, the European Central Bank notes that the chip maker Nvidia has taken stakes in AI companies including CoreWeave, OpenAI and Anthropic.",
    "key": "6890d4e2a81d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6890d4e2a81d.wav",
-   "start": 578.248,
-   "end": 591.142
+   "start": 578.404,
+   "end": 591.298
   },
   {
    "id": "c05_17b",
@@ -781,8 +781,8 @@
    "spoken": "And in October twenty twenty-six, the International Monetary Fund counted fourteen publicly disclosed deals of this kind since twenty twenty-three: about three hundred billion dollars of investment in shares and six hundred and fifty billion dollars of borrowing, in exchange for one point four trillion dollars of promised future purchases of computing services and chips.",
    "key": "d4a644a58e38",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_d4a644a58e38.wav",
-   "start": 591.592,
-   "end": 615.594
+   "start": 591.748,
+   "end": 615.749
   },
   {
    "id": "c05_17d",
@@ -790,8 +790,8 @@
    "spoken": "Those promises are not revenue yet. Revenue is earned only as the chips are delivered and the computing is provided, and cash arrives only when the buyers pay.",
    "key": "f87f567a0dc7",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f87f567a0dc7.wav",
-   "start": 616.044,
-   "end": 626.934
+   "start": 616.199,
+   "end": 627.09
   },
   {
    "id": "c05_18",
@@ -799,8 +799,8 @@
    "spoken": "Such arrangements do not automatically indicate fraud or financial manipulation.",
    "key": "696c42ea8d90",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_696c42ea8d90.wav",
-   "start": 627.534,
-   "end": 633.304
+   "start": 627.69,
+   "end": 633.46
   },
   {
    "id": "c05_19",
@@ -808,8 +808,8 @@
    "spoken": "Strategic partnerships can help businesses develop useful technologies.",
    "key": "456c4e4234ec",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_456c4e4234ec.wav",
-   "start": 633.754,
-   "end": 638.708
+   "start": 633.91,
+   "end": 638.863
   },
   {
    "id": "c05_20",
@@ -817,8 +817,8 @@
    "spoken": "But a supplier financing its own customers has gone badly wrong before.",
    "key": "3d22fba22d0a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_3d22fba22d0a.wav",
-   "start": 639.158,
-   "end": 644.377
+   "start": 639.313,
+   "end": 644.533
   },
   {
    "id": "c05_20a",
@@ -826,8 +826,8 @@
    "spoken": "During the internet boom, the equipment maker Lucent financed its own customers, including start-ups, sometimes as a condition of winning their business. By September 2000, it had committed eight point one billion dollars in loans and guarantees of their debts.",
    "key": "9dd052ff302c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_9dd052ff302c.wav",
-   "start": 644.827,
-   "end": 662.475
+   "start": 644.983,
+   "end": 662.63
   },
   {
    "id": "c05_20b",
@@ -835,8 +835,8 @@
    "spoken": "When the telecom market collapsed, customers such as Winstar went bankrupt, and Lucent took about two point six billion dollars of charges on that financing.",
    "key": "f8434b68df0c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f8434b68df0c.wav",
-   "start": 662.925,
-   "end": 673.581
+   "start": 663.08,
+   "end": 673.736
   },
   {
    "id": "c05_21",
@@ -844,8 +844,8 @@
    "spoken": "In the end, the entire investment chain must generate enough external economic value to support the money being invested.",
    "key": "2522b7735c8a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_2522b7735c8a.wav",
-   "start": 674.181,
-   "end": 682.601
+   "start": 674.336,
+   "end": 682.757
   },
   {
    "id": "c05_22",
@@ -853,8 +853,8 @@
    "spoken": "Otherwise, the system becomes increasingly dependent on expectations about the future.",
    "key": "cfd1cfa981c0",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_cfd1cfa981c0.wav",
-   "start": 683.051,
-   "end": 689.063
+   "start": 683.207,
+   "end": 689.218
   },
   {
    "id": "c05_23",
@@ -862,8 +862,8 @@
    "spoken": "And expectations can change frighteningly quickly.",
    "key": "7e123ea211fc",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_7e123ea211fc.wav",
-   "start": 689.513,
-   "end": 693.067
+   "start": 689.668,
+   "end": 693.222
   },
   {
    "id": "c06_01",
@@ -871,8 +871,8 @@
    "spoken": "Another important development is the way AI infrastructure is being financed.",
    "key": "ab12fdb3b63d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_ab12fdb3b63d.wav",
-   "start": 694.867,
-   "end": 700.512
+   "start": 695.022,
+   "end": 700.668
   },
   {
    "id": "c06_02",
@@ -880,8 +880,8 @@
    "spoken": "Imagine a technology company that generates ten billion dollars in operating cash flow.",
    "key": "86591d475a4c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_86591d475a4c.wav",
-   "start": 700.962,
-   "end": 707.26
+   "start": 701.118,
+   "end": 707.416
   },
   {
    "id": "c06_03",
@@ -889,8 +889,8 @@
    "spoken": "After spending six billion dollars on buildings, equipment and other capital investments, it has four billion dollars left over: a simplified measure of free cash flow.",
    "key": "516c1d138e17",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_516c1d138e17.wav",
-   "start": 707.71,
-   "end": 719.094
+   "start": 707.866,
+   "end": 719.25
   },
   {
    "id": "c06_04",
@@ -898,8 +898,8 @@
    "spoken": "Now imagine its investment requirements rise to fourteen billion dollars while operating cash flow remains unchanged.",
    "key": "7bc6428656c3",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_7bc6428656c3.wav",
-   "start": 719.544,
-   "end": 727.971
+   "start": 719.7,
+   "end": 728.126
   },
   {
    "id": "c06_05",
@@ -907,8 +907,8 @@
    "spoken": "Its free cash flow becomes negative.",
    "key": "b53e39dc1b15",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_b53e39dc1b15.wav",
-   "start": 728.421,
-   "end": 731.105
+   "start": 728.576,
+   "end": 731.261
   },
   {
    "id": "c06_06",
@@ -916,8 +916,8 @@
    "spoken": "The company must use existing cash reserves, sell assets, raise equity or borrow money to cover the difference.",
    "key": "d00464383d22",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_d00464383d22.wav",
-   "start": 731.705,
-   "end": 739.404
+   "start": 731.861,
+   "end": 739.56
   },
   {
    "id": "c06_06a",
@@ -925,8 +925,8 @@
    "spoken": "By twenty twenty-six, this was no longer hypothetical. The European Central Bank reported that free cash flow had turned negative for most large American cloud companies.",
    "key": "cb9f7382f904",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_cb9f7382f904.wav",
-   "start": 739.854,
-   "end": 751.66
+   "start": 740.01,
+   "end": 751.815
   },
   {
    "id": "c06_07",
@@ -934,8 +934,8 @@
    "spoken": "And they are borrowing. According to the I.M.F., their share of global investment-grade bond issuance, the market for the most creditworthy companies, rose from less than one percent in twenty twenty-four to ten percent.",
    "key": "e4eaa94d74f1",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_e4eaa94d74f1.wav",
-   "start": 752.11,
-   "end": 766.646
+   "start": 752.265,
+   "end": 766.802
   },
   {
    "id": "c06_08",
@@ -943,8 +943,8 @@
    "spoken": "This matters because debt creates obligations that do not disappear simply because customer demand weakens.",
    "key": "5c9326fc254d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_5c9326fc254d.wav",
-   "start": 767.096,
-   "end": 775.062
+   "start": 767.252,
+   "end": 775.218
   },
   {
    "id": "c06_09",
@@ -952,8 +952,8 @@
    "spoken": "Lenders still expect repayment.",
    "key": "8a9825e7a847",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_8a9825e7a847.wav",
-   "start": 775.512,
-   "end": 777.828
+   "start": 775.668,
+   "end": 777.984
   },
   {
    "id": "c06_10",
@@ -961,8 +961,8 @@
    "spoken": "Interest payments must still be made.",
    "key": "3b60d0bc19ab",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_3b60d0bc19ab.wav",
-   "start": 778.428,
-   "end": 780.889
+   "start": 778.584,
+   "end": 781.045
   },
   {
    "id": "c06_10a",
@@ -970,8 +970,8 @@
    "spoken": "Shares work differently. If a company disappoints, its share price falls and its shareholders lose, but ordinary shareholders cannot demand their money back.",
    "key": "2b16478f2132",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_2b16478f2132.wav",
-   "start": 781.489,
-   "end": 791.787
+   "start": 781.645,
+   "end": 791.942
   },
   {
    "id": "c06_10b",
@@ -979,8 +979,8 @@
    "spoken": "Those shareholders include pension funds and ordinary households, who tend to spend less when their savings fall, so the losses still reach the wider economy.",
    "key": "cd7d6ecd1f41",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_cd7d6ecd1f41.wav",
-   "start": 792.237,
-   "end": 802.794
+   "start": 792.392,
+   "end": 802.95
   },
   {
    "id": "c06_10c",
@@ -988,8 +988,8 @@
    "spoken": "With debt, a borrower that cannot pay defaults, and the loss passes to its lenders, who may then cut back lending to everyone else. That is how losses spread.",
    "key": "d13a33c55066",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_d13a33c55066.wav",
-   "start": 803.244,
-   "end": 813.299
+   "start": 803.4,
+   "end": 813.454
   },
   {
    "id": "c06_11",
@@ -997,8 +997,8 @@
    "spoken": "And long-term financial commitments can remain in place even when technology becomes outdated.",
    "key": "9e41d399a4e2",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_9e41d399a4e2.wav",
-   "start": 813.899,
-   "end": 820.709
+   "start": 814.054,
+   "end": 820.865
   },
   {
    "id": "c06_12",
@@ -1006,8 +1006,8 @@
    "spoken": "Consider a data centre financed with a long-term loan.",
    "key": "765856bfa855",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_765856bfa855.wav",
-   "start": 821.159,
-   "end": 825.202
+   "start": 821.315,
+   "end": 825.357
   },
   {
    "id": "c06_13",
@@ -1015,8 +1015,8 @@
    "spoken": "If newer processors make its equipment less competitive before the investment has earned back its original cost, the owner could face financial difficulties.",
    "key": "1aec515f4b71",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1aec515f4b71.wav",
-   "start": 825.652,
-   "end": 836.124
+   "start": 825.807,
+   "end": 836.28
   },
   {
    "id": "c06_14",
@@ -1024,8 +1024,8 @@
    "spoken": "The technology may have improved.",
    "key": "48236f6a0737",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_48236f6a0737.wav",
-   "start": 836.574,
-   "end": 838.893
+   "start": 836.73,
+   "end": 839.049
   },
   {
    "id": "c06_15",
@@ -1033,8 +1033,8 @@
    "spoken": "But the economics of the original investment may have deteriorated.",
    "key": "30686b0dc2d4",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_30686b0dc2d4.wav",
-   "start": 839.493,
-   "end": 844.279
+   "start": 839.649,
+   "end": 844.434
   },
   {
    "id": "c06_16",
@@ -1042,8 +1042,8 @@
    "spoken": "In the AI boom, a data centre's building and power connections can serve for decades.",
    "key": "6a26314ddeea",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6a26314ddeea.wav",
-   "start": 844.729,
-   "end": 850.8
+   "start": 844.884,
+   "end": 850.956
   },
   {
    "id": "c06_16a",
@@ -1051,8 +1051,8 @@
    "spoken": "The advanced chips inside are different. Market estimates cited by the European Central Bank put their economic life at only about one to three years, though older chips can still earn money on less demanding work.",
    "key": "f56da1dd8ba1",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f56da1dd8ba1.wav",
-   "start": 851.25,
-   "end": 866.218
+   "start": 851.406,
+   "end": 866.373
   },
   {
    "id": "c06_16b",
@@ -1060,8 +1060,8 @@
    "spoken": "In their accounts, most large cloud companies now spread the cost of their servers over six years, up from three in twenty twenty. That lowers the yearly expense and raises reported profit, which is reasonable if the equipment really lasts that long.",
    "key": "c395d396d6a9",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_c395d396d6a9.wav",
-   "start": 866.668,
-   "end": 883.781
+   "start": 866.823,
+   "end": 883.936
   },
   {
    "id": "c06_16c",
@@ -1069,8 +1069,8 @@
    "spoken": "But if the equipment becomes obsolete faster than expected, today's profits may prove overstated and write-downs may follow, while the debt that paid for it, which often outlasts the chips, still has to be repaid.",
    "key": "411bf5553bc9",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_411bf5553bc9.wav",
-   "start": 884.231,
-   "end": 898.382
+   "start": 884.386,
+   "end": 898.537
   },
   {
    "id": "c06_16d",
@@ -1078,8 +1078,8 @@
    "spoken": "This creates a fundamental tension between the rapid evolution of artificial intelligence and the financial commitments required to build its infrastructure.",
    "key": "bc85789e66e7",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_bc85789e66e7.wav",
-   "start": 898.832,
-   "end": 909.343
+   "start": 898.987,
+   "end": 909.499
   },
   {
    "id": "c07_01",
@@ -1087,8 +1087,8 @@
    "spoken": "The answer depends on how we measure the size of a bubble.",
    "key": "c69d5c521af9",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_c69d5c521af9.wav",
-   "start": 911.143,
-   "end": 915.106
+   "start": 911.299,
+   "end": 915.262
   },
   {
    "id": "c07_02",
@@ -1096,8 +1096,8 @@
    "spoken": "Are we measuring the amount of infrastructure being built?",
    "key": "645d49b02ef4",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_645d49b02ef4.wav",
-   "start": 915.556,
-   "end": 919.28
+   "start": 915.712,
+   "end": 919.435
   },
   {
    "id": "c07_03",
@@ -1105,8 +1105,8 @@
    "spoken": "The market value of technology companies?",
    "key": "14da298d14e5",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_14da298d14e5.wav",
-   "start": 919.73,
-   "end": 922.709
+   "start": 919.885,
+   "end": 922.864
   },
   {
    "id": "c07_04",
@@ -1114,8 +1114,8 @@
    "spoken": "The amount of debt supporting the expansion?",
    "key": "7d92eb6b9776",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_7d92eb6b9776.wav",
-   "start": 923.309,
-   "end": 925.993
+   "start": 923.464,
+   "end": 926.148
   },
   {
    "id": "c07_05",
@@ -1123,8 +1123,8 @@
    "spoken": "Or the difference between company valuations and their underlying economic value?",
    "key": "f48d53c386f0",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f48d53c386f0.wav",
-   "start": 926.443,
-   "end": 931.985
+   "start": 926.598,
+   "end": 932.141
   },
   {
    "id": "c07_06",
@@ -1132,8 +1132,8 @@
    "spoken": "These measurements can produce very different answers.",
    "key": "652954f38f84",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_652954f38f84.wav",
-   "start": 932.435,
-   "end": 935.686
+   "start": 932.591,
+   "end": 935.841
   },
   {
    "id": "c07_06a",
@@ -1141,8 +1141,8 @@
    "spoken": "Start with the infrastructure.",
    "key": "6aacdaea5bd7",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6aacdaea5bd7.wav",
-   "start": 936.136,
-   "end": 937.984
+   "start": 936.291,
+   "end": 938.139
   },
   {
    "id": "c07_07",
@@ -1150,8 +1150,8 @@
    "spoken": "Research cited by the European Central Bank in November twenty twenty-six estimated that AI investment needs could exceed three percent of American economic output each year from twenty twenty-five to twenty thirty-two.",
    "key": "474efefe6ae1",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_474efefe6ae1.wav",
-   "start": 938.434,
-   "end": 954.301
+   "start": 938.589,
+   "end": 954.457
   },
   {
    "id": "c07_08",
@@ -1159,8 +1159,8 @@
    "spoken": "For comparison, the internet boom between 1996 and 2003 took up about one point one percent.",
    "key": "2ff861c72a18",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_2ff861c72a18.wav",
-   "start": 954.751,
-   "end": 963.996
+   "start": 954.907,
+   "end": 964.152
   },
   {
    "id": "c07_09",
@@ -1168,8 +1168,8 @@
    "spoken": "The AI figure is a projection of a full build-out, so the comparison is not exact.",
    "key": "486f7818f19f",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_486f7818f19f.wav",
-   "start": 964.446,
-   "end": 970.444
+   "start": 964.602,
+   "end": 970.6
   },
   {
    "id": "c07_10",
@@ -1177,8 +1177,8 @@
    "spoken": "Nevertheless, they suggest that today's infrastructure expansion could be considerably larger relative to the economy.",
    "key": "216f6ec2940f",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_216f6ec2940f.wav",
-   "start": 970.894,
-   "end": 979.029
+   "start": 971.05,
+   "end": 979.185
   },
   {
    "id": "c07_11",
@@ -1186,8 +1186,8 @@
    "spoken": "But larger investment does not automatically mean a larger financial bubble.",
    "key": "c97403a39bbc",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_c97403a39bbc.wav",
-   "start": 979.479,
-   "end": 984.82
+   "start": 979.635,
+   "end": 984.975
   },
   {
    "id": "c07_11a",
@@ -1195,8 +1195,8 @@
    "spoken": "Market values tell a different story. The I.M.F. found that as the leading companies' earnings grew, measures of valuation pressure actually eased.",
    "key": "007743210705",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_007743210705.wav",
-   "start": 985.27,
-   "end": 995.353
+   "start": 985.425,
+   "end": 995.508
   },
   {
    "id": "c07_11b",
@@ -1204,8 +1204,8 @@
    "spoken": "Debt is where the picture changes. The dot-com boom was financed largely with shares, though telecom companies also borrowed. The European Central Bank believes this helped keep the recession that followed shallow. Even so, American unemployment rose from under four percent to over six.",
    "key": "798dcecec25f",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_798dcecec25f.wav",
-   "start": 995.953,
-   "end": 1014.907
+   "start": 996.108,
+   "end": 1015.063
   },
   {
    "id": "c07_11c",
@@ -1213,8 +1213,8 @@
    "spoken": "Today, the AI build-out is leaning more and more on borrowing. And the European Central Bank estimates that big tech firms also have more than four trillion dollars of future commitments that do not appear as liabilities under American accounting rules. Some are fixed payments, such as future leases and purchases. Others fall due only if certain conditions arise.",
    "key": "773aacbf3f0c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_773aacbf3f0c.wav",
-   "start": 1015.357,
-   "end": 1039.3
+   "start": 1015.513,
+   "end": 1039.456
   },
   {
    "id": "c07_11d",
@@ -1222,8 +1222,8 @@
    "spoken": "The last measure, the gap between price and real value, depends on profits not yet earned.",
    "key": "738e87ce75f2",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_738e87ce75f2.wav",
-   "start": 1039.9,
-   "end": 1045.856
+   "start": 1040.056,
+   "end": 1046.012
   },
   {
    "id": "c07_12",
@@ -1231,8 +1231,8 @@
    "spoken": "A railway connecting productive cities may require enormous investment and still generate substantial long-term returns.",
    "key": "183675a237ba",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_183675a237ba.wav",
-   "start": 1046.306,
-   "end": 1054.96
+   "start": 1046.462,
+   "end": 1055.116
   },
   {
    "id": "c07_13",
@@ -1240,8 +1240,8 @@
    "spoken": "An expensive railway connecting places with insufficient demand may become a financial disaster.",
    "key": "c1f6bfc42fc4",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_c1f6bfc42fc4.wav",
-   "start": 1055.41,
-   "end": 1062.347
+   "start": 1055.566,
+   "end": 1062.502
   },
   {
    "id": "c07_16",
@@ -1249,8 +1249,8 @@
    "spoken": "So, is the AI bubble bigger than the dot-com bubble?",
    "key": "269c72477595",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_269c72477595.wav",
-   "start": 1062.797,
-   "end": 1066.412
+   "start": 1062.952,
+   "end": 1066.568
   },
   {
    "id": "c07_17",
@@ -1258,8 +1258,8 @@
    "spoken": "As an investment boom, measured against the economy, it is probably bigger, if current plans go ahead.",
    "key": "9e755eaa0421",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_9e755eaa0421.wav",
-   "start": 1067.012,
-   "end": 1073.676
+   "start": 1067.168,
+   "end": 1073.832
   },
   {
    "id": "c07_18",
@@ -1267,8 +1267,8 @@
    "spoken": "As a bubble in share prices, the evidence is weaker, because today's leaders earn real profits.",
    "key": "5336534b0f77",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_5336534b0f77.wav",
-   "start": 1074.126,
-   "end": 1080.607
+   "start": 1074.282,
+   "end": 1080.763
   },
   {
    "id": "c07_19",
@@ -1276,8 +1276,8 @@
    "spoken": "As a risk to the financial system, it is different: it leans increasingly on borrowing, some of it hard to see, although the I.M.F. expects banks to remain broadly resilient.",
    "key": "6d59fea5710b",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_6d59fea5710b.wav",
-   "start": 1081.057,
-   "end": 1093.406
+   "start": 1081.213,
+   "end": 1093.562
   },
   {
    "id": "c07_20",
@@ -1285,8 +1285,8 @@
    "spoken": "And whether it is a bubble at all depends on the returns.",
    "key": "41b597c76bd8",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_41b597c76bd8.wav",
-   "start": 1093.856,
-   "end": 1097.457
+   "start": 1094.012,
+   "end": 1097.613
   },
   {
    "id": "c08_01",
@@ -1294,8 +1294,8 @@
    "spoken": "There are several important differences between the dot-com era and the current AI boom.",
    "key": "b03c38a8a0a7",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_b03c38a8a0a7.wav",
-   "start": 1099.257,
-   "end": 1105.048
+   "start": 1099.413,
+   "end": 1105.204
   },
   {
    "id": "c08_02",
@@ -1303,8 +1303,8 @@
    "spoken": "Many of the internet startups that attracted sky-high valuations during the late 1990s had weak business models and limited financial resources.",
    "key": "bdb7f567f448",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_bdb7f567f448.wav",
-   "start": 1105.498,
-   "end": 1116.98
+   "start": 1105.654,
+   "end": 1117.136
   },
   {
    "id": "c08_03",
@@ -1312,8 +1312,8 @@
    "spoken": "Today, several of the largest companies investing in artificial intelligence already operate highly profitable businesses.",
    "key": "2446568581fc",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_2446568581fc.wav",
-   "start": 1117.43,
-   "end": 1125.536
+   "start": 1117.586,
+   "end": 1125.692
   },
   {
    "id": "c08_04",
@@ -1321,8 +1321,8 @@
    "spoken": "They generate revenue from cloud computing, advertising, software, subscriptions and digital commerce.",
    "key": "2285a558aad2",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_2285a558aad2.wav",
-   "start": 1125.986,
-   "end": 1133.165
+   "start": 1126.142,
+   "end": 1133.321
   },
   {
    "id": "c08_05",
@@ -1330,8 +1330,8 @@
    "spoken": "This gives them resources that many speculative dot-com companies never possessed.",
    "key": "1153da97639e",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1153da97639e.wav",
-   "start": 1133.615,
-   "end": 1139.192
+   "start": 1133.771,
+   "end": 1139.347
   },
   {
    "id": "c08_06",
@@ -1339,8 +1339,8 @@
    "spoken": "Artificial intelligence also has practical applications today: businesses already use it for software development, customer support, research and administrative work, creating genuine economic benefits.",
    "key": "ea9a069f186b",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_ea9a069f186b.wav",
-   "start": 1139.642,
-   "end": 1153.401
+   "start": 1139.797,
+   "end": 1153.556
   },
   {
    "id": "c08_09",
@@ -1348,8 +1348,8 @@
    "spoken": "However, profitable companies can still make unprofitable investments.",
    "key": "c98576caa505",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_c98576caa505.wav",
-   "start": 1153.851,
-   "end": 1158.684
+   "start": 1154.006,
+   "end": 1158.84
   },
   {
    "id": "c08_10",
@@ -1357,8 +1357,8 @@
    "spoken": "And a useful technology does not guarantee attractive returns for every company involved in developing it.",
    "key": "441bdbf67383",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_441bdbf67383.wav",
-   "start": 1159.134,
-   "end": 1166.552
+   "start": 1159.29,
+   "end": 1166.708
   },
   {
    "id": "c08_11",
@@ -1366,8 +1366,8 @@
    "spoken": "During the internet boom, businesses constructed extensive fibre-optic networks to prepare for future internet traffic.",
    "key": "ec3aa8a8d45d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_ec3aa8a8d45d.wav",
-   "start": 1167.002,
-   "end": 1174.631
+   "start": 1167.158,
+   "end": 1174.787
   },
   {
    "id": "c08_12",
@@ -1375,8 +1375,8 @@
    "spoken": "Some infrastructure investments were financially unsuccessful because demand developed more slowly than expected.",
    "key": "92620c7d6cc6",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_92620c7d6cc6.wav",
-   "start": 1175.081,
-   "end": 1183.183
+   "start": 1175.237,
+   "end": 1183.338
   },
   {
    "id": "c08_13",
@@ -1384,8 +1384,8 @@
    "spoken": "Yet those networks eventually helped support the expansion of the digital economy.",
    "key": "714b157ef4b3",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_714b157ef4b3.wav",
-   "start": 1183.633,
-   "end": 1189.211
+   "start": 1183.788,
+   "end": 1189.366
   },
   {
    "id": "c08_14",
@@ -1393,8 +1393,8 @@
    "spoken": "It is entirely possible that artificial intelligence follows a similar pattern.",
    "key": "ff15aa066ced",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_ff15aa066ced.wav",
-   "start": 1189.661,
-   "end": 1195.207
+   "start": 1189.816,
+   "end": 1195.363
   },
   {
    "id": "c08_15",
@@ -1402,8 +1402,8 @@
    "spoken": "Society could benefit enormously from infrastructure that produces disappointing financial returns for some of its original investors.",
    "key": "1e1ebf7f0123",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1e1ebf7f0123.wav",
-   "start": 1195.657,
-   "end": 1205.185
+   "start": 1195.813,
+   "end": 1205.341
   },
   {
    "id": "c08_16",
@@ -1411,8 +1411,8 @@
    "spoken": "Technological success and investment success are not necessarily the same thing.",
    "key": "9a02b0fbd6f8",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_9a02b0fbd6f8.wav",
-   "start": 1205.635,
-   "end": 1211.425
+   "start": 1205.791,
+   "end": 1211.581
   },
   {
    "id": "c09_01",
@@ -1420,8 +1420,8 @@
    "spoken": "Imagine that AI adoption continues growing, but customers are unwilling to pay enough to justify the industry's enormous investments.",
    "key": "e69b46436e11",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_e69b46436e11.wav",
-   "start": 1213.225,
-   "end": 1223.295
+   "start": 1213.381,
+   "end": 1223.451
   },
   {
    "id": "c09_02",
@@ -1429,8 +1429,8 @@
    "spoken": "Cloud companies may reduce their expansion plans.",
    "key": "b4bbf5067f73",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_b4bbf5067f73.wav",
-   "start": 1223.745,
-   "end": 1227.489
+   "start": 1223.901,
+   "end": 1227.645
   },
   {
    "id": "c09_03",
@@ -1438,8 +1438,8 @@
    "spoken": "Semiconductor manufacturers may receive fewer orders.",
    "key": "1ae96365aafc",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1ae96365aafc.wav",
-   "start": 1227.939,
-   "end": 1231.938
+   "start": 1228.095,
+   "end": 1232.094
   },
   {
    "id": "c09_04",
@@ -1447,8 +1447,8 @@
    "spoken": "Data centre developers may struggle to attract tenants.",
    "key": "f2b98557471a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_f2b98557471a.wav",
-   "start": 1232.538,
-   "end": 1236.321
+   "start": 1232.694,
+   "end": 1236.477
   },
   {
    "id": "c09_05",
@@ -1456,8 +1456,8 @@
    "spoken": "Businesses with substantial financial obligations could face mounting pressure.",
    "key": "883081f535a6",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_883081f535a6.wav",
-   "start": 1236.771,
-   "end": 1242.246
+   "start": 1236.927,
+   "end": 1242.402
   },
   {
    "id": "c09_06",
@@ -1465,8 +1465,8 @@
    "spoken": "Investors would begin revising their expectations.",
    "key": "49106c9a9a74",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_49106c9a9a74.wav",
-   "start": 1242.696,
-   "end": 1246.599
+   "start": 1242.852,
+   "end": 1246.755
   },
   {
    "id": "c09_07",
@@ -1474,8 +1474,8 @@
    "spoken": "And because financial markets anticipate future earnings, company valuations could fall before the full economic consequences become visible.",
    "key": "648dc83fb09d",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_648dc83fb09d.wav",
-   "start": 1247.199,
-   "end": 1257.244
+   "start": 1247.355,
+   "end": 1257.4
   },
   {
    "id": "c09_08",
@@ -1483,8 +1483,8 @@
    "spoken": "The effects might extend beyond technology companies.",
    "key": "33db4ce71d47",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_33db4ce71d47.wav",
-   "start": 1257.694,
-   "end": 1261.284
+   "start": 1257.85,
+   "end": 1261.44
   },
   {
    "id": "c09_09",
@@ -1492,8 +1492,8 @@
    "spoken": "Retirement funds, investment portfolios and financial institutions hold exposure to technology-related assets.",
    "key": "1f54cc532560",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1f54cc532560.wav",
-   "start": 1261.734,
-   "end": 1270.318
+   "start": 1261.89,
+   "end": 1270.474
   },
   {
    "id": "c09_10",
@@ -1501,8 +1501,8 @@
    "spoken": "Construction companies, electricity providers and equipment manufacturers may also depend on continued infrastructure expansion.",
    "key": "8989b7aa3c9e",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_8989b7aa3c9e.wav",
-   "start": 1270.768,
-   "end": 1279.879
+   "start": 1270.924,
+   "end": 1280.035
   },
   {
    "id": "c09_11",
@@ -1510,8 +1510,8 @@
    "spoken": "But a collapse is not inevitable.",
    "key": "707d1257ac9c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_707d1257ac9c.wav",
-   "start": 1280.329,
-   "end": 1282.696
+   "start": 1280.485,
+   "end": 1282.852
   },
   {
    "id": "c09_12",
@@ -1519,8 +1519,8 @@
    "spoken": "Demand could grow sufficiently to justify the investments.",
    "key": "3c02642bb894",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_3c02642bb894.wav",
-   "start": 1283.296,
-   "end": 1287.554
+   "start": 1283.452,
+   "end": 1287.709
   },
   {
    "id": "c09_13",
@@ -1528,8 +1528,8 @@
    "spoken": "Technological improvements could reduce operating costs.",
    "key": "4e48280c882e",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_4e48280c882e.wav",
-   "start": 1288.004,
-   "end": 1291.974
+   "start": 1288.159,
+   "end": 1292.13
   },
   {
    "id": "c09_14",
@@ -1537,8 +1537,8 @@
    "spoken": "New applications could create revenue streams that are difficult to anticipate today.",
    "key": "039acbcc649a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_039acbcc649a.wav",
-   "start": 1292.574,
-   "end": 1298.427
+   "start": 1292.73,
+   "end": 1298.583
   },
   {
    "id": "c09_15",
@@ -1546,8 +1546,8 @@
    "spoken": "The investment boom could also experience a gradual adjustment rather than a dramatic crash.",
    "key": "b8a7249ad2c5",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_b8a7249ad2c5.wav",
-   "start": 1298.877,
-   "end": 1305.277
+   "start": 1299.033,
+   "end": 1305.432
   },
   {
    "id": "c09_16",
@@ -1555,8 +1555,8 @@
    "spoken": "The future depends on how these competing forces develop.",
    "key": "0d8e2d62a2c3",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_0d8e2d62a2c3.wav",
-   "start": 1305.727,
-   "end": 1309.86
+   "start": 1305.882,
+   "end": 1310.016
   },
   {
    "id": "c10_01",
@@ -1564,8 +1564,8 @@
    "spoken": "The dot-com bubble demonstrated that investors can correctly identify a revolutionary technology and still misunderstand its financial value.",
    "key": "8f8eec1fe42a",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_8f8eec1fe42a.wav",
-   "start": 1311.66,
-   "end": 1322.102
+   "start": 1311.816,
+   "end": 1322.258
   },
   {
    "id": "c10_02",
@@ -1573,8 +1573,8 @@
    "spoken": "The internet changed the world.",
    "key": "8f682fbc20de",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_8f682fbc20de.wav",
-   "start": 1322.552,
-   "end": 1324.569
+   "start": 1322.708,
+   "end": 1324.725
   },
   {
    "id": "c10_03",
@@ -1582,8 +1582,8 @@
    "spoken": "But not every internet company deserved its valuation.",
    "key": "33ca18b8ca78",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_33ca18b8ca78.wav",
-   "start": 1325.169,
-   "end": 1329.012
+   "start": 1325.325,
+   "end": 1329.167
   },
   {
    "id": "c10_04",
@@ -1591,8 +1591,8 @@
    "spoken": "Artificial intelligence may also transform the global economy.",
    "key": "084851ba191c",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_084851ba191c.wav",
-   "start": 1329.462,
-   "end": 1334.033
+   "start": 1329.617,
+   "end": 1334.189
   },
   {
    "id": "c10_06",
@@ -1600,8 +1600,8 @@
    "spoken": "Yet none of that eliminates the possibility of excessive speculation, overinvestment or disappointing returns.",
    "key": "8190c9e3e5d9",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_8190c9e3e5d9.wav",
-   "start": 1334.483,
-   "end": 1342.324
+   "start": 1334.639,
+   "end": 1342.48
   },
   {
    "id": "c10_07",
@@ -1609,8 +1609,8 @@
    "spoken": "The most important question is not whether artificial intelligence is useful.",
    "key": "7587c02639fd",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_7587c02639fd.wav",
-   "start": 1342.774,
-   "end": 1348.023
+   "start": 1342.93,
+   "end": 1348.179
   },
   {
    "id": "c10_08",
@@ -1618,8 +1618,8 @@
    "spoken": "It is whether the profits generated by artificial intelligence will ultimately justify the extraordinary financial commitments being made today.",
    "key": "166a6f8cafe5",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_166a6f8cafe5.wav",
-   "start": 1348.473,
-   "end": 1358.187
+   "start": 1348.629,
+   "end": 1358.343
   },
   {
    "id": "c10_09",
@@ -1627,8 +1627,8 @@
    "spoken": "History does not tell us exactly what will happen next.",
    "key": "31c5010d3063",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_31c5010d3063.wav",
-   "start": 1358.637,
-   "end": 1362.383
+   "start": 1358.793,
+   "end": 1362.539
   },
   {
    "id": "c10_10",
@@ -1636,8 +1636,8 @@
    "spoken": "But it reminds us that even the most convincing vision of the future can become dangerous when financial expectations move too far ahead of economic reality.",
    "key": "1aaffcb42c53",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_1aaffcb42c53.wav",
-   "start": 1362.833,
-   "end": 1374.16
+   "start": 1362.989,
+   "end": 1374.316
   },
   {
    "id": "c10_11",
@@ -1645,8 +1645,8 @@
    "spoken": "The dot-com generation learned that lesson the hard way.",
    "key": "ba4a5a99e668",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_ba4a5a99e668.wav",
-   "start": 1374.61,
-   "end": 1378.586
+   "start": 1374.766,
+   "end": 1378.742
   },
   {
    "id": "c10_12",
@@ -1654,8 +1654,8 @@
    "spoken": "Whether the artificial intelligence generation will learn it differently remains one of the most important financial questions of our time.",
    "key": "5f8ba433cb56",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_5f8ba433cb56.wav",
-   "start": 1379.036,
-   "end": 1387.872
+   "start": 1379.192,
+   "end": 1388.028
   },
   {
    "id": "c10_13",
@@ -1663,8 +1663,8 @@
    "spoken": "This is The Epoch Ledger.",
    "key": "7012c7538f00",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_7012c7538f00.wav",
-   "start": 1388.322,
-   "end": 1390.364
+   "start": 1388.478,
+   "end": 1390.519
   },
   {
    "id": "c10_14",
@@ -1672,8 +1672,8 @@
    "spoken": "Understanding the past. Decoding the present.",
    "key": "e924d0e06a89",
    "file": "/home/user/OpenMontage/projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/assets/audio/vt_e924d0e06a89.wav",
-   "start": 1390.964,
-   "end": 1393.893
+   "start": 1391.119,
+   "end": 1394.048
   }
  ]
 }

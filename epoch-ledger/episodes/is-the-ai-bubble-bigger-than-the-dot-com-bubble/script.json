@@ -83,7 +83,8 @@
    "id": "c01_07",
    "chapter": 1,
    "text": "Technology giants are constructing enormous data centres. Semiconductor companies are selling advanced processors. Investors are betting on a future where intelligent machines transform nearly every industry.",
-   "pause_after": 0.45
+   "pause_after": 0.45,
+   "tts": "Technology giants are constructing enormous data centres. Semiconductor companies are selling advanced process-ors. Investors are betting on a future where intelligent machines transform nearly every industry."
   },
   {
    "id": "c01_08",

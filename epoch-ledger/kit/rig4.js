@@ -266,9 +266,9 @@ const R4 = (() => {
     // skull silhouette (slightly taller than wide), jaw toward the face direction
     const fx = ax.f[0], q = [];
     for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2;
-      let x = Math.cos(a) * R * .9, y = Math.sin(a) * R * 1.12;
+      let x = Math.cos(a) * R * .9 * (pal.faceW || 1), y = Math.sin(a) * R * 1.12;
       if (y > 0) x += fx * R * .16 * (y / (R * 1.12));                 // jaw leans toward where the face points
-      if (y > R * .55) x *= .86;
+      if (y > R * .55) x *= (pal.jaw || .86);                          // optional: jaw width (square .95 … narrow .8)
       q.push([H[0] + x * Math.cos(tilt) - y * Math.sin(tilt), H[1] + x * Math.sin(tilt) + y * Math.cos(tilt)]); }
     // ears
     const ear = (u) => { if (!vis(u, 4)) return ''; const e = sp(u, 6, 1.0); return `<ellipse cx="${f2(e[0])}" cy="${f2(e[1])}" rx="${f2(R * .16 * Math.abs(Math.cos((u - 90) * D2R) * .6 + .4))}" ry="${f2(R * .24)}" fill="${pal.skinShade}" stroke="${INK}" stroke-width="2.4"/>`; };
@@ -285,15 +285,17 @@ const R4 = (() => {
       // eyes
       for (const u of [-30, 30]) { if (dot(sub(sp(u, -2), H), V(0, 0, 1)) < R * .12) continue;
         const e = sp(u, -2, .98), fore = clamp(dot(norm(sub(e, H)), V(0, 0, 1)) * 1.25, .32, 1);
-        const ew = R * .19 * fore, eh = R * .13 * Math.max(.06, eo);
+        const es = pal.eyeSize || 1, ew = R * .19 * fore * es * (pal.eyes === 'almond' ? 1.08 : 1), eh = R * .13 * es * Math.max(.06, eo) * (pal.eyes === 'almond' ? .78 : pal.eyes === 'round' ? 1.12 : pal.eyes === 'hooded' ? .82 : 1);
         out += `<ellipse cx="${f2(e[0])}" cy="${f2(e[1])}" rx="${f2(ew)}" ry="${f2(eh)}" fill="#fbf7f0" stroke="${INK}" stroke-width="2"/>`;
         if (eo > .2) out += `<circle cx="${f2(e[0] + gz[0] * ew * .45 + ax.f[0] * ew * .25)}" cy="${f2(e[1] + gz[1] * eh * .35)}" r="${f2(R * .085 * Math.min(1, eo + .2))}" fill="${pal.iris}"/>`
           + `<circle cx="${f2(e[0] + gz[0] * ew * .45 + ax.f[0] * ew * .25)}" cy="${f2(e[1] + gz[1] * eh * .35)}" r="${f2(R * .04)}" fill="#0d0a08"/>`;
         // upper lid line + brow
         out += `<path d="M${f2(e[0] - ew)} ${f2(e[1] - eh * .2)} Q${f2(e[0])} ${f2(e[1] - eh * 1.25)} ${f2(e[0] + ew)} ${f2(e[1] - eh * .2)}" fill="none" stroke="${INK}" stroke-width="${pal.lashes ? 3.6 : 2.6}"/>`;
+        if (pal.eyes === 'hooded' && eo > .3) out += `<path d="M${f2(e[0] - ew * 1.05)} ${f2(e[1] - eh * 1.1)} Q${f2(e[0])} ${f2(e[1] - eh * 2.1)} ${f2(e[0] + ew * 1.05)} ${f2(e[1] - eh * 1.0)}" fill="none" stroke="${INK}" stroke-width="1.8" opacity=".55"/>`;
+        if (pal.eyes === 'almond' && eo > .3) out += `<path d="M${f2(e[0] + (u < 0 ? -ew : ew))} ${f2(e[1])} l${u < 0 ? -6 : 6} -3" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
         if (pal.lashes && eo > .3) out += `<path d="M${f2(e[0] + (u < 0 ? -ew : ew))} ${f2(e[1] - eh * .2)} l${u < 0 ? -7 : 7} -5" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
         const bi = u < 0 ? 0 : 1, raise = br[bi], bw = sp(u, -19 - raise * 6, 1.01), inner = u < 0 ? 1 : -1;
-        out += `<path d="M${f2(bw[0] - ew * 1.1)} ${f2(bw[1] + raise * 2)} Q${f2(bw[0])} ${f2(bw[1] - 5 - raise * 4)} ${f2(bw[0] + ew * 1.1)} ${f2(bw[1] + raise * 2 + inner * (raise < 0 ? -raise * 6 : 0))}" fill="none" stroke="${pal.hair}" stroke-width="${f2(R * .07)}" stroke-linecap="round"/>`;
+        out += `<path d="M${f2(bw[0] - ew * 1.1)} ${f2(bw[1] + raise * 2)} Q${f2(bw[0])} ${f2(bw[1] - 5 - raise * 4)} ${f2(bw[0] + ew * 1.1)} ${f2(bw[1] + raise * 2 + inner * (raise < 0 ? -raise * 6 : 0))}" fill="none" stroke="${pal.brow || pal.hair}" stroke-width="${f2(R * .07 * (pal.browW || 1))}" stroke-linecap="round"/>`;
         if (pal.glasses) out += `<rect x="${f2(e[0] - ew * 1.35)}" y="${f2(e[1] - R * .19)}" width="${f2(ew * 2.7)}" height="${f2(R * .34)}" rx="${f2(R * .08)}" fill="rgba(200,220,235,.12)" stroke="#2a2a2e" stroke-width="2.4"/>`;
       }
       // nose: a profile bump at the silhouette when turned, a soft shape from the front
@@ -304,7 +306,9 @@ const R4 = (() => {
       if (prof > .35) noseOut += `<path d="M${f2(nb[0])} ${f2(nb[1])} Q${f2(tip[0])} ${f2(nt[1] - R * .06)} ${f2(tip[0])} ${f2(tip[1])} Q${f2(tip[0] - side * R * .05)} ${f2(nbt[1])} ${f2(nbt[0])} ${f2(nbt[1])} Z" fill="${pal.skin}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`
         + `<path d="M${f2(nb[0] - side * 3)} ${f2(nb[1] - 4)} L${f2(nbt[0] - side * 3)} ${f2(nbt[1] + 4)}" stroke="${pal.skin}" stroke-width="5"/>`;
       else { const n0 = sp(0, 6, 1.0), n1 = sp(0, 22, 1.04);
-        out += `<path d="M${f2(n0[0])} ${f2(n0[1])} Q${f2(n1[0] + side * R * .06)} ${f2(n1[1] - R * .02)} ${f2(n1[0] - side * R * .07)} ${f2(n1[1] + R * .05)}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`; }
+        out += `<path d="M${f2(n0[0])} ${f2(n0[1])} Q${f2(n1[0] + side * R * .06)} ${f2(n1[1] - R * .02)} ${f2(n1[0] - side * R * .07)} ${f2(n1[1] + R * .05)}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+        if (pal.nose) { const k = pal.nose === 'broad' ? 1.25 : pal.nose === 'button' ? .7 : 1, nw = sp(0, 26, 1.02);     // optional nostril wings
+          out += `<path d="M${f2(nw[0] - R * .13 * k)} ${f2(nw[1] - R * .02)} q${f2(R * .05 * k)} ${f2(R * .08)} ${f2(R * .11 * k)} ${f2(R * .05)} M${f2(nw[0] + R * .13 * k)} ${f2(nw[1] - R * .02)} q${f2(-R * .05 * k)} ${f2(R * .08)} ${f2(-R * .11 * k)} ${f2(R * .05)}" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" opacity=".8"/>`; } }
       // mouth
       if (vis(0, 40) || Math.abs(ax.f[0]) > .5) {
         const m = sp(0, 42, .99), mw = R * .22 * clamp(Math.abs(ax.f[2]) + .25, .35, 1);
@@ -312,6 +316,14 @@ const R4 = (() => {
         out += open > 1 ? `<path d="M${f2(m[0] - mw)} ${f2(m[1] - curve * .5)} Q${f2(m[0])} ${f2(m[1] + curve)} ${f2(m[0] + mw)} ${f2(m[1] - curve * .5)} Q${f2(m[0])} ${f2(m[1] + curve + open)} ${f2(m[0] - mw)} ${f2(m[1] - curve * .5)}Z" fill="#5a2420" stroke="${INK}" stroke-width="2.2"/>`
           : `<path d="M${f2(m[0] - mw)} ${f2(m[1] - curve * .5)} Q${f2(m[0])} ${f2(m[1] + curve)} ${f2(m[0] + mw)} ${f2(m[1] - curve * .5)}" fill="none" stroke="${pal.lips || INK}" stroke-width="${pal.lips ? 3.4 : 2.6}" stroke-linecap="round"/>`;
       }
+      if (pal.freckles) for (const [fu, fv] of [[-38, 14], [-30, 18], [-44, 20], [-24, 12], [38, 14], [30, 18], [44, 20], [24, 12], [-8, 10], [8, 10]]) if (vis(fu, fv)) {
+        const fp = sp(fu, fv, 1.0); out += `<circle cx="${f2(fp[0])}" cy="${f2(fp[1])}" r="${f2(R * .022)}" fill="${pal.skinShade}" opacity=".9"/>`; }
+      if (pal.cheeks) for (const cu of [-40, 40]) if (vis(cu, 22)) { const cp = sp(cu, 24, 1.0);
+        out += `<ellipse cx="${f2(cp[0])}" cy="${f2(cp[1])}" rx="${f2(R * .14)}" ry="${f2(R * .08)}" fill="${pal.cheeks}" opacity=".35"/>`; }
+      if (pal.stubble) { const s0 = sp(-70, 30), s1 = sp(0, 66, .98), s2 = sp(70, 30), m0 = sp(0, 36, 1.0);
+        out += `<path d="M${f2(s0[0])} ${f2(s0[1])} Q${f2(s1[0] - R * .5)} ${f2(s1[1] + R * .1)} ${f2(s1[0])} ${f2(s1[1] + R * .12)} Q${f2(s1[0] + R * .5)} ${f2(s1[1] + R * .1)} ${f2(s2[0])} ${f2(s2[1])} Q${f2(m0[0])} ${f2(m0[1] + R * .05)} ${f2(s0[0])} ${f2(s0[1])}Z" fill="${pal.hair}" opacity=".22"/>`; }
+      if (pal.moustache) { const m = sp(0, 33, 1.01), mw = R * .36 * clamp(Math.abs(ax.f[2]) + .3, .4, 1), drop = pal.moustache === 'horseshoe' ? R * .42 : R * .08;
+        out += `<path d="M${f2(m[0] - mw)} ${f2(m[1] + drop)} L${f2(m[0] - mw * .92)} ${f2(m[1] + R * .02)} Q${f2(m[0] - mw * .5)} ${f2(m[1] - R * .1)} ${f2(m[0])} ${f2(m[1] - R * .04)} Q${f2(m[0] + mw * .5)} ${f2(m[1] - R * .1)} ${f2(m[0] + mw * .92)} ${f2(m[1] + R * .02)} L${f2(m[0] + mw)} ${f2(m[1] + drop)} L${f2(m[0] + mw * .7)} ${f2(m[1] + drop)} L${f2(m[0] + mw * .64)} ${f2(m[1] + R * .14)} Q${f2(m[0])} ${f2(m[1] + R * .06)} ${f2(m[0] - mw * .64)} ${f2(m[1] + R * .14)} L${f2(m[0] - mw * .7)} ${f2(m[1] + drop)}Z" fill="${pal.hair}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`; }
       if (pal.beard) { const ch = sp(0, 62, .97); out += `<path d="M${f2(ch[0] - R * .4)} ${f2(ch[1] - R * .25)} Q${f2(ch[0])} ${f2(ch[1] + R * .28)} ${f2(ch[0] + R * .4)} ${f2(ch[1] - R * .25)}" fill="${pal.hair}" opacity=".75"/>`; }
     }
     out += '</g>' + (typeof noseOut === 'string' ? noseOut : '');
@@ -322,6 +334,15 @@ const R4 = (() => {
   // hair: a cap on the skull, parted / short / buzz / bun; tips lag with a spring
   function hairBack(c, J, t, pal, H, R, ax) {
     const st = pal.hairStyle;
+    if (st === 'curls') {          // optional: a full head of curls, volume behind and around the skull
+      const lag = c._hairLag || [0, 0, 0], k = pal.hairVol || 1;
+      let o = '';
+      for (let i = 0; i < 11; i++) { const a = (-.15 + i / 10 * 1.3) * Math.PI, rr = R * (.36 + (i % 3) * .05) * k;
+        const px = H[0] + Math.cos(a) * R * 1.02 * k + lag[0] * .3 - ax.f[0] * R * .25, py = H[1] - Math.sin(a) * R * .9 * k + R * .25 + lag[1] * .2;
+        if (py > H[1] + R * 1.0 * k) continue;
+        o += `<circle cx="${f2(px)}" cy="${f2(py)}" r="${f2(rr)}" fill="${pal.hair}" stroke="${INK}" stroke-width="2.4"/>`; }
+      return o;
+    }
     if (st === 'bun' || st === 'long') {
       const lag = c._hairLag || [0, 0, 0];
       const bk = add(H, add(mul(ax.f, -R * .75), V(lag[0] * .6, -R * .35 + lag[1] * .3, 0)));
@@ -332,7 +353,7 @@ const R4 = (() => {
   // hairline height (pitch deg, negative = up) around the head, u = 0 at the nose
   function hairline(st, u) {
     const a = Math.abs(((u + 540) % 360) - 180);                   // 0 front … 180 back
-    const front = st === 'parted' ? -44 + 9 * Math.sin((u + 20) * D2R * 1.4) : st === 'buzz' ? -50 : -47;
+    const front = st === 'parted' ? -44 + 9 * Math.sin((u + 20) * D2R * 1.4) : st === 'buzz' ? -50 : st === 'curls' ? -40 : st === 'cropped' ? -52 + 10 * Math.max(0, Math.cos(u * D2R * 3)) : -47;
     const side = st === 'buzz' ? -14 : 2, back = st === 'buzz' ? 26 : st === 'short' ? 34 : 40;
     if (a < 70) return lerp(front, front + 6, a / 70);
     if (a < 105) return lerp(front + 6, side, (a - 70) / 35);      // temples down to above the ear
@@ -367,6 +388,10 @@ const R4 = (() => {
       const a0 = sp(-30, -64, 1.04), m = sp(5, -52, 1.07), e = sp(50, -44, 1.05);
       d += `<path d="M${f2(a0[0])} ${f2(a0[1])} Q${f2(m[0] + lag[0] * .4)} ${f2(m[1] + lag[1] * .3)} ${f2(e[0] + lag[0] * .6)} ${f2(e[1] + lag[1] * .4)}" fill="none" stroke="${pal.hairHi || '#8a6a44'}" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
     }
+    if (st === 'curls') { for (let i = 0; i < run.length; i += 3) { const q = run[i].p; const rr = R * (.13 + ((i * 7) % 5) * .012);
+        d += `<circle cx="${f2(q[0] + lag[0] * .15)}" cy="${f2(q[1] + lag[1] * .08)}" r="${f2(rr)}" fill="${pal.hair}" stroke="${INK}" stroke-width="2"/>`; }
+      for (const [cu, cv] of [[-20, -52], [15, -56], [-45, -46], [45, -48], [0, -64]]) if (vis(cu, cv)) { const cp = sp(cu, cv, 1.06);
+        d += `<path d="M${f2(cp[0] - R * .07)} ${f2(cp[1])} a${f2(R * .07)} ${f2(R * .07)} 0 1 1 ${f2(R * .1)} ${f2(R * .03)}" fill="none" stroke="${pal.hairHi || '#5a3a28'}" stroke-width="2.4" stroke-linecap="round"/>`; } }
     if (vis(140, -40)) { const s0p = sp(150, -55, 1.05), s1p = sp(115, -15, 1.05);
       d += `<path d="M${f2(s0p[0])} ${f2(s0p[1])} Q${f2((s0p[0] + s1p[0]) / 2 + 6)} ${f2((s0p[1] + s1p[1]) / 2)} ${f2(s1p[0])} ${f2(s1p[1])}" stroke="${pal.hairHi || '#999'}" stroke-width="2.4" fill="none" opacity=".55"/>`; }
     return d;

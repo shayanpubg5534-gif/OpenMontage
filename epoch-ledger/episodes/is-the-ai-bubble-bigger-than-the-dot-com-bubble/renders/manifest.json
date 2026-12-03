@@ -206,15 +206,15 @@
  "inputs": {
   "narration": {
    "file": "narration.flac",
-   "sha256": "6ebb41ab3c8588ec3707b451852697123917613427efd4670efb1512398281ee",
-   "bytes": 43718475,
-   "wav_sha256": "d148c3617554572bb410c761ba61271ac63d7b05b84adc0ace604fcc8a91a069",
-   "duration": 1394.59,
-   "asset": "dir:narration-d148c3617554.flac",
+   "sha256": "6ec70ccc8ca20da5d92796442f0b66170bd6ebeac12412d84623d3bec11045b2",
+   "bytes": 43706265,
+   "wav_sha256": "4a6acbd84af961a22c6e5925d5223bb7fd3b5c37b5ea2a28109de18a047a66c8",
+   "duration": 1394.75,
+   "asset": "git:narration-4a6acbd84af9.flac",
    "timing_files": {
-    "narration_timing.json": "630b7fde4b3cedb071ee350b13e74cf07081ef58d40ff48e1e3d6000e01416f7",
-    "words.json": "100b60b9db71352f6091e90cad2aab1ac9c66ec5e95c0d7a7b1119198661baa0",
-    "caption_phrases.json": "19e2a09f70abc884eb2cd440467e87b75d86e620b3f471cc53e1c9a09ff7379b"
+    "narration_timing.json": "0e397eefc5e8a970255d3d1df335ff02c9d8e51540ea70e893618b1415c77d16",
+    "words.json": "a4704abcc5019ef827a46e228731985c02ad61d9b52da5b5290880ed3acdc2bc",
+    "caption_phrases.json": "a3391681e9bd95861b01855caa71af27a5fa7d9a108b7e9b8ef7d8a816a8fd87"
    }
   }
  }

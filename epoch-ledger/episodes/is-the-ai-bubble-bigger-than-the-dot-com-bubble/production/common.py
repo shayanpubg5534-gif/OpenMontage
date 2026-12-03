@@ -146,7 +146,9 @@ const DECO = { list: [], fx: [],
     const a = Math.atan2(w[1] - e[1], w[0] - e[0]); return [S[0] + (w[0] + Math.cos(a) * (k || 30)) * S[2], S[1] + (w[1] + Math.sin(a) * (k || 30)) * S[2]]; },
   draw(t) {
     for (const [id, who] of DECO.list) { const c = R4.chars[id]; if (!c || !c.J) continue; const cast = CAST[who];
-      if (cast.hat) DECO.hat(c, cast.hat); }
+      if (cast.hivis) DECO.bands(c);
+      if (cast.hat) DECO.hat(c, cast.hat);
+      if (cast.cap) DECO.cap(c, cast.cap); }
     for (const f of DECO.fx) f(t);
   },
   hat(c, colour) { const J = c.J, H = J.head, R = c.b.head, f = J.headAx.f[0], cx = H[0] + f * R * .08, top = H[1] - R * 1.32, bw = R * 1.22;
@@ -155,6 +157,22 @@ const DECO = { list: [], fx: [],
       `<path d="M${cx - bw * .5} ${top + R * .12} Q${cx} ${top - R * .02} ${cx + bw * .5} ${top + R * .12}" stroke="#fff" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"/>` +
       `<path d="M${cx - bw * 1.08 + f * R * .25} ${H[1] - R * .42} L${cx + bw * 1.08 + f * R * .45} ${H[1] - R * .42}" stroke="#1b1410" stroke-width="9" stroke-linecap="round"/>` +
       `<path d="M${cx - bw * 1.08 + f * R * .25} ${H[1] - R * .42} L${cx + bw * 1.08 + f * R * .45} ${H[1] - R * .42}" stroke="${colour}" stroke-width="5" stroke-linecap="round"/>`); },
+  // a baseball cap: crown on the skull, brim toward where the face points (1999 crew cap)
+  cap(c, colour) { const J = c.J, H = J.head, R = c.b.head, f = J.headAx.f[0], fz = J.headAx.f[2], cx = H[0] + f * R * .04, top = H[1] - R * 1.2, bw = R * 1.04, y0 = H[1] - R * .5;
+    const bx = cx + f * R * 1.15, bl = R * (.55 + .5 * Math.abs(f));
+    c.body.insertAdjacentHTML('beforeend',
+      `<path d="M${cx - bw} ${y0} Q${cx - bw} ${top} ${cx} ${top} Q${cx + bw} ${top} ${cx + bw} ${y0} Z" fill="${colour}" stroke="#1b1410" stroke-width="3"/>` +
+      `<path d="M${cx} ${top + 2} L${cx + f * R * .2} ${y0}" stroke="#1b1410" stroke-width="2" opacity=".4"/>` +
+      `<circle cx="${cx}" cy="${top + 3}" r="${R * .06}" fill="${colour}" stroke="#1b1410" stroke-width="2"/>` +
+      `<rect x="${cx - R * .28 + f * R * .45}" y="${y0 - R * .42}" width="${R * .5}" height="${R * .2}" rx="3" fill="#e8dcc4" opacity="${Math.abs(fz) > .4 ? .9 : 0}"/>` +
+      `<path d="M${cx - bw * (f > .2 ? .2 : 1.02)} ${y0} Q${bx} ${y0 - R * .02 + R * .12 * (1 - Math.abs(f))} ${cx + (f >= 0 ? bw * 1.02 + bl * Math.abs(f) : bw * .2)} ${y0}` +
+      ` L${cx + (f >= 0 ? bw * 1.02 + bl * Math.abs(f) : bw * .2)} ${y0 + R * .07} Q${bx} ${y0 + R * .14 + R * .14 * (1 - Math.abs(f))} ${cx - bw * (f > .2 ? .2 : 1.02) - (f < 0 ? bl * Math.abs(f) : 0)} ${y0 + R * .07} Z" fill="${colour}" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>`); },
+  // hi-vis reflective bands, clipped to the torso shape so they never float off the body
+  bands(c) { const J = c.J, b = c.b, w = b.shW * 1.3, tor = c.body.querySelector(`path[fill*="${c.id}-gt"]`);
+    if (!tor) return; const id = c.id + '-tclip', d = tor.getAttribute('d');
+    // inserted right after the torso shape, so arms drawn in front still cover the bands
+    tor.insertAdjacentHTML('afterend', `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">` + [J.chest[1] + 70, J.waist[1] - 6].map(y =>
+      `<rect x="${J.chest[0] - w}" y="${y}" width="${w * 2}" height="16" fill="#e8eef0" stroke="#1b1410" stroke-width="1.5" opacity=".95"/><rect x="${J.chest[0] - w}" y="${y + 5}" width="${w * 2}" height="5" fill="#b8c4c8"/>`).join('') + '</g>'); },
   stripes(c) { const J = c.J, b = c.b, w = b.shW;
     [J.chest[1] + 90, J.waist[1] + 10].forEach(y => c.body.insertAdjacentHTML('beforeend',
       `<rect x="${J.chest[0] - w}" y="${y}" width="${w * 2}" height="13" fill="#eceadf" opacity=".9" stroke="#1b1410" stroke-width="1.5"/>`)); },
@@ -175,6 +193,4 @@ function along(sel, pts, t0, t1, o) { o = o || {}; const el = document.querySele
 def cast_json() -> str:
     import sb  # storyboard cast (the approved looks)
     cast = json.loads(json.dumps(sb.CAST))
-    for k in ("dale99", "ines26"):
-        cast[k]["vest"] = True
     return json.dumps(cast)
