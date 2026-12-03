@@ -11,7 +11,8 @@ Promoted under PRODUCTION_AUDIT.md action A1 from the approved foundations: the 
 
 BODIES maps an artist body to its fill indices by garment role (from `charlab/p10/wardrobe2.mjs --probe`):
     {"pose/standing/shirt-3": {0: "skin", 1: "shoes", 2: "top"}, ...}       roles: skin, keep, or any wardrobe role
-IDENTITIES: {cid: {head: {HEAD, FACIAL HAIR, ACCESORIES}, skin, hair, wardrobe: {role: hex}, bodies: [...], who, garments}}
+IDENTITIES: {cid: {head: {HEAD, FACIAL HAIR, ACCESORIES}, skin, hair, wardrobe: {role: hex}, bodies: [...], who, garments,
+             gear?: {hat: {fill}, vest: {over: <top colour>, fill}}}}   occupational safety gear, drawn by kit/peeps.js
 An identity may only wear bodies that depict the SAME garments (a hoodie stays a hoodie); each is recoloured from the
 identity by role, never by hand, so a person cannot drift between shots. The artwork is never distorted.
 
@@ -162,18 +163,23 @@ class Cast:
     # ── scene spec for kit/peeps.js ──────────────────────────────────────────────────────────────────────────────
     def rig(self, name: str, disc_role: str | None, cid: str) -> list[dict]:
         spec = json.loads((RIGS / f"{name}.json").read_text())["pieces"]
-        if disc_role:
-            col = self.I[cid]["wardrobe"].get(disc_role) or self.I[cid]["skin"]
-            for p in spec:
-                if p.get("disc"):
-                    p["disc"]["fill"] = col
+        for p in spec:
+            if not p.get("disc"):
+                continue
+            if disc_role:
+                p["disc"]["fill"] = self.I[cid]["wardrobe"].get(disc_role) or self.I[cid]["skin"]
+            elif p["disc"].get("fill") == "skin":            # a bare joint (elbow below a short sleeve)
+                p["disc"]["fill"] = self.I[cid]["skin"]
         return spec
 
     def spec(self, cid: str, body: str, *, host: str, x: float, y: float, height: float, faces=None, rig: str | None = None,
              disc_role: str | None = None, **motion) -> dict:
         faces = faces or [[0, "Calm"]]
         names = list(dict.fromkeys([f for _, f in faces] + ["Eyes Closed"]))
+        gear = motion.pop("gear", self.I[cid].get("gear"))      # the identity's occupational gear unless the shot says otherwise
         out = {"svg": self.svg(cid, body, names), "host": host, "x": x, "y": y, "height": height, "faces": faces, **motion}
+        if gear:
+            out["gear"] = {k: v for k, v in gear.items() if v}
         if rig:
             if body.rsplit("/", 1)[-1] != rig:
                 raise ValueError(f"rig {rig} was cut for its own pose, not {body}")

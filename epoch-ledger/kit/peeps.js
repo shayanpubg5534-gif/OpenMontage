@@ -12,6 +12,11 @@
  *                        tilts: [[t0, t1, deg], ...], shifts: [[t, dur, deg], ...], joints: {fore: [[t, deg], ...]},
  *                        path: [[t, x, y], ...], light: {side: 1, shadow: .26, rim: .3, tint, tintA, shade}, shadow: true,
  *                        zoom: 1.25})
+ *   extras: unit (px per root unit, instead of height: one artist scale for everyone in a set), walk {stride, bob, rock}
+ *           (a step cycle from the distance the path travels), gear {hat: {fill}, vest: {over, fill}} (safety gear drawn
+ *           in the artist's line weight), props [{svg (root units), joint?, show: [[t0, t1]], moves: [[t, dx, dy, deg]], z}]
+ *   Peeps.at(id, [x, y], joint?)   a root-unit point (a hand) → design px in the host, at the current frame (cables, tools)
+ *   Peeps.onFrame(fn)               fn(t) after every character is posed (effects that follow a hand)
  *   Peeps.bind(tl, duration)       one timeline tween drives every character (deterministic under seek)
  *   Peeps.ready()                   rasterise everything, then window.__elReady('peeps') (kit.assemble ready_gate)
  *
@@ -50,7 +55,8 @@
     const top = kids(null);
     const body = `<g data-joint="body"${maskOf(`${id}_m_body`, top)}><use href="#${id}_src"/></g>`;
     const discs = spec.filter(s => s.disc).map(s => `<circle class="rig-disc" cx="${s.pivot[0]}" cy="${s.pivot[1]}" r="${s.disc.r}" fill="${s.disc.fill}" stroke="${s.disc.stroke || '#1e1b19'}" stroke-width="${s.disc.width || 10}"/>`).join('');
-    const out = discs + top.filter(s => s.z === 'under').map(piece).join('') + body + top.filter(s => s.z !== 'under').map(piece).join('');
+    const holes = spec.filter(s => s.hole).map(s => `<polygon class="rig-hole" points="${P(s.cut)}" fill="${s.hole}"/>`).join('');
+    const out = discs + holes + top.filter(s => s.z === 'under').map(piece).join('') + body + top.filter(s => s.z !== 'under').map(piece).join('');
     const caps = spec.flatMap(s => s.caps || []).map(([x, y, r]) => `<circle class="rig-cap" cx="${x}" cy="${y}" r="${r}" fill="#1e1b19"/>`).join('');
     return `${open}<defs>${defs.join('')}</defs>${out}${caps}</svg>`;
   }
@@ -83,15 +89,19 @@
     const host = typeof c.host === 'string' ? document.querySelector(c.host) : c.host;
     if (!host) throw new Error('host not found: ' + c.host);
     const pieces = c.rig || [];
-    const svg = pieces.length ? rigSVG(c.svg, pieces, 'r_' + id) : c.svg;
     // measure the plain drawing in root units: foot, neck, head top, extent (P10)
     const tmp = document.createElement('div'); tmp.style.cssText = 'position:absolute;left:-99999px;top:0'; tmp.innerHTML = c.svg; document.body.appendChild(tmp);
     const ts = tmp.querySelector('svg'), tvb = ts.viewBox.baseVal; ts.setAttribute('width', tvb.width); ts.setAttribute('height', tvb.height);
     const m0 = ts.getCTM().inverse(), pt = (el, x, y) => { const p = new DOMPoint(x, y).matrixTransform(m0.multiply(el.getCTM())); return [p.x, p.y]; };
-    const BE = ts.querySelector('#BODY'), HE = ts.querySelector('#Head') || ts.querySelector('#HEAD'), bb = BE.getBBox(), hb = HE.getBBox(), rg = ts.querySelector('g'), rb = rg.getBBox();
+    const BE = ts.querySelector('#BODY'), HE = ts.querySelector('#Head') || ts.querySelector('#HEAD');
+    const bb = BE.getBBox(), hb = HE.getBBox(), rg = ts.querySelector('g'), rb = rg.getBBox();     // measured before any gear,
     const foot = pt(BE, bb.x + bb.width * 0.5, bb.y + bb.height), neck = pt(HE, hb.x + hb.width * .45, hb.y + hb.height * .93), top = pt(HE, hb.x, hb.y)[1];
-    const r0 = pt(rg, rb.x, rb.y), r1 = pt(rg, rb.x + rb.width, rb.y + rb.height); tmp.remove();
-    const s = c.height / (foot[1] - top), flip = c.facing === 'left' ? -1 : 1;
+    const r0 = pt(rg, rb.x, rb.y), r1 = pt(rg, rb.x + rb.width, rb.y + rb.height);                     // so a hat never rescales a person
+    if (c.gear) wear(ts, BE, HE, m0, c.gear);
+    const svgSrc = c.gear ? new XMLSerializer().serializeToString(ts).replace(/ width="[^"]*" height="[^"]*"/, '') : c.svg;
+    const svg = pieces.length ? rigSVG(svgSrc, pieces, 'r_' + id) : svgSrc;
+    tmp.remove();
+    const s = c.unit || c.height / (foot[1] - top), flip = c.facing === 'left' ? -1 : 1;
     const k = s * (c.zoom || 1.25) * stageZoom * (window.devicePixelRatio || 1);
     const mg = (r1[0] - r0[0]) * 0.18, box = [r0[0] - mg, r0[1] - mg, r1[0] - r0[0] + 2 * mg, r1[1] - r0[1] + 2 * mg];
     const lx = (c.light && c.light.side != null ? c.light.side : 1) * flip, u = 1.5;
@@ -119,7 +129,7 @@
       d.querySelectorAll('[data-joint]').forEach(n => { if (n !== kj && !n.contains(kj) && !kj.contains(n)) n.remove(); });
       d.querySelectorAll('[data-joint]').forEach(n => { if (n !== kj && n.contains(kj)) [...n.children].forEach(q => { if (!q.contains(kj) && q !== kj) q.remove(); }); });
       kj.removeAttribute('transform'); kj.querySelectorAll('[data-joint]').forEach(n => n.remove());
-      d.querySelectorAll('.rig-cap').forEach(n => n.remove()); if (keep !== 'body') d.querySelectorAll('.rig-disc').forEach(n => n.remove()); };
+      d.querySelectorAll('.rig-cap').forEach(n => n.remove()); if (keep !== 'body') d.querySelectorAll('.rig-disc,.rig-hole').forEach(n => n.remove()); };
     const JP = {};
     const pieceLayer = async sp => { const el = await layer((d, src) => { keepOnly(d, sp.id); hide(headOf(src)); });
       const wrap = document.createElement('div'); place(wrap, 0, 0, 1, 1); wrap.style.transformOrigin = sp.pivot[0] + 'px ' + sp.pivot[1] + 'px'; wrap.appendChild(el); JP[sp.id] = wrap;
@@ -127,15 +137,26 @@
     for (const sp of pieces.filter(q => !q.parent && q.z === 'under')) ch.appendChild(await pieceLayer(sp));
     const body = await layer((d, src) => { if (pieces.length) keepOnly(d, 'body'); hide(headOf(src)); }); ch.appendChild(body);
     for (const sp of pieces.filter(q => !q.parent && q.z !== 'under')) ch.appendChild(await pieceLayer(sp));
-    if (pieces.some(q => q.caps)) ch.appendChild(await layer(d => { d.querySelectorAll('[data-joint],.rig-disc').forEach(n => n.remove()); }, false));
+    if (pieces.some(q => q.caps)) ch.appendChild(await layer(d => { d.querySelectorAll('[data-joint],.rig-disc,.rig-hole').forEach(n => n.remove()); }, false));
     const heads = {}, faces = c.faces && c.faces.length ? c.faces : [[0, 'Calm']];
     for (const f of [...new Set(faces.map(x => x[1]).concat(['Eyes Closed']))]) {
-      const el = await layer((d, src) => { if (pieces.length) { keepOnly(d, 'body'); d.querySelectorAll('.rig-disc').forEach(n => n.remove()); } hide(src.querySelector('#BODY'));
+      const el = await layer((d, src) => { if (pieces.length) { keepOnly(d, 'body'); d.querySelectorAll('.rig-disc,.rig-hole').forEach(n => n.remove()); } hide(src.querySelector('#BODY'));
         const fs = src.querySelectorAll('[data-face]'); if (fs.length && ![...fs].some(g => g.getAttribute('data-face') === f)) throw new Error(id + ': no face "' + f + '" in its drawing');
         fs.forEach(g => g.setAttribute('style', 'display:' + (g.getAttribute('data-face') === f ? 'inline' : 'none'))); });
       el.style.transformOrigin = (neck[0] - box[0]) + 'px ' + (neck[1] - box[1]) + 'px'; el.style.visibility = 'hidden'; ch.appendChild(el); heads[f] = el; }
     body.style.transformOrigin = (foot[0] - box[0]) + 'px ' + (foot[1] - box[1]) + 'px';
-    C[id] = { c: { ...c, faces }, ch, body, heads, P: JP, foot, neck, s, flip, phase: id.length * 1.7, shown: [] };
+    // held props: drawn in the character's own root units, lit like it, carried by a joint (or the body)
+    const props = [];
+    for (const [i, pr] of (c.props || []).entries()) {
+      const pb = pr.box || box, open = svg.match(/^<svg[^>]*>/)[0];
+      const ptxt = open + '<defs>' + LIGHT + '</defs><g' + (pr.lit === false ? '' : ' filter="url(#lt)"') + '>' + pr.svg + '</g></svg>';
+      const el = place(await raster(ptxt, pb, k), pb[0], pb[1], pb[2], pb[3]);
+      const wrap = document.createElement('div'); place(wrap, 0, 0, 1, 1); wrap.appendChild(el);
+      const host2 = pr.joint && JP[pr.joint] ? JP[pr.joint] : ch;
+      if (pr.z === 'under') host2.insertBefore(wrap, host2 === ch ? body : host2.firstChild); else host2.appendChild(wrap);
+      props.push({ wrap, pr });
+    }
+    C[id] = { c: { ...c, faces }, ch, body, heads, P: JP, foot, neck, s, flip, phase: id.length * 1.7, shown: [], props, pieces, st: {} };
   }
 
   function faceAt(c, t) {
@@ -155,19 +176,80 @@
   function frame(t) {
     for (const X of Object.values(C)) {
       const c = X.c, br = Math.sin(2 * Math.PI * t / 3.7 + X.phase), sw = sway(c, t, X.phase);
-      const [x, y] = c.path && c.path.length ? kf2(c.path, t) : [c.x, c.y];
-      X.ch.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + sw * X.flip + 'deg) scale(' + X.flip * X.s + ',' + X.s + ') translate(' + (-X.foot[0]) + 'px,' + (-X.foot[1]) + 'px)';
+      let [x, y] = c.path && c.path.length ? kf2(c.path, t) : [c.x, c.y], rock = 0;
+      if (c.walk && c.path && c.path.length > 1) {        // a step cycle from the distance actually travelled: the body rises
+        const d = travelled(c.path, t), ph = Math.PI * d / (c.walk.stride || 0.32 * c.height);   // over each stride
+        y -= (c.walk.bob != null ? c.walk.bob : 0.018 * c.height) * Math.abs(Math.sin(ph)); rock = (c.walk.rock != null ? c.walk.rock : 1.2) * Math.sin(ph); }
+      const rot = (sw + rock) * X.flip;
+      X.ch.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg) scale(' + X.flip * X.s + ',' + X.s + ') translate(' + (-X.foot[0]) + 'px,' + (-X.foot[1]) + 'px)';
+      X.st = { t, x, y, rot };
       X.body.style.transform = 'scale(1,' + (1 + 0.006 * br) + ')';
       X.shown.forEach(e => { e.style.visibility = 'hidden'; e.style.opacity = 1; }); X.shown = [];
       const lift = -(X.foot[1] - X.neck[1]) * 0.006 * br, ha = headAngle(c, t), [fc, dis] = faceAt(c, t);
       for (const [nm, op] of [[fc, 1]].concat(dis ? [[dis[0], dis[1]]] : [])) { const e = X.heads[nm]; if (!e) continue;
-        e.style.visibility = 'visible'; e.style.opacity = op; e.style.transform = 'translate(0px,' + lift + 'px) rotate(' + ha + 'deg)'; X.shown.push(e); }
+        e.style.visibility = 'inherit'; e.style.opacity = op; e.style.transform = 'translate(0px,' + lift + 'px) rotate(' + ha + 'deg)'; X.shown.push(e); }
       if (c.joints) for (const [j, K] of Object.entries(c.joints)) if (X.P[j]) X.P[j].style.transform = 'rotate(' + kf(K, t) + 'deg)';
+      for (const { wrap, pr } of X.props) {
+        const on = !pr.show || pr.show.some(([a, b]) => t >= a && t < b); wrap.style.visibility = on ? 'inherit' : 'hidden';
+        if (on && pr.moves) { const K = pr.moves, dx = kf(K.map(m => [m[0], m[1]]), t), dy = kf(K.map(m => [m[0], m[2]]), t), r = kf(K.map(m => [m[0], m[3] || 0]), t);
+          const o = pr.origin || [0, 0]; wrap.style.transformOrigin = o[0] + 'px ' + o[1] + 'px'; wrap.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + r + 'deg)'; } }
+    }
+    for (const fn of hooks) fn(t);
+  }
+  // cumulative distance along a keyframed path up to time t (for the step cycle)
+  function travelled(K, t) { let d = 0, p = kf2(K, K[0][0]); const t1 = Math.min(t, K[K.length - 1][0]);
+    for (let u = K[0][0] + 1 / 30; u <= t1 + 1e-6; u += 1 / 30) { const q = kf2(K, u); d += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } return d; }
+  // a root-unit point of a character (optionally on a joint) → design px in its host, at the last frame drawn
+  function at(id, p, joint) {
+    const X = C[id]; if (!X) return [0, 0]; let [x, y] = p;
+    for (let j = joint; j; ) { const sp = X.pieces.find(q => q.id === j); if (!sp) break; const a = kf((X.c.joints || {})[j], X.st.t) * Math.PI / 180;
+      const dx = x - sp.pivot[0], dy = y - sp.pivot[1]; x = sp.pivot[0] + dx * Math.cos(a) - dy * Math.sin(a); y = sp.pivot[1] + dx * Math.sin(a) + dy * Math.cos(a); j = sp.parent; }
+    const u = (x - X.foot[0]) * X.flip * X.s, v = (y - X.foot[1]) * X.s, r = X.st.rot * Math.PI / 180;
+    return [X.st.x + u * Math.cos(r) - v * Math.sin(r), X.st.y + u * Math.sin(r) + v * Math.cos(r)];
+  }
+  const hooks = [];
+
+  // occupational safety gear, drawn onto the artist's figure in its own line weight before it is rasterised, so it is
+  // lit, shadowed and carried by the head and body exactly like the drawing (hard hat on the head; hi-vis vest clipped
+  // to the top garment's own shape, sleeves left uncovered)
+  function wear(ts, BE, HE, m0, g) {
+    const rootOf = el => m0.multiply(el.getCTM()), FE = ts.querySelector('#FACE'), inkW = g.ink || 12, INK = '#1e1b19';
+    const mk = (parent, html) => { const n = document.createElementNS(NS, 'g'); n.innerHTML = html; parent.appendChild(n); return n; };
+    if (g.hat) {
+      const L = HE.getCTM().inverse().multiply(FE.getCTM()), fb = FE.getBBox(), hb = HE.getBBox();
+      const a = new DOMPoint(fb.x, fb.y).matrixTransform(L), b = new DOMPoint(fb.x + fb.width, fb.y + fb.height).matrixTransform(L);
+      const fw = b.x - a.x, cx = a.x + fw * (g.hat.cx != null ? g.hat.cx : .22), hw = Math.max(fw * 1.02, Math.min(hb.width * .49, fw * (g.hat.maxw || 1.32))) * (g.hat.scale || 1);
+      const by = a.y - fw * (g.hat.lift != null ? g.hat.lift : .06), top = by - hw * (g.hat.tall || .98), f = g.hat.fill || '#f2c230';
+      const dome = `M${cx - hw} ${by} C${cx - hw} ${top + .3 * (by - top)} ${cx - .6 * hw} ${top} ${cx} ${top} C${cx + .6 * hw} ${top} ${cx + hw} ${top + .3 * (by - top)} ${cx + hw} ${by} Z`;
+      const brim = `M${cx - hw * 1.08} ${by - hw * .05} H${cx + hw * 1.42} Q${cx + hw * 1.5} ${by + hw * .06} ${cx + hw * 1.38} ${by + hw * .1} H${cx - hw * 1.08} Q${cx - hw * 1.16} ${by + hw * .02} ${cx - hw * 1.08} ${by - hw * .05} Z`;
+      mk(HE, `<path d="${dome}" fill="${f}" stroke="${INK}" stroke-width="${inkW}" stroke-linejoin="round"/>` +
+        `<path d="M${cx + hw * .1} ${top + 4} Q${cx + hw * .16} ${(top + by) / 2} ${cx + hw * .12} ${by - 6}" stroke="${INK}" stroke-width="${inkW * .6}" fill="none" stroke-linecap="round"/>` +
+        `<path d="M${cx - hw * .62} ${top + (by - top) * .34} Q${cx - hw * .4} ${top + (by - top) * .12} ${cx - hw * .08} ${top + (by - top) * .08}" stroke="#fff" stroke-width="${inkW * 1.3}" fill="none" opacity=".55" stroke-linecap="round"/>` +
+        `<path d="${brim}" fill="${f}" stroke="${INK}" stroke-width="${inkW}" stroke-linejoin="round"/>` + (g.hat.badge ? `<circle cx="${cx + hw * .55}" cy="${by - (by - top) * .38}" r="${hw * .12}" fill="${g.hat.badge}" stroke="${INK}" stroke-width="${inkW * .5}"/>` : ''));
+    }
+    if (g.vest) {
+      const want = String(g.vest.over).toLowerCase(), paths = [...BE.querySelectorAll('path')].filter(p => (p.getAttribute('fill') || '').toLowerCase() === want);
+      if (!paths.length) throw new Error('vest: no garment of colour ' + want + ' on the body');
+      const fb = FE.getBBox(), F = rootOf(FE), fa = new DOMPoint(fb.x, fb.y).matrixTransform(F), fz = new DOMPoint(fb.x + fb.width, fb.y + fb.height).matrixTransform(F);
+      const fw = fz.x - fa.x, cx = fa.x + fw * (g.vest.cx != null ? g.vest.cx : .05), hw = fw * (g.vest.half || 1.0), V = g.vest;
+      for (const p of paths) {
+        const R = rootOf(p.parentNode), pb = p.getBBox(), q = [[pb.x, pb.y], [pb.x + pb.width, pb.y + pb.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(R));
+        const y0 = Math.min(q[0].y, q[1].y), y1 = Math.max(q[0].y, q[1].y), H = y1 - y0, inv = R.inverse(), cid = 'vest' + Math.random().toString(36).slice(2, 8);
+        const m = `matrix(${inv.a} ${inv.b} ${inv.c} ${inv.d} ${inv.e} ${inv.f})`, vy = y0 + H * (V.neck || .3);
+        const shape = `M${cx - hw} ${y0 - 40} H${cx - hw * .34} L${cx} ${vy} L${cx + hw * .34} ${y0 - 40} H${cx + hw} V${y1 + 40} H${cx - hw} Z`;
+        const band = yy => `<rect x="${cx - hw - 20}" y="${yy}" width="${2 * hw + 40}" height="${H * .075}" fill="#d9dcd6" stroke="${INK}" stroke-width="${inkW * .5}"/>`;
+        const n = document.createElementNS(NS, 'g');
+        n.innerHTML = `<clipPath id="${cid}"><path d="${p.getAttribute('d')}"${p.getAttribute('transform') ? ` transform="${p.getAttribute('transform')}"` : ''}/></clipPath>` +
+          `<g clip-path="url(#${cid})"><g transform="${m}"><path d="${shape}" fill="${V.fill || '#cfe03a'}" stroke="${INK}" stroke-width="${inkW}" stroke-linejoin="round"/>` +
+          band(y0 + H * .56) + band(y0 + H * .74) + `</g></g>`;
+        p.after(n);
+      }
     }
   }
 
   window.Peeps = {
     add(id, spec) { if (specs[id]) throw new Error('duplicate character id ' + id); specs[id] = spec; },
+    at, onFrame(fn) { hooks.push(fn); },
     bind(tl, duration) { tl.to({}, { duration, ease: 'none', onUpdate() { frame(tl.time()); } }, 0); },
     frame,
     async ready(gate = 'peeps') {

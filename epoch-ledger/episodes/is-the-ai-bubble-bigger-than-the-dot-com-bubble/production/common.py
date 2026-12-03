@@ -1,4 +1,4 @@
-"""Shared production pieces: narration timing lookups, rig-v4 sprites in a set, layers, tags, page CSS and JS helpers.
+"""Shared production pieces: narration timing lookups, Open Peeps people in a set, layers, tags, page CSS and JS helpers.
 
 Every time in a shot comes from the locked narration (line start/end or a Whisper word start), never typed seconds.
 Original implementation.
@@ -53,39 +53,46 @@ def WE(word: str, after: float = 0.0) -> float:
     raise KeyError(word)
 
 
-# ── characters in a set: a rig-v4 sprite placed at a projected foot point ────────────────────────────────────────
-H_M = 1.88                      # metres spanned by a sprite's 1000 units
+# ── people in a set: Open Peeps (kit/peeps.py + kit/peeps.js) placed at a projected foot point ────────────────────
+H_REF_M = 1.78          # an adult's height in metres
+H_REF_U = 2870.0        # the same adult in the artist's root units (Short 4 head on walking-1, foot to hair top)
+_CAST = None
 
 
-class Sprite:
-    def __init__(self, pid: str, cam, foot, width: int = 800, anchor: float = .5, height_m: float = H_M):
-        f = cam.project(foot)
-        h = cam.project([foot[0], foot[1] + height_m, foot[2]])
-        self.pid, self.cam, self.foot, self.W, self.hm = pid, cam, list(foot), width, height_m
-        self.s = (f[1] - h[1]) / 1000
-        self.x, self.y = f[0] - width * anchor * self.s, h[1]
-        self.cx = width * anchor
-
-    def local(self, p):
-        """World point → sprite-local px (x, y, z toward the viewer)."""
-        q = self.cam.project(p)
-        return [round((q[0] - self.x) / self.s, 1), round((q[1] - self.y) / self.s, 1), round((p[2] - self.foot[2]) * 1000 / self.hm, 1)]
-
-    def screen(self, p):
-        q = self.cam.project(p)
-        return [round(q[0], 1), round(q[1], 1)]
-
-    def svg(self, extra: str = "") -> str:
-        return (f'<svg class="spr" x="{self.x:.1f}" y="{self.y:.1f}" width="{self.W * self.s:.1f}" height="{1000 * self.s:.1f}" '
-                f'viewBox="0 0 {self.W} 1000" overflow="visible"><g id="{self.pid}"></g>{extra}</svg>')
-
-    def reg(self) -> str:
-        return f"SPR['{self.pid}'] = [{self.x:.2f}, {self.y:.2f}, {self.s:.5f}];"
+def cast():
+    """the approved cast (production/peeps_cast.py), composed once per build"""
+    global _CAST
+    if _CAST is None:
+        import peeps_cast
+        _CAST = peeps_cast.cast()
+    return _CAST
 
 
-def person_js(pid: str, who: str, x: float, yaw: float, blink_seed: int, t0: float, t1: float) -> str:
-    return (f"R4.create('{pid}', Object.assign({{ look: CAST['{who}'].look, build: CAST['{who}'].build || {{}}, x: {x}, yaw: {yaw}, "
-            f"ground: 990, blinkSeed: {blink_seed}, t0: {t0:.2f}, t1: {t1:.2f} }})); DECO.add('{pid}', '{who}');")
+def unit_at(cam, foot, k: float = 1.0) -> float:
+    """design px per artist root unit for a person standing at world point `foot` (k: their height relative to 1.78 m)"""
+    f, h = cam.project(foot), cam.project([foot[0], foot[1] + 1.0, foot[2]])
+    return (f[1] - h[1]) * H_REF_M / H_REF_U * k
+
+
+def person(pid: str, cid: str, body: str, cam, foot, host: str, k: float = 1.0, t0: float = 0, t1: float = 0, seed: int = 1,
+           dx: float = 0, dy: float = 0, **kw) -> str:
+    """Peeps.add(...) for a character standing at world point `foot` seen by `cam` (in the host's 1920x1080 design px)"""
+    p = cam.project(foot)
+    kw.setdefault("blinks", __import__("kit.peeps", fromlist=["blinks"]).blinks(seed, t0, t1))
+    kw.setdefault("zoom", 1.5)
+    return cast().add_js(pid, cid, body, host=host, x=round(p[0] + dx, 1), y=round(p[1] + dy, 1), height=0,
+                         unit=round(unit_at(cam, foot, k), 5), **kw)
+
+
+def work(t0: float, t1: float, lo: float, hi: float, period: float = 1.25) -> list[list[float]]:
+    """joint keys for a repeated working stroke (feeding, pulling): reach (lo) and draw (hi), a little uneven like hands"""
+    out, t, k = [[round(t0, 3), 0.0]], t0 + .15, 0
+    while t < t1 - .2:
+        out.append([round(t, 3), lo if k % 2 == 0 else hi * (1 - .15 * (k % 3))])
+        t += period * (.45 if k % 2 == 0 else .55)
+        k += 1
+    out.append([round(t1, 3), 0.0])
+    return out
 
 
 def layer(sid: str, k: str, depth: float, inner: str, style: str = "") -> str:
@@ -134,51 +141,21 @@ CSS = """
 .note{position:absolute;font:700 34px Inter;color:#fff3d6;text-shadow:0 2px 10px #000,0 0 2px #000;white-space:nowrap}
 """
 
-# per-frame decorations drawn after rig v4 redraws a character (hard hat, vest stripes) and live FX callbacks
-DECO_JS = r"""
-const SPR = {};
-const DECO = { list: [], fx: [],
-  add(id, who) { DECO.list.push([id, who]); },
-  onFrame(fn) { DECO.fx.push(fn); },
-  hand(id, side) { const c = R4.chars[id], S = SPR[id]; if (!c || !c.J || !S) return [0, 0]; const w = c.J['wrist' + side];
-    return [S[0] + w[0] * S[2], S[1] + w[1] * S[2]]; },
-  grip(id, side, k) { const c = R4.chars[id], S = SPR[id]; if (!c || !c.J || !S) return [0, 0]; const w = c.J['wrist' + side], e = c.J['elbow' + side];
-    const a = Math.atan2(w[1] - e[1], w[0] - e[0]); return [S[0] + (w[0] + Math.cos(a) * (k || 30)) * S[2], S[1] + (w[1] + Math.sin(a) * (k || 30)) * S[2]]; },
-  draw(t) {
-    for (const [id, who] of DECO.list) { const c = R4.chars[id]; if (!c || !c.J) continue; const cast = CAST[who];
-      if (cast.hivis) DECO.bands(c);
-      if (cast.hat) DECO.hat(c, cast.hat);
-      if (cast.cap) DECO.cap(c, cast.cap); }
-    for (const f of DECO.fx) f(t);
-  },
-  hat(c, colour) { const J = c.J, H = J.head, R = c.b.head, f = J.headAx.f[0], cx = H[0] + f * R * .08, top = H[1] - R * 1.32, bw = R * 1.22;
-    c.body.insertAdjacentHTML('beforeend',
-      `<path d="M${cx - bw} ${H[1] - R * .42} Q${cx - bw * .95} ${top} ${cx} ${top} Q${cx + bw * .95} ${top} ${cx + bw} ${H[1] - R * .42} Z" fill="${colour}" stroke="#1b1410" stroke-width="3"/>` +
-      `<path d="M${cx - bw * .5} ${top + R * .12} Q${cx} ${top - R * .02} ${cx + bw * .5} ${top + R * .12}" stroke="#fff" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"/>` +
-      `<path d="M${cx - bw * 1.08 + f * R * .25} ${H[1] - R * .42} L${cx + bw * 1.08 + f * R * .45} ${H[1] - R * .42}" stroke="#1b1410" stroke-width="9" stroke-linecap="round"/>` +
-      `<path d="M${cx - bw * 1.08 + f * R * .25} ${H[1] - R * .42} L${cx + bw * 1.08 + f * R * .45} ${H[1] - R * .42}" stroke="${colour}" stroke-width="5" stroke-linecap="round"/>`); },
-  // a baseball cap: crown on the skull, brim toward where the face points (1999 crew cap)
-  cap(c, colour) { const J = c.J, H = J.head, R = c.b.head, f = J.headAx.f[0], fz = J.headAx.f[2], cx = H[0] + f * R * .04, top = H[1] - R * 1.2, bw = R * 1.04, y0 = H[1] - R * .5;
-    const bx = cx + f * R * 1.15, bl = R * (.55 + .5 * Math.abs(f));
-    c.body.insertAdjacentHTML('beforeend',
-      `<path d="M${cx - bw} ${y0} Q${cx - bw} ${top} ${cx} ${top} Q${cx + bw} ${top} ${cx + bw} ${y0} Z" fill="${colour}" stroke="#1b1410" stroke-width="3"/>` +
-      `<path d="M${cx} ${top + 2} L${cx + f * R * .2} ${y0}" stroke="#1b1410" stroke-width="2" opacity=".4"/>` +
-      `<circle cx="${cx}" cy="${top + 3}" r="${R * .06}" fill="${colour}" stroke="#1b1410" stroke-width="2"/>` +
-      `<rect x="${cx - R * .28 + f * R * .45}" y="${y0 - R * .42}" width="${R * .5}" height="${R * .2}" rx="3" fill="#e8dcc4" opacity="${Math.abs(fz) > .4 ? .9 : 0}"/>` +
-      `<path d="M${cx - bw * (f > .2 ? .2 : 1.02)} ${y0} Q${bx} ${y0 - R * .02 + R * .12 * (1 - Math.abs(f))} ${cx + (f >= 0 ? bw * 1.02 + bl * Math.abs(f) : bw * .2)} ${y0}` +
-      ` L${cx + (f >= 0 ? bw * 1.02 + bl * Math.abs(f) : bw * .2)} ${y0 + R * .07} Q${bx} ${y0 + R * .14 + R * .14 * (1 - Math.abs(f))} ${cx - bw * (f > .2 ? .2 : 1.02) - (f < 0 ? bl * Math.abs(f) : 0)} ${y0 + R * .07} Z" fill="${colour}" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>`); },
-  // hi-vis reflective bands, clipped to the torso shape so they never float off the body
-  bands(c) { const J = c.J, b = c.b, w = b.shW * 1.3, tor = c.body.querySelector(`path[fill*="${c.id}-gt"]`);
-    if (!tor) return; const id = c.id + '-tclip', d = tor.getAttribute('d');
-    // inserted right after the torso shape, so arms drawn in front still cover the bands
-    tor.insertAdjacentHTML('afterend', `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">` + [J.chest[1] + 70, J.waist[1] - 6].map(y =>
-      `<rect x="${J.chest[0] - w}" y="${y}" width="${w * 2}" height="16" fill="#e8eef0" stroke="#1b1410" stroke-width="1.5" opacity=".95"/><rect x="${J.chest[0] - w}" y="${y + 5}" width="${w * 2}" height="5" fill="#b8c4c8"/>`).join('') + '</g>'); },
-  stripes(c) { const J = c.J, b = c.b, w = b.shW;
-    [J.chest[1] + 90, J.waist[1] + 10].forEach(y => c.body.insertAdjacentHTML('beforeend',
-      `<rect x="${J.chest[0] - w}" y="${y}" width="${w * 2}" height="13" fill="#eceadf" opacity=".9" stroke="#1b1410" stroke-width="1.5"/>`)); },
-  attach(tl) { DECO.draw(tl.time()); tl.fromTo(document.body, { '--deco': 0 }, { '--deco': 1, duration: tl.duration(), ease: 'none', immediateRender: false,
-      onUpdate() { DECO.draw(this.startTime() + this.time()); } }, 0); },
-};
+# shared page JS: effects that follow a person's hand, and a seekable tween along a path
+SHARED_JS = r"""
+// a cable or strand: from a reel, through a hand, into a duct; its jacket marks slide while it is being fed
+function cableFX(sel, o) { const el = document.querySelector(sel); if (!el) return;
+  Peeps.onFrame(t => { if (t < o.t0 - .1 || t > o.t1 + .1) return; const r = o.reel, q = o.into, h = Peeps.at(o.who, o.grip, o.joint);
+    const feed = Math.max(0, Math.min(t, o.stop || o.t1) - o.t0) * (o.speed || 90);
+    let d = `M${r[0]} ${r[1]} Q${(r[0] + h[0]) / 2} ${Math.max(r[1], h[1]) + (o.sag || 80)} ${h[0]} ${h[1]}`;
+    if (q) d += ` Q${(h[0] + q[0]) / 2 + (o.bend || 0)} ${Math.max(h[1], q[1]) + 20} ${q[0]} ${q[1]}`;
+    el.innerHTML = `<path d="${d}" stroke="#14110e" stroke-width="${o.w + 5}" fill="none" stroke-linecap="round"/>` +
+      `<path d="${d}" stroke="${o.col}" stroke-width="${o.w}" fill="none" stroke-linecap="round"/>` +
+      `<path d="${d}" stroke="${o.mark || '#fff3e0'}" stroke-width="${o.w * .3}" fill="none" stroke-dasharray="3 40" stroke-dashoffset="${-feed}" opacity=".7"/>` +
+      (o.glint ? (() => { const g = Math.max(0, 1 - Math.abs(t - o.glint - .35) / .9) * (t >= o.glint ? 1 : 0), tip = [h[0] + o.tip[0], h[1] + o.tip[1]];
+        return `<path d="M${h[0]} ${h[1]} Q${h[0] + o.tip[0] * .4} ${h[1] + o.tip[1] * .9} ${tip[0]} ${tip[1]}" stroke="#efe6cf" stroke-width="2.6" fill="none" stroke-linecap="round"/>` +
+          (g > 0 ? `<circle cx="${tip[0]}" cy="${tip[1]}" r="${30 + 70 * g}" fill="url(#glint)" opacity="${g}"/><path d="M${tip[0] - 90 * g} ${tip[1]} H${tip[0] + 90 * g} M${tip[0]} ${tip[1] - 60 * g} V${tip[1] + 60 * g}" stroke="#fffbe8" stroke-width="2.5" opacity="${g}"/>`
+                 : `<circle cx="${tip[0]}" cy="${tip[1]}" r="3.5" fill="#fffbe8" opacity=".85"/>`); })() : ''); }); }
 // tween a set of keyframed points over time as a function of time (deterministic and seekable)
 function along(sel, pts, t0, t1, o) { o = o || {}; const el = document.querySelector(sel); if (!el) return; const n = pts.length - 1;
   const L = [0]; for (let i = 1; i <= n; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -188,9 +165,3 @@ function along(sel, pts, t0, t1, o) { o = o || {}; const el = document.querySele
   const ease = gsap.parseEase(o.ease || 'power1.inOut'); place(0);
   tl.fromTo(el, { '--u': 0 }, { '--u': 1, duration: t1 - t0, ease: 'none', immediateRender: false, onUpdate() { place(ease(this.progress())); } }, t0); }
 """
-
-
-def cast_json() -> str:
-    import sb  # storyboard cast (the approved looks)
-    cast = json.loads(json.dumps(sb.CAST))
-    return json.dumps(cast)

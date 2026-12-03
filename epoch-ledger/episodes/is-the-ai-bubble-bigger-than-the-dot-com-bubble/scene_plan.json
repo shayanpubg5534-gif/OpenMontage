@@ -1,0 +1,3498 @@
+{
+ "episode": "is-the-ai-bubble-bigger-than-the-dot-com-bubble",
+ "direction": 2,
+ "figures": "production/figures.py",
+ "shots": [
+  {
+   "id": "s01a",
+   "sequence": "q01",
+   "beat": {
+    "t": "0.000-6.560",
+    "narration": "In 1999, investors believed the internet was going to change the world."
+   },
+   "understanding": "In 1999 people believed in the internet: a busy online store's floor, its share price climbing",
+   "shot": "wide",
+   "focal_point": "the packer passing a sealed carton; the share-price board",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "lightfx"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the share-price board starts to climb",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "hook",
+   "rationale": "q01 · The strand and the falling sky: In 1999 people believed in the internet: a busy online store's floor, its share price climbing",
+   "meaning": {
+    "what": "In 1999 people believed in the internet: a busy online store's floor, its share price climbing",
+    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
+    "consequence": "Vertigo: being right about the future and losing anyway."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "the film opens"
+   },
+   "acting": [
+    {
+     "who": "packer",
+     "wants": "to keep the line moving",
+     "does": "passes a sealed carton from his palm onto the conveyor, then looks up at the climbing share-price board",
+     "feels": "pride"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "lightfx"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s01b",
+   "sequence": "q01",
+   "beat": {
+    "t": "6.560-8.994",
+    "narration": "They were right. but that didn't"
+   },
+   "understanding": "They were right: the technology was real, and it was being laid in the ground",
+   "shot": "medium-close",
+   "focal_point": "one glass fibre in Dale's hand",
+   "technique": [
+    "scene3d",
+    "peeps"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the fibre in his hand flares in the low sun",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "hook",
+   "rationale": "q01 · The strand and the falling sky: They were right: the technology was real, and it was being laid in the ground",
+   "meaning": {
+    "what": "They were right: the technology was real, and it was being laid in the ground",
+    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
+    "consequence": "Vertigo: being right about the future and losing anyway."
+   },
+   "world": "w1",
+   "transition_in": {
+    "motive": "match on belief: from the store that sold online to the cable that carried it"
+   },
+   "acting": [
+    {
+     "who": "Dale",
+     "wants": "to finish the splice before sunrise",
+     "does": "draws one glass fibre out of the bundle; it catches the sun",
+     "feels": "quiet pride"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s01c",
+   "sequence": "q01",
+   "beat": {
+    "t": "8.994-13.439",
+    "narration": "stop trillions of dollars in market value from disappearing."
+   },
+   "understanding": "The market value of US companies' shares fell from $16.3T to $8.7T, a fall of about $7.6 trillion (Fed Z.1)",
+   "shot": "chart",
+   "focal_point": "the falling brass line",
+   "technique": [
+    "standalone-chart",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the line peaks: $16.3T trillion, Q1 2000",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "hook",
+   "rationale": "q01 · The strand and the falling sky: The market value of US companies' shares fell from $16.3T to $8.7T, a fall of about $7.6 trillion (Fed Z.1)",
+   "meaning": {
+    "what": "The market value of US companies' shares fell from $16.3T to $8.7T, a fall of about $7.6 trillion (Fed Z.1)",
+    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
+    "consequence": "Vertigo: being right about the future and losing anyway."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "the strand's light becomes the ledger's brass line"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart",
+    "diagram"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s01d",
+   "sequence": "q01",
+   "beat": {
+    "t": "13.439-15.649",
+    "narration": "Companies collapsed,"
+   },
+   "understanding": "Companies collapsed: the same store, 2001, stops; the lamps go out",
+   "shot": "medium",
+   "focal_point": "the packer under the failing lamps",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "lightfx"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the board crashes and the lamps clunk off; he sets the carton down",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "hook",
+   "rationale": "q01 · The strand and the falling sky: Companies collapsed: the same store, 2001, stops; the lamps go out",
+   "meaning": {
+    "what": "Companies collapsed: the same store, 2001, stops; the lamps go out",
+    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
+    "consequence": "Vertigo: being right about the future and losing anyway."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "the same place two years later: what the belief built, switched off"
+   },
+   "acting": [
+    {
+     "who": "packer",
+     "wants": "to keep working",
+     "does": "looks up as the lamps die, sets his carton down on the dead belt, his shoulders drop",
+     "feels": "disbelief, then defeat"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "lightfx"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s01e",
+   "sequence": "q01",
+   "beat": {
+    "t": "15.649-17.889",
+    "narration": "investors lost fortunes, and"
+   },
+   "understanding": "Investors lost fortunes: Dale, at his kitchen table, reads his statement",
+   "shot": "medium-close",
+   "focal_point": "Dale's face over the statement",
+   "technique": [
+    "peeps",
+    "2.5d"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "Dale lowers his head and shuts his eyes",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "hook",
+   "rationale": "q01 · The strand and the falling sky: Investors lost fortunes: Dale, at his kitchen table, reads his statement",
+   "meaning": {
+    "what": "Investors lost fortunes: Dale, at his kitchen table, reads his statement",
+    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
+    "consequence": "Vertigo: being right about the future and losing anyway."
+   },
+   "world": "w2",
+   "transition_in": {
+    "motive": "from the company's loss to one investor's: the human cost"
+   },
+   "acting": [
+    {
+     "who": "Dale",
+     "wants": "for the number to be wrong",
+     "does": "reads the statement on the table, lowers his head and shuts his eyes",
+     "feels": "shame and loss"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "peeps",
+    "2.5d"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s01f",
+   "sequence": "q01",
+   "beat": {
+    "t": "17.889-21.509",
+    "narration": "one of the greatest technological revolutions in history became"
+   },
+   "understanding": "One of the greatest technological revolutions: the fibre build-out, coast to coast",
+   "shot": "establishing",
+   "focal_point": "the trench running to the horizon",
+   "technique": [
+    "scene3d",
+    "peeps"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "Dale looks down the line in awe",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "hook",
+   "rationale": "q01 · The strand and the falling sky: One of the greatest technological revolutions: the fibre build-out, coast to coast",
+   "meaning": {
+    "what": "One of the greatest technological revolutions: the fibre build-out, coast to coast",
+    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
+    "consequence": "Vertigo: being right about the future and losing anyway."
+   },
+   "world": "w1",
+   "transition_in": {
+    "motive": "back to the trench, wider: the scale of what was being built"
+   },
+   "acting": [
+    {
+     "who": "Dale",
+     "wants": "to see how far it goes",
+     "does": "sits on the spoil at the trench edge and looks down its length",
+     "feels": "awe"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): the crane-up reveals the full length of the route",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s01g",
+   "sequence": "q01",
+   "beat": {
+    "t": "21.509-26.563",
+    "narration": "associated with one of its most spectacular financial disasters."
+   },
+   "understanding": "…and it became associated with a spectacular financial disaster: the strand goes into the ground, dark",
+   "shot": "medium",
+   "focal_point": "Dale feeding the dark bundle into the duct",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "lightfx"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "cloud crosses the sun",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "hook",
+   "rationale": "q01 · The strand and the falling sky: …and it became associated with a spectacular financial disaster: the strand goes into the ground, dark",
+   "meaning": {
+    "what": "…and it became associated with a spectacular financial disaster: the strand goes into the ground, dark",
+    "why": "The internet's believers were right about the technology and still lost: technology and investment are different bets.",
+    "consequence": "Vertigo: being right about the future and losing anyway."
+   },
+   "world": "w1",
+   "transition_in": {
+    "motive": "closer again: the same work, now under the shadow of what followed"
+   },
+   "acting": [
+    {
+     "who": "Dale",
+     "wants": "to land the bundle",
+     "does": "feeds the dark bundle down into the duct hand over hand, stops on 'disasters' and looks up as the sun goes in",
+     "feels": "unease"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "lightfx"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s02a",
+   "sequence": "q02",
+   "beat": {
+    "t": "26.563-36.481",
+    "narration": "More than two decades later, another technological revolution is attracting extraordinary amounts of money. artificial intelligence."
+   },
+   "understanding": "Twenty-seven years later, his daughter lays cable for AI data centres: another revolution, more money",
+   "shot": "medium",
+   "focal_point": "Ines pulling cable",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "lightfx"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "she leans into the pull",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "character",
+   "rationale": "q02 · The daughter's trench: Twenty-seven years later, his daughter lays cable for AI data centres: another revolution, more money",
+   "meaning": {
+    "what": "Twenty-seven years later, his daughter lays cable for AI data centres: another revolution, more money",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "match cut on the trench: father to daughter, 1999 to 2026"
+   },
+   "acting": [
+    {
+     "who": "Ines",
+     "wants": "to land the cable before the crane needs the bay",
+     "does": "pulls high-voltage cable into the duct hand over hand, stops and looks up as the halls light",
+     "feels": "pride, and the size of it"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "lightfx"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s02b",
+   "sequence": "q02",
+   "beat": {
+    "t": "36.481-40.961",
+    "narration": "Technology giants are constructing enormous data centers."
+   },
+   "understanding": "Technology giants are building enormous data centres",
+   "shot": "establishing",
+   "focal_point": "the roof truss rising on the crane",
+   "technique": [
+    "scene3d",
+    "three_kit"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a roof truss rises on the crane",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "character",
+   "rationale": "q02 · The daughter's trench: Technology giants are building enormous data centres",
+   "meaning": {
+    "what": "Technology giants are building enormous data centres",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "she looks up; we rise to what she sees"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "three_kit"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s02c",
+   "sequence": "q02",
+   "beat": {
+    "t": "40.961-45.241",
+    "narration": "Semiconductor companies are selling advanced processors."
+   },
+   "understanding": "Chip makers are selling advanced processors: a tray of them slides into a rack",
+   "shot": "insert",
+   "focal_point": "the server tray's processors",
+   "technique": [
+    "diagram",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the rack's lights come on",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "character",
+   "rationale": "q02 · The daughter's trench: Chip makers are selling advanced processors: a tray of them slides into a rack",
+   "meaning": {
+    "what": "Chip makers are selling advanced processors: a tray of them slides into a rack",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "inside the hall: what the building is for"
+   },
+   "insert_reason": "insert: the processors are the product being sold; their scale needs a close-up",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "scene3d"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s02d",
+   "sequence": "q02",
+   "beat": {
+    "t": "45.241-52.253",
+    "narration": "Investors are betting on a future where intelligent machines transform nearly every industry."
+   },
+   "understanding": "Investors are betting that AI will change nearly every industry (brass: expected, not earned)",
+   "shot": "diagram",
+   "focal_point": "brass lines reaching the industries",
+   "technique": [
+    "diagram",
+    "motion.js"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a brass line reaches health care",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "character",
+   "rationale": "q02 · The daughter's trench: Investors are betting that AI will change nearly every industry (brass: expected, not earned)",
+   "meaning": {
+    "what": "Investors are betting that AI will change nearly every industry (brass: expected, not earned)",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "abstract: the investors' bet, beyond any one place",
+   "transition_in": {
+    "motive": "from the hardware to the money betting on it"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "motion.js"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s02e",
+   "sequence": "q02",
+   "beat": {
+    "t": "52.253-57.643",
+    "narration": "But beneath this historic investment, boom, lies an uncomfortable question."
+   },
+   "understanding": "Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark",
+   "shot": "establishing",
+   "focal_point": "the old strand under the new cables",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the frame sinks below the ground: new cables, then the old dark strand",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "character",
+   "rationale": "q02 · The daughter's trench: Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark",
+   "meaning": {
+    "what": "Beneath the boom: her new cables near the surface, and under them the old 1999 strand, still dark",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "'beneath', literally"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): the frame sinks below the ground: new cables, then the old dark strand",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "s02f",
+   "sequence": "q02",
+   "beat": {
+    "t": "57.643-66.213",
+    "narration": "is humanity building its next great economic revolution or repeating one of its most expensive financial mistakes?"
+   },
+   "understanding": "The question: a new revolution, or a repeat of an expensive mistake?",
+   "shot": "wide",
+   "focal_point": "Ines, small under the halls; then the split",
+   "technique": [
+    "scene3d",
+    "peeps"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the frame widens until she is small",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "character",
+   "rationale": "q02 · The daughter's trench: The question: a new revolution, or a repeat of an expensive mistake?",
+   "meaning": {
+    "what": "The question: a new revolution, or a repeat of an expensive mistake?",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "up from the strand to the people above it"
+   },
+   "acting": [
+    {
+     "who": "Ines",
+     "wants": "to take in what she is building",
+     "does": "stands on the campus looking up at the halls; the frame widens until she is small",
+     "feels": "the size of it, and doubt"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): the frame widens until she is small",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s02g",
+   "sequence": "q02",
+   "beat": {
+    "t": "66.213-73.632",
+    "narration": "To understand the answer, we need to travel back to a time when the internet was still new."
+   },
+   "understanding": "To answer it we go back to 1999",
+   "shot": "establishing",
+   "focal_point": "the old strand, then the 1999 trench",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the strand dissolves into the 1999 trench at dawn",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "character",
+   "rationale": "q02 · The daughter's trench: To answer it we go back to 1999",
+   "meaning": {
+    "what": "To answer it we go back to 1999",
+    "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
+    "consequence": "Awe at the scale, and a first unease."
+   },
+   "world": "w1",
+   "transition_in": {
+    "motive": "follow the strand back in time"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): the strand dissolves into the 1999 trench at dawn",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q03a",
+   "sequence": "q03",
+   "beat": {
+    "t": "73.632-83.165",
+    "narration": "During the early 1990s, the internet began to change from a specialized network into something ordinary people could use."
+   },
+   "understanding": "In the 1990s the internet went from a specialist network to something ordinary people used",
+   "shot": "establishing",
+   "focal_point": "the strand leaving the trench",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "map"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the camera rises off the trench along the strand",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q03 · The strand's reach: In the 1990s the internet went from a specialist network to something ordinary people used",
+   "meaning": {
+    "what": "In the 1990s the internet went from a specialist network to something ordinary people used",
+    "why": "Why the internet looked like an enormous opportunity.",
+    "consequence": "The optimism of 1999."
+   },
+   "world": "w1",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Dale",
+     "wants": "to close the splice case",
+     "does": "seals the splice case and lowers it into the trench",
+     "feels": "satisfaction"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): the camera rises off the trench along the strand",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "map"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q03b",
+   "sequence": "q03",
+   "beat": {
+    "t": "83.165-93.204",
+    "narration": "For the first time, a business could reach customers around the world without opening a single store, and information could travel almost instantly."
+   },
+   "understanding": "A business could reach customers anywhere without a shop; information travelled almost instantly",
+   "shot": "map",
+   "focal_point": "routes drawing between towns",
+   "technique": [
+    "map",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "parcel routes run from one warehouse to many doors",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q03 · The strand's reach: A business could reach customers anywhere without a shop; information travelled almost instantly",
+   "meaning": {
+    "what": "A business could reach customers anywhere without a shop; information travelled almost instantly",
+    "why": "Why the internet looked like an enormous opportunity.",
+    "consequence": "The optimism of 1999."
+   },
+   "world": "abstract: a map of the US (illustrative routes)",
+   "transition_in": {
+    "motive": "the camera rises from one trench to the network it joins"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "map",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q03c",
+   "sequence": "q03",
+   "beat": {
+    "t": "93.204-97.980",
+    "narration": "Entire industries suddenly appeared vulnerable to disruption."
+   },
+   "understanding": "Whole industries looked open to disruption",
+   "shot": "map",
+   "focal_point": "high-street shops dimming",
+   "technique": [
+    "map",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the shops dim as the online routes brighten",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q03 · The strand's reach: Whole industries looked open to disruption",
+   "meaning": {
+    "what": "Whole industries looked open to disruption",
+    "why": "Why the internet looked like an enormous opportunity.",
+    "consequence": "The optimism of 1999."
+   },
+   "world": "abstract: a map of the US",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "map",
+    "diagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "q03d",
+   "sequence": "q03",
+   "beat": {
+    "t": "97.980-112.335",
+    "narration": "Entrepreneurs recognised an enormous opportunity. Online shopping, digital advertising, internet banking, and electronic communication promise to change the way economies operated."
+   },
+   "understanding": "Entrepreneurs saw the opportunity: online shopping, advertising, banking and communication",
+   "shot": "diagram",
+   "focal_point": "four new businesses lighting",
+   "technique": [
+    "diagram",
+    "motion.js"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a basket lights",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q03 · The strand's reach: Entrepreneurs saw the opportunity: online shopping, advertising, banking and communication",
+   "meaning": {
+    "what": "Entrepreneurs saw the opportunity: online shopping, advertising, banking and communication",
+    "why": "Why the internet looked like an enormous opportunity.",
+    "consequence": "The optimism of 1999."
+   },
+   "world": "abstract: the new businesses on the map",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "motion.js"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q03e",
+   "sequence": "q03",
+   "beat": {
+    "t": "112.335-120.819",
+    "narration": "Investors wanted to be part of that future. money began flowing into internet companies at a remarkable pace."
+   },
+   "understanding": "Investors wanted in: money flowed into internet companies at a remarkable pace",
+   "shot": "diagram",
+   "focal_point": "brass money flowing in",
+   "technique": [
+    "diagram",
+    "motion.js"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the brass streams pour into the start-up windows",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q03 · The strand's reach: Investors wanted in: money flowed into internet companies at a remarkable pace",
+   "meaning": {
+    "what": "Investors wanted in: money flowed into internet companies at a remarkable pace",
+    "why": "Why the internet looked like an enormous opportunity.",
+    "consequence": "The optimism of 1999."
+   },
+   "world": "abstract: the new businesses on the map",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "motion.js"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q04a",
+   "sequence": "q04",
+   "beat": {
+    "t": "120.819-131.413",
+    "narration": "but something unusual happened. Instead of valuing businesses primarily on their profits, investors increasingly valued them on their potential."
+   },
+   "understanding": "Investors began valuing companies on potential, not profits",
+   "shot": "diagram",
+   "focal_point": "two columns: profits and potential",
+   "technique": [
+    "diagram",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the profits column stays empty",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q04 · The packing floor: Investors began valuing companies on potential, not profits",
+   "meaning": {
+    "what": "Investors began valuing companies on potential, not profits",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "the board from the opening, now explained"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "scene3d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q04b",
+   "sequence": "q04",
+   "beat": {
+    "t": "131.413-148.330",
+    "narration": "Website visitors, user growth and market share became important indicators of success, even when companies were losing money. Many businesses believed that profitability could come later. The immediate priority was expansion."
+   },
+   "understanding": "Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first",
+   "shot": "wide",
+   "focal_point": "counters ticking up over a losing floor",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a coral loss counter turns beside them",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q04 · The packing floor: Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first",
+   "meaning": {
+    "what": "Visitors, growth and market share became the measures of success, even while losing money; profit could wait, expansion came first",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "shift lead",
+     "wants": "to hit the visitor target",
+     "does": "ticks the visitor count on her clipboard and waves another bay into use",
+     "feels": "drive"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q04c",
+   "sequence": "q04",
+   "beat": {
+    "t": "148.330-158.024",
+    "narration": "Imagine launching an online store that loses money on every order. Each $20 sale costs $25 to deliver."
+   },
+   "understanding": "One order: a $20-dollar sale that costs $25 to deliver",
+   "shot": "medium-close",
+   "focal_point": "one carton with two tags",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a green $20 sale tag",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q04 · The packing floor: One order: a $20-dollar sale that costs $25 to deliver",
+   "meaning": {
+    "what": "One order: a $20-dollar sale that costs $25 to deliver",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "close in on one order"
+   },
+   "acting": [
+    {
+     "who": "packer",
+     "wants": "to get the order out",
+     "does": "tapes the carton shut and slaps on the label",
+     "feels": "busy"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q04d",
+   "sequence": "q04",
+   "beat": {
+    "t": "158.024-178.081",
+    "narration": "Under normal circumstances, investors would question whether such a business could survive. But during the dot -com boom, rapid expansion could attract additional investment and push a company's valuation even higher. More orders meant bigger losses and yet a higher price for the company."
+   },
+   "understanding": "More orders meant bigger losses, and a higher price for the company",
+   "shot": "wide",
+   "focal_point": "the loss counter and valuation board climbing together",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the packer glances at the loss tray",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q04 · The packing floor: More orders meant bigger losses, and a higher price for the company",
+   "meaning": {
+    "what": "More orders meant bigger losses, and a higher price for the company",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "packer",
+     "wants": "to keep up with the line",
+     "does": "slides carton after carton to the van, glancing up at the climbing board",
+     "feels": "pride turning to doubt"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q04e",
+   "sequence": "q04",
+   "beat": {
+    "t": "178.081-200.579",
+    "narration": "The expectation was that once the company became large enough, profits would eventually follow. sometimes that expectation was reasonable. Sometimes, it was little more than speculation. and as stock prices continued rising, distinguishing between the two became increasingly difficult."
+   },
+   "understanding": "The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
+   "shot": "medium",
+   "focal_point": "the road to 'profits'",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "some cartons carry a sound green seal",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q04 · The packing floor: The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
+   "meaning": {
+    "what": "The bet was that size would bring profits; sometimes reasonable, sometimes speculation, and rising prices hid the difference",
+    "why": "A business that loses money per order loses more as it grows, yet its price rose.",
+    "consequence": "The absurdity, felt, not mocked."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q05a",
+   "sequence": "q05",
+   "beat": {
+    "t": "200.579-207.160",
+    "narration": "By the beginning of 2000, enthusiasm for internet companies had reached fever pitch."
+   },
+   "understanding": "By 2000 the fever peaked: Dale put $10,000 into a tech fund",
+   "shot": "medium",
+   "focal_point": "Dale opening the welcome statement",
+   "technique": [
+    "peeps",
+    "2.5d"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "he opens it: $10,000 invested",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q05 · The statement on the table: By 2000 the fever peaked: Dale put $10,000 into a tech fund",
+   "meaning": {
+    "what": "By 2000 the fever peaked: Dale put $10,000 into a tech fund",
+    "why": "Prices rose fastest when businesses were weakest.",
+    "consequence": "Euphoria with a crack in it."
+   },
+   "world": "w2",
+   "transition_in": {
+    "motive": "from the store's board to one family's stake"
+   },
+   "acting": [
+    {
+     "who": "Dale",
+     "wants": "to share in the boom he is building",
+     "does": "opens the fund's welcome letter at the kitchen table and smiles",
+     "feels": "hope"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "peeps",
+    "2.5d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q05b",
+   "sequence": "q05",
+   "beat": {
+    "t": "207.160-217.339",
+    "narration": "The NASDAQ composite, heavily influenced by technology stocks, had climbed roughly 86% in 1999 alone."
+   },
+   "understanding": "The Nasdaq Composite rose about 86% in 1999 (daily closes 2,192.69 → 4,069.31)",
+   "shot": "chart",
+   "focal_point": "the Nasdaq 1999 line climbing up the wall",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the real Nasdaq daily line climbs through 1999",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q05 · The statement on the table: The Nasdaq Composite rose about 86% in 1999 (daily closes 2,192.69 → 4,069.31)",
+   "meaning": {
+    "what": "The Nasdaq Composite rose about 86% in 1999 (daily closes 2,192.69 → 4,069.31)",
+    "why": "Prices rose fastest when businesses were weakest.",
+    "consequence": "Euphoria with a crack in it."
+   },
+   "world": "w2",
+   "transition_in": {
+    "motive": "the printed line becomes the real one"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q05c",
+   "sequence": "q05",
+   "beat": {
+    "t": "217.339-235.893",
+    "narration": "But beneath the rising stock prices, many businesses were struggling. They were spending heavily on advertising, employees and infrastructure without earning enough revenue to sustain themselves. Their survival depended on investors continuing to provide capital."
+   },
+   "understanding": "Underneath, many businesses spent more than they earned and survived only on new investment",
+   "shot": "wide",
+   "focal_point": "a cash tank kept full from outside",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the advertising tap",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q05 · The statement on the table: Underneath, many businesses spent more than they earned and survived only on new investment",
+   "meaning": {
+    "what": "Underneath, many businesses spent more than they earned and survived only on new investment",
+    "why": "Prices rose fastest when businesses were weakest.",
+    "consequence": "Euphoria with a crack in it."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q06a",
+   "sequence": "q06",
+   "beat": {
+    "t": "235.893-268.018",
+    "narration": "then confidence began to disappear. investors began to worry about company valuations and profitability. Stock prices started falling. For businesses that depended on external financing, declining investor confidence became an existential threat. Without fresh capital, they could no longer finance their operations. Companies began shutting down, employees lost their jobs, investors watched their savings evaporate."
+   },
+   "understanding": "Confidence went, prices fell; without new money companies could not pay their way, and shut",
+   "shot": "medium",
+   "focal_point": "the brass pipe slowing, its valve shutting, the bays going dark",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "lightfx",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the pipe sputters",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q06 · The packing floor goes dark, the statement arrives: Confidence went, prices fell; without new money companies could not pay their way, and shut",
+   "meaning": {
+    "what": "Confidence went, prices fell; without new money companies could not pay their way, and shut",
+    "why": "Without fresh capital, the money-losing businesses died, and the index fell 78%.",
+    "consequence": "Loss in the home."
+   },
+   "world": "w3",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "shift lead",
+     "wants": "good news",
+     "does": "watches the board fall, lowers her clipboard and looks to the tank as its valve shuts",
+     "feels": "dread"
+    },
+    {
+     "who": "packer",
+     "wants": "to keep his job",
+     "does": "carries a box of his things past the stopped line toward the door",
+     "feels": "loss"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "lightfx",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q06d",
+   "sequence": "q06",
+   "beat": {
+    "t": "268.018-292.349",
+    "narration": "Between its peak in March 2000 and the subsequent market bottom in 2002, the NASDAQ lost roughly 78% of its value. Imagine investing $10,000 near the peak in a portfolio that tracked the index. Ignoring dividends and fees, that investment would have fallen to about $2,200."
+   },
+   "understanding": "Peak to low the Nasdaq lost about 78% (daily closes 5,048.62, 10 Mar 2000 → 1,114.11, 9 Oct 2002): $10,000 at the peak became about $2,207 (index level only)",
+   "shot": "chart",
+   "focal_point": "the Nasdaq line falling down the wall to the statement",
+   "technique": [
+    "standalone-chart",
+    "peeps",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the line falls to the low",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q06 · The packing floor goes dark, the statement arrives: Peak to low the Nasdaq lost about 78% (daily closes 5,048.62, 10 Mar 2000 → 1,114.11, 9 Oct 2002): $10,000 at the peak became about $2,207 (index level only)",
+   "meaning": {
+    "what": "Peak to low the Nasdaq lost about 78% (daily closes 5,048.62, 10 Mar 2000 → 1,114.11, 9 Oct 2002): $10,000 at the peak became about $2,207 (index level only)",
+    "why": "Without fresh capital, the money-losing businesses died, and the index fell 78%.",
+    "consequence": "Loss in the home."
+   },
+   "world": "w2",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Dale",
+     "wants": "to be wrong about the number",
+     "does": "sets the statement down and rubs his face",
+     "feels": "loss"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): the line runs down the wall onto the statement on the table: $10,000",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart",
+    "peeps",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q07a",
+   "sequence": "q07",
+   "beat": {
+    "t": "292.349-310.108",
+    "narration": "Yet something remarkable happened after the crash. The internet continued growing. In 2000, about four in 10 Americans used the internet. By 2002, as the NASDAQ reached its lowest point, nearly six in 10 did."
+   },
+   "understanding": "The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
+   "shot": "chart",
+   "focal_point": "houses lighting along the street",
+   "technique": [
+    "standalone-chart",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "houses on the street light up",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q07 · Two real lines, one window: The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
+   "meaning": {
+    "what": "The internet kept growing: US users rose from 43.1% (2000) to 58.8% (2002)",
+    "why": "Use kept rising while prices collapsed: the technology was real, the expectations were not.",
+    "consequence": "The penny drops."
+   },
+   "world": "w2",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart",
+    "scene3d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q07b",
+   "sequence": "q07",
+   "beat": {
+    "t": "310.108-321.694",
+    "narration": "Online shopping and digital advertising kept growing and businesses built successful models around technologies that had once attracted excessive speculation."
+   },
+   "understanding": "Online shopping and advertising kept growing into real businesses",
+   "shot": "wide",
+   "focal_point": "a delivery van and a billboard on the street",
+   "technique": [
+    "2.5d",
+    "peeps"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a lit billboard",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q07 · Two real lines, one window: Online shopping and advertising kept growing into real businesses",
+   "meaning": {
+    "what": "Online shopping and advertising kept growing into real businesses",
+    "why": "Use kept rising while prices collapsed: the technology was real, the expectations were not.",
+    "consequence": "The penny drops."
+   },
+   "world": "w2",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Ines (17)",
+     "wants": "her parcel",
+     "does": "takes a delivery at the door",
+     "feels": "ordinary"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "2.5d",
+    "peeps"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q07c",
+   "sequence": "q07",
+   "beat": {
+    "t": "321.694-338.136",
+    "narration": "The internet was not the illusion. the unrealistic financial expectations surrounding many internet companies were. and that distinction is essential to understanding artificial intelligence today."
+   },
+   "understanding": "The internet was real; the financial expectations were the illusion",
+   "shot": "diagram",
+   "focal_point": "the green line staying, the brass outline popping",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the green line holds",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q07 · Two real lines, one window: The internet was real; the financial expectations were the illusion",
+   "meaning": {
+    "what": "The internet was real; the financial expectations were the illusion",
+    "why": "Use kept rising while prices collapsed: the technology was real, the expectations were not.",
+    "consequence": "The penny drops."
+   },
+   "world": "abstract: the two lines",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): dissolve toward 2026",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q08a",
+   "sequence": "q08",
+   "beat": {
+    "t": "338.136-358.234",
+    "narration": "The modern AI boom accelerated sharply once generative AI systems became widely accessible. Suddenly ordinary people could ask a machine to write, code, draw or help with complex tasks and businesses began exploring how it could cut costs and create new services."
+   },
+   "understanding": "AI became something ordinary people could use: ask a machine to write, code or draw",
+   "shot": "medium",
+   "focal_point": "Dale, 71, asking his phone",
+   "technique": [
+    "peeps",
+    "2.5d"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "he asks it; it answers",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q08 · One request, followed down: AI became something ordinary people could use: ask a machine to write, code or draw",
+   "meaning": {
+    "what": "AI became something ordinary people could use: ask a machine to write, code or draw",
+    "why": "AI is a physical industry: chips, servers, cooling, power.",
+    "consequence": "Scale and weight."
+   },
+   "world": "w2",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Dale (71)",
+     "wants": "help with a letter",
+     "does": "points at his phone as it answers",
+     "feels": "amused surprise"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "peeps",
+    "2.5d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q08b",
+   "sequence": "q08",
+   "beat": {
+    "t": "358.234-368.017",
+    "narration": "But artificial intelligence requires more than software. Behind every advanced AI system, lies a vast physical infrastructure."
+   },
+   "understanding": "AI needs more than software: a vast physical system",
+   "shot": "establishing",
+   "focal_point": "the request travelling underground",
+   "technique": [
+    "scene3d",
+    "three_kit"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "it runs along the fibre into the campus",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q08 · One request, followed down: AI needs more than software: a vast physical system",
+   "meaning": {
+    "what": "AI needs more than software: a vast physical system",
+    "why": "AI is a physical industry: chips, servers, cooling, power.",
+    "consequence": "Scale and weight."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "follow the request out of the phone"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): it runs along the fibre into the campus",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "three_kit"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q08c",
+   "sequence": "q08",
+   "beat": {
+    "t": "368.017-387.764",
+    "narration": "Specialized processors perform enormous numbers of calculations. Servers operate inside sophisticated data centres. Cooling systems prevent equipment from overheating. Electricity networks supply the energy necessary to keep these facilities running."
+   },
+   "understanding": "Processors, servers, cooling and power, each revealed on its word",
+   "shot": "close-up",
+   "focal_point": "processor → rack → chiller → substation",
+   "technique": [
+    "three_kit",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "pull back: rows of servers",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q08 · One request, followed down: Processors, servers, cooling and power, each revealed on its word",
+   "meaning": {
+    "what": "Processors, servers, cooling and power, each revealed on its word",
+    "why": "AI is a physical industry: chips, servers, cooling, power.",
+    "consequence": "Scale and weight."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "three_kit",
+    "scene3d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q09a",
+   "sequence": "q09",
+   "beat": {
+    "t": "387.764-414.977",
+    "narration": "Building this infrastructure requires substantial investment. In November, 2026, the European Central Bank highlighted estimates suggesting that cumulative capital expenditure by seven major American technology companies, Alphabet, Amazon, Broadcom, Meta, Microsoft, Nvidia, and Oracle, could reach approximately $5.5 trillion by 2030."
+   },
+   "understanding": "The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
+   "shot": "chart",
+   "focal_point": "a brass outline bar rising over the campus",
+   "technique": [
+    "standalone-chart",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a brass outline bar begins to rise (FORECAST)",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q09 · Brass scaffolding: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
+   "meaning": {
+    "what": "The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
+    "why": "The forecast scale, and that it is a forecast of all capex.",
+    "consequence": "Awe, tempered."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart",
+    "scene3d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q09b",
+   "sequence": "q09",
+   "beat": {
+    "t": "414.977-431.906",
+    "narration": "That is a forecast based on analysts' estimates, not money already spent. Estimates vary widely, and they include all of these companies' capital spending, not only spending on AI. Even so, it shows the sheer scale of the expansion."
+   },
+   "understanding": "It is a forecast, estimates vary, and it covers all their capital spending, not only AI",
+   "shot": "chart",
+   "focal_point": "the FORECAST stamp and the range",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a wide range band",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q09 · Brass scaffolding: It is a forecast, estimates vary, and it covers all their capital spending, not only AI",
+   "meaning": {
+    "what": "It is a forecast, estimates vary, and it covers all their capital spending, not only AI",
+    "why": "The forecast scale, and that it is a forecast of all capex.",
+    "consequence": "Awe, tempered."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): pull back: the bar towers over the halls",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q09c",
+   "sequence": "q09",
+   "beat": {
+    "t": "431.906-448.022",
+    "narration": "Companies are spending today because they expect AI services to generate substantial economic value tomorrow. But spending money and earning profitable returns on that money are two very different things."
+   },
+   "understanding": "Spending now on expected value; spending is not the same as earning a return",
+   "shot": "medium",
+   "focal_point": "Ines between a brass outflow and an empty green meter",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a green returns meter waits, empty",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q09 · Brass scaffolding: Spending now on expected value; spending is not the same as earning a return",
+   "meaning": {
+    "what": "Spending now on expected value; spending is not the same as earning a return",
+    "why": "The forecast scale, and that it is a forecast of all capex.",
+    "consequence": "Awe, tempered."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Ines",
+     "wants": "to finish the hall",
+     "does": "walks past the hall as brass flows out and an empty green meter waits",
+     "feels": "doubt"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q10a",
+   "sequence": "q10",
+   "beat": {
+    "t": "448.022-481.060",
+    "narration": "To understand the financial risks, imagine a simplified artificial intelligence economy. A semiconductor manufacturer produces advanced computing chips. A cloud computing company purchases those chips and installs them inside a data center. an AI developer rents computing capacity from that cloud company to train and operate its models. Finally, businesses and individual customers pay to use the resulting AI services."
+   },
+   "understanding": "A simplified AI economy: chips, cloud, developer, customers",
+   "shot": "establishing",
+   "focal_point": "the Chain landscape",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the chip plant lights",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q10 · The Chain at night: A simplified AI economy: chips, cloud, developer, customers",
+   "meaning": {
+    "what": "A simplified AI economy: chips, cloud, developer, customers",
+    "why": "In the chain, revenue at every stage ultimately depends on outside customers; investors and lenders add funding, not sales.",
+    "consequence": "Clarity: I can see the whole system."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q10b",
+   "sequence": "q10",
+   "beat": {
+    "t": "481.060-498.160",
+    "narration": "Money moves through the system, supporting revenue at every stage. In this simplified chain, only the final customers bring in new revenue from outside. Investors and lenders can also put money in, but that is funding, not sales."
+   },
+   "understanding": "Money flows through; only final customers bring in new revenue from outside; investors' money is funding, not sales",
+   "shot": "wide",
+   "focal_point": "green entering only from the town",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "green enters only from the town",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q10 · The Chain at night: Money flows through; only final customers bring in new revenue from outside; investors' money is funding, not sales",
+   "meaning": {
+    "what": "Money flows through; only final customers bring in new revenue from outside; investors' money is funding, not sales",
+    "why": "In the chain, revenue at every stage ultimately depends on outside customers; investors and lenders add funding, not sales.",
+    "consequence": "Clarity: I can see the whole system."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q10c",
+   "sequence": "q10",
+   "beat": {
+    "t": "498.160-518.356",
+    "narration": "When customer demand expands, the entire network can benefit. Chip manufacturers sell more processors. Cloud companies rent more computing capacity. AI developers attract more customers. and investors anticipate higher future profits."
+   },
+   "understanding": "When demand grows, everyone benefits",
+   "shot": "wide",
+   "focal_point": "the chain brightening station by station",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the chip plant brightens",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q10 · The Chain at night: When demand grows, everyone benefits",
+   "meaning": {
+    "what": "When demand grows, everyone benefits",
+    "why": "In the chain, revenue at every stage ultimately depends on outside customers; investors and lenders add funding, not sales.",
+    "consequence": "Clarity: I can see the whole system."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q11a",
+   "sequence": "q11",
+   "beat": {
+    "t": "518.356-535.127",
+    "narration": "But what happens when businesses within this ecosystem also finance one another? Imagine a chip manufacturer investing $1 billion in an AI developer in exchange for shares. That is an investment, not a sale."
+   },
+   "understanding": "A chip maker invests $1B in an AI developer for shares: it is booked as an investment (an asset), not a sale, so revenue stays empty",
+   "shot": "establishing",
+   "focal_point": "the brass $1B leaving the chip maker; then the pen in its ledger",
+   "technique": [
+    "scene3d",
+    "diagram",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a faint brass loop previews 'one another'",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q11 · The marked billion, booked: A chip maker invests $1B in an AI developer for shares: it is booked as an investment (an asset), not a sale, so revenue stays empty",
+   "meaning": {
+    "what": "A chip maker invests $1B in an AI developer for shares: it is booked as an investment (an asset), not a sale, so revenue stays empty",
+    "why": "Every sale is real, but part of the chip maker's revenue began as its own investment; reported demand overstates outside demand; it can lose twice.",
+    "consequence": "The quiet click of seeing the loop."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "pull in from the whole chain to one deal"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): the camera pushes in to the ledger on the chip maker's desk",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram",
+    "diegetic"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q11c",
+   "sequence": "q11",
+   "beat": {
+    "t": "535.127-540.485",
+    "narration": "That developer uses part of its funding to purchase computing services."
+   },
+   "understanding": "The developer pays the cloud for computing: real revenue as computing is provided",
+   "shot": "wide",
+   "focal_point": "the payment to the cloud and computing back",
+   "technique": [
+    "scene3d",
+    "diagram",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a payment leaves the developer; computing flows back and the cloud books revenue",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q11 · The marked billion, booked: The developer pays the cloud for computing: real revenue as computing is provided",
+   "meaning": {
+    "what": "The developer pays the cloud for computing: real revenue as computing is provided",
+    "why": "Every sale is real, but part of the chip maker's revenue began as its own investment; reported demand overstates outside demand; it can lose twice.",
+    "consequence": "The quiet click of seeing the loop."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "back to the map to follow the money"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram",
+    "diegetic"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "q11d",
+   "sequence": "q11",
+   "beat": {
+    "t": "540.485-546.196",
+    "narration": "The computing provider then purchases more chips from the original manufacturer."
+   },
+   "understanding": "The cloud company buys more chips from the original chip maker",
+   "shot": "medium",
+   "focal_point": "Ines signing for the rack truck",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "three_kit"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "Ines waves it in; the racks roll past her with a green 'chips sold' tag",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q11 · The marked billion, booked: The cloud company buys more chips from the original chip maker",
+   "meaning": {
+    "what": "The cloud company buys more chips from the original chip maker",
+    "why": "Every sale is real, but part of the chip maker's revenue began as its own investment; reported demand overstates outside demand; it can lose twice.",
+    "consequence": "The quiet click of seeing the loop."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "the money arrives as something physical at her site"
+   },
+   "acting": [
+    {
+     "who": "Ines",
+     "wants": "the racks in before the shift ends",
+     "does": "waves the rack truck in and signs for the delivery",
+     "feels": "busy"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "three_kit"
+   ],
+   "status": "built"
+  },
+  {
+   "id": "q11e",
+   "sequence": "q11",
+   "beat": {
+    "t": "546.196-570.326",
+    "narration": "Each of these sales is genuine revenue, but part of the money paying for those chips began as the chip maker's own investment. Each company may benefit from the resulting activity. but analysts must ask how much demand is ultimately supported by paying customers rather than continued financing from within the industry itself."
+   },
+   "understanding": "Both sales are genuine, but part of the money began as the chip maker's own investment; analysts ask how much demand comes from paying customers",
+   "shot": "diagram",
+   "focal_point": "the brass loop through both books",
+   "technique": [
+    "scene3d",
+    "diagram",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "'genuine' on both books",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q11 · The marked billion, booked: Both sales are genuine, but part of the money began as the chip maker's own investment; analysts ask how much demand comes from paying customers",
+   "meaning": {
+    "what": "Both sales are genuine, but part of the money began as the chip maker's own investment; analysts ask how much demand comes from paying customers",
+    "why": "Every sale is real, but part of the chip maker's revenue began as its own investment; reported demand overstates outside demand; it can lose twice.",
+    "consequence": "The quiet click of seeing the loop."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "pull back to see the whole loop"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram",
+    "diegetic"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q11f",
+   "sequence": "q11",
+   "beat": {
+    "t": "570.326-578.154",
+    "narration": "And if the developer struggles, the chip maker can lose twice on its investment and on the orders it expected."
+   },
+   "understanding": "If the developer struggles, the chip maker loses twice: its investment and the orders it expected",
+   "shot": "medium",
+   "focal_point": "the developer going dark; two lines dimming",
+   "technique": [
+    "scene3d",
+    "diagram",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "its lights go out",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q11 · The marked billion, booked: If the developer struggles, the chip maker loses twice: its investment and the orders it expected",
+   "meaning": {
+    "what": "If the developer struggles, the chip maker loses twice: its investment and the orders it expected",
+    "why": "Every sale is real, but part of the chip maker's revenue began as its own investment; reported demand overstates outside demand; it can lose twice.",
+    "consequence": "The quiet click of seeing the loop."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "settle on the weakest link"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram",
+    "diegetic"
+   ],
+   "status": "built",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q12a",
+   "sequence": "q12",
+   "beat": {
+    "t": "578.154-591.498",
+    "narration": "In the real AI industry, the European Central Bank notes that the chip maker Nvidia has taken stakes in AI companies including CoreWeave, OpenAI and Anthropic."
+   },
+   "understanding": "In the real industry, the ECB notes Nvidia's stakes in CoreWeave, OpenAI and Anthropic",
+   "shot": "diagram",
+   "focal_point": "three stakes from one chip maker",
+   "technique": [
+    "diagram",
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the chip maker named",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q12 · Three objects on the landscape: In the real industry, the ECB notes Nvidia's stakes in CoreWeave, OpenAI and Anthropic",
+   "meaning": {
+    "what": "In the real industry, the ECB notes Nvidia's stakes in CoreWeave, OpenAI and Anthropic",
+    "why": "At real scale, investment, borrowing and promises are three different things; promises are not revenue.",
+    "consequence": "Weight."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "pull back from the hypothetical to the real totals"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q12b",
+   "sequence": "q12",
+   "beat": {
+    "t": "591.498-615.949",
+    "narration": "And in October, 2026, the International Monetary Fund counted 14 publicly disclosed deals of this kind since 2023, about $300 billion of investment in shares and $650 billion of borrowing in exchange for $1.4 trillion of promised future purchases of computing services and chips."
+   },
+   "understanding": "IMF: 14 deals since 2023: about $300B in shares and $650B borrowed, for $1.4T of promised purchases",
+   "shot": "diagram",
+   "focal_point": "brass, coral and an outline block",
+   "technique": [
+    "diagram",
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "fourteen deal lines",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q12 · Three objects on the landscape: IMF: 14 deals since 2023: about $300B in shares and $650B borrowed, for $1.4T of promised purchases",
+   "meaning": {
+    "what": "IMF: 14 deals since 2023: about $300B in shares and $650B borrowed, for $1.4T of promised purchases",
+    "why": "At real scale, investment, borrowing and promises are three different things; promises are not revenue.",
+    "consequence": "Weight."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q12c",
+   "sequence": "q12",
+   "beat": {
+    "t": "615.949-627.440",
+    "narration": "Those promises are not revenue yet. Revenue is earned only as the chips are delivered and the computing is provided and cash arrives only when the buyers pay."
+   },
+   "understanding": "Promises are not revenue: revenue is earned as chips are delivered and computing provided; cash comes when buyers pay",
+   "shot": "insert",
+   "focal_point": "a revenue meter on a loading dock that fills only on delivery",
+   "technique": [
+    "diegetic",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a revenue meter ticks as a crate is delivered",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q12 · Three objects on the landscape: Promises are not revenue: revenue is earned as chips are delivered and computing provided; cash comes when buyers pay",
+   "meaning": {
+    "what": "Promises are not revenue: revenue is earned as chips are delivered and computing provided; cash comes when buyers pay",
+    "why": "At real scale, investment, borrowing and promises are three different things; promises are not revenue.",
+    "consequence": "Weight."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "insert_reason": "insert: the difference between a promise and revenue is a physical delivery, so we watch one crate land",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diegetic",
+    "scene3d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q13a",
+   "sequence": "q13",
+   "beat": {
+    "t": "627.440-639.063",
+    "narration": "Such arrangements do not automatically indicate fraud or financial manipulation. Strategic partnerships can help businesses develop useful technologies."
+   },
+   "understanding": "Such deals are not automatically fraud; partnerships can build useful technology",
+   "shot": "diagram",
+   "focal_point": "a handshake between two stations",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "no alarm: the link stays neutral",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q13 · The filing, and the strand: Such deals are not automatically fraud; partnerships can build useful technology",
+   "meaning": {
+    "what": "Such deals are not automatically fraud; partnerships can build useful technology",
+    "why": "Vendor financing has a real precedent that ended in losses.",
+    "consequence": "Recognition: we have seen this."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q13b",
+   "sequence": "q13",
+   "beat": {
+    "t": "639.063-662.830",
+    "narration": "but a supplier financing its own customers has gone badly wrong before. During the internet boom, the equipment maker Lucent financed its own customers, including startups, sometimes as a condition of winning their business. By September 2000, it had committed $8.1 billion in loans and guarantees of their debts."
+   },
+   "understanding": "It has gone wrong before: Lucent financed its own customers, $8.1B in loans and guarantees by September 2000",
+   "shot": "insert",
+   "focal_point": "Lucent's 2002 annual report on the evidence desk",
+   "technique": [
+    "photo-archive",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the filing opens",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q13 · The filing, and the strand: It has gone wrong before: Lucent financed its own customers, $8.1B in loans and guarantees by September 2000",
+   "meaning": {
+    "what": "It has gone wrong before: Lucent financed its own customers, $8.1B in loans and guarantees by September 2000",
+    "why": "Vendor financing has a real precedent that ended in losses.",
+    "consequence": "Recognition: we have seen this."
+   },
+   "world": "w8",
+   "transition_in": {
+    "motive": "from a hypothetical to the record"
+   },
+   "insert_reason": "insert: the source document itself is the evidence",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "photo-archive",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q13c",
+   "sequence": "q13",
+   "beat": {
+    "t": "662.830-674.086",
+    "narration": "When the telecom market collapsed, customers such as Winstar went bankrupt and Lucent took about $2.6 billion of charges on that financing."
+   },
+   "understanding": "When telecom collapsed, customers like Winstar went bankrupt; Lucent took about $2.6B of charges ($1.8B + $765M)",
+   "shot": "insert",
+   "focal_point": "coral charge stamps",
+   "technique": [
+    "diegetic",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "coral stamps: $1.8B (FY2001) + $765M (FY2002)",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q13 · The filing, and the strand: When telecom collapsed, customers like Winstar went bankrupt; Lucent took about $2.6B of charges ($1.8B + $765M)",
+   "meaning": {
+    "what": "When telecom collapsed, customers like Winstar went bankrupt; Lucent took about $2.6B of charges ($1.8B + $765M)",
+    "why": "Vendor financing has a real precedent that ended in losses.",
+    "consequence": "Recognition: we have seen this."
+   },
+   "world": "w8",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "insert_reason": "the stamps make the loss physical on the record",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diegetic",
+    "scene3d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q13d",
+   "sequence": "q13",
+   "beat": {
+    "t": "674.086-694.772",
+    "narration": "In the end, the entire investment chain must generate enough external economic value to support the money being invested. Otherwise, the system becomes increasingly dependent on expectations about the future. and expectations can change frighteningly quickly."
+   },
+   "understanding": "The whole chain must earn enough from outside; otherwise it runs on expectations, which can change fast",
+   "shot": "medium",
+   "focal_point": "a cut fibre sample on the desk",
+   "technique": [
+    "peeps",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "green arrives from outside the chain",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "illustration",
+   "rationale": "q13 · The filing, and the strand: The whole chain must earn enough from outside; otherwise it runs on expectations, which can change fast",
+   "meaning": {
+    "what": "The whole chain must earn enough from outside; otherwise it runs on expectations, which can change fast",
+    "why": "Vendor financing has a real precedent that ended in losses.",
+    "consequence": "Recognition: we have seen this."
+   },
+   "world": "w8",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Dale (71)",
+     "wants": "to understand what happened to his work",
+     "does": "turns the cut fibre sample over in his fingers",
+     "feels": "rueful"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "peeps",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q14a",
+   "sequence": "q14",
+   "beat": {
+    "t": "694.772-700.868",
+    "narration": "Another important development is the way AI infrastructure is being financed."
+   },
+   "understanding": "How the build is financed matters",
+   "shot": "medium",
+   "focal_point": "the ledger board in the site office",
+   "technique": [
+    "peeps",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "she pins a sheet beside it",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q14 · The cash ledger at the site office: How the build is financed matters",
+   "meaning": {
+    "what": "How the build is financed matters",
+    "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
+    "consequence": "Pressure building."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Ines",
+     "wants": "her shift's paperwork done",
+     "does": "pins the day's sheet on the office board",
+     "feels": "tired"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "peeps",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q14b",
+   "sequence": "q14",
+   "beat": {
+    "t": "700.868-719.450",
+    "narration": "Imagine a technology company that generates $10 billion in operating cash flow. After spending $6 billion on buildings, equipment, and other capital investments, it has $4 billion left over, a simplified measure of free cash flow."
+   },
+   "understanding": "Operating cash $10B, capital spending $6B, free cash flow $4B",
+   "shot": "diagram",
+   "focal_point": "the green column, capex out, 4 left",
+   "technique": [
+    "diagram",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "6 drains out to buildings and equipment",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q14 · The cash ledger at the site office: Operating cash $10B, capital spending $6B, free cash flow $4B",
+   "meaning": {
+    "what": "Operating cash $10B, capital spending $6B, free cash flow $4B",
+    "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
+    "consequence": "Pressure building."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q14c",
+   "sequence": "q14",
+   "beat": {
+    "t": "719.450-739.760",
+    "narration": "Now imagine its investment requirements rise to $14 billion while operating cash flow remains unchanged. its free cash flow becomes negative. The company must use existing cash reserves, sell assets, raise equity or borrow money to cover the difference."
+   },
+   "understanding": "Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing",
+   "shot": "diagram",
+   "focal_point": "the level crossing zero; four drawers",
+   "technique": [
+    "diagram",
+    "diegetic"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the level crosses zero into coral",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q14 · The cash ledger at the site office: Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing",
+   "meaning": {
+    "what": "Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing",
+    "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
+    "consequence": "Pressure building."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "diegetic"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q14d",
+   "sequence": "q14",
+   "beat": {
+    "t": "739.760-767.002",
+    "narration": "By 2026, this was no longer hypothetical. The European Central Bank reported that free cash flow had turned negative for most large American cloud companies. and they are borrowing. According to the IMF, their share of global investment grade bond issuance, the market for the most credit worthy companies rose from less than 1% in 2024 to 10%."
+   },
+   "understanding": "No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+   "shot": "chart",
+   "focal_point": "the real share of bond issuance",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a bond market pie",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q14 · The cash ledger at the site office: No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+   "meaning": {
+    "what": "No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+    "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
+    "consequence": "Pressure building."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q15a",
+   "sequence": "q15",
+   "beat": {
+    "t": "767.002-781.395",
+    "narration": "This matters because debt creates obligations that do not disappear simply because customer demand weakens. Lenders still expect repayment. Interest payments must still be made."
+   },
+   "understanding": "Debt creates obligations that do not go away when demand weakens",
+   "shot": "wide",
+   "focal_point": "a coral payment notice",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a coral notice arrives on the right",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q15 · Twin streets, one loss: Debt creates obligations that do not go away when demand weakens",
+   "meaning": {
+    "what": "Debt creates obligations that do not go away when demand weakens",
+    "why": "Shareholders absorb losses without forcing repayment (but still spend less); debt forces payment, default passes loss to lenders, who cut lending.",
+    "consequence": "Who gets hurt, and how far it travels."
+   },
+   "world": "w7",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q15b",
+   "sequence": "q15",
+   "beat": {
+    "t": "781.395-803.150",
+    "narration": "Shares work differently. If a company disappoints, its share price falls and its shareholders lose, but ordinary shareholders cannot demand their money back. Those shareholders include pension funds and ordinary households who tend to spend less when their savings fall, so the losses still reach the wider economy."
+   },
+   "understanding": "With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
+   "shot": "wide",
+   "focal_point": "the loss landing on owners",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "no one knocks",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q15 · Twin streets, one loss: With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
+   "meaning": {
+    "what": "With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
+    "why": "Shareholders absorb losses without forcing repayment (but still spend less); debt forces payment, default passes loss to lenders, who cut lending.",
+    "consequence": "Who gets hurt, and how far it travels."
+   },
+   "world": "w7",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q15c",
+   "sequence": "q15",
+   "beat": {
+    "t": "803.150-813.804",
+    "narration": "With debt, a borrower that cannot pay defaults and the loss passes to its lenders who may then cut back lending to everyone else. That is how losses spread."
+   },
+   "understanding": "With debt, default passes the loss to lenders, who cut lending to others: that is how losses spread",
+   "shot": "wide",
+   "focal_point": "default and the loss passing on",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the loss passes to the lender",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q15 · Twin streets, one loss: With debt, default passes the loss to lenders, who cut lending to others: that is how losses spread",
+   "meaning": {
+    "what": "With debt, default passes the loss to lenders, who cut lending to others: that is how losses spread",
+    "why": "Shareholders absorb losses without forcing repayment (but still spend less); debt forces payment, default passes loss to lenders, who cut lending.",
+    "consequence": "Who gets hurt, and how far it travels."
+   },
+   "world": "w7",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q16a",
+   "sequence": "q16",
+   "beat": {
+    "t": "813.804-821.065",
+    "narration": "and long -term financial commitments can remain in place even when technology becomes outdated."
+   },
+   "understanding": "Long financial commitments can outlast the technology they paid for",
+   "shot": "insert",
+   "focal_point": "Ines's gloved hands sliding a server tray",
+   "technique": [
+    "peeps",
+    "three_kit"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "a dated tag on the tray",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q16 · Installation day: Long financial commitments can outlast the technology they paid for",
+   "meaning": {
+    "what": "Long financial commitments can outlast the technology they paid for",
+    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
+    "consequence": "The ground shifting under a long promise."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Ines",
+     "wants": "the rack live tonight",
+     "does": "slides a server tray into a rack and locks it",
+     "feels": "care"
+    }
+   ],
+   "insert_reason": "installation day is the moment every timeline starts",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "peeps",
+    "three_kit"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q16b",
+   "sequence": "q16",
+   "beat": {
+    "t": "821.065-844.634",
+    "narration": "Consider a data center financed with a long -term loan. If newer processors make its equipment less competitive before the investment has earned back its original cost, the owner could face financial difficulties. The technology may have improved. but the economics of the original investment may have deteriorated."
+   },
+   "understanding": "A data centre on a long loan can be overtaken by newer chips before it has paid back",
+   "shot": "diagram",
+   "focal_point": "a loan timeline against the equipment",
+   "technique": [
+    "diagram",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a newer chip glows ahead",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q16 · Installation day: A data centre on a long loan can be overtaken by newer chips before it has paid back",
+   "meaning": {
+    "what": "A data centre on a long loan can be overtaken by newer chips before it has paid back",
+    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
+    "consequence": "The ground shifting under a long promise."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "scene3d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q16c",
+   "sequence": "q16",
+   "beat": {
+    "t": "844.634-911.049",
+    "narration": "In the AI boom, a data center's building and power connections can serve for decades. The advanced chips inside are different. Market estimates cited by the European Central Bank put their economic life at only about one to three years, though older chips can still earn money on less demanding work. In their accounts, most large cloud companies now spread the cost of their servers over six years, up from three in 2020. That lowers the yearly expense and raises reported profit, which is reasonable if the equipment really lasts that long. But if the equipment becomes obsolete faster than expected, today's profits may prove overstated and write downs may follow, while the debt that paid for it, which often outlasts the chips, still has to be repaid. This creates a fundamental tension between the rapid evolution of artificial intelligence and the financial commitments required to build its infrastructure."
+   },
+   "understanding": "Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "shot": "diagram",
+   "focal_point": "four timelines on the hall floor",
+   "technique": [
+    "diagram",
+    "scene3d"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the chip band: 1–3 years",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q16 · Installation day: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "meaning": {
+    "what": "Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
+    "consequence": "The ground shifting under a long promise."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram",
+    "scene3d"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q17a",
+   "sequence": "q17",
+   "beat": {
+    "t": "911.049-936.041",
+    "narration": "The answer depends on how we measure the size of a bubble. Are we measuring the amount of infrastructure being built? the market value of technology companies. the amount of debt supporting the expansion. or the difference between company valuations and their underlying economic value. These measurements can produce very different answers."
+   },
+   "understanding": "The answer depends on what you measure",
+   "shot": "diagram",
+   "focal_point": "four empty columns",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "column 1: infrastructure",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q17 · Four ledger columns at dawn: The answer depends on what you measure",
+   "meaning": {
+    "what": "The answer depends on what you measure",
+    "why": "Four measures give different answers.",
+    "consequence": "Judgement forming."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q17b",
+   "sequence": "q17",
+   "beat": {
+    "t": "936.041-979.385",
+    "narration": "Start with the infrastructure. Research cited by the European Central Bank in November 2026 estimated that AI investment needs could exceed 3% of American economic output each year from 2025 to 2032. For comparison, the internet boom between 1996 and 2000 in three took up about 1.1%. The AI figure is a projection of a full build -out, so the comparison is not exact. Nevertheless, they suggest that today's infrastructure expansion could be considerably larger relative to the economy."
+   },
+   "understanding": "AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
+   "shot": "chart",
+   "focal_point": "two bars: >3% and 1.10%",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": ">3% a year (ESTIMATE)",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q17 · Four ledger columns at dawn: AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
+   "meaning": {
+    "what": "AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
+    "why": "Four measures give different answers.",
+    "consequence": "Judgement forming."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q17c",
+   "sequence": "q17",
+   "beat": {
+    "t": "979.385-995.858",
+    "narration": "But larger investment does not automatically mean a larger financial bubble. Market values tell a different story. The IMF found that as the leading company's earnings grew, measures of valuation pressure actually eased."
+   },
+   "understanding": "Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)",
+   "shot": "close-up",
+   "focal_point": "a brass valuation gauge on the ledger desk, its needle easing",
+   "technique": [
+    "diegetic",
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the valuation gauge eases",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q17 · Four ledger columns at dawn: Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)",
+   "meaning": {
+    "what": "Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)",
+    "why": "Four measures give different answers.",
+    "consequence": "Judgement forming."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diegetic",
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q17d",
+   "sequence": "q17",
+   "beat": {
+    "t": "995.858-1039.806",
+    "narration": "Debt is where the picture changes. The dot -com boom was financed largely with shares, though telecom companies also borrowed. The European Central Bank believes this helped keep the recession that followed shallow. Even so, American unemployment rose from under 4% to over six. Today, the AI build -out is leaning more and more on borrowing, and the European Central Bank estimates that big tech firms also have more than $4 trillion of future commitments that do not appear as liabilities under American accounting rules. Some are fixed payments, such as future leases and purchases. Others fall due only if certain conditions arise."
+   },
+   "understanding": "The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+   "shot": "chart",
+   "focal_point": "shares vs borrowing; a hatched hidden bar",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "1999: mostly brass shares",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q17 · Four ledger columns at dawn: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+   "meaning": {
+    "what": "The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+    "why": "Four measures give different answers.",
+    "consequence": "Judgement forming."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q17e",
+   "sequence": "q17",
+   "beat": {
+    "t": "1039.806-1046.212",
+    "narration": "The last measure, the gap between price and real value, depends on profits not yet earned."
+   },
+   "understanding": "The last measure depends on profits not yet earned",
+   "shot": "chart",
+   "focal_point": "an outline column",
+   "technique": [
+    "standalone-chart"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "column 4 is an outline",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q17 · Four ledger columns at dawn: The last measure depends on profits not yet earned",
+   "meaning": {
+    "what": "The last measure depends on profits not yet earned",
+    "why": "Four measures give different answers.",
+    "consequence": "Judgement forming."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "standalone-chart"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q18a",
+   "sequence": "q18",
+   "beat": {
+    "t": "1046.212-1062.702",
+    "narration": "A railway connecting productive cities may require enormous investment and still generate substantial long -term returns. An expensive railway connecting places with insufficient demand may become a financial disaster."
+   },
+   "understanding": "A railway to busy cities pays off; one to too few people can ruin its backers",
+   "shot": "wide",
+   "focal_point": "two railways",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a second railway to empty towns",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q18 · Three scales: A railway to busy cities pays off; one to too few people can ruin its backers",
+   "meaning": {
+    "what": "A railway to busy cities pays off; one to too few people can ruin its backers",
+    "why": "Bigger as a boom; weaker evidence as a price bubble; different as a financial risk; the returns decide.",
+    "consequence": "A clear, honest answer."
+   },
+   "world": "abstract: two railways",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q18b",
+   "sequence": "q18",
+   "beat": {
+    "t": "1062.702-1099.163",
+    "narration": "So is the AI bubble bigger than the dot -com bubble? As an investment boom measured against the economy, it is probably bigger if current plans go ahead. As a bubble in share prices, the evidence is weaker because today's leaders earn real profits. As a risk to the financial system, it is different. It leans increasingly on borrowing, some of it hard to see, although the IMF expects banks to remain broadly resilient. and whether it is a bubble at all depends on the returns."
+   },
+   "understanding": "Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
+   "shot": "diagram",
+   "focal_point": "three brass balance scales",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "scale 1 tips: investment boom",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q18 · Three scales: Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
+   "meaning": {
+    "what": "Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
+    "why": "Bigger as a boom; weaker evidence as a price bubble; different as a financial risk; the returns decide.",
+    "consequence": "A clear, honest answer."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q19a",
+   "sequence": "q19",
+   "beat": {
+    "t": "1099.163-1153.756",
+    "narration": "There are several important differences between the dot -com era and the current AI boom. Many of the internet startups that attracted sky high valuations during the late 1990s had weak business models and limited financial resources. Today, several of the largest companies investing in artificial intelligence already operate highly profitable businesses. They generate revenue from cloud computing, advertising, software, subscriptions, and digital commerce. This gives them resources that many speculative .com companies never possessed. Artificial intelligence also has practical applications today. Businesses already use it for software development, customer support, research, and administrative work, creating genuine economic benefits."
+   },
+   "understanding": "Differences: then weak start-ups; now profitable giants with many revenue streams",
+   "shot": "diagram",
+   "focal_point": "two eras side by side",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "1999: thin start-up columns",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q19 · The strand lights: Differences: then weak start-ups; now profitable giants with many revenue streams",
+   "meaning": {
+    "what": "Differences: then weak start-ups; now profitable giants with many revenue streams",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q19b",
+   "sequence": "q19",
+   "beat": {
+    "t": "1153.756-1166.908",
+    "narration": "However, profitable companies can still make unprofitable investments. and a useful technology does not guarantee attractive returns for every company involved in developing it."
+   },
+   "understanding": "Profitable companies can still make unprofitable investments",
+   "shot": "diagram",
+   "focal_point": "a profitable company making a losing bet",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a useful tool with a small return",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q19 · The strand lights: Profitable companies can still make unprofitable investments",
+   "meaning": {
+    "what": "Profitable companies can still make unprofitable investments",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "w6",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q19c",
+   "sequence": "q19",
+   "beat": {
+    "t": "1166.908-1205.541",
+    "narration": "During the internet boom, businesses constructed extensive fiber optic networks to prepare for future internet traffic. Some infrastructure investments were financially unsuccessful because demand developed more slowly than expected. Yet those networks eventually helped support the expansion of the digital economy. It is entirely possible that artificial intelligence follows a similar pattern. Society could benefit enormously from infrastructure that produces disappointing financial returns for some of its original investors."
+   },
+   "understanding": "The fibre overbuilt in 1999 lost money for some, then carried the digital economy; AI may do the same",
+   "shot": "wide",
+   "focal_point": "the strand lighting under the verge",
+   "technique": [
+    "scene3d",
+    "peeps",
+    "three_kit"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the strand lies dark (3D section)",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q19 · The strand lights: The fibre overbuilt in 1999 lost money for some, then carried the digital economy; AI may do the same",
+   "meaning": {
+    "what": "The fibre overbuilt in 1999 lost money for some, then carried the digital economy; AI may do the same",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "w1",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Dale (71)",
+     "wants": "to see his work",
+     "does": "stands at the old trench verge and watches",
+     "feels": "vindication and loss"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): the light runs to Ines's campus",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps",
+    "three_kit"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q19d",
+   "sequence": "q19",
+   "beat": {
+    "t": "1205.541-1213.131",
+    "narration": "technological success and investment success are not necessarily the same thing."
+   },
+   "understanding": "Technological success and investment success are not the same",
+   "shot": "medium-close",
+   "focal_point": "Dale's face",
+   "technique": [
+    "peeps"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "Dale watches the light",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q19 · The strand lights: Technological success and investment success are not the same",
+   "meaning": {
+    "what": "Technological success and investment success are not the same",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "w1",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Dale (71)",
+     "wants": "to accept it",
+     "does": "nods slowly",
+     "feels": "peace"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "peeps"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q20a",
+   "sequence": "q20",
+   "beat": {
+    "t": "1213.131-1242.602",
+    "narration": "Imagine that AI adoption continues growing, but customers are unwilling to pay enough to justify the industry's enormous investments. cloud companies may reduce their expansion plans. Semiconductor manufacturers may receive fewer orders. data center developers may struggle to attract tenants. businesses with substantial financial obligations could face mounting pressure."
+   },
+   "understanding": "If customers will not pay enough, the chain slows station by station",
+   "shot": "wide",
+   "focal_point": "less green from the town",
+   "technique": [
+    "scene3d",
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the campus dims",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q20 · The Chain in reverse: If customers will not pay enough, the chain slows station by station",
+   "meaning": {
+    "what": "If customers will not pay enough, the chain slows station by station",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q20b",
+   "sequence": "q20",
+   "beat": {
+    "t": "1242.602-1280.235",
+    "narration": "investors would begin revising their expectations. And because financial markets anticipate future earnings, company valuations could fall before the full economic consequences become visible. the effects might extend beyond technology companies. Retirement funds, investment portfolios, and financial institutions hold exposure to technology -related assets. Construction companies, electricity providers and equipment manufacturers may also depend on continued infrastructure expansion."
+   },
+   "understanding": "Investors revise; valuations can fall before the damage shows; the effects spread to pensions, builders and power",
+   "shot": "diagram",
+   "focal_point": "valuations falling ahead of the economy",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "prices fall ahead of the lights",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q20 · The Chain in reverse: Investors revise; valuations can fall before the damage shows; the effects spread to pensions, builders and power",
+   "meaning": {
+    "what": "Investors revise; valuations can fall before the damage shows; the effects spread to pensions, builders and power",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q20c",
+   "sequence": "q20",
+   "beat": {
+    "t": "1280.235-1311.566",
+    "narration": "But a collapse is not inevitable. Demand could grow sufficiently to justify the investments. technological improvements could reduce operating costs. New applications could create revenue streams that are difficult to anticipate today. The investment boom could also experience a gradual adjustment rather than a dramatic crash. The future depends on how these competing forces develop."
+   },
+   "understanding": "A collapse is not inevitable: demand, cheaper operation, new uses, or a gradual adjustment",
+   "shot": "diagram",
+   "focal_point": "three roads branching from the town",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "road 1: demand grows",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q20 · The Chain in reverse: A collapse is not inevitable: demand, cheaper operation, new uses, or a gradual adjustment",
+   "meaning": {
+    "what": "A collapse is not inevitable: demand, cheaper operation, new uses, or a gradual adjustment",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "w5",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q21a",
+   "sequence": "q21",
+   "beat": {
+    "t": "1311.566-1358.543",
+    "narration": "The dot -com bubble demonstrated that investors can correctly identify a revolutionary technology and still misunderstand its financial value. The internet changed the world. but not every internet company deserved its valuation. artificial intelligence may also transform the global economy. Yet none of that eliminates the possibility of excessive speculation over investment or disappointing returns. The most important question is not whether artificial intelligence is useful. It is whether the profits generated by artificial intelligence will ultimately justify the extraordinary financial commitments being made today."
+   },
+   "understanding": "Right about the technology, wrong about the value: the question is returns",
+   "shot": "wide",
+   "focal_point": "Dale and Ines at the campus fence at dawn",
+   "technique": [
+    "scene3d",
+    "peeps"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "Dale looks back at the old trench verge",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q21 · Two generations at the fence: Right about the technology, wrong about the value: the question is returns",
+   "meaning": {
+    "what": "Right about the technology, wrong about the value: the question is returns",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Dale (71) and Ines",
+     "wants": "to understand each other's work",
+     "does": "stand side by side at the fence; she points to the halls, he looks back at the old verge",
+     "feels": "shared understanding"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q21b",
+   "sequence": "q21",
+   "beat": {
+    "t": "1358.543-1388.228",
+    "narration": "History does not tell us exactly what will happen next. But it reminds us that even the most convincing vision of the future can become dangerous when financial expectations move too far ahead of economic reality. The dot -com generation learned that lesson the hard way. Whether the artificial intelligence generation will learn it differently remains one of the most important financial questions of our time."
+   },
+   "understanding": "History does not predict; it warns when expectations run ahead of reality",
+   "shot": "medium",
+   "focal_point": "the two of them, the sun rising",
+   "technique": [
+    "scene3d",
+    "peeps"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the brass outline over the campus thins",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q21 · Two generations at the fence: History does not predict; it warns when expectations run ahead of reality",
+   "meaning": {
+    "what": "History does not predict; it warns when expectations run ahead of reality",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "w4",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "acting": [
+    {
+     "who": "Dale (71) and Ines",
+     "wants": "to go in",
+     "does": "turn and walk toward the gate together",
+     "feels": "resolve"
+    }
+   ],
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "scene3d",
+    "peeps"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "q21c",
+   "sequence": "q21",
+   "beat": {
+    "t": "1388.228-1394.750",
+    "narration": "This is the Epoch Ledger. understanding the past, decoding the present."
+   },
+   "understanding": "The Epoch Ledger",
+   "shot": "wide",
+   "focal_point": "the end screen",
+   "technique": [
+    "kinetic-type"
+   ],
+   "graphics": [
+    {
+     "kind": "diegetic",
+     "what": "the end screen grows over the live dawn",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "emotional",
+   "rationale": "q21 · Two generations at the fence: The Epoch Ledger",
+   "meaning": {
+    "what": "The Epoch Ledger",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: end screen",
+   "transition_in": {
+    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "kinetic-type"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  }
+ ]
+}

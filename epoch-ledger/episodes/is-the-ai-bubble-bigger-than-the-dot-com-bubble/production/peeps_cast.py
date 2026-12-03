@@ -10,6 +10,7 @@ Rules this cast follows (PRODUCTION_AUDIT.md D1):
   coloured and ink-drawn pieces (the artist draws some garments in the ink layer, which cannot take a colour), so a
   person's clothes cannot change between a walk, a crouch, a seated shot and a close-up;
 - no body with a prosthetic leg unless a character is written that way (none is);
+- occupational safety gear (hard hat, hi-vis vest) is part of an identity where its work requires it, drawn by kit/peeps.js;
 - close-ups use the identity's bust body where one matches its garment, otherwise a camera crop of its standing body.
 Original implementation.
 """
@@ -60,7 +61,8 @@ IDENTITIES = {
     "dale99": dict(who="Dale, 44 · 1999 · fibre-splicing crew chief", head=DALE_HEAD, skin=FAIR, hair=SANDY,
                    wardrobe={"top": "#cf6a2c", "shoes": "#4a3626"},
                    bodies=["pose/standing/walking-1", "pose/sitting/mid-2", "pose/sitting/one_leg_up-2", "body/Tee 1"],
-                   garments="safety-orange crew tee, black work trousers, brown boots"),
+                   garments="safety-orange crew tee, black work trousers, brown boots; at the roadside trench: yellow hard hat, orange hi-vis vest",
+                   gear={"hat": {"fill": "#f2c230", "scale": 1.1, "lift": .1, "cx": .12}, "vest": {"over": "#cf6a2c", "fill": "#ff8a1c", "half": 1.3}}),
     "dale02": dict(who="Dale, 47 · 2002 · at home, the statement", head=DALE_HEAD, skin=FAIR, hair=SANDY,
                    wardrobe={"top": "#7f93a6", "shoes": "#3a2a20"},
                    bodies=["pose/standing/shirt-3", "body/Button Shirt 2"],
@@ -74,7 +76,8 @@ IDENTITIES = {
                    head={"HEAD": "head/Long Curly", "FACIAL HAIR": "facial-hair/* None", "ACCESORIES": "accessories/Glasses 5"},
                    wardrobe={"top": "#2e4a6b", "shoes": "#5a3e2a"},
                    bodies=["pose/standing/walking-1", "pose/sitting/mid-2", "body/Tee 1"],
-                   garments="navy work tee, black work trousers, tan boots; safety glasses"),
+                   garments="navy work tee, black work trousers, tan boots; on site: white hard hat, safety glasses, lime hi-vis vest",
+                   gear={"hat": {"fill": "#f4f1e8"}, "vest": {"over": "#2e4a6b", "fill": "#cfe03a", "half": 1.3}}),
     "ines09": dict(who="Ines, 17 · 2009", skin=MID, hair=INK,
                    head={"HEAD": "head/Long Curly", **NONE},
                    wardrobe={"bottom": "#4f6d8f", "shoes": "#efe8dc"},

@@ -191,7 +191,7 @@ def strip(P, plan_r, film_r, out_png):
            "emotional": "#b5473a", "transition": "#9a8f80"}
     im = Image.new("RGB", (W, H), "#f5eedf"); g = ImageDraw.Draw(im)
     for s in P["shots"]:
-        g.rectangle([X(s["t0"]), 30, X(s["t1"]) - 2, 70], fill=col.get(s["pace"] or "illustration")); g.text((X(s["t0"]) + 3, 34), s["id"], fill="#fff")
+        g.rectangle([X(s["t0"]), 30, max(X(s["t0"]), X(s["t1"]) - 2), 70], fill=col.get(s["pace"] or "illustration")); g.text((X(s["t0"]) + 3, 34), s["id"], fill="#fff")
     if plan_r:
         mx = max(40, max(max(p["load"], p["budget"]) for p in plan_r["series"]))   # one absolute scale, so strips compare
         for p in plan_r["series"]:

@@ -36,8 +36,9 @@ opening.PLATES = financing.PLATES = C.PLATES
 
 
 def prepare(ws: Path) -> None:
+    ws = Path(ws).resolve()
     (ws / "vendor").mkdir(parents=True, exist_ok=True)
-    for f in ("scene3d.js", "rig4.js", "depth.js", "peeps.js"):
+    for f in ("scene3d.js", "depth.js", "peeps.js"):
         shutil.copy(KIT_ROOT / "kit" / f, ws / "vendor" / f)
     src = C.WS
     if ws != src:
@@ -82,9 +83,10 @@ def main() -> None:
     resolution = os.environ.get("EPOCH_RESOLUTION", "1440p")
     page = assemble(title="Is the AI Bubble Bigger Than the Dot-Com Bubble?", duration=round(C.D, 3), scenes=sc,
                     caption_pages=C.PAGES, extra_css=C.CSS, resolution=resolution, vignette=True,
-                    head_scripts=["vendor/scene3d.js", "vendor/rig4.js", "vendor/depth.js"],
-                    shared_js=f"const TEX = 'plates/tex/';\nconst CAST = {C.cast_json()};\n" + C.DECO_JS)
-    page = page.replace('window.__timelines["main"] = tl;', 'R4.attach(tl);\nDECO.attach(tl);\nwindow.__timelines["main"] = tl;')
+                    head_scripts=["vendor/scene3d.js", "vendor/depth.js", "vendor/peeps.js"], ready_gate=["peeps"], ready_timeout=180,
+                    shared_js="const TEX = 'plates/tex/';\n" + C.SHARED_JS)
+    # people (Open Peeps, kit/peeps.js): one tween poses everyone; the render waits until every layer is rasterised
+    page = page.replace('// asset readiness gate', 'Peeps.bind(tl, Math.max(tl.duration(), %.3f));\nPeeps.ready();\n// asset readiness gate' % C.D, 1)
     (WS / "index.html").write_text(page)
     print("wrote", WS / "index.html", f"({C.D:.2f}s narration, {resolution}, scenes: " + ", ".join(f"{s.id} {s.start:.2f}+{s.duration:.2f}" for s in sc) + ")")
 

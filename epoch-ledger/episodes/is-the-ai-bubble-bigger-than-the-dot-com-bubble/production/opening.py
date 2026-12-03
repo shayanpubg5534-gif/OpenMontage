@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import math
 
-from common import (BRASS, CORAL, CSS, EARNED, INK, PAPER, PLATES, W, WE, Sprite, fade_in, fade_out, layer, line, person_js, tag, EP)
+from common import (BRASS, CORAL, CSS, EARNED, INK, PAPER, PLATES, W, WE, cast, fade_in, fade_out, layer, line, person, tag, work, EP)
 from plates import Camera, Shot, LF, render as plate, trench_sky
 import worlds as WD
 
@@ -26,16 +26,18 @@ C_WIDE = Camera([-0.2, 2.1, 7.5], [-0.6, 1.4, -60], 48)             # the trench
 C_BUILD = Camera([6, 30, -60], [0, 6, -420], 44)                     # over the halls' roofs to the frame and crane
 C_CAMPUS = Camera([-7, 9, 14], [1, 2, -90], 55)                       # the campus wide
 C_FLOOR = Camera([3.5, 3.0, 12], [-1.0, 2.4, -40], 54)               # the packing floor, 1999
+TRENCH_SEAT = [0.45, 0, -1.4]   # crouched at the trench verge: feet ≈(1261, 911), hands above the caption band (1999 and 2026)
+PACKER_AT_BELT = [1.05, 0, 4.5] # standing at the conveyor's right side, palm over the belt (s01a)
 C_FLOOR_LOW = Camera([-2.4, 1.2, 6.5], [0.8, 3.2, -40], 50)          # low along the line, 2001
 NIGHT_SKY = lambda seed=11: LF.sky("night", sun=None, clouds=5, seed=seed)
 
 # ── timing (locked narration) ────────────────────────────────────────────────────────────────────────────────────
 T0 = 0.0
 CUT_RIGHT = round(W("they", 6.5) - .25, 3)              # "They were right."
-CUT_LEDGER = round(W("but", 7.5) - .2, 3)               # "…trillions of dollars in market value…"
+CUT_LEDGER = round(W("trillions", 8.5) - .3, 3)         # "…trillions of dollars in market value…" ("They were right, but that didn't stop" holds on the fibre)
 CUT_DARK = round(W("companies", 13) - .25, 3)           # "Companies collapsed,"
 CUT_KITCHEN = round(W("investors", 15) - .3, 3)         # "investors lost fortunes,"
-CUT_WIDE = round(W("and", 17.5) - .25, 3)               # "and one of the greatest technological revolutions in history"
+CUT_WIDE = round(W("one", 17.5) - .1, 3)                # "and one of the greatest technological revolutions in history"
 CUT_LOWER = round(W("associated", 21.5) - .3, 3)        # "…associated with … spectacular financial disasters."
 CUT_HER = round(line("c01_05")[0] - .25, 3)             # match cut → 2026
 Q01_END = CUT_HER
@@ -142,64 +144,8 @@ def sky_chart(t_draw0: float, t_peak: float, t_fall0: float, t_fall1: float, t_g
     return svg, "\n".join(js)
 
 
-def strand_fx(pid: str, reel_xy, bundle_col: str, glint_t: float | None = None, into=None) -> str:
-    """The bundle runs from the reel to the right grip; one glass strand from the right grip to the raised left grip."""
-    g = f"{pid}-fx"
-    into_js = f"const q = {json.dumps(into)};" if into else "const q = null;"
-    glint = f"const gl = t >= {glint_t} ? Math.max(0, 1 - Math.abs(t - {glint_t + .35}) / .9) : 0;" if glint_t else "const gl = 0;"
-    return f"""
-DECO.onFrame(t => {{ const el = document.getElementById('{g}'); if (!el) return; {into_js} {glint}
-  const r = {json.dumps(reel_xy)}, R = DECO.grip('{pid}', 'R', 26), L = DECO.grip('{pid}', 'L', 22);
-  const sag = (a, b, s) => `M${{a[0]}} ${{a[1]}} Q${{(a[0] + b[0]) / 2}} ${{Math.max(a[1], b[1]) + s}} ${{b[0]}} ${{b[1]}}`;
-  let h = `<path d="${{sag(r, R, 90)}}" stroke="#141820" stroke-width="10" fill="none" stroke-linecap="round"/><path d="${{sag(r, R, 90)}}" stroke="{bundle_col}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
-  if (q) h += `<path d="M${{R[0]}} ${{R[1]}} Q${{R[0] - 40}} ${{R[1] + 120}} ${{q[0]}} ${{q[1]}}" stroke="#141820" stroke-width="9" fill="none"/><path d="M${{R[0]}} ${{R[1]}} Q${{R[0] - 40}} ${{R[1] + 120}} ${{q[0]}} ${{q[1]}}" stroke="{bundle_col}" stroke-width="6" fill="none"/>`;
-  const dx = L[0] - R[0], dy = L[1] - R[1], far = Math.hypot(dx, dy) > 30;
-  if (far) {{ const tip = [L[0] - 18, L[1] - 26];
-    h += `<path d="M${{R[0]}} ${{R[1]}} C${{R[0] + 20}} ${{R[1] - 60}} ${{L[0] - 10}} ${{L[1] + 50}} ${{L[0]}} ${{L[1]}} L${{tip[0]}} ${{tip[1]}}" stroke="#e8dcc0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-    if (gl > 0) h += `<circle cx="${{tip[0]}}" cy="${{tip[1]}}" r="${{40 + 70 * gl}}" fill="url(#glint)" opacity="${{gl}}"/><path d="M${{tip[0] - 90 * gl}} ${{tip[1]}} H${{tip[0] + 90 * gl}} M${{tip[0]}} ${{tip[1] - 60 * gl}} V${{tip[1] + 60 * gl}}" stroke="#fffbe8" stroke-width="2.5" opacity="${{gl}}"/>`;
-    else h += `<circle cx="${{tip[0]}}" cy="${{tip[1]}}" r="4" fill="#fffbe8" opacity=".8"/>`; }}
-  el.innerHTML = h; }});"""
-
-
 GLINT_DEFS = ('<defs><radialGradient id="glint"><stop offset="0" stop-color="#fffef4" stop-opacity="1"/><stop offset=".25" stop-color="#fff1c0" '
               'stop-opacity=".6"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>')
-
-
-def cable_fx(pid: str, reel_xy, into_xy, col: str = "#e0782a", speed_from: float = 0, speed_to: float = 0) -> str:
-    """Her orange cable: reel → both hands → down into the duct, its jacket markings sliding as she pulls."""
-    g = f"{pid}-fx"
-    return f"""
-DECO.onFrame(t => {{ const el = document.getElementById('{g}'); if (!el) return;
-  const r = {json.dumps(reel_xy)}, q = {json.dumps(into_xy)}, A = DECO.grip('{pid}', 'L', 24), B = DECO.grip('{pid}', 'R', 24);
-  const a = A[0] < B[0] ? A : B, b = A[0] < B[0] ? B : A;
-  const d = `M${{r[0]}} ${{r[1]}} Q${{(r[0] + a[0]) / 2}} ${{Math.max(r[1], a[1]) + 70}} ${{a[0]}} ${{a[1]}} L${{b[0]}} ${{b[1]}} Q${{b[0] + 30}} ${{b[1] + 140}} ${{q[0]}} ${{q[1]}}`;
-  const pull = Math.min(t, {speed_to}) - {speed_from} > 0 ? (Math.min(t, {speed_to}) - {speed_from}) * 110 : 0;
-  el.innerHTML = `<path d="${{d}}" stroke="#1b1410" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${{d}}" stroke="{col}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${{d}}" stroke="#fff3e0" stroke-width="3" fill="none" stroke-dasharray="4 46" stroke-dashoffset="${{-pull}}" opacity=".7"/>`; }});"""
-
-
-def hand_over_hand(pid: str, t0: float, t1: float, front, back, period: float = 1.25, lean=(10, 16)) -> str:
-    """Alternate grips along a line (front ↔ back), the body leaning into each pull."""
-    js, t, k = [], t0, 0
-    sides = ("R", "L")
-    while t < t1 - period * .5:
-        s, o = sides[k % 2], sides[(k + 1) % 2]
-        js.append(f"R4.key('{pid}', 'handW{s}', {t:.2f}, {json.dumps(back)}, {period * .55:.2f}, 'inOut');")
-        js.append(f"R4.key('{pid}', 'handW{o}', {t:.2f}, {json.dumps(front)}, {period * .5:.2f}, 'inOut');")
-        js.append(f"R4.key('{pid}', 'lean', {t:.2f}, {lean[1] if k % 2 else lean[0]}, {period * .5:.2f}, 'inOut');")
-        t += period * .55
-        k += 1
-    return "\n".join(js)
-
-
-def crouch(pid: str, t: float, depth: float, d: float = .8) -> str:
-    return f"{{ const r = R4.val('{pid}', 'root', {t:.2f}); R4.key('{pid}', 'root', {t:.2f}, [r[0], r[1] + {depth}, r[2]], {d}, 'inOut'); }}"
-
-
-def stand_up(pid: str, t: float, d: float = 1.0) -> str:
-    return f"{{ const c = R4.chars['{pid}'], b = c.b, r = R4.val('{pid}', 'root', {t:.2f}); R4.key('{pid}', 'root', {t:.2f}, [r[0], c.ground - b.ankle - b.shin - b.thigh + 2.5, r[2]], {d}, 'inOut'); }}"
-
 
 
 # ── shots ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -257,7 +203,7 @@ def conveyor_js(sid: str, cam: Camera, light: str, t0: float, t1: float, run_unt
     """Cartons riding the line toward the dock (live 3D); they stop dead at `run_until` (the floor shuts)."""
     stop = f"Math.min(t, {run_until:.3f})" if run_until is not None else "t"
     return f"""{{ const cam = {cam.js()}; {light}
-  DECO.onFrame(t => {{ if (t < {t0 - .1:.2f} || t > {t1 + .1:.2f}) return; const sc = S3.scene(), u = {stop};
+  Peeps.onFrame(t => {{ if (t < {t0 - .1:.2f} || t > {t1 + .1:.2f}) return; const sc = S3.scene(), u = {stop};
     for (let k = 0; k < 16; k++) {{ const z = 11 - ((u * 1.25 + k * 4.1) % 64), w = .5 + (k % 3) * .12, h = .32 + (k % 4) * .08, x = ((k * 7) % 5 - 2) * .07;
       sc.box([x - w / 2, .95, z - w * .8], [x + w / 2, .95 + h, z], {{ color: k % 2 ? '#b88e5a' : '#a8804e' }});
       sc.box([x - w / 2 - .005, .95 + h * .45, z - w * .8 - .005], [x + w / 2 + .005, .95 + h * .55, z + .005], {{ color: '#c8b48a' }}, {{ shadow: false, bias: .02 }}); }}
@@ -265,70 +211,197 @@ def conveyor_js(sid: str, cam: Camera, light: str, t0: float, t1: float, run_unt
     document.getElementById('{sid}-live').innerHTML = S3.render(sc, cam, L, {{ ow: 1.4, shadowBlur: 3, uid: '{sid}' }}); }}); }}"""
 
 
-def carry_fx(pid: str, w: int = 70, h: int = 52, col: str = "#b88e5a", until: float = 999) -> str:
-    """A carton held between both hands (drawn at the grips every frame)."""
-    return f"""
-DECO.onFrame(t => {{ const el = document.getElementById('{pid}-fx'); if (!el) return; if (t > {until}) {{ el.innerHTML = ''; return; }}
-  const A = DECO.grip('{pid}', 'L', 18), B = DECO.grip('{pid}', 'R', 18), c = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], s = SPR['{pid}'][2];
-  const W = {w} * s * 10, H = {h} * s * 10;
-  el.innerHTML = `<rect x="${{c[0] - W / 2}}" y="${{c[1] - H * .7}}" width="${{W}}" height="${{H}}" fill="{col}" stroke="#1b1410" stroke-width="2"/>` +
-    `<rect x="${{c[0] - W / 2}}" y="${{c[1] - H * .7 + H * .42}}" width="${{W}}" height="${{H * .14}}" fill="#d8c49a"/>`; }});"""
+
+# ── people: Open Peeps acting helpers ────────────────────────────────────────────────────────────────────────────
+GRIP_CROUCH = [745, 1495]          # mid-2: the hanging hand's grip, root units (on the 'fore' joint)
+GRIP_PALM = [1230, 1325]           # robot_dance-1: the open palm (on the 'hand' joint)
+CARTON = ('<rect x="950" y="925" width="560" height="400" rx="8" fill="#b88e5a" stroke="#1e1b19" stroke-width="14"/>'   # a shipping carton on the palm, true to the hand
+          '<rect x="950" y="1070" width="560" height="70" fill="#d8c49a" stroke="#1e1b19" stroke-width="7"/>'
+          '<path d="M1230 933 V1070" stroke="#7a5a34" stroke-width="11"/>')
+DARK_BUNDLE = "#1e232c"
+
+
+def fx_layer(pid: str) -> str:
+    return f'<svg class="full" viewBox="0 0 1920 1080" overflow="visible">{GLINT_DEFS}<g id="{pid}-fx"></g></svg>'
+
+
+def cable(pid: str, reel, into, col: str, t0: float, t1: float, stop: float | None = None, w: float = 9, speed: float = 90, glint=None,
+          tip=(-70, -150), sag: float = 80, mark: str = "#fff3e0") -> str:
+    o = dict(who=pid, grip=GRIP_CROUCH, joint="fore", reel=reel, into=into, col=col, t0=t0, t1=t1, stop=stop, w=w, speed=speed, sag=sag, mark=mark)
+    if glint is not None:
+        o.update(glint=glint, tip=list(tip))
+    return f"cableFX('#{pid}-fx', {json.dumps(o)});"
 
 
 def shot_store(t0, t1):
-    """c01_01 · 1999: the packing floor at full tilt — cartons riding the line, packers at work, the share price climbing."""
+    """c01_01 · 1999, the online store's packing floor at full tilt: a packer passes a sealed carton onto the line and
+    looks up as the share price climbs; the shift lead watches the board and nods. Belief made physical."""
     sid = "s01a"
     bg = plate(PLATES, "p_floor", Shot("p_floor", "floor", C_FLOOR, {}))
     board, _ = board_svg(C_FLOOR, f"{sid}-bd")
-    p1 = Sprite("pk1", C_FLOOR, [4.75, 0, 5.3])
-    p2 = Sprite("pk2", C_FLOOR, [-4.6, 0, -4.4])
-    tape = [p1.local([3.75, 1.5, 5.6]), p1.local([3.3, 1.5, 5.0]), p1.local([3.7, 1.5, 4.7])]
-    t_ch = W("change", 4.5)
-    html = (layer(sid, "bg", 12, f'<img class="plate" src="{bg}"/><svg class="full" id="{sid}-live" viewBox="0 0 1920 1080"></svg>{board}'
-                  f'<svg class="full" viewBox="0 0 1920 1080" overflow="visible"><g id="pk2-fx"></g>{p2.svg()}{p1.svg()}<g id="pk1-fx"></g></svg>')
+    host = f"#{sid}-Lbg"
+    t_inv, t_ch, t_wd = W("investors", .5), W("change", 4.5), W("world", 5)
+    t_pass = t0 + 1.4
+    html = (layer(sid, "bg", 12, f'<img class="plate" src="{bg}"/><svg class="full" id="{sid}-live" viewBox="0 0 1920 1080"></svg>{board}')
             + tag(f"{sid}-tag", "ILLUSTRATION", "A fictional online store · 1999"))
-    box_extra = "sc.box([3.05, 1.0, 4.55], [3.85, 1.48, 5.75], { color: '#b88e5a' }); sc.box([3.05, 1.2, 4.55], [3.85, 1.28, 5.75], { color: '#d8c49a' }, { shadow: false, bias: .02 });"
-    js = [p1.reg(), p2.reg(), person_js("pk1", "pack1", 400, -70, 31, t0, t1), person_js("pk2", "pack2", 400, 75, 32, t0, t1),
-          # he tapes a carton shut on the bench: two hands, the tape hand sweeping across the lid
-          f"R4.reach('pk1', 'L', {t0:.2f}, {json.dumps(tape[0])}, .01, {{ shape: 0, look: false }}); R4.reach('pk1', 'R', {t0:.2f}, {json.dumps(tape[1])}, .01, {{ shape: 1, look: false }});",
-          f"R4.key('pk1', 'headPitch', {t0:.2f}, 22); R4.key('pk1', 'lean', {t0:.2f}, 14); R4.express('pk1', {t0:.2f}, {{ smile: .3 }}, .01);",
-          *[f"R4.reach('pk1', 'R', {t0 + .5 + k * 1.1:.2f}, {json.dumps(tape[2] if k % 2 == 0 else tape[1])}, .8, {{ shape: 1, look: false }});" for k in range(4)],
-          # …and glances up at the board as the price ticks higher
-          f"R4.look('pk1', {t_ch - .3:.2f}, [-260, -420], .5); R4.key('pk1', 'headPitch', {t_ch - .3:.2f}, -12, .6); R4.express('pk1', {t_ch:.2f}, {{ smile: .7, brow: [.3, .3] }}, .4);",
-          # she lifts a carton from the bench and turns toward the line
-          f"R4.reach('pk2', 'L', {t0:.2f}, [470, 560, 70], .01, {{ shape: 1, look: false }}); R4.reach('pk2', 'R', {t0:.2f}, [520, 560, 20], .01, {{ shape: 1, look: false }});",
-          f"R4.key('pk2', 'lean', {t0:.2f}, 18); R4.key('pk2', 'headPitch', {t0:.2f}, 20);",
-          f"R4.reach('pk2', 'L', {t0 + 1.4:.2f}, [440, 430, 80], .9, {{ shape: 1, look: false }}); R4.reach('pk2', 'R', {t0 + 1.4:.2f}, [500, 430, 30], .9, {{ shape: 1, look: false }}); R4.key('pk2', 'lean', {t0 + 1.4:.2f}, 2, .9); R4.key('pk2', 'headPitch', {t0 + 1.5:.2f}, 0, .8);",
-          f"R4.turn('pk2', {t0 + 2.6:.2f}, 120, .9);",
-          carry_fx("pk2", 80, 58),
-          conveyor_js(sid, C_FLOOR, WD.FLOOR_LIGHT, t0, t1, extra=box_extra),
+    js = [person("pk1", "pack1", "pose/standing/robot_dance-1", C_FLOOR, PACKER_AT_BELT, host, t0=t0, t1=t1, seed=31, facing="left",
+                 rig="robot_dance-1", disc_role="top", z=3,
+                 faces=[[t0, "Calm"], [t_pass + 1.1, "Smile"], [t_ch - .05, "Awe"], [t_ch + 1.0, "Smile"]],
+                 joints={"hand": [[t0, -4], [t_pass, -4], [t_pass + .5, 16], [t_pass + 1.1, -2]]},
+                 shifts=[[t_pass - .3, .6, 2.5], [t_pass + .9, .7, -2.5]], nods=[[t_pass + 1.1, .5, 4]],
+                 tilts=[[t_ch - .35, t1 + 1, -10]],
+                 props=[{"joint": "hand", "svg": CARTON, "show": [[0, t_pass + .95]], "moves": [[t_pass + .2, 0, 0], [t_pass + .95, -150, 70, -14]]}]),
+          person("pk2", "pack2", "pose/standing/easing-1", C_FLOOR, [-4.6, 0, -4.4], host, t0=t0, t1=t1, seed=32, z=1,
+                 faces=[[t0, "Calm"], [t_inv + .4, "Smile"]], tilts=[[t0, t1 + 1, -7]], nods=[[t_wd - .1, .7, 6]], shifts=[[t_ch, 1.2, 1.5]]),
+          conveyor_js(sid, C_FLOOR, WD.FLOOR_LIGHT, t0, t1),
           f"tl.to(['#{sid}-bd-rise', '#{sid}-bd-riseg'], {{ attr: {{ 'stroke-dashoffset': 0 }}, duration: {t1 - t0 - .6:.2f}, ease: 'power1.in' }}, {t0 + .3:.2f});",
           f"tl.to('#{sid}-bd-up', {{ opacity: 1, duration: .3, repeat: 3, yoyo: true }}, {t_ch - .2:.2f}); tl.set('#{sid}-bd-up', {{ opacity: 1 }}, {t_ch + 1.1:.2f});",
           f"tl.fromTo('#{sid}', {{ opacity: 0 }}, {{ opacity: 1, duration: .8, ease: 'power1.out' }}, {t0:.2f});",
-          f"DL.set('{sid}', {t0:.2f}, {{ dolly: 0, focal: 1300, focus: [820, 470] }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ dolly: 1.1, truck: -.25, focal: 1300, ease: 'sine.inOut', focus: [820, 470] }});",
+          f"DL.set('{sid}', {t0:.2f}, {{ dolly: 0, focal: 1300, focus: [700, 700] }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ dolly: 1.1, truck: -.15, focal: 1300, ease: 'sine.inOut', focus: [700, 700] }});",
           fade_in(f"#{sid}-tag", t0 + .9), fade_out(f"#{sid}-tag", t1 - .6)]
     return sid, html, "\n".join(js)
 
 
 def shot_right(t0, t1):
-    """c01_02 · "They were right." — the strand they were burying: Dale lifts one glass fibre and it catches the sun."""
+    """c01_02 · "They were right." — at the 1999 trench Dale draws one glass fibre out of the bundle and it catches the
+    low sun on 'right': the thing they believed in is real, and in his hands."""
     sid = "s01b"
     sky, post = trench_sky(C_CLOSE)
     bg = plate(PLATES, "p_trench_close", Shot("p_trench_close", "trench", C_CLOSE, {}, sky, post))
-    dl = Sprite("dale1", C_CLOSE, [0.45, 0, -0.2])
-    reel = dl.screen([-2.3, 0.6, -4.4])
+    reel = [round(v, 1) for v in C_CLOSE.project([-2.3, 0.6, -4.4])]
     t_right = W("right", 6.9)
-    html = (layer(sid, "bg", 3.4, f'<img class="plate" src="{bg}"/>' + wires(C_CLOSE)
-                  + f'<svg class="full" viewBox="0 0 1920 1080" overflow="visible">{GLINT_DEFS}<g id="dale1-fx"></g>{dl.svg()}</svg>')
+    html = (layer(sid, "bg", 3.4, f'<img class="plate" src="{bg}"/>' + wires(C_CLOSE) + fx_layer("dale1"))
             + layer(sid, "fg", 2.4, grass(7, 170, 800, skip=(820, 1300, 1000)))
             + tag(f"{sid}-tag", "ILLUSTRATION", "Illustrative character · 1999").replace("opacity:0", "opacity:1"))
-    js = [dl.reg(), person_js("dale1", "dale99", 400, -40, 11, t0, t1),
-          f"R4.reach('dale1', 'R', {t0:.2f}, [330, 500, 80], .01, {{ shape: 1, look: false }}); R4.reach('dale1', 'L', {t0:.2f}, [175, 110, 80], .01, {{ shape: 3, look: false }});",
-          f"R4.look('dale1', {t0:.2f}, [150, 80], .01); R4.key('dale1', 'headPitch', {t0:.2f}, -12); R4.express('dale1', {t0:.2f}, {{ smile: .2, brow: [.15, .15] }}, .01);",
-          f"R4.reach('dale1', 'L', {t0 + .2:.2f}, [160, 70, 85], .7, {{ shape: 3, look: false }});",
-          f"R4.express('dale1', {t_right - .1:.2f}, {{ smile: .65, brow: [.4, .4] }}, .4);",
-          strand_fx("dale1", reel, "#1e232c", glint_t=t_right - .15),
-          f"DL.set('{sid}', {t0:.2f}, {{ dolly: .2, focal: 1158, focus: [1100, 380] }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ dolly: .45, rise: .03, focal: 1158, ease: 'sine.out', focus: [1100, 380] }});"]
+    js = [person("dale1", "dale99", "pose/sitting/mid-2", C_CLOSE, TRENCH_SEAT, f"#{sid}-Lbg", t0=t0, t1=t1, seed=11, facing="left", rig="mid-2",
+                 faces=[[t0, "Serious"], [t_right - .1, "Smile"]], joints={"fore": [[t0, -2], [t0 + .5, -13], [t1, -11]]},
+                 tilts=[[t0 + .3, t1 + 1, -6]], blinks=[]),
+          cable("dale1", reel, None, DARK_BUNDLE, t0, t1, stop=t0, glint=t_right - .15, tip=(-80, -170), sag=90)]
+    js.append(f"DL.set('{sid}', {t0:.2f}, {{ dolly: .2, focal: 1158, focus: [1100, 380] }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ dolly: .45, rise: .03, focal: 1158, ease: 'sine.out', focus: [1100, 380] }});")
+    return sid, html, "\n".join(js)
+
+
+def shot_dark(t0, t1):
+    """c01_04a · "Companies collapsed," — the same store, 2001: the line stops, the board crashes and the lamps clunk
+    off; the packer looks up at them, sets his carton down on the dead belt and his shoulders drop."""
+    sid = "s01d"
+    lit = plate(PLATES, "p_floor_low", Shot("p_floor_low", "floor", C_FLOOR_LOW, {}))
+    dark = plate(PLATES, "p_floor_low_dark", Shot("p_floor_low_dark", "floor", C_FLOOR_LOW, {"dark": True}))
+    board, _ = board_svg(C_FLOOR_LOW, f"{sid}-bd")
+    t_col = W("collapsed", 13.8)
+    html = (layer(sid, "bg", 9, f'<img class="plate" src="{dark}"/><img class="plate" id="{sid}-lit" src="{lit}"/>'
+                  f'<svg class="full" id="{sid}-live" viewBox="0 0 1920 1080"></svg>{board}<div id="{sid}-ppl" class="full"></div>'
+                  f'<div class="full" id="{sid}-shade" style="opacity:0;background:linear-gradient(180deg, rgba(10,14,24,.55), rgba(10,14,24,.25))"></div>')
+            + tag(f"{sid}-tag", "ILLUSTRATION", "The same fictional store · 2001").replace("opacity:0", "opacity:1"))
+    js = [person("pk3", "pack1", "pose/standing/robot_dance-1", C_FLOOR_LOW, [1.9, 0, -3.2], f"#{sid}-ppl", t0=t0, t1=t1, seed=33, facing="left",
+                 rig="robot_dance-1", disc_role="top",
+                 faces=[[t0, "Calm"], [t_col + .05, "Concerned"], [t_col + 1.5, "Tired"]],
+                 tilts=[[t_col - .05, t_col + 1.2, -12], [t_col + 1.3, t1 + 1, 9]],
+                 joints={"hand": [[t0, -3], [t_col + .8, -3], [t_col + 1.4, 20], [t_col + 1.9, 8]]},
+                 shifts=[[t_col + .8, .6, 3], [t_col + 1.5, .8, -4.5]],
+                 props=[{"joint": "hand", "svg": CARTON, "show": [[0, t_col + 1.45]], "moves": [[t_col + .9, 0, 0], [t_col + 1.45, -60, 120, -10]]}]),
+          conveyor_js(sid, C_FLOOR_LOW, WD.FLOOR_LIGHT, t0, t1, run_until=t0 + .01),
+          f"tl.set(['#{sid}-bd-rise', '#{sid}-bd-riseg'], {{ attr: {{ 'stroke-dashoffset': 0 }} }}, {t0:.2f});",
+          f"tl.to('#{sid}-bd-fall', {{ attr: {{ 'stroke-dashoffset': 0 }}, duration: .8, ease: 'power3.in' }}, {t_col - .35:.2f});",
+          f"tl.to('#{sid}-bd-on', {{ opacity: 0, duration: .08, repeat: 3, yoyo: true }}, {t_col + .6:.2f}); tl.set('#{sid}-bd-on', {{ opacity: 0 }}, {t_col + .95:.2f});",
+          f"tl.to('#{sid}-lit', {{ opacity: .55, duration: .06 }}, {t_col - .05:.2f}); tl.to('#{sid}-lit', {{ opacity: .7, duration: .05 }}, {t_col + .1:.2f});",
+          f"tl.to('#{sid}-lit', {{ opacity: .25, duration: .06 }}, {t_col + .5:.2f}); tl.to('#{sid}-lit', {{ opacity: 0, duration: .08 }}, {t_col + 1.0:.2f});",
+          f"tl.to('#{sid}-ppl', {{ filter: 'brightness(.55) saturate(.7)', duration: .3 }}, {t_col + 1.0:.2f});",
+          f"tl.to('#{sid}-shade', {{ opacity: 1, duration: .6 }}, {t_col + 1.0:.2f});",
+          f"DL.set('{sid}', {t0:.2f}, {{ dolly: 0, focal: 1300, focus: [1000, 430] }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ dolly: .5, focal: 1300, ease: 'sine.out', focus: [1000, 430] }});"]
+    return sid, html, "\n".join(js)
+
+
+def statement_on_table(sid: str) -> str:
+    """the quarterly statement lying on the kitchen table in front of him (ILLUSTRATION: shape only, no figure yet)"""
+    return (f'<div style="position:absolute;left:820px;top:820px;width:460px;height:330px;transform:perspective(900px) rotateX(52deg) rotateZ(-8deg);transform-origin:50% 0">'
+            f'<svg viewBox="0 0 460 330" width="460" height="330"><rect x="8" y="10" width="452" height="320" fill="#000" opacity=".25"/>'
+            f'<rect width="452" height="320" fill="#fffdf6" stroke="#8a7e66" stroke-width="3"/><rect width="452" height="52" fill="{INK}"/>'
+            f'<text x="22" y="35" font-family="Inter" font-weight="700" font-size="22" fill="#f4ead5">ACCOUNT STATEMENT · 2002</text>'
+            f'<path d="M22 84 h300 M22 108 h220" stroke="#c8bca4" stroke-width="8"/>'
+            f'<path id="{sid}-fall" d="M30 150 L90 140 L140 176 L200 214 L250 236 L310 262 L370 280 L430 298" fill="none" stroke="#a0342a" stroke-width="7" '
+            f'stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg></div>')
+
+
+def shot_kitchen(t0, t1):
+    """c01_04b · "investors lost fortunes," — the family kitchen, 2002, evening: Dale at the table over the statement.
+    The camera rises from the paper's falling line to his face as he reads it, lowers his head and shuts his eyes."""
+    sid = "s01e"
+    import frames_h2 as F2
+    room = F2.kitchen(2002, "evening")
+    t_f = W("fortunes", 15.9)
+    table = ('<svg class="full" viewBox="0 0 1920 1080"><path d="M0 860 L1920 800 V1080 H0 Z" fill="#7a5638"/>'
+             '<path d="M0 860 L1920 800" stroke="#4a3220" stroke-width="10"/><path d="M0 872 L1920 812" stroke="#a07a54" stroke-width="4" opacity=".6"/></svg>')
+    html = (f'<div id="{sid}-cam" class="full" style="transform-origin:860px 700px">{room}'
+            f'<div class="full" style="background:radial-gradient(ellipse 50% 60% at 22% 30%, rgba(255,200,140,.25), rgba(0,0,0,0) 70%)"></div>'
+            f'<div id="{sid}-ppl" class="full"></div>{table}{statement_on_table(sid)}</div>'
+            f'<div class="full" style="background:linear-gradient(180deg, rgba(20,24,40,.1), rgba(20,24,40,.35))"></div>'
+            + tag(f"{sid}-tag", "ILLUSTRATION", "Illustrative character · 2002").replace("opacity:0", "opacity:1"))
+    js = [cast().add_js("dk", "dale02", "body/Button Shirt 2", host=f"#{sid}-ppl", x=980, y=900, height=640, zoom=1.6,
+                        faces=[[t0, "Concerned"], [t_f - .1, "Tired"], [t_f + .9, "Eyes Closed"]], tilts=[[t0, t1 + 1, 7], [t_f + .2, t1 + 1, 6]],
+                        shifts=[[t_f + .3, .9, 1.5]], light={"side": -1, "tint": "#ffc890", "tintA": .1}),
+          f"tl.to('#{sid}-fall', {{ attr: {{ 'stroke-dashoffset': 0 }}, duration: 1.1, ease: 'power1.in' }}, {t0 + .1:.2f});",
+          f"tl.fromTo('#{sid}-cam', {{ scale: 1.22, y: -170 }}, {{ scale: 1.08, y: 40, duration: {t1 - t0:.2f}, ease: 'sine.inOut' }}, {t0:.2f});"]
+    return sid, html, "\n".join(js)
+
+
+def shot_wide(t0, t1):
+    """c01_04c · "…one of the greatest technological revolutions in history…" — the build-out: the trench runs to the
+    horizon; Dale, sitting on the spoil at the trench edge for a moment, looks down its length; a crane-up shows the scale."""
+    sid = "s01f"
+    sky, post = trench_sky(C_WIDE, seed=9)
+    bg = plate(PLATES, "p_trench_wide", Shot("p_trench_wide", "trench", C_WIDE, {}, sky, post))
+    t_g, t_h = W("greatest", 18), W("history", 20)
+    html = (layer(sid, "bg", 7.7, f'<img class="plate" src="{bg}"/>' + wires(C_WIDE))
+            + layer(sid, "fg", 4.0, grass(19, 120, 860)))
+    js = [person("dale2", "dale99", "pose/sitting/one_leg_up-2", C_WIDE, [0.9, 0, -0.4], f"#{sid}-Lbg", t0=t0, t1=t1, seed=12, facing="left",
+                 faces=[[t0, "Calm"], [t_g, "Awe"], [t_h + .2, "Smile"]], tilts=[[t0 + .4, t_h + .2, -8]], nods=[[t_h + .3, .8, 5]],
+                 shifts=[[t0 + .2, 1.2, 2]]),
+          f"DL.set('{sid}', {t0:.2f}, {{ rise: -.35, dolly: 1.2, focal: 1203, focus: [960, 640] }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ rise: .55, dolly: 0, focal: 1203, ease: 'sine.inOut', focus: [960, 640] }});"]
+    return sid, html, "\n".join(js)
+
+
+def shot_lower(t0, t1):
+    """c01_04d · "…associated with one of its most spectacular financial disasters." — back at work, he feeds the dark
+    bundle down into the duct hand over hand; on 'disasters' he stops, and looks up as the sun goes behind cloud. Ends on
+    the trench framing that the 2026 shot repeats (match cut)."""
+    sid = "s01g"
+    sky, post = trench_sky(C_CLOSE)
+    bg = plate(PLATES, "p_trench_close", Shot("p_trench_close", "trench", C_CLOSE, {}, sky, post))
+    reel = [round(v, 1) for v in C_CLOSE.project([-2.3, 0.6, -4.4])]
+    duct = [round(v, 1) for v in C_CLOSE.project([-0.75, -0.9, 0.9])]
+    t_sp, t_dis = W("spectacular", 23), W("disasters", 24.5)
+    html = (layer(sid, "bg", 3.4, f'<img class="plate" src="{bg}"/>' + wires(C_CLOSE) + fx_layer("dale3"))
+            + layer(sid, "fg", 2.4, grass(7, 170, 800, skip=(820, 1300, 1000)))
+            + f'<div class="full" id="{sid}-cloud" style="opacity:0;background:linear-gradient(180deg, rgba(40,30,60,.6), rgba(30,24,40,.35) 55%, rgba(20,16,24,.2))"></div>')
+    js = [person("dale3", "dale99", "pose/sitting/mid-2", C_CLOSE, TRENCH_SEAT, f"#{sid}-Lbg", t0=t0, t1=t1, seed=13, facing="left", rig="mid-2",
+                 faces=[[t0, "Calm"], [t_sp, "Serious"], [t_dis + .2, "Concerned"]], joints={"fore": work(t0, t_dis - .3, -13, 6, 1.3)},
+                 shifts=[[t0, .01, 1.5], [t_dis - .2, .8, -1.5]], tilts=[[t_dis + .2, t1 + 1, -9]]),
+          cable("dale3", reel, duct, DARK_BUNDLE, t0, t1, stop=t_dis - .3, speed=110),
+          f"tl.to('#{sid}-cloud', {{ opacity: 1, duration: 2.2, ease: 'sine.inOut' }}, {t_sp:.2f});",
+          f"DL.set('{sid}', {t0:.2f}, {{ truck: .22, dolly: .3, focal: 1158 }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ truck: 0, dolly: 0, focal: 1158, ease: 'sine.inOut' }});"]
+    return sid, html, "\n".join(js)
+
+
+def shot_her_trench(t0, t1):
+    """c01_05–06 · match cut: 2026, night, the same framing; his daughter Ines, an electrician, pulls high-voltage cable
+    into a duct bank hand over hand; on 'artificial intelligence' the halls behind her light and she stops and looks up."""
+    sid = "s02a"
+    dark = plate(PLATES, "p_campus_close_dark", Shot("p_campus_close_dark", "campus", C_CLOSE, {"dark": True}, NIGHT_SKY()))
+    lit = plate(PLATES, "p_campus_close", Shot("p_campus_close", "campus", C_CLOSE, {}, NIGHT_SKY()))
+    reel = [round(v, 1) for v in C_CLOSE.project([-2.3, 0.95, -4.8])]
+    duct = [round(v, 1) for v in C_CLOSE.project([-0.7, -1.0, 1.2])]
+    t_ai, t_ex = W("artificial", 33.5), W("extraordinary", 30)
+    html = (layer(sid, "bg", 3.4, f'<img class="plate" src="{dark}"/><img class="plate" id="{sid}-lit" src="{lit}" style="opacity:0"/>' + fx_layer("ines1"))
+            + tag(f"{sid}-tag", "ILLUSTRATION", "Illustrative characters · 2026"))
+    js = [person("ines1", "ines26", "pose/sitting/mid-2", C_CLOSE, TRENCH_SEAT, f"#{sid}-Lbg", t0=t0, t1=t1, seed=21, facing="left", rig="mid-2",
+                 faces=[[t0, "Serious"], [t_ai + .25, "Awe"], [t_ai + 1.6, "Smile"]], joints={"fore": work(t0, t_ai - .3, -13, 6, 1.2)},
+                 shifts=[[t_ex, .8, 1.2], [t_ai - .2, .7, -1.2]], tilts=[[t_ai, t1 + 1, -12]], nods=[[t_ai + 1.7, .6, 4]],
+                 light={"side": -1, "tint": "#9fc4ff", "tintA": .1, "rim": .4}),
+          cable("ines1", reel, duct, "#e0782a", t0, t1, stop=t_ai - .3, w=12, speed=100),
+          f"tl.to('#{sid}-lit', {{ opacity: 1, duration: 1.1, ease: 'power2.inOut' }}, {t_ai + .05:.2f});",
+          f"DL.set('{sid}', {t0:.2f}, {{ focal: 1158 }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ dolly: .35, rise: .05, focal: 1158, ease: 'sine.inOut', focus: [1180, 760] }});",
+          fade_in(f"#{sid}-tag", t0 + .6), fade_out(f"#{sid}-tag", t1 - .8)]
     return sid, html, "\n".join(js)
 
 
@@ -392,148 +465,6 @@ def shot_ledger(t0, t1):
     return sid, html, "\n".join(js)
 
 
-def shot_dark(t0, t1):
-    """c01_04a · "Companies collapsed," — the same store, 2001: the line stops, the board crashes, the lamps go out."""
-    sid = "s01d"
-    lit = plate(PLATES, "p_floor_low", Shot("p_floor_low", "floor", C_FLOOR_LOW, {}))
-    dark = plate(PLATES, "p_floor_low_dark", Shot("p_floor_low_dark", "floor", C_FLOOR_LOW, {"dark": True}))
-    board, _ = board_svg(C_FLOOR_LOW, f"{sid}-bd")
-    pk = Sprite("pk3", C_FLOOR_LOW, [1.9, 0, -3.2])
-    t_col = W("collapsed", 13.8)
-    html = (layer(sid, "bg", 9, f'<img class="plate" src="{dark}"/><img class="plate" id="{sid}-lit" src="{lit}"/>'
-                  f'<svg class="full" id="{sid}-live" viewBox="0 0 1920 1080"></svg>{board}'
-                  f'<svg class="full" viewBox="0 0 1920 1080" overflow="visible">{pk.svg()}<g id="pk3-fx"></g></svg>'
-                  f'<div class="full" id="{sid}-shade" style="opacity:0;background:linear-gradient(180deg, rgba(10,14,24,.55), rgba(10,14,24,.25))"></div>')
-            + tag(f"{sid}-tag", "ILLUSTRATION", "The same fictional store · 2001").replace("opacity:0", "opacity:1"))
-    js = [pk.reg(), person_js("pk3", "pack1", 400, -30, 33, t0, t1),
-          f"R4.reach('pk3', 'L', {t0:.2f}, [320, 590, 110], .01, {{ shape: 1, look: false }}); R4.reach('pk3', 'R', {t0:.2f}, [420, 590, 110], .01, {{ shape: 1, look: false }});",
-          f"R4.key('pk3', 'headPitch', {t0:.2f}, 6); R4.express('pk3', {t0:.2f}, {{ smile: .1 }}, .01);",
-          # the lamps clunk off: he looks up, then sets the carton down on the stopped line and lets his arms drop
-          f"R4.look('pk3', {t_col - .1:.2f}, [-120, -520], .4); R4.key('pk3', 'headPitch', {t_col:.2f}, -20, .5); R4.express('pk3', {t_col + .1:.2f}, {{ smile: -.35, brow: [-.4, .5] }}, .4);",
-          f"R4.reach('pk3', 'L', {t_col + .9:.2f}, [230, 640, 90], .7, {{ shape: 1, look: false }}); R4.reach('pk3', 'R', {t_col + .9:.2f}, [330, 640, 90], .7, {{ shape: 1, look: false }}); R4.key('pk3', 'lean', {t_col + .9:.2f}, 16, .7);",
-          f"R4.release('pk3', 'L', {t_col + 1.6:.2f}, .5); R4.release('pk3', 'R', {t_col + 1.6:.2f}, .5); R4.key('pk3', 'lean', {t_col + 1.6:.2f}, 3, .6); R4.key('pk3', 'headPitch', {t_col + 1.7:.2f}, 18, .5);",
-          carry_fx("pk3", 36, 26, until=t_col + 1.55),
-          conveyor_js(sid, C_FLOOR_LOW, WD.FLOOR_LIGHT, t0, t1, run_until=t0 + .01),
-          f"tl.set(['#{sid}-bd-rise', '#{sid}-bd-riseg'], {{ attr: {{ 'stroke-dashoffset': 0 }} }}, {t0:.2f});",
-          f"tl.to('#{sid}-bd-fall', {{ attr: {{ 'stroke-dashoffset': 0 }}, duration: .8, ease: 'power3.in' }}, {t_col - .35:.2f});",
-          f"tl.to('#{sid}-bd-on', {{ opacity: 0, duration: .08, repeat: 3, yoyo: true }}, {t_col + .6:.2f}); tl.set('#{sid}-bd-on', {{ opacity: 0 }}, {t_col + .95:.2f});",
-          f"tl.to('#{sid}-lit', {{ opacity: .55, duration: .06 }}, {t_col - .05:.2f}); tl.to('#{sid}-lit', {{ opacity: .7, duration: .05 }}, {t_col + .1:.2f});",
-          f"tl.to('#{sid}-lit', {{ opacity: .25, duration: .06 }}, {t_col + .5:.2f}); tl.to('#{sid}-lit', {{ opacity: 0, duration: .08 }}, {t_col + 1.0:.2f});",
-          f"tl.to('#{sid}-shade', {{ opacity: 1, duration: .6 }}, {t_col + 1.0:.2f});",
-          f"DL.set('{sid}', {t0:.2f}, {{ dolly: 0, focal: 1300, focus: [1000, 430] }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ dolly: .5, focal: 1300, ease: 'sine.out', focus: [1000, 430] }});"]
-    return sid, html, "\n".join(js)
-
-
-def shot_kitchen(t0, t1):
-    """c01_04b · "investors lost fortunes," — the family kitchen, 2002: Dale with the brokerage statement."""
-    sid = "s01e"
-    import frames_h2 as F2
-    room = F2.kitchen(2002, "evening")
-    t_f = W("fortunes", 15.9)
-    html = (f'<div id="{sid}-cam" class="full" style="transform-origin:560px 420px">{room}'
-            f'<div class="full" style="background:radial-gradient(ellipse 50% 60% at 22% 30%, rgba(255,200,140,.25), rgba(0,0,0,0) 70%)"></div>'
-            f'<div style="position:absolute;left:250px;top:120px;width:380px;height:950px"><svg viewBox="0 0 400 1000" width="380" height="950" overflow="visible">'
-            f'<g id="dk"></g><g id="dk-fx"></g></svg></div></div>'
-            f'<div class="full" style="background:linear-gradient(180deg, rgba(20,24,40,.1), rgba(20,24,40,.35))"></div>'
-            + tag(f"{sid}-tag", "ILLUSTRATION", "Illustrative character · 2002").replace("opacity:0", "opacity:1"))
-    js = ["SPR['dk'] = [250, 120, .95];", person_js("dk", "dale02", 200, 25, 41, t0, t1),
-          f"R4.key('dk', 'handWR', {t0:.2f}, [250, 470, 120]); R4.key('dk', 'handWL', {t0:.2f}, [150, 480, 120]); R4.key('dk', 'headPitch', {t0:.2f}, 24);",
-          f"R4.key('dk', 'gaze', {t0:.2f}, [.2, .9]); R4.express('dk', {t0:.2f}, {{ smile: -.15, brow: [-.2, .2] }}, .01);",
-          # he reads it again, lowers it, and presses his hand to his brow
-          f"R4.express('dk', {t_f - .3:.2f}, {{ smile: -.45, brow: [-.5, .55] }}, .4);",
-          f"R4.key('dk', 'handWR', {t_f:.2f}, [270, 640, 90], .7); R4.reach('dk', 'L', {t_f + .2:.2f}, [215, 135, 90], .6, {{ shape: 0, look: false }});",
-          f"R4.key('dk', 'headPitch', {t_f + .2:.2f}, 30, .6); R4.key('dk', 'eyeOpen', {t_f + .5:.2f}, .2, .4);",
-          f"""DECO.onFrame(t => {{ const el = document.getElementById('dk-fx'); const c = R4.chars['dk']; if (!el || !c || !c.J) return;
-  const w = c.J.wristR, e = c.J.elbowR, a = Math.atan2(w[1] - e[1], w[0] - e[0]) * 180 / Math.PI;
-  el.innerHTML = `<g transform="translate(${{w[0]}} ${{w[1]}}) rotate(${{a - 80}})"><rect x="-70" y="-10" width="150" height="196" fill="#fffdf6" stroke="#8a7e66" stroke-width="2"/>
-  <rect x="-70" y="-10" width="150" height="30" fill="{INK}"/><path d="M-56 40 h120 M-56 56 h90" stroke="#b8ac94" stroke-width="5"/>
-  <path d="M-56 96 L-30 104 L-6 128 L18 150 L42 158 L64 174" fill="none" stroke="#a0342a" stroke-width="5" stroke-linejoin="round"/></g>`; }});""",
-          f"tl.fromTo('#{sid}-cam', {{ scale: 1.0 }}, {{ scale: 1.08, duration: {t1 - t0:.2f}, ease: 'sine.inOut' }}, {t0:.2f});"]
-    return sid, html, "\n".join(js)
-
-
-def shot_wide(t0, t1):
-    """c01_04c · "…one of the greatest technological revolutions in history…" — the build-out: the trench runs to the
-    horizon, reels and crews along it, Dale feeding the bundle in the foreground. A crane up reveals the scale."""
-    sid = "s01f"
-    sky, post = trench_sky(C_WIDE, seed=9)
-    bg = plate(PLATES, "p_trench_wide", Shot("p_trench_wide", "trench", C_WIDE, {}, sky, post))
-    dl = Sprite("dale2", C_WIDE, [0.35, 0, -0.6])
-    reel = dl.screen([-2.3, 0.6, -4.4])
-    duct = dl.screen([-0.75, -0.9, 0.6])
-    html = (layer(sid, "bg", 7.7, f'<img class="plate" src="{bg}"/>' + wires(C_WIDE)
-                  + f'<svg class="full" viewBox="0 0 1920 1080" overflow="visible">{GLINT_DEFS}<g id="dale2-fx"></g>{dl.svg()}</svg>')
-            + layer(sid, "fg", 4.0, grass(19, 120, 860)))
-    t_h = W("history", 20)
-    js = [dl.reg(), person_js("dale2", "dale99", 400, -62, 12, t0, t1),
-          crouch("dale2", t0, 140, .01),
-          f"R4.reach('dale2', 'R', {t0:.2f}, [300, 700, 80], .01, {{ shape: 1, look: false }}); R4.reach('dale2', 'L', {t0:.2f}, [250, 740, 90], .01, {{ shape: 1, look: false }});",
-          f"R4.key('dale2', 'headPitch', {t0:.2f}, 22); R4.key('dale2', 'gaze', {t0:.2f}, [-.5, .9]); R4.express('dale2', {t0:.2f}, {{ smile: .3 }}, .01);",
-          hand_over_hand("dale2", t0 + .2, t_h, [300, 690, 90], [200, 800, 60], period=1.3, lean=(14, 22)),
-          f"R4.look('dale2', {t_h:.2f}, [-260, 330], .8); R4.key('dale2', 'headPitch', {t_h + .1:.2f}, 0, .8); R4.express('dale2', {t_h + .3:.2f}, {{ smile: .5, brow: [.3, .3] }}, .5);",
-          strand_fx("dale2", reel, "#1e232c", into=duct),
-          f"DL.set('{sid}', {t0:.2f}, {{ rise: -.35, dolly: 1.2, focal: 1203, focus: [960, 640] }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ rise: .55, dolly: 0, focal: 1203, ease: 'sine.inOut', focus: [960, 640] }});"]
-    return sid, html, "\n".join(js)
-
-
-def shot_lower(t0, t1):
-    """c01_04d · "…associated with one of its most spectacular financial disasters." — he lowers the dark bundle into
-    the duct; the sun goes behind cloud. Ends on the trench framing that the 2026 shot repeats (match cut)."""
-    sid = "s01g"
-    sky, post = trench_sky(C_CLOSE)
-    bg = plate(PLATES, "p_trench_close", Shot("p_trench_close", "trench", C_CLOSE, {}, sky, post))
-    dl = Sprite("dale3", C_CLOSE, [0.45, 0, -0.2])
-    reel = dl.screen([-2.3, 0.6, -4.4])
-    duct = dl.screen([-0.75, -0.9, 0.9])
-    t_dis = W("disasters", 24.5)
-    html = (layer(sid, "bg", 3.4, f'<img class="plate" src="{bg}"/>' + wires(C_CLOSE)
-                  + f'<svg class="full" viewBox="0 0 1920 1080" overflow="visible">{GLINT_DEFS}<g id="dale3-fx"></g>{dl.svg()}</svg>')
-            + layer(sid, "fg", 2.4, grass(7, 170, 800, skip=(820, 1300, 1000)))
-            + f'<div class="full" id="{sid}-cloud" style="opacity:0;background:linear-gradient(180deg, rgba(40,30,60,.6), rgba(30,24,40,.35) 55%, rgba(20,16,24,.2))"></div>')
-    js = [dl.reg(), person_js("dale3", "dale99", 400, -48, 13, t0, t1),
-          crouch("dale3", t0, 120, .01),
-          f"R4.reach('dale3', 'R', {t0:.2f}, [300, 690, 80], .01, {{ shape: 1, look: false }}); R4.reach('dale3', 'L', {t0:.2f}, [240, 720, 90], .01, {{ shape: 1, look: false }});",
-          f"R4.key('dale3', 'headPitch', {t0:.2f}, 20); R4.key('dale3', 'gaze', {t0:.2f}, [-.6, .8]); R4.express('dale3', {t0:.2f}, {{ smile: .25 }}, .01);",
-          hand_over_hand("dale3", t0 + .2, t_dis - .4, [300, 680, 90], [190, 790, 60], period=1.35, lean=(12, 20)),
-          # the last of the bundle goes in; he straightens a little and looks down the line as the light goes flat
-          f"R4.key('dale3', 'handWR', {t_dis - .3:.2f}, [250, 820, 60], .8); R4.release('dale3', 'L', {t_dis:.2f}, .7);",
-          f"R4.look('dale3', {t_dis + .2:.2f}, [-200, 380], .9); R4.key('dale3', 'headPitch', {t_dis + .3:.2f}, 2, .9); R4.express('dale3', {t_dis + .4:.2f}, {{ smile: 0, brow: [-.1, .3] }}, .6);",
-          strand_fx("dale3", reel, "#1e232c", into=duct),
-          f"tl.to('#{sid}-cloud', {{ opacity: 1, duration: 2.2, ease: 'sine.inOut' }}, {W('spectacular', 23):.2f});",
-          f"DL.set('{sid}', {t0:.2f}, {{ truck: .22, dolly: .3, focal: 1158 }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ truck: 0, dolly: 0, focal: 1158, ease: 'sine.inOut' }});"]
-    return sid, html, "\n".join(js)
-
-
-def shot_her_trench(t0, t1):
-    """c01_05–06 · match cut: 2026, night, the same framing; Ines pulls the cable; on 'intelligence' the halls light."""
-    sid = "s02a"
-    dark = plate(PLATES, "p_campus_close_dark", Shot("p_campus_close_dark", "campus", C_CLOSE, {"dark": True}, NIGHT_SKY()))
-    lit = plate(PLATES, "p_campus_close", Shot("p_campus_close", "campus", C_CLOSE, {}, NIGHT_SKY()))
-    ine = Sprite("ines1", C_CLOSE, [0.45, 0, -0.2])
-    reel = ine.screen([-2.3, 0.95, -4.8])
-    duct = ine.screen([-0.7, -1.0, 1.2])
-    t_ai = W("artificial", 33.5)
-    html = (layer(sid, "bg", 3.4, f'<img class="plate" src="{dark}"/><img class="plate" id="{sid}-lit" src="{lit}" style="opacity:0"/>'
-                  + f'<svg class="full" viewBox="0 0 1920 1080" overflow="visible"><g id="ines1-fx"></g>{ine.svg()}</svg>')
-            + tag(f"{sid}-tag", "ILLUSTRATION", "Illustrative characters · 2026"))
-    js = [ine.reg(), person_js("ines1", "ines26", 400, -48, 21, t0, t1),
-          f"R4.reach('ines1', 'R', {t0:.2f}, [330, 470, 80], .01, {{ shape: 1, look: false }}); R4.reach('ines1', 'L', {t0:.2f}, [230, 430, 90], .01, {{ shape: 1, look: false }});",
-          f"R4.key('ines1', 'headPitch', {t0:.2f}, 10); R4.key('ines1', 'gaze', {t0:.2f}, [-.6, .3]); R4.express('ines1', {t0:.2f}, {{ smile: .05, brow: [.1, .25] }}, .01);",
-          hand_over_hand("ines1", t0 + .2, t_ai - .3, [220, 420, 90], [360, 520, 60], period=1.2, lean=(6, 14)),
-          # she stops, straightens, looks up at the halls as their lights come on; wipes her brow with her wrist
-          f"R4.key('ines1', 'lean', {t_ai - .2:.2f}, 2, .6); R4.release('ines1', 'L', {t_ai:.2f}, .5, [-30, 230, 40]);",
-          f"R4.look('ines1', {t_ai + .1:.2f}, [-60, -260], .7); R4.key('ines1', 'headPitch', {t_ai + .2:.2f}, -16, .8);",
-          f"R4.express('ines1', {t_ai + .5:.2f}, {{ smile: .25, brow: [.45, .45] }}, .6);",
-          f"R4.reach('ines1', 'L', {t1 - 1.6:.2f}, [345, 120, 70], .5, {{ shape: 0, look: false }}); R4.release('ines1', 'L', {t1 - .9:.2f}, .5, [-30, 230, 40]);",
-          cable_fx("ines1", reel, duct, speed_from=t0, speed_to=t_ai - .3),
-          f"tl.to('#{sid}-lit', {{ opacity: 1, duration: 1.1, ease: 'power2.inOut' }}, {t_ai + .05:.2f});",
-          f"DL.set('{sid}', {t0:.2f}, {{ focal: 1158 }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ dolly: .35, rise: .05, focal: 1158, ease: 'sine.inOut', focus: [900, 470] }});",
-          fade_in(f"#{sid}-tag", t0 + .6), fade_out(f"#{sid}-tag", t1 - .8)]
-    return sid, html, "\n".join(js)
-
-
-
-
 def shot_build(t0, t1):
     """c01_07a · "Technology giants are constructing enormous data centres." — aerial: a roof truss rises on the crane."""
     sid = "s02b"
@@ -544,7 +475,7 @@ def shot_build(t0, t1):
     js = [CRANE_JS,
           f"{{ const cam = {C_BUILD.js()}; {WD.CAMPUS_LIGHT}",
           f"  const ty = t => {{ const p = Math.min(1, Math.max(0, (t - {t_c - .4:.2f}) / {t_e - t_c + .6:.2f})); return 1 + 14.2 * (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); }};",
-          f"  DECO.onFrame(t => {{ if (t < {t0 - .1:.2f} || t > {t1 + .1:.2f}) return; const sc = S3.scene(); trussAt(sc, ty(t));",
+          f"  Peeps.onFrame(t => {{ if (t < {t0 - .1:.2f} || t > {t1 + .1:.2f}) return; const sc = S3.scene(); trussAt(sc, ty(t));",
           f"    document.getElementById('{sid}-live').innerHTML = S3.render(sc, cam, L, {{ ow: 1.6, shadowBlur: 4, uid: 'bl' }}); }}); }}",
           f"DL.set('{sid}', {t0:.2f}, {{ truck: -1.5, rise: -.6, focal: 1362 }}); DL.move('{sid}', {t0:.2f}, {t1 - t0:.2f}, {{ truck: 1.4, rise: .7, dolly: 1.6, focal: 1362, ease: 'sine.inOut' }});",
           fade_in(f"#{sid}-tag", t0 + .4), fade_out(f"#{sid}-tag", t1 - .5)]
@@ -709,23 +640,33 @@ def shot_beneath(t0, t1):
     return sid, html, "\n".join(js)
 
 
+INES_CAMPUS = [7.95, 0, -8.4]         # where she stands on the campus, looking up at the halls (s02f): projects to ≈(1530, 860), clear of the captions
+INES_XY = C_CAMPUS.project(INES_CAMPUS)
+
+
 def shot_split(t0, t1):
     """c01_09 · "Is humanity building its next great economic revolution, or repeating one of its most expensive
-    financial mistakes?" — the lit campus (2026), then the dark floor (2001) wipes in beside it; the strand divides them."""
+    financial mistakes?" — Ines on the lit campus (2026) looks up at the halls and the frame widens until she is small;
+    then the dark floor (2001) wipes in beside it; the strand divides them."""
     sid = "s02f"
     lit = plate(PLATES, "p_campus_wide", Shot("p_campus_wide", "campus", C_CAMPUS, {}, NIGHT_SKY(12)))
     dark = plate(PLATES, "p_floor_dark", Shot("p_floor_dark", "floor", C_FLOOR, {"dark": True}))
     t_bd, t_rp = W("building", 58), W("repeating", 62)
-    html = (f'<div id="{sid}-L" class="full" style="overflow:hidden"><img src="{lit}" id="{sid}-li" style="position:absolute;left:0;top:0;width:1920px;height:1080px"/>'
+    html = (f'<div id="{sid}-L" class="full" style="overflow:hidden"><div id="{sid}-li" class="full"><img src="{lit}" style="position:absolute;left:0;top:0;width:1920px;height:1080px"/>'
+            f'<div id="{sid}-ppl" class="full"></div></div>'
             f'<div id="{sid}-y1" style="position:absolute;left:56px;top:110px;font:800 64px Fraunces;color:#f4ead5;text-shadow:0 3px 14px #000;opacity:0">2026</div></div>'
             f'<div id="{sid}-R" class="full" style="overflow:hidden;clip-path:inset(0 0 0 100%)"><img src="{dark}" style="position:absolute;left:520px;top:0;width:1920px;height:1080px"/>'
             f'<div style="position:absolute;left:1010px;top:110px;font:800 64px Fraunces;color:#d8d2c4;text-shadow:0 3px 14px #000">2001</div></div>'
             f'<div id="{sid}-div" style="position:absolute;left:955px;top:0;width:10px;height:1080px;background:linear-gradient(180deg,#e0782a,#e0782a 45%,#1a1d24 55%,#1a1d24);'
             f'box-shadow:0 0 18px rgba(0,0,0,.8);opacity:0"></div>'
             + tag(f"{sid}-tag", "ILLUSTRATION", "The campus (2026) beside the fictional store’s floor (2001)"))
-    js = [f"tl.fromTo('#{sid}-li', {{ scale: 1.0 }}, {{ scale: 1.08, transformOrigin: '700px 560px', duration: {t1 - t0:.2f}, ease: 'sine.inOut' }}, {t0:.2f});",
+    t_hum = W("humanity", 57.5)
+    js = [person("ines2", "ines26", "pose/standing/walking-1", C_CAMPUS, INES_CAMPUS, f"#{sid}-ppl", t0=t0, t1=t1, seed=22, zoom=1.8,
+                 faces=[[t0, "Calm"], [t_hum, "Concerned"], [t_rp + .2, "Serious"]], tilts=[[t0 + .2, t1 + 1, -11]], shifts=[[t_bd, 1.0, -1.2]],
+                 light={"side": -1, "tint": "#9fc4ff", "tintA": .12, "rim": .45}),
+          f"tl.fromTo('#{sid}-li', {{ scale: 2.6 }}, {{ scale: 1.15, transformOrigin: '{INES_XY[0]:.0f}px {INES_XY[1] - 60:.0f}px', duration: {t_rp - t0 - .2:.2f}, ease: 'sine.inOut' }}, {t0:.2f});",
           f"tl.fromTo('#{sid}-y1', {{ opacity: 0 }}, {{ opacity: 1, duration: .5 }}, {t_bd:.2f});",
-          f"tl.to('#{sid}-li', {{ x: -480, duration: 1.0, ease: 'power2.inOut' }}, {t_rp - .3:.2f});",
+          f"tl.to('#{sid}-li', {{ x: -760, duration: 1.0, ease: 'power2.inOut' }}, {t_rp - .3:.2f});",
           f"tl.to('#{sid}-R', {{ clipPath: 'inset(0 0 0 50%)', duration: 1.0, ease: 'power2.inOut' }}, {t_rp - .3:.2f});",
           f"tl.to('#{sid}-div', {{ opacity: 1, duration: .4 }}, {t_rp + .4:.2f});",
           fade_in(f"#{sid}-tag", t_rp + .6), fade_out(f"#{sid}-tag", t1 - .4)]
