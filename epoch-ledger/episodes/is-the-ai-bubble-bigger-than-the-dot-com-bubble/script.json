@@ -112,14 +112,8 @@
   {
    "id": "c02_02",
    "chapter": 2,
-   "text": "For the first time, businesses could communicate with customers around the world without opening physical stores in every country.",
+   "text": "For the first time, a business could reach customers around the world without opening a single store, and information could travel almost instantly.",
    "pause_after": 0.45
-  },
-  {
-   "id": "c02_03",
-   "chapter": 2,
-   "text": "Information could travel almost instantly.",
-   "pause_after": 0.6
   },
   {
    "id": "c02_04",
@@ -184,7 +178,7 @@
   {
    "id": "c02_14",
    "chapter": 2,
-   "text": "Imagine launching an online store that loses money on every order.",
+   "text": "Imagine launching an online store that loses money on every order: each twenty-dollar sale costs twenty-five dollars to deliver.",
    "pause_after": 0.45
   },
   {
@@ -197,6 +191,12 @@
    "id": "c02_16",
    "chapter": 2,
    "text": "But during the dot-com boom, rapid expansion could attract additional investment and push a company's valuation even higher.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c02_16a",
+   "chapter": 2,
+   "text": "More orders meant bigger losses, and yet a higher price for the company.",
    "pause_after": 0.45
   },
   {
@@ -320,9 +320,15 @@
    "pause_after": 0.6
   },
   {
+   "id": "c03_16a",
+   "chapter": 3,
+   "text": "In 2000, about four in ten Americans used the internet. By 2002, as the Nasdaq reached its lowest point, nearly six in ten did.",
+   "pause_after": 0.45
+  },
+  {
    "id": "c03_17",
    "chapter": 3,
-   "text": "Online shopping expanded. Digital advertising grew in importance. Businesses built successful models around technologies that had once attracted excessive speculation.",
+   "text": "Online shopping and digital advertising kept growing, and businesses built successful models around technologies that had once attracted excessive speculation.",
    "pause_after": 0.45
   },
   {
@@ -352,19 +358,7 @@
   {
    "id": "c04_02",
    "chapter": 4,
-   "text": "Suddenly, ordinary people could interact with machines capable of generating text, writing software, creating images and assisting with complex tasks.",
-   "pause_after": 0.45
-  },
-  {
-   "id": "c04_03",
-   "chapter": 4,
-   "text": "Businesses began exploring how artificial intelligence could improve productivity, reduce costs and create entirely new services.",
-   "pause_after": 0.45
-  },
-  {
-   "id": "c04_04",
-   "chapter": 4,
-   "text": "Technology companies saw a potentially vast market.",
+   "text": "Suddenly, ordinary people could ask a machine to write, code, draw or help with complex tasks, and businesses began exploring how it could cut costs and create new services.",
    "pause_after": 0.45
   },
   {
@@ -412,14 +406,14 @@
   {
    "id": "c04_12",
    "chapter": 4,
-   "text": "In November 2026, the European Central Bank highlighted estimates suggesting that cumulative capital expenditure by seven major American technology companies could reach approximately five point five trillion dollars by 2030.",
-   "pause_after": 0.45,
-   "tts": "In November twenty twenty-six, the European Central Bank highlighted estimates suggesting that cumulative capital expenditure by seven major American technology companies could reach approximately five point five trillion dollars by 2030."
+   "text": "In November 2026, the European Central Bank highlighted estimates suggesting that cumulative capital expenditure by seven major American technology companies, Alphabet, Amazon, Broadcom, Meta, Microsoft, Nvidia and Oracle, could reach approximately five point five trillion dollars by 2030.",
+   "tts": "In November twenty twenty-six, the European Central Bank highlighted estimates suggesting that cumulative capital expenditure by seven major American technology companies, Alphabet, Amazon, Broadcom, Meta, Microsoft, Nvidia and Oracle, could reach approximately five point five trillion dollars by twenty thirty.",
+   "pause_after": 0.45
   },
   {
    "id": "c04_13",
    "chapter": 4,
-   "text": "That is a forecast, not money that has already been spent, and it includes broader company investment rather than exclusively AI expenditure.",
+   "text": "That is a forecast based on analysts' estimates, not money already spent. Estimates vary widely, and they include all of these companies' capital spending, not only spending on AI.",
    "pause_after": 0.45
   },
   {
@@ -477,6 +471,12 @@
    "pause_after": 0.45
   },
   {
+   "id": "c05_06a",
+   "chapter": 5,
+   "text": "In this simplified chain, only the final customers bring in new revenue from outside. Investors and lenders can also put money in, but that is funding, not sales.",
+   "pause_after": 0.6
+  },
+  {
    "id": "c05_07",
    "chapter": 5,
    "text": "When customer demand expands, the entire network can benefit.",
@@ -515,7 +515,7 @@
   {
    "id": "c05_13",
    "chapter": 5,
-   "text": "Imagine a chip manufacturer investing one billion dollars in an AI developer.",
+   "text": "Imagine a chip manufacturer investing one billion dollars in an AI developer, in exchange for shares. That is an investment, not a sale.",
    "pause_after": 0.45
   },
   {
@@ -531,6 +531,12 @@
    "pause_after": 0.45
   },
   {
+   "id": "c05_15a",
+   "chapter": 5,
+   "text": "Each of these sales is genuine revenue. But part of the money paying for those chips began as the chip maker's own investment.",
+   "pause_after": 0.45
+  },
+  {
    "id": "c05_16",
    "chapter": 5,
    "text": "Each company may benefit from the resulting activity.",
@@ -541,6 +547,31 @@
    "chapter": 5,
    "text": "But analysts must ask how much demand is ultimately supported by paying customers, rather than continued financing from within the industry itself.",
    "pause_after": 0.45
+  },
+  {
+   "id": "c05_17e",
+   "chapter": 5,
+   "text": "And if the developer struggles, the chip maker can lose twice: on its investment, and on the orders it expected.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c05_17a",
+   "chapter": 5,
+   "text": "In the real AI industry, the European Central Bank notes that the chip maker Nvidia has taken stakes in AI companies including CoreWeave, OpenAI and Anthropic.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c05_17b",
+   "chapter": 5,
+   "text": "And in October 2026, the International Monetary Fund counted fourteen publicly disclosed deals of this kind since 2023: about three hundred billion dollars of investment in shares and six hundred and fifty billion dollars of borrowing, in exchange for one point four trillion dollars of promised future purchases of computing services and chips.",
+   "pause_after": 0.45,
+   "tts": "And in October twenty twenty-six, the International Monetary Fund counted fourteen publicly disclosed deals of this kind since twenty twenty-three: about three hundred billion dollars of investment in shares and six hundred and fifty billion dollars of borrowing, in exchange for one point four trillion dollars of promised future purchases of computing services and chips."
+  },
+  {
+   "id": "c05_17d",
+   "chapter": 5,
+   "text": "Those promises are not revenue yet. Revenue is earned only as the chips are delivered and the computing is provided, and cash arrives only when the buyers pay.",
+   "pause_after": 0.6
   },
   {
    "id": "c05_18",
@@ -557,8 +588,20 @@
   {
    "id": "c05_20",
    "chapter": 5,
-   "text": "However, they make it especially important to examine the underlying sources of revenue.",
+   "text": "But a supplier financing its own customers has gone badly wrong before.",
    "pause_after": 0.45
+  },
+  {
+   "id": "c05_20a",
+   "chapter": 5,
+   "text": "During the internet boom, the equipment maker Lucent financed its own customers, including start-ups, sometimes as a condition of winning their business. By September 2000, it had committed eight point one billion dollars in loans and guarantees of their debts.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c05_20b",
+   "chapter": 5,
+   "text": "When the telecom market collapsed, customers such as Winstar went bankrupt, and Lucent took about two and a half billion dollars of charges on that financing.",
+   "pause_after": 0.6
   },
   {
    "id": "c05_21",
@@ -615,11 +658,18 @@
    "pause_after": 0.45
   },
   {
+   "id": "c06_06a",
+   "chapter": 6,
+   "text": "By 2026, this was no longer hypothetical. The European Central Bank reported that free cash flow had turned negative for most large American cloud companies.",
+   "tts": "By twenty twenty-six, this was no longer hypothetical. The European Central Bank reported that free cash flow had turned negative for most large American cloud companies.",
+   "pause_after": 0.45
+  },
+  {
    "id": "c06_07",
    "chapter": 6,
-   "text": "In October 2026, the International Monetary Fund highlighted the growing use of debt across the AI ecosystem and warned that disappointing returns could place additional pressure on financing arrangements.",
+   "text": "And they are borrowing. According to the IMF, their share of global investment-grade bond issuance, the market for the most creditworthy companies, rose from less than one percent in 2024 to ten percent.",
    "pause_after": 0.45,
-   "tts": "In October twenty twenty-six, the International Monetary Fund highlighted the growing use of debt across the AI ecosystem and warned that disappointing returns could place additional pressure on financing arrangements."
+   "tts": "And they are borrowing. According to the I.M.F., their share of global investment-grade bond issuance, the market for the most creditworthy companies, rose from less than one percent in twenty twenty-four to ten percent."
   },
   {
    "id": "c06_08",
@@ -637,6 +687,24 @@
    "id": "c06_10",
    "chapter": 6,
    "text": "Interest payments must still be made.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c06_10a",
+   "chapter": 6,
+   "text": "Shares work differently. If a company disappoints, its share price falls and its shareholders lose, but ordinary shareholders cannot demand their money back.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c06_10b",
+   "chapter": 6,
+   "text": "Those shareholders include pension funds and ordinary households, who tend to spend less when their savings fall, so the losses still reach the wider economy.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c06_10c",
+   "chapter": 6,
+   "text": "With debt, a borrower that cannot pay defaults, and the loss passes to its lenders, who may then cut back lending to everyone else. That is how losses spread.",
    "pause_after": 0.6
   },
   {
@@ -671,6 +739,31 @@
   },
   {
    "id": "c06_16",
+   "chapter": 6,
+   "text": "In the AI boom, a data centre's building and power connections can serve for decades.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c06_16a",
+   "chapter": 6,
+   "text": "The advanced chips inside are different. Market estimates cited by the European Central Bank put their economic life at only about one to three years, though older chips can still earn money on less demanding work.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c06_16b",
+   "chapter": 6,
+   "text": "In their accounts, most large cloud companies now spread the cost of their servers over six years, up from three in 2020. That lowers the yearly expense and raises reported profit, which is reasonable if the equipment really lasts that long.",
+   "pause_after": 0.45,
+   "tts": "In their accounts, most large cloud companies now spread the cost of their servers over six years, up from three in twenty twenty. That lowers the yearly expense and raises reported profit, which is reasonable if the equipment really lasts that long."
+  },
+  {
+   "id": "c06_16c",
+   "chapter": 6,
+   "text": "But if the equipment becomes obsolete faster than expected, today's profits may prove overstated and write-downs may follow, while the debt that paid for it, which often outlasts the chips, still has to be repaid.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c06_16d",
    "chapter": 6,
    "text": "This creates a fundamental tension between the rapid evolution of artificial intelligence and the financial commitments required to build its infrastructure.",
    "pause_after": 1.8
@@ -712,11 +805,17 @@
    "pause_after": 0.45
   },
   {
+   "id": "c07_06a",
+   "chapter": 7,
+   "text": "Start with the infrastructure.",
+   "pause_after": 0.45
+  },
+  {
    "id": "c07_07",
    "chapter": 7,
    "text": "Research cited by the European Central Bank in November 2026 estimated that AI investment needs could exceed three percent of American economic output each year from 2025 to 2032.",
    "pause_after": 0.45,
-   "tts": "Research cited by the European Central Bank in November twenty twenty-six estimated that AI investment needs could exceed three percent of American economic output each year from 2025 to 2032."
+   "tts": "Research cited by the European Central Bank in November twenty twenty-six estimated that AI investment needs could exceed three percent of American economic output each year from twenty twenty-five to twenty thirty-two."
   },
   {
    "id": "c07_08",
@@ -727,7 +826,7 @@
   {
    "id": "c07_09",
    "chapter": 7,
-   "text": "These are not perfectly equivalent historical measurements, and the AI figures depend on forecasts.",
+   "text": "The AI figure is a projection of a full build-out, so the comparison is not exact.",
    "pause_after": 0.45
   },
   {
@@ -743,6 +842,31 @@
    "pause_after": 0.45
   },
   {
+   "id": "c07_11a",
+   "chapter": 7,
+   "text": "Market values tell a different story. The IMF found that as the leading companies' earnings grew, measures of valuation pressure actually eased.",
+   "pause_after": 0.6,
+   "tts": "Market values tell a different story. The I.M.F. found that as the leading companies' earnings grew, measures of valuation pressure actually eased."
+  },
+  {
+   "id": "c07_11b",
+   "chapter": 7,
+   "text": "Debt is where the picture changes. The dot-com boom was financed largely with shares, though telecom companies also borrowed. The European Central Bank believes this helped keep the recession that followed shallow. Even so, American unemployment rose from under four percent to over six.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c07_11c",
+   "chapter": 7,
+   "text": "Today, the AI build-out is leaning more and more on borrowing. And the European Central Bank estimates that big tech firms have also committed more than four trillion dollars to future payments, for things like data-centre capacity, that work like debt but, under American accounting rules, do not appear as liabilities.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c07_11d",
+   "chapter": 7,
+   "text": "The last measure, the gap between price and real value, depends on profits not yet earned.",
+   "pause_after": 0.45
+  },
+  {
    "id": "c07_12",
    "chapter": 7,
    "text": "A railway connecting productive cities may require enormous investment and still generate substantial long-term returns.",
@@ -755,15 +879,34 @@
    "pause_after": 0.45
   },
   {
-   "id": "c07_14",
+   "id": "c07_16",
    "chapter": 7,
-   "text": "The critical question is not simply how much money is being spent.",
+   "text": "So, is the AI bubble bigger than the dot-com bubble?",
+   "pause_after": 0.6
+  },
+  {
+   "id": "c07_17",
+   "chapter": 7,
+   "text": "As an investment boom, measured against the economy, it is probably bigger, if current plans go ahead.",
    "pause_after": 0.45
   },
   {
-   "id": "c07_15",
+   "id": "c07_18",
    "chapter": 7,
-   "text": "It is whether the economic returns will justify that spending.",
+   "text": "As a bubble in share prices, the evidence is weaker, because today's leaders earn real profits.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "c07_19",
+   "chapter": 7,
+   "text": "As a risk to the financial system, it is different: it leans increasingly on borrowing, some of it hard to see, although the IMF expects banks to remain broadly resilient.",
+   "pause_after": 0.45,
+   "tts": "As a risk to the financial system, it is different: it leans increasingly on borrowing, some of it hard to see, although the I.M.F. expects banks to remain broadly resilient."
+  },
+  {
+   "id": "c07_20",
+   "chapter": 7,
+   "text": "And whether it is a bubble at all depends on the returns.",
    "pause_after": 1.8
   },
   {
@@ -799,19 +942,7 @@
   {
    "id": "c08_06",
    "chapter": 8,
-   "text": "Artificial intelligence also has practical applications that extend beyond future promises.",
-   "pause_after": 0.45
-  },
-  {
-   "id": "c08_07",
-   "chapter": 8,
-   "text": "Businesses are already using AI systems to assist with software development, customer support, research and administrative work.",
-   "pause_after": 0.45
-  },
-  {
-   "id": "c08_08",
-   "chapter": 8,
-   "text": "These applications can create genuine economic benefits.",
+   "text": "Artificial intelligence also has practical applications today: businesses already use it for software development, customer support, research and administrative work, creating genuine economic benefits.",
    "pause_after": 0.45
   },
   {
@@ -983,12 +1114,6 @@
    "pause_after": 0.45
   },
   {
-   "id": "c10_05",
-   "chapter": 10,
-   "text": "It could reshape industries, create new businesses and fundamentally alter how people work.",
-   "pause_after": 0.45
-  },
-  {
    "id": "c10_06",
    "chapter": 10,
    "text": "Yet none of that eliminates the possibility of excessive speculation, overinvestment or disappointing returns.",
@@ -1042,5 +1167,20 @@
    "text": "Understanding the past. Decoding the present.",
    "pause_after": 0.45
   }
- ]
+ ],
+ "revision": {
+  "status": "locked — approved by the user 2026-12-03",
+  "from": "script_final.json",
+  "from_sha256": "afdde9193106ebd3dc28dd1bda6c44097cd2a280696a9b9d5881c682d0abea1d",
+  "history": [
+   "script_original.json",
+   "script_revised.json",
+   "script_final.json"
+  ],
+  "logs": [
+   "artifacts/script_revision_log.md",
+   "artifacts/editorial_pass_log.md",
+   "artifacts/script_lock_log.md"
+  ]
+ }
 }
