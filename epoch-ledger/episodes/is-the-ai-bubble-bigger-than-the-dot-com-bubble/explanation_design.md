@@ -7,8 +7,8 @@
 
 A technology can change the world while its investors lose fortunes, because prices are bets on future profits,
 not on usefulness. The AI build-out is larger than the internet's relative to the economy. Its leaders are far
-stronger than the dot-com companies were. But more of it is now financed with debt and with money the industry
-lends to itself. So the real question is not how much is being spent. It is whether the returns will justify it,
+stronger than the dot-com companies were. But it leans increasingly on borrowing, some of it off balance sheet, and
+on money the industry lends to itself. So the real question is not how much is being spent. It is whether the returns will justify it,
 and who absorbs the loss if they don't.
 
 **Understand:** the difference between technological success and investment success, and the three separate
@@ -71,12 +71,15 @@ lines in chapter 3, then answered again for AI in chapters 7 and 8.
   - **$300B investment in shares:** brass, solid;
   - **$650B borrowing:** coral, solid;
   - **$1.4T future purchase commitments:** drawn as an **outline that is not filled**, labelled "promised, not yet
-    revenue". It fills only as paid, and the film never fills it.
+    revenue". Three states are never merged (c05_17d): a **commitment** (outline), **revenue** (green, recognised only
+    as chips are delivered or computing is provided) and **cash collected** (a separate cash counter that moves only on
+    payment). The film never fills the outline.
 - **Named example:** the ECB names Nvidia's stakes in CoreWeave, OpenAI and Anthropic. Names appear exactly as the
   ECB gives them, and nothing more is claimed about those companies than the ECB states. The IMF does not name its
   14 deals, so neither does the film.
-- **Precedent (verified, Lucent annual report):** Lucent lent to its own customers, sometimes as a condition of
-  winning orders. Commitments reached $8.1B by Sept 2000, then came about $2.5B of charges on that financing ($1.8B in FY2001, $765M in FY2002) as customers
+- **Precedent (verified, Lucent annual report):** Lucent financed its own customers, sometimes as a condition of
+  winning business. Financing commitments, **loans and third-party guarantees together** (the filing's table is shown
+  split into the two), reached $8.1B by Sept 2000, then came about $2.5B of charges on that financing ($1.8B in FY2001, $765M in FY2002) as customers
   such as Winstar went bankrupt. This is the hand-off from AI back to the dot-com era. Shown with the filing as
   evidence.
 
@@ -116,13 +119,14 @@ lines in chapter 3, then answered again for AI in chapters 7 and 8.
   | Life | Source | Shown as |
   |---|---|---|
   | Physical working life (it keeps running) | general; hedged "may keep working for years" | the chip still glowing on the rack |
-  | **Economic usefulness: about 1–3 years** | ECB, citing market intelligence | shaded band |
+  | **Economic life: about 1–3 years** (an estimate, not an expiry date) | ECB, citing market intelligence | a shaded band labelled "estimate"; beyond it the chip dims but keeps running on lighter work, never switching off |
   | **Accounting depreciation: 6 years** (3 in 2020) | ECB, from SEC filings | a ruler on the company's books |
   | **Debt maturity: longer than the chips stay useful** | ECB | the loan's term running past the band |
   | Building and power: decades | ECB ("longer economic lives") | the long baseline the others sit on |
 
 - **Why it matters:** spreading a cost over six years means a smaller yearly charge, so reported profit is higher.
-  If the chip's real usefulness is shorter, part of today's profit is a postponed cost, while the debt remains.
+  That is legitimate if the equipment lasts. The risk shown is conditional: if real useful life proves shorter, today's
+  profit was overstated, write-downs arrive later, and the debt remains.
 - **Approaches:**
   - (a) a depreciation formula;
   - (b) a phone bought on a six-year loan;
@@ -133,17 +137,21 @@ lines in chapter 3, then answered again for AI in chapters 7 and 8.
 ### 7. Is it bigger? Three answers, not one (ch 7). Hero
 - **Structure:** the original chapter asks four questions (infrastructure, market value, debt, the gap between
   price and value). The revision answers each in turn, then gives the verdict.
-- **Infrastructure:** an ECB comparison of three bars: AI > 3% of US GDP a year (2025–32, a projection of what a
-  full build-out would require), internet 1.10% (1996–2003), Northern Pacific Railway 2.24% (1870–90).
+- **Infrastructure:** an ECB comparison of two bars: AI > 3% of US GDP a year (2025–32, a projection of what a
+  full build-out would require) and the internet boom 1.10% (1996–2003). The Northern Pacific Railway's 2.24%
+  (1870–90) is **dropped**: it measures one company's project, not an industry-wide boom, so its scope is not
+  comparable.
   - Bars carry "projection" or "historical estimate" labels.
   - A visible note says the measurements are not perfectly comparable.
   - Narration: bigger spending does not by itself mean a bigger bubble.
 - **Market value:** today's leaders earn large profits, and the IMF finds valuation pressure has eased.
-- **Debt:** dot-com was largely equity-financed (with telecom borrowing). Today borrowing is rising, plus the ECB's
-  > $4T of debt-like commitments that sit off balance sheets.
+- **Debt:** dot-com was largely equity-financed (with telecom borrowing). Today borrowing is rising. The ECB's
+  > $4T are contractual commitments to pay for future data-centre and chip capacity that are debt-like but not
+  recognised as liabilities under US accounting; recognised lease liabilities are already on balance sheet and are not
+  part of this figure. No claim that AI is more debt-financed than the whole dot-com boom (no comparable data).
 - **The gap:** it depends on profits not yet earned, illustrated by the original railway analogy.
 - **Verdict:** bigger as an investment boom; weaker evidence as a share-price bubble; different as a financial risk
-  because more of it is debt-financed, though the IMF expects banks to stay broadly resilient. Whether it is a bubble
+  because it leans increasingly on borrowing, some of it hard to see, though the IMF expects banks to stay broadly resilient. Whether it is a bubble
   at all depends on the returns.
 
 ### 8. Technological success ≠ investment success (ch 8, 10)
@@ -158,7 +166,7 @@ lines in chapter 3, then answered again for AI in chapters 7 and 8.
 | The dark strand in the trench (ch 1) | The strand lit, carrying traffic to the site she wires (ch 8) |
 | The 10 / 6 / 14 hypothetical (ch 6) | "By 2026, this was no longer hypothetical" |
 | The four questions (ch 7 opening) | Answered one by one, then the verdict |
-| The marked billion (ch 5) | Lucent's loans, the same pattern 25 years earlier |
+| The marked billion (ch 5) | Lucent's customer financing, the same pattern 25 years earlier |
 
 ## The illustrative family
 - Both characters are labelled "Illustrative characters" at their first appearance in each era.

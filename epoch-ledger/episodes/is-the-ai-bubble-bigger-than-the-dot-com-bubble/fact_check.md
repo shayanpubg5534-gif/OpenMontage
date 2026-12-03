@@ -80,3 +80,15 @@ Re-checked 2026-12-03 after `www.sec.gov` and `www.nber.org` were added to the e
 5. The IMF's $650B of debt includes debt raised by the financially weaker firms themselves; the narration says "borrowing", not "lending by the chip makers".
 6. Captions: Whisper heard "2003" as "2000 in three" in the archived take; the `tts` field now spells years out, and captions keep `text`.
 7. Disclosure: the producing assistant is built by Anthropic. Anthropic appears only because the ECB names it, alongside CoreWeave and OpenAI, under the same evidentiary standard as every other company.
+
+## F. Final editorial pass (accuracy refinements)
+
+| Line | Point | Resolution |
+|---|---|---|
+| c05_17d | Commitments vs revenue vs cash | Revenue is recognised as performance obligations are satisfied (chips delivered, computing provided), not when cash is received. Narration now keeps commitment, recognised revenue and collected cash separate |
+| c05_20a | Lucent's $8.1B | The filing's commitments combine "commitments to extend credit" and "third party financial guarantees". Narration: "eight point one billion dollars in loans and guarantees of their debts" |
+| c06_16a | 1–3 years | ECB attributes it to "market intelligence" on "the economic life of AI equipment". Narration attributes it as an estimate and adds that older chips can still earn money on less demanding work (general, hedged) |
+| c06_16b–c | Depreciation | ECB: accounting life of servers raised from 3 to 6 years. Narration explains the effect (lower yearly expense, higher reported profit), says it is reasonable if the equipment lasts, and states the risk conditionally |
+| c07_11c | ECB > $4T | ECB wording: hyperscalers "contractually commit to use the AI-related infrastructure of data centre developers and advanced chip owners"; "Such cash flow commitments are debt-like in economic terms, but they do not appear as liabilities on the balance sheets of hyperscalers under US accounting standards… more than USD 4 trillion as of the second quarter of 2026… well in excess of their outstanding on-balance-sheet liabilities." Recognised lease liabilities are on balance sheet and are not this figure; "such as long-term leases" removed |
+| c07_11c, c07_19 | AI vs dot-com debt share | The ECB contrasts dot-com's "large share of equity finance" with "the rapid acceleration of debt financing" now, and a concern the build-out "might become debt-driven". No source gives a comparable debt share for the two booms, so the narration states rising reliance on borrowing, not a higher share than dot-com |
+| ch 7 chart | Northern Pacific 2.24% | ECB footnote: capital expenditure "for the development of the Northern Pacific Railway", 1870–1890. One company's project against industry-wide figures: not comparable in scope. Dropped from the chart |

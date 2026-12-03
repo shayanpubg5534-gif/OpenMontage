@@ -296,6 +296,54 @@
       "selected": "revised",
       "reason": "Awaiting user approval at the explanation-design and revised-script review stage. Original preserved (sha256 b6c1fc2f…, identical to the archive).",
       "user_approved": false
+    },
+    {
+      "decision_id": "d-013",
+      "stage": "script",
+      "category": "approval_policy",
+      "subject": "Script revision",
+      "options_considered": [
+        {
+          "option_id": "final",
+          "label": "script_final.json, 2,679 words, ≈24.7 min",
+          "score": 0.9,
+          "reason": "Reviewer's final editorial pass: repetition removed in ch 5–7, accuracy refinements on revenue recognition, chip life, depreciation, the ECB $4T, debt comparison and Lucent's guarantees"
+        },
+        {
+          "option_id": "revised",
+          "label": "script_revised.json, 2,737 words",
+          "score": 0.6,
+          "reason": "Approved structure",
+          "rejected_because": "Superseded by the final pass; preserved unchanged"
+        }
+      ],
+      "selected": "final",
+      "reason": "Revision of d-012 after the user approved structure, concept and explanation design subject to one final pass. Awaiting final script approval.",
+      "user_approved": false
+    },
+    {
+      "decision_id": "d-014",
+      "stage": "script",
+      "category": "visual_accuracy_check",
+      "subject": "Northern Pacific comparison bar",
+      "options_considered": [
+        {
+          "option_id": "drop",
+          "label": "Drop the bar",
+          "score": 0.8,
+          "reason": "Single-company project vs industry-wide booms"
+        },
+        {
+          "option_id": "keep",
+          "label": "Keep with label",
+          "score": 0.3,
+          "reason": "ECB gives the figure",
+          "rejected_because": "Scope not comparable"
+        }
+      ],
+      "selected": "drop",
+      "reason": "User: keep only if measurement and scope are clear and comparable; they are not.",
+      "user_approved": false
     }
   ]
 }
