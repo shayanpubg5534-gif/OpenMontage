@@ -1,87 +1,86 @@
 """Episode builder: Is the AI Bubble Bigger Than the Dot-Com Bubble? (Epoch Ledger).
 
-  python epoch-ledger/scripts/narrate.py epoch-ledger/episodes/is-the-ai-bubble-bigger-than-the-dot-com-bubble     # narration + timings first
-  python epoch-ledger/episodes/is-the-ai-bubble-bigger-than-the-dot-com-bubble/build.py                          # → projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/hyperframes/index.html
-  EPOCH_RESOLUTION=1440p python epoch-ledger/episodes/is-the-ai-bubble-bigger-than-the-dot-com-bubble/build.py WS  # optional 2560x1440 build
-  EPOCH_RESOLUTION=540p python epoch-ledger/episodes/is-the-ai-bubble-bigger-than-the-dot-com-bubble/build.py projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/draft  # 960x540 draft
+  .venv/bin/python epoch-ledger/scripts/narrate.py epoch-ledger/episodes/is-the-ai-bubble-bigger-than-the-dot-com-bubble   # narration + timings first
+  python3 epoch-ledger/episodes/is-the-ai-bubble-bigger-than-the-dot-com-bubble/build.py [WS]
+      → projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/hyperframes/index.html (native 2560x1440, 30 fps)
+  EPOCH_RESOLUTION=540p python3 …/build.py projects/is-the-ai-bubble-bigger-than-the-dot-com-bubble/draft          # 960x540 draft
 
-Every scene is a kit.assemble.Scene with its own html/css/js so render.py can cache it.
-Key every animation to narration times (`line(id)`) or Whisper word times (`word(...)`),
-never to hand-typed seconds.
+One top-level clip per sequence (q01, q02, q11 …), so render.py caches and renders the film scene by scene. Shots inside a
+sequence are switched on the master timeline. Every time comes from the locked narration (production/common.py).
+Sequences produced so far: q01, q02 (the opening, H1) and q11 (circular financing lead, H3). Original implementation.
 """
-import json
+from __future__ import annotations
+
 import os
+import shutil
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KIT_ROOT = HERE.parents[1]
 sys.path.insert(0, str(KIT_ROOT))
+sys.path.insert(0, str(HERE / "production"))
 
-from kit.assemble import Scene, assemble, prepare_workspace  # noqa: E402
-from kit.gates import Gates  # noqa: E402
+from kit.assemble import Scene, assemble  # noqa: E402
 from kit.treatment import require  # noqa: E402
-from kit.characters import maya_svg  # noqa: E402
-from kit.sets import bank_street, street_foreground  # noqa: E402
+import common as C  # noqa: E402
+import opening  # noqa: E402
+import financing  # noqa: E402
 
 require(HERE)   # STANDARD §3A: no animation before the treatment checks and the hero storyboard is approved
-WORKSPACE = Path(sys.argv[1]) if len(sys.argv) > 1 else KIT_ROOT.parent / "projects" / "is-the-ai-bubble-bigger-than-the-dot-com-bubble" / "hyperframes"
-ART = HERE / "artifacts"
-timing = json.loads((ART / "narration_timing.json").read_text())
-words = json.loads((ART / "words.json").read_text())
-pages = json.loads((ART / "caption_phrases.json").read_text())
-D = timing["total"]
-LINES = {s["id"]: s for s in timing["segments"]}
-# Quality-gate settings are generated from this build (never written by hand). When the episode shows money, pass
-# finance=kit.finmodel.Scenario(...) and draw every figure from G.value(...); tag figures with G.fig(...), charts with
-# G.chart(...) and their marks with G.mark(...). Prop holds (R4.hold) are found in the built page automatically.
-G = Gates(words=ART / "words.json")
+WS = Path(sys.argv[1]) if len(sys.argv) > 1 else C.WS
+C.PLATES = WS / "plates"
+opening.PLATES = financing.PLATES = C.PLATES
 
 
-def line(i):
-    """(start, end) of a narration line by id."""
-    return LINES[i]["start"], LINES[i]["end"]
+def prepare(ws: Path) -> None:
+    (ws / "vendor").mkdir(parents=True, exist_ok=True)
+    for f in ("scene3d.js", "rig4.js", "depth.js"):
+        shutil.copy(KIT_ROOT / "kit" / f, ws / "vendor" / f)
+    src = C.WS
+    if ws != src:
+        for d in ("fonts",):
+            if not (ws / d).exists():
+                shutil.copytree(src / d, ws / d)
+        for f in ("hyperframes.json", "package.json", "meta.json"):
+            if not (ws / f).exists():
+                shutil.copy(src / f, ws / f)
+        for f in ("vendor/gsap.min.js",):
+            shutil.copy(src / f, ws / f)
+        if not (ws / "narration.wav").exists():
+            (ws / "narration.wav").symlink_to(src / "narration.wav")
 
 
-def word(text, after=0.0):
-    """Start time of the first Whisper word matching `text` at or after `after` seconds."""
-    t = text.lower().strip(".,!?")
-    return next(w["start"] for w in words if w["start"] >= after and w["word"].lower().strip(".,!?") == t)
+def sequence(qid: str, parts) -> tuple[str, str]:
+    html, js = [], []
+    for sid, h, j, a, b in parts:
+        html.append(f'<div class="shot" id="{sid}" style="visibility:hidden">{h}</div>')
+        js.append(f"tl.set('#{sid}', {{ visibility: 'visible' }}, {a:.3f}); tl.set('#{sid}', {{ visibility: 'hidden' }}, {b:.3f});\n{{\n{j}\n}}")
+    return "".join(html), "\n".join(js)
 
 
-XF = 0.3  # crossfade overlap between scenes
-h0, h1 = line("hook")
-c0, c1 = line("customer")
-r0, r1 = line("reveal")
+def scenes() -> list[Scene]:
+    out = []
+    for qid, a, b, parts in opening.shots():
+        html, js = sequence(qid, parts)
+        out.append(Scene(qid, round(a, 3), round(b - a, 3), html, js=js))
+    sid, a, b, board, over, js = financing.build()
+    out.append(Scene(sid, a, round(b - a, 3), f'<div class="shot" id="{sid}" style="opacity:0">{board}{over}</div>', js="{\n" + js + "\n}"))
+    return out
 
-scenes = [
-    Scene("s1", 0, round(c0 - 0.1 + XF, 2),
-          html='<div class="label" id="s1-kicker" style="position:absolute;left:110px;top:100px;color:#d4a24c">The question</div>',
-          js=f"tl.fromTo('#s1-kicker',{{opacity:0,y:16}},{{opacity:1,y:0,duration:.5,ease:'power3.out'}},0.1);"),
-    Scene("s2", round(c0 - 0.1, 2), round(r0 - c0 + XF, 2),
-          html=bank_street("s2") + '<div id="s2-wrap" style="position:absolute;inset:0">'
-               + maya_svg("m2", "walk").replace('class="char "', 'class="char" style="left:150px;top:418px;width:270px;height:450px"')
-               + "</div>" + street_foreground("s2"),
-          js=(f"tl.fromTo('#s2',{{opacity:0}},{{opacity:1,duration:{XF}}},{c0 - 0.1});"
-              f"walk('m2','#s2-wrap',{c0 + 0.8},6,.31,540);blink('#m2 .lid',[{c0 + 0.4},{c0 + 2.5}]);")),
-]
 
-vault = {"shots": [
-    {"start": 0, "end": c0 + 0.2, "dur": c0, "camFrom": [-0.6, -0.5, 13.8], "camTo": [-1.9, 0.3, 10.6],
-     "lookAt": [-3.4, -0.5, 0], "coins": True, "hubSpin": 0.05, "lock": False, "materialize": False},
-    {"start": r0 - 0.3, "end": float("inf"), "dur": r1 - r0 + 1, "camFrom": [-4.4, -0.6, 9.0], "camTo": [-2.6, 0.4, 12.6],
-     "lookAt": [-2.4, -2.2, 1.2], "coins": False, "hubSpin": 0, "lock": True, "materialize": True}],
-    "materialize": {"start": r0 + 1, "dur": 1.5, "notesStart": r0 + 1.5, "notesDur": 1.0, "spinStart": r0 + 1.1,
-                    "spinDur": 3.4, "glowFadeStart": r0 + 2.5, "glowFadeDur": 1.5, "at": [-2.4, 3.6]}}
+def main() -> None:
+    prepare(WS)
+    sc = scenes()
+    resolution = os.environ.get("EPOCH_RESOLUTION", "1440p")
+    page = assemble(title="Is the AI Bubble Bigger Than the Dot-Com Bubble?", duration=round(C.D, 3), scenes=sc,
+                    caption_pages=C.PAGES, extra_css=C.CSS, resolution=resolution, vignette=True,
+                    head_scripts=["vendor/scene3d.js", "vendor/rig4.js", "vendor/depth.js"],
+                    shared_js=f"const TEX = 'plates/tex/';\nconst CAST = {C.cast_json()};\n" + C.DECO_JS)
+    page = page.replace('window.__timelines["main"] = tl;', 'R4.attach(tl);\nDECO.attach(tl);\nwindow.__timelines["main"] = tl;')
+    (WS / "index.html").write_text(page)
+    print("wrote", WS / "index.html", f"({C.D:.2f}s narration, {resolution}, scenes: " + ", ".join(f"{s.id} {s.start:.2f}+{s.duration:.2f}" for s in sc) + ")")
 
-CONFIG = json.loads((KIT_ROOT / "config" / "production.json").read_text())
-engine = CONFIG["captions"]["engine"]
-# 1080p is the default; EPOCH_RESOLUTION=1440p builds the optional QHD variant (not default until benchmarked).
-resolution = os.environ.get("EPOCH_RESOLUTION", CONFIG["render"]["default_resolution"])
-html = assemble(title="Is the AI Bubble Bigger Than the Dot-Com Bubble?", duration=D, scenes=scenes, vault=vault, resolution=resolution,
-                caption_pages=pages if engine == "hyperframes" else None)
-prepare_workspace(WORKSPACE)
-(WORKSPACE / "index.html").write_text(html)
-gates = G.write(WORKSPACE, scenes=scenes, video=WORKSPACE.parent / "renders" / "final.mp4")
-print("wrote", WORKSPACE / "index.html")
-print("gates", gates, "→ python epoch-ledger/scripts/quality_gates.py", gates, "--out", WORKSPACE.parent / "gates")
+
+if __name__ == "__main__":
+    main()

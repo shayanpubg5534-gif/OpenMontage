@@ -3,7 +3,8 @@
  "signatures": {
   "how-banks-create-money": "the double-entry ink line",
   "p11-test": "the sealed vault beside the new deposit",
-  "p13-storyboard": "the gold thread of one family's loan"
+  "p13-storyboard": "the gold thread of one family's loan",
+  "is-the-ai-bubble-bigger-than-the-dot-com-bubble": "the dark strand that lights"
  },
  "metaphors": {
   "sealed vault": [
@@ -18,6 +19,15 @@
   ],
   "the flood": [
    "p13-storyboard"
+  ],
+  "the dark fibre strand": [
+   "is-the-ai-bubble-bigger-than-the-dot-com-bubble"
+  ],
+  "the falling sky line": [
+   "is-the-ai-bubble-bigger-than-the-dot-com-bubble"
+  ],
+  "the marked billion on the Chain": [
+   "is-the-ai-bubble-bigger-than-the-dot-com-bubble"
   ]
  }
 }

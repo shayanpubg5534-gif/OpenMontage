@@ -1,0 +1,2260 @@
+1
+00:00:00,100 --> 00:00:01,540
+In 1999,
+
+2
+00:00:02,360 --> 00:00:05,000
+investors believed the internet was going
+
+3
+00:00:05,000 --> 00:00:06,160
+to change the world.
+
+4
+00:00:06,810 --> 00:00:07,510
+They were right.
+
+5
+00:00:08,374 --> 00:00:10,114
+But that didn't stop trillions of
+
+6
+00:00:10,114 --> 00:00:12,974
+dollars in market value from disappearing.
+
+7
+00:00:13,689 --> 00:00:14,749
+Companies collapsed.
+
+8
+00:00:15,949 --> 00:00:17,089
+Investors lost fortunes.
+
+9
+00:00:17,789 --> 00:00:19,529
+And one of the greatest technological
+
+10
+00:00:19,529 --> 00:00:23,269
+revolutions in history became associated with
+
+11
+00:00:23,269 --> 00:00:25,909
+one of its most spectacular financial disasters.
+
+12
+00:00:26,813 --> 00:00:28,373
+More than two decades later,
+
+13
+00:00:28,853 --> 00:00:32,533
+another technological revolution is attracting extraordinary
+
+14
+00:00:32,533 --> 00:00:33,573
+amounts of money.
+
+15
+00:00:34,239 --> 00:00:35,679
+Artificial intelligence.
+
+16
+00:00:36,781 --> 00:00:39,921
+Technology giants are constructing enormous data
+
+17
+00:00:39,921 --> 00:00:40,541
+centres.
+
+18
+00:00:41,281 --> 00:00:44,661
+Semiconductor companies are selling advanced processors.
+
+19
+00:00:45,681 --> 00:00:47,381
+Investors are betting on a future
+
+20
+00:00:47,381 --> 00:00:51,501
+where intelligent machines transform nearly every industry.
+
+21
+00:00:52,347 --> 00:00:54,987
+But beneath this historic investment boom
+
+22
+00:00:55,387 --> 00:00:57,007
+lies an uncomfortable question.
+
+23
+00:00:57,737 --> 00:01:00,317
+Is humanity building its next great
+
+24
+00:01:00,317 --> 00:01:01,597
+economic revolution,
+
+25
+00:01:02,007 --> 00:01:03,577
+or repeating one of its most
+
+26
+00:01:03,577 --> 00:01:05,537
+expensive financial mistakes?
+
+27
+00:01:06,307 --> 00:01:07,607
+To understand the answer,
+
+28
+00:01:08,067 --> 00:01:09,287
+we need to travel back to
+
+29
+00:01:09,287 --> 00:01:11,107
+a time when the internet was
+
+30
+00:01:11,107 --> 00:01:11,727
+still new.
+
+31
+00:01:13,726 --> 00:01:16,246
+During the early 1990s,
+
+32
+00:01:16,526 --> 00:01:18,466
+the internet began to change from
+
+33
+00:01:18,466 --> 00:01:21,446
+a specialized network into something ordinary
+
+34
+00:01:21,446 --> 00:01:22,646
+people could use.
+
+35
+00:01:23,260 --> 00:01:24,240
+For the first time,
+
+36
+00:01:24,640 --> 00:01:26,560
+a business could reach customers around
+
+37
+00:01:26,560 --> 00:01:28,860
+the world without opening a single
+
+38
+00:01:28,860 --> 00:01:29,400
+store,
+
+39
+00:01:29,780 --> 00:01:32,520
+and information could travel almost instantly.
+
+40
+00:01:33,298 --> 00:01:37,278
+Entire industries suddenly appeared vulnerable to disruption.
+
+41
+00:01:38,075 --> 00:01:41,595
+Entrepreneurs recognized an enormous opportunity.
+
+42
+00:01:42,586 --> 00:01:43,526
+Online shopping,
+
+43
+00:01:44,026 --> 00:01:45,106
+digital advertising,
+
+44
+00:01:45,786 --> 00:01:49,146
+internet banking and electronic communication promised
+
+45
+00:01:49,146 --> 00:01:51,626
+to change the way economies operated.
+
+46
+00:01:52,429 --> 00:01:54,549
+Investors wanted to be part of
+
+47
+00:01:54,549 --> 00:01:54,969
+that future.
+
+48
+00:01:55,854 --> 00:01:58,514
+Money began flowing into internet companies
+
+49
+00:01:58,514 --> 00:02:00,214
+at a remarkable pace.
+
+50
+00:02:00,913 --> 00:02:02,813
+But something unusual happened.
+
+51
+00:02:03,675 --> 00:02:06,195
+Instead of valuing businesses primarily on
+
+52
+00:02:06,195 --> 00:02:06,875
+their profits,
+
+53
+00:02:07,695 --> 00:02:10,715
+investors increasingly valued them on their potential.
+
+54
+00:02:11,508 --> 00:02:12,428
+Website visitors,
+
+55
+00:02:13,088 --> 00:02:15,208
+user growth and market share became
+
+56
+00:02:15,208 --> 00:02:17,228
+important indicators of success,
+
+57
+00:02:17,828 --> 00:02:19,828
+even when companies were losing money.
+
+58
+00:02:20,481 --> 00:02:23,761
+Many businesses believed that profitability could
+
+59
+00:02:23,761 --> 00:02:24,321
+come later.
+
+60
+00:02:25,055 --> 00:02:27,375
+The immediate priority was expansion.
+
+61
+00:02:28,424 --> 00:02:31,184
+Imagine launching an online store that
+
+62
+00:02:31,184 --> 00:02:33,084
+loses money on every order:
+
+63
+00:02:33,744 --> 00:02:37,424
+each $20 sale costs $25 to deliver.
+
+64
+00:02:38,118 --> 00:02:39,618
+Under normal circumstances,
+
+65
+00:02:40,398 --> 00:02:42,518
+investors would question whether such a
+
+66
+00:02:42,518 --> 00:02:43,598
+business could survive.
+
+67
+00:02:44,352 --> 00:02:45,832
+But during the dot-com boom,
+
+68
+00:02:46,432 --> 00:02:49,412
+rapid expansion could attract additional investment
+
+69
+00:02:49,712 --> 00:02:52,532
+and push a company's valuation even higher.
+
+70
+00:02:53,203 --> 00:02:55,063
+More orders meant bigger losses,
+
+71
+00:02:55,063 --> 00:02:57,043
+and yet a higher price for
+
+72
+00:02:57,043 --> 00:02:57,483
+the company.
+
+73
+00:02:58,175 --> 00:03:00,395
+The expectation was that once the
+
+74
+00:03:00,395 --> 00:03:01,955
+company became large enough,
+
+75
+00:03:02,495 --> 00:03:04,235
+profits would eventually follow.
+
+76
+00:03:04,933 --> 00:03:05,473
+Sometimes,
+
+77
+00:03:05,473 --> 00:03:07,673
+that expectation was reasonable.
+
+78
+00:03:08,586 --> 00:03:09,106
+Sometimes,
+
+79
+00:03:09,186 --> 00:03:11,206
+it was little more than speculation.
+
+80
+00:03:12,112 --> 00:03:14,592
+And as stock prices continued rising,
+
+81
+00:03:15,172 --> 00:03:18,632
+distinguishing between the two became increasingly difficult.
+
+82
+00:03:20,673 --> 00:03:22,353
+By the beginning of 2000,
+
+83
+00:03:22,913 --> 00:03:25,893
+enthusiasm for internet companies had reached
+
+84
+00:03:25,893 --> 00:03:26,553
+fever pitch.
+
+85
+00:03:27,255 --> 00:03:28,395
+The Nasdaq Composite,
+
+86
+00:03:28,855 --> 00:03:31,275
+heavily influenced by technology stocks,
+
+87
+00:03:31,815 --> 00:03:36,735
+had climbed roughly 86% in 1999 alone.
+
+88
+00:03:37,433 --> 00:03:39,533
+But beneath the rising stock prices,
+
+89
+00:03:39,973 --> 00:03:41,493
+many businesses were struggling.
+
+90
+00:03:42,202 --> 00:03:44,382
+They were spending heavily on advertising,
+
+91
+00:03:45,022 --> 00:03:48,102
+employees and infrastructure without earning enough
+
+92
+00:03:48,102 --> 00:03:49,882
+revenue to sustain themselves.
+
+93
+00:03:50,716 --> 00:03:53,936
+Their survival depended on investors continuing
+
+94
+00:03:53,936 --> 00:03:55,216
+to provide capital.
+
+95
+00:03:55,987 --> 00:03:58,387
+Then confidence began to disappear.
+
+96
+00:03:59,269 --> 00:04:01,869
+Investors began to worry about company
+
+97
+00:04:01,869 --> 00:04:03,889
+valuations and profitability.
+
+98
+00:04:04,898 --> 00:04:06,738
+Stock prices started falling.
+
+99
+00:04:07,708 --> 00:04:09,908
+For businesses that depended on external
+
+100
+00:04:09,908 --> 00:04:10,728
+financing,
+
+101
+00:04:11,348 --> 00:04:15,268
+declining investor confidence became an existential threat.
+
+102
+00:04:15,899 --> 00:04:17,159
+Without fresh capital,
+
+103
+00:04:17,599 --> 00:04:19,919
+they could no longer finance their operations.
+
+104
+00:04:20,822 --> 00:04:22,542
+Companies began shutting down.
+
+105
+00:04:23,162 --> 00:04:24,522
+Employees lost their jobs.
+
+106
+00:04:25,262 --> 00:04:27,602
+Investors watched their savings evaporate.
+
+107
+00:04:28,112 --> 00:04:30,232
+Between its peak in March 2000
+
+108
+00:04:30,532 --> 00:04:32,532
+and the subsequent market bottom in
+
+109
+00:04:32,532 --> 00:04:33,792
+2002,
+
+110
+00:04:34,432 --> 00:04:37,552
+the Nasdaq lost roughly 78% of
+
+111
+00:04:37,552 --> 00:04:38,032
+its value.
+
+112
+00:04:38,743 --> 00:04:42,263
+Imagine investing $10,000 near the peak
+
+113
+00:04:42,263 --> 00:04:44,743
+in a portfolio that tracked the index.
+
+114
+00:04:45,469 --> 00:04:47,409
+Ignoring dividends and fees,
+
+115
+00:04:48,029 --> 00:04:49,869
+that investment would have fallen to
+
+116
+00:04:49,869 --> 00:04:51,349
+about $2,200.
+
+117
+00:04:52,444 --> 00:04:55,264
+Yet something remarkable happened after the crash.
+
+118
+00:04:55,970 --> 00:04:57,910
+The internet continued growing.
+
+119
+00:04:58,856 --> 00:04:59,536
+In 2000,
+
+120
+00:05:00,056 --> 00:05:02,236
+about four in 10 Americans used
+
+121
+00:05:02,236 --> 00:05:02,876
+the internet.
+
+122
+00:05:03,476 --> 00:05:04,636
+By 2002,
+
+123
+00:05:05,456 --> 00:05:07,116
+as the Nasdaq reached its lowest
+
+124
+00:05:07,116 --> 00:05:07,636
+point,
+
+125
+00:05:08,136 --> 00:05:09,556
+nearly six in 10 did.
+
+126
+00:05:10,202 --> 00:05:13,382
+Online shopping and digital advertising kept
+
+127
+00:05:13,382 --> 00:05:13,962
+growing,
+
+128
+00:05:14,122 --> 00:05:16,962
+and businesses built successful models around
+
+129
+00:05:16,962 --> 00:05:20,882
+technologies that had once attracted excessive speculation.
+
+130
+00:05:21,789 --> 00:05:23,689
+The internet was not the illusion.
+
+131
+00:05:24,681 --> 00:05:28,701
+The unrealistic financial expectations surrounding many
+
+132
+00:05:28,701 --> 00:05:30,201
+internet companies were.
+
+133
+00:05:30,775 --> 00:05:33,475
+And that distinction is essential to
+
+134
+00:05:33,475 --> 00:05:36,175
+understanding artificial intelligence today.
+
+135
+00:05:38,230 --> 00:05:41,130
+The modern AI boom accelerated sharply
+
+136
+00:05:41,130 --> 00:05:45,370
+once generative AI systems became widely accessible.
+
+137
+00:05:46,116 --> 00:05:46,516
+Suddenly,
+
+138
+00:05:46,516 --> 00:05:48,476
+ordinary people could ask a machine
+
+139
+00:05:48,476 --> 00:05:49,056
+to write,
+
+140
+00:05:49,416 --> 00:05:49,936
+code,
+
+141
+00:05:50,236 --> 00:05:52,536
+draw or help with complex tasks,
+
+142
+00:05:52,836 --> 00:05:55,036
+and businesses began exploring how it
+
+143
+00:05:55,036 --> 00:05:57,536
+could cut costs and create new services.
+
+144
+00:05:58,329 --> 00:06:01,929
+But artificial intelligence requires more than software.
+
+145
+00:06:02,586 --> 00:06:05,646
+Behind every advanced AI system lies
+
+146
+00:06:05,646 --> 00:06:07,246
+a vast physical infrastructure.
+
+147
+00:06:08,111 --> 00:06:12,431
+Specialized processors perform enormous numbers of calculations.
+
+148
+00:06:13,260 --> 00:06:16,880
+Servers operate inside sophisticated data centres.
+
+149
+00:06:17,733 --> 00:06:21,033
+Cooling systems prevent equipment from overheating.
+
+150
+00:06:21,786 --> 00:06:24,886
+Electricity networks supply the energy necessary
+
+151
+00:06:24,886 --> 00:06:27,146
+to keep these facilities running.
+
+152
+00:06:27,858 --> 00:06:31,618
+Building this infrastructure requires substantial investment.
+
+153
+00:06:32,506 --> 00:06:34,026
+In November 2026,
+
+154
+00:06:34,546 --> 00:06:37,086
+the European Central Bank highlighted estimates
+
+155
+00:06:37,086 --> 00:06:40,566
+suggesting that cumulative capital expenditure by
+
+156
+00:06:40,566 --> 00:06:43,226
+seven major American technology companies,
+
+157
+00:06:43,866 --> 00:06:44,106
+Alphabet,
+
+158
+00:06:44,666 --> 00:06:45,146
+Amazon,
+
+159
+00:06:45,806 --> 00:06:46,126
+Broadcom,
+
+160
+00:06:46,666 --> 00:06:46,726
+Meta,
+
+161
+00:06:47,206 --> 00:06:47,786
+Microsoft,
+
+162
+00:06:48,386 --> 00:06:49,406
+Nvidia and Oracle,
+
+163
+00:06:49,846 --> 00:06:54,186
+could reach approximately $5.5 trillion by 2030.
+
+164
+00:06:55,071 --> 00:06:56,791
+That is a forecast based on
+
+165
+00:06:56,791 --> 00:06:57,811
+analysts' estimates,
+
+166
+00:06:58,371 --> 00:06:59,731
+not money already spent.
+
+167
+00:07:00,811 --> 00:07:01,831
+Estimates vary widely,
+
+168
+00:07:02,271 --> 00:07:03,551
+and they include all of these
+
+169
+00:07:03,551 --> 00:07:05,131
+companies' capital spending,
+
+170
+00:07:05,671 --> 00:07:07,151
+not only spending on AI.
+
+171
+00:07:08,021 --> 00:07:08,641
+Even so,
+
+172
+00:07:09,041 --> 00:07:10,601
+it shows the sheer scale of
+
+173
+00:07:10,601 --> 00:07:11,141
+the expansion.
+
+174
+00:07:12,001 --> 00:07:14,621
+Companies are spending today because they
+
+175
+00:07:14,621 --> 00:07:18,021
+expect AI services to generate substantial
+
+176
+00:07:18,021 --> 00:07:19,721
+economic value tomorrow.
+
+177
+00:07:20,441 --> 00:07:22,701
+But spending money and earning profitable
+
+178
+00:07:22,701 --> 00:07:24,881
+returns on that money are two
+
+179
+00:07:24,881 --> 00:07:25,981
+very different things.
+
+180
+00:07:28,117 --> 00:07:30,497
+To understand the financial risks,
+
+181
+00:07:31,217 --> 00:07:34,237
+imagine a simplified artificial intelligence economy.
+
+182
+00:07:34,940 --> 00:07:39,280
+A semiconductor manufacturer produces advanced computing chips.
+
+183
+00:07:39,978 --> 00:07:42,558
+A cloud computing company purchases those
+
+184
+00:07:42,558 --> 00:07:45,298
+chips and installs them inside a
+
+185
+00:07:45,298 --> 00:07:45,898
+data centre.
+
+186
+00:07:46,624 --> 00:07:49,764
+An AI developer rents computing capacity
+
+187
+00:07:49,764 --> 00:07:52,444
+from that cloud company to train
+
+188
+00:07:52,444 --> 00:07:53,884
+and operate its models.
+
+189
+00:07:54,665 --> 00:07:55,105
+Finally,
+
+190
+00:07:55,405 --> 00:07:58,185
+businesses and individual customers pay to
+
+191
+00:07:58,185 --> 00:08:00,325
+use the resulting AI services.
+
+192
+00:08:01,154 --> 00:08:02,794
+Money moves through the system,
+
+193
+00:08:03,194 --> 00:08:05,214
+supporting revenue at every stage.
+
+194
+00:08:05,997 --> 00:08:07,417
+In this simplified chain,
+
+195
+00:08:07,957 --> 00:08:09,897
+only the final customers bring in
+
+196
+00:08:09,897 --> 00:08:11,517
+new revenue from outside.
+
+197
+00:08:12,737 --> 00:08:14,517
+Investors and lenders can also put
+
+198
+00:08:14,517 --> 00:08:15,177
+money in,
+
+199
+00:08:15,497 --> 00:08:16,417
+but that is funding,
+
+200
+00:08:16,757 --> 00:08:17,317
+not sales.
+
+201
+00:08:18,254 --> 00:08:20,114
+When customer demand expands,
+
+202
+00:08:20,654 --> 00:08:22,374
+the entire network can benefit.
+
+203
+00:08:23,156 --> 00:08:25,756
+Chip manufacturers sell more processors.
+
+204
+00:08:26,755 --> 00:08:29,755
+Cloud companies rent more computing capacity.
+
+205
+00:08:30,790 --> 00:08:33,470
+AI developers attract more customers.
+
+206
+00:08:34,361 --> 00:08:37,481
+And investors anticipate higher future profits.
+
+207
+00:08:38,451 --> 00:08:40,651
+But what happens when businesses within
+
+208
+00:08:40,651 --> 00:08:43,951
+this ecosystem also finance one another?
+
+209
+00:08:44,634 --> 00:08:47,854
+Imagine a chip manufacturer investing $1 billion
+
+210
+00:08:48,254 --> 00:08:49,854
+in an AI developer,
+
+211
+00:08:49,854 --> 00:08:51,714
+in exchange for shares.
+
+212
+00:08:52,374 --> 00:08:53,574
+That is an investment,
+
+213
+00:08:53,894 --> 00:08:54,534
+not a sale.
+
+214
+00:08:55,221 --> 00:08:57,261
+That developer uses part of its
+
+215
+00:08:57,261 --> 00:08:59,761
+funding to purchase computing services.
+
+216
+00:09:00,579 --> 00:09:03,219
+The computing provider then purchases more
+
+217
+00:09:03,219 --> 00:09:05,399
+chips from the original manufacturer.
+
+218
+00:09:06,291 --> 00:09:08,271
+Each of these sales is genuine
+
+219
+00:09:08,271 --> 00:09:08,911
+revenue.
+
+220
+00:09:09,411 --> 00:09:10,751
+But part of the money paying
+
+221
+00:09:10,751 --> 00:09:12,811
+for those chips began as the
+
+222
+00:09:12,811 --> 00:09:14,531
+chip maker's own investment.
+
+223
+00:09:15,331 --> 00:09:17,571
+Each company may benefit from the
+
+224
+00:09:17,571 --> 00:09:18,551
+resulting activity.
+
+225
+00:09:19,409 --> 00:09:21,269
+But analysts must ask how much
+
+226
+00:09:21,269 --> 00:09:24,489
+demand is ultimately supported by paying
+
+227
+00:09:24,489 --> 00:09:25,129
+customers,
+
+228
+00:09:25,529 --> 00:09:28,489
+rather than continued financing from within
+
+229
+00:09:28,489 --> 00:09:29,609
+the industry itself.
+
+230
+00:09:30,420 --> 00:09:31,740
+And if the developer struggles,
+
+231
+00:09:32,300 --> 00:09:33,860
+the chip maker can lose twice:
+
+232
+00:09:33,860 --> 00:09:35,460
+on its investment,
+
+233
+00:09:35,460 --> 00:09:37,320
+and on the orders it expected.
+
+234
+00:09:38,248 --> 00:09:39,928
+In the real AI industry,
+
+235
+00:09:40,428 --> 00:09:42,728
+the European Central Bank notes that
+
+236
+00:09:42,728 --> 00:09:44,808
+the chip maker Nvidia has taken
+
+237
+00:09:44,808 --> 00:09:48,548
+stakes in AI companies including CoreWeave,
+
+238
+00:09:48,868 --> 00:09:51,008
+OpenAI and Anthropic.
+
+239
+00:09:51,592 --> 00:09:53,152
+And in October 2026,
+
+240
+00:09:53,632 --> 00:09:56,512
+the International Monetary Fund counted 14
+
+241
+00:09:56,512 --> 00:09:58,692
+publicly disclosed deals of this kind
+
+242
+00:09:58,692 --> 00:10:00,192
+since 2023:
+
+243
+00:10:00,912 --> 00:10:03,672
+about $300 billion of investment in
+
+244
+00:10:03,672 --> 00:10:06,392
+shares and six hundred and fifty billion
+
+245
+00:10:06,392 --> 00:10:07,372
+of borrowing,
+
+246
+00:10:07,372 --> 00:10:11,352
+in exchange for $1.4 trillion of
+
+247
+00:10:11,352 --> 00:10:14,572
+promised future purchases of computing services
+
+248
+00:10:14,572 --> 00:10:15,332
+and chips.
+
+249
+00:10:16,044 --> 00:10:18,204
+Those promises are not revenue yet.
+
+250
+00:10:19,124 --> 00:10:20,644
+Revenue is earned only as the
+
+251
+00:10:20,644 --> 00:10:22,664
+chips are delivered and the computing
+
+252
+00:10:22,664 --> 00:10:23,544
+is provided,
+
+253
+00:10:23,824 --> 00:10:26,044
+and cash arrives only when the
+
+254
+00:10:26,044 --> 00:10:26,724
+buyers pay.
+
+255
+00:10:27,534 --> 00:10:30,574
+Such arrangements do not automatically indicate
+
+256
+00:10:30,574 --> 00:10:32,874
+fraud or financial manipulation.
+
+257
+00:10:33,754 --> 00:10:37,114
+Strategic partnerships can help businesses develop
+
+258
+00:10:37,114 --> 00:10:38,394
+useful technologies.
+
+259
+00:10:39,158 --> 00:10:41,298
+But a supplier financing its own
+
+260
+00:10:41,298 --> 00:10:44,138
+customers has gone badly wrong before.
+
+261
+00:10:44,827 --> 00:10:45,887
+During the internet boom,
+
+262
+00:10:46,447 --> 00:10:48,627
+the equipment maker Lucent financed its
+
+263
+00:10:48,627 --> 00:10:49,507
+own customers,
+
+264
+00:10:49,927 --> 00:10:51,007
+including start-ups,
+
+265
+00:10:51,587 --> 00:10:53,567
+sometimes as a condition of winning
+
+266
+00:10:53,567 --> 00:10:54,307
+their business.
+
+267
+00:10:55,167 --> 00:10:56,487
+By September 2000,
+
+268
+00:10:57,047 --> 00:10:59,887
+it had committed $8.1 billion in
+
+269
+00:10:59,887 --> 00:11:02,187
+loans and guarantees of their debts.
+
+270
+00:11:02,925 --> 00:11:04,625
+When the telecom market collapsed,
+
+271
+00:11:05,545 --> 00:11:07,325
+customers such as Winstar went bankrupt,
+
+272
+00:11:07,585 --> 00:11:10,645
+and Lucent took about $2.6 billion
+
+273
+00:11:10,645 --> 00:11:13,225
+of charges on that financing.
+
+274
+00:11:14,181 --> 00:11:14,761
+In the end,
+
+275
+00:11:15,021 --> 00:11:17,761
+the entire investment chain must generate
+
+276
+00:11:17,761 --> 00:11:21,001
+enough external economic value to support
+
+277
+00:11:21,001 --> 00:11:22,281
+the money being invested.
+
+278
+00:11:23,051 --> 00:11:23,491
+Otherwise,
+
+279
+00:11:23,851 --> 00:11:26,751
+the system becomes increasingly dependent on
+
+280
+00:11:26,751 --> 00:11:28,751
+expectations about the future.
+
+281
+00:11:29,513 --> 00:11:32,693
+And expectations can change frighteningly quickly.
+
+282
+00:11:34,867 --> 00:11:37,427
+Another important development is the way
+
+283
+00:11:37,427 --> 00:11:40,127
+AI infrastructure is being financed.
+
+284
+00:11:40,962 --> 00:11:43,842
+Imagine a technology company that generates
+
+285
+00:11:43,842 --> 00:11:47,062
+$10 billion in operating cash flow.
+
+286
+00:11:47,710 --> 00:11:50,330
+After spending $6 billion on buildings,
+
+287
+00:11:50,810 --> 00:11:52,890
+equipment and other capital investments,
+
+288
+00:11:53,470 --> 00:11:55,630
+it has $4 billion left over:
+
+289
+00:11:56,090 --> 00:11:58,870
+a simplified measure of free cash flow.
+
+290
+00:11:59,544 --> 00:12:02,784
+Now imagine its investment requirements rise
+
+291
+00:12:02,784 --> 00:12:05,904
+to $14 billion while operating cash
+
+292
+00:12:05,904 --> 00:12:07,544
+flow remains unchanged.
+
+293
+00:12:08,421 --> 00:12:10,721
+Its free cash flow becomes negative.
+
+294
+00:12:11,705 --> 00:12:13,625
+The company must use existing cash
+
+295
+00:12:13,625 --> 00:12:14,185
+reserves,
+
+296
+00:12:14,645 --> 00:12:15,465
+sell assets,
+
+297
+00:12:15,885 --> 00:12:18,325
+raise equity or borrow money to
+
+298
+00:12:18,325 --> 00:12:19,105
+cover the difference.
+
+299
+00:12:19,854 --> 00:12:20,974
+By 2026,
+
+300
+00:12:21,414 --> 00:12:23,034
+this was no longer hypothetical.
+
+301
+00:12:23,834 --> 00:12:26,434
+The European Central Bank reported that
+
+302
+00:12:26,434 --> 00:12:28,814
+free cash flow had turned negative
+
+303
+00:12:28,814 --> 00:12:31,354
+for most large American cloud companies.
+
+304
+00:12:32,110 --> 00:12:33,010
+And they are borrowing.
+
+305
+00:12:33,790 --> 00:12:35,070
+According to the IMF,
+
+306
+00:12:35,910 --> 00:12:38,450
+their share of global investment-grade bond
+
+307
+00:12:38,450 --> 00:12:38,990
+issuance,
+
+308
+00:12:39,630 --> 00:12:41,350
+the market for the most creditworthy
+
+309
+00:12:41,350 --> 00:12:42,030
+companies,
+
+310
+00:12:42,030 --> 00:12:44,550
+rose from less than 1% in
+
+311
+00:12:44,550 --> 00:12:46,470
+2024 to 10%.
+
+312
+00:12:47,096 --> 00:12:50,016
+This matters because debt creates obligations
+
+313
+00:12:50,096 --> 00:12:52,956
+that do not disappear simply because
+
+314
+00:12:52,956 --> 00:12:54,796
+customer demand weakens.
+
+315
+00:12:55,512 --> 00:12:57,472
+Lenders still expect repayment.
+
+316
+00:12:58,428 --> 00:13:00,668
+Interest payments must still be made.
+
+317
+00:13:01,489 --> 00:13:02,649
+Shares work differently.
+
+318
+00:13:03,309 --> 00:13:05,049
+If a company disappoints,
+
+319
+00:13:05,069 --> 00:13:06,949
+its share price falls and its
+
+320
+00:13:06,949 --> 00:13:07,909
+shareholders lose,
+
+321
+00:13:08,309 --> 00:13:11,009
+but ordinary shareholders cannot demand their
+
+322
+00:13:11,009 --> 00:13:11,629
+money back.
+
+323
+00:13:12,237 --> 00:13:15,277
+Those shareholders include pension funds and
+
+324
+00:13:15,277 --> 00:13:16,437
+ordinary households,
+
+325
+00:13:16,437 --> 00:13:18,437
+who tend to spend less when
+
+326
+00:13:18,437 --> 00:13:19,537
+their savings fall,
+
+327
+00:13:19,757 --> 00:13:21,777
+so the losses still reach the
+
+328
+00:13:21,777 --> 00:13:22,497
+wider economy.
+
+329
+00:13:23,244 --> 00:13:23,704
+With debt,
+
+330
+00:13:23,924 --> 00:13:25,864
+a borrower that cannot pay defaults,
+
+331
+00:13:26,164 --> 00:13:27,784
+and the loss passes to its
+
+332
+00:13:27,784 --> 00:13:28,144
+lenders,
+
+333
+00:13:28,444 --> 00:13:30,004
+who may then cut back lending
+
+334
+00:13:30,004 --> 00:13:31,104
+to everyone else.
+
+335
+00:13:31,564 --> 00:13:33,104
+That is how losses spread.
+
+336
+00:13:33,899 --> 00:13:36,919
+And long-term financial commitments can remain
+
+337
+00:13:36,919 --> 00:13:40,359
+in place even when technology becomes outdated.
+
+338
+00:13:41,159 --> 00:13:43,859
+Consider a data centre financed with
+
+339
+00:13:43,859 --> 00:13:44,979
+a long-term loan.
+
+340
+00:13:45,652 --> 00:13:48,032
+If newer processors make its equipment
+
+341
+00:13:48,032 --> 00:13:51,012
+less competitive before the investment has
+
+342
+00:13:51,012 --> 00:13:52,752
+earned back its original cost,
+
+343
+00:13:53,352 --> 00:13:55,792
+the owner could face financial difficulties.
+
+344
+00:13:56,574 --> 00:13:58,574
+The technology may have improved.
+
+345
+00:13:59,493 --> 00:14:01,513
+But the economics of the original
+
+346
+00:14:01,513 --> 00:14:03,693
+investment may have deteriorated.
+
+347
+00:14:04,729 --> 00:14:05,829
+In the AI boom,
+
+348
+00:14:06,369 --> 00:14:08,229
+a data centre's building and power
+
+349
+00:14:08,229 --> 00:14:10,349
+connections can serve for decades.
+
+350
+00:14:11,250 --> 00:14:13,770
+The advanced chips inside are different.
+
+351
+00:14:14,750 --> 00:14:16,710
+Market estimates cited by the European
+
+352
+00:14:16,710 --> 00:14:19,350
+Central Bank put their economic life
+
+353
+00:14:19,350 --> 00:14:21,310
+at only about one to three
+
+354
+00:14:21,310 --> 00:14:21,830
+years,
+
+355
+00:14:22,130 --> 00:14:24,010
+though older chips can still earn
+
+356
+00:14:24,010 --> 00:14:26,050
+money on less demanding work.
+
+357
+00:14:26,668 --> 00:14:27,488
+In their accounts,
+
+358
+00:14:27,868 --> 00:14:30,408
+most large cloud companies now spread
+
+359
+00:14:30,408 --> 00:14:31,948
+the cost of their servers over
+
+360
+00:14:31,948 --> 00:14:32,768
+six years,
+
+361
+00:14:33,088 --> 00:14:34,988
+up from three in 2020.
+
+362
+00:14:35,828 --> 00:14:38,088
+That lowers the yearly expense and
+
+363
+00:14:38,088 --> 00:14:39,528
+raises reported profit,
+
+364
+00:14:39,948 --> 00:14:41,948
+which is reasonable if the equipment
+
+365
+00:14:41,948 --> 00:14:43,588
+really lasts that long.
+
+366
+00:14:44,231 --> 00:14:45,971
+But if the equipment becomes obsolete
+
+367
+00:14:45,971 --> 00:14:47,351
+faster than expected,
+
+368
+00:14:48,011 --> 00:14:50,631
+today's profits may prove overstated and
+
+369
+00:14:50,631 --> 00:14:52,051
+write-downs may follow,
+
+370
+00:14:52,451 --> 00:14:53,871
+while the debt that paid for
+
+371
+00:14:53,871 --> 00:14:54,111
+it,
+
+372
+00:14:54,411 --> 00:14:56,091
+which often outlasts the chips,
+
+373
+00:14:56,591 --> 00:14:58,031
+still has to be repaid.
+
+374
+00:14:58,832 --> 00:15:01,552
+This creates a fundamental tension between
+
+375
+00:15:01,552 --> 00:15:04,512
+the rapid evolution of artificial intelligence
+
+376
+00:15:04,802 --> 00:15:07,852
+and the financial commitments required to
+
+377
+00:15:07,852 --> 00:15:08,912
+build its infrastructure.
+
+378
+00:15:11,143 --> 00:15:13,283
+The answer depends on how we
+
+379
+00:15:13,283 --> 00:15:14,843
+measure the size of a bubble.
+
+380
+00:15:15,556 --> 00:15:17,396
+Are we measuring the amount of
+
+381
+00:15:17,396 --> 00:15:19,056
+infrastructure being built?
+
+382
+00:15:19,730 --> 00:15:22,330
+The market value of technology companies?
+
+383
+00:15:23,309 --> 00:15:25,549
+The amount of debt supporting the expansion?
+
+384
+00:15:26,443 --> 00:15:29,023
+Or the difference between company valuations
+
+385
+00:15:29,243 --> 00:15:31,783
+and their underlying economic value?
+
+386
+00:15:32,435 --> 00:15:35,355
+These measurements can produce very different answers.
+
+387
+00:15:36,136 --> 00:15:37,516
+Start with the infrastructure.
+
+388
+00:15:38,434 --> 00:15:40,734
+Research cited by the European Central
+
+389
+00:15:40,734 --> 00:15:44,834
+Bank in November 2026 estimated that
+
+390
+00:15:44,834 --> 00:15:48,174
+AI investment needs could exceed 3%
+
+391
+00:15:48,174 --> 00:15:51,154
+of American economic output each year
+
+392
+00:15:51,154 --> 00:15:54,034
+from 2025 to 2032.
+
+393
+00:15:54,751 --> 00:15:55,391
+For comparison,
+
+394
+00:15:55,991 --> 00:15:59,571
+the internet boom between 1996 and
+
+395
+00:15:59,571 --> 00:16:03,771
+2003 took up about 1.1%.
+
+396
+00:16:04,446 --> 00:16:06,466
+The AI figure is a projection
+
+397
+00:16:06,466 --> 00:16:07,946
+of a full build-out,
+
+398
+00:16:08,246 --> 00:16:10,206
+so the comparison is not exact.
+
+399
+00:16:10,894 --> 00:16:11,234
+Nevertheless,
+
+400
+00:16:11,954 --> 00:16:14,994
+they suggest that today's infrastructure expansion
+
+401
+00:16:14,994 --> 00:16:18,254
+could be considerably larger relative to
+
+402
+00:16:18,254 --> 00:16:18,714
+the economy.
+
+403
+00:16:19,479 --> 00:16:22,299
+But larger investment does not automatically
+
+404
+00:16:22,299 --> 00:16:24,599
+mean a larger financial bubble.
+
+405
+00:16:25,270 --> 00:16:27,130
+Market values tell a different story.
+
+406
+00:16:27,630 --> 00:16:30,430
+The IMF found that as the
+
+407
+00:16:30,430 --> 00:16:32,090
+leading companies' earnings grew,
+
+408
+00:16:32,610 --> 00:16:35,110
+measures of valuation pressure actually eased.
+
+409
+00:16:35,953 --> 00:16:37,613
+Debt is where the picture changes.
+
+410
+00:16:38,213 --> 00:16:40,193
+The dot-com boom was financed largely
+
+411
+00:16:40,193 --> 00:16:40,933
+with shares,
+
+412
+00:16:41,413 --> 00:16:43,533
+though telecom companies also borrowed.
+
+413
+00:16:44,253 --> 00:16:46,353
+The European Central Bank believes this
+
+414
+00:16:46,353 --> 00:16:48,313
+helped keep the recession that followed
+
+415
+00:16:48,313 --> 00:16:48,813
+shallow.
+
+416
+00:16:49,533 --> 00:16:50,133
+Even so,
+
+417
+00:16:50,733 --> 00:16:53,593
+American unemployment rose from under 4%
+
+418
+00:16:53,593 --> 00:16:54,633
+to over six.
+
+419
+00:16:55,357 --> 00:16:55,677
+Today,
+
+420
+00:16:55,897 --> 00:16:57,797
+the AI build-out is leaning more
+
+421
+00:16:57,797 --> 00:16:58,817
+and more on borrowing.
+
+422
+00:16:59,297 --> 00:17:01,637
+And the European Central Bank estimates
+
+423
+00:17:01,637 --> 00:17:03,937
+that big tech firms also have
+
+424
+00:17:03,937 --> 00:17:06,037
+more than $4 trillion of future
+
+425
+00:17:06,037 --> 00:17:08,097
+commitments that do not appear as
+
+426
+00:17:08,097 --> 00:17:10,977
+liabilities under American accounting rules.
+
+427
+00:17:11,557 --> 00:17:12,917
+Some are fixed payments,
+
+428
+00:17:13,237 --> 00:17:15,377
+such as future leases and purchases.
+
+429
+00:17:16,157 --> 00:17:17,877
+Others fall due only if certain
+
+430
+00:17:17,877 --> 00:17:19,017
+conditions arise.
+
+431
+00:17:19,900 --> 00:17:20,760
+The last measure,
+
+432
+00:17:21,100 --> 00:17:22,820
+the gap between price and real
+
+433
+00:17:22,820 --> 00:17:23,320
+value,
+
+434
+00:17:23,600 --> 00:17:25,660
+depends on profits not yet earned.
+
+435
+00:17:26,306 --> 00:17:29,006
+A railway connecting productive cities may
+
+436
+00:17:29,006 --> 00:17:32,526
+require enormous investment and still generate
+
+437
+00:17:32,526 --> 00:17:34,566
+substantial long-term returns.
+
+438
+00:17:35,410 --> 00:17:38,330
+An expensive railway connecting places with
+
+439
+00:17:38,330 --> 00:17:41,990
+insufficient demand may become a financial disaster.
+
+440
+00:17:42,797 --> 00:17:43,057
+So,
+
+441
+00:17:43,057 --> 00:17:45,317
+is the AI bubble bigger than
+
+442
+00:17:45,317 --> 00:17:46,177
+the dot-com bubble?
+
+443
+00:17:47,012 --> 00:17:48,272
+As an investment boom,
+
+444
+00:17:48,272 --> 00:17:49,992
+measured against the economy,
+
+445
+00:17:50,592 --> 00:17:51,692
+it is probably bigger,
+
+446
+00:17:51,692 --> 00:17:53,532
+if current plans go ahead.
+
+447
+00:17:54,126 --> 00:17:55,666
+As a bubble in share prices,
+
+448
+00:17:56,226 --> 00:17:57,426
+the evidence is weaker,
+
+449
+00:17:57,796 --> 00:18:00,306
+because today's leaders earn real profits.
+
+450
+00:18:01,057 --> 00:18:02,117
+As a risk to the financial
+
+451
+00:18:02,117 --> 00:18:02,797
+system,
+
+452
+00:18:03,137 --> 00:18:03,797
+it is different:
+
+453
+00:18:04,417 --> 00:18:06,337
+it leans increasingly on borrowing,
+
+454
+00:18:06,757 --> 00:18:07,917
+some of it hard to see,
+
+455
+00:18:08,177 --> 00:18:11,677
+although the IMF expects banks to
+
+456
+00:18:11,677 --> 00:18:13,057
+remain broadly resilient.
+
+457
+00:18:13,856 --> 00:18:14,996
+And whether it is a bubble
+
+458
+00:18:14,996 --> 00:18:17,136
+at all depends on the returns.
+
+459
+00:18:19,257 --> 00:18:21,817
+There are several important differences between
+
+460
+00:18:21,817 --> 00:18:23,857
+the dot-com era and the current
+
+461
+00:18:23,857 --> 00:18:24,817
+AI boom.
+
+462
+00:18:25,498 --> 00:18:27,798
+Many of the internet startups that
+
+463
+00:18:27,798 --> 00:18:30,878
+attracted sky-high valuations during the late
+
+464
+00:18:30,878 --> 00:18:34,998
+1990s had weak business models and
+
+465
+00:18:34,998 --> 00:18:36,718
+limited financial resources.
+
+466
+00:18:37,430 --> 00:18:37,770
+Today,
+
+467
+00:18:38,110 --> 00:18:40,550
+several of the largest companies investing
+
+468
+00:18:40,550 --> 00:18:44,090
+in artificial intelligence already operate highly
+
+469
+00:18:44,090 --> 00:18:45,130
+profitable businesses.
+
+470
+00:18:45,986 --> 00:18:48,326
+They generate revenue from cloud computing,
+
+471
+00:18:48,986 --> 00:18:49,426
+advertising,
+
+472
+00:18:50,086 --> 00:18:50,466
+software,
+
+473
+00:18:50,946 --> 00:18:52,826
+subscriptions and digital commerce.
+
+474
+00:18:53,615 --> 00:18:55,935
+This gives them resources that many
+
+475
+00:18:55,935 --> 00:18:58,895
+speculative dot-com companies never possessed.
+
+476
+00:18:59,642 --> 00:19:03,042
+Artificial intelligence also has practical applications
+
+477
+00:19:03,042 --> 00:19:03,602
+today:
+
+478
+00:19:04,362 --> 00:19:06,282
+businesses already use it for software
+
+479
+00:19:06,282 --> 00:19:06,882
+development,
+
+480
+00:19:07,482 --> 00:19:08,362
+customer support,
+
+481
+00:19:08,742 --> 00:19:10,582
+research and administrative work,
+
+482
+00:19:10,942 --> 00:19:13,102
+creating genuine economic benefits.
+
+483
+00:19:13,851 --> 00:19:14,291
+However,
+
+484
+00:19:14,891 --> 00:19:18,291
+profitable companies can still make unprofitable investments.
+
+485
+00:19:19,134 --> 00:19:21,394
+And a useful technology does not
+
+486
+00:19:21,394 --> 00:19:24,434
+guarantee attractive returns for every company
+
+487
+00:19:24,434 --> 00:19:26,454
+involved in developing it.
+
+488
+00:19:27,002 --> 00:19:28,182
+During the internet boom,
+
+489
+00:19:28,762 --> 00:19:32,482
+businesses constructed extensive fibre-optic networks to
+
+490
+00:19:32,482 --> 00:19:34,462
+prepare for future internet traffic.
+
+491
+00:19:35,081 --> 00:19:38,901
+Some infrastructure investments were financially unsuccessful
+
+492
+00:19:39,391 --> 00:19:42,841
+because demand developed more slowly than expected.
+
+493
+00:19:43,633 --> 00:19:46,433
+Yet those networks eventually helped support
+
+494
+00:19:46,433 --> 00:19:48,953
+the expansion of the digital economy.
+
+495
+00:19:49,661 --> 00:19:52,121
+It is entirely possible that artificial
+
+496
+00:19:52,121 --> 00:19:54,961
+intelligence follows a similar pattern.
+
+497
+00:19:55,657 --> 00:19:58,757
+Society could benefit enormously from infrastructure
+
+498
+00:19:59,127 --> 00:20:03,057
+that produces disappointing financial returns for
+
+499
+00:20:03,057 --> 00:20:04,717
+some of its original investors.
+
+500
+00:20:05,635 --> 00:20:09,115
+Technological success and investment success are
+
+501
+00:20:09,115 --> 00:20:11,195
+not necessarily the same thing.
+
+502
+00:20:13,225 --> 00:20:16,365
+Imagine that AI adoption continues growing,
+
+503
+00:20:16,805 --> 00:20:19,065
+but customers are unwilling to pay
+
+504
+00:20:19,065 --> 00:20:22,905
+enough to justify the industry's enormous investments.
+
+505
+00:20:23,745 --> 00:20:27,205
+Cloud companies may reduce their expansion plans.
+
+506
+00:20:27,939 --> 00:20:31,679
+Semiconductor manufacturers may receive fewer orders.
+
+507
+00:20:32,538 --> 00:20:35,278
+Data centre developers may struggle to
+
+508
+00:20:35,278 --> 00:20:35,998
+attract tenants.
+
+509
+00:20:36,771 --> 00:20:40,571
+Businesses with substantial financial obligations could
+
+510
+00:20:40,571 --> 00:20:41,991
+face mounting pressure.
+
+511
+00:20:42,696 --> 00:20:46,056
+Investors would begin revising their expectations.
+
+512
+00:20:47,199 --> 00:20:50,139
+And because financial markets anticipate future
+
+513
+00:20:50,139 --> 00:20:50,799
+earnings,
+
+514
+00:20:51,419 --> 00:20:53,879
+company valuations could fall before the
+
+515
+00:20:53,879 --> 00:20:56,959
+full economic consequences become visible.
+
+516
+00:20:57,694 --> 00:21:00,854
+The effects might extend beyond technology companies.
+
+517
+00:21:01,734 --> 00:21:02,854
+Retirement funds,
+
+518
+00:21:03,374 --> 00:21:07,314
+investment portfolios and financial institutions hold
+
+519
+00:21:07,314 --> 00:21:10,014
+exposure to technology-related assets.
+
+520
+00:21:10,768 --> 00:21:11,928
+Construction companies,
+
+521
+00:21:12,628 --> 00:21:16,268
+electricity providers and equipment manufacturers may
+
+522
+00:21:16,268 --> 00:21:19,468
+also depend on continued infrastructure expansion.
+
+523
+00:21:20,329 --> 00:21:22,289
+But a collapse is not inevitable.
+
+524
+00:21:23,296 --> 00:21:26,376
+Demand could grow sufficiently to justify
+
+525
+00:21:26,376 --> 00:21:27,156
+the investments.
+
+526
+00:21:28,004 --> 00:21:31,624
+Technological improvements could reduce operating costs.
+
+527
+00:21:32,574 --> 00:21:35,514
+New applications could create revenue streams
+
+528
+00:21:35,694 --> 00:21:38,174
+that are difficult to anticipate today.
+
+529
+00:21:38,877 --> 00:21:41,537
+The investment boom could also experience
+
+530
+00:21:41,537 --> 00:21:44,197
+a gradual adjustment rather than a
+
+531
+00:21:44,197 --> 00:21:45,017
+dramatic crash.
+
+532
+00:21:45,727 --> 00:21:47,927
+The future depends on how these
+
+533
+00:21:47,927 --> 00:21:49,587
+competing forces develop.
+
+534
+00:21:51,660 --> 00:21:54,660
+The dot-com bubble demonstrated that investors
+
+535
+00:21:54,660 --> 00:21:58,160
+can correctly identify a revolutionary technology
+
+536
+00:21:58,160 --> 00:22:01,940
+and still misunderstand its financial value.
+
+537
+00:22:02,552 --> 00:22:04,292
+The internet changed the world.
+
+538
+00:22:05,169 --> 00:22:07,769
+But not every internet company deserved
+
+539
+00:22:07,769 --> 00:22:08,569
+its valuation.
+
+540
+00:22:09,462 --> 00:22:12,882
+Artificial intelligence may also transform the
+
+541
+00:22:12,882 --> 00:22:13,742
+global economy.
+
+542
+00:22:14,483 --> 00:22:16,443
+Yet none of that eliminates the
+
+543
+00:22:16,443 --> 00:22:18,763
+possibility of excessive speculation,
+
+544
+00:22:18,763 --> 00:22:21,943
+overinvestment or disappointing returns.
+
+545
+00:22:22,774 --> 00:22:25,074
+The most important question is not
+
+546
+00:22:25,074 --> 00:22:27,694
+whether artificial intelligence is useful.
+
+547
+00:22:28,473 --> 00:22:30,293
+It is whether the profits generated
+
+548
+00:22:30,293 --> 00:22:34,133
+by artificial intelligence will ultimately justify
+
+549
+00:22:34,133 --> 00:22:37,933
+the extraordinary financial commitments being made today.
+
+550
+00:22:38,637 --> 00:22:40,677
+History does not tell us exactly
+
+551
+00:22:40,677 --> 00:22:42,157
+what will happen next.
+
+552
+00:22:42,833 --> 00:22:44,573
+But it reminds us that even
+
+553
+00:22:44,573 --> 00:22:46,393
+the most convincing vision of the
+
+554
+00:22:46,393 --> 00:22:49,693
+future can become dangerous when financial
+
+555
+00:22:49,693 --> 00:22:52,833
+expectations move too far ahead of
+
+556
+00:22:52,833 --> 00:22:53,793
+economic reality.
+
+557
+00:22:54,610 --> 00:22:57,510
+The dot-com generation learned that lesson
+
+558
+00:22:57,510 --> 00:22:58,410
+the hard way.
+
+559
+00:22:59,036 --> 00:23:01,996
+Whether the artificial intelligence generation will
+
+560
+00:23:01,996 --> 00:23:04,336
+learn it differently remains one of
+
+561
+00:23:04,336 --> 00:23:07,136
+the most important financial questions of
+
+562
+00:23:07,136 --> 00:23:07,656
+our time.
+
+563
+00:23:08,322 --> 00:23:10,262
+This is The Epoch Ledger.
+
+564
+00:23:10,964 --> 00:23:12,324
+Understanding the past.
+
+565
+00:23:12,724 --> 00:23:13,644
+Decoding the present.
+

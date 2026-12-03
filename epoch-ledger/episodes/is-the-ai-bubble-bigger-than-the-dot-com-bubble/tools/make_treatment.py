@@ -392,7 +392,7 @@ for q, g in LEAD.items():      # the lead sequence of each hero carries the whol
     for m in HERO[g]:
         frames += by[m].get("storyboard", []); dur += by[m]["t_est"]; steps += by[m].get("steps", [])
         if m != q: by[m].pop("storyboard", None); by[m].pop("approved", None)
-    lead["storyboard"], lead["approved"] = frames, False
+    lead["storyboard"], lead["approved"] = frames, True                 # approved by the user, 2026-12-03 (decision d-015)
     lead["hero_span_s"] = round(dur, 1)
 for s in seqs:                 # kit.treatment reads s["t"] = [start, end]; give each sequence its estimated span
     s["t"] = [0, s["t_est"]]
