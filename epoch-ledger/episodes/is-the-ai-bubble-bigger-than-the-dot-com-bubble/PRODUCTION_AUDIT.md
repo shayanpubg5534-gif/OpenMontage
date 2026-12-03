@@ -107,7 +107,15 @@ are absent, so a red test means a real regression.
 
 ## 5. Cross-session recovery
 
-See the result at the end of this file: a separate container restored the private assets read-only.
+**PASSED (2026-12-03).** A separate read-only session (`session_01M6wjYs2CsMP3iNqVExMpj8`) did the following:
+1. Attached the private repository and confirmed `private = true`.
+2. Cloned it and verified all 412 production checksums and both Open Peeps checksums, with 0 failures.
+3. Ran `restore_assets.py`, which restored both originals and reported both present on `--check`.
+4. Checked the stored narration FLAC against the committed manifest: sha256 matches, and the decoded WAV matches
+   `wav_sha256` byte for byte; length 1394.75 s.
+
+It ran in a different container (boot_id `38cb10bd…`; this session's is `021211d1…`) and committed and pushed nothing.
+Chunk reuse after recovery was proven earlier in a fresh clone (all 15 chunks byte-identical, 5,011 frames reused).
 
 ## 6. Corrective action plan (for your approval)
 
