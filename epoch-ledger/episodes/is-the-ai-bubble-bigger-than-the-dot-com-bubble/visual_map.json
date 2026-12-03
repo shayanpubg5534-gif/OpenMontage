@@ -1190,7 +1190,7 @@
   },
   {
    "id": "k_s03a_specialized",
-   "idea": "the terminal fades behind a map of linked labs and universities: a network for specialists",
+   "idea": "a map of labs and universities: each link draws node to node, a packet runs along it",
    "anchor": {
     "word": "specialized",
     "n": 1
@@ -1238,7 +1238,7 @@
   },
   {
    "id": "k_s03c_entrepreneurs",
-   "idea": "a garage desk: www.yourstore.com is written on a whiteboard",
+   "idea": "a garage desk: www.yourstore.com is typed onto the board",
    "anchor": {
     "word": "entrepreneurs",
     "n": 1
@@ -1285,6 +1285,14 @@
    }
   },
   {
+   "id": "k_s03d_economies",
+   "idea": "packets travel between the four screens through the hub",
+   "anchor": {
+    "word": "economies",
+    "n": 1
+   }
+  },
+  {
    "id": "k_s03e_money",
    "idea": "coins stream from the investors into the towers; the towers rise",
    "anchor": {
@@ -1302,7 +1310,7 @@
   },
   {
    "id": "k_s04a_profits",
-   "idea": "the line price ÷ earnings, 'not meaningful (no earnings)', is highlighted",
+   "idea": "the loss is ringed in red",
    "anchor": {
     "word": "profits",
     "n": 1
@@ -1319,7 +1327,7 @@
   },
   {
    "id": "k_s04a_potential",
-   "idea": "handwritten in blue: value per customer × customers = $2.2 billion; the new yardstick",
+   "idea": "= $2.2 billion: the new yardstick",
    "anchor": {
     "word": "potential",
     "n": 1
@@ -1327,7 +1335,7 @@
   },
   {
    "id": "k_s04b_website",
-   "idea": "a dashboard tile: visitors per month climbs",
+   "idea": "visitors stream into the site; visitors per month climbs",
    "anchor": {
     "word": "website",
     "n": 1
@@ -1335,7 +1343,7 @@
   },
   {
    "id": "k_s04b_user",
-   "idea": "a second tile: registered users climbs",
+   "idea": "a crowd of users fills person by person; the count climbs",
    "anchor": {
     "word": "user",
     "n": 1
@@ -1343,47 +1351,71 @@
   },
   {
    "id": "k_s04b_market",
-   "idea": "a third tile: market share climbs",
+   "idea": "the market-share wedge grows 8% → 31%; the three green figures glow",
    "anchor": {
     "word": "market",
     "n": 2
    }
   },
   {
-   "id": "k_s04b_losing",
-   "idea": "a red tile: net income sinks to −$58M",
+   "id": "k_s04b_even",
+   "idea": "the net income card: cash drains out of the safe as net income sinks to −$58M",
    "anchor": {
-    "word": "losing",
+    "word": "even",
     "n": 1
    }
   },
   {
-   "id": "k_s04c_profitability",
-   "idea": "the PROFIT note is peeled off and moved to 2001",
+   "id": "k_s04c_believed",
+   "idea": "the pin comes out; a dotted path draws ahead and PROFIT travels along it to 2001",
    "anchor": {
-    "word": "profitability",
-    "n": 1
+    "word": "believed",
+    "n": 2
    }
   },
   {
    "id": "k_s04c_later",
-   "idea": "moved again, to 2002",
+   "idea": "the path extends; PROFIT moves on to 2002",
    "anchor": {
     "word": "later",
     "n": 2
    }
   },
   {
+   "id": "k_s04c_immediate",
+   "idea": "yellow EXPAND notes are slapped on, one after another",
+   "anchor": {
+    "word": "immediate",
+    "n": 1
+   }
+  },
+  {
    "id": "k_s04c_expansion",
-   "idea": "yellow EXPAND notes pop up across the board; PROFIT is pushed off the edge",
+   "idea": "PROFIT is pushed off the edge of the board",
    "anchor": {
     "word": "expansion",
     "n": 1
    }
   },
   {
+   "id": "k_s04d_launching",
+   "idea": "a fictional web store opens; OPEN; its products, the till and the customer appear",
+   "anchor": {
+    "word": "launching",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s04d_loses",
+   "idea": "coins leak out of the till",
+   "anchor": {
+    "word": "loses",
+    "n": 1
+   }
+  },
+  {
    "id": "k_s04d_order",
-   "idea": "a carton appears on the track",
+   "idea": "Order is pressed; a carton is packed",
    "anchor": {
     "word": "order",
     "n": 1
@@ -1391,17 +1423,17 @@
   },
   {
    "id": "k_s04d_20",
-   "idea": "the customer pays +$20",
+   "idea": "a $20 note travels from the customer to the till; the till and the ledger count +$20",
    "anchor": {
     "word": "20",
     "n": 1
    }
   },
   {
-   "id": "k_s04d_25",
-   "idea": "the carton travels past the goods (−$15), the warehouse (−$4) and delivery (−$6); the ledger counts to $25",
+   "id": "k_s04d_costs",
+   "idea": "the carton passes the goods, the warehouse and delivery; coins fly from the till to each as the ledger counts to $25",
    "anchor": {
-    "word": "25",
+    "word": "costs",
     "n": 1
    }
   },
@@ -1430,8 +1462,16 @@
    }
   },
   {
+   "id": "k_s04f_boom",
+   "idea": "a small start: 10,000 orders, −$50K, $50M",
+   "anchor": {
+    "word": "boom",
+    "n": 2
+   }
+  },
+  {
    "id": "k_s04f_expansion",
-   "idea": "10,000 orders, −$50K, $50M",
+   "idea": "orders grow to 100,000; the losses follow to −$500K",
    "anchor": {
     "word": "expansion",
     "n": 2
@@ -1439,7 +1479,7 @@
   },
   {
    "id": "k_s04f_investment",
-   "idea": "+ new money from investors",
+   "idea": "investors' coins travel into the company",
    "anchor": {
     "word": "investment",
     "n": 2
@@ -1447,7 +1487,7 @@
   },
   {
    "id": "k_s04f_valuation",
-   "idea": "100,000 orders, −$500K, $400M",
+   "idea": "the valuation rises to $200M",
    "anchor": {
     "word": "valuation",
     "n": 1
@@ -1455,39 +1495,55 @@
   },
   {
    "id": "k_s04f_more",
-   "idea": "more orders → bigger losses → a higher price",
+   "idea": "more orders: 1,000,000",
    "anchor": {
     "word": "more",
     "n": 2
    }
   },
   {
-   "id": "k_s04f_higher",
-   "idea": "1,000,000 orders, −$5M, $2.0B",
+   "id": "k_s04f_losses",
+   "idea": "bigger losses: −$5M",
    "anchor": {
-    "word": "higher",
+    "word": "losses",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s04f_price",
+   "idea": "a higher price: $2.0B",
+   "anchor": {
+    "word": "price",
     "n": 1
    }
   },
   {
    "id": "k_s04g_expectation",
-   "idea": "a dashed gold path: the expectation that costs fall with scale",
+   "idea": "the expectation: costs fall with scale",
    "anchor": {
     "word": "expectation",
     "n": 1
    }
   },
   {
-   "id": "k_s04g_follow",
-   "idea": "the zone below $20 lights: profit on each order",
+   "id": "k_s04g_once",
+   "idea": "as the company grows (orders counting along the size axis) the dashed expectation draws downward",
    "anchor": {
-    "word": "follow",
+    "word": "once",
     "n": 1
    }
   },
   {
+   "id": "k_s04g_profits",
+   "idea": "the zone below $20 fills: profit on each order",
+   "anchor": {
+    "word": "profits",
+    "n": 2
+   }
+  },
+  {
    "id": "k_s04g_reasonable",
-   "idea": "a green line follows the expectation down through $20",
+   "idea": "the green future is drawn through $20",
    "anchor": {
     "word": "reasonable",
     "n": 1
@@ -1495,15 +1551,23 @@
   },
   {
    "id": "k_s04g_speculation",
-   "idea": "a red line stays at $25: it never did",
+   "idea": "the red future crawls along at $25: it never did",
    "anchor": {
     "word": "speculation",
     "n": 1
    }
   },
   {
+   "id": "k_s04h_stock",
+   "idea": "company A · costs falling; company B · costs never falling",
+   "anchor": {
+    "word": "stock",
+    "n": 1
+   }
+  },
+  {
    "id": "k_s04h_distinguishing",
-   "idea": "their labels blur away as the lines converge",
+   "idea": "the two labels slide together and blur away",
    "anchor": {
     "word": "distinguishing",
     "n": 1
@@ -1542,32 +1606,32 @@
    }
   },
   {
-   "id": "k_s05b_technology",
-   "idea": "a tag: an index heavily weighted toward technology stocks",
+   "id": "k_s05b_nasdaq",
+   "idea": "the chart builds gridline by gridline; 2,192.69 on 31 Dec 1998 is set down",
    "anchor": {
-    "word": "technology",
-    "n": 2
+    "word": "nasdaq",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s05b_heavily",
+   "idea": "a tag writes on: an index heavily weighted toward technology stocks",
+   "anchor": {
+    "word": "heavily",
+    "n": 1
    }
   },
   {
    "id": "k_s05b_climbed",
-   "idea": "the real daily line draws through 1999 as a counter runs up",
+   "idea": "the real daily line is traced through 1999, its date riding the tip; the bracket and the percentage grow with it",
    "anchor": {
     "word": "climbed",
     "n": 1
    }
   },
   {
-   "id": "k_s05b_86",
-   "idea": "a gain bracket marks the climb: +85.6%",
-   "anchor": {
-    "word": "86",
-    "n": 1
-   }
-  },
-  {
    "id": "k_s05b_alone",
-   "idea": "4,069.31 on 31 Dec 1999",
+   "idea": "4,069.31 on 31 Dec 1999: +85.6%",
    "anchor": {
     "word": "alone",
     "n": 1
@@ -1631,34 +1695,42 @@
   },
   {
    "id": "k_s06a_confidence",
-   "idea": "the line reaches its peak: 5,048.62, 10 March 2000",
+   "idea": "a halo of confidence swells as the line climbs",
    "anchor": {
     "word": "confidence",
     "n": 1
    }
   },
   {
-   "id": "k_s06a_valuations",
-   "idea": "a note: 'Is it really worth 200 times sales?'",
+   "id": "k_s06a_disappear",
+   "idea": "the peak lands (5,048.62, 10 March 2000); the halo shrinks away",
    "anchor": {
-    "word": "valuations",
+    "word": "disappear",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s06a_worry",
+   "idea": "a doubt is written on it: 'Is it really worth 200 times sales?'",
+   "anchor": {
+    "word": "worry",
     "n": 1
    }
   },
   {
    "id": "k_s06a_profitability",
-   "idea": "a note: 'When will it ever make a profit?'",
+   "idea": "a second note: 'When will it ever make a profit?'",
    "anchor": {
     "word": "profitability",
     "n": 2
    }
   },
   {
-   "id": "k_s06a_falling",
-   "idea": "the line turns down in red from the peak",
+   "id": "k_s06a_stock",
+   "idea": "the fall is traced from the peak in red, its value riding down",
    "anchor": {
-    "word": "falling",
-    "n": 1
+    "word": "stock",
+    "n": 3
    }
   },
   {
@@ -1718,51 +1790,67 @@
    }
   },
   {
-   "id": "k_s06d_bottom",
-   "idea": "the low: 9 Oct 2002, 1,114.11",
+   "id": "k_s06d_2002",
+   "idea": "the low is marked: 9 Oct 2002",
    "anchor": {
-    "word": "bottom",
+    "word": "2002",
     "n": 1
    }
   },
   {
-   "id": "k_s06d_78",
-   "idea": "−77.9%",
+   "id": "k_s06d_nasdaq",
+   "idea": "an arrow grows down from the peak level, its percentage counting to −77.9%",
    "anchor": {
-    "word": "78",
-    "n": 1
+    "word": "nasdaq",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s06d_value",
+   "idea": "the index level counts down: 5,048.62 → 1,114.11",
+   "anchor": {
+    "word": "value",
+    "n": 2
    }
   },
   {
    "id": "k_s06e_10000",
-   "idea": "100 $100 notes deal onto the table",
+   "idea": "100 $100 notes are dealt in as the sum counts to $10,000",
    "anchor": {
     "word": "10000",
     "n": 1
    }
   },
   {
-   "id": "k_s06e_tracked",
-   "idea": "the index's real path from the peak to the low draws beside them",
+   "id": "k_s06e_peak",
+   "idea": "the index peak is marked: 5,048.62",
    "anchor": {
-    "word": "tracked",
+    "word": "peak",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s06e_portfolio",
+   "idea": "a portfolio outline draws around the notes",
+   "anchor": {
+    "word": "portfolio",
     "n": 1
    }
   },
   {
    "id": "k_s06e_ignoring",
-   "idea": "Illustration: index level only, no dividends or fees",
+   "idea": "+ dividends, − fees: named",
    "anchor": {
     "word": "ignoring",
     "n": 1
    }
   },
   {
-   "id": "k_s06e_fallen",
-   "idea": "a marker runs down the path; notes fade as the value drops",
+   "id": "k_s06e_investment",
+   "idea": "the index path is traced from the peak; the value counts down and the notes fade with it",
    "anchor": {
-    "word": "fallen",
-    "n": 1
+    "word": "investment",
+    "n": 3
    }
   },
   {
@@ -1775,7 +1863,7 @@
   },
   {
    "id": "k_s07a_crash",
-   "idea": "the index line falls through 2000–01",
+   "idea": "the trace reaches the crash of 2000–01",
    "anchor": {
     "word": "crash",
     "n": 1
@@ -1783,7 +1871,7 @@
   },
   {
    "id": "k_s07a_growing",
-   "idea": "the ten figures brighten",
+   "idea": "a green arrow grows upward: still growing",
    "anchor": {
     "word": "growing",
     "n": 1
@@ -1791,7 +1879,7 @@
   },
   {
    "id": "k_s07a_four",
-   "idea": "4.3 of 10 figures fill green: 43%, 2000",
+   "idea": "the figures fill one by one to 4.3 of 10, counting to 43%",
    "anchor": {
     "word": "four",
     "n": 1
@@ -1799,7 +1887,7 @@
   },
   {
    "id": "k_s07a_2002",
-   "idea": "the year turns to 2002; the index keeps falling",
+   "idea": "the year counts to 2002; the index is traced down as the figures keep filling",
    "anchor": {
     "word": "2002",
     "n": 2
@@ -1815,7 +1903,7 @@
   },
   {
    "id": "k_s07a_six",
-   "idea": "5.9 of 10 figures fill: 59%, 2002",
+   "idea": "5.9 of 10 figures filled: 59%",
    "anchor": {
     "word": "six",
     "n": 1
@@ -1830,18 +1918,18 @@
    }
   },
   {
-   "id": "k_s07b_successful",
-   "idea": "×2.6 in four years",
+   "id": "k_s07b_built",
+   "idea": "an arrow climbs from 2000 to 2004, counting ×1.0 → ×2.6",
    "anchor": {
-    "word": "successful",
+    "word": "built",
     "n": 1
    }
   },
   {
-   "id": "k_s07b_speculation",
-   "idea": "the years the Nasdaq fell 78% are shaded: sales grew straight through them",
+   "id": "k_s07b_once",
+   "idea": "the years the Nasdaq fell 78% sweep in, the real index falling inside: sales grew straight through them",
    "anchor": {
-    "word": "speculation",
+    "word": "once",
     "n": 2
    }
   },
@@ -1855,7 +1943,7 @@
   },
   {
    "id": "k_s07c_unrealistic",
-   "idea": "THE EXPECTATIONS: the Nasdaq's rise and fall draws",
+   "idea": "THE EXPECTATIONS: the Nasdaq's rise and fall is traced",
    "anchor": {
     "word": "unrealistic",
     "n": 1
@@ -1863,7 +1951,7 @@
   },
   {
    "id": "k_s07c_expectations",
-   "idea": "a gold bubble outline swells around the peak",
+   "idea": "a gold bubble swells around the peak",
    "anchor": {
     "word": "expectations",
     "n": 1
@@ -1871,7 +1959,7 @@
   },
   {
    "id": "k_s07c_were",
-   "idea": "the bubble bursts; the index line dims",
+   "idea": "the bubble bursts; the names fall away; the index line dims",
    "anchor": {
     "word": "were",
     "n": 5
@@ -1887,7 +1975,7 @@
   },
   {
    "id": "k_s07c_artificial",
-   "idea": "AI today: the technology and the expectations must be judged separately",
+   "idea": "AI today: how real is the technology? how realistic are the expectations?",
    "anchor": {
     "word": "artificial",
     "n": 2
@@ -3804,7 +3892,7 @@
    },
    "offset": -0.13,
    "shot": "s03a",
-   "what": "a beige computer in a cold lab: a green terminal types research-network commands (RECREATION)",
+   "what": "a beige computer in a cold lab: research-network commands type out line by line (RECREATION)",
    "medium": "cut",
    "region": [
     0,
@@ -3821,7 +3909,7 @@
    },
    "offset": -0.15,
    "shot": "s03a",
-   "what": "the terminal fades behind a map of linked labs and universities: a network for specialists",
+   "what": "a map of labs and universities: each link draws node to node, a packet runs along it",
    "medium": "diagram",
    "region": [
     0,
@@ -3851,6 +3939,23 @@
    ],
    "depicts": [
     "k_s03a_ordinary"
+   ]
+  },
+  {
+   "id": "s03a.4",
+   "anchor": {
+    "word": "could",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s03a",
+   "what": "a pointer moves to a link and clicks it",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
    ]
   },
   {
@@ -3990,9 +4095,9 @@
     "word": "entrepreneurs",
     "n": 1
    },
-   "offset": -0.25,
+   "offset": 0.1,
    "shot": "s03c",
-   "what": "a garage desk: www.yourstore.com is written on a whiteboard",
+   "what": "a garage desk: www.yourstore.com is typed onto the board",
    "medium": "prop",
    "region": [
     0,
@@ -4006,6 +4111,23 @@
   },
   {
    "id": "s03c.5",
+   "anchor": {
+    "word": "recognised",
+    "n": 1
+   },
+   "offset": 0.05,
+   "shot": "s03c",
+   "what": "a red marker underlines it",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s03c.6",
    "anchor": {
     "word": "enormous",
     "n": 2
@@ -4124,18 +4246,38 @@
   {
    "id": "s03d.6",
    "anchor": {
-    "word": "economies",
-    "n": 1
+    "word": "change",
+    "n": 3
    },
-   "offset": -0.2,
+   "offset": -0.25,
    "shot": "s03d",
-   "what": "the four windows settle together",
-   "medium": "graphic",
+   "what": "the windows draw apart around a hub; links draw to each",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ]
+  },
+  {
+   "id": "s03d.7",
+   "anchor": {
+    "word": "economies",
+    "n": 1
+   },
+   "offset": 0.1,
+   "shot": "s03d",
+   "what": "packets travel between the four screens through the hub",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s03d_economies"
    ]
   },
   {
@@ -4235,9 +4377,9 @@
     "word": "unusual",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.1,
    "shot": "s04a",
-   "what": "its figures: a $58 million loss",
+   "what": "its figures print line by line: a $58 million loss",
    "medium": "prop",
    "region": [
     0,
@@ -4250,12 +4392,29 @@
   {
    "id": "s04a.3",
    "anchor": {
+    "word": "instead",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s04a",
+   "what": "the old yardstick prints, price ÷ earnings: not meaningful; a highlighter sweeps across it",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s04a.4",
+   "anchor": {
     "word": "profits",
     "n": 1
    },
-   "offset": -0.2,
+   "offset": -0.15,
    "shot": "s04a",
-   "what": "the line price ÷ earnings, 'not meaningful (no earnings)', is highlighted",
+   "what": "the loss is ringed in red",
    "medium": "prop",
    "region": [
     0,
@@ -4268,12 +4427,12 @@
    ]
   },
   {
-   "id": "s04a.4",
+   "id": "s04a.5",
    "anchor": {
     "word": "investors",
     "n": 5
    },
-   "offset": 0.0,
+   "offset": -0.1,
    "shot": "s04a",
    "what": "a red pen strikes the earnings method out",
    "medium": "prop",
@@ -4289,14 +4448,31 @@
    "shows_action": true
   },
   {
-   "id": "s04a.5",
+   "id": "s04a.6",
+   "anchor": {
+    "word": "increasingly",
+    "n": 1
+   },
+   "offset": 0,
+   "shot": "s04a",
+   "what": "handwritten in blue, line by line: value per customer $1,800 × 1.2 million customers",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s04a.7",
    "anchor": {
     "word": "potential",
     "n": 1
    },
-   "offset": -0.35,
+   "offset": -0.25,
    "shot": "s04a",
-   "what": "handwritten in blue: value per customer × customers = $2.2 billion; the new yardstick",
+   "what": "= $2.2 billion: the new yardstick",
    "medium": "prop",
    "region": [
     0,
@@ -4331,9 +4507,9 @@
     "word": "website",
     "n": 1
    },
-   "offset": -0.2,
+   "offset": -0.1,
    "shot": "s04b",
-   "what": "a dashboard tile: visitors per month climbs",
+   "what": "visitors stream into the site; visitors per month climbs",
    "medium": "graphic",
    "region": [
     0,
@@ -4353,7 +4529,7 @@
    },
    "offset": -0.3,
    "shot": "s04b",
-   "what": "a second tile: registered users climbs",
+   "what": "a crowd of users fills person by person; the count climbs",
    "medium": "graphic",
    "region": [
     0,
@@ -4373,8 +4549,8 @@
    },
    "offset": -0.3,
    "shot": "s04b",
-   "what": "a third tile: market share climbs",
-   "medium": "graphic",
+   "what": "the market-share wedge grows 8% → 31%; the three green figures glow",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -4388,12 +4564,12 @@
   {
    "id": "s04b.5",
    "anchor": {
-    "word": "losing",
+    "word": "even",
     "n": 1
    },
-   "offset": -0.35,
+   "offset": -0.2,
    "shot": "s04b",
-   "what": "a red tile: net income sinks to −$58M",
+   "what": "the net income card: cash drains out of the safe as net income sinks to −$58M",
    "medium": "graphic",
    "region": [
     0,
@@ -4402,7 +4578,7 @@
     1
    ],
    "depicts": [
-    "k_s04b_losing"
+    "k_s04b_even"
    ]
   },
   {
@@ -4413,7 +4589,7 @@
    },
    "offset": -0.23,
    "shot": "s04c",
-   "what": "a plan board with years 1999 → 2003 and a green PROFIT note in 2000",
+   "what": "a plan board, 1999 → 2003; a green PROFIT note is pinned on 2000",
    "medium": "cut",
    "region": [
     0,
@@ -4425,12 +4601,12 @@
   {
    "id": "s04c.2",
    "anchor": {
-    "word": "profitability",
-    "n": 1
+    "word": "believed",
+    "n": 2
    },
-   "offset": -0.2,
+   "offset": 0.1,
    "shot": "s04c",
-   "what": "the PROFIT note is peeled off and moved to 2001",
+   "what": "the pin comes out; a dotted path draws ahead and PROFIT travels along it to 2001",
    "medium": "prop",
    "region": [
     0,
@@ -4439,7 +4615,7 @@
     1
    ],
    "depicts": [
-    "k_s04c_profitability"
+    "k_s04c_believed"
    ]
   },
   {
@@ -4448,9 +4624,9 @@
     "word": "later",
     "n": 2
    },
-   "offset": -0.15,
+   "offset": -0.1,
    "shot": "s04c",
-   "what": "moved again, to 2002",
+   "what": "the path extends; PROFIT moves on to 2002",
    "medium": "prop",
    "region": [
     0,
@@ -4465,12 +4641,32 @@
   {
    "id": "s04c.4",
    "anchor": {
+    "word": "immediate",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s04c",
+   "what": "yellow EXPAND notes are slapped on, one after another",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04c_immediate"
+   ]
+  },
+  {
+   "id": "s04c.5",
+   "anchor": {
     "word": "expansion",
     "n": 1
    },
-   "offset": -0.35,
+   "offset": 0.25,
    "shot": "s04c",
-   "what": "yellow EXPAND notes pop up across the board; PROFIT is pushed off the edge",
+   "what": "PROFIT is pushed off the edge of the board",
    "medium": "prop",
    "region": [
     0,
@@ -4490,7 +4686,7 @@
    },
    "offset": -0.23,
    "shot": "s04d",
-   "what": "an empty track and a ledger: EACH ORDER",
+   "what": "an empty belt, a till and a customer",
    "medium": "cut",
    "region": [
     0,
@@ -4502,12 +4698,52 @@
   {
    "id": "s04d.2",
    "anchor": {
+    "word": "launching",
+    "n": 1
+   },
+   "offset": -0.15,
+   "shot": "s04d",
+   "what": "a fictional web store opens; OPEN; its products, the till and the customer appear",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04d_launching"
+   ]
+  },
+  {
+   "id": "s04d.3",
+   "anchor": {
+    "word": "loses",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s04d",
+   "what": "coins leak out of the till",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04d_loses"
+   ]
+  },
+  {
+   "id": "s04d.4",
+   "anchor": {
     "word": "order",
     "n": 1
    },
-   "offset": -0.3,
+   "offset": -0.2,
    "shot": "s04d",
-   "what": "a carton appears on the track",
+   "what": "Order is pressed; a carton is packed",
    "medium": "prop",
    "region": [
     0,
@@ -4520,15 +4756,15 @@
    ]
   },
   {
-   "id": "s04d.3",
+   "id": "s04d.5",
    "anchor": {
     "word": "20",
     "n": 1
    },
-   "offset": -0.1,
+   "offset": -0.25,
    "shot": "s04d",
-   "what": "the customer pays +$20",
-   "medium": "graphic",
+   "what": "a $20 note travels from the customer to the till; the till and the ledger count +$20",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -4540,15 +4776,15 @@
    ]
   },
   {
-   "id": "s04d.4",
+   "id": "s04d.6",
    "anchor": {
-    "word": "25",
+    "word": "costs",
     "n": 1
    },
-   "offset": -0.35,
+   "offset": -0.2,
    "shot": "s04d",
-   "what": "the carton travels past the goods (−$15), the warehouse (−$4) and delivery (−$6); the ledger counts to $25",
-   "medium": "prop",
+   "what": "the carton passes the goods, the warehouse and delivery; coins fly from the till to each as the ledger counts to $25",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -4556,16 +4792,16 @@
     1
    ],
    "depicts": [
-    "k_s04d_25"
+    "k_s04d_costs"
    ]
   },
   {
-   "id": "s04d.5",
+   "id": "s04d.7",
    "anchor": {
     "word": "deliver",
     "n": 1
    },
-   "offset": 0.0,
+   "offset": -0.1,
    "shot": "s04d",
    "what": "per order: −$5, in red; the carton leaves",
    "medium": "graphic",
@@ -4656,12 +4892,32 @@
   {
    "id": "s04f.2",
    "anchor": {
+    "word": "boom",
+    "n": 2
+   },
+   "offset": -0.25,
+   "shot": "s04f",
+   "what": "a small start: 10,000 orders, −$50K, $50M",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04f_boom"
+   ]
+  },
+  {
+   "id": "s04f.3",
+   "anchor": {
     "word": "expansion",
     "n": 2
    },
-   "offset": -0.3,
+   "offset": -0.1,
    "shot": "s04f",
-   "what": "10,000 orders, −$50K, $50M",
+   "what": "orders grow to 100,000; the losses follow to −$500K",
    "medium": "diagram",
    "region": [
     0,
@@ -4674,15 +4930,15 @@
    ]
   },
   {
-   "id": "s04f.3",
+   "id": "s04f.4",
    "anchor": {
     "word": "investment",
     "n": 2
    },
-   "offset": -0.2,
+   "offset": -0.25,
    "shot": "s04f",
-   "what": "+ new money from investors",
-   "medium": "graphic",
+   "what": "investors' coins travel into the company",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -4694,14 +4950,14 @@
    ]
   },
   {
-   "id": "s04f.4",
+   "id": "s04f.5",
    "anchor": {
     "word": "valuation",
     "n": 1
    },
-   "offset": -0.3,
+   "offset": -0.2,
    "shot": "s04f",
-   "what": "100,000 orders, −$500K, $400M",
+   "what": "the valuation rises to $200M",
    "medium": "diagram",
    "region": [
     0,
@@ -4714,15 +4970,32 @@
    ]
   },
   {
-   "id": "s04f.5",
+   "id": "s04f.6",
+   "anchor": {
+    "word": "higher",
+    "n": 1
+   },
+   "offset": -0.3,
+   "shot": "s04f",
+   "what": "and higher: $400M",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s04f.7",
    "anchor": {
     "word": "more",
     "n": 2
    },
    "offset": -0.1,
    "shot": "s04f",
-   "what": "more orders → bigger losses → a higher price",
-   "medium": "graphic",
+   "what": "more orders: 1,000,000",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -4734,14 +5007,14 @@
    ]
   },
   {
-   "id": "s04f.6",
+   "id": "s04f.8",
    "anchor": {
-    "word": "higher",
+    "word": "losses",
     "n": 1
    },
-   "offset": -0.35,
+   "offset": -0.3,
    "shot": "s04f",
-   "what": "1,000,000 orders, −$5M, $2.0B",
+   "what": "bigger losses: −$5M",
    "medium": "diagram",
    "region": [
     0,
@@ -4750,7 +5023,27 @@
     1
    ],
    "depicts": [
-    "k_s04f_higher"
+    "k_s04f_losses"
+   ]
+  },
+  {
+   "id": "s04f.9",
+   "anchor": {
+    "word": "price",
+    "n": 1
+   },
+   "offset": -0.35,
+   "shot": "s04f",
+   "what": "a higher price: $2.0B",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04f_price"
    ]
   },
   {
@@ -4761,7 +5054,7 @@
    },
    "offset": -0.23,
    "shot": "s04g",
-   "what": "a chart: cost per order at $25 against a $20 price",
+   "what": "cost per order traced at $25, above a $20 price",
    "medium": "cut",
    "region": [
     0,
@@ -4776,10 +5069,10 @@
     "word": "expectation",
     "n": 1
    },
-   "offset": 0.25,
+   "offset": 0.1,
    "shot": "s04g",
-   "what": "a dashed gold path: the expectation that costs fall with scale",
-   "medium": "diagram",
+   "what": "the expectation: costs fall with scale",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -4793,12 +5086,12 @@
   {
    "id": "s04g.3",
    "anchor": {
-    "word": "follow",
+    "word": "once",
     "n": 1
    },
-   "offset": -0.3,
+   "offset": -0.1,
    "shot": "s04g",
-   "what": "the zone below $20 lights: profit on each order",
+   "what": "as the company grows (orders counting along the size axis) the dashed expectation draws downward",
    "medium": "diagram",
    "region": [
     0,
@@ -4807,18 +5100,55 @@
     1
    ],
    "depicts": [
-    "k_s04g_follow"
+    "k_s04g_once"
    ]
   },
   {
    "id": "s04g.4",
+   "anchor": {
+    "word": "profits",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s04g",
+   "what": "the zone below $20 fills: profit on each order",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04g_profits"
+   ]
+  },
+  {
+   "id": "s04g.5",
+   "anchor": {
+    "word": "sometimes",
+    "n": 1
+   },
+   "offset": 0,
+   "shot": "s04g",
+   "what": "the fork is marked",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s04g.6",
    "anchor": {
     "word": "reasonable",
     "n": 1
    },
    "offset": -0.25,
    "shot": "s04g",
-   "what": "a green line follows the expectation down through $20",
+   "what": "the green future is drawn through $20",
    "medium": "diagram",
    "region": [
     0,
@@ -4831,14 +5161,14 @@
    ]
   },
   {
-   "id": "s04g.5",
+   "id": "s04g.7",
    "anchor": {
     "word": "speculation",
     "n": 1
    },
-   "offset": -0.35,
+   "offset": 0,
    "shot": "s04g",
-   "what": "a red line stays at $25: it never did",
+   "what": "the red future crawls along at $25: it never did",
    "medium": "diagram",
    "region": [
     0,
@@ -4858,7 +5188,7 @@
    },
    "offset": -0.23,
    "shot": "s04h",
-   "what": "two share prices draw: the company whose costs fell, the one whose costs never did",
+   "what": "two share prices are traced, each marker carrying its price",
    "medium": "cut",
    "region": [
     0,
@@ -4870,12 +5200,32 @@
   {
    "id": "s04h.2",
    "anchor": {
+    "word": "stock",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s04h",
+   "what": "company A · costs falling; company B · costs never falling",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s04h_stock"
+   ]
+  },
+  {
+   "id": "s04h.3",
+   "anchor": {
     "word": "distinguishing",
     "n": 1
    },
    "offset": -0.1,
    "shot": "s04h",
-   "what": "their labels blur away as the lines converge",
+   "what": "the two labels slide together and blur away",
    "medium": "diagram",
    "region": [
     0,
@@ -4888,7 +5238,7 @@
    ]
   },
   {
-   "id": "s04h.3",
+   "id": "s04h.4",
    "anchor": {
     "word": "difficult",
     "n": 1
@@ -4992,7 +5342,7 @@
    },
    "offset": -0.23,
    "shot": "s05b",
-   "what": "a chart: 2,192.69 on 31 Dec 1998",
+   "what": "Daily closing values, Nasdaq",
    "medium": "cut",
    "region": [
     0,
@@ -5004,12 +5354,32 @@
   {
    "id": "s05b.2",
    "anchor": {
-    "word": "technology",
-    "n": 2
+    "word": "nasdaq",
+    "n": 1
    },
    "offset": -0.2,
    "shot": "s05b",
-   "what": "a tag: an index heavily weighted toward technology stocks",
+   "what": "the chart builds gridline by gridline; 2,192.69 on 31 Dec 1998 is set down",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s05b_nasdaq"
+   ]
+  },
+  {
+   "id": "s05b.3",
+   "anchor": {
+    "word": "heavily",
+    "n": 1
+   },
+   "offset": -0.05,
+   "shot": "s05b",
+   "what": "a tag writes on: an index heavily weighted toward technology stocks",
    "medium": "graphic",
    "region": [
     0,
@@ -5018,18 +5388,18 @@
     1
    ],
    "depicts": [
-    "k_s05b_technology"
+    "k_s05b_heavily"
    ]
   },
   {
-   "id": "s05b.3",
+   "id": "s05b.4",
    "anchor": {
     "word": "climbed",
     "n": 1
    },
-   "offset": -0.3,
+   "offset": -0.2,
    "shot": "s05b",
-   "what": "the real daily line draws through 1999 as a counter runs up",
+   "what": "the real daily line is traced through 1999, its date riding the tip; the bracket and the percentage grow with it",
    "medium": "diagram",
    "region": [
     0,
@@ -5042,34 +5412,14 @@
    ]
   },
   {
-   "id": "s05b.4",
-   "anchor": {
-    "word": "86",
-    "n": 1
-   },
-   "offset": -0.1,
-   "shot": "s05b",
-   "what": "a gain bracket marks the climb: +85.6%",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_s05b_86"
-   ]
-  },
-  {
    "id": "s05b.5",
    "anchor": {
     "word": "alone",
     "n": 1
    },
-   "offset": -0.1,
+   "offset": 0.05,
    "shot": "s05b",
-   "what": "4,069.31 on 31 Dec 1999",
+   "what": "4,069.31 on 31 Dec 1999: +85.6%",
    "medium": "diagram",
    "region": [
     0,
@@ -5246,7 +5596,7 @@
    },
    "offset": -0.23,
    "shot": "s06a",
-   "what": "the Nasdaq daily line climbs from November 1999",
+   "what": "the Nasdaq daily line is traced from November 1999, its value riding the tip",
    "medium": "cut",
    "region": [
     0,
@@ -5261,9 +5611,9 @@
     "word": "confidence",
     "n": 1
    },
-   "offset": 0.25,
+   "offset": 0,
    "shot": "s06a",
-   "what": "the line reaches its peak: 5,048.62, 10 March 2000",
+   "what": "a halo of confidence swells as the line climbs",
    "medium": "diagram",
    "region": [
     0,
@@ -5278,12 +5628,49 @@
   {
    "id": "s06a.3",
    "anchor": {
-    "word": "valuations",
+    "word": "disappear",
     "n": 1
    },
    "offset": -0.3,
    "shot": "s06a",
-   "what": "a note: 'Is it really worth 200 times sales?'",
+   "what": "the peak lands (5,048.62, 10 March 2000); the halo shrinks away",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06a_disappear"
+   ]
+  },
+  {
+   "id": "s06a.4",
+   "anchor": {
+    "word": "investors",
+    "n": 8
+   },
+   "offset": -0.2,
+   "shot": "s06a",
+   "what": "a note arrives",
+   "medium": "prop",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s06a.5",
+   "anchor": {
+    "word": "worry",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s06a",
+   "what": "a doubt is written on it: 'Is it really worth 200 times sales?'",
    "medium": "prop",
    "region": [
     0,
@@ -5292,18 +5679,18 @@
     1
    ],
    "depicts": [
-    "k_s06a_valuations"
+    "k_s06a_worry"
    ]
   },
   {
-   "id": "s06a.4",
+   "id": "s06a.6",
    "anchor": {
     "word": "profitability",
     "n": 2
    },
-   "offset": -0.3,
+   "offset": -0.2,
    "shot": "s06a",
-   "what": "a note: 'When will it ever make a profit?'",
+   "what": "a second note: 'When will it ever make a profit?'",
    "medium": "prop",
    "region": [
     0,
@@ -5316,14 +5703,14 @@
    ]
   },
   {
-   "id": "s06a.5",
+   "id": "s06a.7",
    "anchor": {
-    "word": "falling",
-    "n": 1
+    "word": "stock",
+    "n": 3
    },
-   "offset": -0.35,
+   "offset": -0.2,
    "shot": "s06a",
-   "what": "the line turns down in red from the peak",
+   "what": "the fall is traced from the peak in red, its value riding down",
    "medium": "diagram",
    "region": [
     0,
@@ -5332,7 +5719,7 @@
     1
    ],
    "depicts": [
-    "k_s06a_falling"
+    "k_s06a_stock"
    ]
   },
   {
@@ -5529,12 +5916,12 @@
   {
    "id": "s06d.3",
    "anchor": {
-    "word": "bottom",
+    "word": "2002",
     "n": 1
    },
-   "offset": 0.2,
+   "offset": 0.25,
    "shot": "s06d",
-   "what": "the low: 9 Oct 2002, 1,114.11",
+   "what": "the low is marked: 9 Oct 2002",
    "medium": "diagram",
    "region": [
     0,
@@ -5543,18 +5930,18 @@
     1
    ],
    "depicts": [
-    "k_s06d_bottom"
+    "k_s06d_2002"
    ]
   },
   {
    "id": "s06d.4",
    "anchor": {
-    "word": "78",
-    "n": 1
+    "word": "nasdaq",
+    "n": 2
    },
    "offset": -0.1,
    "shot": "s06d",
-   "what": "−77.9%",
+   "what": "an arrow grows down from the peak level, its percentage counting to −77.9%",
    "medium": "diagram",
    "region": [
     0,
@@ -5563,7 +5950,27 @@
     1
    ],
    "depicts": [
-    "k_s06d_78"
+    "k_s06d_nasdaq"
+   ]
+  },
+  {
+   "id": "s06d.5",
+   "anchor": {
+    "word": "value",
+    "n": 2
+   },
+   "offset": -0.35,
+   "shot": "s06d",
+   "what": "the index level counts down: 5,048.62 → 1,114.11",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06d_value"
    ]
   },
   {
@@ -5591,7 +5998,7 @@
    },
    "offset": -0.3,
    "shot": "s06e",
-   "what": "100 $100 notes deal onto the table",
+   "what": "100 $100 notes are dealt in as the sum counts to $10,000",
    "medium": "prop",
    "region": [
     0,
@@ -5606,12 +6013,12 @@
   {
    "id": "s06e.3",
    "anchor": {
-    "word": "tracked",
-    "n": 1
+    "word": "peak",
+    "n": 2
    },
    "offset": -0.2,
    "shot": "s06e",
-   "what": "the index's real path from the peak to the low draws beside them",
+   "what": "the index peak is marked: 5,048.62",
    "medium": "diagram",
    "region": [
     0,
@@ -5620,18 +6027,55 @@
     1
    ],
    "depicts": [
-    "k_s06e_tracked"
+    "k_s06e_peak"
    ]
   },
   {
    "id": "s06e.4",
+   "anchor": {
+    "word": "portfolio",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s06e",
+   "what": "a portfolio outline draws around the notes",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s06e_portfolio"
+   ]
+  },
+  {
+   "id": "s06e.5",
+   "anchor": {
+    "word": "tracked",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s06e",
+   "what": "it is linked to the index",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s06e.6",
    "anchor": {
     "word": "ignoring",
     "n": 1
    },
    "offset": -0.1,
    "shot": "s06e",
-   "what": "Illustration: index level only, no dividends or fees",
+   "what": "+ dividends, − fees: named",
    "medium": "graphic",
    "region": [
     0,
@@ -5644,14 +6088,48 @@
    ]
   },
   {
-   "id": "s06e.5",
+   "id": "s06e.7",
    "anchor": {
-    "word": "fallen",
+    "word": "dividends",
     "n": 1
    },
-   "offset": -0.35,
+   "offset": -0.05,
    "shot": "s06e",
-   "what": "a marker runs down the path; notes fade as the value drops",
+   "what": "dividends struck out",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s06e.8",
+   "anchor": {
+    "word": "fees",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s06e",
+   "what": "fees struck out",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s06e.9",
+   "anchor": {
+    "word": "investment",
+    "n": 3
+   },
+   "offset": -0.1,
+   "shot": "s06e",
+   "what": "the index path is traced from the peak; the value counts down and the notes fade with it",
    "medium": "diagram",
    "region": [
     0,
@@ -5660,11 +6138,11 @@
     1
    ],
    "depicts": [
-    "k_s06e_fallen"
+    "k_s06e_investment"
    ]
   },
   {
-   "id": "s06e.6",
+   "id": "s06e.10",
    "anchor": {
     "word": "2200",
     "n": 1
@@ -5691,7 +6169,7 @@
    },
    "offset": -0.23,
    "shot": "s07a",
-   "what": "AFTER THE CRASH: ten outline figures beside a Nasdaq chart",
+   "what": "AFTER THE CRASH: the Nasdaq traced from January 2000, its value riding the tip",
    "medium": "cut",
    "region": [
     0,
@@ -5706,9 +6184,9 @@
     "word": "crash",
     "n": 1
    },
-   "offset": -0.35,
+   "offset": -0.1,
    "shot": "s07a",
-   "what": "the index line falls through 2000–01",
+   "what": "the trace reaches the crash of 2000–01",
    "medium": "diagram",
    "region": [
     0,
@@ -5723,12 +6201,29 @@
   {
    "id": "s07a.3",
    "anchor": {
+    "word": "internet",
+    "n": 7
+   },
+   "offset": -0.2,
+   "shot": "s07a",
+   "what": "ten figures brighten",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07a.4",
+   "anchor": {
     "word": "growing",
     "n": 1
    },
    "offset": -0.35,
    "shot": "s07a",
-   "what": "the ten figures brighten",
+   "what": "a green arrow grows upward: still growing",
    "medium": "diagram",
    "region": [
     0,
@@ -5741,14 +6236,31 @@
    ]
   },
   {
-   "id": "s07a.4",
+   "id": "s07a.5",
+   "anchor": {
+    "word": "2000",
+    "n": 3
+   },
+   "offset": -0.1,
+   "shot": "s07a",
+   "what": "the year 2000 lights",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07a.6",
    "anchor": {
     "word": "four",
     "n": 1
    },
-   "offset": -0.3,
+   "offset": -0.35,
    "shot": "s07a",
-   "what": "4.3 of 10 figures fill green: 43%, 2000",
+   "what": "the figures fill one by one to 4.3 of 10, counting to 43%",
    "medium": "diagram",
    "region": [
     0,
@@ -5761,14 +6273,31 @@
    ]
   },
   {
-   "id": "s07a.5",
+   "id": "s07a.7",
+   "anchor": {
+    "word": "used",
+    "n": 1
+   },
+   "offset": 0,
+   "shot": "s07a",
+   "what": "the filled figures light up",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07a.8",
    "anchor": {
     "word": "2002",
     "n": 2
    },
-   "offset": 0.0,
+   "offset": -0.2,
    "shot": "s07a",
-   "what": "the year turns to 2002; the index keeps falling",
+   "what": "the year counts to 2002; the index is traced down as the figures keep filling",
    "medium": "diagram",
    "region": [
     0,
@@ -5781,12 +6310,12 @@
    ]
   },
   {
-   "id": "s07a.6",
+   "id": "s07a.9",
    "anchor": {
     "word": "lowest",
     "n": 1
    },
-   "offset": 0.1,
+   "offset": 0.15,
    "shot": "s07a",
    "what": "its lowest close: 1,114.11, 9 Oct 2002",
    "medium": "diagram",
@@ -5801,14 +6330,14 @@
    ]
   },
   {
-   "id": "s07a.7",
+   "id": "s07a.10",
    "anchor": {
     "word": "six",
     "n": 1
    },
-   "offset": -0.3,
+   "offset": 0.1,
    "shot": "s07a",
-   "what": "5.9 of 10 figures fill: 59%, 2002",
+   "what": "5.9 of 10 figures filled: 59%",
    "medium": "diagram",
    "region": [
     0,
@@ -5828,7 +6357,7 @@
    },
    "offset": -0.23,
    "shot": "s07b",
-   "what": "bars rise year by year: US retail e-commerce sales",
+   "what": "bars grow year by year, their values counting: US retail e-commerce sales",
    "medium": "cut",
    "region": [
     0,
@@ -5839,23 +6368,6 @@
   },
   {
    "id": "s07b.2",
-   "anchor": {
-    "word": "kept",
-    "n": 1
-   },
-   "offset": 0.1,
-   "shot": "s07b",
-   "what": "2002, 2003…",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "s07b.3",
    "anchor": {
     "word": "growing",
     "n": 2
@@ -5875,34 +6387,14 @@
    ]
   },
   {
-   "id": "s07b.4",
+   "id": "s07b.3",
    "anchor": {
-    "word": "successful",
+    "word": "built",
     "n": 1
    },
-   "offset": -0.2,
+   "offset": -0.1,
    "shot": "s07b",
-   "what": "×2.6 in four years",
-   "medium": "graphic",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_s07b_successful"
-   ]
-  },
-  {
-   "id": "s07b.5",
-   "anchor": {
-    "word": "speculation",
-    "n": 2
-   },
-   "offset": -0.35,
-   "shot": "s07b",
-   "what": "the years the Nasdaq fell 78% are shaded: sales grew straight through them",
+   "what": "an arrow climbs from 2000 to 2004, counting ×1.0 → ×2.6",
    "medium": "diagram",
    "region": [
     0,
@@ -5911,7 +6403,44 @@
     1
    ],
    "depicts": [
-    "k_s07b_speculation"
+    "k_s07b_built"
+   ]
+  },
+  {
+   "id": "s07b.4",
+   "anchor": {
+    "word": "technologies",
+    "n": 1
+   },
+   "offset": 0.1,
+   "shot": "s07b",
+   "what": "in four years",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07b.5",
+   "anchor": {
+    "word": "once",
+    "n": 2
+   },
+   "offset": -0.25,
+   "shot": "s07b",
+   "what": "the years the Nasdaq fell 78% sweep in, the real index falling inside: sales grew straight through them",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s07b_once"
    ]
   },
   {
@@ -5957,9 +6486,9 @@
     "word": "unrealistic",
     "n": 1
    },
-   "offset": 0.25,
+   "offset": -0.2,
    "shot": "s07c",
-   "what": "THE EXPECTATIONS: the Nasdaq's rise and fall draws",
+   "what": "THE EXPECTATIONS: the Nasdaq's rise and fall is traced",
    "medium": "diagram",
    "region": [
     0,
@@ -5979,7 +6508,7 @@
    },
    "offset": 0.0,
    "shot": "s07c",
-   "what": "a gold bubble outline swells around the peak",
+   "what": "a gold bubble swells around the peak",
    "medium": "diagram",
    "region": [
     0,
@@ -5994,12 +6523,29 @@
   {
    "id": "s07c.5",
    "anchor": {
+    "word": "surrounding",
+    "n": 1
+   },
+   "offset": -0.1,
+   "shot": "s07c",
+   "what": "fictional .com names float up inside it",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07c.6",
+   "anchor": {
     "word": "were",
     "n": 5
    },
    "offset": -0.05,
    "shot": "s07c",
-   "what": "the bubble bursts; the index line dims",
+   "what": "the bubble bursts; the names fall away; the index line dims",
    "medium": "diagram",
    "region": [
     0,
@@ -6012,7 +6558,7 @@
    ]
   },
   {
-   "id": "s07c.6",
+   "id": "s07c.7",
    "anchor": {
     "word": "distinction",
     "n": 1
@@ -6032,14 +6578,48 @@
    ]
   },
   {
-   "id": "s07c.7",
+   "id": "s07c.8",
+   "anchor": {
+    "word": "essential",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s07c",
+   "what": "the technology side is framed",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07c.9",
+   "anchor": {
+    "word": "understanding",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s07c",
+   "what": "the expectations side is framed",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s07c.10",
    "anchor": {
     "word": "artificial",
     "n": 2
    },
-   "offset": -0.3,
+   "offset": -0.1,
    "shot": "s07c",
-   "what": "AI today: the technology and the expectations must be judged separately",
+   "what": "AI today: how real is the technology? how realistic are the expectations?",
    "medium": "graphic",
    "region": [
     0,
@@ -9935,18 +10515,6 @@
    "offset": 0.0,
    "shot": "s06b",
    "what": "held: Without fresh capital, companies that lived on investors' money could not keep running",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "s07a.hc82",
-   "anchor": {
-    "word": "in",
-    "n": 8
-   },
-   "offset": 0.0,
-   "shot": "s07a",
-   "what": "held: After the crash the internet kept growing: US use went from 43.1% (2000) to 58.8% (2002) while the Nasdaq hit its low",
    "medium": "graphic",
    "held": true
   },

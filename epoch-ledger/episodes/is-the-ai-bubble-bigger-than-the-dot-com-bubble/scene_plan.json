@@ -496,7 +496,7 @@
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "the terminal fades behind a map of linked labs and universities: a network for specialists",
+     "what": "a map of labs and universities: each link draws node to node, a packet runs along it",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -694,7 +694,7 @@
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "its figures: a $58 million loss",
+     "what": "its figures print line by line: a $58 million loss",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -734,7 +734,7 @@
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "a dashboard tile: visitors per month climbs",
+     "what": "visitors stream into the site; visitors per month climbs",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -773,7 +773,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the PROFIT note is peeled off and moved to 2001",
+     "what": "the pin comes out; a dotted path draws ahead and PROFIT travels along it to 2001",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -812,7 +812,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a carton appears on the track",
+     "what": "a fictional web store opens; OPEN; its products, the till and the customer appear",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -890,7 +890,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "10,000 orders, −$50K, $50M",
+     "what": "a small start: 10,000 orders, −$50K, $50M",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -929,7 +929,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a dashed gold path: the expectation that costs fall with scale",
+     "what": "the expectation: costs fall with scale",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -968,7 +968,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "their labels blur away as the lines converge",
+     "what": "company A · costs falling; company B · costs never falling",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -1048,7 +1048,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a tag: an index heavily weighted toward technology stocks",
+     "what": "the chart builds gridline by gridline; 2,192.69 on 31 Dec 1998 is set down",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -1126,7 +1126,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the line reaches its peak: 5,048.62, 10 March 2000",
+     "what": "a halo of confidence swells as the line climbs",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -1283,7 +1283,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "100 $100 notes deal onto the table",
+     "what": "100 $100 notes are dealt in as the sum counts to $10,000",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -1323,7 +1323,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the index line falls through 2000–01",
+     "what": "the trace reaches the crash of 2000–01",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -1362,7 +1362,7 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "2002, 2003…",
+     "what": "2004: $70.3B",
      "why": "the narration's idea made visible on its word"
     }
    ],
