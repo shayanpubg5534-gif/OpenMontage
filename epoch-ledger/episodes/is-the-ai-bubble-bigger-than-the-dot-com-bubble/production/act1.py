@@ -46,7 +46,12 @@ from common import W, line
 
 GOLD, CREAM, NAVY, CORAL, MUTED = O.GOLD, O.CREAM, O.NAVY, O.CORAL, O.MUTED
 BLUE, GREEN, TEAL = "#7fc8f0", "#3fbf7a", "#3fe0c0"
-rev, bg, head, grain, js = O.rev, O.bg, O.head, O.grain, O.js
+bg, head, grain, js = O.bg, O.head, O.grain, O.js
+
+
+def rev(sel, frm, to, at, a, dur=.5, ease="power2.out"):
+    """O.rev, never starting before the shot's first frame (a move that began in the previous shot would be lost)"""
+    return O.rev(sel, frm, to, max(at, a + .02), a, dur, ease)
 once, loop = MO.once, MO.loop
 NQ, WB = O.NQ, O.WB
 
@@ -365,7 +370,7 @@ def s04a(sid, a, b):
              f'<div style="font:italic 26px \'Liberation Serif\';color:#444">Groceries to your door, ordered online</div><hr style="border:0;border-top:2px solid #333;margin:18px 0">'
              f'<table style="width:100%;font:26px \'Liberation Serif\'">{tbl}'
              f'<tr id="{sid}-pe"><td style="padding:6px 0"><b>Valuation: price ÷ earnings</b></td><td align="right"><b>not meaningful (no earnings)</b></td></tr></table>'
-             f'<svg id="{sid}-x" width="900" height="80" style="position:absolute;left:40px;top:390px;overflow:visible">'
+             f'<svg id="{sid}-x" width="900" height="80" style="position:absolute;left:40px;top:318px;overflow:visible">'
              f'<path id="{sid}-xl" pathLength="1" d="M10 40 C 300 30 600 52 880 34" stroke="#c0261a" stroke-width="7" fill="none" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>'
              f'<div id="{sid}-pot" style="margin-top:30px;width:0;overflow:hidden;white-space:nowrap;font:italic 700 34px/1.35 \'Liberation Serif\';color:#1a3aa0">'
              f'Value per customer: $1,800<br>× 1.2 million customers by 2001<br><span style="font-size:42px">= $2.2 billion. Target ↑</span></div></div>')
