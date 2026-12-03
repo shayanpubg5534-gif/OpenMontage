@@ -514,9 +514,9 @@ def shot_n(sid: str, a: float, b: float):
             + '<div id="' + sid + '-win" class="full" style="background:#008080">' + dlg + note + '</div>'
             + grain(sid, .12) + EF.badge("RECREATION", "A recreated 1990s dial-up connection · fictional provider", 56, 30))
     t_tr, t_time, t_new = W("travel", 68), W("time", 69), W("new", 71)
-    js_ = [rev(f"#{sid}-od", {"y": 0}, {"y": -(n - 1) * 230}, t_tr - .1, a, 1.3, "power2.inOut"),
-           rev(f"#{sid}-ru", {"x": -(2026 - 1990) * 90}, {"x": -(1995 - 1990) * 90}, t_tr - .1, a, 1.3, "power2.inOut"),
-           rev(f"#{sid}-win", {"opacity": 0}, {"opacity": 1}, t_time - .25, a, .35),
+    js_ = [rev(f"#{sid}-od", {"y": 0}, {"y": -(n - 1) * 230}, t_tr - .3, a, 1.0, "power2.inOut"),
+           rev(f"#{sid}-ru", {"x": -(2026 - 1990) * 90}, {"x": -(1995 - 1990) * 90}, t_tr - .3, a, 1.0, "power2.inOut"),
+           rev(f"#{sid}-win", {"opacity": 0}, {"opacity": 1}, t_time + .25, a, .35),
            rev(f"#{sid}-pg", {"width": 0}, {"width": 512}, t_time, a, 2.2, "steps(12)"),
            f"tl.set('#{sid}-st', {{ textContent: 'Dialing...' }}, {a:.3f}); tl.set('#{sid}-st', {{ textContent: 'Verifying user name and password...' }}, {t_time + .8:.3f});",
            f"tl.set('#{sid}-st', {{ textContent: 'Connected at 28,800 bps' }}, {t_new - .1:.3f});",

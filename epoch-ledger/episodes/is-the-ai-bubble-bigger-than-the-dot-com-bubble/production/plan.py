@@ -122,7 +122,7 @@ S("s02g", _cut("M0"), "wide", ED + " · split screen", ["diagram", "standalone-c
    ("repeating", "the 2000 panel slides in beside it", "g", "K", -.35), ("expensive", "the Nasdaq line falls: −77.9%", "g", "K")], "the two answers side by side", pace="illustration")
 S("s02h", _cut("N0"), "diagram", ED + " · the calendar; a 1990s screen", ["kinetic-type", "diegetic"], "the counter, then the dial-up dialog",
   "To answer it we go back to when the internet was new: 1995, when 9% of Americans used it", None,
-  [("to", "the timeline at 2026", "x", ""), ("travel", "the counter runs back to 1995", "g", "K", -.1), ("time", "a 1990s dial-up dialog: Dialing…", "f", "", -.25),
+  [("to", "the timeline at 2026", "x", ""), ("travel", "the counter runs back to 1995", "g", "K", -.1), ("time", "a 1990s dial-up dialog: Dialing…", "f", "", .25),
    ("new", "Connected at 28,800 bps · 1995: 9% online", "f", "K", -.1)], "follow the calendar back", pace="illustration")
 # ── q03 · the strand's reach (planned) ───────────────────────────────────────────────────────────────────────────
 S("q03a", "c02_01", "establishing", "w1", ["scene3d", "peeps", "map"], "the strand leaving the trench",
