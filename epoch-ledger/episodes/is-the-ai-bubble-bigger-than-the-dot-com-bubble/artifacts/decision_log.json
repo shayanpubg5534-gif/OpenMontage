@@ -94,7 +94,7 @@
      "option_id": "none",
      "label": "No music",
      "score": 1,
-     "reason": "Series standard (STANDARD \u00a72.6)"
+     "reason": "Series standard (STANDARD §2.6)"
     },
     {
      "option_id": "music_library",
@@ -149,7 +149,7 @@
      "option_id": "A",
      "label": "The Strand",
      "score": 0.9,
-     "reason": "Continuity device (dark fibre \u2192 lit strand) and illustrative family"
+     "reason": "Continuity device (dark fibre → lit strand) and illustrative family"
     },
     {
      "option_id": "B",
@@ -233,7 +233,7 @@
    "options_considered": [
     {
      "option_id": "native_1440p",
-     "label": "Native 2560\u00d71440 @ 30 fps",
+     "label": "Native 2560×1440 @ 30 fps",
      "score": 0.9,
      "reason": "User requirement; no upscaling"
     },
@@ -281,20 +281,20 @@
    "options_considered": [
     {
      "option_id": "revised",
-     "label": "script_revised.json, 2,737 words, \u224825 min",
+     "label": "script_revised.json, 2,737 words, ≈25 min",
      "score": 0.85,
-     "reason": "Applies every accuracy refinement; keeps S2, S4, S6 and the full c05_07\u201311 mechanism"
+     "reason": "Applies every accuracy refinement; keeps S2, S4, S6 and the full c05_07–11 mechanism"
     },
     {
      "option_id": "original",
-     "label": "script.json, 1,986 words, \u224818 min",
+     "label": "script.json, 1,986 words, ≈18 min",
      "score": 0.4,
      "reason": "Preserved unchanged",
      "rejected_because": "Lacks the required financial distinctions"
     }
    ],
    "selected": "revised",
-   "reason": "Awaiting user approval at the explanation-design and revised-script review stage. Original preserved (sha256 b6c1fc2f\u2026, identical to the archive).",
+   "reason": "Awaiting user approval at the explanation-design and revised-script review stage. Original preserved (sha256 b6c1fc2f…, identical to the archive).",
    "user_approved": false
   },
   {
@@ -305,9 +305,9 @@
    "options_considered": [
     {
      "option_id": "final",
-     "label": "script_final.json, 2,679 words, \u224824.7 min",
+     "label": "script_final.json, 2,679 words, ≈24.7 min",
      "score": 0.9,
-     "reason": "Reviewer's final editorial pass: repetition removed in ch 5\u20137, accuracy refinements on revenue recognition, chip life, depreciation, the ECB $4T, debt comparison and Lucent's guarantees"
+     "reason": "Reviewer's final editorial pass: repetition removed in ch 5–7, accuracy refinements on revenue recognition, chip life, depreciation, the ECB $4T, debt comparison and Lucent's guarantees"
     },
     {
      "option_id": "revised",
@@ -428,6 +428,30 @@
    "category": "narration",
    "subject": "Pronunciation: 'processors' (c01_07)",
    "decision": "User approved the proposed correction. Pronunciation-only tts override on c01_07; caption text unchanged; only that line re-voiced (Kokoro bm_george 0.95); +0.155 s shift after it; total 1394.75 s. Other four items retained as user directed.",
+   "approved_by": "user 2026-12-03"
+  },
+  {
+   "decision_id": "d-021",
+   "stage": "production",
+   "category": "preflight-exception",
+   "subject": "Style-frame validation build vs. pacing findings in the old episode plan",
+   "decision": "User approved an exception for the style-frame build only (styleframes_build.py): the 13 high pacing findings listed below, all in the rejected opening plan or later sequences awaiting replanning, do not block it. Every other preflight check still runs, and any NEW high finding still blocks. The episode build (build.py) is not covered: it stays blocked until the opening is replanned and these findings are fixed.",
+   "scope": "styleframes",
+   "accepted_findings": [
+    "q07c 324.9s",
+    "q08b 358.3s",
+    "q13b 647.4s",
+    "q16c 867.1s",
+    "q17b 947.5s",
+    "q17c 979.4s",
+    "q17d 1024.5s",
+    "q18b 1081.4s",
+    "k_s02e_beneath",
+    "k_s02f_humanity",
+    "k_s02g_travel",
+    "k_q08b_physical",
+    "k_q19c_possible"
+   ],
    "approved_by": "user 2026-12-03"
   }
  ]

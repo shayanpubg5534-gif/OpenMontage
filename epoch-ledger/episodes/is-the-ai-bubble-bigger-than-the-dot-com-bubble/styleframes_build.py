@@ -23,7 +23,9 @@ from kit.assemble import Scene, assemble, prepare_workspace  # noqa: E402
 import common as C  # noqa: E402
 import styleframes as SF  # noqa: E402
 
-FRAMES = [  # (id, builder) — order is the review order
+import editorial_frames as EF  # noqa: E402
+
+FRAMES_V1 = [  # first set (character-driven illustration), reviewed 2026-12-03: kept for reference, not built by default
     ("sf1", SF.frame_boom),
     ("sf2", SF.frame_business),
     ("sf3", SF.frame_collapse),
@@ -31,13 +33,23 @@ FRAMES = [  # (id, builder) — order is the review order
     ("sf5", SF.frame_ai_build),
     ("sf6", SF.frame_chip),
 ]
+FRAMES = [  # (id, builder) — v2, mixed-media editorial direction; frame 6 (processor) provisionally approved, unchanged
+    ("sf1", EF.frame_ui),
+    ("sf2", EF.frame_boom_editorial),
+    ("sf3", EF.frame_nasdaq),
+    ("sf4", EF.frame_documents),
+    ("sf5", EF.frame_ai_infra),
+    ("sf6", SF.frame_chip),
+]
+if os.environ.get("SF_SET") == "v1":
+    FRAMES = FRAMES_V1
 ONLY = [s for s in os.environ.get("SF_ONLY", "").split(",") if s]
 
 
 def main() -> None:
     build.prepare(WS)
     prepare_workspace(WS)          # vault3d.js / three_kit.js: every <script> the page heads load must exist (a failed load stops HyperFrames waiting)
-    build.preflight(build.HERE, [WS])
+    build.preflight(build.HERE, [WS], exception="d-021")   # user-approved 2026-12-03: named old-plan pacing findings only
     sc, js_heads = [], []
     frames = [f for f in FRAMES if not ONLY or f[0] in ONLY]
     for i, (sid, fn) in enumerate(frames):
@@ -46,8 +58,10 @@ def main() -> None:
         sc.append(Scene(sid, t0, SF.FRAME_LEN, f'<div class="shot" id="{sid}-shot">{html}</div>', js="{\n" + js + "\n}"))
     D = len(frames) * SF.FRAME_LEN
     page = assemble(title="Style frames · Is the AI Bubble Bigger Than the Dot-Com Bubble?", duration=D, scenes=sc,
-                    extra_css=C.CSS + SF.CSS, resolution=os.environ.get("EPOCH_RESOLUTION", "1440p"), vignette=True, audio="",
-                    head_scripts=["vendor/peeps.js"] + SF.HEAD, ready_gate=["peeps"] + SF.GATES, ready_timeout=180)
+                    extra_css=C.CSS + SF.CSS + EF.CSS, resolution=os.environ.get("EPOCH_RESOLUTION", "1440p"), vignette=True, audio="",
+                    head_scripts=["vendor/peeps.js"] + SF.HEAD,
+                    ready_gate=["peeps"] + [g for g in SF.GATES + EF.GATES if any(g in fn.__name__ for _, fn in frames) or
+                                            (g == "rack" and any(fn is EF.frame_ai_infra for _, fn in frames))], ready_timeout=180)
     page = page.replace('// asset readiness gate', 'Peeps.bind(tl, Math.max(tl.duration(), %.3f));\nPeeps.ready();\n// asset readiness gate' % D, 1)
     (WS / "index.html").write_text(page)
     print("wrote", WS / "index.html", ", ".join(f"{s.id} {s.start:.1f}+{s.duration:.1f} (still at {s.start + SF.STILL_AT:.2f}s)" for s in sc))

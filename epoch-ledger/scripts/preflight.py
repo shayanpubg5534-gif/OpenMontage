@@ -134,7 +134,7 @@ def decisions(ep: Path) -> dict:
     return {x["decision_id"]: x for x in d.get("decisions", [])}
 
 
-def compliance(ep: Path) -> list[str]:
+def compliance(ep: Path, exception: str | None = None) -> list[str]:
     from kit import treatment, scene_plan  # noqa: E402
     errs = []
     t = ep / "treatment.json"
@@ -165,7 +165,14 @@ def compliance(ep: Path) -> list[str]:
         r = run([sys.executable, "-m", "kit.pacing", "plan", str(vm), "--out", str(REPO / ".runtime" / "preflight" / "pacing")],
                 timeout=300, cwd=EL)
         if r.returncode:
-            errs.append("compliance: pacing plan has high findings: " + (r.stdout + r.stderr).strip()[-300:])
+            # an approved, scoped decision may accept named findings (never a blanket pass: any other high still fails)
+            dx = decisions(ep).get(exception or "", {})
+            ok = dx.get("approved_by", "").startswith("user") and dx.get("category") == "preflight-exception"
+            rep = json.loads((REPO / ".runtime" / "preflight" / "pacing" / "pacing.json").read_text())
+            rep = rep.get("plan", rep)
+            left = [f["where"] for f in rep["findings"] if f["severity"] == "high" and not (ok and f["where"] in dx.get("accepted_findings", []))]
+            if left:
+                errs.append("compliance: pacing plan has high findings: " + ", ".join(left[:12]))
     prod = ep / "production"
     exceptions = {s.get("legacy_exception") for s in (json.loads(sp.read_text()).get("shots", []) if sp.exists() else [])} - {None}
     for f in sorted(prod.glob("*.py")) if prod.exists() else []:
@@ -186,16 +193,19 @@ def compliance(ep: Path) -> list[str]:
     return errs
 
 
-def check(ep: Path, workspaces: list[Path] = (), stage: str = "scenes", tests: bool = False) -> list[str]:
+def check(ep: Path, workspaces: list[Path] = (), stage: str = "scenes", tests: bool = False, exception: str | None = None) -> list[str]:
     caps = NEEDS[stage]
     errs = runtime(stage) + assets(caps, list(workspaces)) + capabilities(caps, tests)
     if stage == "scenes":
-        errs += compliance(ep)
+        errs += compliance(ep, exception)
     return errs
 
 
-def require(ep, workspaces=(), stage: str = "scenes") -> None:
-    errs = check(Path(ep), [Path(w) for w in workspaces], stage, tests=True)
+def require(ep, workspaces=(), stage: str = "scenes", exception: str | None = None) -> None:
+    """exception: the id of a user-approved "preflight-exception" decision (decision_log.json) naming accepted findings"""
+    errs = check(Path(ep), [Path(w) for w in workspaces], stage, tests=True, exception=exception)
+    if exception:
+        print(f"preflight: approved exception {exception} applied (named pacing findings only; all other checks ran)")
     if errs:
         raise SystemExit("production preflight failed (scripts/preflight.py; no fallback to older implementations):\n  " +
                          "\n  ".join(errs))
