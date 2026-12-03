@@ -669,7 +669,7 @@ def s05a(sid, a, b):
 
 def s05b(sid, a, b):
     """1999 on the Nasdaq, day by day: 2,192.69 → 4,069.31 (DATA)"""
-    X0, X1, Y0, Y1, VM = 260, 1400, 790, 320, 4500
+    X0, X1, Y0, Y1, VM = 260, 1330, 790, 320, 4500
     d, S, sx, sy = nq_path(date(1998, 12, 31), date(1999, 12, 31), X0, X1, Y0, Y1, VM)
     v0, v1 = S[0][1], S[-1][1]
     assert (round(v0, 2), round(v1, 2)) == (2192.69, 4069.31)
@@ -852,7 +852,7 @@ def s06c(sid, a, b):
 
 def s06d(sid, a, b):
     """the drawdown: how far the index stood below its 10 March 2000 close, every day to the October 2002 bottom (DATA)"""
-    X0, X1, Y0, Y1 = 260, 1460, 300, 790          # Y0 = 0 %, Y1 = −100 %
+    X0, X1, Y0, Y1 = 260, 1380, 300, 790          # Y0 = 0 %, Y1 = −100 %
     pk, lo = date(2000, 3, 10), date(2002, 10, 9)
     vp = NQ["2000-03-10"]
     S = [(t, v / vp - 1) for t, v in DAILY if pk <= t <= lo]
