@@ -1,0 +1,263 @@
+{
+ "version": "1.0",
+ "topic": "Is the AI Bubble Bigger Than the Dot-Com Bubble?",
+ "research_date": "2026-12-03",
+ "research_summary": "Every figure in the 1,986-word script checks out against primary sources (Nasdaq, ECB FSR Nov 2026, IMF GFSR Oct 2026, Federal Reserve Z.1, World Bank). The same official reports turn the script's hypotheticals into documented fact: hyperscaler free cash flow turned negative in 2026; 14 circular deals total $300B equity + $650B debt for $1.4T of promised revenue; chips last 1-3 years economically while servers are depreciated over 6 and the debt runs longer; and, decisive for the title question, the dot-com bust caused only a shallow recession because it was equity-financed, while the AI build-out is shifting to debt. Strongest approach: a human through-line across two generations, with mechanisms made visible as diagrams and honest real-data charts.",
+ "landscape": {
+  "existing_content": [
+   {
+    "title": "AI bubble: 'This is so much worse than the dot-com bubble' (Ed Zitron)",
+    "source": "youtube (Times Radio; via summary)",
+    "angle": "opinion: worse than dot-com",
+    "what_it_covers": "lack of revenue, reliance on debt and VC",
+    "what_it_misses": "the mechanisms explained step by step with official data: circular financing, who absorbs losses (equity vs debt), chip life vs debt life"
+   },
+   {
+    "title": "Is this the End? (AI Bubble) - Matthew Berman",
+    "source": "youtube (via summary)",
+    "angle": "valuation comparison (Cisco vs Nvidia P/E)",
+    "what_it_covers": "valuations, parallels to dot-com",
+    "what_it_misses": "the mechanisms explained step by step with official data: circular financing, who absorbs losses (equity vs debt), chip life vs debt life"
+   },
+   {
+    "title": "A Tale of Two Bubbles: AI in 2026 vs. Dot-com in 2000",
+    "url": "https://www.financemagnates.com/thought-leadership/a-tale-of-two-bubbles-ai-in-2026-vs-dot-com-in-2000/",
+    "source": "blog",
+    "angle": "this time is different: profitable leaders",
+    "what_it_covers": "profitability of leaders vs dot-com startups",
+    "what_it_misses": "the mechanisms explained step by step with official data: circular financing, who absorbs losses (equity vs debt), chip life vs debt life"
+   }
+  ],
+  "saturated_angles": [
+   "P/E multiple comparisons",
+   "'X times bigger than dot-com' headlines",
+   "'this time is different because the companies are profitable'"
+  ],
+  "underserved_gaps": [
+   "how circular financing inflates reported demand, with the IMF's real numbers",
+   "equity-financed vs debt-financed busts and who pays",
+   "chips that wear out before the loans do",
+   "technology right, investors wrong: adoption kept rising through the crash (data)"
+  ]
+ },
+ "data_points": [
+  {
+   "claim": "Nasdaq Composite +85.59% in 1999 (2,192.69 to 4,069.31)",
+   "source_url": "https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index",
+   "source_name": "Nasdaq",
+   "credibility": "primary_source",
+   "surprise_factor": "notable",
+   "usable_as": "animated price chart"
+  },
+  {
+   "claim": "Nasdaq fell 77.93% from 5,048.62 (10 Mar 2000) to 1,114.11 (9 Oct 2002); $10,000 became $2,207",
+   "source_url": "https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index",
+   "source_name": "Nasdaq",
+   "credibility": "primary_source",
+   "surprise_factor": "notable",
+   "usable_as": "statement / chart"
+  },
+  {
+   "claim": "US nonfinancial corporate equity value fell about $7.6 trillion, Q1 2000 to Q3 2002",
+   "source_url": "https://fred.stlouisfed.org/series/NCBEILQ027S",
+   "source_name": "Federal Reserve Z.1 via FRED",
+   "credibility": "primary_source",
+   "surprise_factor": "notable",
+   "usable_as": "scale beat"
+  },
+  {
+   "claim": "US internet users rose from 43.1% (2000) to 58.8% (2002) while the Nasdaq crashed",
+   "source_url": "https://api.worldbank.org/v2/country/USA/indicator/IT.NET.USER.ZS",
+   "source_name": "World Bank WDI (ITU)",
+   "credibility": "primary_source",
+   "surprise_factor": "counterintuitive",
+   "usable_as": "two diverging lines"
+  },
+  {
+   "claim": "Cumulative capex of 7 US big tech firms forecast at about $5.5 trillion by 2030 (broker estimates)",
+   "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2026/html/ecb.fsrbox202611_03~4fd1449eaa.en.html",
+   "source_name": "ECB Financial Stability Review, Nov 2026",
+   "credibility": "primary_source",
+   "surprise_factor": "notable",
+   "usable_as": "scale"
+  },
+  {
+   "claim": "AI investment needs > 3% of US GDP a year 2025-2032 vs 1.10% for the internet boom 1996-2003 and 2.24% for the Northern Pacific Railway 1870-1890",
+   "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2026/html/ecb.fsrbox202611_03~4fd1449eaa.en.html",
+   "source_name": "ECB FSR Nov 2026",
+   "credibility": "primary_source",
+   "surprise_factor": "surprising",
+   "usable_as": "three-bar chart"
+  },
+  {
+   "claim": "Free cash flow turned negative for most US hyperscalers in 2026",
+   "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2026/html/ecb.fsrbox202611_03~4fd1449eaa.en.html",
+   "source_name": "ECB FSR Nov 2026",
+   "credibility": "primary_source",
+   "surprise_factor": "surprising",
+   "usable_as": "payoff of the free-cash-flow example"
+  },
+  {
+   "claim": "Hyperscalers' share of global investment-grade bond issuance rose from <1% (2024) to 10%",
+   "source_url": "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/ch1.pdf",
+   "source_name": "IMF GFSR Oct 2026",
+   "credibility": "primary_source",
+   "surprise_factor": "surprising",
+   "usable_as": "share visual"
+  },
+  {
+   "claim": "14 circular deals since 2023: ~$300B equity + $650B debt in exchange for $1.4T future revenue commitments",
+   "source_url": "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/ch1.pdf",
+   "source_name": "IMF GFSR Oct 2026",
+   "credibility": "primary_source",
+   "surprise_factor": "surprising",
+   "usable_as": "loop diagram with real scale"
+  },
+  {
+   "claim": "AI chips' economic life 1-3 years; servers' accounting life raised from 3 to 6 years (2020-2026); debt maturity exceeds chips' economic life",
+   "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2026/html/ecb.fsrbox202611_03~4fd1449eaa.en.html",
+   "source_name": "ECB FSR Nov 2026",
+   "credibility": "primary_source",
+   "surprise_factor": "counterintuitive",
+   "usable_as": "three timelines"
+  },
+  {
+   "claim": "Dot-com bust caused only a shallow recession thanks to a large share of equity finance; AI's shift to debt recalls subprime",
+   "source_url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2026/html/ecb.fsrbox202611_03~4fd1449eaa.en.html",
+   "source_name": "ECB FSR Nov 2026",
+   "credibility": "primary_source",
+   "surprise_factor": "counterintuitive",
+   "usable_as": "who-pays mechanism"
+  },
+  {
+   "claim": "AI correction named first of three salient risks to financial stability",
+   "source_url": "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/execsum.pdf",
+   "source_name": "IMF GFSR Oct 2026",
+   "credibility": "primary_source",
+   "surprise_factor": "notable",
+   "usable_as": "stakes"
+  },
+  {
+   "claim": "Jay Cooke & Co., Northern Pacific's financier, failed Sept 1873 unable to sell the railway's bonds, setting off the Panic of 1873",
+   "source_url": "https://libertystreeteconomics.newyorkfed.org/2016/02/crisis-chronicles-the-long-depression-and-the-panic-of-1873",
+   "source_name": "Federal Reserve Bank of New York, Liberty Street Economics",
+   "credibility": "secondary_source",
+   "surprise_factor": "surprising",
+   "usable_as": "historical case (verify via loc.gov)"
+  }
+ ],
+ "audience_insights": {
+  "common_questions": [
+   "Is AI a bubble?",
+   "Is it bigger than dot-com?",
+   "What happens to my savings or pension if it pops?",
+   "If the technology is real, how can it be a bubble?"
+  ],
+  "misconceptions": [
+   {
+    "myth": "If the technology is real, it cannot be a bubble.",
+    "reality": "The internet was real; internet use kept rising through the crash while the Nasdaq lost 78%.",
+    "source": "World Bank; Nasdaq"
+   },
+   {
+    "myth": "Bigger spending means a bigger bubble.",
+    "reality": "A bubble is the gap between price and the cash an investment will earn; and who is forced to bear the loss (equity vs debt) matters as much as size.",
+    "source": "ECB FSR Nov 2026"
+   },
+   {
+    "myth": "Rising sales prove real demand.",
+    "reality": "When suppliers finance their own customers, part of reported demand is the supplier's own money coming back.",
+    "source": "ECB FSR Nov 2026; IMF GFSR Oct 2026"
+   },
+   {
+    "myth": "Profitable giants cannot get into trouble.",
+    "reality": "Their free cash flow turned negative in 2026 and they now borrow heavily; profitable firms can still make unprofitable investments.",
+    "source": "ECB; IMF"
+   }
+  ],
+  "knowledge_level": "general audience interested in markets; knows 'dot-com bubble' and 'AI', not free cash flow, vendor financing or depreciation",
+  "pain_points": [
+   "jargon (hyperscaler, capex, free cash flow)",
+   "headline numbers without context"
+  ]
+ },
+ "angles_discovered": [
+  {
+   "name": "Right about the technology, wrong about the money",
+   "hook": "In 1999 investors were right about the internet, and still lost trillions.",
+   "type": "narrative",
+   "why_now": "AI build-out now larger relative to GDP than the internet boom (ECB, Nov 2026)",
+   "grounded_in": [
+    "Nasdaq, World Bank, ECB"
+   ]
+  },
+  {
+   "name": "Who pays when it pops",
+   "hook": "The dot-com crash was shallow because shareholders took the losses. This boom is being borrowed.",
+   "type": "contrarian",
+   "why_now": "IMF and ECB reports of Oct/Nov 2026",
+   "grounded_in": [
+    "ECB FSR box; IMF GFSR ch.1"
+   ]
+  },
+  {
+   "name": "The chips wear out before the loans do",
+   "hook": "A loan that outlives what it bought.",
+   "type": "data_driven",
+   "why_now": "depreciation-life changes and record bond issuance",
+   "grounded_in": [
+    "ECB FSR box"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2026/html/ecb.fsrbox202611_03~4fd1449eaa.en.html",
+   "title": "ECB FSR Nov 2026 box: The debt financing of AI and its implications for financial stability",
+   "used_for": "capex, % of GDP, FCF, circularity, asset life, equity vs debt",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/ch1.pdf",
+   "title": "IMF Global Financial Stability Report, Oct 2026, chapter 1",
+   "used_for": "debt use, bond share, circular deals",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/execsum.pdf",
+   "title": "IMF GFSR Oct 2026 executive summary",
+   "used_for": "salient risks",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index",
+   "title": "Nasdaq Composite historical closes",
+   "used_for": "1999 gain, crash, $10,000 example",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://fred.stlouisfed.org/series/NCBEILQ027S",
+   "title": "Federal Reserve Z.1 corporate equities (FRED)",
+   "used_for": "trillions lost",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://api.worldbank.org/v2/country/USA/indicator/IT.NET.USER.ZS",
+   "title": "World Bank WDI internet users",
+   "used_for": "adoption during crash",
+   "reliability": "primary"
+  },
+  {
+   "url": "https://libertystreeteconomics.newyorkfed.org/2016/02/crisis-chronicles-the-long-depression-and-the-panic-of-1873",
+   "title": "NY Fed Liberty Street Economics: Panic of 1873",
+   "used_for": "Jay Cooke / Northern Pacific",
+   "reliability": "secondary"
+  },
+  {
+   "url": "https://www.nber.org/papers/w35865",
+   "title": "Van Nieuwerburgh, Financing the AI Buildout (NBER WP 35865)",
+   "used_for": "research behind ECB's 3% (not opened: host blocked)",
+   "reliability": "secondary"
+  }
+ ]
+}
