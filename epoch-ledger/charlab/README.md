@@ -44,6 +44,9 @@ Results and the recommended versions: `epoch-ledger/P2_M21_M22_REPORT.md`.
 
 ## Reproducing the setup in a new session
 
+**Open Peeps (2.5D, the approved character direction):** run `python3 epoch-ledger/scripts/restore_assets.py` first; it
+restores and verifies `open-peeps.fig` and `Flat Assets.zip` from the private repository (`charlab/p8/ASSETS.md`).
+
 1. **Isolated Blender Python and MPFB:** follow "Environment" above (`bpy` 5.3.0 in `.runtime/charlab/venv`, MPFB at tag `v2.0.18`).
 2. **MakeHuman system assets.** Get `makehuman_system_assets_cc0.zip` (280,737,770 bytes, SHA-256
    `b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107`) from the official page,
