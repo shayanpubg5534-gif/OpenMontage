@@ -437,26 +437,62 @@ def shot_l(sid: str, a: float, b: float):
            f'<div style="font:500 26px Inter;color:#b9c2d2">all capital spending by seven large US tech firms, not only AI · {ECB}</div></div>'
            f'<div style="position:absolute;left:160px;top:680px;width:1600px;height:3px;background:linear-gradient(90deg,transparent,#c9b88a,transparent)"></div>'
            f'<div style="position:absolute;left:0;top:700px;width:1920px;text-align:center;font:700 24px Inter;letter-spacing:.3em;color:#8d97ab">BENEATH IT</div>')
-    yr = 170   # px per year
-    bar = lambda k, y, w, col, ttl, sub: (
-        f'<div style="position:absolute;left:260px;top:{y}px;width:1500px"><div style="font:700 30px Inter;color:{CREAM}">{ttl}</div>'
-        f'<div style="font:500 22px Inter;color:#9aa4b8;margin-top:4px">{sub}</div>'
-        f'<div style="position:relative;height:62px;margin-top:14px"><div id="{sid}-{k}" style="position:absolute;left:0;top:0;height:62px;width:{w}px;background:{col};border-radius:4px;transform-origin:0 50%"></div></div></div>')
-    axis = "".join(f'<div style="position:absolute;left:{260 + i * yr}px;top:1500px;width:2px;height:16px;background:#55607a"></div>'
-                   f'<div style="position:absolute;left:{260 + i * yr - 20}px;top:1520px;width:40px;text-align:center;font:600 24px Inter;color:{MUTED}">{i}</div>' for i in range(0, 8))
-    lower = (bar("chip", 1150, 3 * yr, f"linear-gradient(90deg,{CORAL},{CORAL} 33%,rgba(255,122,92,.35) 33%)", "AI chips: estimated economic life", "1–3 years · market intelligence cited by the ECB")
-             + bar("srv", 1320, 6 * yr, "#7fc8f0", "Servers: the accounting life most hyperscalers now use", "6 years in 2026, up from 3 in 2020")
-             + axis + f'<div style="position:absolute;left:260px;top:1560px;font:500 22px Inter;color:{MUTED}">years</div>'
-             + f'<div id="{sid}-q"><div style="position:absolute;left:{260 + 3 * yr + 8}px;top:1259px;width:{3 * yr - 16}px;border-top:4px dashed {CORAL}"></div>'
-             f'<div style="position:absolute;left:{260 + 3 * yr}px;top:1128px;width:{3 * yr}px;text-align:center;font:800 110px/1 Fraunces;color:{CORAL}">?</div></div>')
+    yr, X0 = 170, 260   # px per year; the timeline's year 0
+    t_ben, t_unc = W("beneath", 52), W("uncomfortable", 55)
+    T0, DUR = W("investment", 53) + .2, 2.7      # the six-year accounting clock: year 0 → 6
+    ty = lambda y: T0 + y / 6 * DUR
+
+    def chip(k, x, label):
+        dots = "".join(f'<circle id="{sid}-d{k}{m}" cx="80" cy="66" r="6" fill="{GOLD}" opacity="0"/>' for m in range(3))
+        return (f'<div id="{sid}-c{k}" style="position:absolute;left:{x}px;top:830px;width:320px;text-align:center">'
+                f'<svg width="220" height="234" viewBox="0 0 160 170" style="display:block;width:220px;height:234px;margin:0 auto;overflow:visible">'
+                f'<g id="{sid}-dt{k}">{dots}</g>'
+                f'<rect x="10" y="60" width="140" height="100" rx="8" fill="#1d5a3a" stroke="#2e7a52" stroke-width="3"/>'
+                f'<rect x="30" y="76" width="100" height="68" rx="4" fill="#2a2f3a"/>'
+                f'<rect id="{sid}-g{k}" x="44" y="88" width="72" height="44" rx="3" fill="{GOLD}"/>'
+                + (f'<circle id="{sid}-led" cx="140" cy="70" r="6" fill="#3fe08a"/>' if k == 0 else "")
+                + f'</svg><div style="font:700 28px Inter;color:{CREAM};margin-top:6px;white-space:nowrap">{label}</div></div>')
+
+    lower = (chip(0, 220, "a chip bought today") + chip(1, 600, "a newer chip") + chip(2, 980, "newer still")
+             + f'<div id="{sid}-s0" style="position:absolute;left:180px;top:1114px;width:400px;text-align:center;font:700 24px Inter;color:{GOLD}">state of the art</div>'
+             + f'<div id="{sid}-s1" style="position:absolute;left:180px;top:1114px;width:400px;text-align:center;font:700 24px Inter;color:{CORAL};opacity:0">outpaced, but still running</div>'
+             + f'<div id="{sid}-yr" style="position:absolute;left:{X0 - 60}px;top:1188px;width:120px;text-align:center;font:800 28px Inter;color:{CREAM}">Year 0</div>'
+             + f'<div style="position:absolute;left:{X0}px;top:1230px;font:700 26px Inter;color:{CORAL}">Economic usefulness: about 1–3 years '
+               f'<span style="font:500 22px Inter;color:#c9a99f">· market estimate cited by the ECB</span></div>'
+             + f'<div id="{sid}-eb" style="position:absolute;left:{X0}px;top:1274px;width:0;height:54px;overflow:hidden;border-radius:4px"><div style="width:{6 * yr}px;height:54px;'
+               f'background:linear-gradient(90deg,{CORAL} 0px,{CORAL} {yr}px,rgba(255,122,92,.22) {3 * yr}px,rgba(255,122,92,.07) {6 * yr}px)"></div></div>'
+             + f'<div id="{sid}-gap" style="position:absolute;left:{X0 + 3 * yr}px;top:1274px;width:{3 * yr}px;height:54px;border:3px dashed {CORAL};border-radius:4px;'
+               f'box-sizing:border-box;font:700 23px/48px Inter;color:#ffd2c6;text-align:center">its edge is gone · its cost is still on the books</div>'
+             + f'<div style="position:absolute;left:{X0}px;top:1346px;font:700 26px Inter;color:#9fd8f8">Accounting life: 6 years '
+               f'<span style="font:500 22px Inter;color:#9aa4b8">· servers\' depreciation at most hyperscalers, up from 3 in 2020</span></div>'
+             + f'<div id="{sid}-ab" style="position:absolute;left:{X0}px;top:1390px;width:0;height:54px;border-radius:4px;background:#7fc8f0"></div>'
+             + "".join(f'<div style="position:absolute;left:{X0 + i * yr}px;top:1452px;width:2px;height:14px;background:#55607a"></div>'
+                       f'<div style="position:absolute;left:{X0 + i * yr - 20}px;top:1470px;width:40px;text-align:center;font:600 24px Inter;color:{MUTED}">{i}</div>' for i in range(7))
+             + f'<div style="position:absolute;left:{X0 + 6 * yr + 30}px;top:1470px;font:500 22px Inter;color:{MUTED}">years</div>'
+             + f'<div id="{sid}-ph" style="position:absolute;left:{X0 - 1}px;top:1226px;width:3px;height:236px;background:{CREAM}"></div>'
+             + f'<div id="{sid}-pl" style="position:absolute;left:180px;top:1148px;width:400px;text-align:center;font:600 22px Inter;color:#8fe8b0;opacity:0">● powered on: physically still works</div>')
     html = (bg("linear-gradient(180deg,#0b1220 0%,#0a0f19 50%,#06080d 100%)")
             + f'<div id="{sid}-cam" class="full" style="height:2200px">{top}{lower}</div>' + grain(sid, .12)
-            + EF.badge("DATA", f"{ECB} · the $5.5T is a forecast", 56, 30))
-    t_ben, t_unc = W("beneath", 52), W("uncomfortable", 55)
+            + EF.badge("DATA", f"{ECB} · the $5.5T is a forecast · the chips are illustrative", 56, 30))
     js_ = [rev(f"#{sid}-cam", {"y": 0}, {"y": -760}, t_ben - .05, a, 1.6, "power2.inOut"),
-           rev(f"#{sid}-chip", {"scaleX": 0}, {"scaleX": 1}, W("investment", 53) - .1, a, .7),
-           rev(f"#{sid}-srv", {"scaleX": 0}, {"scaleX": 1}, W("investment", 53) + .3, a, .9),
-           rev(f"#{sid}-q", {"opacity": 0, "scale": .6}, {"opacity": 1, "scale": 1}, t_unc - .1, a, .4, "back.out(2)")]
+           # the clock: playhead, year counter, both lives filling as the years pass
+           rev(f"#{sid}-ph, #{sid}-yr", {"x": 0}, {"x": 6 * yr}, T0, a, DUR, "none"),
+           count(f"{sid}-yr", 0, 6.0, T0, DUR, "'Year ' + Math.min(6, Math.floor(v + .001))").replace("ease: 'power2.inOut'", "ease: 'none'"),
+           rev(f"#{sid}-eb, #{sid}-ab", {"width": 0}, {"width": 6 * yr}, T0, a, DUR, "none"),
+           # the chip at work: output rising from its die, fading as newer chips arrive
+           *[MO.loop(f"#{sid}-d0{m}", {"y": 0, "opacity": .95}, {"y": -64, "opacity": 0}, T0 - .9 + m * .23, b, .7, ease="power1.out") for m in range(3)],
+           rev(f"#{sid}-dt0", {"opacity": 1}, {"opacity": .15}, ty(1), a, ty(3.2) - ty(1), "power1.in"),
+           rev(f"#{sid}-g0", {"fill": GOLD, "opacity": 1}, {"fill": "#6a6250", "opacity": .55}, ty(1), a, ty(3.2) - ty(1), "power1.in"),
+           rev(f"#{sid}-c1", {"opacity": 0, "x": 160}, {"opacity": 1, "x": 0}, ty(1.4), a, .45, "power3.out"),
+           rev(f"#{sid}-c2", {"opacity": 0, "x": 160}, {"opacity": 1, "x": 0}, ty(2.8), a, .45, "power3.out"),
+           *[MO.loop(f"#{sid}-d1{m}", {"y": 0, "opacity": .95}, {"y": -64, "opacity": 0}, ty(1.4) + .2 + m * .2, b, .6, ease="power1.out") for m in range(3)],
+           *[MO.loop(f"#{sid}-d2{m}", {"y": 0, "opacity": .95}, {"y": -64, "opacity": 0}, ty(2.8) + .2 + m * .17, b, .5, ease="power1.out") for m in range(3)],
+           rev(f"#{sid}-s0", {"opacity": 1}, {"opacity": 0}, ty(2.6), a, .3),
+           rev(f"#{sid}-s1", {"opacity": 0}, {"opacity": 1}, ty(2.6) + .2, a, .3),
+           # past year 3: the gap between the two lives, and the chip still powered on
+           rev(f"#{sid}-gap", {"opacity": 0}, {"opacity": 1}, max(ty(3.3), t_unc - .1), a, .35),
+           rev(f"#{sid}-pl", {"opacity": 0}, {"opacity": 1}, t_unc + .3, a, .3),
+           MO.loop(f"#{sid}-led", {"opacity": 1}, {"opacity": .35}, T0, b, .5, True, "sine.inOut")]
     return html, "\n".join(js_)
 
 

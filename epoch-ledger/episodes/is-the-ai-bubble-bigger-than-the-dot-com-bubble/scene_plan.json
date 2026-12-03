@@ -364,12 +364,12 @@
     "t": "52.253-57.643",
     "narration": "But beneath this historic investment, boom, lies an uncomfortable question."
    },
-   "understanding": "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)",
+   "understanding": "Beneath the $5.5 trillion boom: an AI chip's economic usefulness is estimated at about 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB); the chip still runs after its edge fades",
    "shot": "chart",
-   "focal_point": "the two bars beneath the $5.5T",
+   "focal_point": "a chip at work against the six-year clock",
    "technique": [
     "standalone-chart",
-    "kinetic-type"
+    "diagram"
    ],
    "graphics": [
     {
@@ -379,13 +379,13 @@
     }
    ],
    "pace": "illustration",
-   "rationale": "q02 · The daughter's trench: Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)",
+   "rationale": "q02 · The daughter's trench: Beneath the $5.5 trillion boom: an AI chip's economic usefulness is estimated at about 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB); the chip still runs after its edge fades",
    "meaning": {
-    "what": "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)",
+    "what": "Beneath the $5.5 trillion boom: an AI chip's economic usefulness is estimated at about 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB); the chip still runs after its edge fades",
     "why": "The same pattern of building ahead of demand is happening again, at larger scale.",
     "consequence": "Awe at the scale, and a first unease."
    },
-   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · ECB data",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · ECB data; illustrative chips",
    "transition_in": {
     "motive": "'beneath', as a move down under the headline figure"
    },
@@ -393,7 +393,7 @@
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
     "standalone-chart",
-    "kinetic-type"
+    "diagram"
    ],
    "status": "built"
   },

@@ -111,11 +111,12 @@ S("s02e", _cut("K0"), "medium", ED + " · a fictional investing app; the industr
   "Investors are betting that AI will transform nearly every industry: an expectation, not a result", None,
   [("investors", "a phone: a fictional AI fund order", "x", ""), ("betting", "Confirm order: Order placed", "f", "K", .1), ("future", "THE BET: AI transforms nearly every industry", "f", "K", -.1),
    ("transform", "a pulse leaves an AI chip along a circuit; each industry comes alive as it arrives: a scan finds a spot, a robot arm works a line, a drone greens a field…", "g", "K", -.15)], "from the hardware to the money betting on it", pace="illustration")
-S("s02f", _cut("L0"), "chart", ED + " · ECB data", ["standalone-chart", "kinetic-type"], "the two bars beneath the $5.5T",
-  "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)", None,
+S("s02f", _cut("L0"), "chart", ED + " · ECB data; illustrative chips", ["standalone-chart", "diagram"], "a chip at work against the six-year clock",
+  "Beneath the $5.5 trillion boom: an AI chip's economic usefulness is estimated at about 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB); the chip still runs after its edge fades", None,
   [("but", "$5.5 trillion, a line beneath it", "x", ""), ("beneath", "the frame moves down beneath the figure", "k", "KM", -.05),
-   ("investment", "two bars: AI chips last 1–3 years; servers are depreciated over 6", "g", "", -.1),
-   ("uncomfortable", "a question mark in the gap", "g", "K", -.1)], "'beneath', as a move down under the headline figure", pace="illustration")
+   ("investment", "the clock starts: a chip at work, its output rising; both lives fill year by year", "g", "K", .2),
+   ("boom", "a newer chip arrives; the first one's output thins and its die dims: outpaced, but still running", "g", "A", -.15),
+   ("uncomfortable", "past year 3 the edge is gone while the cost stays on the books to year 6", "g", "K", -.1)], "'beneath', as a move down under the headline figure", pace="illustration")
 S("s02g", _cut("M0"), "wide", ED + " · split screen", ["diagram", "standalone-chart"], "the two panels",
   "The question: building the next great economic revolution, or repeating one of the most expensive financial mistakes?", None,
   [("is", "an AI campus at work: power pulses in, cooling vapour rises", "x", ""), ("building", "a crane lowers the roof onto a new hall; it powers up", "g", "KA", -.2),

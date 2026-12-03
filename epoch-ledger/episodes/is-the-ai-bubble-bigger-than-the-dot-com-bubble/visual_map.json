@@ -122,7 +122,7 @@
    "introduces": [
     "information"
    ],
-   "purpose": "Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)"
+   "purpose": "Beneath the $5.5 trillion boom: an AI chip's economic usefulness is estimated at about 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB); the chip still runs after its edge fades"
   },
   {
    "id": "s02g",
@@ -1062,8 +1062,25 @@
    }
   },
   {
+   "id": "k_s02f_investment",
+   "idea": "the clock starts: a chip at work, its output rising; both lives fill year by year",
+   "anchor": {
+    "word": "investment",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s02f_boom",
+   "idea": "a newer chip arrives; the first one's output thins and its die dims: outpaced, but still running",
+   "anchor": {
+    "word": "boom",
+    "n": 1
+   },
+   "action": true
+  },
+  {
    "id": "k_s02f_uncomfortable",
-   "idea": "a question mark in the gap",
+   "idea": "past year 3 the edge is gone while the cost stays on the books to year 6",
    "anchor": {
     "word": "uncomfortable",
     "n": 1
@@ -3181,26 +3198,50 @@
     "word": "investment",
     "n": 1
    },
-   "offset": -0.1,
+   "offset": 0.2,
    "shot": "s02f",
-   "what": "two bars: AI chips last 1–3 years; servers are depreciated over 6",
+   "what": "the clock starts: a chip at work, its output rising; both lives fill year by year",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s02f_investment"
    ]
   },
   {
    "id": "s02f.4",
+   "anchor": {
+    "word": "boom",
+    "n": 1
+   },
+   "offset": -0.15,
+   "shot": "s02f",
+   "what": "a newer chip arrives; the first one's output thins and its die dims: outpaced, but still running",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s02f_boom"
+   ],
+   "shows_action": true
+  },
+  {
+   "id": "s02f.5",
    "anchor": {
     "word": "uncomfortable",
     "n": 1
    },
    "offset": -0.1,
    "shot": "s02f",
-   "what": "a question mark in the gap",
+   "what": "past year 3 the edge is gone while the cost stays on the books to year 6",
    "medium": "diagram",
    "region": [
     0,
@@ -8629,18 +8670,6 @@
    "depicts": [
     "k_q21c_this"
    ]
-  },
-  {
-   "id": "s02f.hc15",
-   "anchor": {
-    "word": "boom",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "s02f",
-   "what": "held: Beneath the $5.5 trillion boom: AI chips may last 1–3 years, while most hyperscalers now depreciate servers over 6 years (ECB)",
-   "medium": "graphic",
-   "held": true
   },
   {
    "id": "q04b.hc37",
