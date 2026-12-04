@@ -31,7 +31,7 @@ NAVY, GOLD, CREAM, RED, GREEN = "#0e1626", "#e8b64c", "#f3ead8", "#d8432f", "#2f
 
 
 def badge(kind: str, text: str, x=56, y=44, dark=True) -> str:
-    col = {"DATA": "#1f7a78", "SOURCE": "#2f7a4a", "RECREATION": C.ILLUS, "EXPLAINER": "#1f7a78"}[kind]
+    col = {"DATA": "#1f7a78", "SOURCE": "#2f7a4a", "RECREATION": C.ILLUS, "EXPLAINER": "#1f7a78", "FORECAST": "#8a6418"}[kind]
     return (f'<div class="etag" style="left:{x}px;top:{y}px"><b style="background:{col}">{kind}</b><span>{text}</span></div>')
 
 
