@@ -216,7 +216,7 @@ def s08c(sid, a, b):
     t_req, t_sof, t_beh, t_adv, t_lie, t_vas, t_phy = (W("requires", 360.0), W("software.", 361.6), W("Behind", 362.7), W("advanced", 363.6),
                                                       W("lies", 365.5), W("vast", 366.0), W("physical", 366.4))
     G = 430                                                                       # the ground line
-    iso = Iso(860, 500, 1.0)
+    iso = Iso(700, 470, .62)
     halls = ""
     hall_js = []
     for k in range(7):
@@ -265,7 +265,7 @@ def s08d(sid, a, b):
     svg = f'<svg class="full" viewBox="0 0 1920 1080">{chip}{grid}</svg>'
     fl_svg, fl_js = X.flow(sid, f"{sid}-f", f"M{iso.p(340, 170, 40)[0]:.0f},{iso.p(340, 170, 40)[1]:.0f} C1000,420 1060,420 1120,420", 14, PULSE, t_per, t_per, .2, .7, "power1.in")
     svg = svg.replace("</svg>", fl_svg + "</svg>")
-    lab = (label(f"{sid}-l1", 260, 760, "specialized processor", 30, GOLD) + label(f"{sid}-l2", 1130, 770, "numbers multiplied, added, passed on", 26, MUTED, 600)
+    lab = (label(f"{sid}-l1", 110, 836, "specialized processor", 30, GOLD) + label(f"{sid}-l2", 1130, 770, "numbers multiplied, added, passed on", 26, MUTED, 600)
            + f'<div id="{sid}-ct" style="position:absolute;left:1130px;top:200px;font:700 24px Inter;letter-spacing:.12em;color:{MUTED}">'
            f'CALCULATIONS <span id="{sid}-cv" style="color:{TEAL}">0</span></div>')
     html = (bg(LIT) + head("1 · PROCESSORS", "Calculation at scale", 110, 96, 900, 46) + svg + lab
@@ -331,7 +331,7 @@ def s08e(sid, a, b):
     meter = (f'<div id="{sid}-m" style="position:absolute;left:1440px;top:640px;width:340px;padding:14px 18px;border-radius:12px;background:#0e1626;border:2px solid #3a3420">'
              f'<div style="font:700 20px Inter;letter-spacing:.12em;color:{MUTED}">POWER DRAWN</div>'
              f'<div id="{sid}-mv" style="font:800 40px Fraunces;color:#ffd84a">0 MWh</div></div>')
-    labs = (label(f"{sid}-l1", 820, 790, "2 · servers in a data centre", 28, GOLD) + label(f"{sid}-l2", 150, 500, "3 · cooling", 28, COOL)
+    labs = (label(f"{sid}-l1", 600, 842, "2 · servers in a data centre", 28, GOLD) + label(f"{sid}-l2", 150, 500, "3 · cooling", 28, COOL)
             + label(f"{sid}-l3", 1440, 270, "4 · electricity", 28, "#ffd84a"))
     html = (bg(LIT) + head("THE PHYSICAL STACK", "Halls, cold water and power", 110, 96, 900, 46) + svg + gauge + meter + labs
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · schematic data centre; gauge and meter illustrative", 56, 30))
@@ -535,7 +535,7 @@ def s09d(sid, a, b):
            f'<rect x="{X0}" y="{YT}" width="{X1 - X0}" height="{YB - YT}" fill="none" stroke="{GOLD}" stroke-width="4" stroke-dasharray="14 10"/>{marks}'
            f'<g id="{sid}-cp">{campus}</g><line id="{sid}-rl" x1="{X0 - 8}" x2="{X0 - 8}" y1="{YB}" y2="{YB}" stroke="{CREAM}" stroke-width="4"/></svg>')
     labs = (label(f"{sid}-tv", (X0 + X1) // 2, YT - 70, "$5.5T", 54, GOLD, 800, "font-family:Fraunces", "center")
-            + label(f"{sid}-cl", 1300, 790, "one campus, for scale of the idea", 22, MUTED, 600, "opacity:0"))
+            + label(f"{sid}-cl", 1300, 826, "one campus, for scale of the idea", 22, MUTED, 600, "opacity:0"))
     html = (bg(LIT) + head("EVEN SO", "The sheer scale", 110, 96, 700, 46) + svg + labs
             + grain(sid, .1) + EF.badge("FORECAST", "ECB FSR Nov 2026 · broker estimates, all capital spending", 56, 30))
     dur = t_exp + .3 - (t_sho - .1)
@@ -709,7 +709,7 @@ def s10b(sid, a, b):
     fl_svg, fl_js = chain_flows(sid, [("c01", 0, 1, "g", CHIP, t_pur - .2, .55, b, 1.6), ("m10", 1, 0, "m", COIN, t_pur + .3, .55, b, 1.6),
                                       ("c12", 1, 2, "g", PULSE, t_ren - .1, .5, b, 1.5), ("m21", 2, 1, "m", COIN, t_ren + .3, .5, b, 1.5),
                                       ("c23", 2, 3, "g", SERVICE, t_pay - .4, .45, b, 1.4), ("m32", 3, 2, "m", COIN, t_pay - .1, .45, b, 1.4)])
-    pile = "".join(f'<g class="{sid}-cp" opacity="0" transform="translate({ST[0][2] - 150 + (k % 4) * 30},{SY + 40 - (k // 4) * 26})">{CHIP}</g>' for k in range(8))
+    pile = "".join(f'<g transform="translate({ST[0][2] - 150 + (k % 4) * 30},{SY + 40 - (k // 4) * 26})"><g class="{sid}-cp" opacity="0">{CHIP}</g></g>' for k in range(8))
     html = (bg("radial-gradient(ellipse 60% 64% at 50% 52%,#18284a,#0a1020 64%,#05070d)") + head("A SIMPLIFIED AI ECONOMY", "Who pays whom", 110, 96, 900, 46)
             + f'<svg class="full" viewBox="0 0 1920 1080">{lanes}{svg}{pile}{fl_svg}</svg>' + names
             + label(f"{sid}-lg", 1500, 180, "▶ chips, computing, services", 24, TEAL, 700, "opacity:0") + label(f"{sid}-lm", 1500, 214, "◀ money", 24, GOLD, 700, "opacity:0")
@@ -821,9 +821,9 @@ MARK_PART = ('<rect x="-20" y="-14" width="40" height="28" rx="4" fill="#e8b64c"
 CERT = (f'<rect x="-22" y="-16" width="44" height="32" rx="3" fill="#f3ead8" stroke="#8a7a5a" stroke-width="2"/>'
         f'<line x1="-14" x2="14" y1="-6" y2="-6" stroke="#8a7a5a" stroke-width="2"/><line x1="-14" x2="8" y1="2" y2="2" stroke="#8a7a5a" stroke-width="2"/>'
         f'<circle cx="12" cy="8" r="5" fill="{CORAL}"/>')
-LEDGERS = {"fab": (110, 700, ["investment in shares", "revenue from chip sales"]),
+LEDGERS = {"fab": (70, 738, ["investment in shares", "revenue from chip sales"]),
            "dev": (1110, 150, ["cash from investor", "spent on computing"]),
-           "cloud": (1440, 720, ["revenue from computing", "spent on chips"])}
+           "cloud": (1430, 738, ["revenue from computing", "spent on chips"])}
 LEDGER_NAMES = {"fab": "CHIP MAKER · BOOKS", "dev": "AI DEVELOPER · BOOKS", "cloud": "CLOUD COMPANY · BOOKS"}
 
 
@@ -835,17 +835,17 @@ def tri_station(sid, key, at_row=False):
 def ledger(sid, key, vals, shown=2):
     """a small book card: two rows, each a label and a value span ({sid}-{key}v{i}); rows beyond `shown` start hidden"""
     x, y, rows = LEDGERS[key]
-    html = (f'<div id="{sid}-lg{key}" style="position:absolute;left:{x}px;top:{y}px;width:370px;padding:12px 16px;background:#f3ead8;color:#1a1a1a;border-radius:4px;'
-            f'box-shadow:0 12px 28px rgba(0,0,0,.5)"><div style="font:700 16px Inter;letter-spacing:.14em;color:#6a5a40">{LEDGER_NAMES[key]}</div>')
+    html = (f'<div id="{sid}-lg{key}" style="position:absolute;left:{x}px;top:{y}px;width:430px;padding:12px 18px;background:#f3ead8;color:#1a1a1a;border-radius:4px;'
+            f'box-shadow:0 12px 28px rgba(0,0,0,.5)"><div style="font:700 17px Inter;letter-spacing:.14em;color:#6a5a40">{LEDGER_NAMES[key]}</div>')
     for i, r in enumerate(rows):
-        html += (f'<div id="{sid}-{key}r{i}" style="position:relative;display:flex;justify-content:space-between;margin-top:8px;font:600 21px \'Liberation Serif\';'
+        html += (f'<div id="{sid}-{key}r{i}" style="position:relative;display:flex;justify-content:space-between;margin-top:8px;font:600 25px \'Liberation Serif\';'
                  f'border-bottom:1px solid #cfc2a6;padding-bottom:4px;opacity:{1 if i < shown else 0}"><span>{r}</span><b id="{sid}-{key}v{i}">{vals[i]}</b></div>')
     return html + '</div>'
 
 
 def tri_names(sid):
-    return "".join(label(f"{sid}-tn{key}", TRI[key][0], TRI[key][1] + 70 if key != "dev" else TRI[key][1] - 230, n, 26, CREAM, 700, "", "center")
-                   for key, n in (("fab", "chip maker"), ("dev", "AI developer"), ("cloud", "cloud company")))
+    return "".join(label(f"{sid}-tn{key}", TRI[key][0], TRI[key][1] + 70, n, 26, CREAM, 700, "", "center") for key, n in (("fab", "chip maker"), ("cloud", "cloud company"))) \
+        + label(f"{sid}-tndev", TRI["dev"][0] - 110, TRI["dev"][1] - 120, "AI developer", 26, CREAM, 700, "transform:translateX(-100%)")
 
 
 def loop_arrows(sid, op=1):
@@ -973,17 +973,17 @@ def s11e(sid, a, b):
             f'<g id="{sid}-bm"><rect x="{PX - L}" y="{PY - 8}" width="{2 * L}" height="16" rx="8" fill="#b8c4dc"/><circle cx="{PX}" cy="{PY}" r="14" fill="{GOLD}"/></g>')
     pan = lambda k, col, txt: (f'<g id="{sid}-pn{k}"><line x1="0" y1="0" x2="-80" y2="150" stroke="#b8c4dc" stroke-width="3"/><line x1="0" y1="0" x2="80" y2="150" stroke="#b8c4dc" stroke-width="3"/>'
                                f'<path d="M-110,150 L110,150 Q100,196 0,196 Q-100,196 -110,150 Z" fill="#2a3450" stroke="#b8c4dc" stroke-width="3"/>'
-                               + "".join(f'<g class="{sid}-pc{k}" opacity="0" transform="translate({-60 + (j % 5) * 30},{138 - (j // 5) * 22})">{COIN_G if k == 0 else MARK_PART}</g>' for j in range(10))
+                               + "".join(f'<g transform="translate({-60 + (j % 5) * 30},{138 - (j // 5) * 22})"><g class="{sid}-pc{k}" opacity="0">{COIN_G if k == 0 else MARK_PART}</g></g>' for j in range(10))
                                + f'<text y="232" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="{col}">{txt}</text></g>')
     svg = (f'<svg class="full" viewBox="0 0 1920 1080">{beam}{pan(0, GREEN, "paying customers")}{pan(1, GOLD, "financing from within the industry")}'
-           f'<text id="{sid}-qm" x="{PX}" y="{PY - 60}" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="110" fill="{CREAM}" opacity="0">?</text></svg>')
+           f'<text id="{sid}-qm" x="{PX}" y="{PY - 40}" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="96" fill="{CREAM}" opacity="0">?</text></svg>')
     body = (f"const ang = I(K, t) * Math.PI / 180, c = Math.cos(ang), s = Math.sin(ang);"
             f" bm.setAttribute('transform', 'rotate(' + (ang * 180 / Math.PI).toFixed(2) + ' {PX} {PY})');"
             f" p0.setAttribute('transform', 'translate(' + ({PX} - {L} * c).toFixed(1) + ',' + ({PY} - {L} * s).toFixed(1) + ')');"
             f" p1.setAttribute('transform', 'translate(' + ({PX} + {L} * c).toFixed(1) + ',' + ({PY} + {L} * s).toFixed(1) + ')');")
     from act1 import _interp_js
     html = (bg(LIT) + head("THE ANALYST'S QUESTION", "Paid for by whom?", 110, 96, 900, 46) + svg
-            + label(f"{sid}-q1", 960, 180, "how much demand is supported by paying customers?", 32, CREAM, 700, "opacity:0", "center")
+            + label(f"{sid}-q1", 960, 236, "how much demand is supported by paying customers?", 32, CREAM, 700, "opacity:0", "center")
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · the balance shows a question, not a measurement", 56, 30))
     js_ = [driver(a, b, body, _interp_js() + f" const K = {js(K)}, bm = document.getElementById('{sid}-bm'), p0 = document.getElementById('{sid}-pn0'), p1 = document.getElementById('{sid}-pn1');"),
            rev(f"#{sid}-q1", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, t_ask - .1, a, .45),
@@ -1000,13 +1000,13 @@ def s11f(sid, a, b):
     t_dev, t_str, t_chi, t_los, t_twi, t_inv, t_ord, t_exp = (W("developer", 571.0), W("struggles,", 571.4), W("chip", 572.5), W("lose", 573.3), W("twice", 573.6),
                                                              W("investment", 575.0), W("orders", 576.5), W("expected.", 577.0))
     crack = X.path(f"{sid}-ck", f"M{TRI['dev'][0] - 10},{TRI['dev'][1] - 200} L{TRI['dev'][0] + 14},{TRI['dev'][1] - 140} L{TRI['dev'][0] - 6},{TRI['dev'][1] - 90} L{TRI['dev'][0] + 20},{TRI['dev'][1] - 30}", CORAL, 5)
-    orders = "".join(f'<rect class="{sid}-or" x="{460 + k * 34}" y="590" width="26" height="26" rx="3" fill="none" stroke="{TEAL}" stroke-width="2.5" stroke-dasharray="5 4"/>' for k in range(6))
+    orders = "".join(f'<rect class="{sid}-or" x="{560 + k * 34}" y="640" width="26" height="26" rx="3" fill="none" stroke="{TEAL}" stroke-width="2.5" stroke-dasharray="5 4"/>' for k in range(6))
     leds = ledger(sid, "fab", ["$1B", "sale ✓"], 2) + ledger(sid, "dev", ["$1B", "− part"], 2) + ledger(sid, "cloud", ["sale ✓", "− part"], 2)
     badge_ = lambda k, x, y: (f'<div id="{sid}-b{k}" style="position:absolute;left:{x}px;top:{y}px;width:46px;height:46px;border-radius:23px;background:{CORAL};color:#140808;'
                               f'font:900 28px/46px Inter;text-align:center;opacity:0">{k}</div>')
     html = (tri_base(sid, "Losing twice", "IF THE DEVELOPER STRUGGLES", leds, crack + orders)
-            + badge_(1, 60, 732) + badge_(2, 60, 772)
-            + label(f"{sid}-ol", 460, 548, "orders it expected", 22, TEAL, 700, "opacity:0")
+            + badge_(1, 16, 774) + badge_(2, 16, 818)
+            + label(f"{sid}-ol", 560, 600, "orders it expected", 22, TEAL, 700, "opacity:0")
             + label(f"{sid}-lt", 1250, 560, "losses: <span id=\"" + sid + "-lc\">0</span>", 34, CORAL, 800, "opacity:0")
             + grain(sid, .1) + EF.badge("EXPLAINER", "A simplified model · fictional companies · values illustrative", 56, 30))
     js_ = [rev(f"#{sid} .{sid}-or", {"opacity": 0}, {"opacity": 1}, a + .05, a, .4), rev(f"#{sid}-ol", {"opacity": 0}, {"opacity": 1}, a + .1, a, .4),
@@ -1058,7 +1058,7 @@ def s12a(sid, a, b):
             + source_card(f"{sid}-src", 1240, 150, "EUROPEAN CENTRAL BANK", "Financial Stability Review", "November 2026", 470)
             + f'<svg class="full" viewBox="0 0 1920 1080"><g id="{sid}-nv">{st}</g>{svg}</svg>'
             + label(f"{sid}-nvl", NX, NY + 130, "Nvidia · chip maker", 30, CREAM, 800, "opacity:0", "center")
-            + label(f"{sid}-stl", 820, 430, "stakes (shares owned)", 24, GOLD, 700, "opacity:0") + plates
+            + label(f"{sid}-stl", 1000, 578, "stakes (shares owned)", 24, GOLD, 700, "opacity:0") + plates
             + label(f"{sid}-fn", 110, 800, "Source: ECB FSR, Nov 2026. The film claims nothing further about these companies.", 22, MUTED, 600, "opacity:0")
             + grain(sid, .1) + EF.badge("SOURCE", "European Central Bank, Financial Stability Review, Nov 2026", 56, 30))
     js_ = [rev(f"#{sid}-src", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_eur - .2, a, .45),
@@ -1080,7 +1080,7 @@ def s12b(sid, a, b):
                                                                                   W("exchange", 608.3), W("$1.4", 609.2), W("trillion", 610.2), W("promised", 611.5), W("purchases", 612.4), W("chips.", 615.2))
     BASE, SC = 800, 470 / IMF_PROM
     cols = [(760, 230, IMF_EQ, GOLD, "investment in shares", "solid"), (1050, 230, IMF_DEBT, CORAL, "borrowing", "solid"),
-            (1420, 300, IMF_PROM, TEAL, "promised future purchases", "outline")]
+            (1450, 300, IMF_PROM, TEAL, "promised future purchases", "outline")]
     svg = f'<svg class="full" viewBox="0 0 1920 1080"><defs>{HATCH(sid)}</defs><line x1="720" x2="1780" y1="{BASE}" y2="{BASE}" stroke="#55607a" stroke-width="3"/>'
     for k, (x, w, v, col, _, kind) in enumerate(cols):
         if kind == "solid":
@@ -1088,8 +1088,8 @@ def s12b(sid, a, b):
                     f'<rect id="{sid}-k{k}h" x="{x}" y="{BASE}" width="{w * .22:.0f}" height="0" fill="#fff" opacity=".18"/>')
         else:
             svg += f'<rect id="{sid}-k{k}" x="{x}" y="{BASE}" width="{w}" height="0" fill="rgba(63,224,192,.06)" stroke="{col}" stroke-width="4" stroke-dasharray="14 10"/>'
-    svg += X.arrow(f"{sid}-ln", 1180, 170, 1170, 560, CORAL, 4, 16) + X.arrow(f"{sid}-ex", 1295, 700, 1405, 700, CREAM, 4, 16) + '</svg>'
-    cards = "".join(f'<div class="{sid}-d" style="position:absolute;left:{110 + (k % 7) * 74}px;top:{330 + (k // 7) * 96}px;width:62px;height:82px;border-radius:6px;'
+    svg += X.arrow(f"{sid}-ln", 1252, 170, 1252, 574, CORAL, 4, 16) + X.arrow(f"{sid}-ex", 1292, 700, 1440, 700, CREAM, 4, 16) + '</svg>'
+    cards = "".join(f'<div class="{sid}-d" style="position:absolute;left:{110 + (k % 7) * 74}px;top:{360 + (k // 7) * 96}px;width:62px;height:82px;border-radius:6px;'
                     f'background:linear-gradient(180deg,#f3ead8,#d8ccb0);box-shadow:0 6px 14px rgba(0,0,0,.4);opacity:0"><div style="margin:12px 10px;height:4px;background:#8a7a5a"></div>'
                     f'<div style="margin:6px 10px;height:4px;background:#8a7a5a;width:30px"></div><div style="margin:18px 10px 0;width:18px;height:18px;border-radius:9px;background:{CORAL}"></div></div>' for k in range(IMF_DEALS))
     vals = "".join(f'<div id="{sid}-v{k}" style="position:absolute;left:{x - 20}px;top:{BASE - 60}px;width:{w + 40}px;text-align:center;font:800 44px Fraunces;color:{col};opacity:0">$0</div>'
@@ -1098,10 +1098,10 @@ def s12b(sid, a, b):
     html = (bg(LIT) + head("THE IMF'S COUNT", "Fourteen deals, three kinds of money", 110, 96, 1100, 46)
             + source_card(f"{sid}-src", 110, 180, "INTERNATIONAL MONETARY FUND", "Global Financial Stability Report", "October 2026 · chapter 1", 560)
             + svg + cards + vals
-            + label(f"{sid}-dc", 110, 540, '<span id="' + sid + '-dn">0</span> publicly disclosed deals', 32, CREAM, 800, "opacity:0")
-            + label(f"{sid}-yr", 110, 584, "since 2023", 26, MUTED, 700, "opacity:0")
-            + label(f"{sid}-lnl", 1200, 150, "lenders (not specified)", 22, CORAL, 700, "opacity:0")
-            + label(f"{sid}-exl", 1270, 716, "in exchange for", 21, CREAM, 700, "opacity:0")
+            + label(f"{sid}-dc", 110, 570, '<span id="' + sid + '-dn">0</span> publicly disclosed deals', 32, CREAM, 800, "opacity:0")
+            + label(f"{sid}-yr", 110, 614, "since 2023", 26, MUTED, 700, "opacity:0")
+            + label(f"{sid}-lnl", 1270, 150, "lenders (not specified)", 22, CORAL, 700, "opacity:0")
+            + label(f"{sid}-exl", 1296, 662, "in exchange for", 19, CREAM, 700, "opacity:0")
             + grain(sid, .1) + EF.badge("DATA", "IMF Global Financial Stability Report, Oct 2026, ch. 1 · columns to scale", 56, 30))
     js_ = [rev(f"#{sid}-src", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_oct - .1, a, .45),
            rev(f"#{sid}-dc", {"opacity": 0}, {"opacity": 1}, t_cou - .1, a, .3),
@@ -1118,9 +1118,9 @@ def s12b(sid, a, b):
                 rev(f"#{sid}-v{k}", {"opacity": 0, "top": BASE - 60}, {"opacity": 1, "top": BASE - h - 62}, t - .2, a, dur, "power1.inOut"),
                 count(f"{sid}-v{k}", 0, v, t - .2, dur, fmt, "power1.inOut"),
                 rev(f"#{sid}-n{k}", {"opacity": 0}, {"opacity": 1}, t, a, .4)]
-    js_ += [X.arrow_grow(f"{sid}-ln", 1180, 170, 1170, 560, t_650 - .5, a, .6, "power2.out"),
+    js_ += [X.arrow_grow(f"{sid}-ln", 1252, 170, 1252, 574, t_650 - .5, a, .6, "power2.out"),
             rev(f"#{sid}-lnl", {"opacity": 0}, {"opacity": 1}, t_650 - .4, a, .4),
-            X.arrow_grow(f"{sid}-ex", 1295, 700, 1405, 700, t_exc - .2, a, .5, "power2.out"),
+            X.arrow_grow(f"{sid}-ex", 1292, 700, 1440, 700, t_exc - .2, a, .5, "power2.out"),
             rev(f"#{sid}-exl", {"opacity": 0}, {"opacity": 1}, t_exc, a, .4)]
     _ = (t_int, t_dea, t_23, t_inv, t_pro, t_pur, t_chi)
     return html, "\n".join(js_)
@@ -1176,9 +1176,9 @@ def s13a(sid, a, b):
             f'<b id="{sid}-ans" style="color:{GOLD}"></b></div></div>')
     mag = (f'<g id="{sid}-mg" opacity="0"><circle cx="0" cy="0" r="62" fill="rgba(127,200,240,.08)" stroke="{CREAM}" stroke-width="6"/>'
            f'<line x1="44" y1="44" x2="100" y2="100" stroke="{CREAM}" stroke-width="12" stroke-linecap="round"/></g>')
-    html = (bg(LIT) + head("NOT BY ITSELF", "Circular deals are not automatically fraud", 110, 96, 1000, 46)
+    html = (bg(LIT) + head("NOT BY ITSELF", "Not automatically fraud", 110, 96, 640, 46)
             + f'<svg class="full" viewBox="0 0 1920 1080">{svg}{link}{prod}{mag}</svg>' + tri_names(sid) + card
-            + label(f"{sid}-pl", 560, 236, "partnership: a new technology", 26, GREEN, 800, "opacity:0")
+            + label(f"{sid}-pl", 566, 314, "partnership: a new technology", 26, GREEN, 800, "opacity:0;transform:translateX(-100%)")
             + grain(sid, .1) + EF.badge("EXPLAINER", "A simplified model · fictional companies", 56, 30))
     js_ = [rev(f"#{sid}-mg", {"opacity": 0, "x": 520, "y": 640}, {"opacity": 1, "x": 760, "y": 520}, t_arr - .2, a, .8, "power1.inOut"),
            mv(f"#{sid}-mg", {"x": 1420, "y": 560}, t_aut, 1.6, "power1.inOut"), mv(f"#{sid}-mg", {"opacity": 0}, t_man, .4),
@@ -1247,10 +1247,10 @@ def s13c(sid, a, b):
         s2, j2 = X.flow(sid, f"{sid}-e{k}", f"M640,600 Q{(640 + x) / 2:.0f},{max(600, y) + 40:.0f} {x - 60},{y - 10}", 4, CHIP, t_cus + k * .25, t_cus + k * .25, .45, 1.2, "power1.inOut")
         flows += s1 + s2
         fj += [j1, j2]
-    bar = (f'<div style="position:absolute;left:300px;top:780px;width:900px;height:34px;border-radius:6px;background:#2a2418;border:2px solid #6a5a40"></div>'
-           f'<div id="{sid}-br" style="position:absolute;left:300px;top:780px;width:0;height:34px;border-radius:6px;background:linear-gradient(90deg,#8a2a1a,{CORAL})"></div>'
-           f'<div id="{sid}-bv" style="position:absolute;left:1220px;top:766px;font:800 48px Fraunces;color:{CORAL};opacity:0">$0</div>'
-           f'<div id="{sid}-bl" style="position:absolute;left:300px;top:736px;font:700 22px Inter;color:{CREAM};opacity:0">customer-financing commitments · loans and guarantees · 30 Sep 2000</div>')
+    bar = (f'<div style="position:absolute;left:300px;top:808px;width:900px;height:34px;border-radius:6px;background:#2a2418;border:2px solid #6a5a40"></div>'
+           f'<div id="{sid}-br" style="position:absolute;left:300px;top:808px;width:0;height:34px;border-radius:6px;background:linear-gradient(90deg,#8a2a1a,{CORAL})"></div>'
+           f'<div id="{sid}-bv" style="position:absolute;left:1220px;top:794px;font:800 48px Fraunces;color:{CORAL};opacity:0">$0</div>'
+           f'<div id="{sid}-bl" style="position:absolute;left:300px;top:768px;font:700 22px Inter;color:{CREAM};opacity:0">customer-financing commitments · loans and guarantees · 30 Sep 2000</div>')
     contract = (f'<div id="{sid}-ct" style="position:absolute;left:760px;top:170px;width:440px;padding:16px 20px;background:#f3ead8;color:#1a1a1a;border-radius:4px;'
                 f'box-shadow:0 14px 30px rgba(0,0,0,.5);opacity:0"><div style="font:700 17px Inter;letter-spacing:.14em;color:#6a5a40">EQUIPMENT CONTRACT · RECREATION</div>'
                 f'<div style="display:flex;align-items:center;gap:12px;margin-top:10px;font:600 24px \'Liberation Serif\'">'
@@ -1284,7 +1284,7 @@ def s13d(sid, a, b):
     html = (f'<div class="full" style="background:{SEPIA}"></div>' + head("2001 · THE TELECOM BUST", "Customers fail, the lender pays", 110, 96, 900, 46)
             + f'<svg class="full" viewBox="0 0 1920 1080"><g id="{sid}-lu">{st}</g>{cs}</svg>' + names
             + label(f"{sid}-lul", 520, 720, "Lucent · equipment maker", 28, CREAM, 800, "", "center")
-            + label(f"{sid}-bk", 1560, 470, "BANKRUPT · Chapter 11, April 2001", 24, CREAM, 900, f"background:{CORAL};padding:6px 12px;border-radius:5px;transform:rotate(-6deg);opacity:0")
+            + label(f"{sid}-bk", 1640, 462, "BANKRUPT<br><span style='font-size:18px;font-weight:700'>Chapter 11 · Apr 2001</span>", 24, CREAM, 900, f"background:{CORAL};padding:6px 12px;border-radius:5px;transform:rotate(-6deg);line-height:1.2;opacity:0")
             + "".join(f'<div id="{sid}-c{k}" style="position:absolute;left:{300 + k * 270}px;top:770px;padding:8px 14px;border:4px solid {CORAL};color:{CORAL};font:900 30px Inter;'
                       f'transform:rotate({-4 + 6 * k}deg);opacity:0">{t}</div>' for k, t in enumerate(("$1.8B · FY2001", "$765M · FY2002")))
             + f'<div id="{sid}-tt" style="position:absolute;left:880px;top:764px;font:800 52px Fraunces;color:{CORAL};opacity:0">= $0B</div>'
@@ -1308,7 +1308,7 @@ def chain_deck(sid):
     deck = f'<g id="{sid}-dk"><rect x="300" y="520" width="1320" height="22" rx="6" fill="#55607a"/>'
     for k, (key, _, cx) in enumerate(ST):
         deck += station(sid, key, 300 + (cx - 290) * (1320 / 1340) + 40, 520, .42)
-    deck += "".join(f'<rect class="{sid}-bk" x="{620 + (k % 6) * 110}" y="{300 - (k // 6) * 50}" width="100" height="44" rx="4" fill="{GOLD}" stroke="#6a4c10" stroke-width="2"/>'
+    deck += "".join(f'<rect class="{sid}-bk" x="{620 + (k % 6) * 110}" y="{236 - (k // 6) * 50}" width="100" height="44" rx="4" fill="{GOLD}" stroke="#6a4c10" stroke-width="2"/>'
                     for k in range(12)) + '</g>'
     return deck
 
