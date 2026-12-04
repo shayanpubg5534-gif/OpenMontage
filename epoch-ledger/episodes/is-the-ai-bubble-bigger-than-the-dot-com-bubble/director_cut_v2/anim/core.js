@@ -71,7 +71,8 @@
     w.rig = D.build ? D.build(w, c0) : {}; if (!w.cp) w.cp = D.cam;
     if (D.clear !== 0) { const pts = []; for (let t = D.t0; t <= D.t1; t += .25) pts.push(w.cp(t).p); clearTrees(w, pts, D.clear ?? 300); }
     if (D.staticShadow) { w.R.shadowMap.autoUpdate = false; w.R.shadowMap.needsUpdate = true; }
-    document.getElementById('badge').innerHTML = `<b style="background:#1f7a78">EXPLAINER</b><span>${D.badge || 'A simplified model · fictional companies'}</span>`;
+    const KC = { EXPLAINER: '#1f7a78', FORECAST: '#d4a24c', ESTIMATE: '#1f7a78', RECREATION: '#8a6fb0', DATA: '#1f7a78' }; const kind = D.kind ?? 'EXPLAINER';
+    document.getElementById('badge').innerHTML = kind ? `<b style="background:${KC[kind]}">${kind}</b><span>${D.badge || 'A simplified model · fictional companies'}</span>` : ''; document.getElementById('badge').style.display = kind ? '' : 'none';
     W0 = w; cur = D; window.__W = w; window.__ready = true; };
   window.frame = async (t) => { const w = W0, D = cur, c = w.cam; const k = w.cp(t);
     c.position.copy(k.p); c.fov = k.fov; c.aspect = 16 / 9; c.up.set(0, 1, 0); c.lookAt(k.l); if (k.roll) c.rotateZ(k.roll); c.updateProjectionMatrix(); c.updateMatrixWorld();

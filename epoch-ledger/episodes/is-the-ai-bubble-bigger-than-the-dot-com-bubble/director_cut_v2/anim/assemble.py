@@ -26,45 +26,53 @@ def nframes(p: Path) -> int:
     return int(o.strip())
 
 
-def main(run_dir: Path) -> None:
+def main(run_dir: Path, seq: str = "A", pad: int = 0) -> None:
+    """seq: key of anim.SEQ_SPANS; pad: frames of V1 shown before the first and after the last span in the review reel."""
+    spans = anim.SEQ_SPANS[seq]
     ch, out = run_dir / "chunks", run_dir / "out"; out.mkdir(exist_ok=True)
-    chunks = sorted((int(p.stem.split("_")[1]), int(p.stem.split("_")[2]), p) for p in ch.glob("*_*_*.mp4") if not p.name.startswith("tmp"))
+    chunks = sorted((int(p.stem.split("_")[-2]), int(p.stem.split("_")[-1]), p) for p in ch.glob("*_*_*.mp4") if not p.name.startswith("tmp"))
     report = {}
-    for span, (a, b) in anim.SPANS.items():
-        seq = [c for c in chunks if a <= c[0] < b]
+    for span, (a, b) in spans.items():
+        seq_c = [c for c in chunks if a <= c[0] < b]
         f = a
-        for c0, c1, p in seq:
+        for c0, c1, p in seq_c:
             assert c0 == f, f"{span}: gap at frame {f} (next chunk starts {c0})"
             n = nframes(p); assert n == c1 - c0, f"{p.name}: {n} frames, expected {c1 - c0}"
             f = c1
         assert f == b, f"{span}: ends at {f}, expected {b}"
-        lst = out / f"{span}.txt"; lst.write_text("".join(f"file '{p}'\n" for _, _, p in seq))
+        lst = out / f"{span}.txt"; lst.write_text("".join(f"file '{p}'\n" for _, _, p in seq_c))
         vid = out / f"{span}_video.mp4"
         run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid)
         run("ffmpeg", "-v", "error", "-y", "-i", vid, "-ss", f"{a / 30:.6f}", "-t", f"{(b - a) / 30:.6f}", "-i", NARR, "-map", "0:v", "-map", "1:a",
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", out / f"seqA_{span}.mp4")
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", out / f"seq{seq}_{span}.mp4")
         report[span] = {"frames": [a, b], "count": nframes(vid), "t": [round(a / 30, 4), round(b / 30, 4)]}
-    # review reel: the new spans with V1 between them (V1 segments re-encoded for review only)
-    parts, prev = [], None
-    order = [("S1",), ("V1", 17345, 18823), ("S2",), ("V1", 19172, 20223), ("S3",)]
-    for k, o in enumerate(order):
+    # review reel: [V1 pad] span, V1 gap, span, … [V1 pad]; V1 parts re-encoded for review only
+    items = sorted(spans.items(), key=lambda kv: kv[1][0]); order = []
+    first, last = items[0][1][0], items[-1][1][1]
+    if pad: order.append(("V1", first - pad, first))
+    for k, (name, (a, b)) in enumerate(items):
+        order.append((name,))
+        if k + 1 < len(items): order.append(("V1", b, items[k + 1][1][0]))
+    if pad: order.append(("V1", last, last + pad))
+    parts = []
+    for o in order:
         if o[0] == "V1":
             p = out / f"v1_{o[1]}_{o[2]}.mp4"
             if not p.exists():
-                run("ffmpeg", "-v", "error", "-y", "-ss", f"{o[1] / 30 - 2:.6f}", "-i", V1, "-ss", "2", "-frames:v", o[2] - o[1], "-an", *X264, p)
+                run("ffmpeg", "-v", "error", "-y", "-ss", f"{max(0, o[1] / 30 - 2):.6f}", "-i", V1, "-ss", f"{min(2, o[1] / 30):.6f}", "-frames:v", o[2] - o[1], "-an", *X264, p)
             assert nframes(p) == o[2] - o[1], p
             parts.append(p)
         else:
             parts.append(out / f"{o[0]}_video.mp4")
-    lst = out / "review.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
-    rv = out / "review_video.mp4"; run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", rv)
-    a, b = anim.SPANS["S1"][0], anim.SPANS["S3"][1]
+    lst = out / f"review_{seq}.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    rv = out / f"review_{seq}_video.mp4"; run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", rv)
+    a, b = first - pad, last + pad
     run("ffmpeg", "-v", "error", "-y", "-i", rv, "-ss", f"{a / 30:.6f}", "-t", f"{(b - a) / 30:.6f}", "-i", NARR, "-map", "0:v", "-map", "1:a",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", out / "seqA_review_1440p.mp4")
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", out / f"seq{seq}_review_1440p.mp4")
     report["review"] = {"frames": nframes(rv), "expected": b - a, "t0": round(a / 30, 4)}
     assert report["review"]["frames"] == b - a
-    (out / "assemble.json").write_text(json.dumps(report, indent=1)); print(json.dumps(report))
+    (out / f"assemble_{seq}.json").write_text(json.dumps(report, indent=1)); print(json.dumps(report))
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), *(sys.argv[2:3] or ["A"]), *([int(x) for x in sys.argv[3:4]]))

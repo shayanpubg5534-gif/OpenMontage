@@ -311,7 +311,7 @@
   SH.E = w => { const S = w.S; const pads = [[0, 0, 0, 1600]]; terrain(w, pads, { cz: 0 });
     seed(4); for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) if (!(i === 3 && j === 1)) place(S, 'dchall', {}, -1000 + i * 330, 0, -760 + j * 300, .05, 1.1);
     for (let i = 0; i < 6; i++) place(S, 'chiller', {}, 520 + (i % 3) * 120, 0, -560 + Math.floor(i / 3) * 140, .05, .9);
-    place(S, 'crane', {}, -1100, 0, 120, .8, 1.3); place(S, 'crane', {}, 640, 0, 160, -.4, 1.1);
+    w.cranes = [place(S, 'crane', {}, -1100, 0, 120, .8, 1.3), place(S, 'crane', {}, 640, 0, 160, -.4, 1.1)];
     for (let k = 0; k < 6; k++) place(S, 'pylon', { h: 140 }, 900 + k * 40, 0, 600 - k * 420, .1, 1.2);
     // substation yard: transformers in a fenced gravel bed
     for (let i = 0; i < 4; i++) { box(S, 40, 36, 30, 760 + i * 70, 18, 260, std(0x6a7078, .5, .6)); for (let k = 0; k < 6; k++) box(S, 44, 26, 2, 760 + i * 70, 18, 244 + k * 6, std(0x4a5058, .5, .6)); }
@@ -323,10 +323,10 @@
     // the outline tower: hatched faces, bright gold edges, floor rings; it thins into cloud, so it reads as an idea
     const H = 5200, Tg = new THREE.BoxGeometry(560, H, 560); Tg.translate(0, H / 2, 0); const tx = 120, tz = -360;
     const hatch = T(256, 256, (g, W) => { g.strokeStyle = 'rgba(255,200,90,.75)'; g.lineWidth = 4; for (let k = -W; k < 2 * W; k += 20) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + W, W); g.stroke(); } }, [2, 20]);
-    const tw = new THREE.Mesh(Tg, new THREE.MeshBasicMaterial({ map: hatch, transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); tw.position.set(tx, 0, tz); S.add(tw);
+    const tw = new THREE.Mesh(Tg, new THREE.MeshBasicMaterial({ map: hatch, transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); tw.position.set(tx, 0, tz); S.add(tw); const towerM = [tw.material]; w.refs = { towerM, tx, tz, H };
     const eg = new THREE.EdgesGeometry(Tg), ep = eg.attributes.position; for (let i = 0; i < ep.count; i += 2) { const a = V(ep.getX(i), ep.getY(i), ep.getZ(i)).add(V(tx, 0, tz)), b = V(ep.getX(i + 1), ep.getY(i + 1), ep.getZ(i + 1)).add(V(tx, 0, tz));
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, a.distanceTo(b), 8), new THREE.MeshBasicMaterial({ color: 0xffc24a })); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); S.add(m); }
-    for (let k = 1; k < 30; k++) { const r = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(560, 560)), new THREE.LineBasicMaterial({ color: 0xffc24a, transparent: true, opacity: .5 - k * .012 })); r.rotation.x = Math.PI / 2; r.position.set(tx, k * 180, tz); S.add(r); }
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, a.distanceTo(b), 8), new THREE.MeshBasicMaterial({ color: 0xffc24a })); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); S.add(m); towerM.push(m.material); }
+    for (let k = 1; k < 30; k++) { const r = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(560, 560)), new THREE.LineBasicMaterial({ color: 0xffc24a, transparent: true, opacity: .5 - k * .012 })); r.rotation.x = Math.PI / 2; r.position.set(tx, k * 180, tz); S.add(r); towerM.push(r.material); }
     glow(S, V(tx, 30, tz), 0xffc24a, 900, .35); ptl(S, V(tx, 60, tz), 0xffb040, 8e5, 900);
     for (let i = 0; i < 26; i++) { const c = new THREE.Sprite(new THREE.SpriteMaterial({ map: CLOUD, color: 0xe8b8a8, transparent: true, opacity: .7, depthWrite: false })); c.position.set(tx + (rnd() - .5) * 3200, 2600 + rnd() * 1400, tz + (rnd() - .5) * 1800); c.scale.set(1600 + rnd() * 1200, 700 + rnd() * 400, 1); S.add(c); }
     label(w, V(tx, 1500, tz), '$5.5 trillion<small>FORECAST · capital spending to 2030, seven companies · not money spent</small>', 'plabel', 'border-color:#ffc24a;font-size:44px');
