@@ -1123,7 +1123,7 @@ def s21h(sid, a, b):
     js_ = [rev(f"#{sid}-od", {"y": 0}, {"y": -(n - 2) * size}, a + .1, a, t_exa - a, "power2.inOut"),
            rev(f"#{sid}-ru", {"x": -(2000 - 1995) * 90}, {"x": -(2026 - 1995) * 90}, a + .1, a, t_exa - a, "power2.inOut"),
            mv(f"#{sid}-od", {"y": -(n - 1) * size}, t_nex - .5, .8, "power2.inOut"),
-           mv(f"#{sid}-ru", {"x": -(2034 - 1995) * 90}, t_nex - .5, b - t_nex + .4, "power1.inOut")]
+           mv(f"#{sid}-ru", {"x": -(2034 - 1995) * 90}, t_exa, b - t_exa - .1, "power1.inOut")]
     _ = t_his, t_tel
     return html, "\n".join(js_)
 
