@@ -221,7 +221,7 @@ def s14a(sid, a, b):
     for k, (n, c, y) in enumerate(src):
         d = f"M410,{y} C640,{y} 760,{560 + (k - 1) * 30} 1000,{570 + (k - 1) * 30}"
         paths += X.path(f"{sid}-p{k}", d, c, 10, 'stroke-opacity=".55"')
-        s_, j_ = X.flow(sid, f"{sid}-f{k}", d, 9, COIN if k == 1 else (COIN_G if k == 0 else COIN_C), t_fin - .2 + k * .12, a, .34, 1.4, "power1.inOut")
+        s_, j_ = X.flow(sid, f"{sid}-f{k}", d, 13, COIN if k == 1 else (COIN_G if k == 0 else COIN_C), t_inf + .3 + k * .12, a, .34, 1.4, "power1.inOut")
         paths += s_
         fl.append(j_)
         tiles += (f'<div id="{sid}-t{k}" style="position:absolute;left:130px;top:{y - 32}px;width:270px;height:64px;border-radius:10px;background:#111a2c;'
