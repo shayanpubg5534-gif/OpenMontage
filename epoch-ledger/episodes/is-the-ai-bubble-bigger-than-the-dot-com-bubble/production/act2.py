@@ -234,10 +234,10 @@ def s08c(sid, a, b):
         halls += "".join(f'<circle class="{sid}-led" cx="{iso.p(x0 + 30 + j * 30, 120, 34)[0]:.1f}" cy="{iso.p(x0 + 30 + j * 30, 120, 34)[1]:.1f}" r="3" fill="{TEAL}" opacity="0"/>' for j in range(3))
         at = (t_adv - .1) if k < 2 else (t_vas - .15 + (k - 2) * .28)
         hall_js.append(grow(f"#{sid}-h{k}", bx, by, at, a, .5))
-    liso = Iso(1000, 352, 2.2)                                                   # the laptop on the surface
-    lap = SD.image(SD.get("devices", zoom=2.5), liso, idd=f"{sid}-lap")
+    liso = Iso(1460, 330, 2.9)                                                   # the laptop on the surface
+    lap = SD.image(SD.get("devices", zoom=3.0), liso, idd=f"{sid}-lap")
     lx, ly = liso.p(-14, -14, 3)
-    cable = f"M{lx:.0f},{ly:.0f} L{lx:.0f},{G + 60} Q{lx:.0f},{G + 110} {lx + 50:.0f},{G + 110} L{iso.p(0, 60)[0] - 40:.0f},{G + 110} L{iso.p(0, 60)[0]:.0f},{iso.p(0, 60)[1]:.0f}"
+    cable = f"M{lx:.0f},{ly:.0f} L{lx:.0f},{G + 60} Q{lx:.0f},{G + 110} {lx - 50:.0f},{G + 110} L{iso.p(0, 60)[0] - 40:.0f},{G + 110} L{iso.p(0, 60)[0]:.0f},{iso.p(0, 60)[1]:.0f}"
     svg = (f'<svg class="full" viewBox="0 0 1920 1080"><defs><linearGradient id="{sid}-soil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2218"/>'
            f'<stop offset="1" stop-color="#120f0a"/></linearGradient></defs>'
            f'<rect id="{sid}-soil" x="0" y="{G}" width="1920" height="{820 - G}" fill="url(#{sid}-soil)" opacity="0"/>'
@@ -403,7 +403,7 @@ SEVEN = ["Alphabet", "Amazon", "Broadcom", "Meta", "Microsoft", "Nvidia", "Oracl
 def s09a(sid, a, b):
     """capital flows in from the left; cranes rise; new halls grow as the money arrives (ILLUSTRATION)"""
     t_bui, t_inf, t_req, t_sub, t_inv = W("Building", 388.0), W("infrastructure", 388.7), W("requires", 389.3), W("substantial", 390.4), W("investment.", 391.1)
-    iso = Iso(900, 520, 1.0)
+    iso = Iso(700, 370, 1.0)
     halls, hj = "", []
     fin, frm = SD.get("dchall_s", "dchall", w=120, d=110, h=56), SD.get("dcframe_s", "dchall", w=120, d=110, h=56, frame=.45)
     for k in range(6):
@@ -426,7 +426,7 @@ def s09a(sid, a, b):
     path = f"M60,620 C300,620 420,{iso.p(280, 55)[1] + 40:.0f} {iso.p(280, 55)[0]:.0f},{iso.p(280, 55)[1]:.0f}"
     fl_svg, fl_js = X.flow(sid, f"{sid}-m", path, 16, BUNDLE, t_req - .2, t_req - .2, .2, 1.1, "power1.inOut")
     svg = f'<svg class="full" viewBox="0 0 1920 1080">{halls}{cr}' + X.path(f"{sid}-pth", path, "#3a4660", 18, 'stroke-opacity=".7"') + fl_svg + '</svg>'
-    labs = label(f"{sid}-l0", 110, 560, "capital", 30, GOLD) + label(f"{sid}-l1", 1250, 760, "new halls, under construction", 28, CREAM)
+    labs = label(f"{sid}-l0", 110, 560, "capital", 30, GOLD) + label(f"{sid}-l1", 1440, 760, "new halls, under construction", 28, CREAM)
     html = (bg(LIT) + head("THE BUILD-OUT", "Building it takes money", 110, 96, 900, 46) + svg + labs
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · generic data-centre halls under construction, not to scale", 56, 30))
     js_ = [rev(f"#{sid}-h0, #{sid}-h1", {"opacity": 0}, {"opacity": 1}, a + .05, a, .4),
@@ -570,7 +570,7 @@ def s09d(sid, a, b):
     per = (YB - YT) / CAPEX_T
     marks = "".join(f'<g class="{sid}-mk" opacity="0"><line x1="{X0 - 30}" x2="{X0}" y1="{YB - k * per:.0f}" y2="{YB - k * per:.0f}" stroke="{CREAM}" stroke-width="3"/>'
                     f'<text x="{X0 - 40}" y="{YB - k * per + 9:.0f}" text-anchor="end" font-family="Inter" font-weight="700" font-size="28" fill="{CREAM}">${k}T</text></g>' for k in range(1, 6))
-    iso = Iso(1300, 760, .55)
+    iso = Iso(1330, 690, .55)
     campus = "".join(SD.image(SD.get("dchall_s", "dchall", w=120, d=110, h=56), iso, k * 140, 0) for k in range(4))
     svg = (f'<svg class="full" viewBox="0 0 1920 1080"><defs>{HATCH(sid)}</defs><line x1="300" x2="1800" y1="{YB}" y2="{YB}" stroke="#55607a" stroke-width="3"/>'
            f'<rect x="{X0}" y="{YT}" width="{X1 - X0}" height="{YB - YT}" fill="url(#{sid}-hatch)"/>'
@@ -961,7 +961,7 @@ def s11c(sid, a, b):
     big = f'<g id="{sid}-big" transform="translate({ax},{ay})">{MARK}</g><g id="{sid}-crt" transform="translate(560,560)">{CERT}</g>'
     leds = ledger(sid, "fab", ["$1B", "$0"], 2) + ledger(sid, "dev", ["$1B", "—"], 2) + ledger(sid, "cloud", ["—", "—"], 2)
     html = (tri_base(sid, "The money goes round", "THE MARKED BILLION", leds, big + p_svg + p2_svg + cd_svg + fc_svg)
-            + label(f"{sid}-pl", ax + 40, ay - 74, "part of it", 24, GOLD, 800, "opacity:0")
+            + label(f"{sid}-pl", ax - 175, ay - 14, "part of it", 24, GOLD, 800, "opacity:0")
             + grain(sid, .1) + EF.badge("EXPLAINER", "A simplified model · fictional companies · the stripe marks the chip maker's own money", 56, 30))
     sale = "'sale ✓'"
     js_ = [rev(f"#{sid}-pl", {"opacity": 0, "y": 8}, {"opacity": 1, "y": 0}, t_par - .1, a, .35),
@@ -1318,8 +1318,8 @@ def lucent_scene(sid, dark=0):
     cs = ""
     for k, (_, x, y) in enumerate(CUSTS):
         o = dict(floors=[2, 4, 3, 2][k], seed=201 + k, col=["#9a7a5a", "#8a6a58", "#a08a6a", "#7a6a5a"][k], glass=k == 1)
-        ci = Iso(x, y - 20, .68)
-        cs += (f'<g id="{sid}-cu{k}" style="filter:grayscale({.6 if k < dark else 0}) brightness({.8 if k < dark else 1})">' + SD.image(SD.get(f"clec{k}", "clec", **o), ci, -45, -35)
+        ci = Iso(x, y - 20, .95)
+        cs += (f'<g id="{sid}-cu{k}" style="filter:grayscale({.5 if k < dark else 0}) brightness({.92 if k < dark else 1})">' + SD.image(SD.get(f"clec{k}", "clec", **o), ci, -45, -35)
                + SD.image(SD.get(f"clec{k}d", "clec", lit=0, **o), ci, -45, -35, idd=f"{sid}-cd{k}", extra=f'opacity="{1 if k < dark else 0}"') + '</g>')
     names = "".join(label(f"{sid}-cn{k}", x + 90, y - 50, n, 24, CREAM, 700, "", "left") for k, (n, x, y) in enumerate(CUSTS))
     return st, cs, names
@@ -1401,7 +1401,7 @@ def s13d(sid, a, b):
             + label(f"{sid}-ttl", 880, 830, "charges on customer financing", 22, CREAM, 700, "opacity:0")
             + grain(sid, .12) + EF.badge("SOURCE", "Lucent Technologies Annual Report 2002 (Form 10-K, Exhibit 13) · customers schematic", 56, 30))
     dk = lambda k, t: [rev(f"#{sid}-cd{k}", {"opacity": 0}, {"opacity": 1}, t, a, .7, "power1.inOut"),
-                       rev(f"#{sid}-cu{k}", {"filter": "grayscale(0) brightness(1)"}, {"filter": "grayscale(.6) brightness(.8)"}, t, a, .7)]
+                       rev(f"#{sid}-cu{k}", {"filter": "grayscale(0) brightness(1)"}, {"filter": "grayscale(.5) brightness(.92)"}, t, a, .7)]
     js_ = [*[j for k in (0, 2, 3) for j in dk(k, t_col - .2 + k * .4)], *dk(1, t_ban - .2),
            rev(f"#{sid}-cn1", {"color": CREAM}, {"color": GOLD}, t_win - .1, a, .3),
            rev(f"#{sid}-bk", {"opacity": 0, "scale": 1.5}, {"opacity": 1, "scale": 1}, t_ban, a, .3, "back.out(2)"),
