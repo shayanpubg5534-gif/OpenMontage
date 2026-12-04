@@ -28,27 +28,28 @@ GOLD = "#f2c66d"
 
 # id: (time s, caption with *highlight*, badge kind, badge text)
 SHOTS = {
-    "E": (430.2, "it shows the sheer *scale* of the expansion.", "FORECAST", "ECB FSR Nov 2026 · analysts' estimates to 2030 · illustration, not to scale"),
+    "E": (430.2, "it shows the sheer *scale* of", "FORECAST", "ECB FSR Nov 2026 · analysts' estimates to 2030 · illustration, not to scale"),
     "A1": (450.6, "imagine a *simplified* AI economy.", "EXPLAINER", "A simplified model · fictional companies"),
-    "A2": (457.0, "produces advanced computing *chips.*", "EXPLAINER", "A simplified model · fictional companies"),
-    "A3": (462.6, "and *installs* them inside a data centre.", "EXPLAINER", "A simplified model · fictional companies"),
+    "A2": (457.0, "A semiconductor manufacturer produces advanced computing *chips.*", "EXPLAINER", "A simplified model · fictional companies"),
+    "A3": (461.0, "A cloud computing company *purchases* those", "EXPLAINER", "A simplified model · fictional companies"),
+    "A3b": (463.6, "chips and *installs* them inside a", "EXPLAINER", "A simplified model · fictional companies"),
     "A4": (477.2, "businesses and individual customers *pay*", "EXPLAINER", "A simplified model · fictional companies"),
     "A5": (489.4, "only the final customers bring in new revenue from *outside.*", "EXPLAINER", "A simplified model · fictional companies"),
     "A6": (512.1, "AI developers attract more *customers.*", "EXPLAINER", "A simplified model · fictional companies · levels illustrative"),
-    "A7": (527.6, "investing one *billion* dollars in an AI developer,", "EXPLAINER", "The marked billion · the stripe marks the chip maker's own money"),
+    "A7": (526.5, "Imagine a chip manufacturer investing *$1 billion*", "EXPLAINER", "The marked billion · the stripe marks the chip maker's own money"),
     "A8": (543.0, "purchases more chips from the *original* manufacturer.", "EXPLAINER", "The marked billion · the stripe marks the chip maker's own money"),
-    "A9": (574.2, "the chip maker can lose *twice*:", "EXPLAINER", "A simplified model · fictional companies"),
+    "A9": (576.0, "and on the *orders* it expected.", "EXPLAINER", "A simplified model · fictional companies"),
     "A10": (692.0, "And expectations can change *frighteningly* quickly.", "EXPLAINER", "A simplified model · metaphor, not to scale"),
-    "B1": (1050.4, "A railway connecting *productive* cities", "EXPLAINER", "Generic railways · an analogy"),
-    "B2": (1059.6, "places with insufficient *demand*", "EXPLAINER", "Generic railways · an analogy"),
+    "B1": (1047.5, "A railway connecting *productive* cities may", "EXPLAINER", "Generic railways · an analogy"),
+    "B2": (1059.6, "insufficient *demand* may become a financial disaster.", "EXPLAINER", "Generic railways · an analogy"),
     "B3": (1064.6, "So, is the AI bubble *bigger* than the dot-com bubble?", "EXPLAINER", "The evidence in this film · ECB FSR Nov 2026 · IMF GFSR Oct 2026"),
     "B4": (1070.6, "it is *probably bigger*,", "ESTIMATE", "ECB FSR Nov 2026 (research cited: NBER WP 35865) · internet boom 1.1 %, same source"),
     "B5": (1096.6, "And whether it is a bubble at all depends on the *returns.*", "EXPLAINER", "The evidence in this film · ECB FSR Nov 2026 · IMF GFSR Oct 2026"),
     "D1": (1378.9, "The dot-com generation learned that lesson the *hard way.*", "RECREATION", "Fictional 1999 brokerage page · Nasdaq fall from daily closes (DATA)"),
-    "D2": (1383.4, "will learn it *differently*", "", ""),
-    "D3": (1391.6, "Understanding the past. *Decoding* the present.", "", ""),
+    "D2": (1383.4, "learn it *differently* remains one of", "RECREATION", "Fictional 1999 brokerage page · Nasdaq fall from daily closes (DATA)"),
+    "D3": (1393.2, "*Decoding* the present.", "", ""),
 }
-THREE_D = ["E", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "B1", "B2", "D2", "D3"]
+THREE_D = ["E", "A1", "A2", "A3", "A3b", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "B1", "B2", "D2", "D3"]
 BADGE = {"FORECAST": C.BRASS, "ESTIMATE": C.TEAL, "EXPLAINER": "#1f7a78", "RECREATION": C.ILLUS, "DATA": "#1f7a78"}
 
 CAP_CSS = """.cap{position:absolute;left:0;right:0;bottom:60px;display:flex;justify-content:center}
@@ -79,7 +80,7 @@ def three_page(sid: str, tex: str) -> str:
     js = (EP / "production/studio3d.js").as_uri()
     body = (f'<canvas id="c"></canvas><canvas id="o" style="display:none"></canvas><div id="labels"></div>{chrome(sid)}'
             f'<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)"></div>'
-            f'<script src="vendor/three.min.js"></script><script src="{js}"></script><script src="{(HERE / "sb3d.js").as_uri()}"></script>'
+            f'<script src="vendor/three.min.js"></script><script src="{js}"></script><script src="{(HERE / "sb3d.js").as_uri()}"></script><script src="{(HERE / "sb3d_r2.js").as_uri()}"></script>'
             f'<script>renderShot({sid!r}).catch(e => {{ document.title = "ERR " + e; console.error(e); window.__done = true; }});</script>')
     return page(sid, body, data_page=tex if sid in ("D2", "D3") else "")
 

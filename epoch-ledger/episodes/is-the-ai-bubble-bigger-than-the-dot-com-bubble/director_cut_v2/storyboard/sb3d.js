@@ -12,6 +12,8 @@
   const GLOW = tex(canv(128, 128, (g, w) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.18, 'rgba(255,255,255,.55)'); r.addColorStop(.5, 'rgba(255,255,255,.12)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); }));
   const CLOUD = tex(canv(256, 256, (g, w) => { for (let i = 0; i < 70; i++) { const x = 40 + rnd() * 176, y = 70 + rnd() * 110, r = 18 + rnd() * 46, gr = g.createRadialGradient(x, y, 0, x, y, r);
     gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); } }));
+  const DETAIL = (() => { seed(77); const t = tex(canv(512, 512, (g, w) => { g.fillStyle = '#d8d8d8'; g.fillRect(0, 0, w, w); for (let i = 0; i < 9000; i++) { const v = 150 + rnd() * 105 | 0; g.fillStyle = `rgba(${v},${v},${v},.35)`; g.fillRect(rnd() * w, rnd() * w, 1 + rnd() * 5, 1 + rnd() * 3); }
+    for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(90,90,90,${.1 + rnd() * .15})`; g.lineWidth = 1 + rnd() * 2; g.beginPath(); let x = rnd() * w, y = rnd() * w; g.moveTo(x, y); for (let k = 0; k < 8; k++) { x += (rnd() - .5) * 60; y += (rnd() - .5) * 60; g.lineTo(x, y); } g.stroke(); } })); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(70, 70); return t; })();
   const glow = (par, p, col, s, op = 1) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     m.position.copy(p); m.scale.set(s, s, 1); par.add(m); return m; };
   const place = (par, name, o, x, y, z, rot = 0, s = 1) => { const g = new THREE.Group(); const info = MODELS[name](g, o || {}) || {}; g.position.set(x, y, z); g.rotation.y = rot; g.scale.setScalar(s); par.add(g); g.userData.info = info; return g; };
@@ -72,12 +74,16 @@
       if (o.mesa) { h = Math.min(h, 160 + h * .25); const r = Math.hypot((x - o.mesa[0]) / o.mesa[2], (z - o.mesa[1]) / o.mesa[3]) + n2(x * 3, z * 3) * .015; if (r > 1) h -= Math.min(1, (r - 1) * 40) * 900 + (r - 1) * 400; }
       p.setXYZ(i, x, h, z); const cliff = o.mesa && h < -40; const dd = Math.abs(x - axisX(z)), fld = dd < 700 ? (((Math.floor(x / 140) * 7 + Math.floor(z / 190) * 13) % 5) / 5) : .5; cc.copy(c0).lerp(c1, .5 + .5 * n2(x * 4, z * 4)); cc.lerp(new THREE.Color(w.P.field || 0x1e2a24), dd < 700 ? .35 * fld : 0); if (h > 500) cc.lerp(new THREE.Color(w.P.rock || 0x2a3040), Math.min(1, (h - 500) / 500) * .6); if (cliff) cc.setHSL(.07, .18, .16 + .05 * Math.sin(h * .05)); col.set([cc.r, cc.g, cc.b], i * 3); }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, metalness: 0 })); m.receiveShadow = true; w.S.add(m); return m;
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, metalness: 0, map: DETAIL })); m.receiveShadow = true; w.S.add(m); return m;
   }
-  function forest(w, pads, n, avoid) { seed(41); const geo = new THREE.ConeGeometry(9, 34, 6); geo.translate(0, 17, 0); const mat = std(w.P.tree || 0x13211c, .9, 0, { flatShading: true });
+  function conifer() { const parts = [[new THREE.CylinderGeometry(1.1, 1.6, 9, 6), 4.5], [new THREE.ConeGeometry(10, 18, 9), 15], [new THREE.ConeGeometry(8, 15, 9), 24], [new THREE.ConeGeometry(5.5, 13, 9), 32], [new THREE.ConeGeometry(3, 9, 8), 39]];
+    const pos = [], col = []; const trunk = new THREE.Color(0x2a1e16), leaf = new THREE.Color(0xffffff);
+    parts.forEach(([g, y], k) => { g.translate(0, y, 0); const q = g.toNonIndexed().attributes.position; for (let i = 0; i < q.count; i++) { pos.push(q.getX(i) * (1 + (k ? Math.sin(i * 1.7) * .08 : 0)), q.getY(i), q.getZ(i) * (1 + (k ? Math.cos(i * 2.3) * .08 : 0))); const c = k ? leaf.clone().multiplyScalar(.82 + .18 * (q.getY(i) - y + 9) / 18) : trunk; col.push(c.r, c.g, c.b); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g; }
+  function forest(w, pads, n, avoid) { seed(41); const geo = conifer(); const mat = std(0xffffff, .88, 0, { vertexColors: true });
     const im = new THREE.InstancedMesh(geo, mat, n); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(); let k = 0;
     for (let i = 0; i < n * 3 && k < n; i++) { const z = 900 - rnd() * 4400, x = axisX(z) + (rnd() - .5) * 2600; if (avoid(x, z)) continue; const h = valleyH(x, z, pads); if (h > 900) continue;
-      const s = .7 + rnd() * .9; sc.set(s, s * (.8 + rnd() * .5), s); m4.compose(V(x, h - 1, z), q, sc); im.setMatrixAt(k++, m4); }
+      const s = .7 + rnd() * .9; sc.set(s, s * (.8 + rnd() * .5), s); q.setFromAxisAngle(V(0, 1, 0), rnd() * 6.28); m4.compose(V(x, h - 1, z), q, sc); im.setColorAt(k, new THREE.Color(w.P.tree || 0x13211c).offsetHSL((rnd() - .5) * .05, (rnd() - .5) * .1, (rnd() - .5) * .05)); im.setMatrixAt(k++, m4); }
     im.count = k; im.userData.trees = true; im.castShadow = true; im.receiveShadow = true; w.S.add(im); }
   // a road (dark ribbon, dashed centre line) along a curve laid on the terrain
   function road(w, curve, pads, width = 22, n = 600) {
@@ -354,10 +360,12 @@
     aimShadow(w, q, 600, V(-.6, .3, -.7));
     const c2 = r.R.getPointAt(.36); w.clear = 0; return cam(w, V(c2.x - 40, 9, c2.z + 60), V(pq.x + 20, 16, pq.z), 24); };
 
+  window.SB = { SH, PRE, V, std, tex, canv, glow, place, valley, terrain, valleyH, forest, road, lamps, conduit, mist, rails, label, cam, at, aimShadow, sun, birds, pageMesh,
+    SITE, SS, CLOUD, GLOW, DETAIL, n2, axisX, seed: s => seed(s), rnd: () => rnd(), MODELS, M };
   // ── page entry ──────────────────────────────────────────────────────────────────────────────────────────────────
   window.renderShot = async (id, W = 1920, H = 1080) => {
     if (document.body.dataset.page) { const im = new Image(); im.src = document.body.dataset.page; await im.decode(); window.__PAGE = new THREE.Texture(im); __PAGE.colorSpace = THREE.SRGBColorSpace; __PAGE.needsUpdate = true; }
-    const preset = id === 'D2' || id === 'D3' ? 'dawn' : id[0] === 'B' ? 'dusk' : 'night';
+    const preset = SH[id].preset || (id === 'D2' || id === 'D3' ? 'dawn' : id[0] === 'B' ? 'dusk' : 'night');
     const w = makeWorld(preset, W, H); const c = SH[id](w);
     w.S.traverse(o => { if (!o.userData.trees) return; const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), z = new THREE.Matrix4().makeScale(0, 0, 0);
       for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); p.setFromMatrixPosition(m4); if (Math.hypot(p.x - c.position.x, p.z - c.position.z) < (w.clear ?? 480)) o.setMatrixAt(i, z); } o.instanceMatrix.needsUpdate = true; });

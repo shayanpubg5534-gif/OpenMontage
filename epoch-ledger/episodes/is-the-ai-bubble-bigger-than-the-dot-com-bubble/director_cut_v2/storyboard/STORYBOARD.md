@@ -136,3 +136,56 @@ Bringing back the valley from A at dawn in D closes the film's visual argument.
 
 - Approval of these compositions, or notes per still. Any still can be recomposed cheaply before animation.
 - Your current usage budget (see the note in my reply). I will check it with you before starting the expensive part, which is the A animation.
+
+---
+
+## Revision 2 (after the director's notes)
+
+**Approved and unchanged:** A1, A4, A5, A6, A8, B3–B5, D1.
+
+**What changed globally**
+- Trees: each tree is now tiered, with a trunk, smooth shading and varied colour.
+- Terrain: a surface-detail texture.
+
+These two changes carry into every valley shot, including the approved ones. They change the look only, not the composition.
+
+**Lighting no longer one navy night**
+| Shot | Lighting |
+|---|---|
+| A3b | Cool white interior of the data hall |
+| A10 | Steel-blue twilight |
+| E | Warm dusk |
+| B1 | Warm dusk |
+| B2 | Cold grey dusk |
+| D2, D3 | Dawn |
+
+**Captions.** The revised stills now show the exact locked caption pages for their timestamps. Some first-round stills had condensed the caption text. The animation will use the locked V1 caption pages without change.
+
+Code for this revision: `sb3d_r2.js`, which builds on `sb3d.js`. Stills are in the private repo at `ep1/v2/storyboard/r2/`.
+
+| Still | Time | Caption page | What changed |
+|---|---|---|---|
+| A2 | 457.0 | "A semiconductor manufacturer produces advanced computing *chips.*" | A low shot at the fab's shipping annex: six dock doors (two open and lit), dock levellers and bumpers, a striped dock edge, a canopy with LED lights, and a "SHIPPING · DOCKS 1–6" sign. The wet apron has painted bays. A forklift carries a pallet of chip crates, which carry a chip pictogram and "CHIPS · HANDLE WITH CARE". The new truck is backed onto the dock with its doors open. The fab's façade and chip emblem stay behind. |
+| A3 | 461.0 | "A cloud computing company *purchases* those" | A new truck: cab, raked windscreen, grille, chrome bumper, headlights with beams, mirrors, fuel tanks, dual wheels, side marker lights and tail lights. The corrugated trailer reads "SEMICONDUCTORS · FRAGILE". The road now has guard rails, reflector posts and lamp arms that light the road. The destination campus is floodlit and has a lit gatehouse. The camera follows close behind and to the left of the truck. |
+| **A3b (new)** | 463.6 | "chips and *installs* them inside a" | **Installation, inside the data hall.** A cold aisle between rows of server racks with status LEDs, a perforated raised floor, light strips and fibre trays. In one open rack a server sled is pulled out, with chip packages being fitted. The crate from the truck stands open on a cart beside it, which carries the chips through from the road. |
+| A7 | 526.5 | "Imagine a chip manufacturer investing *$1 billion*" | The plain blocks become banded bundles of generic notes. Each note shows a "100" with a guilloche pattern, and has no real country, issuer or portrait. The bundles have gold paper straps (the stripe marking the chip maker's own money), and one bundle is fanned open. The two ledger cards are exactly as before. |
+| A9 | 576.0 | "and on the *orders* it expected." | Exposure is lifted and the foreground is lit (road, lamps, guard rail). The developer's tower is actually dark now, with a few windows still burning, and the chip maker's fab sits clearly upstream. The two losses are separate, numbered and placed where they happen. ① *on its investment*: the gold line of the marked billion breaks before it reaches the tower. ② *on the orders it expected*: dark trucks and unshipped pallets at the fab's dock. |
+| A10 | 692.0 | "And expectations can change *frighteningly* quickly." | **Redesigned** as a built structure, not floating terrain. A concrete deck on steel girders carries the AI industry (chip maker, cloud company, AI developer). Beneath it stand one massive cast-concrete pillar rising from the lit town (paying customers) and four slender lattice scaffolds (expectations). One scaffold is buckling at mid-height, with bracing popped, but the deck stays level because the pillar holds it. The animation will show the buckle growing and then holding: weakening, not collapse. |
+| E | 430.2 | "it shows the sheer *scale* of" | A dense campus at dusk: 17 data halls, chiller yards, a substation, a hall frame under construction, cranes, pylons, and a perimeter road with lights. The outline tower has bright gold edges, a hatched glow and floor rings, and it thins into cloud. Every qualifier is kept: FORECAST, "not money spent", "illustration, not to scale". |
+| B1 | 1047.5 | "A railway connecting *productive* cities may" | A steam train (boiler, chimney, dome, cab, driving wheels and rods, tender, five lit coaches, steam plume) runs towards a lit city with a station shed, warehouses, chimneys and offices. The track has a ballast bed, timber sleepers and steel rails, with semaphore signals and telegraph wires. Warm dusk. |
+| B2 | 1059.6 | "insufficient *demand* may become a financial disaster." | An underused station: a long empty platform, one of three lamps working, a bench, a blank nameboard and a small station house with one lit window. A short train stands cold and dark. The rails are rusted and weeds grow through the ballast. The country around is empty and misty under cold grey dusk, in contrast with B1. |
+| D2 | 1383.4 | "learn it *differently* remains one of" | The page is a sheet that bends naturally in the air, smaller in frame and fully legible. It carries the RECREATION badge throughout. Sun shafts, valley haze and a flock of birds in mid-flap have replaced the simple strokes. |
+| D3 | 1393.2 | "*Decoding* the present." | The same light shafts and birds. The birds are moved clear of the title. |
+
+**Ledger readability on mobile (B3–B5).** Each verdict gets its own push-in, like B4, so the chart and qualifier being spoken fill the frame on a phone. The B5 wide recap stays as approved.
+
+**Production fixes this revision already covers**
+- Truck: rebuilt.
+- Darkness: A3 and A9 are now exposed and lit.
+- Buckling: designed as a kink with popped bracing.
+- Handwriting: stroke reveal, as noted above.
+
+**Still to do in production**
+- One continuous fog curve per camera move.
+- Animating the buckle.
+- The A2 → A3 → A3b cut pattern: a purposeful cut from the road into the hall, not continuous travel.
