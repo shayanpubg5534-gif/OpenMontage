@@ -65,23 +65,38 @@
   window.AN = { clamp, ease, ease3, ramp, sm, lerp, lerpV, camPath, growTube, pulses, dashGrow, onRoad, roll, V };
   window.SHOTS = window.SHOTS || {};
   // build the shot: base storyboard world (optional) + the shot's animation rig
-  window.setup = async (id) => { const D = SHOTS[id]; const preset = D.preset || SH[D.base]?.preset || 'night';
+  const KC = { EXPLAINER: '#1f7a78', FORECAST: '#d4a24c', ESTIMATE: '#1f7a78', RECREATION: '#8a6fb0', DATA: '#1f7a78' };
+  const badgeHTML = (kind, text) => kind ? `<b style="background:${KC[kind]}">${kind}</b><span>${text}</span>` : '';
+  // badges that change within a shot: D.badges = [[t, kind, text], …]; the old one fades out over .3 s, the new one in over .35 s
+  function badgeAt(D, t) { const el = document.getElementById('badge'); const B = D.badges; let i = 0; while (i < B.length - 1 && t >= B[i + 1][0]) i++;
+    const nx = B[i + 1], out = nx ? sm(t, nx[0] - .3, nx[0]) : 0, inn = i > 0 ? sm(t, B[i][0], B[i][0] + .35) : 1;
+    if (el.dataset.i !== String(i)) { el.dataset.i = i; el.innerHTML = badgeHTML(B[i][1], B[i][2]); }
+    el.style.display = B[i][1] ? '' : 'none'; el.style.opacity = (inn * (1 - out)).toFixed(3); }
+  // an HTML shot (no 3D world): D.html; build(w) makes its DOM and returns the rig, update(w, rig, t) poses it
+  async function setupHTML(D) { const w = { labels: [], html: true }; w.rig = await D.build(w); W0 = w; cur = D; window.__W = w;
+    if (!D.badges) { const kind = D.kind ?? 'EXPLAINER'; document.getElementById('badge').innerHTML = badgeHTML(kind, D.badge || ''); }
+    window.__ready = true; }
+  window.setup = async (id) => { const D = SHOTS[id]; if (D.html) return setupHTML(D); const preset = D.preset || SH[D.base]?.preset || 'night';
     const w = SB.makeWorld(preset, 1920, 1080); w.labels = []; const c0 = D.base ? SH[D.base](w) : null; w.cam = c0 || new THREE.PerspectiveCamera(40, 16 / 9, 2, 80000);
     if (D.keepLabels !== true) w.labels = []; else w.labels.forEach(l => { const k = (D.labT || []).find(([s]) => l.html.includes(s)); if (k) { l.t0 = k[1]; l.t1 = k[2]; } });
-    w.rig = D.build ? D.build(w, c0) : {}; if (!w.cp) w.cp = D.cam;
+    w.rig = D.build ? await D.build(w, c0) : {}; if (!w.cp) w.cp = D.cam;
     if (D.clear !== 0) { const pts = []; for (let t = D.t0; t <= D.t1; t += .25) pts.push(w.cp(t).p); clearTrees(w, pts, D.clear ?? 300); }
     if (D.staticShadow) { w.R.shadowMap.autoUpdate = false; w.R.shadowMap.needsUpdate = true; }
-    const KC = { EXPLAINER: '#1f7a78', FORECAST: '#d4a24c', ESTIMATE: '#1f7a78', RECREATION: '#8a6fb0', DATA: '#1f7a78' }; const kind = D.kind ?? 'EXPLAINER';
+    const kind = D.kind ?? 'EXPLAINER';
     document.getElementById('badge').innerHTML = kind ? `<b style="background:${KC[kind]}">${kind}</b><span>${D.badge || 'A simplified model · fictional companies'}</span>` : ''; document.getElementById('badge').style.display = kind ? '' : 'none';
     W0 = w; cur = D; window.__W = w; window.__ready = true; };
-  window.frame = async (t) => { const w = W0, D = cur, c = w.cam; const k = w.cp(t);
+  window.frame = async (t) => { const w = W0, D = cur;
+    if (D.badges) badgeAt(D, t);
+    if (w.html) { D.update(w, w.rig, t); captions(t); document.getElementById('fade').style.opacity = D.fade ? D.fade(t) : 0; await new Promise(r => requestAnimationFrame(() => r())); return true; }
+    const c = w.cam; const k = w.cp(t);
     c.position.copy(k.p); c.fov = k.fov; c.aspect = 16 / 9; c.up.set(0, 1, 0); c.lookAt(k.l); if (k.roll) c.rotateZ(k.roll); c.updateProjectionMatrix(); c.updateMatrixWorld();
     if (D.update) D.update(w, w.rig, t, c);
     if (w.fg) { const cv = document.getElementById('c'), out = document.getElementById('o'); out.width = cv.width; out.height = cv.height; out.style.width = '1920px'; out.style.height = '1080px'; out.style.display = 'block'; cv.style.display = 'none';
       const o = out.getContext('2d'); const blur = w.blur ?? 7; w.fg.visible = false; w.R.render(w.S, c); o.filter = `blur(${blur}px)`; o.drawImage(cv, 0, 0); o.filter = 'none';
       w.fg.visible = true; const keep = []; w.S.children.forEach(ch => { if (ch !== w.fg && !ch.isLight) { keep.push([ch, ch.visible]); ch.visible = false; } });
       const cc = new THREE.Color(); w.R.getClearColor(cc); const ca = w.R.getClearAlpha(); w.R.setClearColor(0, 0); w.R.setClearAlpha(0); w.R.render(w.S, c); o.drawImage(cv, 0, 0); w.R.setClearColor(cc, ca); keep.forEach(([ch, v]) => ch.visible = v); }
-    else w.R.render(w.S, c);
+    else if (!(D.skip && D.skip(t))) w.R.render(w.S, c);
+    if (w.post) w.post(t);
     drawLabels(w, t, c); captions(t);
     const fade = D.fade ? D.fade(t) : 0; document.getElementById('fade').style.opacity = fade;
     await new Promise(r => requestAnimationFrame(() => r())); return true; };

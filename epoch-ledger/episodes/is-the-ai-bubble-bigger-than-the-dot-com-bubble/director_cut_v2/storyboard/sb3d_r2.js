@@ -406,7 +406,7 @@
     telegraph(w, r.L, -1, 12, .2, 1); semaphore(w, V(-40, 0, -360), 0, true); semaphore(w, V(44, 0, -380), 0, false);
     city(w, -1000, -3500);
     for (let i = 0; i < 40; i++) { const z = -400 - i * 80; glow(w.S, V(-260 - i * 12 + (i % 3) * 40, 3, z), 0xffd9a0, 8, .7); }   // farms and lamps along the line
-    const q = r.L.getPointAt(.105), t = r.L.getTangentAt(.105); steamTrain(w.S, q.x, 0, q.z, Math.atan2(-t.z, t.x) + Math.PI, { n: 5, lit: .95 });
+    const q = r.L.getPointAt(.105), t = r.L.getTangentAt(.105); const tr = steamTrain(w.S, q.x, 0, q.z, Math.atan2(-t.z, t.x) + Math.PI, { n: 5, lit: .95 }); w.refs = { L: r.L, R: r.R, tr };
     seed(3); for (let i = 0; i < 160; i++) { const x = -1800 + rnd() * 1400, z = -400 - rnd() * 2600; if (Math.abs(x - r.L.getPointAt(Math.min(1, Math.max(0, (-z - 200) / 3000))).x) < 60) continue; place(w.S, 'house', { lit: .6, seed: i }, x, 0, z, rnd() * 6, 1.4); }
     label(w, V(-1000, 360, -3600), 'productive cities<small>busy trains, long-term returns</small>', 'plabel', 'border-color:#ffc24a;font-size:28px');
     aimShadow(w, V(-60, 0, -500), 700, V(-.5, .35, -.8)); w.moon.intensity = 2.4;
@@ -526,8 +526,8 @@
     box(hs, 16, .8, 70, -23, 17, 0, std(0x30302e, .7, .3)); for (const dz of [-30, -10, 10, 30]) cyl(hs, .5, .5, 11, -30, 11.5, dz, std(0x2a2a2a, .6, .5), 8);   // canopy
     box(hs, .3, 3.5, .3, -15.4, 12, -17, std(0x1a1a1a, .6, .4)); box(hs, .5, 2.5, 2.5, -16, 13.5, -17, new THREE.MeshStandardMaterial({ color: 0x202020, emissive: 0xffc070, emissiveIntensity: .8 }));
     // platform furniture: the one working lamp, two dead ones, an empty bench, a blank nameboard
-    const lampAt = (s2, on) => { const q = pq.clone().addScaledVector(pn, 19).addScaledVector(pt, s2); cyl(S, .5, .7, 22, q.x, 17, q.z, std(0x1a1a1c, .6, .4), 8); box(S, 2.4, 3, 2.4, q.x, 29, q.z, new THREE.MeshStandardMaterial({ color: 0x202020, emissive: on ? 0xffc070 : 0, emissiveIntensity: 2 }));
-      if (on) { glow(S, V(q.x, 29, q.z), 0xffc070, 26, .9); spot(S, V(q.x, 30, q.z), V(q.x, 0, q.z), 0xffc070, 1.4e4, 80, .9, .7, true); } };
+    const lampRef = {}; const lampAt = (s2, on) => { const q = pq.clone().addScaledVector(pn, 19).addScaledVector(pt, s2); cyl(S, .5, .7, 22, q.x, 17, q.z, std(0x1a1a1c, .6, .4), 8); const hd = box(S, 2.4, 3, 2.4, q.x, 29, q.z, new THREE.MeshStandardMaterial({ color: 0x202020, emissive: on ? 0xffc070 : 0, emissiveIntensity: 2 }));
+      if (on) { lampRef.g = glow(S, V(q.x, 29, q.z), 0xffc070, 26, .9); lampRef.s = spot(S, V(q.x, 30, q.z), V(q.x, 0, q.z), 0xffc070, 1.4e4, 80, .9, .7, true); lampRef.m = hd.material; } };
     lampAt(-70, false); lampAt(-10, true); lampAt(60, false);
     const bq = pq.clone().addScaledVector(pn, 27).addScaledVector(pt, 8); const bn = new THREE.Group(); bn.position.set(bq.x, 6, bq.z); bn.rotation.y = ang; S.add(bn);
     const wd = std(0x5a4a38, .9, 0), ir = std(0x1a1a1c, .6, .5); for (const dz of [-5, 5]) { box(bn, 3.2, 2.6, .4, 0, 1.3, dz, ir); box(bn, .4, 5, .4, 1.6, 3.2, dz, ir); }
@@ -541,7 +541,7 @@
       box(tr, 22, .3, .3, 9, 14.5, s2 * 4.9, std(0xc8a050, .25, .9)); }   // handrails
     cyl(tr, 1.6, 2.0, 2.6, 4, 16.4, 0, std(0x2e3a36, .35, .55), 16); cyl(tr, .35, .35, 2.4, -1, 17.6, 0, std(0xc8a050, .25, .9), 8); box(tr, 1.2, 1.6, 1.6, 27.6, 14.6, 0, std(0x1a1a1a, .5, .5));
     tr.traverse(o => { if (o.material && o.material.color && o.material.color.getHex() === 0x141820) { o.material = o.material.clone(); o.material.emissive.set(0x7a8aa0); o.material.emissiveIntensity = .22; } });
-    seed(52); for (let i = 0; i < 7; i++) { const s3 = new THREE.Sprite(new THREE.SpriteMaterial({ map: CLOUD, color: 0xc8ccd4, transparent: true, opacity: .16 - i * .018, depthWrite: false })); s3.position.set(23 - i * 3, 23 + i * 3, (rnd() - .5) * 6); s3.scale.set(10 + i * 5, 8 + i * 4, 1); tr.add(s3); }
+    const steam = []; seed(52); for (let i = 0; i < 7; i++) { const s3 = new THREE.Sprite(new THREE.SpriteMaterial({ map: CLOUD, color: 0xc8ccd4, transparent: true, opacity: .16 - i * .018, depthWrite: false })); s3.position.set(23 - i * 3, 23 + i * 3, (rnd() - .5) * 6); s3.scale.set(10 + i * 5, 8 + i * 4, 1); tr.add(s3); steam.push(s3); }
     // telegraph line along the unused branch; one pole leaning
     telegraph(w, R, 1, 12, .3, .75);
     // cold air: low mist in the hollows, a pale sky glow behind the hills
@@ -549,10 +549,11 @@
     const fill = new THREE.DirectionalLight(0x9ab0d0, .9); fill.position.set(pq.x - 400, 300, pq.z + 600); S.add(fill);
     S.fog.density = .00009; w.R.toneMappingExposure = 1.55; aimShadow(w, pq, 260, V(-.35, .45, -.8)); w.moon.intensity = 2.2;
     label(w, tq.clone().add(V(0, 40, 0)), 'too few passengers<small>a financial disaster</small>', 'plabel', 'border-color:#d0503a;font-size:28px;margin-left:40px');
+    w.refs = { R, L, pq, pt, pn, lampRef, tr, tq, tim, bim, steam };
     w.clear = 0;
     const cp = pq.clone().addScaledVector(pt, -45).addScaledVector(pn, -40);
     spot(S, cp.clone().add(V(0, 26, 0)).addScaledVector(pt, 40), V(tq.x, 4, tq.z), 0xc0d0ea, 2.2e4, 220, .32, .6, false); const lk = pq.clone().addScaledVector(pt, 52).addScaledVector(pn, 18);
     return cam(w, V(cp.x, 13, cp.z), V(lk.x, 13, lk.z), 40); };
   SH.B2.preset = 'duskCold';
-  window.SB2 = { truck2, chipPallet, forklift, roadDetail, campusLights, box, cyl, spot, ptl, beam, emis, T, crateMat, NOTE, STRAP, steamTrain };
+  window.SB2 = { SPOKES, track, steamTrain2: steamTrain, truck2, chipPallet, forklift, roadDetail, campusLights, box, cyl, spot, ptl, beam, emis, T, crateMat, NOTE, STRAP, steamTrain };
 })();

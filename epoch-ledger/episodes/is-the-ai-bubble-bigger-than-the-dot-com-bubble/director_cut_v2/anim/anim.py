@@ -7,7 +7,7 @@ Each page builds one shot's world once; rec.mjs then calls frame(t) for every fr
 Captions are the film's own pages (artifacts/caption_phrases.json) with the kit's timing and look.
 """
 from __future__ import annotations
-import json, math, sys
+import base64, json, math, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,7 +20,7 @@ FPS = 30
 
 # the three V1 spans Sequence A replaces (absolute frames, V1 act2 chunk boundaries)
 SPANS = {"S1": (13441, 17345), "S2": (18823, 19172), "S3": (20223, 20843)}
-SEQ_SPANS = {"A": SPANS, "E": {"E": (12838, 12957)}}
+SEQ_SPANS = {"A": SPANS, "E": {"E": (12838, 12957)}, "B": {"B": (31386, 32975)}, "D": {"D": (41235, 41842)}}
 # shot: (first frame, end frame)
 SHOT_F = {
     "A1": (13441, 13650), "A2": (13650, 13800), "A3": (13800, 13908), "A3b": (13908, 13998), "A3c": (13998, 14241),
@@ -28,6 +28,8 @@ SHOT_F = {
     "A7": (15741, 16059), "A8": (16059, 17115), "A9": (17115, 17345),
     "S2": (18823, 19172), "A10": (20223, 20843),
     "E": (12838, 12957),
+    "B1": (31386, 31665), "B2": (31665, 31881), "BL": (31881, 32975),
+    "D": (41235, 41842),
 }
 
 CSS = """.ecap{position:absolute;left:0;top:0;width:1920px;height:1080px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;padding-bottom:60px;box-sizing:border-box}
@@ -50,9 +52,20 @@ def caps(f0: int, f1: int) -> list:
     return out
 
 
+# derived stills: the B2 freeze and its engraving (bfreeze.py) and the storyboard's 1999 page / 2002 newspaper recreations; kept out of git
+ASSETS = WS.parent / "v2_assets"
+
+
+def assets() -> dict:
+    d = {k: (ASSETS / f).as_uri() for k, f in (("freeze", "b2_freeze.png"), ("engr", "b2_engraving.png"), ("page", "page1999.png"), ("paper", "paper2002.png"))}
+    pg = ASSETS / "page1999.png"   # WebGL will not take a file:// image as a texture: the page goes in as a data URL
+    if pg.exists(): d["pageData"] = "data:image/png;base64," + base64.b64encode(pg.read_bytes()).decode()
+    return d
+
+
 def page(shot: str) -> str:
     f0, f1 = SHOT_F[shot]
-    js = [(EP / "production/studio3d.js").as_uri(), (SB / "sb3d.js").as_uri(), (SB / "sb3d_r2.js").as_uri(), (HERE / "core.js").as_uri(), (HERE / "shots_a.js").as_uri(), (HERE / "shots_e.js").as_uri()]
+    js = [(EP / "production/studio3d.js").as_uri(), (SB / "sb3d.js").as_uri(), (SB / "sb3d_r2.js").as_uri(), (HERE / "core.js").as_uri(), (HERE / "shots_a.js").as_uri(), (HERE / "shots_e.js").as_uri(), (HERE / "shots_b.js").as_uri(), (HERE / "shots_d.js").as_uri()]
     scripts = '<script src="vendor/three.min.js"></script>' + "".join(f'<script src="{u}"></script>' for u in js)
     return f"""<!doctype html><html><head><meta charset="utf-8"><base href="{WS.as_uri()}/">
 <style>html,body{{margin:0;width:1920px;height:1080px;overflow:hidden;background:#05060a}}{C.CSS}{CSS}
@@ -61,7 +74,7 @@ canvas{{position:absolute;left:0;top:0}}#labels{{position:absolute;inset:0}}</st
 <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45) 100%)"></div>
 <div id="badge" class="etag" style="left:56px;top:44px"></div><div id="cap" class="ecap"></div>
 <div id="fade" style="position:absolute;inset:0;background:#000;opacity:0;pointer-events:none"></div>
-<script>window.CAPS = {json.dumps(caps(f0, f1))};</script>{scripts}
+<script>window.CAPS = {json.dumps(caps(f0, f1))}; window.BASSETS = {json.dumps(assets())};</script>{scripts}
 <script>setup({shot!r}).catch(e => {{ window.__err = String(e && e.stack || e); console.error(e); }});</script></body></html>"""
 
 
