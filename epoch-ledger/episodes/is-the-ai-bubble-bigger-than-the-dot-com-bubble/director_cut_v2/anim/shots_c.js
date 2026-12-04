@@ -74,14 +74,13 @@
         s.position.set(-6000 + i * 1500, 1100 + (i % 3) * 260, -3000 + ((i * 1700) % 6000)); s.scale.set(2600, 1500, 1); SC.add(s); clouds.push([s, s.position.x]); }
       // labels on their words
       const L = (p, html, t0, t1, st = '') => w.labels.push({ p, html, cls: 'plabel', st: 'font-size:30px;' + st, t0, t1 });
-      L(V(CAMP.x, 60, CAMP.z + 330), 'data-centre campus<small>the borrower</small>', 767.4, undefined, 'border-color:#9cc8ff');
+      L(V(CAMP.x, 60, CAMP.z + 330), t => 'data-centre campus<small>the borrower' + `<b style="color:#ff9a8a;opacity:${sm(t, 805.5, 805.95).toFixed(3)}"> · default</b></small>`, 767.4, undefined, 'border-color:#9cc8ff');
       L(V(0, 60, -520), 'bank district<small>the lender</small>', 769.3, undefined, 'border-color:#ffc24a');
       L(V(1700, 470, -1000), t => 'payment due' + sub(t, 778.58, 'interest, every quarter'), 768.5, 781.3, 'border-color:#f2c66d;font-size:26px');
       L(V(NB[1].x, 60, NB[1].z - 700), t => 'shareholders' + sub(t, 789.87, 'cannot demand their money back'), 783.0, 791.9, 'border-color:#6fd3c8');
-      L(V(NB[1].x, 60, NB[1].z - 700), t => 'pension funds &amp; households' + sub(t, 797.69, 'spend less as savings fall'), 793.8, 802.3, 'border-color:#6fd3c8');
-      L(V(NB[2].x, 60, NB[2].z - 1150), 'shopping streets', 797.9, 802.3, 'border-color:#ff9f8a;font-size:26px');
-      L(V(CAMP.x - 760, 60, CAMP.z + 150), 'default', 805.5, undefined, 'border-color:#d0503a;color:#ffb0a0');
-      L(V(0, 60, 520), 'lending cut back', 809.3, undefined, 'border-color:#d0503a');
+      L(V(NB[1].x, 60, NB[1].z - 700), t => 'pension funds &amp; households' + sub(t, 797.69, 'spend less as savings fall'), 793.8, 801.2, 'border-color:#6fd3c8');
+      L(V(NB[2].x, 60, NB[2].z - 1150), 'shopping streets', 797.9, 801.2, 'border-color:#ff9f8a;font-size:26px');
+        L(V(0, 60, 520), 'lending cut back', 809.3, undefined, 'border-color:#d0503a');
       return { U, pay, packets, red, flash, flashR, rings, ret, credit, clouds, gCamp, gBank, payC }; },
     cam: camPath([
       { t: 767.0, p: V(3400, 1300, -1420), l: V(3400, 0, -2000), fov: 40 }, { t: 770.4, p: V(1720, 3000, 360), l: V(1700, 0, -1000), fov: 40 },
