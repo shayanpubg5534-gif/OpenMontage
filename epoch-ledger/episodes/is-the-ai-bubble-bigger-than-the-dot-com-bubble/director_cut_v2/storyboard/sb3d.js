@@ -360,7 +360,7 @@
     aimShadow(w, q, 600, V(-.6, .3, -.7));
     const c2 = r.R.getPointAt(.36); w.clear = 0; return cam(w, V(c2.x - 40, 9, c2.z + 60), V(pq.x + 20, 16, pq.z), 24); };
 
-  window.SB = { SH, PRE, V, std, tex, canv, glow, place, valley, terrain, valleyH, forest, road, lamps, conduit, mist, rails, label, cam, at, aimShadow, sun, birds, pageMesh,
+  window.SB = { makeWorld, SH, PRE, V, std, tex, canv, glow, place, valley, terrain, valleyH, forest, road, lamps, conduit, mist, rails, label, cam, at, aimShadow, sun, birds, pageMesh,
     SITE, SS, CLOUD, GLOW, DETAIL, n2, axisX, seed: s => seed(s), rnd: () => rnd(), MODELS, M };
   // ── page entry ──────────────────────────────────────────────────────────────────────────────────────────────────
   window.renderShot = async (id, W = 1920, H = 1080) => {

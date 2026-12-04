@@ -31,6 +31,9 @@
     g.fillStyle = '#2a3040'; g.fillRect(0, H - 34, W, 34); g.fillStyle = '#c8a050'; g.fillRect(0, H - 46, W, 10);
     chipIcon(g, 380, 120, 92, '#26344a'); g.fillStyle = '#26344a'; g.font = 'bold 58px DejaVu Sans'; g.fillText('SEMICONDUCTORS', 510, 168); g.font = '30px DejaVu Sans'; g.fillText('FRAGILE · KEEP DRY · HANDLE WITH CARE', 512, 214);
     g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, W, 6); });
+  const HUB = T(64, 64, (g, W) => { g.fillStyle = '#1a1a1c'; g.beginPath(); g.arc(32, 32, 31, 0, 6.3); g.fill(); g.fillStyle = '#c8ccd2'; g.beginPath(); g.arc(32, 32, 22, 0, 6.3); g.fill();
+    g.fillStyle = '#3a3c40'; for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283; g.beginPath(); g.arc(32 + Math.cos(a) * 13, 32 + Math.sin(a) * 13, 3.2, 0, 6.3); g.fill(); } g.fillStyle = '#e8b030'; g.fillRect(30, 4, 4, 9); g.fillStyle = '#8a8e94'; g.beginPath(); g.arc(32, 32, 6, 0, 6.3); g.fill(); });
+  const hubMat = new THREE.MeshStandardMaterial({ map: HUB, roughness: .4, metalness: .6 });
   const GRILLE = T(64, 64, (g, W) => { g.fillStyle = '#1a1c20'; g.fillRect(0, 0, W, W); for (let y = 4; y < W; y += 9) { g.fillStyle = '#c8ccd2'; g.fillRect(2, y, W - 4, 4); } });
   const NOTE = T(512, 218, (g, W, H) => {   // a generic banknote: no real currency, country, portrait or issuer
     g.fillStyle = '#b9c9a6'; g.fillRect(0, 0, W, H); seed(5);
@@ -70,8 +73,11 @@
       box(g, .1, 12, 8, -21.8, 12.1, 0, emis(0xffe2b0, .25), false); const ins = ptl(g, V(-19, 15, 0), 0xffe0b0, 900, 40);
       for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) box(g, 2.6, 2.2, 2.6, -20.4 + i * 2.8, 7.2 + k * 2.3, -1.4 + j * 2.8, crateMat); }
     else box(g, .3, 12.4, 8.4, -22.1, 12.1, 0, te);
-    const wheel = (wx, wz, dual) => { for (const dz of dual ? [-.8, .8] : [0]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 1.4, 22), rub); t.rotation.x = Math.PI / 2; t.position.set(wx, 2.5, wz + dz * Math.sign(wz)); t.castShadow = true; g.add(t);
-      const h = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 1.46, 16), chrome); h.rotation.x = Math.PI / 2; h.position.copy(t.position); g.add(h); } };
+    const wheels = []; g.userData.wheels = wheels;
+    const wheel = (wx, wz, dual) => { const wg = new THREE.Group(); wg.position.set(wx, 2.5, wz); g.add(wg); wheels.push(wg); const sg = Math.sign(wz);
+      for (const dz of dual ? [-.8, .8] : [0]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 1.4, 22), rub); t.rotation.x = Math.PI / 2; t.position.set(0, 0, dz * sg); t.castShadow = true; wg.add(t);
+        const h = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 1.46, 16), chrome); h.rotation.x = Math.PI / 2; h.position.copy(t.position); wg.add(h); }
+      const cap = new THREE.Mesh(new THREE.CircleGeometry(1.7, 20), hubMat); cap.position.set(0, 0, sg * ((dual ? .8 : 0) + .74)); if (sg < 0) cap.rotation.y = Math.PI; wg.add(cap); };
     for (const s of [-1, 1]) { wheel(17.4, s * 3.4, false); wheel(7.4, s * 3.1, true); wheel(3.8, s * 3.1, true); wheel(-14, s * 3.1, true); wheel(-17.6, s * 3.1, true); }
     if (on && o.beams !== false) { for (const s of [-1, 1]) beam(g, V(22.4, 7.3, s * 3.2), V(1, -.06, s * .04), 120, 22, 0xfff2d8, .045);
       spot(g, V(22, 8, 0), V(120, -4, 0), 0xfff0d6, o.spotI ?? 6e4, 420, .42, .6, !!o.shadow); }
@@ -113,8 +119,8 @@
       c.fillStyle = 'rgba(242,198,90,.75)'; for (let x = 10; x < W; x += 85) c.fillRect(x, 0, 4, H * .7); c.fillRect(0, H * .7, W, 4); });
     const apron = new THREE.Mesh(new THREE.PlaneGeometry(110, 60), std(0xffffff, .14, .55, { map: ap })); apron.rotation.x = -Math.PI / 2; apron.position.set(54, .06, 107); apron.receiveShadow = true; L.add(apron);
     // the shipment: a truck backed onto door 3, crates going aboard; pallets waiting at door 4
-    truck2(L, 46, 0, 76.9 + 9.6, -Math.PI / 2, { s: .43, open: true, beams: false, cab: 0x2a4a6a });
-    forklift(L, 62.5, 0, 82, Math.PI / 2 + .25, 1.25);
+    const tk2 = truck2(L, 46, 0, 76.9 + 9.6, -Math.PI / 2, { s: .43, open: true, beams: false, cab: 0x2a4a6a });
+    const fk2 = forklift(L, 62.5, 0, 82, Math.PI / 2 + .25, 1.25); w.refs = { L, truck: tk2, fork: fk2 };
     for (let k = 0; k < 4; k++) chipPallet(L, 70 + (k % 2) * 1.6, 1.25, 72.5 + Math.floor(k / 2) * 1.4, 0, 1.25);
     for (let k = 0; k < 3; k++) chipPallet(L, 23 + k * 1.7, 0, 84, .1 * k, 1.25);
     // yellow bollards and a light mast
@@ -152,7 +158,7 @@
   // ── A3 · 461.0 "A cloud computing company purchases those": the truck on the valley road, the campus ahead ───────────
   SH.A3 = w => { const g = valley(w, { trucks: false, mistOp: .05, money: false }); const rc = g.roadCurve, u = .135, q = rc.getPointAt(u), t = rc.getTangentAt(u).normalize();
     const y = valleyH(q.x, q.z, g.pads);
-    truck2(w.S, q.x, y + .6, q.z, Math.atan2(-t.z, t.x), { s: 1, shadow: true, spotI: 9e4 });
+    const tk3 = truck2(w.S, q.x, y + .6, q.z, Math.atan2(-t.z, t.x), { s: 1, shadow: true, spotI: 9e4 }); w.refs = { truck: tk3, g };
     roadDetail(w, g, .07, .30, 6); campusLights(w, 'cloud');
     // the gate: gatehouse, barrier, lit canopy at the road's turn into the campus
     const gp = rc.getPointAt(.235), gt = rc.getTangentAt(.235), gs = V(-gt.z, 0, gt.x).normalize(), gh = valleyH(gp.x, gp.z, g.pads), gx = gp.clone().addScaledVector(gs, 34);
@@ -188,11 +194,12 @@
     const door = new THREE.Group(); door.position.set(rx - 5.5, 11, rz + 3); door.rotation.y = 1.9; S.add(door); box(door, .3, 22, 6, 0, 0, -3, std(0x1a1e24, .2, .7, { transparent: true, opacity: .55 }));
     const sled = new THREE.Group(); sled.position.set(rx - 9.5, 11, rz); S.add(sled); box(sled, 13, .5, 5.4, 0, 0, 0, std(0x2a2e34, .4, .7));
     box(sled, 12, .14, 5.0, 0, .32, 0, std(0x1f5a46, .5, .2));                                  // board
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const cx = -4.2 + i * 2.8, cz = -1.2 + j * 2.4; box(sled, 1.7, .18, 1.7, cx, .48, cz, std(0x2a3a2a, .4, .3)); box(sled, 1.0, .1, 1.0, cx, .62, cz, std(0xc8a050, .25, .9, { emissive: 0x6a4a10, emissiveIntensity: .4 }));
-      if (j === 0 && i < 2) for (let f = 0; f < 7; f++) box(sled, 1.6, .9, .1, cx, 1.1, cz - .7 + f * .23, std(0xb8c0c8, .3, .9)); }   // two still fitted with heatsinks
+    const chips = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const cx = -4.2 + i * 2.8, cz = -1.2 + j * 2.4; const cg = new THREE.Group(); cg.position.set(cx, .48, cz); sled.add(cg); box(cg, 1.7, .18, 1.7, 0, 0, 0, std(0x2a3a2a, .4, .3)); box(cg, 1.0, .1, 1.0, 0, .14, 0, std(0xc8a050, .25, .9, { emissive: 0x6a4a10, emissiveIntensity: .4 }));
+      if (j === 0 && i < 2) for (let f = 0; f < 7; f++) box(sled, 1.6, .9, .1, cx, 1.1, cz - .7 + f * .23, std(0xb8c0c8, .3, .9)); else chips.push(cg); }   // two still fitted with heatsinks
+    w.refs = { sled, chips, rx, rz };
     glow(S, V(rx - 9.5, 13.5, rz), 0xbfe8ff, 6, .5); spot(S, V(rx - 14, 26, rz + 8), V(rx - 9.5, 11, rz), 0xffffff, 6e3, 40, .45, .6, true);
     // the crate from the truck, on a cart, lid off: the same chips
-    const cart = new THREE.Group(); cart.position.set(4.5, 0, -15); cart.rotation.y = -.35; S.add(cart); box(cart, 6, .4, 4, 0, 5, 0, std(0x8a9098, .4, .7)); box(cart, 6, .3, 4, 0, 1.2, 0, std(0x8a9098, .4, .7));
+    const cart = new THREE.Group(); cart.position.set(4.5, 0, -15); cart.rotation.y = -.35; S.add(cart); w.refs.cart = cart; box(cart, 6, .4, 4, 0, 5, 0, std(0x8a9098, .4, .7)); box(cart, 6, .3, 4, 0, 1.2, 0, std(0x8a9098, .4, .7));
     for (const [x, z] of [[-2.8, -1.8], [2.8, -1.8], [-2.8, 1.8], [2.8, 1.8]]) { box(cart, .3, 5, .3, x, 3, z, std(0x8a9098, .4, .7)); cyl(cart, .4, .4, .3, x, .4, z, std(0x111111, .8, 0), 10).rotation.x = Math.PI / 2; }
     box(cart, 4.2, 2.6, 3.0, -.4, 6.5, 0, crateMat); const lid = box(cart, 4.3, .3, 3.1, 1.2, 8.3, .4, crateMat); lid.rotation.z = -.5;
     for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) box(cart, .9, .12, .9, -1.6 + i * 1.2, 7.85, -.6 + j * 1.2, std(0x222a22, .4, .3));
@@ -226,16 +233,17 @@
 
   // ── A9 · 576.0 "and on the orders it expected": the developer's tower dark; the chip maker's dock idle ───────────────
   SH.A9 = w => { const g = valley(w, { money: false, townGlow: 140, mistOp: .04, trucks: false });
-    g.dev.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.emissiveIntensity !== undefined) m.emissiveIntensity *= .06; if (m.color) m.color.multiplyScalar(.35); }); });
+    const devM = []; g.dev.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (devM.some(d => d.m === m)) return; devM.push({ m, e0: m.emissiveIntensity, c0: m.color ? m.color.clone() : null }); if (m.emissiveIntensity !== undefined) m.emissiveIntensity *= .06; if (m.color) m.color.multiplyScalar(.35); }); });
+    const segs = []; w.refs = { devM, segs };
     const [x, y, z] = SITE.dev, [fx, fy, fz] = SITE.fab;
     // a few windows still burning, high up
-    seed(6); for (let i = 0; i < 7; i++) glow(w.S, V(x - 40 + rnd() * 90, y + 90 + rnd() * 120, z + 52), 0xffd9a0, 10, .7);
+    seed(6); w.refs.lastLit = []; for (let i = 0; i < 7; i++) w.refs.lastLit.push(glow(w.S, V(x - 40 + rnd() * 90, y + 90 + rnd() * 120, z + 52), 0xffd9a0, 10, .7));
     // loss 1: the investment. The gold line of the marked billion from the fab to the tower, broken and fading at the tower
     const inv = new THREE.CatmullRomCurve3([at('fab', 110, 90), V(-60, 170, -1900), V(-250, 190, -1250), V(-300, 185, -1000)]);
     const pts = inv.getSpacedPoints(80); for (let i = 0; i < 80; i++) { if (i > 62 && i < 70) continue; const a = pts[i], b = pts[i + 1], k = i < 62 ? 1 : .35;
       const seg = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, a.distanceTo(b), 8), new THREE.MeshBasicMaterial({ color: i < 62 ? 0xffc24a : 0xd0503a, transparent: true, opacity: .9 * k }));
-      seg.position.copy(a).add(b).multiplyScalar(.5); seg.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); w.S.add(seg); }
-    glow(w.S, pts[66], 0xff5030, 90, .8);
+      seg.position.copy(a).add(b).multiplyScalar(.5); seg.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); w.S.add(seg); segs.push({ seg, i }); }
+    w.refs.gap = glow(w.S, pts[66], 0xff5030, 90, .8); w.refs.pts = pts; w.refs.inv = inv;
     // loss 2: the orders. Trucks parked dark at the dock, pallets that will not ship
     const F = g.fab; for (let k = 0; k < 3; k++) truck2(F, 24 + k * 14, 0, 92, -Math.PI / 2, { s: .43, lights: false });
     for (let k = 0; k < 10; k++) chipPallet(F, 60 + (k % 5) * 1.8, 0, 84 + Math.floor(k / 5) * 1.6, 0, 1.25);
@@ -276,13 +284,17 @@
     // expectations: slender lattice scaffolds; one buckles at mid-height, the deck still held by the pillar
     const lat = std(0x9aa8bc, .4, .7, { emissive: 0x1a2232, emissiveIntensity: .5 });
     const member = (par, a, b, r = 3.2) => { const m = new THREE.Mesh(new THREE.BoxGeometry(r, a.distanceTo(b), r), lat); m.position.copy(a).add(b).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); m.castShadow = true; par.add(m); };
-    const tower = (cx, cz, buckle) => { const R = 34, H = 900, N = 18, G = new THREE.Group(); G.position.set(cx, 0, cz); S.add(G);
-      const off = y => { if (!buckle) return 0; const t = y / H; return Math.max(0, 1 - Math.abs(t - .46) / .2) ** 2 * 70; };   // a kink, not a fall
+    w.refs = { deck, lat, pil };
+    const tower = (cx, cz, buckle) => { const R = 34, H = 900, N = 18, G = new THREE.Group(); G.position.set(cx, 0, cz); S.add(G); let bk = 1;
+      const off = y => { if (!buckle) return 0; const t = y / H; return Math.max(0, 1 - Math.abs(t - .46) / .2) ** 2 * 70 * bk; };   // a kink, not a fall
       const P = (a, y) => V(Math.cos(a) * R + off(y), y, Math.sin(a) * R + off(y) * .3);
+      const mem = []; const add = (ea, eb, r, popped) => { const m = new THREE.Mesh(new THREE.BoxGeometry(r, 1, r), lat); m.castShadow = true; G.add(m); mem.push({ m, ea, eb, popped }); };
       for (let k = 0; k < N; k++) { const y0 = k * H / N, y1 = (k + 1) * H / N; for (let c = 0; c < 4; c++) { const a = c * Math.PI / 2 + .785, a2 = a + Math.PI / 2;
-        member(G, P(a, y0), P(a, y1)); member(G, P(a, y1), P(a2, y1), 2.2);
-        if (!(buckle && (k === 8 || k === 9) && c % 2)) member(G, P(a, y0), P(a2, y1), 1.8); } }
-      if (buckle) { const hang = V(off(.46 * H) + R, .44 * H, 0); member(G, hang, hang.clone().add(V(16, -60, 10)), 1.8); glow(S, V(cx + 90, .46 * H, cz), 0xd0503a, 120, .35); }
+        add([a, y0], [a, y1], 3.2); add([a, y1], [a2, y1], 2.2); add([a, y0], [a2, y1], 1.8, buckle && (k === 8 || k === 9) && c % 2); } }
+      let hangM = null, red = null; if (buckle) { hangM = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1, 1.8), lat); G.add(hangM); red = glow(S, V(cx + 90, .46 * H, cz), 0xd0503a, 120, .35); }
+      const set = b => { bk = b; for (const e of mem) { const A = P(...e.ea), B = P(...e.eb); e.m.position.copy(A).add(B).multiplyScalar(.5); e.m.quaternion.setFromUnitVectors(V(0, 1, 0), B.clone().sub(A).normalize()); e.m.scale.y = A.distanceTo(B); e.m.visible = !(e.popped && b > .45); }
+        if (hangM) { const hang = V(off(.46 * H) + R, .44 * H, 0), end = hang.clone().add(V(16, -60, 10)); hangM.position.copy(hang).add(end).multiplyScalar(.5); hangM.quaternion.setFromUnitVectors(V(0, 1, 0), end.clone().sub(hang).normalize()); hangM.scale.y = hang.distanceTo(end); hangM.visible = b > .45; red.material.opacity = .35 * Math.min(1, b * 1.5); } };
+      set(1); if (buckle) w.refs.buckle = set;
       box(G, 120, 10, 120, 0, H + 5, 0, steel); };
     tower(-760, -560, false); tower(620, -620, false); tower(-720, 160, false); tower(640, 110, true);
     // twilight: cold sky, warm industry; low mist over the plain
@@ -542,4 +554,5 @@
     spot(S, cp.clone().add(V(0, 26, 0)).addScaledVector(pt, 40), V(tq.x, 4, tq.z), 0xc0d0ea, 2.2e4, 220, .32, .6, false); const lk = pq.clone().addScaledVector(pt, 52).addScaledVector(pn, 18);
     return cam(w, V(cp.x, 13, cp.z), V(lk.x, 13, lk.z), 40); };
   SH.B2.preset = 'duskCold';
+  window.SB2 = { truck2, chipPallet, forklift, roadDetail, campusLights, box, cyl, spot, ptl, beam, emis, T, crateMat, NOTE, STRAP, steamTrain };
 })();
