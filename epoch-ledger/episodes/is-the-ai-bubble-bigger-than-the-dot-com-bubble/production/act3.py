@@ -664,7 +664,7 @@ def s16a(sid, a, b):
             f'<text id="{sid}-lt" x="{YRX0 + 24}" y="640" font-family="Inter" font-weight="800" font-size="26" fill="#2a0a06" opacity="0">LONG-TERM LOAN · illustrative term</text>')
     chip0 = wrap(f"{sid}-c0", ill("processor", YRX0 + 160, 520, 190))
     chip1 = wrap(f"{sid}-c1", ill("processor", YRX0 + 7 * px + 160, 520, 190, extra='style="filter:hue-rotate(160deg) saturate(1.4) brightness(1.15)"'))
-    rp_svg, rp_js = stream(f"{sid}-rp", f"M{YRX0 + 20},630 L{YRX0 + 15 * px - 20:.0f},630", COIN_C, t_lon + 1.2, b - .1, a, b, 7, 2.6)
+    rp_svg, rp_js = stream(f"{sid}-rp", f"M{YRX0 + 20},690 L{YRX0 + 15 * px - 20:.0f},690", COIN_C, t_lon + 1.2, b - .1, a, b, 7, 2.6)
     html = (bg(LIT) + head("COMMITMENTS AND TECHNOLOGY", "The loan outlives the chip", 110, 96, 1100, 46)
             + svg(ax + loan + rp_svg + chip0 + chip1, grad(f"{sid}-gl", CORAL))
             + label(f"{sid}-l0", YRX0 + 60, 300, "today's chips", 24, CREAM, 700, "opacity:0") + label(f"{sid}-l1", int(YRX0 + 7 * px + 60), 300, "newer chips", 24, TEAL, 800, "opacity:0")
