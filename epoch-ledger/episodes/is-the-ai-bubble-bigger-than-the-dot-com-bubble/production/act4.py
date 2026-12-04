@@ -105,7 +105,7 @@ def s19a(sid, a, b):
     """1999 (a recreated brokerage page, sepia) | 2026 (the lit campus); a gold divider is drawn between them"""
     t_sev, t_dif, t_dot, t_cur, t_boo = W("several", 1099.7), W("differences", 1100.6), W("dot", 1102.1), W("current", 1103.6), W("boom.", 1104.6)
     left = (f'<div id="{sid}-L" style="position:absolute;left:0;top:0;width:958px;height:1080px;overflow:hidden;background:{SEPIA}">'
-            f'<div id="{sid}-pg" style="position:absolute;left:70px;top:300px;width:1096px;transform:scale(.74);transform-origin:0 0;filter:{SEPIA_F};'
+            f'<div id="{sid}-pg" style="position:absolute;left:60px;top:320px;width:1096px;transform:scale(.8);transform-origin:0 0;filter:{SEPIA_F};'
             f'box-shadow:0 30px 60px rgba(0,0,0,.6);background:#fff">{EF._page()}</div>'
             f'<div style="position:absolute;left:70px;top:206px;font:800 80px/1 Fraunces;color:#e8d2a0">1999</div>'
             f'<svg id="{sid}-cur" viewBox="0 0 22 30" style="position:absolute;left:0;top:0;width:26px;height:36px"><path d="M1 1 L1 23 L7 17 L11 27 L15 25 L11 16 L19 16 Z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg></div>')
@@ -125,7 +125,7 @@ def s19a(sid, a, b):
     js_ = [X.type_on(f"{sid}-t", "Several important differences", a + .1, t_dif + .5 - a),
            rev(f"#{sid}-dv", {"scaleY": 0, "transformOrigin": "50% 0%"}, {"scaleY": 1}, t_dif - .1, a, 1.1, "power2.inOut"),
            rev(f"#{sid}-L", {"opacity": 0, "x": -80}, {"opacity": 1, "x": 0}, t_dot - .4, a, .7),
-           rev(f"#{sid}-pg", {"y": 0}, {"y": -150}, t_dot - .4, a, b - t_dot + .3, "none"),
+           rev(f"#{sid}-pg", {"y": 0}, {"y": -40}, t_dot - .4, a, b - t_dot + .3, "none"),
            driver(a, b, cur, f"const c = document.getElementById('{sid}-cur');"),
            rev(f"#{sid}-R, #{sid}-y1", {"opacity": 0}, {"opacity": 1}, t_cur - .5, a, .6),
            rev(f"#{sid}-pl", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, t_cur - .4, a, .8), p_js,
@@ -156,21 +156,21 @@ def s19b(sid, a, b):
         tags += (f'<line id="{sid}-s{k}" x1="{x + CW / 2}" y1="{CY}" x2="{x + CW / 2}" y2="{CY}" stroke="#d8c8a0" stroke-width="2"/>'
                  f'<g id="{sid}-g{k}"><path d="M-70,-28 h120 l22,28 l-22,28 h-120 z" fill="#f5e6b8" stroke="#8a6a30" stroke-width="2.5"/><circle cx="34" cy="0" r="6" fill="#2a2014"/>'
                  f'<text id="{sid}-v{k}" x="-12" y="10" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="28" fill="{INK}">$0.0B</text></g>')
-        jars += (f'<g transform="translate({x + CW / 2},{CY + 285})"><path d="M-46,-62 h92 v8 q-6,4 -6,12 v86 q0,10 -10,10 h-60 q-10,0 -10,-10 v-86 q0,-8 -6,-12 z" fill="rgba(240,230,200,.08)" stroke="#d8c8a0" stroke-width="3"/>'
+        jars += (f'<g transform="translate({x + CW / 2},{CY + 250}) scale(.8)"><path d="M-46,-62 h92 v8 q-6,4 -6,12 v86 q0,10 -10,10 h-60 q-10,0 -10,-10 v-86 q0,-8 -6,-12 z" fill="rgba(240,230,200,.08)" stroke="#d8c8a0" stroke-width="3"/>'
                  f'<rect id="{sid}-j{k}" x="-38" y="44" width="76" height="0" rx="3" fill="{GREEN}" opacity=".85"/></g>')
         cracks += X.path(f"{sid}-k{k}", f"M{x + 30 + k * 9},{CY + 34} l30,40 l-18,26 l34,48 l-12,40", "#3a2a1a", 4)
     s_ = svg(cards + cracks + tags + f'<g id="{sid}-jr" opacity="0">{jars}</g>')
     body = ("for (let k = 0; k < 5; k++) { const r = I(R, t) * (0.75 + .1 * (k % 3)), bob = Math.sin(t * 1.6 + k * 1.3) * 7, x = " + str(X0 + CW // 2) + " + k * 340;"
             f" const y = {CY} - 70 - r + bob; G[k].setAttribute('transform', 'translate(' + x + ',' + y.toFixed(1) + ') rotate(' + (Math.sin(t * 1.1 + k) * 4).toFixed(2) + ')');"
             " S[k].setAttribute('y2', (y + 28).toFixed(1));"
-            f" const v = V[k] * Math.min(1, I(R, t) / 300); T[k].textContent = '$' + v.toFixed(1) + 'B';"
+            f" const v = V[k] * Math.min(1, I(R, t) / 190); T[k].textContent = '$' + v.toFixed(1) + 'B';"
             f" const h = Math.max(0, I(J, t) * (k === 4 ? .7 : 1) - (k * 3)); Q[k].setAttribute('height', h.toFixed(1)); Q[k].setAttribute('y', (44 - h).toFixed(1)); }}")
-    pre = (INTERP + f" const R = [[{a:.3f}, 0], [{t_att:.3f}, 20, 's'], [{t_val + .6:.3f}, 300, 's']], J = [[{t_lim - .3:.3f}, 26], [{b:.3f}, 6]], V = {VAL};"
+    pre = (INTERP + f" const R = [[{a:.3f}, 0], [{t_att:.3f}, 20, 's'], [{t_val + .6:.3f}, 190, 's']], J = [[{t_lim - .3:.3f}, 26], [{b:.3f}, 6]], V = {VAL};"
            f" const G = [0,1,2,3,4].map(k => document.getElementById('{sid}-g' + k)), S = [0,1,2,3,4].map(k => document.getElementById('{sid}-s' + k)),"
            f" T = [0,1,2,3,4].map(k => document.getElementById('{sid}-v' + k)), Q = [0,1,2,3,4].map(k => document.getElementById('{sid}-j' + k));")
     html = (bg(SEPIA) + head("THE DOT-COM ERA", "Sky-high valuations, thin foundations", 110, 96, 1500, 52) + s_
-            + label(f"{sid}-lw", 110, 760, "weak business models", 28, "#e8c890", 800, "opacity:0")
-            + label(f"{sid}-lj", 1280, 760, "cash to survive: limited", 28, "#e8c890", 800, "opacity:0")
+            + label(f"{sid}-lw", 130, 826, "weak business models", 28, "#e8c890", 800, "opacity:0")
+            + label(f"{sid}-lj", 1300, 826, "cash to survive: limited", 28, "#e8c890", 800, "opacity:0")
             + grain(sid, .16) + EF.badge("EXPLAINER", "Fictional companies · illustrative valuations", 56, 30))
     js_ = [driver(a, b, body, pre),
            *[rev(f"#{sid}-c{k}", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, a + .1 + .25 * k, a, .5) for k in range(5)],
@@ -194,6 +194,10 @@ def s19c(sid, a, b):
             + wrap(f"{sid}-h2", ill("hq", HX + 260, HB - 60, 230, "", None, 'style="filter:brightness(.6)"'))
             + floor_shadow(HX, HB, 260) + wrap(f"{sid}-h0", ill("hq", HX, HB, 360)))
     riv, sj = "", []
+    for k, (cx, top) in enumerate(((HX, HB - 330), (HX - 250, HB - 270), (HX + 260, HB - 270))):
+        s_, j_ = stream(f"{sid}-up{k}", f"M{cx},{top} L{cx + 20},{top - 190}", COIN_G, a + .4 + .3 * k, b, a, b, 4, 1.8)
+        riv += s_
+        sj.append(j_)
     for k, (n, w, tw) in enumerate(RIV):
         y = 300 + k * 92
         d = f"M420,{y} C700,{y} 820,{HB - 150 + k * 18} {HX - 90},{HB - 120 + k * 14}"
@@ -399,7 +403,7 @@ STR = [530 + 12 * k for k in range(6)]       # strand depths
 def fibre_scene(sid, drawn=False):
     sk = sky(f"{sid}-sk", [(0, "#1a1712"), (1, "#3a2e1e")]) + sky(f"{sid}-sk2", [(0, "#060b1a"), (1, "#16264a")])
     soil = sky(f"{sid}-so", [(0, "#4a3a28"), (1, "#1e160e")])
-    town = wrap(f"{sid}-tw", ill("town", 1240, GY + 6, 190))
+    town = wrap(f"{sid}-tw", ill("town", 1240, GY + 6, 240))
     ground = (f'<rect width="1920" height="{GY}" fill="url(#{sid}-sk)"/><rect id="{sid}-nsky" width="1920" height="{GY}" fill="url(#{sid}-sk2)" opacity="0"/>'
               f'<rect y="{GY}" width="1920" height="{1080 - GY}" fill="url(#{sid}-so)"/>'
               + "".join(f'<path d="M0,{y} Q480,{y + 10} 960,{y - 4} T1920,{y + 6}" fill="none" stroke="#2a2014" stroke-width="3" opacity=".6"/>' for y in (620, 700, 790))
@@ -428,14 +432,14 @@ def s19g(sid, a, b):
            f'stroke-width="4" stroke-dasharray="16 12" class="{sid}-dash"/></g>')
     pl_svg, pl_js = stream(f"{sid}-sp", f"M-20,{STR[2]} H1940", A2.PULSE, t_fib + 1.2, b, a, b, 2, 7.0)
     s_ = svg(f'<g id="{sid}-W" style="filter:{SEPIA_F}">{scene}{exp}{pl_svg}{plough(f"{sid}-pl")}</g>', defs)
-    meter = (f'<div id="{sid}-mt" style="position:absolute;left:1380px;top:790px;width:420px;opacity:0;font:800 22px Inter;letter-spacing:.08em;color:#e8c890">STRANDS CARRYING TRAFFIC'
+    meter = (f'<div id="{sid}-mt" style="position:absolute;left:1380px;top:700px;width:420px;opacity:0;font:800 22px Inter;letter-spacing:.08em;color:#e8c890">STRANDS CARRYING TRAFFIC'
              f'<div style="margin-top:8px;display:flex;gap:8px">' + "".join(f'<div style="flex:1;height:28px;border-radius:5px;background:{"#4ae0d0" if k == 2 else "#3a3024"};border:2px solid #8a7a5a"></div>' for k in range(6))
              + "</div></div>")
-    card = A3.doc(f"{sid}-dc", 120, 770, 380, "THE BUILDER · FIBERSPAN NETWORKS (FICTIONAL)", f'<div style="font:700 22px Inter;color:#5a2a20;margin-top:8px">heavy borrowing · traffic below plan</div>', -1.5, "opacity:0")
+    card = A3.doc(f"{sid}-dc", 120, 680, 380, "THE BUILDER · FIBERSPAN NETWORKS (FICTIONAL)", f'<div style="font:700 22px Inter;color:#5a2a20;margin-top:8px">heavy borrowing · traffic below plan</div>', -1.5, "opacity:0")
     html = (bg(SEPIA) + s_ + head("THE 1990s · BUILT AHEAD OF DEMAND", "Fibre laid for traffic that had not arrived", 110, 96, 1500, 50)
             + label(f"{sid}-lf", 110, STR[0] - 56, "fibre-optic cable", 26, "#e8c890", 800, "opacity:0")
             + label(f"{sid}-le", 1500, STR[0] - 104, "sized for expected traffic", 26, GOLD, 800, "opacity:0")
-            + meter + card + stamp(f"{sid}-ls", 330, 720, "LOSSES", CORAL, -6, 30)
+            + meter + card + stamp(f"{sid}-ls", 330, 640, "LOSSES", CORAL, -6, 30)
             + grain(sid, .18) + EF.badge("EXPLAINER", "Illustration · a generic 1990s fibre route; no measured share shown", 56, 30))
     js_ = [rev(f"#{sid}-pl", {"x": 130}, {"x": 2090}, a + .4, a, t_fut - a - .3, "power1.inOut"),
            *[X.draw(f"#{sid}-x{k}", a + .4 + .05 * k, a, t_fut - a - .3, "power1.inOut") for k in range(6)],
@@ -458,12 +462,15 @@ def s19h(sid, a, b):
         s_, j_ = stream(f"{sid}-p{k}", f"M-20,{y} H1940", A2.PULSE, t_eve + .2 + .15 * k, b, a, b, 5, 2.2 + .25 * k)
         pul += s_
         pj.append(j_)
+    s_, j_ = stream(f"{sid}-sp", f"M-20,{STR[2]} H1940", A2.PULSE, a, t_eve + .4, a, b, 2, 7.0)
+    pul += s_
+    pj.append(j_)
     ups = "".join(X.path(f"{sid}-u{k}", f"M{x},{STR[0] - 10} L{x},{GY - 40 - 30 * (k % 2)}", "#4ae0d0", 4) for k, x in enumerate((1080, 1240, 1400)))
     glow = f'<ellipse id="{sid}-gl" cx="1240" cy="{GY - 60}" rx="380" ry="120" fill="#ffcf7a" opacity="0" filter="url(#soft)"/>'
     s_ = svg(f'<g id="{sid}-W" style="filter:{SEPIA_F}">{glow}{scene}{pul}{ups}</g>', defs)
     yr, n = O.odometer(sid, "yr", 2001, 2015, 1560, 200, 110, CREAM)
     html = (bg(SEPIA) + s_ + yr + head("LATER", "The same cables, eventually busy", 110, 96, 1300, 50)
-            + label(f"{sid}-ld", 1240, GY - 190, "the digital economy", 30, "#ffd890", 800, "opacity:0", "center")
+            + label(f"{sid}-ld", 820, GY - 150, "the digital economy", 30, "#ffd890", 800, "opacity:0", "center")
             + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration · the general pattern; no measured share shown", 56, 30))
     js_ = [f"tl.set('#{sid}-W', {{ filter: '{SEPIA_F}' }}, {a:.3f});",
            mv(f"#{sid}-W", {"filter": "sepia(0) saturate(1.1) brightness(1)"}, t_yet + .1, 1.6, "power1.inOut"),
@@ -508,7 +515,7 @@ def s19i(sid, a, b):
               f'<div style="position:absolute;left:24px;top:52px;font:600 20px Inter;color:{MUTED}">value of their stake · illustrative</div></div>')
     lsvg = (f'<line x1="{LX + 20}" x2="{LX + LW}" y1="{LY + 190}" y2="{LY + 190}" stroke="#55607a" stroke-width="2" id="{sid}-l0" opacity="0"/>'
             f'<path id="{sid}-ll" d="M{P[0][0]},{P[0][1]}" fill="none" stroke="{GOLD}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>')
-    html = (bg(LIT) + svg(feed + glows + hall + bl + th + lsvg) + ledger
+    html = (bg(LIT) + svg(feed + glows + hall + bl + th) + ledger + svg(lsvg)
             + head("AND TODAY?", "A similar pattern is possible", 110, 96, 1300, 52)
             + label(f"{sid}-q", HX, HB - 330, "a similar pattern?", 28, TEAL, 800, "opacity:0", "center")
             + label(f"{sid}-sl", 110, 860 - 40, "society benefits", 30, "#ffd890", 800, "opacity:0")
@@ -717,14 +724,13 @@ def s20d(sid, a, b):
         ths += X.path(f"{sid}-t{k}", f"M{CX},{CY} L{x},{y}", GOLD, 3, 'stroke-dasharray="1 1" stroke-opacity=".7"')
     defs = '<radialGradient id="wat" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a2a44"/><stop offset=".7" stop-color="#121226"/><stop offset="1" stop-color="#07070f"/></radialGradient>'
     refl = f'<ellipse cx="1500" cy="330" rx="260" ry="40" fill="#e08060" opacity=".18" filter="url(#soft)" id="{sid}-rf"/>'
-    html = (bg(DUSK) + svg(f'<rect width="1920" height="1080" fill="url(#wat)"/>' + refl + rings + ths + stone + floats, defs)
+    html = (bg(DUSK) + svg(f'<rect width="1920" height="1080" fill="url(#wat)"/>' + rings + ths + stone + floats, defs)
             + head(K9, "Beyond technology companies", 110, 96, 1500, 52)
             + label(f"{sid}-ls", CX, CY + 70, "technology companies", 26, CREAM, 800, "opacity:0", "center")
             + label(f"{sid}-lx", 960, 860 - 40, "holding technology-related assets", 28, GOLD, 800, "opacity:0", "center")
             + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration · a hypothetical scenario, not a forecast", 56, 30))
     js_ = [rev(f"#{sid}-st", {"y": -260, "opacity": 0}, {"y": 0, "opacity": 1}, a + .05, a, t_ext - a - .1, "power2.in"), fade_up(f"#{sid}-ls", t_ext, a),
            driver(a, b, body, f"const R = [0,1,2,3,4].map(k => document.getElementById('{sid}-r' + k));"),
-           loop(f"#{sid}-rf", {"x": -20}, {"x": 20}, a, b, 2.2, True),
            *[rev(f"#{sid}-f{k}", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, tt - .3, a, .5) for k, (n, x, y, tt) in enumerate(FL)],
            *[loop(f"#{sid}-fb{k}", {"y": 0, "rotation": -1.5, "transformOrigin": "50% 50%"}, {"y": -10, "rotation": 1.5, "transformOrigin": "50% 50%"}, tt + .2, b, 1.1 + .2 * k, True) for k, (n, x, y, tt) in enumerate(FL)],
            *[X.draw(f"#{sid}-t{k}", t_exp - .2 + .2 * k, a, .7) for k in range(3)], fade_up(f"#{sid}-lx", t_exp + .3, a)]
@@ -740,7 +746,7 @@ def s20e(sid, a, b):
     road = (f'<path d="M0,{RY} C600,{RY - 20} 1200,{RY + 10} 1920,{RY - 40}" fill="none" stroke="#2a2434" stroke-width="80"/>'
             f'<path d="M0,{RY} C600,{RY - 20} 1200,{RY + 10} 1920,{RY - 40}" fill="none" stroke="#e8c890" stroke-width="4" stroke-dasharray="40 30" opacity=".5" id="{sid}-rl"/>')
     site = floor_shadow(1600, 700, 220) + wrap(f"{sid}-si", ill("dcframe_l", 1600, 700, 260, "", "dchall", w=170, d=150, h=70, frame=.35))
-    SUP = [("construction companies", "crane", None, {}, 260, 690, 300, t_con), ("electricity providers", "pylon", "pylon", dict(h=120), 700, 690, 260, t_ele),
+    SUP = [("construction companies", "crane", None, {}, 340, 690, 300, t_con), ("electricity providers", "pylon", "pylon", dict(h=120), 700, 690, 260, t_ele),
            ("equipment manufacturers", "rack", None, {}, 1120, 690, 220, t_equ)]
     sup, sj = "", []
     TRUCK = ('<g><rect x="-34" y="-22" width="48" height="26" rx="3" fill="#c89a3a" stroke="#1a1408" stroke-width="2"/><rect x="14" y="-16" width="20" height="20" rx="3" fill="#d8b050" stroke="#1a1408" stroke-width="2"/>'
@@ -794,7 +800,7 @@ def s20f(sid, a, b):
              f'<div style="margin-top:8px;height:60px;border-radius:12px;border:3px dashed {GREEN};background:rgba(10,26,18,.75);position:relative;overflow:hidden">'
              f'<div id="{sid}-mf" style="position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#1f6a44,{GREEN})"></div>'
              f'<div style="position:absolute;inset:0;text-align:center;font:900 36px/56px Fraunces;color:#d8f6e4">?</div></div></div>')
-    cost = (f'<div id="{sid}-cb" style="position:absolute;left:880px;top:740px;width:160px;opacity:0"><div id="{sid}-cf" style="margin:0 auto;width:90px;height:90px;background:{CORAL};border-radius:6px"></div>'
+    cost = (f'<div id="{sid}-cb" style="position:absolute;left:1010px;top:560px;width:160px;opacity:0"><div id="{sid}-cf" style="margin:0 auto;width:90px;height:90px;background:{CORAL};border-radius:6px"></div>'
             f'<div style="text-align:center;font:700 20px Inter;color:{CREAM};margin-top:6px">operating costs</div></div>')
     qs = "".join(f'<div class="{sid}-q" style="position:absolute;left:{1560 + k * 70}px;top:{700 - (k % 2) * 40}px;font:900 40px Fraunces;color:#d8f6e4;opacity:0">?</div>' for k in range(3))
     html = (f'<div class="full" style="background:linear-gradient(180deg,#1a1a34,#5a4a6a 55%,#e8906a 80%,#ffd08a)"></div>' + sky_div
@@ -821,24 +827,23 @@ def s20g(sid, a, b):
     """morning terrain: from a plateau, a gentle slope and a cliff; the train takes the slope"""
     t_inv, t_exp, t_gra, t_adj, t_rat, t_dra = W("investment", 1299.1), W("experience", 1300.9), W("gradual", 1302.0), W("adjustment", 1302.4), W("rather", 1303.1), W("dramatic", 1304.3)
     defs = sky(f"{sid}-sk", [(0, "#4a5a8a"), (.6, "#e8b48a"), (1, "#ffd8a0")])
-    P0, P1 = (760, 420), (1820, 760)
-    ang = math.degrees(math.atan2(P1[1] - P0[1], P1[0] - P0[0]))
+    P0, P1 = (560, 340), (1560, 340 + 1000 * .5)            # the slope runs along the plate's iso axis (dx .866, dy .5)
     terr = (f'<rect width="1920" height="1080" fill="url(#{sid}-sk)"/>'
             f'<path d="M0,{P0[1]} H{P0[0]} L{P1[0]},{P1[1]} L1920,{P1[1] + 10} V1080 H0 Z" fill="#3a3a48"/>'
             f'<path d="M0,{P0[1]} H{P0[0]} L{P1[0]},{P1[1]} L1920,{P1[1] + 10}" fill="none" stroke="#8a8aa0" stroke-width="4"/>')
     slope = X.path(f"{sid}-sl", f"M{P0[0]},{P0[1] - 6} L{P1[0]},{P1[1] - 6}", GOLD, 9)
     cliff = (f'<g id="{sid}-cl" opacity="0"><path d="M{P0[0] - 10},{P0[1]} L{P0[0] - 10},{860}" fill="none" stroke="{CORAL}" stroke-width="6" stroke-dasharray="14 12"/>'
              f'<path d="M{P0[0] - 40},{P0[1] + 30} q-30,120 0,240 t0,200" fill="none" stroke="{CORAL}" stroke-width="3" opacity=".5"/></g>')
-    tr = fig("train_go", "train", 120, n=3, full=.95, notrack=True)
-    train = f'<g id="{sid}-tr"><g transform="rotate({ang:.2f})">' + put(tr, 0, 6, 120) + "</g></g>"
-    body = (f"const u = I(K, t), x = {P0[0] - 520} + u * {P1[0] - P0[0] + 420}, y = x < {P0[0]} ? {P0[1]} : {P0[1]} + (x - {P0[0]}) * {(P1[1] - P0[1]) / (P1[0] - P0[0]):.4f};"
-            f" g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + (x < {P0[0]} ? {-ang:.2f} : 0) + ')');")
+    tr = fig("train_go", "train", 170, n=3, full=.95, notrack=True)
+    train = f'<g id="{sid}-tr">' + put(tr, 0, 30, 170) + "</g>"
+    body = (f"const u = I(K, t), x = {P0[0] + 120} + u * {P1[0] - P0[0] - 330}, y = {P0[1]} + (x - {P0[0]}) * .5774;"
+            f" g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')');")
     pre = INTERP + f" const K = [[{a:.3f}, 0], [{b:.3f}, 1, 's']], g = document.getElementById('{sid}-tr');"
-    cl, cj = motes(f"{sid}-cd", 10, (0, 150, 1920, 360), a, b, "#ffffff", 5, 0, (20, 40), .12)
+    cl, cj = motes(f"{sid}-cd", 10, (0, 150, 1920, 330), a, b, "#ffffff", 5, 0, (20, 40), .12)
     html = (bg(LIT) + svg(terr + cl + slope + cliff + train, defs)
             + head(K9, "A gradual adjustment, or a crash", 110, 96, 1500, 52)
-            + label(f"{sid}-lg", 1300, 470, "gradual adjustment", 30, "#3a2a10", 900, "opacity:0")
-            + label(f"{sid}-lc", 420, 740, "dramatic crash", 30, CORAL, 900, "opacity:0")
+            + label(f"{sid}-lg", 1180, 420, "gradual adjustment", 32, CREAM, 900, "opacity:0;text-shadow:0 2px 10px rgba(0,0,0,.6)")
+            + label(f"{sid}-lc", 180, 640, "dramatic crash", 32, CORAL, 900, "opacity:0")
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · two possible paths", 56, 30))
     js_ = [driver(a, b, body, pre), cj, X.draw(f"#{sid}-sl", t_gra - .3, a, 1.4, "power1.inOut"), fade_up(f"#{sid}-lg", t_adj, a),
            rev(f"#{sid}-cl", {"opacity": 0}, {"opacity": .75}, t_dra - .2, a, .6), fade_up(f"#{sid}-lc", t_dra, a)]
@@ -1019,7 +1024,7 @@ def s21e(sid, a, b):
     clouds = "".join(f'<ellipse class="{sid}-cl" cx="{x}" cy="{y}" rx="{rx}" ry="{rx * .32:.0f}" fill="#2a2e3e" opacity="0" filter="url(#soft)"/>'
                      for x, y, rx in ((300, 260, 420), (900, 220, 520), (1500, 280, 460), (600, 380, 380), (1300, 400, 400)))
     hall = floor_shadow(960, 850, 420) + wrap(f"{sid}-h", ill("dchall_l", 960, 850, 360, "", "dchall", w=170, d=150, h=70))
-    WD = [("excessive speculation", 320, 330, t_exc), ("overinvestment", 960, 260, t_ove), ("disappointing returns", 1600, 330, t_dis)]
+    WD = [("excessive speculation", 320, 330, t_exc), ("overinvestment", 960, 260, t_ove), ("disappointing returns", 1520, 330, t_dis)]
     words = "".join(f'<div id="{sid}-w{k}" style="position:absolute;left:{x}px;top:{y}px;transform:translateX(-50%);font:800 50px Fraunces;color:{CORAL};'
                     f'text-shadow:0 0 30px rgba(232,104,80,.6);opacity:0;white-space:nowrap">{n}</div>' for k, (n, x, y, tt) in enumerate(WD))
     rain, rj = motes(f"{sid}-rn", 40, (0, 0, 1920, 860), a, b, "#8a98b4", 13, 420, (1.5, 2.5), .35)
@@ -1051,7 +1056,7 @@ def s21f(sid, a, b):
     m, mj = motes(f"{sid}-m", 22, (500, 100, 1400, 860), a, b, "#ffe6b8", 21, -10, (2, 4), .6)
     html = (f'<div class="full" style="background:{DESK}"></div>' + svg(m)
             + card(f"{sid}-c", 560, 280, 800, 420, -2)
-            + f'<div id="{sid}-x" style="position:absolute;left:600px;top:470px;width:0;height:8px;background:#c0281a;transform:rotate(-4deg);opacity:.85"></div>'
+            + f'<div id="{sid}-x" style="position:absolute;left:600px;top:440px;width:0;height:8px;background:#c0281a;transform:rotate(-4deg);opacity:.85"></div>'
             + f'<div class="kick" style="position:absolute;left:110px;top:80px">{K10}</div>'
             + label(f"{sid}-l", 960, 760, "not the most important question", 30, CREAM, 700, "opacity:0", "center")
             + grain(sid, .16) + EF.badge("EXPLAINER", "Illustration", 56, 30))
@@ -1059,7 +1064,7 @@ def s21f(sid, a, b):
            X.type_on(f"{sid}-c-t", "Is AI useful?", t_mos, t_que + .5 - t_mos),
            rev(f"#{sid}-x", {"width": 0}, {"width": 560}, t_not + .2, a, .6, "power1.inOut"),
            fade_up(f"#{sid}-l", t_not + .5, a),
-           rev(f"#{sid}-c, #{sid}-x", {"x": 0, "rotation": -2, "filter": "blur(0px) brightness(1)"}, {"x": -420, "rotation": -9, "filter": "blur(3px) brightness(.6)"}, t_use - .2, a, 1.0, "power2.inOut"),
+           rev(f"#{sid}-c, #{sid}-x", {"x": 0, "rotation": -2, "filter": "blur(0px) brightness(1)"}, {"x": -420, "rotation": -9, "filter": "blur(3px) brightness(.6)"}, t_not + .8, a, t_use + .2 - t_not - .8, "power1.inOut"),
            push(f"#{sid}-m", a, b, 1.04)]
     return html, "\n".join(js_)
 
@@ -1136,13 +1141,13 @@ def s21i(sid, a, b):
     kite = (f'<g id="{sid}-k"><path d="M0,-60 L44,0 L0,80 L-44,0 Z" fill="{GOLD}" stroke="#5a3a08" stroke-width="3"/><path d="M0,-60 V80 M-44,0 H44" stroke="#5a3a08" stroke-width="2"/>'
             f'<path id="{sid}-tl" d="M0,80 q-20,30 0,60 t0,60" fill="none" stroke="#e8c890" stroke-width="3"/></g>')
     line_ = f'<path id="{sid}-ln" d="" fill="none" stroke="#e8e0d0" stroke-width="3"/>'
-    body = (f"const u = I(K, t), kx = {SX + 180} + u * 1100 + 18 * Math.sin(t * 1.7), ky = 640 - u * 470 + 14 * Math.sin(t * 2.3 + 1);"
+    body = (f"const u = I(K, t), kx = {SX + 180} + u * 880 + 18 * Math.sin(t * 1.7), ky = 640 - u * 420 + 14 * Math.sin(t * 2.3 + 1);"
             f" k.setAttribute('transform', 'translate(' + kx.toFixed(1) + ',' + ky.toFixed(1) + ') rotate(' + (12 * Math.sin(t * 1.3) - 10 * u).toFixed(2) + ')');"
             f" const sag = 140 * (1 - Math.min(1, u * 1.25)) + 6, mx = ({SX} + kx) / 2, my = ({SY - 70} + ky) / 2 + sag;"
             f" ln.setAttribute('d', 'M{SX},{SY - 70} Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + kx.toFixed(1) + ',' + (ky + 80).toFixed(1));"
             f" ln.setAttribute('stroke', u > .55 ? '{CORAL}' : '#e8e0d0'); ln.setAttribute('stroke-width', (3 + 2 * Math.max(0, u - .55) * 4).toFixed(2));"
             f" st.setAttribute('transform', 'rotate(' + (Math.max(0, u - .6) * 30 + (u > .8 ? Math.sin(t * 20) * 1.2 : 0)).toFixed(2) + ' {SX} {SY + 18})');"
-            f" lb.style.left = (kx + 60).toFixed(1) + 'px'; lb.style.top = (ky - 70).toFixed(1) + 'px';")
+            f" lb.style.left = (kx - 340).toFixed(1) + 'px'; lb.style.top = (ky - 70).toFixed(1) + 'px';")
     pre = (INTERP + f" const K = [[{a:.3f}, 0], [{t_vis:.3f}, .15, 's'], [{t_dan:.3f}, .35, 's'], [{t_ahe + .3:.3f}, .92, 's'], [{b:.3f}, 1, 's']],"
            f" k = document.getElementById('{sid}-k'), ln = document.getElementById('{sid}-ln'), st = document.getElementById('{sid}-sk2'), lb = document.getElementById('{sid}-lk');")
     cl, cj = motes(f"{sid}-cd", 8, (0, 120, 1920, 420), a, b, "#ffffff", 15, 0, (24, 50), .08)
@@ -1161,16 +1166,16 @@ def s21i(sid, a, b):
 def s21j(sid, a, b):
     """the 1999 brokerage page, printed and kept, yellows; −77.9 % is stamped on it"""
     t_dot, t_gen, t_lea, t_les, t_har = W("dot", 1374.9), W("generation", 1375.4), W("learned", 1376.1), W("lesson", 1377.2), W("hard", 1377.9)
-    page = (f'<div id="{sid}-pg" style="position:absolute;left:330px;top:150px;width:1096px;transform:scale(1.15) rotate(-2deg);transform-origin:0 0;'
+    page = (f'<div id="{sid}-pg" style="position:absolute;left:250px;top:200px;width:1096px;transform:scale(1.32) rotate(-2deg);transform-origin:0 0;'
             f'box-shadow:0 40px 90px rgba(0,0,0,.7);background:#fff;filter:sepia(.2) brightness(1)">{EF._page()}</div>')
     m, mj = motes(f"{sid}-m", 20, (300, 120, 1700, 860), a, b, "#ffe6b8", 31, -8, (2, 4), .5)
-    st = (f'<div id="{sid}-st" style="position:absolute;left:880px;top:420px;transform:rotate(-8deg);padding:14px 28px;border:8px solid #c0281a;border-radius:10px;'
+    st = (f'<div id="{sid}-st" style="position:absolute;left:820px;top:470px;transform:rotate(-8deg);padding:14px 28px;border:8px solid #c0281a;border-radius:10px;'
           f'color:#c0281a;background:rgba(250,240,220,.55);text-align:center;opacity:0"><div style="font:900 120px/1 Fraunces">{O.FALL:.1f}%</div>'
           f'<div style="font:800 28px Inter;letter-spacing:.06em">NASDAQ · 10 MAR 2000 → 9 OCT 2002</div></div>')
     html = (f'<div class="full" style="background:{DESK}"></div>' + page + svg(m) + st
             + f'<div class="kick" style="position:absolute;left:110px;top:80px">THE DOT-COM GENERATION</div>'
             + grain(sid, .18) + EF.badge("RECREATION", "Fictional 1999 brokerage page from the opening · Nasdaq fall from daily closes (DATA)", 56, 30))
-    js_ = [mj, rev(f"#{sid}-pg", {"filter": "sepia(.2) brightness(1)", "scale": 1.15}, {"filter": "sepia(.95) brightness(.72)", "scale": 1.05}, a + .02, a, b - a - .1, "none"),
+    js_ = [mj, rev(f"#{sid}-pg", {"filter": "sepia(.2) brightness(1)", "scale": 1.32}, {"filter": "sepia(.95) brightness(.72)", "scale": 1.24}, a + .02, a, b - a - .1, "none"),
            stamp_in(f"#{sid}-st", t_har - .1, a, -8)]
     _ = t_dot, t_gen, t_lea, t_les
     return html, "\n".join(js_)
@@ -1186,19 +1191,21 @@ def dawn(sid, a, b, sun0, sun1, light0, light1, birds=True):
             + ill("cloud", 1060, 790, 200) + ill("pylon", 1500, 790, 230, "", "pylon", h=120) + ill("hq", 330, 800, 210) + "</g>")
     bs = ""
     if birds:
-        bs = "".join(f'<path class="{sid}-bd" d="M-12,0 q6,-7 12,0 q6,-7 12,0" fill="none" stroke="#1a1420" stroke-width="3" transform="translate({x},{y})"/>' for x, y in ((-60, 380), (-140, 410), (-210, 360)))
+        bs = f'<g id="{sid}-fl">' + "".join(f'<path d="M-26,0 q13,-15 26,0 q13,-15 26,0" fill="none" stroke="#120e18" stroke-width="5" stroke-linecap="round"/>' for _ in range(9)) + "</g>"
     html = svg(f'<rect width="1920" height="1080" fill="url(#{sid}-sk)"/>' + sun + land + camp + bs, defs)
     js_ = [rev(f"#{sid}-sun", {"y": sun0}, {"y": sun1}, a, a, b - a, "none"),
            rev(f"#{sid}-cp", {"filter": f"brightness({light0})"}, {"filter": f"brightness({light1})"}, a, a, b - a, "none")]
     if birds:
-        js_.append(rev(f".{sid}-bd", {"x": 0, "y": 0}, {"x": 2200, "y": -120}, a + .3, a, b - a - .3, "none"))
+        body = ("B.forEach((g, k) => { const u = ((t - %.3f) * .09 + k * .11) %% 1.25, x = -80 + u * 2000, y = 330 - u * 160 + 40 * Math.sin(k * 2.1) + 6 * Math.sin(t * 4 + k);"
+                " g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') scale(1,' + (0.6 + 0.4 * Math.abs(Math.sin(t * 6 + k))).toFixed(2) + ')'); });" % 1375.0)
+        js_.append(driver(a, b, body, f"const B = [...document.getElementById('{sid}-fl').children];"))
     return html, js_
 
 
 def s21k(sid, a, b):
     """dawn over the campus: the sun rises behind it; the camera eases in"""
     t_whe, t_gen, t_dif, t_que, t_tim = W("Whether", 1379.1), W("generation", 1380.8), W("differently", 1382.5), W("questions", 1386.0), W("time.", 1387.4)
-    h, j = dawn(sid, a, b, 120, -10, .45, .8)
+    h, j = dawn(sid, a, b, 120, -90, .45, .8)
     html = (f'<div id="{sid}-sc" style="position:absolute;inset:0">{h}</div>'
             + label(f"{sid}-l", 960, 260, "the AI generation", 34, "#ffe8c0", 700, "opacity:0;letter-spacing:.08em", "center")
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration", 56, 30))
@@ -1210,7 +1217,7 @@ def s21k(sid, a, b):
 def s21l(sid, a, b):
     """the title over the dawn, then black"""
     t_thi, t_epo, t_und, t_dec = W("This", 1388.4), W("Epoch", 1389.2), W("understanding", 1391.1), W("decoding", 1392.8)
-    h, j = dawn(sid, a, b, -10, -70, .8, .95, False)
+    h, j = dawn(sid, a, b, -90, -150, .8, .95)
     html = (f'<div id="{sid}-sc" style="position:absolute;inset:0;transform:scale(1.06);transform-origin:45% 70%">{h}</div>'
             + f'<div id="{sid}-dk" style="position:absolute;inset:0;background:rgba(5,6,10,.55);opacity:0"></div>'
             + f'<div id="{sid}-t" style="position:absolute;left:0;top:330px;width:1920px;text-align:center;font:800 110px Fraunces;color:#f6ecd6;letter-spacing:.02em;opacity:0">The Epoch Ledger</div>'
@@ -1219,7 +1226,7 @@ def s21l(sid, a, b):
               f'Understanding the past. <span id="{sid}-u1" style="opacity:0">Decoding the present.</span></div>'
             + f'<div id="{sid}-bk" style="position:absolute;inset:0;background:#000;opacity:0"></div>')
     js_ = [*j, rev(f"#{sid}-dk", {"opacity": 0}, {"opacity": 1}, a + .05, a, 1.2),
-           rev(f"#{sid}-t", {"opacity": 0, "letterSpacing": ".2em"}, {"opacity": 1, "letterSpacing": ".02em"}, t_epo - .5, a, 1.4, "power2.out"),
+           rev(f"#{sid}-t", {"opacity": 0, "letterSpacing": "40px"}, {"opacity": 1, "letterSpacing": "2px"}, t_epo - .5, a, 1.4, "power2.out"),
            rev(f"#{sid}-r", {"scaleX": 0}, {"scaleX": 1}, t_epo, a, 1.0, "power2.inOut"),
            rev(f"#{sid}-u0", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, t_und - .1, a, .6),
            rev(f"#{sid}-u1", {"opacity": 0}, {"opacity": 1}, t_dec - .1, a, .6),
