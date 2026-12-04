@@ -20,7 +20,7 @@ FPS = 30
 
 # the three V1 spans Sequence A replaces (absolute frames, V1 act2 chunk boundaries)
 SPANS = {"S1": (13441, 17345), "S2": (18823, 19172), "S3": (20223, 20843)}
-SEQ_SPANS = {"A": SPANS, "E": {"E": (12838, 12957)}, "B": {"B": (31386, 32975)}, "D": {"D": (41235, 41842)}}
+SEQ_SPANS = {"A": SPANS, "E": {"E": (12838, 12957)}, "B": {"B": (31386, 32975)}, "D": {"D": (41235, 41842)}, "C": {"C": (23010, 24414)}}
 # shot: (first frame, end frame)
 SHOT_F = {
     "A1": (13441, 13650), "A2": (13650, 13800), "A3": (13800, 13908), "A3b": (13908, 13998), "A3c": (13998, 14241),
@@ -30,6 +30,7 @@ SHOT_F = {
     "E": (12838, 12957),
     "B1": (31386, 31665), "B2": (31665, 31881), "BL": (31881, 32975),
     "D": (41235, 41842),
+    "C": (23010, 24414),
 }
 
 CSS = """.ecap{position:absolute;left:0;top:0;width:1920px;height:1080px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;padding-bottom:60px;box-sizing:border-box}
@@ -65,7 +66,7 @@ def assets() -> dict:
 
 def page(shot: str) -> str:
     f0, f1 = SHOT_F[shot]
-    js = [(EP / "production/studio3d.js").as_uri(), (SB / "sb3d.js").as_uri(), (SB / "sb3d_r2.js").as_uri(), (HERE / "core.js").as_uri(), (HERE / "shots_a.js").as_uri(), (HERE / "shots_e.js").as_uri(), (HERE / "shots_b.js").as_uri(), (HERE / "shots_d.js").as_uri()]
+    js = [(EP / "production/studio3d.js").as_uri(), (SB / "sb3d.js").as_uri(), (SB / "sb3d_r2.js").as_uri(), (HERE / "core.js").as_uri(), (HERE / "shots_a.js").as_uri(), (HERE / "shots_e.js").as_uri(), (HERE / "shots_b.js").as_uri(), (HERE / "shots_d.js").as_uri(), (HERE / "shots_c.js").as_uri()]
     scripts = '<script src="vendor/three.min.js"></script>' + "".join(f'<script src="{u}"></script>' for u in js)
     return f"""<!doctype html><html><head><meta charset="utf-8"><base href="{WS.as_uri()}/">
 <style>html,body{{margin:0;width:1920px;height:1080px;overflow:hidden;background:#05060a}}{C.CSS}{CSS}

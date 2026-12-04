@@ -53,7 +53,8 @@ def main(run_dir: Path, seq: str = "A", pad: int = 0) -> None:
     for k, (name, (a, b)) in enumerate(items):
         order.append((name,))
         if k + 1 < len(items): order.append(("V1", b, items[k + 1][1][0]))
-    if pad: order.append(("V1", last, last + pad))
+    v1n = nframes(Path(V1))   # the film ends with V1's last frame: no pad past it
+    if pad and last < v1n: order.append(("V1", last, min(last + pad, v1n)))
     parts = []
     for o in order:
         if o[0] == "V1":
@@ -66,7 +67,7 @@ def main(run_dir: Path, seq: str = "A", pad: int = 0) -> None:
             parts.append(out / f"{o[0]}_video.mp4")
     lst = out / f"review_{seq}.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     rv = out / f"review_{seq}_video.mp4"; run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", rv)
-    a, b = first - pad, last + pad
+    a, b = first - pad, min(last + pad, v1n)
     run("ffmpeg", "-v", "error", "-y", "-i", rv, "-ss", f"{a / 30:.6f}", "-t", f"{(b - a) / 30:.6f}", "-i", NARR, "-map", "0:v", "-map", "1:a",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", out / f"seq{seq}_review_1440p.mp4")
     report["review"] = {"frames": nframes(rv), "expected": b - a, "t0": round(a / 30, 4)}
