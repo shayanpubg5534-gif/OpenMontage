@@ -458,7 +458,8 @@ def s09b(sid, a, b):
            rev(f"#{sid}-def", {"opacity": 0, "y": 14}, {"opacity": 1, "y": 0}, t_cap - .1, a, .45),
            rev(f"#{sid}-gp", {"opacity": 0}, {"opacity": 1}, t_sev - .1, a, .4)]
     for k, t in enumerate(t_names):
-        js_.append(rev(f"#{sid}-n{k}", {"opacity": 0, "x": -24}, {"opacity": 1, "x": 0}, t - .15, a, .35, "power2.out"))
+        js_.append(rev(f"#{sid}-n{k}", {"opacity": 0, "x": -60, "scale": 1.12}, {"opacity": 1, "x": 0, "scale": 1}, t - .15, a, .5, "power2.out"))
+        js_.append(mv(f"#{sid}-sl{k}", {"opacity": 0, "x": 40}, t - .3, .25))
     js_ += [X.draw(f"#{sid}-br", t_cou - .3, a, .6, "power1.inOut"),
             X.arrow_grow(f"{sid}-ar", 1236, 509, 1420, 509, t_cou, a, .5, "power2.out"),
             rev(f"#{sid}-tv", {"opacity": 0}, {"opacity": 1}, t_app - .2, a, .3),
@@ -469,7 +470,7 @@ def s09b(sid, a, b):
             mv(f"#{sid}-n0, #{sid}-n1, #{sid}-n2, #{sid}-n3, #{sid}-n4, #{sid}-n5, #{sid}-n6", {"borderColor": GOLD, "backgroundColor": "#3a2e12", "stagger": .2}, t_30 - .3, .4)]
     _ = (t_eur, t_est, t_cum)
     html += (f'<div id="{sid}-ul" style="position:absolute;left:140px;top:322px;width:0;height:5px;border-radius:3px;background:{GOLD};transform:rotate(-1.2deg)"></div>'
-             + "".join(f'<div class="{sid}-slot" style="position:absolute;left:880px;top:{236 + k * 72}px;width:260px;height:50px;border-radius:8px;'
+             + "".join(f'<div class="{sid}-slot" id="{sid}-sl{k}" style="position:absolute;left:880px;top:{236 + k * 72}px;width:260px;height:50px;border-radius:8px;'
                        f'border:3px dashed #6a7fa8;background:#0f1828;box-sizing:border-box;opacity:0"></div>' for k in range(7)))
     js_ += [rev(f"#{sid}-ul", {"width": 0}, {"width": 470}, t_eur - .2, a, 1.2, "power1.inOut"),
             X.type_on(f"{sid}-dft", "money spent on long-lived assets: data centres, chips, servers, networks, buildings", t_cap - .1, 2.1),
