@@ -94,6 +94,30 @@ def wrap(idd, inner, extra=""):
     return f'<g id="{idd}" {extra}>{inner}</g>'
 
 
+def stream(idd, d, token, t0, t1, a, b, n=6, period=2.4):
+    """a continuous stream: n tokens circulate along path d from t0 to t1 (one deterministic clock)"""
+    svg_ = f'<path id="{idd}-p" d="{d}" fill="none" stroke="none"/>' + "".join(f'<g id="{idd}-t{k}" opacity="0">{token}</g>' for k in range(n))
+    body = (f"for (let k = 0; k < {n}; k++) {{ const g = G[k]; if (t < {t0:.3f} || t > {t1:.3f}) {{ g.setAttribute('opacity', 0); continue; }}"
+            f" const u = (((t - {t0:.3f}) / {period} + k / {n}) % 1 + 1) % 1, p = P.getPointAtLength(u * Lp);"
+            f" g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')');"
+            f" g.setAttribute('opacity', Math.max(0, Math.min(1, u * 8, (1 - u) * 8, (t - {t0:.3f}) * 3, ({t1:.3f} - t) * 3))); }}")
+    pre = f"const P = document.getElementById('{idd}-p'), Lp = P.getTotalLength(), G = [...Array({n}).keys()].map(k => document.getElementById('{idd}-t' + k));"
+    return svg_, driver(a, b, body, pre)
+
+
+def playhead(idd, x0, x1, y0, y1, t0, t1, a, b, col=CREAM):
+    """a vertical playhead walking from x0 to x1 between t0 and t1: time passing on a ruler of years"""
+    svg_ = (f'<g id="{idd}" opacity="0"><line x1="0" x2="0" y1="{y0}" y2="{y1}" stroke="{col}" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>'
+            f'<path d="M-10,{y1 + 2} l10,-14 l10,14 z" fill="{col}"/></g>')
+    body = (f"const u = Math.min(1, Math.max(0, (t - {t0:.3f}) / {t1 - t0:.3f})); g.setAttribute('transform', 'translate(' + ({x0} + u * {x1 - x0}).toFixed(1) + ',0)');"
+            f" g.setAttribute('opacity', t < {t0:.3f} ? 0 : Math.min(1, (t - {t0:.3f}) * 3));")
+    return svg_, driver(a, b, body, f"const g = document.getElementById('{idd}');")
+
+
+BOND = ('<g><rect x="-15" y="-11" width="30" height="22" rx="2" fill="#f5ecd6" stroke="#8a6a30" stroke-width="2"/>'
+        '<line x1="-9" x2="9" y1="-3" y2="-3" stroke="#a08a60" stroke-width="2"/><line x1="-9" x2="4" y1="4" y2="4" stroke="#a08a60" stroke-width="2"/></g>')
+
+
 def floor_shadow(cx, by, rx, ry=None, op=.55):
     return f'<ellipse cx="{cx}" cy="{by - 4}" rx="{rx}" ry="{ry or rx * .16:.0f}" fill="#000" opacity="{op}" filter="url(#soft)"/>'
 
@@ -208,7 +232,7 @@ def s14a(sid, a, b):
     js_ = [rev(f"#{sid}-h0", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, a + .05, a, .6),
            rev(f"#{sid}-h1", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_imp, a, .6),
            rev(f"#{sid}-cr", {"opacity": 0, "y": 60}, {"opacity": 1, "y": 0}, t_imp + .4, a, .8),
-           loop(f"#{sid}-cr", {"x": 0}, {"x": -10}, t_inf, b, 1.6, True),
+           loop(f"#{sid}-cr", {"x": 0}, {"x": -10}, a + .7, b, 1.6, True),
            *[fade_up(f"#{sid}-t{k}", t_inf + .25 * k, a) for k in range(3)],
            *[X.draw(f"#{sid}-p{k}", t_inf + .3 + .25 * k, a, .8, "power1.inOut") for k in range(3)], *fl,
            mv(f"#{sid}-t2", {"scale": 1.08, "boxShadow": "0 0 30px rgba(232,104,80,.6)"}, t_fin + .4, .4)]
@@ -264,6 +288,11 @@ def fcf_drive(sid, a, b, K, extra=""):
     return driver(a, b, body, pre)
 
 
+def cash_in(sid, a, b, t0=None):
+    """the company's operating cash, arriving continuously in the green bar"""
+    return stream(f"{sid}-ci", f"M440,560 C520,560 560,{FY0 - 30} {FX['ocf'] + 30},{FY0 - 30}", COIN_G, a + .4 if t0 is None else t0, b - .1, a, b, 5, 2.0)
+
+
 def s14b(sid, a, b):
     """$10B in; $6B out to buildings, equipment and other capital; $4B left: free cash flow (simplified)"""
     t_ima, t_gen, t_10, t_ope = W("Imagine", 701.1), W("generates", 703.4), W("$10", 704.0), W("operating", 705.8)
@@ -278,12 +307,13 @@ def s14b(sid, a, b):
         s_, j_ = X.flow(sid, f"{sid}-m{k}", d, 6, COIN, t - .3, a, .22, .9, "power1.inOut")
         fl_svg += s_
         fl_js.append(j_)
+    ci_svg, ci_js = cash_in(sid, a, b)
     brace = X.path(f"{sid}-br", f"M{FX['fcf'] + FW + 30},{fy(4)} q16,0 16,16 L{FX['fcf'] + FW + 46},{FY0 - 16} q0,16 -16,16", GOLD, 4)
     html = (bg(LIT) + head("A SIMPLE EXAMPLE", "Cash in, cash out", 110, 96, 900, 46)
-            + fcf_base(sid, fl_svg + brace)
+            + fcf_base(sid, fl_svg + brace + ci_svg)
             + label(f"{sid}-sm", FX["fcf"] - 90, 800, "a simplified measure of free cash flow", 24, GOLD, 700, "opacity:0")
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · a fictional company; $ billions a year", 56, 30))
-    js_ = [fcf_drive(sid, a, b, K),
+    js_ = [fcf_drive(sid, a, b, K), ci_js,
            rev(f"#{sid}-co", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_ima, a, .6),
            rev(f"#{sid}-vocf", {"opacity": 0}, {"opacity": 1}, t_10 - .1, a, .3),
            rev(f"#{sid}-vcap", {"opacity": 0}, {"opacity": 1}, t_6 - .1, a, .3),
@@ -305,11 +335,11 @@ def s14c(sid, a, b):
             f'background:rgba(8,20,14,.85);font:800 20px Inter;color:{GREEN};opacity:0">UNCHANGED</div>')
     gap = (f'<rect id="{sid}-gap" x="{FX["fcf"] - 10}" y="{FY0}" width="{FW + 40}" height="{4 * FS}" fill="none" stroke="{CORAL}" stroke-width="3" stroke-dasharray="10 8" opacity="0"/>')
     html = (bg(LIT) + head("A SIMPLE EXAMPLE", "Spending outruns cash", 110, 96, 900, 46)
-            + fcf_base(sid, gap, show_icons=True) + lock
+            + fcf_base(sid, gap + cash_in(sid, a, b)[0], show_icons=True) + lock
             + stamp(f"{sid}-ng", FX["fcf"] - 40, 470, "NEGATIVE", CORAL, -5, 30)
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · a fictional company; $ billions a year", 56, 30))
     pulse = (f"g('z').setAttribute('stroke', t > {t_14 + .6:.3f} && t < {t_bec + 1.2:.3f} && Math.floor(t * 4) % 2 ? '{CORAL}' : '#8a98b4');")
-    js_ = [fcf_drive(sid, a, b, K, pulse),
+    js_ = [fcf_drive(sid, a, b, K, pulse), cash_in(sid, a, b)[1],
            f"tl.set('#{sid}-vocf, #{sid}-vcap, #{sid}-vfcf, #{sid}-i0, #{sid}-i1, #{sid}-i2, #{sid}-il0, #{sid}-il1, #{sid}-il2', {{ opacity: 1 }}, {a:.3f});",
            rev(f"#{sid}-i0, #{sid}-i1, #{sid}-i2", {"scale": 1, "transformOrigin": "50% 100%"}, {"scale": 1.12, "transformOrigin": "50% 100%"}, t_req, a, 1.4, "power1.inOut"),
            fade_up(f"#{sid}-lk", t_unc - .3, a), rev(f"#{sid}-gap", {"opacity": 0}, {"opacity": 1}, t_bec, a, .4),
@@ -345,10 +375,10 @@ def s14d(sid, a, b):
         fl_svg += s_
         fl_js.append(j_)
     html = (bg(LIT) + head("COVERING THE GAP", "Four ways to pay the difference", 110, 96, 1000, 46)
-            + fcf_base(sid, f'<defs>{defs}</defs>' + fill + fl_svg, show_icons=False) + cards + svg(props)
+            + fcf_base(sid, f'<defs>{defs}</defs>' + fill + fl_svg + cash_in(sid, a, b)[0], show_icons=False) + cards + svg(props)
             + tag(f"{sid}-cv", FX["fcf"] - 60, 640, "difference covered", GOLD, 22, extra="opacity:0")
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · a fictional company; any mix of the four", 56, 30))
-    js_ = [fcf_drive(sid, a, b, K), f"tl.set('#{sid}-vocf, #{sid}-vcap, #{sid}-vfcf', {{ opacity: 1 }}, {a:.3f});"]
+    js_ = [fcf_drive(sid, a, b, K), cash_in(sid, a, b)[1], f"tl.set('#{sid}-vocf, #{sid}-vcap, #{sid}-vfcf', {{ opacity: 1 }}, {a:.3f});"]
     for k, t in enumerate((t_cas, t_sel, t_rai, t_bor)):
         js_ += [rev(f"#{sid}-c{k}", {"opacity": 0, "x": 60}, {"opacity": 1, "x": 0}, t - .3, a, .45, "power2.out"),
                 rev(f"#{sid}-pr{k}", {"opacity": 0}, {"opacity": 1}, t - .1, a, .4)]
@@ -388,10 +418,11 @@ def s14e(sid, a, b):
             + label(f"{sid}-gl", 1440, 826, "free cash flow · most large US cloud companies · 2026", 24, CREAM, 700, "opacity:0", "center")
             + grain(sid, .1) + EF.badge("SOURCE", f"{ECB} · the gauge is schematic (direction only)", 56, 30))
     js_ = [rev(f"#{sid}-yr", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_by, a, .5),
+           count(f"{sid}-yr", 2023, 2026, t_by, t_hyp + .2 - t_by, "String(Math.round(v))", "power1.out"),
            stamp_in(f"#{sid}-rl", t_hyp - .1, a, -4),
            rev(f"#{sid}-co", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_by + .3, a, .6),
            rev(f"#{sid}-src", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, t_eur - .2, a, .6),
-           X.sweep(f"#{sid}-hl", t_fre - .1, a, 1.8),
+           X.sweep(f"#{sid}-hl", t_eur + .5, a, t_fre + 1.6 - t_eur - .5),
            rev(f"#{sid}-gg", {"opacity": 0}, {"opacity": 1}, t_fre - .3, a, .4),
            rev(f"#{sid}-nd", {"rotation": 35, "svgOrigin": f"{cx} {cy}"}, {"rotation": -42, "svgOrigin": f"{cx} {cy}"}, t_neg - .3, a, 1.1, "back.out(1.3)"),
            loop(f"#{sid}-nd", {"rotation": -42, "svgOrigin": f"{cx} {cy}"}, {"rotation": -38, "svgOrigin": f"{cx} {cy}"}, t_neg + .9, b, .7, True),
@@ -423,11 +454,14 @@ def s14f(sid, a, b):
     bond = (f'<div id="{sid}-bd" style="position:absolute;left:820px;top:430px;width:280px;opacity:0">'
             + doc("", 0, 0, 280, "CORPORATE BOND", '<div style="font:700 26px \'Liberation Serif\';margin-top:8px">5.25% notes due 2036</div>'
                   '<div style="font:500 18px Inter;color:#6a5a40;margin-top:6px">investment grade · illustrative</div>', -3) + '</div>')
+    s0, j0 = stream(f"{sid}-n0", "M960,560 C880,560 820,520 752,520", BOND, t_imf + .8, b - .1, a, b, 4, 1.8)
+    s1, j1 = stream(f"{sid}-n1", "M960,560 C1040,560 1080,520 1128,520", BOND, t_imf + 1.0, b - .1, a, b, 4, 1.8)
     html = (bg(LIT) + head("AND THEY ARE BORROWING", "A tenth of the bond market", 110, 96, 1100, 46)
-            + svg(tiles + sliver + lit, defs) + labs + bond
+            + svg(tiles + sliver + lit + s0 + s1, defs) + labs + bond
             + grain(sid, .1) + EF.badge("DATA", f"{IMF} · share of global investment-grade bond issuance; 2026 data to July", 56, 30))
     js_ = [rev(f"#{sid}-bd", {"opacity": 0, "y": 40, "scale": .9}, {"opacity": 1, "y": 0, "scale": 1}, t_bor - .2, a, .5, "back.out(1.5)"),
-           mv(f"#{sid}-bd", {"opacity": 0, "y": -40, "scale": .7}, t_imf + .3, .5),
+           loop(f"#{sid}-bd", {"rotation": -2}, {"rotation": 2}, t_bor + .3, t_imf + .3, .5, True),
+           mv(f"#{sid}-bd", {"opacity": 0, "y": -40, "scale": .7}, t_imf + .3, .5), j0, j1,
            rev(f"#{sid} .{sid}-w0", {"opacity": 0, "scale": .3, "transformOrigin": "50% 50%"}, {"opacity": 1, "scale": 1, "stagger": {"each": .006, "from": "start"}}, t_imf + .4, a, .3),
            rev(f"#{sid} .{sid}-w1", {"opacity": 0, "scale": .3, "transformOrigin": "50% 50%"}, {"opacity": 1, "scale": 1, "stagger": {"each": .006, "from": "start"}}, t_imf + .7, a, .3),
            fade_up(f"#{sid}-lg", t_sha, a), fade_up(f"#{sid}-who", t_mar - .3, a),
@@ -519,14 +553,15 @@ def s15b(sid, a, b):
            *[rev(f"#{sid}-sh{k}", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_sha - .1 + k * .15, a, .5) for k in range(3)],
            *[rev(f"#{sid}-ce{k}", {"opacity": 0}, {"opacity": 1}, t_sha + .3 + k * .15, a, .4) for k in range(3)],
            *[fade_up(f"#{sid}-sn{k}", t_sha + .3 + k * .15, a) for k in range(3)],
-           rev(f"#{sid}-ch", {"opacity": 0}, {"opacity": 1}, t_dis - .3, a, .4),
-           X.trace(f"{sid}-pl", pts, t_dis - .2, t_fal + 1.0 - t_dis, "power1.inOut",
+           rev(f"#{sid}-ch", {"opacity": 0}, {"opacity": 1}, a + .5, a, .4),
+           X.trace(f"{sid}-pl", pts, a + .6, t_fal + 1.0 - a - .6, "power1.inOut",
                    f"const d_ = document.getElementById('{sid}-pd'); d_.setAttribute('cx', x); d_.setAttribute('cy', y); el.setAttribute('stroke', v < 80 ? '{CORAL}' : '{GOLD}');"),
            *[rev(f"#{sid}-sv{k}", {"opacity": 0, "y": -10}, {"opacity": 1, "y": 0}, t_los - .3 + k * .12, a, .4) for k in range(3)],
            *[mv(f"#{sid}-ce{k}", {"opacity": .45}, t_los + k * .12, .5) for k in range(3)],
            X.draw(f"#{sid}-cl", t_ord, a, .9, "power1.inOut"),
            rev(f"#{sid}-x", {"opacity": 0, "scale": 2, "svgOrigin": "760 606"}, {"opacity": 1, "scale": 1, "svgOrigin": "760 606"}, t_can, a, .35, "back.out(2)"),
            fade_up(f"#{sid}-nr", t_can + .3, a)]
+    js_.append(loop(f"#{sid}-x", {"rotation": -8, "svgOrigin": "760 606"}, {"rotation": 8, "svgOrigin": "760 606"}, t_can + .5, b, .35, True))
     _ = (t_pri, t_bac)
     return html, "\n".join(js_)
 
@@ -639,7 +674,7 @@ def s16a(sid, a, b):
            rev(f"#{sid}-ln", {"attr": {"width": 0}}, {"attr": {"width": round(15 * px)}}, t_lon - .1, a, 1.4, "power2.inOut"),
            fade_up(f"#{sid}-lt", t_com, a),
            rev(f"#{sid}-c0", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_lon, a, .5), fade_up(f"#{sid}-l0", t_lon + .2, a),
-           fade_up(f"#{sid}-st", t_rem, a),
+           fade_up(f"#{sid}-st", t_rem, a), loop(f"#{sid}-ln", {"opacity": 1}, {"opacity": .72}, t_com + .5, b, .7, True),
            rev(f"#{sid}-c1", {"opacity": 0, "x": 120}, {"opacity": 1, "x": 0}, t_tec - .2, a, .7, "power2.out"), fade_up(f"#{sid}-l1", t_tec + .2, a),
            mv(f"#{sid}-c0", {"filter": "grayscale(1) brightness(.55)"}, t_out - .3, .8), stamp_in(f"#{sid}-ou", t_out, a, -6),
            loop(f"#{sid}-c1", {"y": 0}, {"y": -6}, t_out + .5, b, .9, True)]
@@ -729,8 +764,9 @@ def s16d(sid, a, b):
             f'<rect id="{sid}-c2" x="{X0 + 3 * px:.1f}" y="616" width="0" height="32" rx="6" fill="{TEAL}" opacity=".18"/>')
     icons = (wrap(f"{sid}-i0", ill("dchall_s", 230, 460, 140, "", "dchall", w=120, d=110, h=56) + ill("pylon", 430, 470, 170, "", "pylon", h=120))
              + wrap(f"{sid}-i1", ill("processor", 330, 680, 120)))
+    pw_svg, pw_js = stream(f"{sid}-pw", f"M470,402 L{X1},402", A2.PULSE, a + .5, b - .1, a, b, 8, 3.2)
     html = (bg(LIT) + head("HOW LONG THINGS LAST", "Decades for the building, a few years for the chips", 110, 96, 1400, 46)
-            + svg(ax + rows + icons, defs)
+            + svg(ax + rows + pw_svg + icons, defs)
             + label(f"{sid}-l0", X0 + 20, 320, "building and power connections: decades", 26, BLUE, 800, "opacity:0")
             + label(f"{sid}-l1", X0 + 20, 548, "advanced chips: about 1–3 years of economic life (ESTIMATE)", 26, TEAL, 800, "opacity:0")
             + label(f"{sid}-l2", int(X0 + 3 * px) + 20, 676, "older chips: less demanding work", 22, MUTED, 700, "opacity:0")
@@ -745,7 +781,8 @@ def s16d(sid, a, b):
            rev(f"#{sid}-c1", {"attr": {"width": 0}}, {"attr": {"width": round(2 * px, 1)}}, t_thr - .2, a, .5, "power2.out"),
            rev(f"#{sid}-c2", {"attr": {"width": 0}}, {"attr": {"width": round(4 * px, 1)}}, t_old - .1, a, 1.4, "power1.out"),
            fade_up(f"#{sid}-l2", t_les - .2, a),
-           loop(f"#{sid}-c0", {"opacity": 1}, {"opacity": .7}, t_thr + .5, b, .6, True)]
+           loop(f"#{sid}-c0", {"opacity": 1}, {"opacity": .7}, t_thr + .5, b, .6, True), pw_js,
+           loop(f"#{sid}-i1", {"filter": "brightness(1)"}, {"filter": "brightness(1.35)"}, t_chi + .4, b, .5, True)]
     return html, "\n".join(js_)
 
 
@@ -781,8 +818,10 @@ def s16e(sid, a, b):
            f'<text x="{DEP_X0 - 24}" y="{PY + 107}" text-anchor="end" font-family="Inter" font-weight="800" font-size="24" fill="{GREEN}">reported profit</text></g>')
     cond = (f'<div id="{sid}-cd" style="position:absolute;left:1300px;top:690px;width:500px;padding:12px 18px;border-radius:10px;border:2px solid {GOLD};'
             f'background:rgba(30,24,8,.8);font:700 24px/1.3 Inter;color:{CREAM};opacity:0">✓ reasonable <span style="color:{GOLD}">if the servers really last 6 years</span></div>')
+    cs_svg, cs_js = stream(f"{sid}-cs", f"M250,600 C250,420 420,338 {DEP_X0 - 10},338", COIN, t_acc + .3, t_spr + 1.2, a, b, 5, 1.6)
+    ph_svg, ph_js = playhead(f"{sid}-ph", DEP_X0, DEP_X0 + DEP_W, 280, 556, t_spr + 1.0, b - .3, a, b)
     html = (bg(LIT) + head("IN THE ACCOUNTS", "Six years instead of three", 110, 96, 1000, 46)
-            + svg(floor_shadow(250, 840, 120) + rack + dep_rows(sid) + pnl, defs) + cond
+            + svg(floor_shadow(250, 840, 120) + rack + dep_rows(sid) + pnl + cs_svg + ph_svg, defs) + cond
             + label(f"{sid}-rl", 250, 856, "the servers' cost", 24, CREAM, 700, "opacity:0", "center")
             + grain(sid, .1) + EF.badge("SOURCE", f"{ECB}: most large cloud companies · amounts illustrative", 56, 30))
     js_ = [rev(f"#{sid}-rk", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_acc - .2, a, .5), fade_up(f"#{sid}-rl", t_acc, a),
@@ -795,7 +834,7 @@ def s16e(sid, a, b):
            rev(f"#{sid}-s10", {"opacity": 1}, {"opacity": .45}, t_low, a, .5),
            rev(f"#{sid}-pf", {"attr": {"width": 300}}, {"attr": {"width": round(300 + DEP_W / 6, 1)}}, t_rai - .1, a, .9, "power2.inOut"),
            rev(f"#{sid}-cd", {"opacity": 0, "x": 30}, {"opacity": 1, "x": 0}, t_rea - .2, a, .5),
-           loop(f"#{sid} .{sid}-s0", {"opacity": 1}, {"opacity": .75, "stagger": .1}, t_las, b, .5, True)]
+           loop(f"#{sid} .{sid}-s0", {"opacity": 1}, {"opacity": .75, "stagger": .1}, t_las, b, .5, True), cs_js, ph_js]
     return html, "\n".join(js_)
 
 
@@ -819,7 +858,8 @@ def s16f(sid, a, b):
     loan = (f'<rect id="{sid}-ln" x="{FX0}" y="560" width="{DEP_W * 8 / 6:.0f}" height="62" rx="8" fill="url(#{sid}-gl)" stroke="#5a1a10" stroke-width="2"/>'
             f'<text x="{FX0 + 20}" y="600" font-family="Inter" font-weight="800" font-size="24" fill="#2a0a06">the debt that paid for them · illustrative term</text>')
     ax, _ = year_axis(f"{sid}-ax", FX0, FX0 + DEP_W * 8 / 6, 680, 8, 1, lambda v: f"yr {v}")
-    s = svg(slices + over + wd + f'<g id="{sid}-lg" opacity="0">{loan}</g>' + ax
+    ph_svg, ph_js = playhead(f"{sid}-ph", FX0, FX0 + DEP_W * 8 / 6, 250, 666, a + .3, b - .2, a, b)
+    s = svg(slices + over + wd + f'<g id="{sid}-lg" opacity="0">{loan}</g>' + ax + ph_svg
             + f'<path id="{sid}-vl" d="M{vpts[0][0]},{vpts[0][1]}" fill="none" stroke="{CREAM}" stroke-width="5" stroke-dasharray="2 0"/>'
             + f'<circle id="{sid}-vd" cx="{vpts[0][0]}" cy="{vpts[0][1]}" r="8" fill="{CREAM}" opacity="0"/>', defs)
     html = (bg(LIT) + head("IF THEY AGE FASTER", "Profits overstated, debt still due", 110, 96, 1100, 46) + s
@@ -828,7 +868,7 @@ def s16f(sid, a, b):
             + tag(f"{sid}-ot", 1360, 220, "today's profits: overstated", CORAL, 22, extra="opacity:0")
             + label(f"{sid}-sr", int(FX0 + DEP_W * 8 / 6) - 200, 636, "still to be repaid", 24, CORAL, 800, "opacity:0")
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · a hypothetical case; timings illustrative", 56, 30))
-    js_ = [f"tl.set('#{sid}-ax', {{ opacity: 1 }}, {a:.3f});",
+    js_ = [f"tl.set('#{sid}-ax', {{ opacity: 1 }}, {a:.3f});", ph_js,
            rev(f"#{sid}-vd", {"opacity": 0}, {"opacity": 1}, t_obs - .3, a, .2), fade_up(f"#{sid}-vlb", t_obs - .3, a),
            X.trace(f"{sid}-vl", vpts, t_obs - .2, t_fas + 1.4 - t_obs, "power1.out",
                    f"const d_ = document.getElementById('{sid}-vd'); d_.setAttribute('cx', x); d_.setAttribute('cy', y);"),
@@ -908,10 +948,18 @@ def s17a(sid, a, b):
            f'<text x="135" y="296" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="{MUTED}">price</text>'
            f'<text x="265" y="296" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="{MUTED}">value</text>']
     cards = "".join(m4_card(sid, k, ins[k]) for k in range(4))
-    html = (bg(LIT) + head("IS IT BIGGER?", "It depends what you measure", 110, 96, 1100, 46) + cards
+    ticks = "".join(f'<line x1="{-300 + k * 20}" x2="{-300 + k * 20}" y1="0" y2="{18 if k % 5 == 0 else 10}" stroke="#3a2c10" stroke-width="2"/>' for k in range(31))
+    intro = svg(f'<g id="{sid}-in"><g id="{sid}-bw"><g transform="translate(960,470) scale(1.5)">{BUBBLE}</g></g>'
+                f'<g transform="translate(960,700)"><g id="{sid}-tp"><rect x="-310" y="-4" width="620" height="40" rx="4" fill="#e8c860" stroke="#6a5020" stroke-width="2"/>{ticks}</g></g>'
+                f'<text x="960" y="790" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="40" fill="{CREAM}">how big? measured how?</text></g>', BUB_DEF)
+    html = (bg(LIT) + head("IS IT BIGGER?", "It depends what you measure", 110, 96, 1100, 46) + intro + cards
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · four ways to measure a bubble; needles schematic", 56, 30))
     ends = (62, -30, 48, 5)
-    js_ = []
+    js_ = [rev(f"#{sid}-in", {"opacity": 0}, {"opacity": 1}, a + .1, a, .5),
+           rev(f"#{sid}-bw", {"scale": .4, "svgOrigin": "960 470"}, {"scale": 1, "svgOrigin": "960 470"}, a + .1, a, 1.0, "elastic.out(1,.6)"),
+           loop(f"#{sid}-bw", {"y": 0}, {"y": -14}, a + 1.1, t_inf - .3, .9, True),
+           loop(f"#{sid}-tp", {"x": -40}, {"x": 40}, a + .4, t_inf - .3, 1.1, True),
+           mv(f"#{sid}-in", {"opacity": 0}, t_inf - .7, .4)]
     for k, t in enumerate((t_inf, t_mar, t_deb, t_dif)):
         js_ += [rev(f"#{sid}-m{k}", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, t - .3, a, .5, "power2.out"),
                 rev(f"#{sid}-nd{k}", {"rotation": -70, "svgOrigin": "200 130"}, {"rotation": 0, "svgOrigin": "200 130"}, t, a, .6),
@@ -949,11 +997,15 @@ def s17b(sid, a, b):
     t_sta, t_res, t_nov, t_est, t_3, t_eac, t_com, t_int, t_11 = (W("Start", 936.2), W("Research", 938.5), W("November", 941.8), W("estimated", 943.8),
                                                                   W("3%", 947.5), W("each", 950.3), W("comparison,", 955.0), W("internet", 956.2), W("1.1%.", 962.4))
     src = source_card(f"{sid}-src", 1400, 250, "EUROPEAN CENTRAL BANK", "Financial Stability Review", "Nov 2026 · research it cites: NBER WP 35865", 420)
-    html = (bg(LIT) + head("MEASURE 1 · INFRASTRUCTURE", "Bigger, relative to the economy", 110, 96, 1200, 46) + gdp_chart(sid) + src
+    site = svg(floor_shadow(300, 760, 150) + wrap(f"{sid}-st", ill("dchall_s", 260, 760, 110, "", "dchall", w=120, d=110, h=56)) + wrap(f"{sid}-cr", ill("crane", 380, 760, 260)))
+    html = (bg(LIT) + head("MEASURE 1 · INFRASTRUCTURE", "Bigger, relative to the economy", 110, 96, 1200, 46) + site + gdp_chart(sid) + src
             + label(f"{sid}-ea", 1400, 420, "each year, 2025 to 2032", 24, GOLD, 800, "opacity:0")
             + grain(sid, .1) + EF.badge("FORECAST", f"AI: research cited by the {ECB} (ESTIMATE) · internet boom 1.10%, same source", 56, 30))
     pre = INTERP + BARJS + f" const g = document.getElementById('{sid}-in'), K = {js([[a, 0, 'l'], [t_11 - .9, 0, 'l'], [t_11 + .4, 1.1, 's']])};"
-    js_ = [rev(f"#{sid}-src", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_res - .2, a, .5),
+    js_ = [rev(f"#{sid}-st, #{sid}-cr", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, a + .1, a, .5),
+           loop(f"#{sid}-cr", {"x": 0}, {"x": -10}, a + .6, b, 1.6, True),
+           rev(f"#{sid}-ai", {"attr": {"stroke-dashoffset": 0}}, {"attr": {"stroke-dashoffset": -400}}, t_est, a, b - t_est, "none"),
+           rev(f"#{sid}-src", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_res - .2, a, .5),
            rev(f"#{sid}-ai", {"attr": {"y": BY0, "height": 0}}, {"attr": {"y": BY0 - 3 * BS, "height": 3 * BS}}, t_est, a, t_3 + .4 - t_est, "power1.inOut"),
            rev(f"#{sid}-va", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_3 - .1, a, .4),
            rev(f"#{sid}-up", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_3 + .3, a, .5),
@@ -980,7 +1032,7 @@ def s17c(sid, a, b):
     js_ = [f"tl.set('#{sid}-ai', {{ attr: {{ y: {BY0 - 3 * BS}, height: {3 * BS} }} }}, {a:.3f}); tl.set('#{sid}-va, #{sid}-vi, #{sid}-up', {{ opacity: 1 }}, {a:.3f});",
            driver(a, b, f"BAR(g, {BY0}, {BY0 - 1.1 * BS});", pre),
            stamp_in(f"#{sid}-pj", t_pro - .1, a, -8),
-           rev(f"#{sid}-ai", {"attr": {"stroke-dashoffset": 0}}, {"attr": {"stroke-dashoffset": -230}}, t_ful, a, b - t_ful, "none"),
+           rev(f"#{sid}-ai", {"attr": {"stroke-dashoffset": 0}}, {"attr": {"stroke-dashoffset": -460}}, a + .05, a, b - a - .05, "none"),
            rev(f"#{sid}-ne", {"opacity": 0, "x": 30}, {"opacity": 1, "x": 0}, t_not - .3, a, .45),
            X.arrow_grow(f"{sid}-ar", BXI + BWD / 2, BY0 - 1.1 * BS - 80, BXA + BWD + 60, BY0 - 3 * BS + 20, t_con - .3, a, .8, "power2.out"),
            fade_up(f"#{sid}-cl", t_con, a),
@@ -997,7 +1049,7 @@ def s17d(sid, a, b):
     hall = fig("dchall_s", "dchall", 150, w=120, d=110, h=56)
     top = (f'<g id="{sid}-tp">' + f'<g id="{sid}-iv" opacity="0">' + put(hall, 560, 470, 150) + put(fig("crane"), 680, 480, 230) + '</g>'
            + f'<text id="{sid}-ne" x="960" y="430" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="140" fill="{CREAM}" opacity="0">≠</text>'
-           + f'<g id="{sid}-bb" opacity="0" transform="translate(1340,380)">{BUBBLE}</g>'
+           + f'<g id="{sid}-bf"><g id="{sid}-bb" opacity="0" transform="translate(1340,380)">{BUBBLE}</g></g>'
            + f'<text id="{sid}-t0" x="600" y="540" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="{GOLD}" opacity="0">larger investment</text>'
            + f'<text id="{sid}-t1" x="1340" y="540" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#9fd8ff" opacity="0">larger financial bubble?</text></g>')
     defs = BUB_DEF + grad(f"{sid}-gp", GOLD) + grad(f"{sid}-ge", GREEN)
@@ -1028,6 +1080,8 @@ def s17d(sid, a, b):
            rev(f"#{sid}-ne", {"opacity": 0, "scale": 1.6, "svgOrigin": "960 380"}, {"opacity": 1, "scale": 1, "svgOrigin": "960 380"}, t_not - .1, a, .4, "back.out(2)"),
            rev(f"#{sid}-bb", {"opacity": 0, "scale": .3, "svgOrigin": "1340 380"}, {"opacity": 1, "scale": 1, "svgOrigin": "1340 380"}, t_not + .4, a, .8, "elastic.out(1,.6)"),
            fade_up(f"#{sid}-t1", t_bub - .3, a),
+           loop(f"#{sid}-bf", {"y": 0}, {"y": -16}, t_not + 1.0, b, 1.0, True),
+           loop(f"#{sid}-iv", {"x": 0}, {"x": -8}, t_but + .5, t_mar, .9, True),
            mv(f"#{sid}-tp", {"y": -110, "scale": .6, "svgOrigin": "960 300", "opacity": .9}, t_mar - .3, .7, "power2.inOut"),
            rev(f"#{sid}-pn", {"opacity": 0}, {"opacity": 1}, t_mar, a, .4),
            driver(a, b, body, pre),
@@ -1076,16 +1130,19 @@ def s17e(sid, a, b):
     left = (f'<g id="{sid}-lf" opacity="0"><text x="200" y="300" font-family="Inter" font-weight="800" font-size="24" fill="{CREAM}" letter-spacing="2">DOT-COM BOOM · FINANCING</text>'
             f'{stack}{loans}<text x="300" y="780" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="{GOLD}">mostly shares</text>'
             f'<text x="520" y="780" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="{CORAL}">telecom loans</text></g>')
+    m_svg, m_js = stream(f"{sid}-mn", "M150,440 Q210,330 300,330", COIN, t_dot, b - .1, a, b, 4, 1.5)
+    l_svg, l_js = stream(f"{sid}-ml", "M650,420 Q600,380 530,420", COIN_C, t_tel, b - .1, a, b, 3, 1.8)
     shallow = label(f"{sid}-sh", 200, 810, "ECB: this helped keep the recession that followed shallow", 22, MUTED, 700, "opacity:0")
-    html = (bg(LIT) + head("MEASURE 3 · DEBT", "Where the picture changes", 110, 96, 1000, 46) + svg(left + chart) + shallow
-            + grain(sid, .1) + EF.badge("DATA", f"FRED UNRATE (BLS), seasonally adjusted; NBER recession Mar–Nov 2001 · {ECB} · financing mix illustrative", 56, 30))
+    html = (bg(LIT) + head("MEASURE 3 · DEBT", "Where the picture changes", 110, 96, 1000, 46) + svg(left + chart + m_svg + l_svg) + shallow
+            + grain(sid, .1) + EF.badge("DATA", "FRED UNRATE (BLS); NBER recession 2001 · ECB FSR Nov 2026 · financing mix illustrative", 56, 30))
     js_ = [rev(f"#{sid}-lf", {"opacity": 0}, {"opacity": 1}, t_deb, a, .4),
            rev(f"#{sid} .{sid}-cs", {"opacity": 0, "y": -40}, {"opacity": 1, "y": 0, "stagger": .08}, t_dot - .2, a, .3, "power2.out"),
            rev(f"#{sid} .{sid}-ls", {"opacity": 0, "y": -40}, {"opacity": 1, "y": 0, "stagger": .15}, t_tel - .2, a, .35, "power2.out"),
            fade_up(f"#{sid}-sh", t_eur, a),
            rev(f"#{sid}-uc", {"opacity": 0}, {"opacity": 1}, t_eur - .3, a, .5),
            rev(f"#{sid}-rc", {"opacity": 0}, {"opacity": .18}, t_rec - .2, a, .5), fade_up(f"#{sid}-rt", t_rec, a),
-           X.trace(f"{sid}-ul", pts, t_eve - .4, t_six + .4 - t_eve, "power1.inOut",
+           m_js, l_js,
+           X.trace(f"{sid}-ul", pts, t_eur + .2, t_six + .4 - t_eur - .2, "power1.inOut",
                    f"const d_ = document.getElementById('{sid}-ud'); d_.setAttribute('cx', x); d_.setAttribute('cy', y);"),
            fade_up(f"#{sid}-k0", t_und - .1, a), fade_up(f"#{sid}-k1", t_six - .1, a)]
     _ = (t_sha, t_bor, t_sha2, t_une)
@@ -1108,7 +1165,9 @@ def s17f(sid, a, b):
     line_ = (f'<g id="{sid}-hz" opacity="0"><line x1="520" x2="1820" y1="520" y2="520" stroke="#8a98b4" stroke-width="3" stroke-dasharray="16 10"/>'
              f'<text x="1820" y="508" text-anchor="end" font-family="Inter" font-weight="700" font-size="20" fill="{MUTED}">shown as liabilities ↑</text>'
              f'<text x="1820" y="552" text-anchor="end" font-family="Inter" font-weight="700" font-size="20" fill="{MUTED}">not shown as liabilities ↓ (US accounting rules)</text></g>')
-    defs = hatch(f"{sid}-h1", GOLD, .5) + hatch(f"{sid}-h2", "#b8a0e8", .5)
+    defs = (hatch(f"{sid}-h1", GOLD, .5) + hatch(f"{sid}-h2", "#b8a0e8", .5)
+            + f'<radialGradient id="{sid}-lg"><stop offset="0" stop-color="#fff4c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff4c8" stop-opacity="0"/></radialGradient>')
+    lamp = f'<ellipse id="{sid}-lp" cx="640" cy="685" rx="200" ry="110" fill="url(#{sid}-lg)" opacity="0"/>'
     blocks = (f'<g id="{sid}-b1" opacity="0"><rect x="560" y="590" width="390" height="190" rx="10" fill="url(#{sid}-h1)" stroke="{GOLD}" stroke-width="3" stroke-dasharray="12 8"/>'
               f'<text x="584" y="632" font-family="Inter" font-weight="800" font-size="24" fill="{GOLD}">fixed payments</text>'
               f'<text x="584" y="664" font-family="Inter" font-weight="600" font-size="21" fill="{CREAM}">future leases and purchases,</text>'
@@ -1121,12 +1180,14 @@ def s17f(sid, a, b):
     tot = (f'<div id="{sid}-tot" style="position:absolute;left:1460px;top:640px;opacity:0"><div style="font:800 52px Fraunces;color:{CREAM}">&gt; $4 trillion</div>'
            f'<div style="font:600 21px Inter;color:{MUTED}">future commitments · Q2 2026 · ECB estimate</div><div style="font:600 21px Inter;color:{MUTED}">blocks not to scale</div></div>')
     html = (bg(LIT) + head("MEASURE 3 · DEBT", "Leaning on borrowing, some of it hard to see", 110, 96, 1300, 46)
-            + svg(floor_shadow(280, 500, 160) + firm + line_ + blocks, defs) + bs + tot
+            + svg(floor_shadow(280, 500, 160) + firm + line_ + lamp + blocks, defs) + bs + tot
             + label(f"{sid}-fl", 280, 520, "a big tech firm", 24, CREAM, 700, "opacity:0", "center")
             + grain(sid, .1) + EF.badge("SOURCE", f"{ECB}, box chart A: commitments of US big tech firms, fixed + contingent", 56, 30))
     js_ = [rev(f"#{sid}-fm", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_tod - .2, a, .5), fade_up(f"#{sid}-fl", t_tod, a),
            rev(f"#{sid}-bs", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_tod, a, .5),
-           rev(f"#{sid}-bb", {"width": 60}, {"width": 340}, t_lea - .2, a, t_bor + .6 - t_lea, "power1.in"),
+           rev(f"#{sid}-bb", {"width": 60}, {"width": 340}, t_tod + .4, a, t_bor + .6 - t_tod - .4, "power1.in"),
+           rev(f"#{sid}-lp", {"opacity": 0}, {"opacity": 1}, t_eur + .3, a, .4), mv(f"#{sid}-lp", {"opacity": 0}, t_4 + .1, .5),
+           loop(f"#{sid}-lp", {"attr": {"cx": 640}}, {"attr": {"cx": 1300}}, t_eur + .3, t_4 + .6, 1.4, True),
            rev(f"#{sid}-hz", {"opacity": 0}, {"opacity": 1}, t_eur, a, .5),
            rev(f"#{sid}-b1", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, t_4 - .4, a, .6), rev(f"#{sid}-b2", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, t_4 - .2, a, .6),
            X.draw(f"#{sid}-br", t_4, a, .5), fade_up(f"#{sid}-tot", t_4 + .1, a),
@@ -1211,8 +1272,8 @@ def s18a(sid, a, b):
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · generic railways, an analogy", 56, 30))
     js_ = [rev(f"#{sid}-ra", {"opacity": 0}, {"opacity": 1}, t_rai - .1, a, .6),
            rev(f"#{sid}-a0, #{sid}-a1", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_pro - .2, a, .5),
-           i_js, rev(f"#{sid}-ta", {"opacity": 0}, {"opacity": 1}, t_enr + .4, a, .4),
-           rev(f"#{sid}-ta", {"x": 0, "y": 0}, {"x": 330 * dx, "y": 330 * dy}, t_enr + .4, a, t_ret + 1.4 - t_enr, "power1.inOut"),
+           i_js, rev(f"#{sid}-ta", {"opacity": 0}, {"opacity": 1}, t_pro + .2, a, .4),
+           rev(f"#{sid}-ta", {"x": 0, "y": 0}, {"x": 330 * dx, "y": 330 * dy}, t_pro + .2, a, t_ret + 1.4 - t_pro - .2, "power1.inOut"),
            r_js, fade_up(f"#{sid}-la", t_gen, a),
            rev(f"#{sid}-rb", {"opacity": 0}, {"opacity": 1}, t_exp - .2, a, .6), i2_js,
            rev(f"#{sid}-b0, #{sid}-b1", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_pla - .2, a, .5),
@@ -1236,7 +1297,7 @@ def verdict_cards(sid, n_shown, mini=True):
         inner = ""
         if k == 0:
             inner = (f'<svg width="520" height="210" viewBox="0 0 520 210" style="position:absolute;left:0;top:110px">'
-                     f'<rect x="120" y="30" width="110" height="150" fill="url(#vh)" stroke="{GOLD}" stroke-width="3" stroke-dasharray="10 7"/>'
+                     f'<rect class="vdash" x="120" y="30" width="110" height="150" fill="url(#vh)" stroke="{GOLD}" stroke-width="3" stroke-dasharray="10 7"/>'
                      f'<rect x="290" y="125" width="110" height="55" fill="{BLUE}"/><line x1="90" x2="430" y1="180" y2="180" stroke="#8a98b4" stroke-width="3"/>'
                      f'<text x="175" y="20" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="30" fill="{GOLD}">&gt;3%</text>'
                      f'<text x="345" y="115" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="30" fill="{BLUE}">1.1%</text>'
@@ -1251,7 +1312,7 @@ def verdict_cards(sid, n_shown, mini=True):
         else:
             inner = (f'<svg width="520" height="210" viewBox="0 0 520 210" style="position:absolute;left:0;top:110px">'
                      f'<rect x="80" y="70" width="170" height="60" rx="6" fill="{CORAL}"/><text x="96" y="108" font-family="Inter" font-weight="800" font-size="20" fill="#2a0a06">borrowing</text>'
-                     f'<rect x="80" y="140" width="170" height="50" rx="6" fill="url(#vh2)" stroke="#b8a0e8" stroke-width="3" stroke-dasharray="8 6"/>'
+                     f'<rect class="vdash" x="80" y="140" width="170" height="50" rx="6" fill="url(#vh2)" stroke="#b8a0e8" stroke-width="3" stroke-dasharray="8 6"/>'
                      f'<text x="96" y="172" font-family="Inter" font-weight="800" font-size="18" fill="#cdb8f4">hard to see</text></svg>'
                      f'<div id="{sid}-res" style="position:absolute;left:280px;top:150px;width:220px;opacity:{1 if n_shown >= 3 else 0}"><svg width="220" height="130" viewBox="0 0 220 130">'
                      f'<path d="M110,8 L190,30 L190,70 Q190,110 110,126 Q30,110 30,70 L30,30 Z" fill="#14304a" stroke="{BLUE}" stroke-width="4"/>'
@@ -1272,15 +1333,20 @@ def q_title(sid, shown=True):
             f'Is the AI bubble bigger than the dot-com bubble?</div>')
 
 
+def vdash(sid, a, b):
+    return rev(f"#{sid} .vdash", {"attr": {"stroke-dashoffset": 0}}, {"attr": {"stroke-dashoffset": -(b - a) * 24}}, a, a, b - a, "none")
+
+
 def s18b(sid, a, b):
     """the question, then verdict 1 (investment boom: probably bigger, if current plans go ahead)"""
     t_so, t_bub, t_inv, t_eco, t_pro, t_if = W("So", 1062.9), W("bubble?", 1066.0), W("investment", 1067.4), W("economy,", 1069.6), W("probably", 1070.9), W("if", 1071.8)
     html = (bg(LIT) + q_title(sid, False) + verdict_cards(sid, 0) + grain(sid, .1)
             + EF.badge("EXPLAINER", f"Summary of the evidence in this film · {ECB}; {IMF}", 56, 30))
-    js_ = [rev(f"#{sid}-q", {"opacity": 0, "y": 40, "scale": 1.15, "transformOrigin": "0% 50%"}, {"opacity": 1, "y": 0, "scale": 1}, t_so - .1, a, .8, "power2.out"),
+    js_ = [rev(f"#{sid}-q", {"opacity": 0}, {"opacity": 1}, t_so - .1, a, .3),
+           X.type_on(f"{sid}-q", "Is the AI bubble bigger than the dot-com bubble?", t_so - .1, t_bub + .3 - t_so), vdash(sid, a, b),
            mv(f"#{sid}-q", {"color": GOLD}, t_bub - .2, .4), mv(f"#{sid}-q", {"color": CREAM}, t_bub + .6, .5),
            rev(f"#{sid}-v0", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, t_inv - .2, a, .5),
-           rev(f"#{sid}-v0 svg", {"opacity": 0}, {"opacity": 1}, t_eco - .2, a, .5),
+           rev(f"#{sid}-v0 svg rect", {"scaleY": 0, "transformOrigin": "50% 100%"}, {"scaleY": 1, "stagger": .6}, t_inv + .3, a, 1.0, "power2.out"),
            stamp_in(f"#{sid}-vv0", t_pro - .1, a, 0), fade_up(f"#{sid}-vc0", t_if - .1, a)]
     return html, "\n".join(js_)
 
@@ -1292,7 +1358,7 @@ def s18c(sid, a, b):
     js_ = [rev(f"#{sid}-v1", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, t_sha - .5, a, .5),
            rev(f"#{sid}-v1 svg rect", {"scaleY": 0, "transformOrigin": "50% 100%"}, {"scaleY": 1, "stagger": .06}, t_sha, a, .4, "power2.out"),
            stamp_in(f"#{sid}-vv1", t_wea - .1, a, 0), fade_up(f"#{sid}-vc1", t_bec, a),
-           mv(f"#{sid}-v0", {"opacity": .55}, t_sha, .5)]
+           mv(f"#{sid}-v0", {"opacity": .55}, t_sha, .5), vdash(sid, a, b)]
     _ = t_rea
     return html, "\n".join(js_)
 
@@ -1301,11 +1367,10 @@ def s18d(sid, a, b):
     t_ris, t_dif, t_lea, t_har, t_imf, t_res = W("risk", 1081.4), W("different.", 1083.5), W("leans", 1084.6), W("hard", 1087.2), W("IMF", 1088.9), W("resilient.", 1092.7)
     html = (bg(LIT) + q_title(sid) + verdict_cards(sid, 2) + grain(sid, .1)
             + EF.badge("EXPLAINER", f"Summary of the evidence in this film · {ECB}; {IMF}", 56, 30))
-    js_ = [f"tl.set('#{sid}-v0', {{ opacity: .55 }}, {a:.3f});",
+    js_ = [f"tl.set('#{sid}-v0', {{ opacity: .55 }}, {a:.3f});", vdash(sid, a, b),
            rev(f"#{sid}-v2", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, t_ris - .3, a, .5), mv(f"#{sid}-v1", {"opacity": .55}, t_ris, .5),
            stamp_in(f"#{sid}-vv2", t_dif - .1, a, 0), fade_up(f"#{sid}-vc2", t_lea, a),
            rev(f"#{sid}-v2 svg rect", {"scaleX": 0, "transformOrigin": "0% 50%"}, {"scaleX": 1, "stagger": .4}, t_lea, a, .6, "power2.out"),
-           mv(f"#{sid}-v2 svg rect", {"strokeDashoffset": -30}, t_har, 1.0),
            rev(f"#{sid}-res", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_imf - .1, a, .6),
            mv(f"#{sid}-res", {"scale": 1.06}, t_res - .2, .3), mv(f"#{sid}-res", {"scale": 1}, t_res + .2, .4)]
     return html, "\n".join(js_)
@@ -1319,7 +1384,7 @@ def s18e(sid, a, b):
              f'<div style="position:absolute;left:0;right:0;top:4px;text-align:center;font:900 30px Fraunces;color:{GREEN}">?</div></div></div>')
     html = (bg(LIT) + q_title(sid) + verdict_cards(sid, 3) + meter + grain(sid, .1)
             + EF.badge("EXPLAINER", f"Summary of the evidence in this film · {ECB}; {IMF}", 56, 30))
-    js_ = [f"tl.set('#{sid}-v0, #{sid}-v1', {{ opacity: .55 }}, {a:.3f});",
+    js_ = [f"tl.set('#{sid}-v0, #{sid}-v1', {{ opacity: .55 }}, {a:.3f});", vdash(sid, a, b),
            mv(f"#{sid}-v0, #{sid}-v1, #{sid}-v2", {"y": -40, "scale": .8, "transformOrigin": "50% 0%", "opacity": .6, "stagger": .08}, t_whe - .2, .8, "power2.inOut"),
            mv(f"#{sid}-q", {"y": -20, "opacity": .7}, t_whe - .2, .8),
            rev(f"#{sid}-mt", {"opacity": 0, "y": 40}, {"opacity": 1, "y": -100}, t_bub - .2, a, .7, "power2.out"),
