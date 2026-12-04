@@ -72,6 +72,11 @@ def _a2(sid):
     return act2.CUTS[sid]
 
 
+def _a3(sid):
+    import act3
+    return act3.CUTS[sid]
+
+
 def _v(name):
     import opening_v3 as O
     return getattr(O, name)
@@ -445,77 +450,98 @@ S("s13f", _a2("s13f"), "diagram", ED + " · illustration", ["diagram"], "the pil
   "Otherwise the system depends on expectations, and expectations can change quickly", None,
   [("system", "the green pillar shrinks", "g", "K", -.2), ("dependent", "dashed pillars of expectation rise", "g", "K", -.2), ("expectations", "expectations about the future", "f", "K", -.2),
    ("change", "one flickers", "g", "", -.2), ("frighteningly", "it gives way; the deck tips", "g", "K", -.2)], "the end of the act", pace="diagram")
-# ── q14 · the cash ledger at the site office (planned) ───────────────────────────────────────────────────────────
-S("q14a", "c06_01", "medium", "w4", ["peeps", "diegetic"], "the ledger board in the site office",
-  "How the build is financed matters", [dict(who="Ines", wants="her shift's paperwork done", does="pins the day's sheet on the office board", feels="tired")],
-  [("another", "Ines's site office; a ledger board on the wall", "x", ""), ("financed", "she pins a sheet beside it", "c", "A")])
-S("q14b", "c06_02", "diagram", "w4", ["diagram", "diegetic"], "the green column, capex out, 4 left",
-  f"Operating cash ${FCF_START}B, capital spending ${FCF_CAPEX}B, free cash flow ${FCF_LEFT}B", None,
-  [("imagine", "a green column fills to 10", "g", "K"), ("6", "6 drains out to buildings and equipment", "g", "K"), ("4", "4 left: free cash flow", "g", "K")])
-S("q14c", "c06_04", "diagram", "w4", ["diagram", "diegetic"], "the level crossing zero; four drawers",
-  "Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing", None,
-  [("now", "capex grows to 14", "g", "K"), ("negative", "the level crosses zero into coral", "g", "K"), ("reserves", "four drawers: cash, assets, shares, borrow", "g", "K"),
-   ("borrow", "the borrow drawer opens", "g", "K")])
-S("q14d", "c06_06a", "chart", "w4", ["standalone-chart"], "the real share of bond issuance",
-  f"No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to {F['ig_share_2026'].fmt(0)}", None,
-  [("by", "ECB: free cash flow below zero", "x", "K"), ("borrowing", "a bond market pie", "g", ""), ("less", "under 1% in 2024", "g", "K"), ("10", f"{F['ig_share_2026'].fmt(0)}", "g", "K")])
-# ── q15 · twin streets (planned) ────────────────────────────────────────────────────────────────────────────────
-S("q15a", "c06_08", "wide", "w7", ["2.5d", "diagram"], "a coral payment notice",
-  "Debt creates obligations that do not go away when demand weakens", None,
-  [("this", "two identical streets, two identical data-centre companies", "x", ""), ("obligations", "a coral notice arrives on the right", "p", "K"),
-   ("lenders", "a lender's clock ticks", "p", "K"), ("interest", "an interest coupon tears off", "p", "K")])
-S("q15b", "c06_10a", "wide", "w7", ["2.5d", "diagram"], "the loss landing on owners",
-  "With shares, the loss falls on owners, who cannot demand their money back, and they spend less", None,
-  [("shares", "left street: the same loss lands on owners", "x", "K"), ("demand", "no one knocks", "g", ""), ("pension", "a pension office and a household", "g", "K"),
-   ("spend", "their shop windows dim slightly", "g", "K")])
-S("q15c", "c06_10c", "wide", "w7", ["2.5d", "diagram"], "default and the loss passing on",
-  "With debt, default passes the loss to lenders, who cut lending to others: that is how losses spread", None,
-  [("with", "right street: the borrower defaults", "x", "K"), ("lenders", "the loss passes to the lender", "g", "K"), ("cut", "the lender's other loans shut", "g", "K"),
-   ("spread", "the dimming spreads along the street", "g", "K")])
-# ── q16 · installation day (planned) ────────────────────────────────────────────────────────────────────────────
-S("q16a", "c06_11", "insert", "w4", ["peeps", "three_kit"], "Ines's gloved hands sliding a server tray",
-  "Long financial commitments can outlast the technology they paid for",
-  [dict(who="Ines", wants="the rack live tonight", does="slides a server tray into a rack and locks it", feels="care")],
-  [("and", "Ines slides a server tray into a rack", "c", "A"), ("outdated", "a dated tag on the tray", "p", "K")], insert="installation day is the moment every timeline starts")
-S("q16b", "c06_12", "diagram", "w4", ["diagram", "scene3d"], "a loan timeline against the equipment",
-  "A data centre on a long loan can be overtaken by newer chips before it has paid back", None,
-  [("consider", "a long coral loan bar along the hall floor", "x", "K"), ("newer", "a newer chip glows ahead", "g", "K"), ("difficulties", "the old rack's earnings line falls short", "g", "K"),
-   ("improved", "the new chip's line climbs", "g", ""), ("deteriorated", "the old investment's line sags", "g", "K")])
-S("q16c", "c06_16", "diagram", "w4", ["diagram", "scene3d"], "four timelines on the hall floor",
-  f"Buildings and power last decades; chips about {F['chip_life_lo'].fmt()}–{F['chip_life_hi'].fmt()} years (ESTIMATE); servers now depreciated over {F['server_life_2026'].fmt()} years, up from {F['server_life_2020'].fmt()}", None,
-  [("building", "the building's baseline runs for decades", "g", "K"), ("chips", "the chip band starts beside it", "g", "K"), ("life", "the chip band ends at 1–3 years (ESTIMATE, cited by the ECB)", "g", ""),
-   ("though", "past it, older chips continue as a faint band: less demanding work", "g", ""), ("accounts", "the accounting ruler at 6 years", "g", "K"),
-   ("three", "…up from 3 in 2020", "g", "", 0, 1), ("lowers", "the yearly expense bar shrinks; reported profit rises", "g", ""), ("obsolete", "the chip fades early; a write-down stamp", "g", "K"), ("debt", "the debt bar runs on past it", "g", "K"),
-   ("tension", "all four lines side by side", "g", "")])
-# ── q17 · four ledger columns at dawn (planned) ──────────────────────────────────────────────────────────────────
-S("q17a", "c07_01", "diagram", "w6", ["diagram"], "four empty columns",
-  "The answer depends on what you measure", None,
-  [("the", "the ledger at dawn", "x", ""), ("infrastructure", "column 1: infrastructure", "g", "K"), ("market", "column 2: market value", "g", "K"), ("debt", "column 3: debt", "g", "K"),
-   ("difference", "column 4: price vs value", "g", "K")])
-S("q17b", "c07_06a", "chart", "w6", ["standalone-chart"], "two bars: >3% and 1.10%",
-  f"AI investment needs: more than {F['ai_gdp'].fmt(0)} of US GDP a year 2025–32 (ESTIMATE) vs {F['net_gdp'].fmt(2)} for the internet boom 1996–2003; not an exact comparison", None,
-  [("start", "the infrastructure column opens", "x", ""), ("3", ">3% a year (ESTIMATE)", "g", "K"), ("comparison", "the internet-boom column opens beside it", "g", ""), ("11", "1.10% (1996–2003)", "g", "K"), ("projection", "a 'projection' hatching", "g", "K"),
-   ("suggest", "both bars set against one scale: the size of the economy", "g", ""), ("larger", "the bars compared", "g", "")])
-S("q17c", "c07_11", "close-up", "w6", ["diegetic", "standalone-chart"], "a brass valuation gauge on the ledger desk, its needle easing",
-  "Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)", None,
-  [("but", "column 2 opens", "x", ""), ("market", "a valuation gauge on the desk, its needle high", "g", ""),
-   ("imf", "the IMF source card", "g", ""), ("eased", "the valuation gauge eases", "g", "K")])
-S("q17d", "c07_11b", "chart", "w6", ["standalone-chart"], "shares vs borrowing; a hatched hidden bar",
-  f"The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than {F['offbs'].fmt()} of commitments off the balance sheet", None,
-  [("debt", "column 3 opens", "x", ""), ("shares", "1999: mostly brass shares", "g", "K"), ("recession", "a shallow recession dip", "g", ""), ("unemployment", "unemployment rises from under 4% to over 6%", "g", "K"),
-   ("today", "today: a growing coral bar", "g", "K"), ("4", "a hatched bar of hidden commitments", "g", "K", 0, 1),
-   ("leases", "the hatched bar splits: fixed leases and purchases", "g", ""), ("conditions", "…and commitments due only if conditions arise", "g", "")])
-S("q17e", "c07_11d", "chart", "w6", ["standalone-chart"], "an outline column",
-  "The last measure depends on profits not yet earned", None, [("the", "column 4 is an outline", "x", "K")])
-# ── q18 · three scales (planned) ────────────────────────────────────────────────────────────────────────────────
-S("q18a", "c07_12", "wide", "abstract: two railways", ["2.5d", "diagram"], "two railways",
-  "A railway to busy cities pays off; one to too few people can ruin its backers", None,
-  [("a", "a railway between busy cities, trains full", "x", "K"), ("expensive", "a second railway to empty towns", "g", "K"), ("disaster", "it rusts", "g", "")])
-S("q18b", "c07_16", "diagram", "w6", ["diagram"], "three brass balance scales",
-  "Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different", None,
-  [("so", "three balance scales on the ledger", "x", ""), ("investment", "scale 1 tips: investment boom", "g", "K"), ("share", "scale 2 barely moves", "g", "K"),
-   ("risk", "scale 3 appears: financial risk", "g", "K"),
-   ("borrowing", "coral borrowing weights land on scale 3, some hatched: hard to see", "g", ""), ("resilient", "a 'banks broadly resilient (IMF)' counterweight", "g", ""), ("returns", "the final pan stays open, empty", "g", "K")])
+# ── q14 · financing the build (built: act3.py) ────────────────────────────────────────
+S("s14a", _a3("s14a"), "diagram", ED + " · illustration", ["diagram"], "a site under construction; three money lines",
+  "How the build is financed matters as much as how big it is", None,
+  [("financed", "three money lines feed the site: cash, shares, borrowing", "g", "K", -.2)], "reveal on the narration: the act's question", pace="transition")
+S("s14b", _a3("s14b"), "diagram", ED + " · illustration", ["diagram"], "a lit cash-flow bridge beside a fictional company",
+  "$10B operating cash flow, $6B capital spending, $4B left: free cash flow (simplified)", None,
+  [("$10", "the green bar rises to $10B", "g", "K", -.2), ("$6", "$6B drains to buildings, equipment, other", "g", "K", -.2), ("$4", "$4B left", "g", "K", -.2), ("free", "free cash flow named", "g", "K", -.2)], "reveal on the narration: the example", pace="mechanism")
+S("s14c", _a3("s14c"), "diagram", ED + " · illustration", ["diagram"], "the capital bar through zero",
+  "Spending rises to $14B with cash flow unchanged: free cash flow turns negative", None,
+  [("$14", "capital spending grows to $14B", "g", "K", -.2), ("unchanged", "UNCHANGED tag", "g", "K", -.2), ("negative", "−$4B; NEGATIVE stamp", "g", "K", -.2)], "reveal on the narration: the turn", pace="diagram")
+S("s14d", _a3("s14d"), "diagram", ED + " · illustration", ["diagram"], "four illustrated sources fill the gap",
+  "The gap is covered by cash reserves, asset sales, new shares or borrowing", None,
+  [("cash", "vault", "g", "K", -.2), ("sell", "SOLD office", "g", "K", -.2), ("raise", "share certificate", "g", "K", -.2), ("borrow", "bank", "g", "K", -.2), ("cover", "their money fills the gap to zero", "g", "K", -.2)], "reveal on the narration: the four options", pace="diagram")
+S("s14e", _a3("s14e"), "chart", ED + " · illustration", ["diagram"], "the ECB sentence; the cloud company's gauge below zero",
+  "By 2026 most large US cloud companies' free cash flow was negative (ECB)", None,
+  [("european", "the ECB source card", "g", "K", -.2), ("free", "the sentence highlighted", "g", "K", -.2), ("negative", "the gauge swings below zero", "g", "K", -.2)], "reveal on the narration: no longer hypothetical", pace="diagram")
+S("s14f", _a3("s14f"), "chart", ED + " · illustration", ["diagram"], "two 100-tile waffles",
+  "Their share of investment-grade bond issuance rose from under 1% (2024) to about 10% (2026 to July) (IMF)", None,
+  [("imf", "the waffles deal in", "g", "K", -.2), ("less", "under 1%: a sliver", "g", "K", -.2), ("10%", "ten tiles light, counting to 10%", "g", "K", -.2)], "reveal on the narration: the borrowing, sized", pace="mechanism")
+# ── q15 · debt and shares (built: act3.py) ────────────────────────────────────────
+S("s15a", _a3("s15a"), "diagram", ED + " · illustration", ["diagram"], "payments leaving while demand falls",
+  "Debt obligations do not disappear when demand weakens; interest and repayment are due", None,
+  [("obligations", "the loan agreement; payments begin on schedule", "g", "K", -.2), ("demand", "the demand meter falls", "g", "K", -.2), ("repayment", "PRINCIPAL DUE", "g", "K", -.2), ("interest", "interest coupons", "g", "K", -.2)], "reveal on the narration: the obligation", pace="diagram")
+S("s15b", _a3("s15b"), "diagram", ED + " · illustration", ["diagram"], "a falling price; shareholders lose",
+  "With shares, owners lose but cannot demand their money back", None,
+  [("falls", "the share price falls", "g", "K", -.2), ("lose", "each owner −30%", "g", "K", -.2), ("cannot", "the claim arrow crossed out", "g", "K", -.2)], "reveal on the narration: the contrast", pace="diagram")
+S("s15c", _a3("s15c"), "diagram", ED + " · illustration", ["diagram"], "savings fall; the high street dims",
+  "Shareholders include pension funds and households who then spend less: the wider economy", None,
+  [("spend", "spending flows thin", "g", "K", -.2), ("savings", "savings meters drop", "g", "K", -.2), ("wider", "the shops dim; a ripple", "g", "K", -.2)], "reveal on the narration: the losses still travel", pace="diagram")
+S("s15d", _a3("s15d"), "diagram", ED + " · illustration", ["diagram"], "default → lender → credit cut → ripple",
+  "With debt, a default passes losses to lenders, who cut back lending to everyone", None,
+  [("defaults", "DEFAULT stamp", "g", "K", -.2), ("loss", "the loss travels to the lender", "g", "K", -.2), ("cut", "credit lines retract", "g", "K", -.2), ("spread", "the ripple spreads", "g", "K", -.2)], "reveal on the narration: how losses spread", pace="diagram")
+# ── q16 · commitments that outlast the technology (built: act3.py) ────────────────────────────────────────
+S("s16a", _a3("s16a"), "diagram", ED + " · illustration", ["diagram"], "a long loan bar under an ageing chip",
+  "Commitments can remain after the technology is outdated", None,
+  [("long", "the loan bar grows", "g", "K", -.2), ("technology", "newer chips arrive", "g", "K", -.2), ("outdated", "the old chip greys; OUTDATED", "g", "K", -.2)], "reveal on the narration: the problem", pace="diagram")
+S("s16b", _a3("s16b"), "diagram", ED + " · illustration", ["diagram"], "the earned-back meter stops short",
+  "A data centre on a long loan can be overtaken before it earns back its cost", None,
+  [("loan.", "the loan document", "g", "K", -.2), ("newer", "newer processors next door", "g", "K", -.2), ("less", "the hall dims", "g", "K", -.2), ("owner", "the gap still owed", "g", "K", -.2)], "reveal on the narration: the case", pace="diagram")
+S("s16c", _a3("s16c"), "diagram", ED + " · illustration", ["diagram"], "two lines diverge",
+  "Technology improves while the investment's economics deteriorate", None,
+  [("technology", "the teal line rises", "g", "K", -.2), ("economics", "the coral line falls", "g", "K", -.2)], "reveal on the narration: the divergence", pace="diagram")
+S("s16d", _a3("s16d"), "diagram", ED + " · illustration", ["diagram"], "lifespans on one ruler",
+  "Buildings and power last decades; advanced chips about 1–3 years (ESTIMATE)", None,
+  [("power", "the building bar runs for decades", "g", "K", -.2), ("one", "the chip bar: 1 year", "g", "K", -.2), ("three", "…to 3 years, hatched estimate", "g", "K", -.2), ("older", "a faint tail: lighter work", "g", "K", -.2)], "reveal on the narration: the mismatch, measured", pace="mechanism")
+S("s16e", _a3("s16e"), "diagram", ED + " · illustration", ["diagram"], "the depreciation slices",
+  "Servers now depreciated over six years, up from three in 2020: expense down, profit up", None,
+  [("six", "six yearly slices", "g", "K", -.2), ("three", "three slices in 2020", "g", "K", -.2), ("lowers", "the yearly expense halves", "g", "K", -.2), ("raises", "reported profit rises", "g", "K", -.2), ("reasonable", "the condition: if they last", "g", "K", -.2)], "reveal on the narration: the accounting", pace="mechanism")
+S("s16f", _a3("s16f"), "diagram", ED + " · illustration", ["diagram"], "value falls early; write-down; debt runs on",
+  "If they age faster, profits are overstated, write-downs follow, and the debt remains", None,
+  [("obsolete", "the value line falls", "g", "K", -.2), ("overstated", "overstated hatches", "g", "K", -.2), ("write", "WRITE-DOWN", "g", "K", -.2), ("debt", "the debt bar runs past them", "g", "K", -.2)], "reveal on the narration: the consequence", pace="diagram")
+S("s16g", _a3("s16g"), "diagram", ED + " · illustration", ["diagram"], "a fast belt tethered to a fixed beam",
+  "A fundamental tension between rapid technology and fixed commitments", None,
+  [("tension", "the cable pulls taut", "g", "K", -.2), ("rapid", "the belt speeds up", "g", "K", -.2), ("financial", "the coral beam", "g", "K", -.2)], "reveal on the narration: the end of the chapter", pace="diagram")
+# ── q17 · how big, by which measure (built: act3.py) ────────────────────────────────────────
+S("s17a", _a3("s17a"), "diagram", ED + " · illustration", ["diagram"], "four instruments, four readings",
+  "The answer depends on the measure: infrastructure, market value, debt, price vs value", None,
+  [("infrastructure", "card 1", "g", "K", -.2), ("market", "card 2", "g", "K", -.2), ("debt", "card 3", "g", "K", -.2), ("difference", "card 4", "g", "K", -.2), ("different", "the needles diverge", "g", "K", -.2)], "reveal on the narration: the frame", pace="diagram")
+S("s17b", _a3("s17b"), "chart", ED + " · illustration", ["diagram"], "two lit bars, share of GDP",
+  "AI build-out needs more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.1% for the internet boom", None,
+  [("research", "the ECB/NBER source card", "g", "K", -.2), ("3%", "the outline bar to >3%", "g", "K", -.2), ("1.1%.", "the internet bar to 1.1%", "g", "K", -.2)], "reveal on the narration: measure 1", pace="mechanism")
+S("s17c", _a3("s17c"), "chart", ED + " · illustration", ["diagram"], "PROJECTION stamp; considerably larger",
+  "A projection, not an exact comparison; still considerably larger relative to the economy", None,
+  [("projection", "PROJECTION stamp", "g", "K", -.2), ("not", "≈ not exact", "g", "K", -.2), ("considerably", "the arrow: considerably larger", "g", "K", -.2)], "reveal on the narration: measure 1, qualified", pace="diagram")
+S("s17d", _a3("s17d"), "diagram", ED + " · illustration", ["diagram"], "investment ≠ bubble; the gauge eases",
+  "Larger investment is not a larger bubble; valuation pressure eased as earnings grew (IMF)", None,
+  [("not", "≠ between investment and bubble", "g", "K", -.2), ("market", "price and earnings bars", "g", "K", -.2), ("grew,", "earnings outgrow prices", "g", "K", -.2), ("eased.", "the gauge eases", "g", "K", -.2)], "reveal on the narration: measure 2", pace="diagram")
+S("s17e", _a3("s17e"), "chart", ED + " · illustration", ["diagram"], "1990s financing; the unemployment line",
+  "The dot-com boom ran on shares with some telecom loans; unemployment rose from 3.8% to 6.3% (FRED)", None,
+  [("shares,", "stacked share certificates", "g", "K", -.2), ("telecom", "telecom loans", "g", "K", -.2), ("recession", "the 2001 recession band", "g", "K", -.2), ("under", "3.8% · Apr 2000", "g", "K", -.2), ("six.", "6.3% · Jun 2003", "g", "K", -.2)], "reveal on the narration: measure 3, then", pace="mechanism")
+S("s17f", _a3("s17f"), "chart", ED + " · illustration", ["diagram"], "balance sheet; hatched commitments below the line",
+  "Today the industry leans on borrowing, plus more than $4T of commitments not on balance sheets (ECB)", None,
+  [("borrowing,", "the borrowing bar grows", "g", "K", -.2), ("$4", "two hatched blocks; >$4T", "g", "K", -.2), ("fixed", "fixed payments", "g", "K", -.2), ("others", "contingent", "g", "K", -.2)], "reveal on the narration: measure 3, now", pace="mechanism")
+S("s17g", _a3("s17g"), "diagram", ED + " · illustration", ["diagram"], "price against an outline of value",
+  "Measure 4 depends on profits not yet earned", None,
+  [("gap", "the gap bracket", "g", "K", -.2), ("depends", "outline future-profit coins", "g", "K", -.2), ("profits", "future profits?", "g", "K", -.2)], "reveal on the narration: measure 4", pace="diagram")
+# ── q18 · the verdict (built: act3.py) ────────────────────────────────────────
+S("s18a", _a3("s18a"), "diagram", ED + " · illustration", ["diagram"], "two railways",
+  "A railway between productive cities pays; an expensive one to empty places is a disaster", None,
+  [("productive", "busy cities", "g", "K", -.2), ("generate", "returns flow back", "g", "K", -.2), ("expensive", "the second railway", "g", "K", -.2), ("disaster.", "rust; LOSSES", "g", "K", -.2)], "reveal on the narration: the analogy", pace="diagram")
+S("s18b", _a3("s18b"), "diagram", ED + " · illustration", ["diagram"], "the question; verdict 1",
+  "As an investment boom it is probably bigger, if current plans go ahead", None,
+  [("so", "the question", "g", "K", -.2), ("investment", "card 1", "g", "K", -.2), ("probably", "PROBABLY BIGGER", "g", "K", -.2)], "reveal on the narration: verdict 1", pace="diagram")
+S("s18c", _a3("s18c"), "diagram", ED + " · illustration", ["diagram"], "verdict 2",
+  "As a share-price bubble the evidence is weaker: real profits", None,
+  [("share", "card 2", "g", "K", -.2), ("weaker", "EVIDENCE WEAKER", "g", "K", -.2)], "reveal on the narration: verdict 2", pace="diagram")
+S("s18d", _a3("s18d"), "diagram", ED + " · illustration", ["diagram"], "verdict 3",
+  "As a financial-system risk it is different: more borrowing, some hard to see; banks broadly resilient (IMF)", None,
+  [("risk", "card 3", "g", "K", -.2), ("different.", "DIFFERENT", "g", "K", -.2), ("imf", "broadly resilient (IMF)", "g", "K", -.2)], "reveal on the narration: verdict 3", pace="diagram")
+S("s18e", _a3("s18e"), "diagram", ED + " · illustration", ["diagram"], "the open returns meter",
+  "Whether it is a bubble at all depends on the returns", None,
+  [("returns.", "the returns meter, open", "g", "K", -.2)], "reveal on the narration: the open question", pace="diagram")
 # ── q19 · the strand lights (planned) ───────────────────────────────────────────────────────────────────────────
 S("q19a", "c08_01", "diagram", "w6", ["diagram"], "two eras side by side",
   "Differences: then weak start-ups; now profitable giants with many revenue streams", None,

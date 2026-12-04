@@ -615,6 +615,56 @@ window.ST3 = (() => {
       blk(S, x, y, 12, w, d, 6, { t: std(0x9aa3ae, .25, .85), o: std(0x5a6270, .3, .7) }); for (let k = 1; k < 5; k++) box(S, x - .1, y + d, 12 + k * 1.2, w + .2, .1, .15, M.dark); }
     return { box: [-42, -42, 0, 424, 424, 30], anchors: { die: [88, 88, 15] } };
   };
+  // a lender (generic bank; no brand): a stone hall on a stepped podium, a portico of columns on the +y face with an
+  // entablature and pediment, tall lit windows on the +x side, a flat roof with plant. opts.lit 0..1 (windows)
+  MODELS.bank = (S, o) => {
+    seed(o.seed || 77);
+    const stone = std(0xd8d0c0, .8, 0), stone2 = std(0xc4baa6, .85, 0);
+    const wall = (a, b) => faceMat(FAC.brick({ col: '#cfc6b4', floor: 30, ww: 8, pitch: 16, base: 6, cap: 6, lit: o.lit ?? .75, warm: '#ffe2a8' }), a, b, { ei: 1.4 });
+    pad(S, -14, -14, 148, 150);
+    for (let k = 0; k < 3; k++) box(S, -6 + k * 2, -6 + k * 2, k * 2, 132 - k * 4, 134 - k * 4, 2, k % 2 ? stone2 : stone);
+    blk(S, 6, 6, 6, 108, 84, 62, { r: wall, l: wall, t: M.roofU });
+    box(S, 4, 4, 68, 112, 88, 4, stone); box(S, 2, 2, 72, 116, 92, 2.4, stone2);
+    // portico on the +y face: 6 columns with bases and capitals, entablature, pediment
+    const y0 = 92, y1 = 118;
+    for (let i = 0; i < 6; i++) { const x = 14 + i * 18.4; cyl(S, x, y1 - 5, 6, 3.6, 2, stone2, 20); cyl(S, x, y1 - 5, 8, 2.9, 54, stone, 20, 2.6); box(S, x - 4, y1 - 9, 62, 8, 8, 2.4, stone2); }
+    box(S, 6, y0, 64.4, 108, y1 - y0, 7, stone); box(S, 4, y0 - 2, 71.4, 112, y1 - y0 + 4, 2, stone2);
+    const tri = new THREE.Shape(); tri.moveTo(0, 0); tri.lineTo(112, 0); tri.lineTo(56, 18); tri.lineTo(0, 0);
+    const ped = sh(new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: y1 - y0 + 4, bevelEnabled: false }), [stone, stone2])); ped.position.set(4, 73.4, y0 - 2); S.add(ped);
+    // doors behind the columns
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(16, 30), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, emissive: 0xffc070, emissiveIntensity: .35 * (o.lit ?? .75) }));
+    door.position.set(60, 21, 90.05); S.add(door);
+    for (let i = 0; i < 3; i++) fanUnit(S, 30 + i * 28, 40, 74.4, 5);
+    tree(S, -8, 128, .9); tree(S, 130, 128, .9);
+    return { box: [-16, -16, 0, 152, 154, 96], anchors: { door: [60, 120, 4], roof: [60, 45, 92] } };
+  };
+
+  // a passenger train (generic, no livery): a locomotive and opts.n carriages on a short length of track along +x.
+  // opts.full 0..1 lights the carriage windows (a busy line) or leaves them dark; opts.rust weathers the stock.
+  MODELS.train = (S, o) => {
+    seed(o.seed || 9);
+    const n = o.n ?? 3, L = 46, gap = 2, len = 40 + n * (L + gap), rust = o.rust || 0;
+    // track: ballast, sleepers, two rails
+    const tx0 = -n * (L + gap) - 10, tl = n * (L + gap) + 62;
+    if (!o.notrack) { box(S, tx0, -6, -1, tl, 22, 1.4, std(rust ? 0x5a5048 : 0x6a6660, .95, 0));
+      for (let x = tx0 + 2; x < tx0 + tl - 2; x += 4) box(S, x, -3, .4, 1.6, 16, .9, std(rust ? 0x4a3628 : 0x3e3a36, .9, 0));
+      for (const y of [1, 9]) box(S, tx0, y, 1.3, tl, .9, 1.1, rust ? M.rust : M.steel); }
+    const body = std(rust ? 0x6e6458 : (o.col || 0x2f5a8a), .45, .35), roof = std(rust ? 0x5a4a3a : 0xb8bfc8, .5, .5), band = std(rust ? 0x6a5040 : 0xe8e2d6, .5, .1);
+    const glass = (lit) => new THREE.MeshStandardMaterial({ color: 0x1a2432, roughness: .15, metalness: .5, emissive: lit ? 0xffd9a0 : 0x000000, emissiveIntensity: lit ? 1.1 : 0 });
+    // locomotive
+    blk(S, 0, 0, 2.4, 38, 10, 12, { o: body }); box(S, 0, 0, 14.4, 38, 10, 1.4, roof);
+    const nose = sh(new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 10, 16, 1, false, 0, Math.PI), body)); nose.rotation.x = Math.PI / 2; nose.rotation.z = -Math.PI / 2; nose.position.set(38, 8.4, 5); S.add(nose);
+    box(S, 30, -.05, 9, 7, .2, 4, glass(true)); box(S, 0, 10.05, 6, 38, .3, 1.4, band); box(S, 0, -.35, 6, 38, .3, 1.4, band);
+    for (let x = 4; x < 28; x += 6) box(S, x, -.08, 10, 3.6, .2, 2.4, M.fan);
+    // carriages
+    for (let k = 0; k < n; k++) { const x0 = -(k + 1) * (L + gap);
+      blk(S, x0, 0, 2.4, L, 10, 12.4, { o: body }); box(S, x0 + .6, .4, 14.8, L - 1.2, 9.2, 1.6, roof); box(S, x0, 10.05, 6, L, .3, 1.2, band); box(S, x0, -.35, 6, L, .3, 1.2, band);
+      for (let w = 0; w < 7; w++) { const lit = rnd() < (o.full ?? .8); const gx = x0 + 3 + w * 6.2; box(S, gx, 10.08, 8, 4.6, .2, 4, glass(lit)); box(S, gx, -.28, 8, 4.6, .2, 4, glass(lit)); }
+      for (const wx of [x0 + 6, x0 + L - 6]) for (const y of [1, 9]) hcyl(S, wx, y - .6, 2.6, 2.2, 1.2, 'y', M.dark, 16); }
+    for (const wx of [6, 30]) for (const y of [1, 9]) hcyl(S, wx, y - .6, 2.6, 2.2, 1.2, 'y', M.dark, 16);
+    return { box: [tx0 - 2, -8, 0, tl + 4, 26, 20] };
+  };
+
   return { K, MODELS, M, seed };
 })();
 

@@ -2617,460 +2617,698 @@
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q14a",
+   "id": "s14a",
    "sequence": "q14",
    "beat": {
     "t": "694.772-700.868",
     "narration": "Another important development is the way AI infrastructure is being financed."
    },
-   "understanding": "How the build is financed matters",
-   "shot": "medium",
-   "focal_point": "the ledger board in the site office",
+   "understanding": "How the build is financed matters as much as how big it is",
+   "shot": "diagram",
+   "focal_point": "a site under construction; three money lines",
    "technique": [
-    "peeps",
-    "diegetic"
+    "diagram"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "she pins a sheet beside it",
+     "kind": "standalone",
+     "what": "three money lines feed the site: cash, shares, borrowing",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q14 · The cash ledger at the site office: How the build is financed matters",
+   "pace": "transition",
+   "rationale": "q14 · The cash ledger at the site office: How the build is financed matters as much as how big it is",
    "meaning": {
-    "what": "How the build is financed matters",
+    "what": "How the build is financed matters as much as how big it is",
     "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
     "consequence": "Pressure building."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the act's question"
    },
-   "acting": [
-    {
-     "who": "Ines",
-     "wants": "her shift's paperwork done",
-     "does": "pins the day's sheet on the office board",
-     "feels": "tired"
-    }
-   ],
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "peeps",
-    "diegetic"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q14b",
+   "id": "s14b",
    "sequence": "q14",
    "beat": {
     "t": "700.868-719.450",
     "narration": "Imagine a technology company that generates $10 billion in operating cash flow. After spending $6 billion on buildings, equipment, and other capital investments, it has $4 billion left over, a simplified measure of free cash flow."
    },
-   "understanding": "Operating cash $10B, capital spending $6B, free cash flow $4B",
+   "understanding": "$10B operating cash flow, $6B capital spending, $4B left: free cash flow (simplified)",
    "shot": "diagram",
-   "focal_point": "the green column, capex out, 4 left",
+   "focal_point": "a lit cash-flow bridge beside a fictional company",
    "technique": [
-    "diagram",
-    "diegetic"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "6 drains out to buildings and equipment",
+     "what": "$6B drains to buildings, equipment, other",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "mechanism",
-   "rationale": "q14 · The cash ledger at the site office: Operating cash $10B, capital spending $6B, free cash flow $4B",
+   "rationale": "q14 · The cash ledger at the site office: $10B operating cash flow, $6B capital spending, $4B left: free cash flow (simplified)",
    "meaning": {
-    "what": "Operating cash $10B, capital spending $6B, free cash flow $4B",
+    "what": "$10B operating cash flow, $6B capital spending, $4B left: free cash flow (simplified)",
     "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
     "consequence": "Pressure building."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the example"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diagram",
-    "diegetic"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q14c",
+   "id": "s14c",
    "sequence": "q14",
    "beat": {
-    "t": "719.450-739.760",
-    "narration": "Now imagine its investment requirements rise to $14 billion while operating cash flow remains unchanged. its free cash flow becomes negative. The company must use existing cash reserves, sell assets, raise equity or borrow money to cover the difference."
+    "t": "719.450-731.611",
+    "narration": "Now imagine its investment requirements rise to $14 billion while operating cash flow remains unchanged. its free cash flow becomes negative."
    },
-   "understanding": "Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing",
+   "understanding": "Spending rises to $14B with cash flow unchanged: free cash flow turns negative",
    "shot": "diagram",
-   "focal_point": "the level crossing zero; four drawers",
+   "focal_point": "the capital bar through zero",
    "technique": [
-    "diagram",
-    "diegetic"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the level crosses zero into coral",
+     "what": "UNCHANGED tag",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q14 · The cash ledger at the site office: Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing",
+   "pace": "diagram",
+   "rationale": "q14 · The cash ledger at the site office: Spending rises to $14B with cash flow unchanged: free cash flow turns negative",
    "meaning": {
-    "what": "Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing",
+    "what": "Spending rises to $14B with cash flow unchanged: free cash flow turns negative",
     "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
     "consequence": "Pressure building."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the turn"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diagram",
-    "diegetic"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q14d",
+   "id": "s14d",
    "sequence": "q14",
    "beat": {
-    "t": "739.760-767.002",
-    "narration": "By 2026, this was no longer hypothetical. The European Central Bank reported that free cash flow had turned negative for most large American cloud companies. and they are borrowing. According to the IMF, their share of global investment grade bond issuance, the market for the most credit worthy companies rose from less than 1% in 2024 to 10%."
+    "t": "731.611-739.760",
+    "narration": "The company must use existing cash reserves, sell assets, raise equity or borrow money to cover the difference."
    },
-   "understanding": "No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+   "understanding": "The gap is covered by cash reserves, asset sales, new shares or borrowing",
+   "shot": "diagram",
+   "focal_point": "four illustrated sources fill the gap",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "SOLD office",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q14 · The cash ledger at the site office: The gap is covered by cash reserves, asset sales, new shares or borrowing",
+   "meaning": {
+    "what": "The gap is covered by cash reserves, asset sales, new shares or borrowing",
+    "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
+    "consequence": "Pressure building."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the four options"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s14e",
+   "sequence": "q14",
+   "beat": {
+    "t": "739.760-752.015",
+    "narration": "By 2026, this was no longer hypothetical. The European Central Bank reported that free cash flow had turned negative for most large American cloud companies."
+   },
+   "understanding": "By 2026 most large US cloud companies' free cash flow was negative (ECB)",
    "shot": "chart",
-   "focal_point": "the real share of bond issuance",
+   "focal_point": "the ECB sentence; the cloud company's gauge below zero",
    "technique": [
-    "standalone-chart"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a bond market pie",
+     "what": "the sentence highlighted",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q14 · The cash ledger at the site office: No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+   "pace": "diagram",
+   "rationale": "q14 · The cash ledger at the site office: By 2026 most large US cloud companies' free cash flow was negative (ECB)",
    "meaning": {
-    "what": "No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+    "what": "By 2026 most large US cloud companies' free cash flow was negative (ECB)",
     "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
     "consequence": "Pressure building."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: no longer hypothetical"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "standalone-chart"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q15a",
+   "id": "s14f",
+   "sequence": "q14",
+   "beat": {
+    "t": "752.015-767.002",
+    "narration": "and they are borrowing. According to the IMF, their share of global investment grade bond issuance, the market for the most credit worthy companies rose from less than 1% in 2024 to 10%."
+   },
+   "understanding": "Their share of investment-grade bond issuance rose from under 1% (2024) to about 10% (2026 to July) (IMF)",
+   "shot": "chart",
+   "focal_point": "two 100-tile waffles",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "under 1%: a sliver",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q14 · The cash ledger at the site office: Their share of investment-grade bond issuance rose from under 1% (2024) to about 10% (2026 to July) (IMF)",
+   "meaning": {
+    "what": "Their share of investment-grade bond issuance rose from under 1% (2024) to about 10% (2026 to July) (IMF)",
+    "why": "When investment outgrows operating cash, the gap is financed, increasingly with debt.",
+    "consequence": "Pressure building."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the borrowing, sized"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s15a",
    "sequence": "q15",
    "beat": {
     "t": "767.002-781.395",
     "narration": "This matters because debt creates obligations that do not disappear simply because customer demand weakens. Lenders still expect repayment. Interest payments must still be made."
    },
-   "understanding": "Debt creates obligations that do not go away when demand weakens",
-   "shot": "wide",
-   "focal_point": "a coral payment notice",
+   "understanding": "Debt obligations do not disappear when demand weakens; interest and repayment are due",
+   "shot": "diagram",
+   "focal_point": "payments leaving while demand falls",
    "technique": [
-    "scene3d",
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a coral notice arrives on the right",
+     "what": "the demand meter falls",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q15 · Twin streets, one loss: Debt creates obligations that do not go away when demand weakens",
+   "pace": "diagram",
+   "rationale": "q15 · Twin streets, one loss: Debt obligations do not disappear when demand weakens; interest and repayment are due",
    "meaning": {
-    "what": "Debt creates obligations that do not go away when demand weakens",
+    "what": "Debt obligations do not disappear when demand weakens; interest and repayment are due",
     "why": "Shareholders absorb losses without forcing repayment (but still spend less); debt forces payment, default passes loss to lenders, who cut lending.",
     "consequence": "Who gets hurt, and how far it travels."
    },
-   "world": "w7",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the obligation"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
     "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q15b",
+   "id": "s15b",
    "sequence": "q15",
    "beat": {
-    "t": "781.395-803.150",
-    "narration": "Shares work differently. If a company disappoints, its share price falls and its shareholders lose, but ordinary shareholders cannot demand their money back. Those shareholders include pension funds and ordinary households who tend to spend less when their savings fall, so the losses still reach the wider economy."
+    "t": "781.395-792.142",
+    "narration": "Shares work differently. If a company disappoints, its share price falls and its shareholders lose, but ordinary shareholders cannot demand their money back."
    },
-   "understanding": "With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
-   "shot": "wide",
-   "focal_point": "the loss landing on owners",
+   "understanding": "With shares, owners lose but cannot demand their money back",
+   "shot": "diagram",
+   "focal_point": "a falling price; shareholders lose",
    "technique": [
-    "scene3d",
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "no one knocks",
+     "what": "each owner −30%",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q15 · Twin streets, one loss: With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
+   "pace": "diagram",
+   "rationale": "q15 · Twin streets, one loss: With shares, owners lose but cannot demand their money back",
    "meaning": {
-    "what": "With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
+    "what": "With shares, owners lose but cannot demand their money back",
     "why": "Shareholders absorb losses without forcing repayment (but still spend less); debt forces payment, default passes loss to lenders, who cut lending.",
     "consequence": "Who gets hurt, and how far it travels."
    },
-   "world": "w7",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the contrast"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
     "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q15c",
+   "id": "s15c",
+   "sequence": "q15",
+   "beat": {
+    "t": "792.142-803.150",
+    "narration": "Those shareholders include pension funds and ordinary households who tend to spend less when their savings fall, so the losses still reach the wider economy."
+   },
+   "understanding": "Shareholders include pension funds and households who then spend less: the wider economy",
+   "shot": "diagram",
+   "focal_point": "savings fall; the high street dims",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "savings meters drop",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q15 · Twin streets, one loss: Shareholders include pension funds and households who then spend less: the wider economy",
+   "meaning": {
+    "what": "Shareholders include pension funds and households who then spend less: the wider economy",
+    "why": "Shareholders absorb losses without forcing repayment (but still spend less); debt forces payment, default passes loss to lenders, who cut lending.",
+    "consequence": "Who gets hurt, and how far it travels."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the losses still travel"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s15d",
    "sequence": "q15",
    "beat": {
     "t": "803.150-813.804",
     "narration": "With debt, a borrower that cannot pay defaults and the loss passes to its lenders who may then cut back lending to everyone else. That is how losses spread."
    },
-   "understanding": "With debt, default passes the loss to lenders, who cut lending to others: that is how losses spread",
-   "shot": "wide",
-   "focal_point": "default and the loss passing on",
+   "understanding": "With debt, a default passes losses to lenders, who cut back lending to everyone",
+   "shot": "diagram",
+   "focal_point": "default → lender → credit cut → ripple",
    "technique": [
-    "scene3d",
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the loss passes to the lender",
+     "what": "the loss travels to the lender",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q15 · Twin streets, one loss: With debt, default passes the loss to lenders, who cut lending to others: that is how losses spread",
+   "pace": "diagram",
+   "rationale": "q15 · Twin streets, one loss: With debt, a default passes losses to lenders, who cut back lending to everyone",
    "meaning": {
-    "what": "With debt, default passes the loss to lenders, who cut lending to others: that is how losses spread",
+    "what": "With debt, a default passes losses to lenders, who cut back lending to everyone",
     "why": "Shareholders absorb losses without forcing repayment (but still spend less); debt forces payment, default passes loss to lenders, who cut lending.",
     "consequence": "Who gets hurt, and how far it travels."
    },
-   "world": "w7",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: how losses spread"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
     "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q16a",
+   "id": "s16a",
    "sequence": "q16",
    "beat": {
     "t": "813.804-821.065",
     "narration": "and long -term financial commitments can remain in place even when technology becomes outdated."
    },
-   "understanding": "Long financial commitments can outlast the technology they paid for",
-   "shot": "insert",
-   "focal_point": "Ines's gloved hands sliding a server tray",
-   "technique": [
-    "peeps",
-    "three_kit"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "a dated tag on the tray",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "mechanism",
-   "rationale": "q16 · Installation day: Long financial commitments can outlast the technology they paid for",
-   "meaning": {
-    "what": "Long financial commitments can outlast the technology they paid for",
-    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
-    "consequence": "The ground shifting under a long promise."
-   },
-   "world": "w4",
-   "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
-   },
-   "acting": [
-    {
-     "who": "Ines",
-     "wants": "the rack live tonight",
-     "does": "slides a server tray into a rack and locks it",
-     "feels": "care"
-    }
-   ],
-   "insert_reason": "installation day is the moment every timeline starts",
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "peeps",
-    "three_kit"
-   ],
-   "status": "planned",
-   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
-  },
-  {
-   "id": "q16b",
-   "sequence": "q16",
-   "beat": {
-    "t": "821.065-844.634",
-    "narration": "Consider a data center financed with a long -term loan. If newer processors make its equipment less competitive before the investment has earned back its original cost, the owner could face financial difficulties. The technology may have improved. but the economics of the original investment may have deteriorated."
-   },
-   "understanding": "A data centre on a long loan can be overtaken by newer chips before it has paid back",
+   "understanding": "Commitments can remain after the technology is outdated",
    "shot": "diagram",
-   "focal_point": "a loan timeline against the equipment",
+   "focal_point": "a long loan bar under an ageing chip",
    "technique": [
-    "diagram",
-    "scene3d"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a newer chip glows ahead",
+     "what": "newer chips arrive",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q16 · Installation day: A data centre on a long loan can be overtaken by newer chips before it has paid back",
+   "pace": "diagram",
+   "rationale": "q16 · Installation day: Commitments can remain after the technology is outdated",
    "meaning": {
-    "what": "A data centre on a long loan can be overtaken by newer chips before it has paid back",
+    "what": "Commitments can remain after the technology is outdated",
     "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
     "consequence": "The ground shifting under a long promise."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the problem"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diagram",
-    "scene3d"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q16c",
+   "id": "s16b",
    "sequence": "q16",
    "beat": {
-    "t": "844.634-911.049",
-    "narration": "In the AI boom, a data center's building and power connections can serve for decades. The advanced chips inside are different. Market estimates cited by the European Central Bank put their economic life at only about one to three years, though older chips can still earn money on less demanding work. In their accounts, most large cloud companies now spread the cost of their servers over six years, up from three in 2020. That lowers the yearly expense and raises reported profit, which is reasonable if the equipment really lasts that long. But if the equipment becomes obsolete faster than expected, today's profits may prove overstated and write downs may follow, while the debt that paid for it, which often outlasts the chips, still has to be repaid. This creates a fundamental tension between the rapid evolution of artificial intelligence and the financial commitments required to build its infrastructure."
+    "t": "821.065-836.480",
+    "narration": "Consider a data center financed with a long -term loan. If newer processors make its equipment less competitive before the investment has earned back its original cost, the owner could face financial difficulties."
    },
-   "understanding": "Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "understanding": "A data centre on a long loan can be overtaken before it earns back its cost",
    "shot": "diagram",
-   "focal_point": "four timelines on the hall floor",
+   "focal_point": "the earned-back meter stops short",
    "technique": [
-    "diagram",
-    "scene3d"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "the chip band starts beside it",
+     "what": "newer processors next door",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q16 · Installation day: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "pace": "diagram",
+   "rationale": "q16 · Installation day: A data centre on a long loan can be overtaken before it earns back its cost",
    "meaning": {
-    "what": "Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+    "what": "A data centre on a long loan can be overtaken before it earns back its cost",
     "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
     "consequence": "The ground shifting under a long promise."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the case"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diagram",
-    "scene3d"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q17a",
+   "id": "s16c",
+   "sequence": "q16",
+   "beat": {
+    "t": "836.480-844.634",
+    "narration": "The technology may have improved. but the economics of the original investment may have deteriorated."
+   },
+   "understanding": "Technology improves while the investment's economics deteriorate",
+   "shot": "diagram",
+   "focal_point": "two lines diverge",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the coral line falls",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q16 · Installation day: Technology improves while the investment's economics deteriorate",
+   "meaning": {
+    "what": "Technology improves while the investment's economics deteriorate",
+    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
+    "consequence": "The ground shifting under a long promise."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the divergence"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s16d",
+   "sequence": "q16",
+   "beat": {
+    "t": "844.634-866.573",
+    "narration": "In the AI boom, a data center's building and power connections can serve for decades. The advanced chips inside are different. Market estimates cited by the European Central Bank put their economic life at only about one to three years, though older chips can still earn money on less demanding work."
+   },
+   "understanding": "Buildings and power last decades; advanced chips about 1–3 years (ESTIMATE)",
+   "shot": "diagram",
+   "focal_point": "lifespans on one ruler",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the chip bar: 1 year",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q16 · Installation day: Buildings and power last decades; advanced chips about 1–3 years (ESTIMATE)",
+   "meaning": {
+    "what": "Buildings and power last decades; advanced chips about 1–3 years (ESTIMATE)",
+    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
+    "consequence": "The ground shifting under a long promise."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the mismatch, measured"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s16e",
+   "sequence": "q16",
+   "beat": {
+    "t": "866.573-884.136",
+    "narration": "In their accounts, most large cloud companies now spread the cost of their servers over six years, up from three in 2020. That lowers the yearly expense and raises reported profit, which is reasonable if the equipment really lasts that long."
+   },
+   "understanding": "Servers now depreciated over six years, up from three in 2020: expense down, profit up",
+   "shot": "diagram",
+   "focal_point": "the depreciation slices",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "three slices in 2020",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q16 · Installation day: Servers now depreciated over six years, up from three in 2020: expense down, profit up",
+   "meaning": {
+    "what": "Servers now depreciated over six years, up from three in 2020: expense down, profit up",
+    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
+    "consequence": "The ground shifting under a long promise."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the accounting"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s16f",
+   "sequence": "q16",
+   "beat": {
+    "t": "884.136-898.737",
+    "narration": "But if the equipment becomes obsolete faster than expected, today's profits may prove overstated and write downs may follow, while the debt that paid for it, which often outlasts the chips, still has to be repaid."
+   },
+   "understanding": "If they age faster, profits are overstated, write-downs follow, and the debt remains",
+   "shot": "diagram",
+   "focal_point": "value falls early; write-down; debt runs on",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "overstated hatches",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q16 · Installation day: If they age faster, profits are overstated, write-downs follow, and the debt remains",
+   "meaning": {
+    "what": "If they age faster, profits are overstated, write-downs follow, and the debt remains",
+    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
+    "consequence": "The ground shifting under a long promise."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the consequence"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s16g",
+   "sequence": "q16",
+   "beat": {
+    "t": "898.737-911.049",
+    "narration": "This creates a fundamental tension between the rapid evolution of artificial intelligence and the financial commitments required to build its infrastructure."
+   },
+   "understanding": "A fundamental tension between rapid technology and fixed commitments",
+   "shot": "diagram",
+   "focal_point": "a fast belt tethered to a fixed beam",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the belt speeds up",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q16 · Installation day: A fundamental tension between rapid technology and fixed commitments",
+   "meaning": {
+    "what": "A fundamental tension between rapid technology and fixed commitments",
+    "why": "Four different 'lives' (physical, economic, accounting, debt) can diverge; the risk is conditional.",
+    "consequence": "The ground shifting under a long promise."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the end of the chapter"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s17a",
    "sequence": "q17",
    "beat": {
     "t": "911.049-936.041",
     "narration": "The answer depends on how we measure the size of a bubble. Are we measuring the amount of infrastructure being built? the market value of technology companies. the amount of debt supporting the expansion. or the difference between company valuations and their underlying economic value. These measurements can produce very different answers."
    },
-   "understanding": "The answer depends on what you measure",
+   "understanding": "The answer depends on the measure: infrastructure, market value, debt, price vs value",
    "shot": "diagram",
-   "focal_point": "four empty columns",
+   "focal_point": "four instruments, four readings",
    "technique": [
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "column 1: infrastructure",
+     "what": "card 2",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "diagram",
-   "rationale": "q17 · Four ledger columns at dawn: The answer depends on what you measure",
+   "rationale": "q17 · Four ledger columns at dawn: The answer depends on the measure: infrastructure, market value, debt, price vs value",
    "meaning": {
-    "what": "The answer depends on what you measure",
+    "what": "The answer depends on the measure: infrastructure, market value, debt, price vs value",
     "why": "Four measures give different answers.",
     "consequence": "Judgement forming."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the frame"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
@@ -3081,234 +3319,308 @@
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q17b",
+   "id": "s17b",
    "sequence": "q17",
    "beat": {
-    "t": "936.041-979.385",
-    "narration": "Start with the infrastructure. Research cited by the European Central Bank in November 2026 estimated that AI investment needs could exceed 3% of American economic output each year from 2025 to 2032. For comparison, the internet boom between 1996 and 2000 in three took up about 1.1%. The AI figure is a projection of a full build -out, so the comparison is not exact. Nevertheless, they suggest that today's infrastructure expansion could be considerably larger relative to the economy."
+    "t": "936.041-964.352",
+    "narration": "Start with the infrastructure. Research cited by the European Central Bank in November 2026 estimated that AI investment needs could exceed 3% of American economic output each year from 2025 to 2032. For comparison, the internet boom between 1996 and 2000 in three took up about 1.1%."
    },
-   "understanding": "AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
+   "understanding": "AI build-out needs more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.1% for the internet boom",
    "shot": "chart",
-   "focal_point": "two bars: >3% and 1.10%",
+   "focal_point": "two lit bars, share of GDP",
    "technique": [
-    "standalone-chart"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": ">3% a year (ESTIMATE)",
+     "what": "the outline bar to >3%",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "diagram",
-   "rationale": "q17 · Four ledger columns at dawn: AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
+   "pace": "mechanism",
+   "rationale": "q17 · Four ledger columns at dawn: AI build-out needs more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.1% for the internet boom",
    "meaning": {
-    "what": "AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
+    "what": "AI build-out needs more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.1% for the internet boom",
     "why": "Four measures give different answers.",
     "consequence": "Judgement forming."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: measure 1"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "standalone-chart"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q17c",
+   "id": "s17c",
+   "sequence": "q17",
+   "beat": {
+    "t": "964.352-979.385",
+    "narration": "The AI figure is a projection of a full build -out, so the comparison is not exact. Nevertheless, they suggest that today's infrastructure expansion could be considerably larger relative to the economy."
+   },
+   "understanding": "A projection, not an exact comparison; still considerably larger relative to the economy",
+   "shot": "chart",
+   "focal_point": "PROJECTION stamp; considerably larger",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "≈ not exact",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q17 · Four ledger columns at dawn: A projection, not an exact comparison; still considerably larger relative to the economy",
+   "meaning": {
+    "what": "A projection, not an exact comparison; still considerably larger relative to the economy",
+    "why": "Four measures give different answers.",
+    "consequence": "Judgement forming."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: measure 1, qualified"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s17d",
    "sequence": "q17",
    "beat": {
     "t": "979.385-995.858",
     "narration": "But larger investment does not automatically mean a larger financial bubble. Market values tell a different story. The IMF found that as the leading company's earnings grew, measures of valuation pressure actually eased."
    },
-   "understanding": "Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)",
-   "shot": "close-up",
-   "focal_point": "a brass valuation gauge on the ledger desk, its needle easing",
+   "understanding": "Larger investment is not a larger bubble; valuation pressure eased as earnings grew (IMF)",
+   "shot": "diagram",
+   "focal_point": "investment ≠ bubble; the gauge eases",
    "technique": [
-    "diegetic",
-    "standalone-chart"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a valuation gauge on the desk, its needle high",
+     "what": "price and earnings bars",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "diagram",
-   "rationale": "q17 · Four ledger columns at dawn: Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)",
+   "rationale": "q17 · Four ledger columns at dawn: Larger investment is not a larger bubble; valuation pressure eased as earnings grew (IMF)",
    "meaning": {
-    "what": "Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)",
+    "what": "Larger investment is not a larger bubble; valuation pressure eased as earnings grew (IMF)",
     "why": "Four measures give different answers.",
     "consequence": "Judgement forming."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: measure 2"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "diegetic",
-    "standalone-chart"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q17d",
+   "id": "s17e",
    "sequence": "q17",
    "beat": {
-    "t": "995.858-1039.806",
-    "narration": "Debt is where the picture changes. The dot -com boom was financed largely with shares, though telecom companies also borrowed. The European Central Bank believes this helped keep the recession that followed shallow. Even so, American unemployment rose from under 4% to over six. Today, the AI build -out is leaning more and more on borrowing, and the European Central Bank estimates that big tech firms also have more than $4 trillion of future commitments that do not appear as liabilities under American accounting rules. Some are fixed payments, such as future leases and purchases. Others fall due only if certain conditions arise."
+    "t": "995.858-1015.263",
+    "narration": "Debt is where the picture changes. The dot -com boom was financed largely with shares, though telecom companies also borrowed. The European Central Bank believes this helped keep the recession that followed shallow. Even so, American unemployment rose from under 4% to over six."
    },
-   "understanding": "The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+   "understanding": "The dot-com boom ran on shares with some telecom loans; unemployment rose from 3.8% to 6.3% (FRED)",
    "shot": "chart",
-   "focal_point": "shares vs borrowing; a hatched hidden bar",
+   "focal_point": "1990s financing; the unemployment line",
    "technique": [
-    "standalone-chart"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "1999: mostly brass shares",
+     "what": "telecom loans",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "diagram",
-   "rationale": "q17 · Four ledger columns at dawn: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+   "pace": "mechanism",
+   "rationale": "q17 · Four ledger columns at dawn: The dot-com boom ran on shares with some telecom loans; unemployment rose from 3.8% to 6.3% (FRED)",
    "meaning": {
-    "what": "The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+    "what": "The dot-com boom ran on shares with some telecom loans; unemployment rose from 3.8% to 6.3% (FRED)",
     "why": "Four measures give different answers.",
     "consequence": "Judgement forming."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: measure 3, then"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "standalone-chart"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q17e",
+   "id": "s17f",
+   "sequence": "q17",
+   "beat": {
+    "t": "1015.263-1039.806",
+    "narration": "Today, the AI build -out is leaning more and more on borrowing, and the European Central Bank estimates that big tech firms also have more than $4 trillion of future commitments that do not appear as liabilities under American accounting rules. Some are fixed payments, such as future leases and purchases. Others fall due only if certain conditions arise."
+   },
+   "understanding": "Today the industry leans on borrowing, plus more than $4T of commitments not on balance sheets (ECB)",
+   "shot": "chart",
+   "focal_point": "balance sheet; hatched commitments below the line",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "two hatched blocks; >$4T",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q17 · Four ledger columns at dawn: Today the industry leans on borrowing, plus more than $4T of commitments not on balance sheets (ECB)",
+   "meaning": {
+    "what": "Today the industry leans on borrowing, plus more than $4T of commitments not on balance sheets (ECB)",
+    "why": "Four measures give different answers.",
+    "consequence": "Judgement forming."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: measure 3, now"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s17g",
    "sequence": "q17",
    "beat": {
     "t": "1039.806-1046.212",
     "narration": "The last measure, the gap between price and real value, depends on profits not yet earned."
    },
-   "understanding": "The last measure depends on profits not yet earned",
-   "shot": "chart",
-   "focal_point": "an outline column",
+   "understanding": "Measure 4 depends on profits not yet earned",
+   "shot": "diagram",
+   "focal_point": "price against an outline of value",
    "technique": [
-    "standalone-chart"
+    "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "column 4 is an outline",
+     "what": "outline future-profit coins",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "diagram",
-   "rationale": "q17 · Four ledger columns at dawn: The last measure depends on profits not yet earned",
+   "rationale": "q17 · Four ledger columns at dawn: Measure 4 depends on profits not yet earned",
    "meaning": {
-    "what": "The last measure depends on profits not yet earned",
+    "what": "Measure 4 depends on profits not yet earned",
     "why": "Four measures give different answers.",
     "consequence": "Judgement forming."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: measure 4"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "standalone-chart"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q18a",
+   "id": "s18a",
    "sequence": "q18",
    "beat": {
     "t": "1046.212-1062.702",
     "narration": "A railway connecting productive cities may require enormous investment and still generate substantial long -term returns. An expensive railway connecting places with insufficient demand may become a financial disaster."
    },
-   "understanding": "A railway to busy cities pays off; one to too few people can ruin its backers",
-   "shot": "wide",
+   "understanding": "A railway between productive cities pays; an expensive one to empty places is a disaster",
+   "shot": "diagram",
    "focal_point": "two railways",
    "technique": [
-    "scene3d",
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a second railway to empty towns",
+     "what": "returns flow back",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "diagram",
-   "rationale": "q18 · Three scales: A railway to busy cities pays off; one to too few people can ruin its backers",
+   "rationale": "q18 · Three scales: A railway between productive cities pays; an expensive one to empty places is a disaster",
    "meaning": {
-    "what": "A railway to busy cities pays off; one to too few people can ruin its backers",
+    "what": "A railway between productive cities pays; an expensive one to empty places is a disaster",
     "why": "Bigger as a boom; weaker evidence as a price bubble; different as a financial risk; the returns decide.",
     "consequence": "A clear, honest answer."
    },
-   "world": "abstract: two railways",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the analogy"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
     "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q18b",
+   "id": "s18b",
    "sequence": "q18",
    "beat": {
-    "t": "1062.702-1099.163",
-    "narration": "So is the AI bubble bigger than the dot -com bubble? As an investment boom measured against the economy, it is probably bigger if current plans go ahead. As a bubble in share prices, the evidence is weaker because today's leaders earn real profits. As a risk to the financial system, it is different. It leans increasingly on borrowing, some of it hard to see, although the IMF expects banks to remain broadly resilient. and whether it is a bubble at all depends on the returns."
+    "t": "1062.702-1074.032",
+    "narration": "So is the AI bubble bigger than the dot -com bubble? As an investment boom measured against the economy, it is probably bigger if current plans go ahead."
    },
-   "understanding": "Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
+   "understanding": "As an investment boom it is probably bigger, if current plans go ahead",
    "shot": "diagram",
-   "focal_point": "three brass balance scales",
+   "focal_point": "the question; verdict 1",
    "technique": [
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "scale 1 tips: investment boom",
+     "what": "card 1",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "diagram",
-   "rationale": "q18 · Three scales: Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
+   "rationale": "q18 · Three scales: As an investment boom it is probably bigger, if current plans go ahead",
    "meaning": {
-    "what": "Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
+    "what": "As an investment boom it is probably bigger, if current plans go ahead",
     "why": "Bigger as a boom; weaker evidence as a price bubble; different as a financial risk; the returns decide.",
     "consequence": "A clear, honest answer."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: verdict 1"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
@@ -3317,6 +3629,122 @@
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s18c",
+   "sequence": "q18",
+   "beat": {
+    "t": "1074.032-1080.963",
+    "narration": "As a bubble in share prices, the evidence is weaker because today's leaders earn real profits."
+   },
+   "understanding": "As a share-price bubble the evidence is weaker: real profits",
+   "shot": "diagram",
+   "focal_point": "verdict 2",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "EVIDENCE WEAKER",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q18 · Three scales: As a share-price bubble the evidence is weaker: real profits",
+   "meaning": {
+    "what": "As a share-price bubble the evidence is weaker: real profits",
+    "why": "Bigger as a boom; weaker evidence as a price bubble; different as a financial risk; the returns decide.",
+    "consequence": "A clear, honest answer."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: verdict 2"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s18d",
+   "sequence": "q18",
+   "beat": {
+    "t": "1080.963-1093.762",
+    "narration": "As a risk to the financial system, it is different. It leans increasingly on borrowing, some of it hard to see, although the IMF expects banks to remain broadly resilient."
+   },
+   "understanding": "As a financial-system risk it is different: more borrowing, some hard to see; banks broadly resilient (IMF)",
+   "shot": "diagram",
+   "focal_point": "verdict 3",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "DIFFERENT",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q18 · Three scales: As a financial-system risk it is different: more borrowing, some hard to see; banks broadly resilient (IMF)",
+   "meaning": {
+    "what": "As a financial-system risk it is different: more borrowing, some hard to see; banks broadly resilient (IMF)",
+    "why": "Bigger as a boom; weaker evidence as a price bubble; different as a financial risk; the returns decide.",
+    "consequence": "A clear, honest answer."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: verdict 3"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s18e",
+   "sequence": "q18",
+   "beat": {
+    "t": "1093.762-1099.163",
+    "narration": "and whether it is a bubble at all depends on the returns."
+   },
+   "understanding": "Whether it is a bubble at all depends on the returns",
+   "shot": "diagram",
+   "focal_point": "the open returns meter",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the returns meter, open",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q18 · Three scales: Whether it is a bubble at all depends on the returns",
+   "meaning": {
+    "what": "Whether it is a bubble at all depends on the returns",
+    "why": "Bigger as a boom; weaker evidence as a price bubble; different as a financial risk; the returns decide.",
+    "consequence": "A clear, honest answer."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the open question"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned"
   },
   {
    "id": "q19a",

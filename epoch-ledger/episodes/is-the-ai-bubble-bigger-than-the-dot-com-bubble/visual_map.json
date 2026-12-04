@@ -748,19 +748,18 @@
    "purpose": "Otherwise the system depends on expectations, and expectations can change quickly"
   },
   {
-   "id": "q14a",
+   "id": "s14a",
    "t0": 694.772,
    "t1": 700.868,
-   "pace": "mechanism",
-   "medium": "peeps",
+   "pace": "transition",
+   "medium": "diagram",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "How the build is financed matters"
+   "purpose": "How the build is financed matters as much as how big it is"
   },
   {
-   "id": "q14b",
+   "id": "s14b",
    "t0": 700.868,
    "t1": 719.45,
    "pace": "mechanism",
@@ -768,101 +767,176 @@
    "introduces": [
     "information"
    ],
-   "purpose": "Operating cash $10B, capital spending $6B, free cash flow $4B"
+   "purpose": "$10B operating cash flow, $6B capital spending, $4B left: free cash flow (simplified)"
   },
   {
-   "id": "q14c",
+   "id": "s14c",
    "t0": 719.45,
-   "t1": 739.76,
-   "pace": "mechanism",
+   "t1": 731.611,
+   "pace": "diagram",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing"
+   "purpose": "Spending rises to $14B with cash flow unchanged: free cash flow turns negative"
   },
   {
-   "id": "q14d",
+   "id": "s14d",
+   "t0": 731.611,
+   "t1": 739.76,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "The gap is covered by cash reserves, asset sales, new shares or borrowing"
+  },
+  {
+   "id": "s14e",
    "t0": 739.76,
+   "t1": 752.015,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "By 2026 most large US cloud companies' free cash flow was negative (ECB)"
+  },
+  {
+   "id": "s14f",
+   "t0": 752.015,
    "t1": 767.002,
    "pace": "mechanism",
-   "medium": "standalone-chart",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%"
+   "purpose": "Their share of investment-grade bond issuance rose from under 1% (2024) to about 10% (2026 to July) (IMF)"
   },
   {
-   "id": "q15a",
+   "id": "s15a",
    "t0": 767.002,
    "t1": 781.395,
-   "pace": "mechanism",
-   "medium": "scene3d",
+   "pace": "diagram",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Debt creates obligations that do not go away when demand weakens"
+   "purpose": "Debt obligations do not disappear when demand weakens; interest and repayment are due"
   },
   {
-   "id": "q15b",
+   "id": "s15b",
    "t0": 781.395,
-   "t1": 803.15,
-   "pace": "mechanism",
-   "medium": "scene3d",
+   "t1": 792.142,
+   "pace": "diagram",
+   "medium": "diagram",
    "introduces": [
-    "information",
-    "consequence"
+    "information"
    ],
-   "purpose": "With shares, the loss falls on owners, who cannot demand their money back, and they spend less"
+   "purpose": "With shares, owners lose but cannot demand their money back"
   },
   {
-   "id": "q15c",
+   "id": "s15c",
+   "t0": 792.142,
+   "t1": 803.15,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Shareholders include pension funds and households who then spend less: the wider economy"
+  },
+  {
+   "id": "s15d",
    "t0": 803.15,
    "t1": 813.804,
-   "pace": "mechanism",
-   "medium": "scene3d",
+   "pace": "diagram",
+   "medium": "diagram",
    "introduces": [
     "information",
     "consequence"
    ],
-   "purpose": "With debt, default passes the loss to lenders, who cut lending to others: that is how losses spread"
+   "purpose": "With debt, a default passes losses to lenders, who cut back lending to everyone"
   },
   {
-   "id": "q16a",
+   "id": "s16a",
    "t0": 813.804,
    "t1": 821.065,
-   "pace": "mechanism",
-   "medium": "peeps",
+   "pace": "diagram",
+   "medium": "diagram",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "Long financial commitments can outlast the technology they paid for"
+   "purpose": "Commitments can remain after the technology is outdated"
   },
   {
-   "id": "q16b",
+   "id": "s16b",
    "t0": 821.065,
+   "t1": 836.48,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "A data centre on a long loan can be overtaken before it earns back its cost"
+  },
+  {
+   "id": "s16c",
+   "t0": 836.48,
    "t1": 844.634,
-   "pace": "mechanism",
+   "pace": "diagram",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "A data centre on a long loan can be overtaken by newer chips before it has paid back"
+   "purpose": "Technology improves while the investment's economics deteriorate"
   },
   {
-   "id": "q16c",
+   "id": "s16d",
    "t0": 844.634,
-   "t1": 911.049,
+   "t1": 866.573,
    "pace": "mechanism",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3"
+   "purpose": "Buildings and power last decades; advanced chips about 1–3 years (ESTIMATE)"
   },
   {
-   "id": "q17a",
+   "id": "s16e",
+   "t0": 866.573,
+   "t1": 884.136,
+   "pace": "mechanism",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Servers now depreciated over six years, up from three in 2020: expense down, profit up"
+  },
+  {
+   "id": "s16f",
+   "t0": 884.136,
+   "t1": 898.737,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "If they age faster, profits are overstated, write-downs follow, and the debt remains"
+  },
+  {
+   "id": "s16g",
+   "t0": 898.737,
+   "t1": 911.049,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "A fundamental tension between rapid technology and fixed commitments"
+  },
+  {
+   "id": "s17a",
    "t0": 911.049,
    "t1": 936.041,
    "pace": "diagram",
@@ -870,73 +944,128 @@
    "introduces": [
     "information"
    ],
-   "purpose": "The answer depends on what you measure"
+   "purpose": "The answer depends on the measure: infrastructure, market value, debt, price vs value"
   },
   {
-   "id": "q17b",
+   "id": "s17b",
    "t0": 936.041,
-   "t1": 979.385,
-   "pace": "diagram",
-   "medium": "standalone-chart",
+   "t1": 964.352,
+   "pace": "mechanism",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison"
+   "purpose": "AI build-out needs more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.1% for the internet boom"
   },
   {
-   "id": "q17c",
+   "id": "s17c",
+   "t0": 964.352,
+   "t1": 979.385,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "A projection, not an exact comparison; still considerably larger relative to the economy"
+  },
+  {
+   "id": "s17d",
    "t0": 979.385,
    "t1": 995.858,
    "pace": "diagram",
-   "medium": "diegetic",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Bigger investment is not automatically a bigger bubble: valuation pressure eased (IMF)"
+   "purpose": "Larger investment is not a larger bubble; valuation pressure eased as earnings grew (IMF)"
   },
   {
-   "id": "q17d",
+   "id": "s17e",
    "t0": 995.858,
-   "t1": 1039.806,
-   "pace": "diagram",
-   "medium": "standalone-chart",
+   "t1": 1015.263,
+   "pace": "mechanism",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet"
+   "purpose": "The dot-com boom ran on shares with some telecom loans; unemployment rose from 3.8% to 6.3% (FRED)"
   },
   {
-   "id": "q17e",
+   "id": "s17f",
+   "t0": 1015.263,
+   "t1": 1039.806,
+   "pace": "mechanism",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Today the industry leans on borrowing, plus more than $4T of commitments not on balance sheets (ECB)"
+  },
+  {
+   "id": "s17g",
    "t0": 1039.806,
    "t1": 1046.212,
    "pace": "diagram",
-   "medium": "standalone-chart",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "The last measure depends on profits not yet earned"
+   "purpose": "Measure 4 depends on profits not yet earned"
   },
   {
-   "id": "q18a",
+   "id": "s18a",
    "t0": 1046.212,
    "t1": 1062.702,
    "pace": "diagram",
-   "medium": "scene3d",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "A railway to busy cities pays off; one to too few people can ruin its backers"
+   "purpose": "A railway between productive cities pays; an expensive one to empty places is a disaster"
   },
   {
-   "id": "q18b",
+   "id": "s18b",
    "t0": 1062.702,
+   "t1": 1074.032,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "As an investment boom it is probably bigger, if current plans go ahead"
+  },
+  {
+   "id": "s18c",
+   "t0": 1074.032,
+   "t1": 1080.963,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "As a share-price bubble the evidence is weaker: real profits"
+  },
+  {
+   "id": "s18d",
+   "t0": 1080.963,
+   "t1": 1093.762,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "As a financial-system risk it is different: more borrowing, some hard to see; banks broadly resilient (IMF)"
+  },
+  {
+   "id": "s18e",
+   "t0": 1093.762,
    "t1": 1099.163,
    "pace": "diagram",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different"
+   "purpose": "Whether it is a bubble at all depends on the returns"
   },
   {
    "id": "q19a",
@@ -3045,410 +3174,784 @@
    }
   },
   {
-   "id": "k_q14a_financed",
-   "idea": "she pins a sheet beside it",
+   "id": "k_s14a_financed",
+   "idea": "three money lines feed the site: cash, shares, borrowing",
    "anchor": {
     "word": "financed",
     "n": 2
-   },
-   "action": true
-  },
-  {
-   "id": "k_q14b_imagine",
-   "idea": "a green column fills to 10",
-   "anchor": {
-    "word": "imagine",
-    "n": 5
    }
   },
   {
-   "id": "k_q14b_6",
-   "idea": "6 drains out to buildings and equipment",
+   "id": "k_s14b_10",
+   "idea": "the green bar rises to $10B",
+   "anchor": {
+    "word": "10",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s14b_6",
+   "idea": "$6B drains to buildings, equipment, other",
    "anchor": {
     "word": "6",
     "n": 1
    }
   },
   {
-   "id": "k_q14b_4",
-   "idea": "4 left: free cash flow",
+   "id": "k_s14b_4",
+   "idea": "$4B left",
    "anchor": {
     "word": "4",
     "n": 1
    }
   },
   {
-   "id": "k_q14c_now",
-   "idea": "capex grows to 14",
+   "id": "k_s14b_free",
+   "idea": "free cash flow named",
    "anchor": {
-    "word": "now",
+    "word": "free",
     "n": 1
    }
   },
   {
-   "id": "k_q14c_negative",
-   "idea": "the level crosses zero into coral",
+   "id": "k_s14c_14",
+   "idea": "capital spending grows to $14B",
+   "anchor": {
+    "word": "14",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s14c_unchanged",
+   "idea": "UNCHANGED tag",
+   "anchor": {
+    "word": "unchanged",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s14c_negative",
+   "idea": "−$4B; NEGATIVE stamp",
    "anchor": {
     "word": "negative",
     "n": 1
    }
   },
   {
-   "id": "k_q14c_reserves",
-   "idea": "four drawers: cash, assets, shares, borrow",
+   "id": "k_s14d_cash",
+   "idea": "vault",
    "anchor": {
-    "word": "reserves",
+    "word": "cash",
+    "n": 6
+   }
+  },
+  {
+   "id": "k_s14d_sell",
+   "idea": "SOLD office",
+   "anchor": {
+    "word": "sell",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s14d_raise",
+   "idea": "share certificate",
+   "anchor": {
+    "word": "raise",
     "n": 1
    }
   },
   {
-   "id": "k_q14c_borrow",
-   "idea": "the borrow drawer opens",
+   "id": "k_s14d_borrow",
+   "idea": "bank",
    "anchor": {
     "word": "borrow",
     "n": 1
    }
   },
   {
-   "id": "k_q14d_by",
-   "idea": "ECB: free cash flow below zero",
+   "id": "k_s14d_cover",
+   "idea": "their money fills the gap to zero",
    "anchor": {
-    "word": "by",
-    "n": 8
+    "word": "cover",
+    "n": 1
    }
   },
   {
-   "id": "k_q14d_less",
-   "idea": "under 1% in 2024",
+   "id": "k_s14e_european",
+   "idea": "the ECB source card",
+   "anchor": {
+    "word": "european",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s14e_free",
+   "idea": "the sentence highlighted",
+   "anchor": {
+    "word": "free",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s14e_negative",
+   "idea": "the gauge swings below zero",
+   "anchor": {
+    "word": "negative",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s14f_imf",
+   "idea": "the waffles deal in",
+   "anchor": {
+    "word": "imf",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s14f_less",
+   "idea": "under 1%: a sliver",
    "anchor": {
     "word": "less",
     "n": 1
    }
   },
   {
-   "id": "k_q14d_10",
-   "idea": "10%",
+   "id": "k_s14f_10",
+   "idea": "ten tiles light, counting to 10%",
    "anchor": {
     "word": "10",
     "n": 4
    }
   },
   {
-   "id": "k_q15a_obligations",
-   "idea": "a coral notice arrives on the right",
+   "id": "k_s15a_obligations",
+   "idea": "the loan agreement; payments begin on schedule",
    "anchor": {
     "word": "obligations",
     "n": 1
    }
   },
   {
-   "id": "k_q15a_lenders",
-   "idea": "a lender's clock ticks",
+   "id": "k_s15a_demand",
+   "idea": "the demand meter falls",
    "anchor": {
-    "word": "lenders",
-    "n": 2
+    "word": "demand",
+    "n": 3
    }
   },
   {
-   "id": "k_q15a_interest",
-   "idea": "an interest coupon tears off",
+   "id": "k_s15a_repayment",
+   "idea": "PRINCIPAL DUE",
+   "anchor": {
+    "word": "repayment",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s15a_interest",
+   "idea": "interest coupons",
    "anchor": {
     "word": "interest",
     "n": 1
    }
   },
   {
-   "id": "k_q15b_shares",
-   "idea": "left street: the same loss lands on owners",
+   "id": "k_s15b_falls",
+   "idea": "the share price falls",
    "anchor": {
-    "word": "shares",
-    "n": 3
-   }
-  },
-  {
-   "id": "k_q15b_pension",
-   "idea": "a pension office and a household",
-   "anchor": {
-    "word": "pension",
+    "word": "falls",
     "n": 1
    }
   },
   {
-   "id": "k_q15b_spend",
-   "idea": "their shop windows dim slightly",
+   "id": "k_s15b_lose",
+   "idea": "each owner −30%",
+   "anchor": {
+    "word": "lose",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s15b_cannot",
+   "idea": "the claim arrow crossed out",
+   "anchor": {
+    "word": "cannot",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s15c_spend",
+   "idea": "spending flows thin",
    "anchor": {
     "word": "spend",
     "n": 1
    }
   },
   {
-   "id": "k_q15c_with",
-   "idea": "right street: the borrower defaults",
+   "id": "k_s15c_savings",
+   "idea": "savings meters drop",
    "anchor": {
-    "word": "with",
-    "n": 3
+    "word": "savings",
+    "n": 2
    }
   },
   {
-   "id": "k_q15c_lenders",
-   "idea": "the loss passes to the lender",
+   "id": "k_s15c_wider",
+   "idea": "the shops dim; a ripple",
    "anchor": {
-    "word": "lenders",
-    "n": 3
+    "word": "wider",
+    "n": 1
    }
   },
   {
-   "id": "k_q15c_cut",
-   "idea": "the lender's other loans shut",
+   "id": "k_s15d_defaults",
+   "idea": "DEFAULT stamp",
+   "anchor": {
+    "word": "defaults",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s15d_loss",
+   "idea": "the loss travels to the lender",
+   "anchor": {
+    "word": "loss",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s15d_cut",
+   "idea": "credit lines retract",
    "anchor": {
     "word": "cut",
     "n": 2
    }
   },
   {
-   "id": "k_q15c_spread",
-   "idea": "the dimming spreads along the street",
+   "id": "k_s15d_spread",
+   "idea": "the ripple spreads",
    "anchor": {
     "word": "spread",
     "n": 1
    }
   },
   {
-   "id": "k_q16a_and",
-   "idea": "Ines slides a server tray into a rack",
+   "id": "k_s16a_long",
+   "idea": "the loan bar grows",
    "anchor": {
-    "word": "and",
-    "n": 41
-   },
-   "action": true
+    "word": "long",
+    "n": 1
+   }
   },
   {
-   "id": "k_q16a_outdated",
-   "idea": "a dated tag on the tray",
+   "id": "k_s16a_technology",
+   "idea": "newer chips arrive",
+   "anchor": {
+    "word": "technology",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s16a_outdated",
+   "idea": "the old chip greys; OUTDATED",
    "anchor": {
     "word": "outdated",
     "n": 1
    }
   },
   {
-   "id": "k_q16b_consider",
-   "idea": "a long coral loan bar along the hall floor",
+   "id": "k_s16b_loan",
+   "idea": "the loan document",
    "anchor": {
-    "word": "consider",
+    "word": "loan",
     "n": 1
    }
   },
   {
-   "id": "k_q16b_newer",
-   "idea": "a newer chip glows ahead",
+   "id": "k_s16b_newer",
+   "idea": "newer processors next door",
    "anchor": {
     "word": "newer",
     "n": 1
    }
   },
   {
-   "id": "k_q16b_difficulties",
-   "idea": "the old rack's earnings line falls short",
+   "id": "k_s16b_less",
+   "idea": "the hall dims",
    "anchor": {
-    "word": "difficulties",
-    "n": 1
-   }
-  },
-  {
-   "id": "k_q16b_deteriorated",
-   "idea": "the old investment's line sags",
-   "anchor": {
-    "word": "deteriorated",
-    "n": 1
-   }
-  },
-  {
-   "id": "k_q16c_building",
-   "idea": "the building's baseline runs for decades",
-   "anchor": {
-    "word": "building",
+    "word": "less",
     "n": 3
    }
   },
   {
-   "id": "k_q16c_chips",
-   "idea": "the chip band starts beside it",
+   "id": "k_s16b_owner",
+   "idea": "the gap still owed",
    "anchor": {
-    "word": "chips",
-    "n": 7
-   }
-  },
-  {
-   "id": "k_q16c_accounts",
-   "idea": "the accounting ruler at 6 years",
-   "anchor": {
-    "word": "accounts",
+    "word": "owner",
     "n": 1
    }
   },
   {
-   "id": "k_q16c_obsolete",
-   "idea": "the chip fades early; a write-down stamp",
+   "id": "k_s16c_technology",
+   "idea": "the teal line rises",
+   "anchor": {
+    "word": "technology",
+    "n": 6
+   }
+  },
+  {
+   "id": "k_s16c_economics",
+   "idea": "the coral line falls",
+   "anchor": {
+    "word": "economics",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s16d_power",
+   "idea": "the building bar runs for decades",
+   "anchor": {
+    "word": "power",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s16d_one",
+   "idea": "the chip bar: 1 year",
+   "anchor": {
+    "word": "one",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s16d_three",
+   "idea": "…to 3 years, hatched estimate",
+   "anchor": {
+    "word": "three",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s16d_older",
+   "idea": "a faint tail: lighter work",
+   "anchor": {
+    "word": "older",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s16e_six",
+   "idea": "six yearly slices",
+   "anchor": {
+    "word": "six",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s16e_three",
+   "idea": "three slices in 2020",
+   "anchor": {
+    "word": "three",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s16e_lowers",
+   "idea": "the yearly expense halves",
+   "anchor": {
+    "word": "lowers",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s16e_raises",
+   "idea": "reported profit rises",
+   "anchor": {
+    "word": "raises",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s16e_reasonable",
+   "idea": "the condition: if they last",
+   "anchor": {
+    "word": "reasonable",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s16f_obsolete",
+   "idea": "the value line falls",
    "anchor": {
     "word": "obsolete",
     "n": 1
    }
   },
   {
-   "id": "k_q16c_debt",
-   "idea": "the debt bar runs on past it",
+   "id": "k_s16f_overstated",
+   "idea": "overstated hatches",
+   "anchor": {
+    "word": "overstated",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s16f_write",
+   "idea": "WRITE-DOWN",
+   "anchor": {
+    "word": "write",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s16f_debt",
+   "idea": "the debt bar runs past them",
    "anchor": {
     "word": "debt",
     "n": 3
    }
   },
   {
-   "id": "k_q17a_infrastructure",
-   "idea": "column 1: infrastructure",
+   "id": "k_s16g_tension",
+   "idea": "the cable pulls taut",
+   "anchor": {
+    "word": "tension",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s16g_rapid",
+   "idea": "the belt speeds up",
+   "anchor": {
+    "word": "rapid",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s16g_financial",
+   "idea": "the coral beam",
+   "anchor": {
+    "word": "financial",
+    "n": 8
+   }
+  },
+  {
+   "id": "k_s17a_infrastructure",
+   "idea": "card 1",
    "anchor": {
     "word": "infrastructure",
     "n": 6
    }
   },
   {
-   "id": "k_q17a_market",
-   "idea": "column 2: market value",
+   "id": "k_s17a_market",
+   "idea": "card 2",
    "anchor": {
     "word": "market",
     "n": 7
    }
   },
   {
-   "id": "k_q17a_debt",
-   "idea": "column 3: debt",
+   "id": "k_s17a_debt",
+   "idea": "card 3",
    "anchor": {
     "word": "debt",
     "n": 4
    }
   },
   {
-   "id": "k_q17a_difference",
-   "idea": "column 4: price vs value",
+   "id": "k_s17a_difference",
+   "idea": "card 4",
    "anchor": {
     "word": "difference",
     "n": 2
    }
   },
   {
-   "id": "k_q17b_3",
-   "idea": ">3% a year (ESTIMATE)",
+   "id": "k_s17a_different",
+   "idea": "the needles diverge",
+   "anchor": {
+    "word": "different",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s17b_research",
+   "idea": "the ECB/NBER source card",
+   "anchor": {
+    "word": "research",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s17b_3",
+   "idea": "the outline bar to >3%",
    "anchor": {
     "word": "3",
     "n": 1
    }
   },
   {
-   "id": "k_q17b_11",
-   "idea": "1.10% (1996–2003)",
+   "id": "k_s17b_11",
+   "idea": "the internet bar to 1.1%",
    "anchor": {
     "word": "11",
     "n": 1
    }
   },
   {
-   "id": "k_q17b_projection",
-   "idea": "a 'projection' hatching",
+   "id": "k_s17c_projection",
+   "idea": "PROJECTION stamp",
    "anchor": {
     "word": "projection",
     "n": 1
    }
   },
   {
-   "id": "k_q17c_eased",
-   "idea": "the valuation gauge eases",
+   "id": "k_s17c_not",
+   "idea": "≈ not exact",
+   "anchor": {
+    "word": "not",
+    "n": 9
+   }
+  },
+  {
+   "id": "k_s17c_considerably",
+   "idea": "the arrow: considerably larger",
+   "anchor": {
+    "word": "considerably",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s17d_not",
+   "idea": "≠ between investment and bubble",
+   "anchor": {
+    "word": "not",
+    "n": 10
+   }
+  },
+  {
+   "id": "k_s17d_market",
+   "idea": "price and earnings bars",
+   "anchor": {
+    "word": "market",
+    "n": 8
+   }
+  },
+  {
+   "id": "k_s17d_grew",
+   "idea": "earnings outgrow prices",
+   "anchor": {
+    "word": "grew",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s17d_eased",
+   "idea": "the gauge eases",
    "anchor": {
     "word": "eased",
     "n": 1
    }
   },
   {
-   "id": "k_q17d_shares",
-   "idea": "1999: mostly brass shares",
+   "id": "k_s17e_shares",
+   "idea": "stacked share certificates",
    "anchor": {
     "word": "shares",
     "n": 4
    }
   },
   {
-   "id": "k_q17d_unemployment",
-   "idea": "unemployment rises from under 4% to over 6%",
+   "id": "k_s17e_telecom",
+   "idea": "telecom loans",
    "anchor": {
-    "word": "unemployment",
+    "word": "telecom",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s17e_recession",
+   "idea": "the 2001 recession band",
+   "anchor": {
+    "word": "recession",
     "n": 1
    }
   },
   {
-   "id": "k_q17d_today",
-   "idea": "today: a growing coral bar",
+   "id": "k_s17e_under",
+   "idea": "3.8% · Apr 2000",
    "anchor": {
-    "word": "today",
+    "word": "under",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s17e_six",
+   "idea": "6.3% · Jun 2003",
+   "anchor": {
+    "word": "six",
     "n": 3
    }
   },
   {
-   "id": "k_q17d_4",
-   "idea": "a hatched bar of hidden commitments",
+   "id": "k_s17f_borrowing",
+   "idea": "the borrowing bar grows",
+   "anchor": {
+    "word": "borrowing",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s17f_4",
+   "idea": "two hatched blocks; >$4T",
    "anchor": {
     "word": "4",
     "n": 3
    }
   },
   {
-   "id": "k_q17e_the",
-   "idea": "column 4 is an outline",
+   "id": "k_s17f_fixed",
+   "idea": "fixed payments",
    "anchor": {
-    "word": "the",
-    "n": 112
+    "word": "fixed",
+    "n": 1
    }
   },
   {
-   "id": "k_q18a_a",
-   "idea": "a railway between busy cities, trains full",
+   "id": "k_s17f_others",
+   "idea": "contingent",
    "anchor": {
-    "word": "a",
-    "n": 35
+    "word": "others",
+    "n": 1
    }
   },
   {
-   "id": "k_q18a_expensive",
-   "idea": "a second railway to empty towns",
+   "id": "k_s17g_gap",
+   "idea": "the gap bracket",
+   "anchor": {
+    "word": "gap",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s17g_depends",
+   "idea": "outline future-profit coins",
+   "anchor": {
+    "word": "depends",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s17g_profits",
+   "idea": "future profits?",
+   "anchor": {
+    "word": "profits",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s18a_productive",
+   "idea": "busy cities",
+   "anchor": {
+    "word": "productive",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s18a_generate",
+   "idea": "returns flow back",
+   "anchor": {
+    "word": "generate",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s18a_expensive",
+   "idea": "the second railway",
    "anchor": {
     "word": "expensive",
     "n": 2
    }
   },
   {
-   "id": "k_q18b_investment",
-   "idea": "scale 1 tips: investment boom",
+   "id": "k_s18a_disaster",
+   "idea": "rust; LOSSES",
+   "anchor": {
+    "word": "disaster",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s18b_so",
+   "idea": "the question",
+   "anchor": {
+    "word": "so",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s18b_investment",
+   "idea": "card 1",
    "anchor": {
     "word": "investment",
     "n": 17
    }
   },
   {
-   "id": "k_q18b_share",
-   "idea": "scale 2 barely moves",
+   "id": "k_s18b_probably",
+   "idea": "PROBABLY BIGGER",
+   "anchor": {
+    "word": "probably",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s18c_share",
+   "idea": "card 2",
    "anchor": {
     "word": "share",
     "n": 4
    }
   },
   {
-   "id": "k_q18b_risk",
-   "idea": "scale 3 appears: financial risk",
+   "id": "k_s18c_weaker",
+   "idea": "EVIDENCE WEAKER",
+   "anchor": {
+    "word": "weaker",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s18d_risk",
+   "idea": "card 3",
    "anchor": {
     "word": "risk",
     "n": 1
    }
   },
   {
-   "id": "k_q18b_returns",
-   "idea": "the final pan stays open, empty",
+   "id": "k_s18d_different",
+   "idea": "DIFFERENT",
+   "anchor": {
+    "word": "different",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s18d_imf",
+   "idea": "broadly resilient (IMF)",
+   "anchor": {
+    "word": "imf",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s18e_returns",
+   "idea": "the returns meter, open",
    "anchor": {
     "word": "returns",
     "n": 3
@@ -10079,52 +10582,14 @@
    ]
   },
   {
-   "id": "q14a.1",
-   "anchor": {
-    "word": "another",
-    "n": 3
-   },
-   "offset": -0.23,
-   "shot": "q14a",
-   "what": "Ines's site office; a ledger board on the wall",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q14a.2",
+   "id": "s14a.1",
    "anchor": {
     "word": "financed",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q14a",
-   "what": "she pins a sheet beside it",
-   "medium": "character-action",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q14a_financed"
-   ],
-   "shows_action": true
-  },
-  {
-   "id": "q14b.1",
-   "anchor": {
-    "word": "imagine",
-    "n": 5
-   },
-   "offset": 0.0,
-   "shot": "q14b",
-   "what": "a green column fills to 10",
+   "offset": -0.2,
+   "shot": "s14a",
+   "what": "three money lines feed the site: cash, shares, borrowing",
    "medium": "diagram",
    "region": [
     0,
@@ -10133,18 +10598,38 @@
     1
    ],
    "depicts": [
-    "k_q14b_imagine"
+    "k_s14a_financed"
    ]
   },
   {
-   "id": "q14b.2",
+   "id": "s14b.1",
+   "anchor": {
+    "word": "10",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s14b",
+   "what": "the green bar rises to $10B",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s14b_10"
+   ]
+  },
+  {
+   "id": "s14b.2",
    "anchor": {
     "word": "6",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q14b",
-   "what": "6 drains out to buildings and equipment",
+   "offset": -0.2,
+   "shot": "s14b",
+   "what": "$6B drains to buildings, equipment, other",
    "medium": "diagram",
    "region": [
     0,
@@ -10153,18 +10638,18 @@
     1
    ],
    "depicts": [
-    "k_q14b_6"
+    "k_s14b_6"
    ]
   },
   {
-   "id": "q14b.3",
+   "id": "s14b.3",
    "anchor": {
     "word": "4",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q14b",
-   "what": "4 left: free cash flow",
+   "offset": -0.2,
+   "shot": "s14b",
+   "what": "$4B left",
    "medium": "diagram",
    "region": [
     0,
@@ -10173,18 +10658,18 @@
     1
    ],
    "depicts": [
-    "k_q14b_4"
+    "k_s14b_4"
    ]
   },
   {
-   "id": "q14c.1",
+   "id": "s14b.4",
    "anchor": {
-    "word": "now",
+    "word": "free",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q14c",
-   "what": "capex grows to 14",
+   "offset": -0.2,
+   "shot": "s14b",
+   "what": "free cash flow named",
    "medium": "diagram",
    "region": [
     0,
@@ -10193,18 +10678,58 @@
     1
    ],
    "depicts": [
-    "k_q14c_now"
+    "k_s14b_free"
    ]
   },
   {
-   "id": "q14c.2",
+   "id": "s14c.1",
+   "anchor": {
+    "word": "14",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s14c",
+   "what": "capital spending grows to $14B",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s14c_14"
+   ]
+  },
+  {
+   "id": "s14c.2",
+   "anchor": {
+    "word": "unchanged",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s14c",
+   "what": "UNCHANGED tag",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s14c_unchanged"
+   ]
+  },
+  {
+   "id": "s14c.3",
    "anchor": {
     "word": "negative",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q14c",
-   "what": "the level crosses zero into coral",
+   "offset": -0.2,
+   "shot": "s14c",
+   "what": "−$4B; NEGATIVE stamp",
    "medium": "diagram",
    "region": [
     0,
@@ -10213,18 +10738,58 @@
     1
    ],
    "depicts": [
-    "k_q14c_negative"
+    "k_s14c_negative"
    ]
   },
   {
-   "id": "q14c.3",
+   "id": "s14d.1",
    "anchor": {
-    "word": "reserves",
+    "word": "cash",
+    "n": 6
+   },
+   "offset": -0.2,
+   "shot": "s14d",
+   "what": "vault",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s14d_cash"
+   ]
+  },
+  {
+   "id": "s14d.2",
+   "anchor": {
+    "word": "sell",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s14d",
+   "what": "SOLD office",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s14d_sell"
+   ]
+  },
+  {
+   "id": "s14d.3",
+   "anchor": {
+    "word": "raise",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q14c",
-   "what": "four drawers: cash, assets, shares, borrow",
+   "offset": -0.2,
+   "shot": "s14d",
+   "what": "share certificate",
    "medium": "diagram",
    "region": [
     0,
@@ -10233,18 +10798,18 @@
     1
    ],
    "depicts": [
-    "k_q14c_reserves"
+    "k_s14d_raise"
    ]
   },
   {
-   "id": "q14c.4",
+   "id": "s14d.4",
    "anchor": {
     "word": "borrow",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q14c",
-   "what": "the borrow drawer opens",
+   "offset": -0.2,
+   "shot": "s14d",
+   "what": "bank",
    "medium": "diagram",
    "region": [
     0,
@@ -10253,19 +10818,19 @@
     1
    ],
    "depicts": [
-    "k_q14c_borrow"
+    "k_s14d_borrow"
    ]
   },
   {
-   "id": "q14d.1",
+   "id": "s14d.5",
    "anchor": {
-    "word": "by",
-    "n": 8
+    "word": "cover",
+    "n": 1
    },
-   "offset": -0.23,
-   "shot": "q14d",
-   "what": "ECB: free cash flow below zero",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s14d",
+   "what": "their money fills the gap to zero",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -10273,35 +10838,98 @@
     1
    ],
    "depicts": [
-    "k_q14d_by"
+    "k_s14d_cover"
    ]
   },
   {
-   "id": "q14d.2",
+   "id": "s14e.1",
    "anchor": {
-    "word": "borrowing",
+    "word": "european",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s14e",
+   "what": "the ECB source card",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s14e_european"
+   ]
+  },
+  {
+   "id": "s14e.2",
+   "anchor": {
+    "word": "free",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s14e",
+   "what": "the sentence highlighted",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s14e_free"
+   ]
+  },
+  {
+   "id": "s14e.3",
+   "anchor": {
+    "word": "negative",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q14d",
-   "what": "a bond market pie",
+   "offset": -0.2,
+   "shot": "s14e",
+   "what": "the gauge swings below zero",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s14e_negative"
    ]
   },
   {
-   "id": "q14d.3",
+   "id": "s14f.1",
+   "anchor": {
+    "word": "imf",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s14f",
+   "what": "the waffles deal in",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s14f_imf"
+   ]
+  },
+  {
+   "id": "s14f.2",
    "anchor": {
     "word": "less",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q14d",
-   "what": "under 1% in 2024",
+   "offset": -0.2,
+   "shot": "s14f",
+   "what": "under 1%: a sliver",
    "medium": "diagram",
    "region": [
     0,
@@ -10310,18 +10938,18 @@
     1
    ],
    "depicts": [
-    "k_q14d_less"
+    "k_s14f_less"
    ]
   },
   {
-   "id": "q14d.4",
+   "id": "s14f.3",
    "anchor": {
     "word": "10",
     "n": 4
    },
-   "offset": 0.0,
-   "shot": "q14d",
-   "what": "10%",
+   "offset": -0.2,
+   "shot": "s14f",
+   "what": "ten tiles light, counting to 10%",
    "medium": "diagram",
    "region": [
     0,
@@ -10330,36 +10958,19 @@
     1
    ],
    "depicts": [
-    "k_q14d_10"
+    "k_s14f_10"
    ]
   },
   {
-   "id": "q15a.1",
-   "anchor": {
-    "word": "this",
-    "n": 7
-   },
-   "offset": -0.23,
-   "shot": "q15a",
-   "what": "two identical streets, two identical data-centre companies",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q15a.2",
+   "id": "s15a.1",
    "anchor": {
     "word": "obligations",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q15a",
-   "what": "a coral notice arrives on the right",
-   "medium": "prop",
+   "offset": -0.2,
+   "shot": "s15a",
+   "what": "the loan agreement; payments begin on schedule",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -10367,19 +10978,19 @@
     1
    ],
    "depicts": [
-    "k_q15a_obligations"
+    "k_s15a_obligations"
    ]
   },
   {
-   "id": "q15a.3",
+   "id": "s15a.2",
    "anchor": {
-    "word": "lenders",
-    "n": 2
+    "word": "demand",
+    "n": 3
    },
-   "offset": 0.0,
-   "shot": "q15a",
-   "what": "a lender's clock ticks",
-   "medium": "prop",
+   "offset": -0.2,
+   "shot": "s15a",
+   "what": "the demand meter falls",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -10387,75 +10998,58 @@
     1
    ],
    "depicts": [
-    "k_q15a_lenders"
+    "k_s15a_demand"
    ]
   },
   {
-   "id": "q15a.4",
+   "id": "s15a.3",
+   "anchor": {
+    "word": "repayment",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s15a",
+   "what": "PRINCIPAL DUE",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s15a_repayment"
+   ]
+  },
+  {
+   "id": "s15a.4",
    "anchor": {
     "word": "interest",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q15a",
-   "what": "an interest coupon tears off",
-   "medium": "prop",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q15a_interest"
-   ]
-  },
-  {
-   "id": "q15b.1",
-   "anchor": {
-    "word": "shares",
-    "n": 3
-   },
-   "offset": -0.23,
-   "shot": "q15b",
-   "what": "left street: the same loss lands on owners",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q15b_shares"
-   ]
-  },
-  {
-   "id": "q15b.2",
-   "anchor": {
-    "word": "demand",
-    "n": 4
-   },
-   "offset": 0.0,
-   "shot": "q15b",
-   "what": "no one knocks",
+   "offset": -0.2,
+   "shot": "s15a",
+   "what": "interest coupons",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s15a_interest"
    ]
   },
   {
-   "id": "q15b.3",
+   "id": "s15b.1",
    "anchor": {
-    "word": "pension",
+    "word": "falls",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q15b",
-   "what": "a pension office and a household",
+   "offset": -0.2,
+   "shot": "s15b",
+   "what": "the share price falls",
    "medium": "diagram",
    "region": [
     0,
@@ -10464,18 +11058,58 @@
     1
    ],
    "depicts": [
-    "k_q15b_pension"
+    "k_s15b_falls"
    ]
   },
   {
-   "id": "q15b.4",
+   "id": "s15b.2",
+   "anchor": {
+    "word": "lose",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s15b",
+   "what": "each owner −30%",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s15b_lose"
+   ]
+  },
+  {
+   "id": "s15b.3",
+   "anchor": {
+    "word": "cannot",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s15b",
+   "what": "the claim arrow crossed out",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s15b_cannot"
+   ]
+  },
+  {
+   "id": "s15c.1",
    "anchor": {
     "word": "spend",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q15b",
-   "what": "their shop windows dim slightly",
+   "offset": -0.2,
+   "shot": "s15c",
+   "what": "spending flows thin",
    "medium": "diagram",
    "region": [
     0,
@@ -10484,38 +11118,18 @@
     1
    ],
    "depicts": [
-    "k_q15b_spend"
+    "k_s15c_spend"
    ]
   },
   {
-   "id": "q15c.1",
+   "id": "s15c.2",
    "anchor": {
-    "word": "with",
-    "n": 3
+    "word": "savings",
+    "n": 2
    },
-   "offset": -0.23,
-   "shot": "q15c",
-   "what": "right street: the borrower defaults",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q15c_with"
-   ]
-  },
-  {
-   "id": "q15c.2",
-   "anchor": {
-    "word": "lenders",
-    "n": 3
-   },
-   "offset": 0.0,
-   "shot": "q15c",
-   "what": "the loss passes to the lender",
+   "offset": -0.2,
+   "shot": "s15c",
+   "what": "savings meters drop",
    "medium": "diagram",
    "region": [
     0,
@@ -10524,18 +11138,78 @@
     1
    ],
    "depicts": [
-    "k_q15c_lenders"
+    "k_s15c_savings"
    ]
   },
   {
-   "id": "q15c.3",
+   "id": "s15c.3",
+   "anchor": {
+    "word": "wider",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s15c",
+   "what": "the shops dim; a ripple",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s15c_wider"
+   ]
+  },
+  {
+   "id": "s15d.1",
+   "anchor": {
+    "word": "defaults",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s15d",
+   "what": "DEFAULT stamp",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s15d_defaults"
+   ]
+  },
+  {
+   "id": "s15d.2",
+   "anchor": {
+    "word": "loss",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s15d",
+   "what": "the loss travels to the lender",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s15d_loss"
+   ]
+  },
+  {
+   "id": "s15d.3",
    "anchor": {
     "word": "cut",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q15c",
-   "what": "the lender's other loans shut",
+   "offset": -0.2,
+   "shot": "s15d",
+   "what": "credit lines retract",
    "medium": "diagram",
    "region": [
     0,
@@ -10544,18 +11218,18 @@
     1
    ],
    "depicts": [
-    "k_q15c_cut"
+    "k_s15d_cut"
    ]
   },
   {
-   "id": "q15c.4",
+   "id": "s15d.4",
    "anchor": {
     "word": "spread",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q15c",
-   "what": "the dimming spreads along the street",
+   "offset": -0.2,
+   "shot": "s15d",
+   "what": "the ripple spreads",
    "medium": "diagram",
    "region": [
     0,
@@ -10564,19 +11238,19 @@
     1
    ],
    "depicts": [
-    "k_q15c_spread"
+    "k_s15d_spread"
    ]
   },
   {
-   "id": "q16a.1",
+   "id": "s16a.1",
    "anchor": {
-    "word": "and",
-    "n": 41
+    "word": "long",
+    "n": 1
    },
-   "offset": 0.0,
-   "shot": "q16a",
-   "what": "Ines slides a server tray into a rack",
-   "medium": "character-action",
+   "offset": -0.2,
+   "shot": "s16a",
+   "what": "the loan bar grows",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -10584,20 +11258,39 @@
     1
    ],
    "depicts": [
-    "k_q16a_and"
-   ],
-   "shows_action": true
+    "k_s16a_long"
+   ]
   },
   {
-   "id": "q16a.2",
+   "id": "s16a.2",
+   "anchor": {
+    "word": "technology",
+    "n": 5
+   },
+   "offset": -0.2,
+   "shot": "s16a",
+   "what": "newer chips arrive",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16a_technology"
+   ]
+  },
+  {
+   "id": "s16a.3",
    "anchor": {
     "word": "outdated",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q16a",
-   "what": "a dated tag on the tray",
-   "medium": "prop",
+   "offset": -0.2,
+   "shot": "s16a",
+   "what": "the old chip greys; OUTDATED",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -10605,19 +11298,19 @@
     1
    ],
    "depicts": [
-    "k_q16a_outdated"
+    "k_s16a_outdated"
    ]
   },
   {
-   "id": "q16b.1",
+   "id": "s16b.1",
    "anchor": {
-    "word": "consider",
+    "word": "loan",
     "n": 1
    },
-   "offset": -0.23,
-   "shot": "q16b",
-   "what": "a long coral loan bar along the hall floor",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s16b",
+   "what": "the loan document",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -10625,18 +11318,18 @@
     1
    ],
    "depicts": [
-    "k_q16b_consider"
+    "k_s16b_loan"
    ]
   },
   {
-   "id": "q16b.2",
+   "id": "s16b.2",
    "anchor": {
     "word": "newer",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q16b",
-   "what": "a newer chip glows ahead",
+   "offset": -0.2,
+   "shot": "s16b",
+   "what": "newer processors next door",
    "medium": "diagram",
    "region": [
     0,
@@ -10645,75 +11338,18 @@
     1
    ],
    "depicts": [
-    "k_q16b_newer"
+    "k_s16b_newer"
    ]
   },
   {
-   "id": "q16b.3",
+   "id": "s16b.3",
    "anchor": {
-    "word": "difficulties",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q16b",
-   "what": "the old rack's earnings line falls short",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q16b_difficulties"
-   ]
-  },
-  {
-   "id": "q16b.4",
-   "anchor": {
-    "word": "improved",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q16b",
-   "what": "the new chip's line climbs",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q16b.5",
-   "anchor": {
-    "word": "deteriorated",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q16b",
-   "what": "the old investment's line sags",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q16b_deteriorated"
-   ]
-  },
-  {
-   "id": "q16c.1",
-   "anchor": {
-    "word": "building",
+    "word": "less",
     "n": 3
    },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "the building's baseline runs for decades",
+   "offset": -0.2,
+   "shot": "s16b",
+   "what": "the hall dims",
    "medium": "diagram",
    "region": [
     0,
@@ -10722,18 +11358,18 @@
     1
    ],
    "depicts": [
-    "k_q16c_building"
+    "k_s16b_less"
    ]
   },
   {
-   "id": "q16c.2",
+   "id": "s16b.4",
    "anchor": {
-    "word": "chips",
-    "n": 7
+    "word": "owner",
+    "n": 1
    },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "the chip band starts beside it",
+   "offset": -0.2,
+   "shot": "s16b",
+   "what": "the gap still owed",
    "medium": "diagram",
    "region": [
     0,
@@ -10742,52 +11378,18 @@
     1
    ],
    "depicts": [
-    "k_q16c_chips"
+    "k_s16b_owner"
    ]
   },
   {
-   "id": "q16c.3",
+   "id": "s16c.1",
    "anchor": {
-    "word": "life",
-    "n": 1
+    "word": "technology",
+    "n": 6
    },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "the chip band ends at 1–3 years (ESTIMATE, cited by the ECB)",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q16c.4",
-   "anchor": {
-    "word": "though",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "past it, older chips continue as a faint band: less demanding work",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q16c.5",
-   "anchor": {
-    "word": "accounts",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "the accounting ruler at 6 years",
+   "offset": -0.2,
+   "shot": "s16c",
+   "what": "the teal line rises",
    "medium": "diagram",
    "region": [
     0,
@@ -10796,52 +11398,218 @@
     1
    ],
    "depicts": [
-    "k_q16c_accounts"
+    "k_s16c_technology"
    ]
   },
   {
-   "id": "q16c.6",
+   "id": "s16c.2",
+   "anchor": {
+    "word": "economics",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s16c",
+   "what": "the coral line falls",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16c_economics"
+   ]
+  },
+  {
+   "id": "s16d.1",
+   "anchor": {
+    "word": "power",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s16d",
+   "what": "the building bar runs for decades",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16d_power"
+   ]
+  },
+  {
+   "id": "s16d.2",
+   "anchor": {
+    "word": "one",
+    "n": 5
+   },
+   "offset": -0.2,
+   "shot": "s16d",
+   "what": "the chip bar: 1 year",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16d_one"
+   ]
+  },
+  {
+   "id": "s16d.3",
+   "anchor": {
+    "word": "three",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s16d",
+   "what": "…to 3 years, hatched estimate",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16d_three"
+   ]
+  },
+  {
+   "id": "s16d.4",
+   "anchor": {
+    "word": "older",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s16d",
+   "what": "a faint tail: lighter work",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16d_older"
+   ]
+  },
+  {
+   "id": "s16e.1",
+   "anchor": {
+    "word": "six",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s16e",
+   "what": "six yearly slices",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16e_six"
+   ]
+  },
+  {
+   "id": "s16e.2",
    "anchor": {
     "word": "three",
     "n": 2
    },
-   "offset": 0,
-   "shot": "q16c",
-   "what": "…up from 3 in 2020",
+   "offset": -0.2,
+   "shot": "s16e",
+   "what": "three slices in 2020",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s16e_three"
    ]
   },
   {
-   "id": "q16c.7",
+   "id": "s16e.3",
    "anchor": {
     "word": "lowers",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "the yearly expense bar shrinks; reported profit rises",
+   "offset": -0.2,
+   "shot": "s16e",
+   "what": "the yearly expense halves",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s16e_lowers"
    ]
   },
   {
-   "id": "q16c.8",
+   "id": "s16e.4",
+   "anchor": {
+    "word": "raises",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s16e",
+   "what": "reported profit rises",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16e_raises"
+   ]
+  },
+  {
+   "id": "s16e.5",
+   "anchor": {
+    "word": "reasonable",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s16e",
+   "what": "the condition: if they last",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16e_reasonable"
+   ]
+  },
+  {
+   "id": "s16f.1",
    "anchor": {
     "word": "obsolete",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "the chip fades early; a write-down stamp",
+   "offset": -0.2,
+   "shot": "s16f",
+   "what": "the value line falls",
    "medium": "diagram",
    "region": [
     0,
@@ -10850,18 +11618,58 @@
     1
    ],
    "depicts": [
-    "k_q16c_obsolete"
+    "k_s16f_obsolete"
    ]
   },
   {
-   "id": "q16c.9",
+   "id": "s16f.2",
+   "anchor": {
+    "word": "overstated",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s16f",
+   "what": "overstated hatches",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16f_overstated"
+   ]
+  },
+  {
+   "id": "s16f.3",
+   "anchor": {
+    "word": "write",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s16f",
+   "what": "WRITE-DOWN",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16f_write"
+   ]
+  },
+  {
+   "id": "s16f.4",
    "anchor": {
     "word": "debt",
     "n": 3
    },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "the debt bar runs on past it",
+   "offset": -0.2,
+   "shot": "s16f",
+   "what": "the debt bar runs past them",
    "medium": "diagram",
    "region": [
     0,
@@ -10870,52 +11678,78 @@
     1
    ],
    "depicts": [
-    "k_q16c_debt"
+    "k_s16f_debt"
    ]
   },
   {
-   "id": "q16c.10",
+   "id": "s16g.1",
    "anchor": {
     "word": "tension",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "all four lines side by side",
+   "offset": -0.2,
+   "shot": "s16g",
+   "what": "the cable pulls taut",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s16g_tension"
    ]
   },
   {
-   "id": "q17a.1",
+   "id": "s16g.2",
    "anchor": {
-    "word": "the",
-    "n": 91
+    "word": "rapid",
+    "n": 2
    },
-   "offset": -0.23,
-   "shot": "q17a",
-   "what": "the ledger at dawn",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s16g",
+   "what": "the belt speeds up",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s16g_rapid"
    ]
   },
   {
-   "id": "q17a.2",
+   "id": "s16g.3",
+   "anchor": {
+    "word": "financial",
+    "n": 8
+   },
+   "offset": -0.2,
+   "shot": "s16g",
+   "what": "the coral beam",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s16g_financial"
+   ]
+  },
+  {
+   "id": "s17a.1",
    "anchor": {
     "word": "infrastructure",
     "n": 6
    },
-   "offset": 0.0,
-   "shot": "q17a",
-   "what": "column 1: infrastructure",
+   "offset": -0.2,
+   "shot": "s17a",
+   "what": "card 1",
    "medium": "diagram",
    "region": [
     0,
@@ -10924,18 +11758,18 @@
     1
    ],
    "depicts": [
-    "k_q17a_infrastructure"
+    "k_s17a_infrastructure"
    ]
   },
   {
-   "id": "q17a.3",
+   "id": "s17a.2",
    "anchor": {
     "word": "market",
     "n": 7
    },
-   "offset": 0.0,
-   "shot": "q17a",
-   "what": "column 2: market value",
+   "offset": -0.2,
+   "shot": "s17a",
+   "what": "card 2",
    "medium": "diagram",
    "region": [
     0,
@@ -10944,18 +11778,18 @@
     1
    ],
    "depicts": [
-    "k_q17a_market"
+    "k_s17a_market"
    ]
   },
   {
-   "id": "q17a.4",
+   "id": "s17a.3",
    "anchor": {
     "word": "debt",
     "n": 4
    },
-   "offset": 0.0,
-   "shot": "q17a",
-   "what": "column 3: debt",
+   "offset": -0.2,
+   "shot": "s17a",
+   "what": "card 3",
    "medium": "diagram",
    "region": [
     0,
@@ -10964,18 +11798,18 @@
     1
    ],
    "depicts": [
-    "k_q17a_debt"
+    "k_s17a_debt"
    ]
   },
   {
-   "id": "q17a.5",
+   "id": "s17a.4",
    "anchor": {
     "word": "difference",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q17a",
-   "what": "column 4: price vs value",
+   "offset": -0.2,
+   "shot": "s17a",
+   "what": "card 4",
    "medium": "diagram",
    "region": [
     0,
@@ -10984,35 +11818,58 @@
     1
    ],
    "depicts": [
-    "k_q17a_difference"
+    "k_s17a_difference"
    ]
   },
   {
-   "id": "q17b.1",
+   "id": "s17a.5",
    "anchor": {
-    "word": "start",
-    "n": 1
+    "word": "different",
+    "n": 3
    },
-   "offset": -0.23,
-   "shot": "q17b",
-   "what": "the infrastructure column opens",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s17a",
+   "what": "the needles diverge",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s17a_different"
    ]
   },
   {
-   "id": "q17b.2",
+   "id": "s17b.1",
+   "anchor": {
+    "word": "research",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s17b",
+   "what": "the ECB/NBER source card",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s17b_research"
+   ]
+  },
+  {
+   "id": "s17b.2",
    "anchor": {
     "word": "3",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17b",
-   "what": ">3% a year (ESTIMATE)",
+   "offset": -0.2,
+   "shot": "s17b",
+   "what": "the outline bar to >3%",
    "medium": "diagram",
    "region": [
     0,
@@ -11021,35 +11878,18 @@
     1
    ],
    "depicts": [
-    "k_q17b_3"
+    "k_s17b_3"
    ]
   },
   {
-   "id": "q17b.3",
-   "anchor": {
-    "word": "comparison",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q17b",
-   "what": "the internet-boom column opens beside it",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q17b.4",
+   "id": "s17b.3",
    "anchor": {
     "word": "11",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17b",
-   "what": "1.10% (1996–2003)",
+   "offset": -0.2,
+   "shot": "s17b",
+   "what": "the internet bar to 1.1%",
    "medium": "diagram",
    "region": [
     0,
@@ -11058,18 +11898,18 @@
     1
    ],
    "depicts": [
-    "k_q17b_11"
+    "k_s17b_11"
    ]
   },
   {
-   "id": "q17b.5",
+   "id": "s17c.1",
    "anchor": {
     "word": "projection",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17b",
-   "what": "a 'projection' hatching",
+   "offset": -0.2,
+   "shot": "s17c",
+   "what": "PROJECTION stamp",
    "medium": "diagram",
    "region": [
     0,
@@ -11078,103 +11918,118 @@
     1
    ],
    "depicts": [
-    "k_q17b_projection"
+    "k_s17c_projection"
    ]
   },
   {
-   "id": "q17b.6",
+   "id": "s17c.2",
    "anchor": {
-    "word": "suggest",
-    "n": 1
+    "word": "not",
+    "n": 9
    },
-   "offset": 0.0,
-   "shot": "q17b",
-   "what": "both bars set against one scale: the size of the economy",
+   "offset": -0.2,
+   "shot": "s17c",
+   "what": "≈ not exact",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s17c_not"
    ]
   },
   {
-   "id": "q17b.7",
+   "id": "s17c.3",
    "anchor": {
-    "word": "larger",
+    "word": "considerably",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17b",
-   "what": "the bars compared",
+   "offset": -0.2,
+   "shot": "s17c",
+   "what": "the arrow: considerably larger",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s17c_considerably"
    ]
   },
   {
-   "id": "q17c.1",
+   "id": "s17d.1",
    "anchor": {
-    "word": "but",
-    "n": 16
+    "word": "not",
+    "n": 10
    },
-   "offset": -0.23,
-   "shot": "q17c",
-   "what": "column 2 opens",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s17d",
+   "what": "≠ between investment and bubble",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s17d_not"
    ]
   },
   {
-   "id": "q17c.2",
+   "id": "s17d.2",
    "anchor": {
     "word": "market",
     "n": 8
    },
-   "offset": 0.0,
-   "shot": "q17c",
-   "what": "a valuation gauge on the desk, its needle high",
+   "offset": -0.2,
+   "shot": "s17d",
+   "what": "price and earnings bars",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s17d_market"
    ]
   },
   {
-   "id": "q17c.3",
+   "id": "s17d.3",
    "anchor": {
-    "word": "imf",
-    "n": 2
+    "word": "grew",
+    "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17c",
-   "what": "the IMF source card",
+   "offset": -0.2,
+   "shot": "s17d",
+   "what": "earnings outgrow prices",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s17d_grew"
    ]
   },
   {
-   "id": "q17c.4",
+   "id": "s17d.4",
    "anchor": {
     "word": "eased",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17c",
-   "what": "the valuation gauge eases",
+   "offset": -0.2,
+   "shot": "s17d",
+   "what": "the gauge eases",
    "medium": "diagram",
    "region": [
     0,
@@ -11183,35 +12038,18 @@
     1
    ],
    "depicts": [
-    "k_q17c_eased"
+    "k_s17d_eased"
    ]
   },
   {
-   "id": "q17d.1",
-   "anchor": {
-    "word": "debt",
-    "n": 5
-   },
-   "offset": -0.23,
-   "shot": "q17d",
-   "what": "column 3 opens",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q17d.2",
+   "id": "s17e.1",
    "anchor": {
     "word": "shares",
     "n": 4
    },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "1999: mostly brass shares",
+   "offset": -0.2,
+   "shot": "s17e",
+   "what": "stacked share certificates",
    "medium": "diagram",
    "region": [
     0,
@@ -11220,35 +12058,38 @@
     1
    ],
    "depicts": [
-    "k_q17d_shares"
+    "k_s17e_shares"
    ]
   },
   {
-   "id": "q17d.3",
+   "id": "s17e.2",
+   "anchor": {
+    "word": "telecom",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s17e",
+   "what": "telecom loans",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s17e_telecom"
+   ]
+  },
+  {
+   "id": "s17e.3",
    "anchor": {
     "word": "recession",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "a shallow recession dip",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q17d.4",
-   "anchor": {
-    "word": "unemployment",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "unemployment rises from under 4% to over 6%",
+   "offset": -0.2,
+   "shot": "s17e",
+   "what": "the 2001 recession band",
    "medium": "diagram",
    "region": [
     0,
@@ -11257,18 +12098,38 @@
     1
    ],
    "depicts": [
-    "k_q17d_unemployment"
+    "k_s17e_recession"
    ]
   },
   {
-   "id": "q17d.5",
+   "id": "s17e.4",
    "anchor": {
-    "word": "today",
+    "word": "under",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s17e",
+   "what": "3.8% · Apr 2000",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s17e_under"
+   ]
+  },
+  {
+   "id": "s17e.5",
+   "anchor": {
+    "word": "six",
     "n": 3
    },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "today: a growing coral bar",
+   "offset": -0.2,
+   "shot": "s17e",
+   "what": "6.3% · Jun 2003",
    "medium": "diagram",
    "region": [
     0,
@@ -11277,18 +12138,38 @@
     1
    ],
    "depicts": [
-    "k_q17d_today"
+    "k_s17e_six"
    ]
   },
   {
-   "id": "q17d.6",
+   "id": "s17f.1",
+   "anchor": {
+    "word": "borrowing",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s17f",
+   "what": "the borrowing bar grows",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s17f_borrowing"
+   ]
+  },
+  {
+   "id": "s17f.2",
    "anchor": {
     "word": "4",
     "n": 3
    },
-   "offset": 0,
-   "shot": "q17d",
-   "what": "a hatched bar of hidden commitments",
+   "offset": -0.2,
+   "shot": "s17f",
+   "what": "two hatched blocks; >$4T",
    "medium": "diagram",
    "region": [
     0,
@@ -11297,53 +12178,59 @@
     1
    ],
    "depicts": [
-    "k_q17d_4"
+    "k_s17f_4"
    ]
   },
   {
-   "id": "q17d.7",
+   "id": "s17f.3",
    "anchor": {
-    "word": "leases",
+    "word": "fixed",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "the hatched bar splits: fixed leases and purchases",
+   "offset": -0.2,
+   "shot": "s17f",
+   "what": "fixed payments",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s17f_fixed"
    ]
   },
   {
-   "id": "q17d.8",
+   "id": "s17f.4",
    "anchor": {
-    "word": "conditions",
+    "word": "others",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "…and commitments due only if conditions arise",
+   "offset": -0.2,
+   "shot": "s17f",
+   "what": "contingent",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s17f_others"
    ]
   },
   {
-   "id": "q17e.1",
+   "id": "s17g.1",
    "anchor": {
-    "word": "the",
-    "n": 112
+    "word": "gap",
+    "n": 1
    },
-   "offset": -0.23,
-   "shot": "q17e",
-   "what": "column 4 is an outline",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s17g",
+   "what": "the gap bracket",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -11351,19 +12238,19 @@
     1
    ],
    "depicts": [
-    "k_q17e_the"
+    "k_s17g_gap"
    ]
   },
   {
-   "id": "q18a.1",
+   "id": "s17g.2",
    "anchor": {
-    "word": "a",
-    "n": 35
+    "word": "depends",
+    "n": 2
    },
-   "offset": -0.23,
-   "shot": "q18a",
-   "what": "a railway between busy cities, trains full",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s17g",
+   "what": "outline future-profit coins",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -11371,18 +12258,78 @@
     1
    ],
    "depicts": [
-    "k_q18a_a"
+    "k_s17g_depends"
    ]
   },
   {
-   "id": "q18a.2",
+   "id": "s17g.3",
+   "anchor": {
+    "word": "profits",
+    "n": 5
+   },
+   "offset": -0.2,
+   "shot": "s17g",
+   "what": "future profits?",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s17g_profits"
+   ]
+  },
+  {
+   "id": "s18a.1",
+   "anchor": {
+    "word": "productive",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s18a",
+   "what": "busy cities",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s18a_productive"
+   ]
+  },
+  {
+   "id": "s18a.2",
+   "anchor": {
+    "word": "generate",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s18a",
+   "what": "returns flow back",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s18a_generate"
+   ]
+  },
+  {
+   "id": "s18a.3",
    "anchor": {
     "word": "expensive",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q18a",
-   "what": "a second railway to empty towns",
+   "offset": -0.2,
+   "shot": "s18a",
+   "what": "the second railway",
    "medium": "diagram",
    "region": [
     0,
@@ -11391,52 +12338,58 @@
     1
    ],
    "depicts": [
-    "k_q18a_expensive"
+    "k_s18a_expensive"
    ]
   },
   {
-   "id": "q18a.3",
+   "id": "s18a.4",
    "anchor": {
     "word": "disaster",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q18a",
-   "what": "it rusts",
+   "offset": -0.2,
+   "shot": "s18a",
+   "what": "rust; LOSSES",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s18a_disaster"
    ]
   },
   {
-   "id": "q18b.1",
+   "id": "s18b.1",
    "anchor": {
     "word": "so",
     "n": 5
    },
-   "offset": -0.23,
-   "shot": "q18b",
-   "what": "three balance scales on the ledger",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s18b",
+   "what": "the question",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s18b_so"
    ]
   },
   {
-   "id": "q18b.2",
+   "id": "s18b.2",
    "anchor": {
     "word": "investment",
     "n": 17
    },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "scale 1 tips: investment boom",
+   "offset": -0.2,
+   "shot": "s18b",
+   "what": "card 1",
    "medium": "diagram",
    "region": [
     0,
@@ -11445,18 +12398,38 @@
     1
    ],
    "depicts": [
-    "k_q18b_investment"
+    "k_s18b_investment"
    ]
   },
   {
-   "id": "q18b.3",
+   "id": "s18b.3",
+   "anchor": {
+    "word": "probably",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s18b",
+   "what": "PROBABLY BIGGER",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s18b_probably"
+   ]
+  },
+  {
+   "id": "s18c.1",
    "anchor": {
     "word": "share",
     "n": 4
    },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "scale 2 barely moves",
+   "offset": -0.2,
+   "shot": "s18c",
+   "what": "card 2",
    "medium": "diagram",
    "region": [
     0,
@@ -11465,18 +12438,38 @@
     1
    ],
    "depicts": [
-    "k_q18b_share"
+    "k_s18c_share"
    ]
   },
   {
-   "id": "q18b.4",
+   "id": "s18c.2",
+   "anchor": {
+    "word": "weaker",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s18c",
+   "what": "EVIDENCE WEAKER",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s18c_weaker"
+   ]
+  },
+  {
+   "id": "s18d.1",
    "anchor": {
     "word": "risk",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "scale 3 appears: financial risk",
+   "offset": -0.2,
+   "shot": "s18d",
+   "what": "card 3",
    "medium": "diagram",
    "region": [
     0,
@@ -11485,52 +12478,58 @@
     1
    ],
    "depicts": [
-    "k_q18b_risk"
+    "k_s18d_risk"
    ]
   },
   {
-   "id": "q18b.5",
+   "id": "s18d.2",
    "anchor": {
-    "word": "borrowing",
-    "n": 4
+    "word": "different",
+    "n": 5
    },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "coral borrowing weights land on scale 3, some hatched: hard to see",
+   "offset": -0.2,
+   "shot": "s18d",
+   "what": "DIFFERENT",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s18d_different"
    ]
   },
   {
-   "id": "q18b.6",
+   "id": "s18d.3",
    "anchor": {
-    "word": "resilient",
-    "n": 1
+    "word": "imf",
+    "n": 3
    },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "a 'banks broadly resilient (IMF)' counterweight",
+   "offset": -0.2,
+   "shot": "s18d",
+   "what": "broadly resilient (IMF)",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s18d_imf"
    ]
   },
   {
-   "id": "q18b.7",
+   "id": "s18e.1",
    "anchor": {
     "word": "returns",
     "n": 3
    },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "the final pan stays open, empty",
+   "offset": -0.2,
+   "shot": "s18e",
+   "what": "the returns meter, open",
    "medium": "diagram",
    "region": [
     0,
@@ -11539,7 +12538,7 @@
     1
    ],
    "depicts": [
-    "k_q18b_returns"
+    "k_s18e_returns"
    ]
   },
   {
@@ -12528,362 +13527,302 @@
    "held": true
   },
   {
-   "id": "q14b.hc183",
+   "id": "s14b.hc183",
    "anchor": {
     "word": "equipment",
     "n": 3
    },
    "offset": 0.0,
-   "shot": "q14b",
-   "what": "held: Operating cash $10B, capital spending $6B, free cash flow $4B",
+   "shot": "s14b",
+   "what": "held: $10B operating cash flow, $6B capital spending, $4B left: free cash flow (simplified)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q14b.hc184",
+   "id": "s14b.hc184",
    "anchor": {
     "word": "and",
     "n": 36
    },
    "offset": 0.0,
-   "shot": "q14b",
-   "what": "held: Operating cash $10B, capital spending $6B, free cash flow $4B",
+   "shot": "s14b",
+   "what": "held: $10B operating cash flow, $6B capital spending, $4B left: free cash flow (simplified)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q14b.hc186",
+   "id": "s14e.hc192",
    "anchor": {
-    "word": "a",
-    "n": 23
+    "word": "by",
+    "n": 8
    },
    "offset": 0.0,
-   "shot": "q14b",
-   "what": "held: Operating cash $10B, capital spending $6B, free cash flow $4B",
+   "shot": "s14e",
+   "what": "held: By 2026 most large US cloud companies' free cash flow was negative (ECB)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q14c.hc190",
-   "anchor": {
-    "word": "sell",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q14c",
-   "what": "held: Spending rises to 14: free cash flow turns negative; the gap is covered by cash, asset sales, shares or borrowing",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q14d.hc193",
+   "id": "s14e.hc193",
    "anchor": {
     "word": "this",
     "n": 6
    },
    "offset": 0.0,
-   "shot": "q14d",
-   "what": "held: No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+   "shot": "s14e",
+   "what": "held: By 2026 most large US cloud companies' free cash flow was negative (ECB)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q14d.hc194",
+   "id": "s14f.hc195",
    "anchor": {
-    "word": "the",
-    "n": 68
+    "word": "and",
+    "n": 37
    },
    "offset": 0.0,
-   "shot": "q14d",
-   "what": "held: No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+   "shot": "s14f",
+   "what": "held: Their share of investment-grade bond issuance rose from under 1% (2024) to about 10% (2026 to July) (IMF)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q14d.hc196",
-   "anchor": {
-    "word": "according",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q14d",
-   "what": "held: No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q14d.hc197",
+   "id": "s14f.hc197",
    "anchor": {
     "word": "their",
     "n": 9
    },
    "offset": 0.0,
-   "shot": "q14d",
-   "what": "held: No longer hypothetical: most big US cloud companies' free cash flow turned negative; their share of investment-grade bonds rose from under 1% to 10%",
+   "shot": "s14f",
+   "what": "held: Their share of investment-grade bond issuance rose from under 1% (2024) to about 10% (2026 to July) (IMF)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q15b.hc203",
+   "id": "s15b.hc202",
+   "anchor": {
+    "word": "shares",
+    "n": 3
+   },
+   "offset": 0.0,
+   "shot": "s15b",
+   "what": "held: With shares, owners lose but cannot demand their money back",
+   "medium": "graphic",
+   "held": true
+  },
+  {
+   "id": "s15b.hc203",
    "anchor": {
     "word": "if",
     "n": 2
    },
    "offset": 0.0,
-   "shot": "q15b",
-   "what": "held: With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
-   "medium": "camera",
+   "shot": "s15b",
+   "what": "held: With shares, owners lose but cannot demand their money back",
+   "medium": "graphic",
    "held": true
   },
   {
-   "id": "q15b.hc204",
+   "id": "s15d.hc208",
    "anchor": {
-    "word": "its",
-    "n": 14
+    "word": "with",
+    "n": 3
    },
    "offset": 0.0,
-   "shot": "q15b",
-   "what": "held: With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
-   "medium": "camera",
+   "shot": "s15d",
+   "what": "held: With debt, a default passes losses to lenders, who cut back lending to everyone",
+   "medium": "graphic",
    "held": true
   },
   {
-   "id": "q15b.hc207",
-   "anchor": {
-    "word": "so",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q15b",
-   "what": "held: With shares, the loss falls on owners, who cannot demand their money back, and they spend less",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q16c.hc217",
+   "id": "s16d.hc217",
    "anchor": {
     "word": "in",
     "n": 27
    },
    "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "shot": "s16d",
+   "what": "held: Buildings and power last decades; advanced chips about 1–3 years (ESTIMATE)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q16c.hc223",
+   "id": "s16d.hc219",
    "anchor": {
-    "word": "most",
-    "n": 5
+    "word": "the",
+    "n": 81
    },
    "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "shot": "s16d",
+   "what": "held: Buildings and power last decades; advanced chips about 1–3 years (ESTIMATE)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q16c.hc226",
+   "id": "s16e.hc222",
    "anchor": {
-    "word": "which",
-    "n": 1
+    "word": "in",
+    "n": 28
    },
    "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "shot": "s16e",
+   "what": "held: Servers now depreciated over six years, up from three in 2020: expense down, profit up",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q16c.hc228",
-   "anchor": {
-    "word": "todays",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q16c.hc230",
+   "id": "s16f.hc230",
    "anchor": {
     "word": "which",
     "n": 2
    },
    "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "shot": "s16f",
+   "what": "held: If they age faster, profits are overstated, write-downs follow, and the debt remains",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q16c.hc231",
+   "id": "s16f.hc231",
    "anchor": {
     "word": "still",
     "n": 6
    },
    "offset": 0.0,
-   "shot": "q16c",
-   "what": "held: Buildings and power last decades; chips about 1–3 years (ESTIMATE); servers now depreciated over 6 years, up from 3",
+   "shot": "s16f",
+   "what": "held: If they age faster, profits are overstated, write-downs follow, and the debt remains",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q17a.hc238",
+   "id": "s17a.hc233",
    "anchor": {
-    "word": "these",
-    "n": 4
+    "word": "the",
+    "n": 91
    },
    "offset": 0.0,
-   "shot": "q17a",
-   "what": "held: The answer depends on what you measure",
+   "shot": "s17a",
+   "what": "held: The answer depends on the measure: infrastructure, market value, debt, price vs value",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q17b.hc244",
+   "id": "s17b.hc239",
    "anchor": {
-    "word": "so",
-    "n": 3
+    "word": "start",
+    "n": 1
    },
    "offset": 0.0,
-   "shot": "q17b",
-   "what": "held: AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
+   "shot": "s17b",
+   "what": "held: AI build-out needs more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.1% for the internet boom",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q17b.hc245",
+   "id": "s17b.hc241",
+   "anchor": {
+    "word": "for",
+    "n": 12
+   },
+   "offset": 0.0,
+   "shot": "s17b",
+   "what": "held: AI build-out needs more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.1% for the internet boom",
+   "medium": "graphic",
+   "held": true
+  },
+  {
+   "id": "s17c.hc245",
    "anchor": {
     "word": "nevertheless",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q17b",
-   "what": "held: AI investment needs: more than 3% of US GDP a year 2025–32 (ESTIMATE) vs 1.10% for the internet boom 1996–2003; not an exact comparison",
+   "shot": "s17c",
+   "what": "held: A projection, not an exact comparison; still considerably larger relative to the economy",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q17d.hc253",
+   "id": "s17e.hc251",
    "anchor": {
-    "word": "though",
-    "n": 2
+    "word": "debt",
+    "n": 5
    },
    "offset": 0.0,
-   "shot": "q17d",
-   "what": "held: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+   "shot": "s17e",
+   "what": "held: The dot-com boom ran on shares with some telecom loans; unemployment rose from 3.8% to 6.3% (FRED)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q17d.hc255",
+   "id": "s17e.hc255",
    "anchor": {
     "word": "even",
     "n": 5
    },
    "offset": 0.0,
-   "shot": "q17d",
-   "what": "held: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+   "shot": "s17e",
+   "what": "held: The dot-com boom ran on shares with some telecom loans; unemployment rose from 3.8% to 6.3% (FRED)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q17d.hc258",
+   "id": "s17f.hc257",
+   "anchor": {
+    "word": "today",
+    "n": 3
+   },
+   "offset": 0.0,
+   "shot": "s17f",
+   "what": "held: Today the industry leans on borrowing, plus more than $4T of commitments not on balance sheets (ECB)",
+   "medium": "graphic",
+   "held": true
+  },
+  {
+   "id": "s17f.hc261",
+   "anchor": {
+    "word": "such",
+    "n": 4
+   },
+   "offset": 0.0,
+   "shot": "s17f",
+   "what": "held: Today the industry leans on borrowing, plus more than $4T of commitments not on balance sheets (ECB)",
+   "medium": "graphic",
+   "held": true
+  },
+  {
+   "id": "s17g.hc263",
    "anchor": {
     "word": "the",
-    "n": 110
+    "n": 112
    },
    "offset": 0.0,
-   "shot": "q17d",
-   "what": "held: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
+   "shot": "s17g",
+   "what": "held: Measure 4 depends on profits not yet earned",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q17d.hc260",
-   "anchor": {
-    "word": "some",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q17d",
-   "what": "held: The dot-com boom ran mostly on shares; today's leans on borrowing, plus more than $4T of commitments off the balance sheet",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q17e.hc264",
-   "anchor": {
-    "word": "the",
-    "n": 113
-   },
-   "offset": 0.0,
-   "shot": "q17e",
-   "what": "held: The last measure depends on profits not yet earned",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q17e.hc265",
-   "anchor": {
-    "word": "depends",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q17e",
-   "what": "held: The last measure depends on profits not yet earned",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q18b.hc270",
+   "id": "s18d.hc275",
    "anchor": {
     "word": "it",
-    "n": 8
+    "n": 10
    },
    "offset": 0.0,
-   "shot": "q18b",
-   "what": "held: Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
+   "shot": "s18d",
+   "what": "held: As a financial-system risk it is different: more borrowing, some hard to see; banks broadly resilient (IMF)",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q18b.hc272",
-   "anchor": {
-    "word": "the",
-    "n": 117
-   },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "held: Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q18b.hc274",
-   "anchor": {
-    "word": "it",
-    "n": 9
-   },
-   "offset": 0.0,
-   "shot": "q18b",
-   "what": "held: Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q18b.hc276",
+   "id": "s18d.hc276",
    "anchor": {
     "word": "some",
     "n": 2
    },
    "offset": 0.0,
-   "shot": "q18b",
-   "what": "held: Is it bigger? As an investment boom probably yes; as a share-price bubble the evidence is weaker; as financial risk, different",
+   "shot": "s18d",
+   "what": "held: As a financial-system risk it is different: more borrowing, some hard to see; banks broadly resilient (IMF)",
    "medium": "graphic",
    "held": true
   },
