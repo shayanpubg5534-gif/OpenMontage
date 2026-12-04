@@ -1566,32 +1566,25 @@
     {
      "name": "The strand lights",
      "kind": "metaphor",
-     "idea": "Back at Dale's 1999 trench, now a quiet verge in 2026: inside the conduit (3D section) light pulses through the strand he laid, along the highway to the horizon, and into Ines's campus as the halls go live",
+     "idea": "A sepia cross-section of a 1990s fibre route: a cable plough lays strands that stay mostly dark while the builder (fictional) books losses; on 'eventually' the same strands light, colour returns and the town above wakes; then light threads from a new hall to homes and shops while the original investors' ledger turns red",
      "verdict": "chosen",
-     "why": "The signature device pays off: what was built ahead of demand and lost money is now carrying the traffic of the next boom."
+     "why": "The pattern is shown, not asserted: built ahead of demand, lost money, later useful; the same geometry carries the before and after."
     }
    ],
    "accuracy": [
     "Qualitative only: no unused-fibre percentage (sources conflict).",
     "The lit strand is ILLUSTRATION of a real general pattern."
    ],
-   "human_anchor": "Dale (illustrative): fibre-splicing crew chief, 44 in 1999; puts $10,000 of savings into a tech fund at the peak (now 71); Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build",
+   "human_anchor": "the town above the trench: homes and shops that wake when the strands light (no characters)",
    "worlds": [
     "w1",
     "w4"
    ],
-   "acting": [
-    {
-     "who": "Dale (71)",
-     "wants": "to see what became of the work",
-     "does": "stands at the verge marker post, rests his palm on it",
-     "feels": "vindicated and rueful"
-    }
-   ],
+   "acting": [],
    "transitions": [
     {
      "to": "q20",
-     "motive": "follow the light down the strand into her campus"
+     "motive": "from the lit strands to a new hall and the homes it serves"
     }
    ],
    "steps": [
@@ -1605,7 +1598,7 @@
    "beats": [
     {
      "beat": "networks eventually supported the digital economy",
-     "method": "the strand lights on 'eventually'",
+     "method": "the strands light on 'eventually'; the town above wakes",
      "alternatives": [
       "a growth chart (rejected)"
      ]
@@ -1640,45 +1633,38 @@
     {
      "name": "The Chain in reverse",
      "kind": "mechanism",
-     "idea": "The ch 5 landscape again, re-lit: from the town, less green flows; lights dim station by station back up the road (cloud, chip plant, the empty developer's floors), then out to pension office, builders and the power company. Then three alternative futures branch from the town as roads (demand grows, costs fall, new uses)",
+     "idea": "At dusk, a scenario in distinct pictures: adoption soaring against a trickle into a vast basin; a panorama in which the lights go down station by station (cloud expansion, chip orders, an empty hall to let, a borrower's pressure gauge); a trading screen where prices fall before the economy; ripples reaching retirement funds, portfolios and banks; suppliers on one road. Then dawn: three streams fill the returns meter, a gentle slope beside a cliff, a balance that never settles",
      "verdict": "chosen",
-     "why": "Reuses the episode's own world so the consequences are traceable; the branching roads show 'not inevitable'."
+     "why": "Each consequence gets its own picture, traceable along the chain; dawn shows that collapse is not inevitable."
     }
    ],
    "accuracy": [
     "Hypothetical scenario: labelled 'if'.",
     "No probabilities shown."
    ],
-   "human_anchor": "Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build's pension statement (exposed to the same giants)",
+   "human_anchor": "retirement funds, portfolios and suppliers: ordinary exposure, shown as places and floats (no characters)",
    "worlds": [
     "w5",
     "w2"
    ],
-   "acting": [
-    {
-     "who": "Ines",
-     "wants": "to know what her pension holds",
-     "does": "opens her pension statement on her phone at the kitchen table, scrolls to the fund's top holdings",
-     "feels": "a flicker of her father's worry"
-    }
-   ],
+   "acting": [],
    "transitions": [
     {
      "to": "q21",
-     "motive": "the kitchen table: her phone beside his framed 2002 statement"
+     "motive": "the balance in fog gives way to the printed record of 2002"
     }
    ],
    "beats": [
     {
      "beat": "valuations could fall first",
-     "method": "the town's dimming reaches the pension office before the halls go dark",
+     "method": "on the trading screen the price line falls while the economy line is still flat",
      "alternatives": [
       "a falling chart (rejected)"
      ]
     },
     {
      "beat": "a collapse is not inevitable",
-     "method": "three roads branch from the town",
+     "method": "dawn breaks; three streams fill the returns meter",
      "alternatives": [
       "a coin flip (rejected: implies a gamble)"
      ]
@@ -1710,36 +1696,33 @@
      "why": "No logo intro or sting."
     },
     {
-     "name": "Two generations at the fence",
-     "kind": "human",
-     "idea": "Dawn at the campus fence: Dale and Ines side by side, the old trench verge behind them, the lit halls ahead; the end screen grows over the live dawn",
+     "name": "The record, the question, the dawn",
+     "kind": "metaphor",
+     "idea": "The Nasdaq printed in a fictional 2002 newspaper and annotated in ink; internet use filling with light; the opening's fictional holdings falling away; the campus on a turning world; a storm over the hall; the question typed on two cards; the calendar past 2026 to 20??; a kite straining at its stake; the 1999 page yellowing under a −77.9% stamp; dawn over the campus; the title over the dawn, then black",
      "verdict": "chosen",
-     "why": "Bookend of the opening with both people; ends on people, not data."
+     "why": "Bookends the opening (its page, portfolio and calendar) and ends on the open question at dawn, not on data."
     }
    ],
-   "accuracy": [],
-   "human_anchor": "Dale (illustrative): fibre-splicing crew chief, 44 in 1999; puts $10,000 of savings into a tech fund at the peak; Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build",
+   "accuracy": [
+    "The newspaper is fictional (RECREATION); the Nasdaq values and the −77.9% fall are real daily closes (10 Mar 2000 → 9 Oct 2002).",
+    "The 1999 holdings are the opening's fictional companies; the internet-use chart is World Bank data (DATA).",
+    "The storm, kite and calendar are illustrations of possibilities, not forecasts; no probabilities shown."
+   ],
+   "human_anchor": "the opening's 1999 page and portfolio, recalled: the dot-com generation's record (no characters)",
    "worlds": [
     "w4"
    ],
-   "acting": [
-    {
-     "who": "Dale and Ines",
-     "wants": "to share the moment",
-     "does": "she hands him a coffee; they lean on the fence rail; he nods at the halls",
-     "feels": "warmth, open question"
-    }
-   ],
+   "acting": [],
    "transitions": [
     {
      "to": "end",
-     "motive": "end screen over the live dawn"
+     "motive": "the title over the live dawn, then black"
     }
    ],
    "beats": [
     {
      "beat": "the dot-com generation learned",
-     "method": "she hands him the coffee; two generations at one fence",
+     "method": "the 1999 brokerage page yellows; −77.9% (Nasdaq daily closes) is stamped on it",
      "alternatives": [
       "a montage recap (rejected: filler)"
      ]

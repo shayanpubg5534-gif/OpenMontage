@@ -77,6 +77,11 @@ def _a3(sid):
     return act3.CUTS[sid]
 
 
+def _a4(sid):
+    import act4
+    return act4.CUTS[sid]
+
+
 def _v(name):
     import opening_v3 as O
     return getattr(O, name)
@@ -542,48 +547,97 @@ S("s18d", _a3("s18d"), "diagram", ED + " · illustration", ["diagram"], "verdict
 S("s18e", _a3("s18e"), "diagram", ED + " · illustration", ["diagram"], "the open returns meter",
   "Whether it is a bubble at all depends on the returns", None,
   [("returns.", "the returns meter, open", "g", "K", -.2)], "reveal on the narration: the open question", pace="diagram")
-# ── q19 · the strand lights (planned) ───────────────────────────────────────────────────────────────────────────
-S("q19a", "c08_01", "diagram", "w6", ["diagram"], "two eras side by side",
-  "Differences: then weak start-ups; now profitable giants with many revenue streams", None,
-  [("there", "1999 and 2026 side by side", "x", ""), ("weak", "1999: thin start-up columns", "g", "K"), ("profitable", "2026: solid green columns", "g", "K"),
-   ("cloud", "revenue streams labelled", "g", ""), ("practical", "AI at work: code, support, research", "g", "K")])
-S("q19b", "c08_09", "diagram", "w6", ["diagram"], "a profitable company making a losing bet",
-  "Profitable companies can still make unprofitable investments", None, [("however", "a green company tips brass into a hole", "x", "K"), ("useful", "a useful tool with a small return", "g", "K")])
-S("q19c", "c08_11", "wide", "w1", ["scene3d", "peeps", "three_kit"], "the strand lighting under the verge",
-  "The fibre overbuilt in 1999 lost money for some, then carried the digital economy; AI may do the same",
-  [dict(who="Dale (71)", wants="to see his work", does="stands at the old trench verge and watches", feels="vindication and loss")],
-  [("during", "Dale's old trench, now a quiet verge, 2026", "x", ""), ("slowly", "the strand lies dark (3D section)", "d", "K"), ("eventually", "light pulses through it", "d", "K"),
-   ("possible", "the light runs to Ines's campus", "k", "KM"), ("society", "the campus halls go live", "d", "K")])
-S("q19d", "c08_16", "medium-close", "w1", ["peeps"], "Dale's face",
-  "Technological success and investment success are not the same", [dict(who="Dale (71)", wants="to accept it", does="nods slowly", feels="peace")],
-  [("technological", "Dale watches the light", "c", "K")])
-# ── q20 · the Chain in reverse (planned) ────────────────────────────────────────────────────────────────────────
-S("q20a", "c09_01", "wide", "w5", ["scene3d", "diagram"], "less green from the town",
-  "If customers will not pay enough, the chain slows station by station", None,
-  [("imagine", "the Chain re-lit; less green from the town", "x", "K"), ("cloud", "the campus dims", "d", "K"), ("semiconductor", "the chip plant dims", "d", "K"),
-   ("tenants", "empty developer floors", "d", "K"), ("obligations", "coral notices", "g", "K")])
-S("q20b", "c09_06", "diagram", "w5", ["diagram"], "valuations falling ahead of the economy",
-  "Investors revise; valuations can fall before the damage shows; the effects spread to pensions, builders and power", None,
-  [("investors", "brass expectations fall", "x", "K"), ("valuations", "prices fall ahead of the lights", "g", "K"), ("beyond", "the dimming spreads off the chain", "g", ""),
-   ("retirement", "pension office", "g", "K"), ("construction", "builders and the power company", "g", "K")])
-S("q20c", "c09_11", "diagram", "w5", ["diagram"], "three roads branching from the town",
-  "A collapse is not inevitable: demand, cheaper operation, new uses, or a gradual adjustment", None,
-  [("but", "three roads branch from the town", "x", "K"), ("demand", "road 1: demand grows", "g", "K"), ("costs", "road 2: costs fall", "g", "K"), ("new", "road 3: new uses", "g", "K"),
-   ("gradual", "a gentle slope rather than a cliff", "g", "K"), ("future", "the three roads run into fog", "g", "")])
-# ── q21 · two generations at the fence (planned) ────────────────────────────────────────────────────────────────
-S("q21a", "c10_01", "wide", "w4", ["scene3d", "peeps"], "Dale and Ines at the campus fence at dawn",
-  "Right about the technology, wrong about the value: the question is returns",
-  [dict(who="Dale (71) and Ines", wants="to understand each other's work", does="stand side by side at the fence; she points to the halls, he looks back at the old verge", feels="shared understanding")],
-  [("the", "dawn at the campus fence: Dale and Ines", "x", ""), ("internet", "Dale looks back at the old trench verge", "c", "A"), ("artificial", "Ines points at the halls", "c", "A"),
-   ("important", "the halls' lights", "g", ""), ("profits", "a green meter by the gate, still filling", "g", "K")])
-S("q21b", "c10_09", "medium", "w4", ["scene3d", "peeps"], "the two of them, the sun rising",
-  "History does not predict; it warns when expectations run ahead of reality",
-  [dict(who="Dale (71) and Ines", wants="to go in", does="turn and walk toward the gate together", feels="resolve")],
-  [("history", "the sun clears the halls", "x", ""), ("dangerous", "the brass outline over the campus thins", "g", "K"), ("learned", "they walk toward the gate", "c", "A"),
-   ("generation", "the gate opens", "p", "")])
-S("q21c", "c10_13", "wide", "abstract: end screen", ["kinetic-type"], "the end screen",
-  "The Epoch Ledger", None, [("this", "the end screen grows over the live dawn", "x", "K")])
-
+# ── Act 4 · q19–q21 (editorial direction, act4.py; no characters) ──────────────────────────────────────────────
+S("s19a", _a4("s19a"), "diagram", ED + " · illustration", ["diagram"], "1999 page | 2026 campus; a divider drawn",
+  "Then and now: several important differences", None,
+  [("differences", "the gold divider is drawn", "g", "K", -.2), ("dot", "1999: a recreated brokerage page", "g", "K", -.2), ("current", "2026: the lit campus", "g", "K", -.2)], "reveal on the narration: the act's question becomes two eras side by side", pace="diagram")
+S("s19b", _a4("s19b"), "diagram", ED + " · illustration", ["diagram"], "fictional storefronts under floating price tags",
+  "Dot-com start-ups: sky-high valuations, weak models, little cash", None,
+  [("sky", "price tags float up on strings", "g", "K", -.2), ("weak", "the storefronts crack", "g", "K", -.2), ("limited", "near-empty cash jars drain", "g", "K", -.2)], "reveal on the narration: the 1999 half opens into its storefronts", pace="diagram")
+S("s19c", _a4("s19c"), "diagram", ED + " · illustration", ["diagram"], "five revenue rivers into one company; a profit gauge",
+  "Today's largest investors already earn profits from many businesses", None,
+  [("profitable", "the profit gauge fills", "g", "K", -.2), ("cloud", "river 1: cloud computing", "g", "K", -.2), ("advertising,", "river 2", "g", "K", -.2), ("software,", "river 3", "g", "K", -.2), ("subscriptions,", "river 4", "g", "K", -.2), ("commerce.", "river 5", "g", "K", -.2)], "reveal on the narration: from the dot-coms' empty jars to a company fed by five rivers", pace="diagram")
+S("s19d", _a4("s19d"), "diagram", ED + " · illustration", ["diagram"], "a lit pedestal of resources | a dot-com on stilts",
+  "Resources the dot-coms never had", None,
+  [("resources", "the pedestal rises", "g", "K", -.2), ("speculative", "a dot-com on wobbling stilts", "g", "K", -.2), ("never", "the missing pedestal outlined", "g", "K", -.2)], "reveal on the narration: the five rivers become the pedestal they built", pace="diagram")
+S("s19e", _a4("s19e"), "diagram", ED + " · illustration", ["diagram"], "a dolly along four working screens",
+  "AI is already used at work, with real benefits", None,
+  [("software", "code typed", "g", "K", -.2), ("customer", "a support chat", "g", "K", -.2), ("research,", "a document highlighted", "g", "K", -.2), ("administrative", "a sheet filled", "g", "K", -.2), ("genuine", "value collects from all four", "g", "K", -.2)], "reveal on the narration: from resources to their use", pace="diagram")
+S("s19f", _a4("s19f"), "diagram", ED + " · illustration", ["diagram"], "a project returning less than it cost; a core paying only some",
+  "Profitable companies can still make unprofitable investments; a useful technology need not pay everyone", None,
+  [("unprofitable", "the returns bar stops short; stamp", "g", "K", -.2), ("useful", "the core glows", "g", "K", -.2), ("attractive", "returns flow to two", "g", "K", -.2), ("every", "the others dim", "g", "K", -.2)], "reveal on the narration: from the screens' value to who receives it", pace="diagram")
+S("s19g", _a4("s19g"), "diagram", ED + " · illustration", ["diagram"], "a sepia cross-section: fibre laid ahead of demand",
+  "In the 1990s fibre was built for traffic that came slowly; some builders lost money", None,
+  [("fiber", "the plough lays the strands", "g", "K", -.2), ("future", "sized for expected traffic", "g", "K", -.2), ("unsuccessful", "LOSSES on the builder", "g", "K", -.2), ("slowly", "one pulse crawls", "g", "K", -.2)], "reveal on the narration: the question of who pays goes back to 1999", pace="diagram")
+S("s19h", _a4("s19h"), "diagram", ED + " · illustration", ["diagram"], "the same strands light; the town wakes",
+  "The networks later supported the digital economy", None,
+  [("eventually", "the strands light, the years pass", "g", "K", -.2), ("expansion", "the town above glows", "g", "K", -.2), ("digital", "the digital economy", "g", "K", -.2)], "reveal on the narration: the same geometry, colour returning", pace="diagram")
+S("s19i", _a4("s19i"), "diagram", ED + " · illustration", ["diagram"], "light threads from a hall to society; the investors' ledger red",
+  "AI may follow the pattern: society benefits, some investors lose", None,
+  [("similar", "a similar pattern?", "g", "K", -.2), ("society", "homes and shops light", "g", "K", -.2), ("investors.", "LOSSES in the ledger", "g", "K", -.2)], "reveal on the narration: from the old strands to a new hall", pace="diagram")
+S("s19j", _a4("s19j"), "diagram", ED + " · illustration", ["diagram"], "two plaques under two lights",
+  "Technological success is not investment success", None,
+  [("technological", "plaque 1", "g", "K", -.2), ("investment", "plaque 2", "g", "K", -.2), ("not", "the ≠", "g", "K", -.2)], "reveal on the narration: the chapter's lesson stated", pace="diagram")
+S("s20a", _a4("s20a"), "diagram", ED + " · illustration", ["diagram"], "adoption soars; payments trickle into a vast basin",
+  "A scenario: use grows but customers do not pay enough", None,
+  [("adoption", "the use line soars", "g", "K", -.2), ("customers", "a thin trickle", "g", "K", -.2), ("justify", "the basin outlined", "g", "K", -.2)], "reveal on the narration: dusk: the scenario begins", pace="diagram")
+S("s20b", _a4("s20b"), "diagram", ED + " · illustration", ["diagram"], "a dusk panorama, station by station",
+  "Expansion cut, orders fall, halls empty, borrowers under pressure", None,
+  [("reduce", "plans cut", "g", "K", -.2), ("fewer", "orders thin", "g", "K", -.2), ("tenants.", "TO LET", "g", "K", -.2), ("pressure.", "the gauge in the red", "g", "K", -.2)], "reveal on the narration: the basin's shortfall travels up the chain", pace="mechanism")
+S("s20c", _a4("s20c"), "diagram", ED + " · illustration", ["diagram"], "a trading screen: prices fall before the economy",
+  "Markets anticipate: valuations could fall before the damage shows", None,
+  [("revising", "expectations bend down", "g", "K", -.2), ("fall", "prices fall first", "g", "K", -.2), ("visible.", "the economy later", "g", "K", -.2)], "reveal on the narration: from the stations to the market that prices them", pace="mechanism")
+S("s20d", _a4("s20d"), "diagram", ED + " · illustration", ["diagram"], "ripples on dark water reach three floats",
+  "Effects reach retirement funds, portfolios and institutions", None,
+  [("beyond", "the stone falls", "g", "K", -.2), ("retirement", "float 1", "g", "K", -.2), ("investment", "float 2", "g", "K", -.2), ("institutions", "float 3", "g", "K", -.2), ("exposure", "threads of exposure", "g", "K", -.2)], "reveal on the narration: the price fall spreads outward", pace="mechanism")
+S("s20e", _a4("s20e"), "diagram", ED + " · illustration", ["diagram"], "suppliers along one road into a build site",
+  "Builders, power providers and equipment makers depend on the build-out", None,
+  [("construction", "the builders", "g", "K", -.2), ("electricity", "the grid", "g", "K", -.2), ("equipment", "the factories", "g", "K", -.2), ("depend", "the build-out bar", "g", "K", -.2)], "reveal on the narration: from finance to the physical suppliers", pace="mechanism")
+S("s20f", _a4("s20f"), "diagram", ED + " · illustration", ["diagram"], "dawn; three streams fill the returns meter",
+  "A collapse is not inevitable: demand, lower costs, new uses", None,
+  [("collapse", "not inevitable typed", "g", "K", -.2), ("demand", "stream 1", "g", "K", -.2), ("reduce", "costs shrink", "g", "K", -.2), ("new", "new sources, unknown", "g", "K", -.2)], "reveal on the narration: dawn breaks after the dusk scenario", pace="diagram")
+S("s20g", _a4("s20g"), "diagram", ED + " · illustration", ["diagram"], "a gentle slope beside a cliff; the train descends",
+  "A gradual adjustment rather than a crash is possible", None,
+  [("gradual", "the slope drawn", "g", "K", -.2), ("dramatic", "the cliff, faint", "g", "K", -.2)], "reveal on the narration: the meter's possibilities become a landscape", pace="diagram")
+S("s20h", _a4("s20h"), "diagram", ED + " · illustration", ["diagram"], "a balance in fog that never settles",
+  "The future depends on competing forces", None,
+  [("competing", "the second pan loads", "g", "K", -.2)], "reveal on the narration: the landscape becomes the balance", pace="diagram")
+S("s21a", _a4("s21a"), "diagram", ED + " · illustration", ["diagram"], "the Nasdaq printed in a 2002 paper, annotated in ink",
+  "Right about the technology, wrong about the value", None,
+  [("correctly", "✓ the technology", "g", "K", -.2), ("misunderstand", "✗ the value", "g", "K", -.2)], "reveal on the narration: the lesson opens on the record", pace="diagram")
+S("s21b", _a4("s21b"), "diagram", ED + " · data", ["diagram"], "US internet use fills with light",
+  "The internet did change the world", None,
+  [("internet", "the area fills, the counter climbs", "g", "K", -.2)], "reveal on the narration: the paper's claim checked against the world", pace="diagram")
+S("s21c", _a4("s21c"), "diagram", ED + " · illustration", ["diagram"], "the opening's fictional holdings fall away",
+  "Not every internet company deserved its valuation", None,
+  [("every", "three cards fall", "g", "K", -.2), ("deserved", "the survivors sink", "g", "K", -.2)], "reveal on the narration: from the world to the companies", pace="diagram")
+S("s21d", _a4("s21d"), "diagram", ED + " · illustration", ["diagram"], "the campus on the curve of a turning world",
+  "AI may transform the global economy", None,
+  [("transform", "light arcs to the cities", "g", "K", -.2)], "reveal on the narration: from 1999 to the present", pace="diagram")
+S("s21e", _a4("s21e"), "diagram", ED + " · illustration", ["diagram"], "a storm gathers over the hall",
+  "Speculation, overinvestment and disappointing returns remain possible", None,
+  [("excessive", "word 1", "g", "K", -.2), ("over", "word 2", "g", "K", -.2), ("disappointing", "word 3", "g", "K", -.2)], "reveal on the narration: the same campus, the weather turns", pace="diagram")
+S("s21f", _a4("s21f"), "diagram", ED + " · illustration", ["diagram"], "a typed card set aside",
+  "The question is not whether AI is useful", None,
+  [("most", "the card typed", "g", "K", -.2), ("not", "struck and set aside", "g", "K", -.2)], "reveal on the narration: the storm narrows to one question", pace="diagram")
+S("s21g", _a4("s21g"), "diagram", ED + " · illustration", ["diagram"], "the second card; profits against commitments",
+  "Will the profits justify the commitments?", None,
+  [("profits", "the profits column fills", "g", "K", -.2), ("commitments", "the commitments tower", "g", "K", -.2)], "reveal on the narration: the real question replaces the first", pace="diagram")
+S("s21h", _a4("s21h"), "diagram", ED + " · illustration", ["diagram"], "the calendar runs past 2026 to 20??",
+  "History does not say what happens next", None,
+  [("history", "the calendar rolls", "g", "K", -.2), ("next.", "20??", "g", "K", -.2)], "reveal on the narration: the question moves into the future", pace="diagram")
+S("s21i", _a4("s21i"), "diagram", ED + " · illustration", ["diagram"], "a kite pulling away from its stake",
+  "Danger when expectations run ahead of reality", None,
+  [("dangerous", "the line strains", "g", "K", -.2), ("ahead", "the kite far ahead", "g", "K", -.2)], "reveal on the narration: the open future, and its warning", pace="diagram")
+S("s21j", _a4("s21j"), "diagram", ED + " · illustration", ["diagram"], "the 1999 page yellows; −77.9% stamped",
+  "The dot-com generation learned the hard way", None,
+  [("hard", "the Nasdaq fall stamped", "g", "K", -.2)], "reveal on the narration: the warning recalled in the first generation's record", pace="diagram")
+S("s21k", _a4("s21k"), "diagram", ED + " · illustration", ["diagram"], "dawn over the campus",
+  "Whether this generation learns it differently is open", None,
+  [("generation", "the AI generation", "g", "K", -.2)], "reveal on the narration: the first generation's page gives way to the new dawn", pace="emotional")
+S("s21l", _a4("s21l"), "diagram", ED + " · illustration", ["diagram"], "the title over the dawn; fade to black",
+  "The Epoch Ledger", None,
+  [("epoch", "the title", "g", "K", -.2), ("understanding", "the tagline", "g", "K", -.2)], "reveal on the narration: the dawn holds the title, then black", pace="emotional")
 
 
 def start_of(spec) -> float:

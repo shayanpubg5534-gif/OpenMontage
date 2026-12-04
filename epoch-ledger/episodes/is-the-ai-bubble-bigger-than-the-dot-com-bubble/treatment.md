@@ -419,59 +419,55 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 - **Understand:** Infrastructure can ruin its first financiers and still serve society.
 - **Feel:** Resolution: the dark strand lights.
-- **Human anchor:** Dale (illustrative): fibre-splicing crew chief, 44 in 1999; puts $10,000 of savings into a tech fund at the peak (now 71); Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build
+- **Human anchor:** the town above the trench: homes and shops that wake when the strands light (no characters)
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | Network map lighting up | **rejected** | Loses the 25-year personal thread. |
-| The strand lights | metaphor | Back at Dale's 1999 trench, now a quiet verge in 2026: inside the conduit (3D section) light pulses through the strand he laid, along the highway to the horizon, and into Ines's campus as the halls go live | **chosen** | The signature device pays off: what was built ahead of demand and lost money is now carrying the traffic of the next boom. |
+| The strand lights | metaphor | A sepia cross-section of a 1990s fibre route: a cable plough lays strands that stay mostly dark while the builder (fictional) books losses; on 'eventually' the same strands light, colour returns and the town above wakes; then light threads from a new hall to homes and shops while the original investors' ledger turns red | **chosen** | The pattern is shown, not asserted: built ahead of demand, lost money, later useful; the same geometry carries the before and after. |
 
-**Beats:** networks eventually supported the digital economy → the strand lights on 'eventually' (considered: a growth chart (rejected))
+**Beats:** networks eventually supported the digital economy → the strands light on 'eventually'; the town above wakes (considered: a growth chart (rejected))
 
 **Pace:** emotional · **Steps:** profitable companies → useful today → unprofitable investments possible → fibre overbuilt → later useful → two kinds of success
 
-**Acting:** Dale (71): wants to see what became of the work; does stands at the verge marker post, rests his palm on it; feels vindicated and rueful
-
 **Accuracy:** Qualitative only: no unused-fibre percentage (sources conflict). The lit strand is ILLUSTRATION of a real general pattern.
 
-**Transitions:** → q20: follow the light down the strand into her campus
+**Transitions:** → q20: from the lit strands to a new hall and the homes it serves
 
 ## q20: c09_01–c09_16: if customers will not pay enough… expansion slows… orders fall… valuations fall first… effects beyond tech… but a collapse is not inevitable
 
 - **Understand:** The chain of consequence if returns disappoint, and the paths where it doesn't happen.
 - **Feel:** Sober possibility, not doom.
-- **Human anchor:** Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build's pension statement (exposed to the same giants)
+- **Human anchor:** retirement funds, portfolios and suppliers: ordinary exposure, shown as places and floats (no characters)
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | A list of risks | **rejected** | Cards. |
-| The Chain in reverse | mechanism | The ch 5 landscape again, re-lit: from the town, less green flows; lights dim station by station back up the road (cloud, chip plant, the empty developer's floors), then out to pension office, builders and the power company. Then three alternative futures branch from the town as roads (demand grows, costs fall, new uses) | **chosen** | Reuses the episode's own world so the consequences are traceable; the branching roads show 'not inevitable'. |
+| The Chain in reverse | mechanism | At dusk, a scenario in distinct pictures: adoption soaring against a trickle into a vast basin; a panorama in which the lights go down station by station (cloud expansion, chip orders, an empty hall to let, a borrower's pressure gauge); a trading screen where prices fall before the economy; ripples reaching retirement funds, portfolios and banks; suppliers on one road. Then dawn: three streams fill the returns meter, a gentle slope beside a cliff, a balance that never settles | **chosen** | Each consequence gets its own picture, traceable along the chain; dawn shows that collapse is not inevitable. |
 
-**Beats:** valuations could fall first → the town's dimming reaches the pension office before the halls go dark (considered: a falling chart (rejected)) · a collapse is not inevitable → three roads branch from the town (considered: a coin flip (rejected: implies a gamble))
+**Beats:** valuations could fall first → on the trading screen the price line falls while the economy line is still flat (considered: a falling chart (rejected)) · a collapse is not inevitable → dawn breaks; three streams fill the returns meter (considered: a coin flip (rejected: implies a gamble))
 
 **Pace:** mechanism
 
-**Acting:** Ines: wants to know what her pension holds; does opens her pension statement on her phone at the kitchen table, scrolls to the fund's top holdings; feels a flicker of her father's worry
-
 **Accuracy:** Hypothetical scenario: labelled 'if'. No probabilities shown.
 
-**Transitions:** → q21: the kitchen table: her phone beside his framed 2002 statement
+**Transitions:** → q21: the balance in fog gives way to the printed record of 2002
 
 ## q21: c10_01–c10_14: right about the technology, wrong about the value… the question is returns… the dot-com generation learned… This is The Epoch Ledger
 
 - **Understand:** The lesson, stated once, with both generations present.
 - **Feel:** Reflective, open.
-- **Human anchor:** Dale (illustrative): fibre-splicing crew chief, 44 in 1999; puts $10,000 of savings into a tech fund at the peak; Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build
+- **Human anchor:** the opening's 1999 page and portfolio, recalled: the dot-com generation's record (no characters)
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | Logo end card | **rejected** | No logo intro or sting. |
-| Two generations at the fence | human | Dawn at the campus fence: Dale and Ines side by side, the old trench verge behind them, the lit halls ahead; the end screen grows over the live dawn | **chosen** | Bookend of the opening with both people; ends on people, not data. |
+| The record, the question, the dawn | metaphor | The Nasdaq printed in a fictional 2002 newspaper and annotated in ink; internet use filling with light; the opening's fictional holdings falling away; the campus on a turning world; a storm over the hall; the question typed on two cards; the calendar past 2026 to 20??; a kite straining at its stake; the 1999 page yellowing under a −77.9% stamp; dawn over the campus; the title over the dawn, then black | **chosen** | Bookends the opening (its page, portfolio and calendar) and ends on the open question at dawn, not on data. |
 
-**Beats:** the dot-com generation learned → she hands him the coffee; two generations at one fence (considered: a montage recap (rejected: filler))
+**Beats:** the dot-com generation learned → the 1999 brokerage page yellows; −77.9% (Nasdaq daily closes) is stamped on it (considered: a montage recap (rejected: filler))
 
 **Pace:** emotional
 
-**Acting:** Dale and Ines: wants to share the moment; does she hands him a coffee; they lean on the fence rail; he nods at the halls; feels warmth, open question
+**Accuracy:** The newspaper is fictional (RECREATION); the Nasdaq values and the −77.9% fall are real daily closes (10 Mar 2000 → 9 Oct 2002). The 1999 holdings are the opening's fictional companies; the internet-use chart is World Bank data (DATA). The storm, kite and calendar are illustrations of possibilities, not forecasts; no probabilities shown.
 
-**Transitions:** → end: end screen over the live dawn
+**Transitions:** → end: the title over the live dawn, then black

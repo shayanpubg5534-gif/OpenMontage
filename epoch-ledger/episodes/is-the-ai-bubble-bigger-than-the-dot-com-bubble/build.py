@@ -8,7 +8,7 @@
 The opening (q01–q02) is one top-level clip per shot (production/opening_v3.py, the mixed-media editorial direction
 approved 2026-12-03), so render.py caches and renders it shot by shot and an isolated chunk loads only its own 3D scene.
 Other sequences are one clip each. Every time comes from the locked narration (production/common.py).
-Sequences produced so far: q01, q02 (the opening, H1), q03–q07 (Act 1, production/act1.py), q08–q13 (Act 2, production/act2.py; editorial direction, 2026-12-04) and q14–q18 (Act 3, production/act3.py). Original implementation.
+Sequences produced so far: q01, q02 (the opening, H1), q03–q07 (Act 1, production/act1.py), q08–q13 (Act 2, production/act2.py; editorial direction, 2026-12-04) q14–q18 (Act 3, production/act3.py) and q19–q21 (Act 4, production/act4.py): the whole film. Original implementation.
 """
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ import opening_v3  # noqa: E402
 import act1  # noqa: E402
 import act2  # noqa: E402
 import act3  # noqa: E402
+import act4  # noqa: E402
 import financing  # noqa: E402
 
 require(HERE)   # STANDARD §3A: no animation before the treatment checks and the hero storyboard is approved
@@ -79,6 +80,8 @@ def scenes() -> list[Scene]:
     for sid, a, b, html, js in act2.build():   # Act 2 (q08–q13) in the editorial direction; financing.py kept on disk, no longer scheduled
         out.append(Scene(sid, round(a, 3), round(b - a, 3), html, js="{\n" + js + "\n}"))
     for sid, a, b, html, js in act3.build():   # Act 3 (q14–q18) in the editorial direction
+        out.append(Scene(sid, round(a, 3), round(b - a, 3), html, js="{\n" + js + "\n}"))
+    for sid, a, b, html, js in act4.build():   # Act 4 (q19–q21) in the editorial direction; the film's end
         out.append(Scene(sid, round(a, 3), round(b - a, 3), html, js="{\n" + js + "\n}"))
     return out
 

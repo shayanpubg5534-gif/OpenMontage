@@ -3747,35 +3747,35 @@
    "status": "planned"
   },
   {
-   "id": "q19a",
+   "id": "s19a",
    "sequence": "q19",
    "beat": {
-    "t": "1099.163-1153.756",
-    "narration": "There are several important differences between the dot -com era and the current AI boom. Many of the internet startups that attracted sky high valuations during the late 1990s had weak business models and limited financial resources. Today, several of the largest companies investing in artificial intelligence already operate highly profitable businesses. They generate revenue from cloud computing, advertising, software, subscriptions, and digital commerce. This gives them resources that many speculative .com companies never possessed. Artificial intelligence also has practical applications today. Businesses already use it for software development, customer support, research, and administrative work, creating genuine economic benefits."
+    "t": "1099.163-1105.404",
+    "narration": "There are several important differences between the dot -com era and the current AI boom."
    },
-   "understanding": "Differences: then weak start-ups; now profitable giants with many revenue streams",
+   "understanding": "Then and now: several important differences",
    "shot": "diagram",
-   "focal_point": "two eras side by side",
+   "focal_point": "1999 page | 2026 campus; a divider drawn",
    "technique": [
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "1999: thin start-up columns",
+     "what": "1999: a recreated brokerage page",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "emotional",
-   "rationale": "q19 · The strand lights: Differences: then weak start-ups; now profitable giants with many revenue streams",
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: Then and now: several important differences",
    "meaning": {
-    "what": "Differences: then weak start-ups; now profitable giants with many revenue streams",
+    "what": "Then and now: several important differences",
     "why": "Infrastructure can ruin its first financiers and still serve society.",
     "consequence": "Resolution: the dark strand lights."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the act's question becomes two eras side by side"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
@@ -3786,35 +3786,191 @@
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q19b",
+   "id": "s19b",
+   "sequence": "q19",
+   "beat": {
+    "t": "1105.404-1117.336",
+    "narration": "Many of the internet startups that attracted sky high valuations during the late 1990s had weak business models and limited financial resources."
+   },
+   "understanding": "Dot-com start-ups: sky-high valuations, weak models, little cash",
+   "shot": "diagram",
+   "focal_point": "fictional storefronts under floating price tags",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the storefronts crack",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: Dot-com start-ups: sky-high valuations, weak models, little cash",
+   "meaning": {
+    "what": "Dot-com start-ups: sky-high valuations, weak models, little cash",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the 1999 half opens into its storefronts"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s19c",
+   "sequence": "q19",
+   "beat": {
+    "t": "1117.336-1133.521",
+    "narration": "Today, several of the largest companies investing in artificial intelligence already operate highly profitable businesses. They generate revenue from cloud computing, advertising, software, subscriptions, and digital commerce."
+   },
+   "understanding": "Today's largest investors already earn profits from many businesses",
+   "shot": "diagram",
+   "focal_point": "five revenue rivers into one company; a profit gauge",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "river 1: cloud computing",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: Today's largest investors already earn profits from many businesses",
+   "meaning": {
+    "what": "Today's largest investors already earn profits from many businesses",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: from the dot-coms' empty jars to a company fed by five rivers"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s19d",
+   "sequence": "q19",
+   "beat": {
+    "t": "1133.521-1139.547",
+    "narration": "This gives them resources that many speculative .com companies never possessed."
+   },
+   "understanding": "Resources the dot-coms never had",
+   "shot": "diagram",
+   "focal_point": "a lit pedestal of resources | a dot-com on stilts",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a dot-com on wobbling stilts",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: Resources the dot-coms never had",
+   "meaning": {
+    "what": "Resources the dot-coms never had",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the five rivers become the pedestal they built"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s19e",
+   "sequence": "q19",
+   "beat": {
+    "t": "1139.547-1153.756",
+    "narration": "Artificial intelligence also has practical applications today. Businesses already use it for software development, customer support, research, and administrative work, creating genuine economic benefits."
+   },
+   "understanding": "AI is already used at work, with real benefits",
+   "shot": "diagram",
+   "focal_point": "a dolly along four working screens",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "a support chat",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: AI is already used at work, with real benefits",
+   "meaning": {
+    "what": "AI is already used at work, with real benefits",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: from resources to their use"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s19f",
    "sequence": "q19",
    "beat": {
     "t": "1153.756-1166.908",
     "narration": "However, profitable companies can still make unprofitable investments. and a useful technology does not guarantee attractive returns for every company involved in developing it."
    },
-   "understanding": "Profitable companies can still make unprofitable investments",
+   "understanding": "Profitable companies can still make unprofitable investments; a useful technology need not pay everyone",
    "shot": "diagram",
-   "focal_point": "a profitable company making a losing bet",
+   "focal_point": "a project returning less than it cost; a core paying only some",
    "technique": [
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "a useful tool with a small return",
+     "what": "the core glows",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "emotional",
-   "rationale": "q19 · The strand lights: Profitable companies can still make unprofitable investments",
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: Profitable companies can still make unprofitable investments; a useful technology need not pay everyone",
    "meaning": {
-    "what": "Profitable companies can still make unprofitable investments",
+    "what": "Profitable companies can still make unprofitable investments; a useful technology need not pay everyone",
     "why": "Infrastructure can ruin its first financiers and still serve society.",
     "consequence": "Resolution: the dark strand lights."
    },
-   "world": "w6",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: from the screens' value to who receives it"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
@@ -3825,174 +3981,191 @@
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q19c",
+   "id": "s19g",
    "sequence": "q19",
    "beat": {
-    "t": "1166.908-1205.541",
-    "narration": "During the internet boom, businesses constructed extensive fiber optic networks to prepare for future internet traffic. Some infrastructure investments were financially unsuccessful because demand developed more slowly than expected. Yet those networks eventually helped support the expansion of the digital economy. It is entirely possible that artificial intelligence follows a similar pattern. Society could benefit enormously from infrastructure that produces disappointing financial returns for some of its original investors."
+    "t": "1166.908-1183.538",
+    "narration": "During the internet boom, businesses constructed extensive fiber optic networks to prepare for future internet traffic. Some infrastructure investments were financially unsuccessful because demand developed more slowly than expected."
    },
-   "understanding": "The fibre overbuilt in 1999 lost money for some, then carried the digital economy; AI may do the same",
-   "shot": "wide",
-   "focal_point": "the strand lighting under the verge",
+   "understanding": "In the 1990s fibre was built for traffic that came slowly; some builders lost money",
+   "shot": "diagram",
+   "focal_point": "a sepia cross-section: fibre laid ahead of demand",
    "technique": [
-    "scene3d",
-    "peeps",
-    "three_kit"
+    "diagram"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "the strand lies dark (3D section)",
+     "kind": "standalone",
+     "what": "sized for expected traffic",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "emotional",
-   "rationale": "q19 · The strand lights: The fibre overbuilt in 1999 lost money for some, then carried the digital economy; AI may do the same",
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: In the 1990s fibre was built for traffic that came slowly; some builders lost money",
    "meaning": {
-    "what": "The fibre overbuilt in 1999 lost money for some, then carried the digital economy; AI may do the same",
+    "what": "In the 1990s fibre was built for traffic that came slowly; some builders lost money",
     "why": "Infrastructure can ruin its first financiers and still serve society.",
     "consequence": "Resolution: the dark strand lights."
    },
-   "world": "w1",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the question of who pays goes back to 1999"
    },
-   "acting": [
-    {
-     "who": "Dale (71)",
-     "wants": "to see his work",
-     "does": "stands at the old trench verge and watches",
-     "feels": "vindication and loss"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): the light runs to Ines's campus",
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps",
-    "three_kit"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q19d",
+   "id": "s19h",
+   "sequence": "q19",
+   "beat": {
+    "t": "1183.538-1189.566",
+    "narration": "Yet those networks eventually helped support the expansion of the digital economy."
+   },
+   "understanding": "The networks later supported the digital economy",
+   "shot": "diagram",
+   "focal_point": "the same strands light; the town wakes",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the town above glows",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: The networks later supported the digital economy",
+   "meaning": {
+    "what": "The networks later supported the digital economy",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the same geometry, colour returning"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s19i",
+   "sequence": "q19",
+   "beat": {
+    "t": "1189.566-1205.541",
+    "narration": "It is entirely possible that artificial intelligence follows a similar pattern. Society could benefit enormously from infrastructure that produces disappointing financial returns for some of its original investors."
+   },
+   "understanding": "AI may follow the pattern: society benefits, some investors lose",
+   "shot": "diagram",
+   "focal_point": "light threads from a hall to society; the investors' ledger red",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "homes and shops light",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: AI may follow the pattern: society benefits, some investors lose",
+   "meaning": {
+    "what": "AI may follow the pattern: society benefits, some investors lose",
+    "why": "Infrastructure can ruin its first financiers and still serve society.",
+    "consequence": "Resolution: the dark strand lights."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: from the old strands to a new hall"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s19j",
    "sequence": "q19",
    "beat": {
     "t": "1205.541-1213.131",
     "narration": "technological success and investment success are not necessarily the same thing."
    },
-   "understanding": "Technological success and investment success are not the same",
-   "shot": "medium-close",
-   "focal_point": "Dale's face",
+   "understanding": "Technological success is not investment success",
+   "shot": "diagram",
+   "focal_point": "two plaques under two lights",
    "technique": [
-    "peeps"
+    "diagram"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "Dale watches the light",
+     "kind": "standalone",
+     "what": "plaque 2",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "emotional",
-   "rationale": "q19 · The strand lights: Technological success and investment success are not the same",
+   "pace": "diagram",
+   "rationale": "q19 · The strand lights: Technological success is not investment success",
    "meaning": {
-    "what": "Technological success and investment success are not the same",
+    "what": "Technological success is not investment success",
     "why": "Infrastructure can ruin its first financiers and still serve society.",
     "consequence": "Resolution: the dark strand lights."
    },
-   "world": "w1",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
-   },
-   "acting": [
-    {
-     "who": "Dale (71)",
-     "wants": "to accept it",
-     "does": "nods slowly",
-     "feels": "peace"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "peeps"
-   ],
-   "status": "planned",
-   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
-  },
-  {
-   "id": "q20a",
-   "sequence": "q20",
-   "beat": {
-    "t": "1213.131-1242.602",
-    "narration": "Imagine that AI adoption continues growing, but customers are unwilling to pay enough to justify the industry's enormous investments. cloud companies may reduce their expansion plans. Semiconductor manufacturers may receive fewer orders. data center developers may struggle to attract tenants. businesses with substantial financial obligations could face mounting pressure."
-   },
-   "understanding": "If customers will not pay enough, the chain slows station by station",
-   "shot": "wide",
-   "focal_point": "less green from the town",
-   "technique": [
-    "scene3d",
-    "diagram"
-   ],
-   "graphics": [
-    {
-     "kind": "standalone",
-     "what": "the campus dims",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "mechanism",
-   "rationale": "q20 · The Chain in reverse: If customers will not pay enough, the chain slows station by station",
-   "meaning": {
-    "what": "If customers will not pay enough, the chain slows station by station",
-    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
-    "consequence": "Sober possibility, not doom."
-   },
-   "world": "w5",
-   "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the chapter's lesson stated"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
     "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q20b",
+   "id": "s20a",
    "sequence": "q20",
    "beat": {
-    "t": "1242.602-1280.235",
-    "narration": "investors would begin revising their expectations. And because financial markets anticipate future earnings, company valuations could fall before the full economic consequences become visible. the effects might extend beyond technology companies. Retirement funds, investment portfolios, and financial institutions hold exposure to technology -related assets. Construction companies, electricity providers and equipment manufacturers may also depend on continued infrastructure expansion."
+    "t": "1213.131-1223.651",
+    "narration": "Imagine that AI adoption continues growing, but customers are unwilling to pay enough to justify the industry's enormous investments."
    },
-   "understanding": "Investors revise; valuations can fall before the damage shows; the effects spread to pensions, builders and power",
+   "understanding": "A scenario: use grows but customers do not pay enough",
    "shot": "diagram",
-   "focal_point": "valuations falling ahead of the economy",
+   "focal_point": "adoption soars; payments trickle into a vast basin",
    "technique": [
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "prices fall ahead of the lights",
+     "what": "a thin trickle",
      "why": "the narration's idea made visible on its word"
     }
    ],
-   "pace": "mechanism",
-   "rationale": "q20 · The Chain in reverse: Investors revise; valuations can fall before the damage shows; the effects spread to pensions, builders and power",
+   "pace": "diagram",
+   "rationale": "q20 · The Chain in reverse: A scenario: use grows but customers do not pay enough",
    "meaning": {
-    "what": "Investors revise; valuations can fall before the damage shows; the effects spread to pensions, builders and power",
+    "what": "A scenario: use grows but customers do not pay enough",
     "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
     "consequence": "Sober possibility, not doom."
    },
-   "world": "w5",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: dusk: the scenario begins"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
@@ -4003,35 +4176,35 @@
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q20c",
+   "id": "s20b",
    "sequence": "q20",
    "beat": {
-    "t": "1280.235-1311.566",
-    "narration": "But a collapse is not inevitable. Demand could grow sufficiently to justify the investments. technological improvements could reduce operating costs. New applications could create revenue streams that are difficult to anticipate today. The investment boom could also experience a gradual adjustment rather than a dramatic crash. The future depends on how these competing forces develop."
+    "t": "1223.651-1242.602",
+    "narration": "cloud companies may reduce their expansion plans. Semiconductor manufacturers may receive fewer orders. data center developers may struggle to attract tenants. businesses with substantial financial obligations could face mounting pressure."
    },
-   "understanding": "A collapse is not inevitable: demand, cheaper operation, new uses, or a gradual adjustment",
+   "understanding": "Expansion cut, orders fall, halls empty, borrowers under pressure",
    "shot": "diagram",
-   "focal_point": "three roads branching from the town",
+   "focal_point": "a dusk panorama, station by station",
    "technique": [
     "diagram"
    ],
    "graphics": [
     {
      "kind": "standalone",
-     "what": "road 1: demand grows",
+     "what": "orders thin",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "mechanism",
-   "rationale": "q20 · The Chain in reverse: A collapse is not inevitable: demand, cheaper operation, new uses, or a gradual adjustment",
+   "rationale": "q20 · The Chain in reverse: Expansion cut, orders fall, halls empty, borrowers under pressure",
    "meaning": {
-    "what": "A collapse is not inevitable: demand, cheaper operation, new uses, or a gradual adjustment",
+    "what": "Expansion cut, orders fall, halls empty, borrowers under pressure",
     "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
     "consequence": "Sober possibility, not doom."
    },
-   "world": "w5",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the basin's shortfall travels up the chain"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
@@ -4042,120 +4215,678 @@
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q21a",
+   "id": "s20c",
+   "sequence": "q20",
+   "beat": {
+    "t": "1242.602-1257.600",
+    "narration": "investors would begin revising their expectations. And because financial markets anticipate future earnings, company valuations could fall before the full economic consequences become visible."
+   },
+   "understanding": "Markets anticipate: valuations could fall before the damage shows",
+   "shot": "diagram",
+   "focal_point": "a trading screen: prices fall before the economy",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "prices fall first",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q20 · The Chain in reverse: Markets anticipate: valuations could fall before the damage shows",
+   "meaning": {
+    "what": "Markets anticipate: valuations could fall before the damage shows",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: from the stations to the market that prices them"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s20d",
+   "sequence": "q20",
+   "beat": {
+    "t": "1257.600-1270.674",
+    "narration": "the effects might extend beyond technology companies. Retirement funds, investment portfolios, and financial institutions hold exposure to technology -related assets."
+   },
+   "understanding": "Effects reach retirement funds, portfolios and institutions",
+   "shot": "diagram",
+   "focal_point": "ripples on dark water reach three floats",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "float 1",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q20 · The Chain in reverse: Effects reach retirement funds, portfolios and institutions",
+   "meaning": {
+    "what": "Effects reach retirement funds, portfolios and institutions",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the price fall spreads outward"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s20e",
+   "sequence": "q20",
+   "beat": {
+    "t": "1270.674-1280.235",
+    "narration": "Construction companies, electricity providers and equipment manufacturers may also depend on continued infrastructure expansion."
+   },
+   "understanding": "Builders, power providers and equipment makers depend on the build-out",
+   "shot": "diagram",
+   "focal_point": "suppliers along one road into a build site",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the grid",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "mechanism",
+   "rationale": "q20 · The Chain in reverse: Builders, power providers and equipment makers depend on the build-out",
+   "meaning": {
+    "what": "Builders, power providers and equipment makers depend on the build-out",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: from finance to the physical suppliers"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s20f",
+   "sequence": "q20",
+   "beat": {
+    "t": "1280.235-1298.783",
+    "narration": "But a collapse is not inevitable. Demand could grow sufficiently to justify the investments. technological improvements could reduce operating costs. New applications could create revenue streams that are difficult to anticipate today."
+   },
+   "understanding": "A collapse is not inevitable: demand, lower costs, new uses",
+   "shot": "diagram",
+   "focal_point": "dawn; three streams fill the returns meter",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "stream 1",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q20 · The Chain in reverse: A collapse is not inevitable: demand, lower costs, new uses",
+   "meaning": {
+    "what": "A collapse is not inevitable: demand, lower costs, new uses",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: dawn breaks after the dusk scenario"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s20g",
+   "sequence": "q20",
+   "beat": {
+    "t": "1298.783-1305.632",
+    "narration": "The investment boom could also experience a gradual adjustment rather than a dramatic crash."
+   },
+   "understanding": "A gradual adjustment rather than a crash is possible",
+   "shot": "diagram",
+   "focal_point": "a gentle slope beside a cliff; the train descends",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the cliff, faint",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q20 · The Chain in reverse: A gradual adjustment rather than a crash is possible",
+   "meaning": {
+    "what": "A gradual adjustment rather than a crash is possible",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the meter's possibilities become a landscape"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s20h",
+   "sequence": "q20",
+   "beat": {
+    "t": "1305.632-1311.566",
+    "narration": "The future depends on how these competing forces develop."
+   },
+   "understanding": "The future depends on competing forces",
+   "shot": "diagram",
+   "focal_point": "a balance in fog that never settles",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the second pan loads",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q20 · The Chain in reverse: The future depends on competing forces",
+   "meaning": {
+    "what": "The future depends on competing forces",
+    "why": "The chain of consequence if returns disappoint, and the paths where it doesn't happen.",
+    "consequence": "Sober possibility, not doom."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the landscape becomes the balance"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "s21a",
    "sequence": "q21",
    "beat": {
-    "t": "1311.566-1358.543",
-    "narration": "The dot -com bubble demonstrated that investors can correctly identify a revolutionary technology and still misunderstand its financial value. The internet changed the world. but not every internet company deserved its valuation. artificial intelligence may also transform the global economy. Yet none of that eliminates the possibility of excessive speculation over investment or disappointing returns. The most important question is not whether artificial intelligence is useful. It is whether the profits generated by artificial intelligence will ultimately justify the extraordinary financial commitments being made today."
+    "t": "1311.566-1322.458",
+    "narration": "The dot -com bubble demonstrated that investors can correctly identify a revolutionary technology and still misunderstand its financial value."
    },
-   "understanding": "Right about the technology, wrong about the value: the question is returns",
-   "shot": "wide",
-   "focal_point": "Dale and Ines at the campus fence at dawn",
+   "understanding": "Right about the technology, wrong about the value",
+   "shot": "diagram",
+   "focal_point": "the Nasdaq printed in a 2002 paper, annotated in ink",
    "technique": [
-    "scene3d",
-    "peeps"
+    "diagram"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "Dale looks back at the old trench verge",
+     "kind": "standalone",
+     "what": "✗ the value",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: Right about the technology, wrong about the value",
+   "meaning": {
+    "what": "Right about the technology, wrong about the value",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the lesson opens on the record"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s21b",
+   "sequence": "q21",
+   "beat": {
+    "t": "1322.458-1325.075",
+    "narration": "The internet changed the world."
+   },
+   "understanding": "The internet did change the world",
+   "shot": "diagram",
+   "focal_point": "US internet use fills with light",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the area fills, the counter climbs",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: The internet did change the world",
+   "meaning": {
+    "what": "The internet did change the world",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · data",
+   "transition_in": {
+    "motive": "reveal on the narration: the paper's claim checked against the world"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "s21c",
+   "sequence": "q21",
+   "beat": {
+    "t": "1325.075-1329.367",
+    "narration": "but not every internet company deserved its valuation."
+   },
+   "understanding": "Not every internet company deserved its valuation",
+   "shot": "diagram",
+   "focal_point": "the opening's fictional holdings fall away",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the survivors sink",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: Not every internet company deserved its valuation",
+   "meaning": {
+    "what": "Not every internet company deserved its valuation",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: from the world to the companies"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "s21d",
+   "sequence": "q21",
+   "beat": {
+    "t": "1329.367-1334.389",
+    "narration": "artificial intelligence may also transform the global economy."
+   },
+   "understanding": "AI may transform the global economy",
+   "shot": "diagram",
+   "focal_point": "the campus on the curve of a turning world",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "light arcs to the cities",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: AI may transform the global economy",
+   "meaning": {
+    "what": "AI may transform the global economy",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: from 1999 to the present"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "s21e",
+   "sequence": "q21",
+   "beat": {
+    "t": "1334.389-1342.680",
+    "narration": "Yet none of that eliminates the possibility of excessive speculation over investment or disappointing returns."
+   },
+   "understanding": "Speculation, overinvestment and disappointing returns remain possible",
+   "shot": "diagram",
+   "focal_point": "a storm gathers over the hall",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "word 2",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: Speculation, overinvestment and disappointing returns remain possible",
+   "meaning": {
+    "what": "Speculation, overinvestment and disappointing returns remain possible",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the same campus, the weather turns"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s21f",
+   "sequence": "q21",
+   "beat": {
+    "t": "1342.680-1348.379",
+    "narration": "The most important question is not whether artificial intelligence is useful."
+   },
+   "understanding": "The question is not whether AI is useful",
+   "shot": "diagram",
+   "focal_point": "a typed card set aside",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "struck and set aside",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: The question is not whether AI is useful",
+   "meaning": {
+    "what": "The question is not whether AI is useful",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the storm narrows to one question"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "s21g",
+   "sequence": "q21",
+   "beat": {
+    "t": "1348.379-1358.543",
+    "narration": "It is whether the profits generated by artificial intelligence will ultimately justify the extraordinary financial commitments being made today."
+   },
+   "understanding": "Will the profits justify the commitments?",
+   "shot": "diagram",
+   "focal_point": "the second card; profits against commitments",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the commitments tower",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: Will the profits justify the commitments?",
+   "meaning": {
+    "what": "Will the profits justify the commitments?",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the real question replaces the first"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s21h",
+   "sequence": "q21",
+   "beat": {
+    "t": "1358.543-1362.739",
+    "narration": "History does not tell us exactly what will happen next."
+   },
+   "understanding": "History does not say what happens next",
+   "shot": "diagram",
+   "focal_point": "the calendar runs past 2026 to 20??",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "20??",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: History does not say what happens next",
+   "meaning": {
+    "what": "History does not say what happens next",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the question moves into the future"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "s21i",
+   "sequence": "q21",
+   "beat": {
+    "t": "1362.739-1374.516",
+    "narration": "But it reminds us that even the most convincing vision of the future can become dangerous when financial expectations move too far ahead of economic reality."
+   },
+   "understanding": "Danger when expectations run ahead of reality",
+   "shot": "diagram",
+   "focal_point": "a kite pulling away from its stake",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the kite far ahead",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: Danger when expectations run ahead of reality",
+   "meaning": {
+    "what": "Danger when expectations run ahead of reality",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the open future, and its warning"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned",
+   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
+  },
+  {
+   "id": "s21j",
+   "sequence": "q21",
+   "beat": {
+    "t": "1374.516-1378.942",
+    "narration": "The dot -com generation learned that lesson the hard way."
+   },
+   "understanding": "The dot-com generation learned the hard way",
+   "shot": "diagram",
+   "focal_point": "the 1999 page yellows; −77.9% stamped",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the Nasdaq fall stamped",
+     "why": "the narration's idea made visible on its word"
+    }
+   ],
+   "pace": "diagram",
+   "rationale": "q21 · Two generations at the fence: The dot-com generation learned the hard way",
+   "meaning": {
+    "what": "The dot-com generation learned the hard way",
+    "why": "The lesson, stated once, with both generations present.",
+    "consequence": "Reflective, open."
+   },
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
+   "transition_in": {
+    "motive": "reveal on the narration: the warning recalled in the first generation's record"
+   },
+   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
+   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
+   "components": [
+    "diagram"
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "s21k",
+   "sequence": "q21",
+   "beat": {
+    "t": "1378.942-1388.228",
+    "narration": "Whether the artificial intelligence generation will learn it differently remains one of the most important financial questions of our time."
+   },
+   "understanding": "Whether this generation learns it differently is open",
+   "shot": "diagram",
+   "focal_point": "dawn over the campus",
+   "technique": [
+    "diagram"
+   ],
+   "graphics": [
+    {
+     "kind": "standalone",
+     "what": "the AI generation",
      "why": "the narration's idea made visible on its word"
     }
    ],
    "pace": "emotional",
-   "rationale": "q21 · Two generations at the fence: Right about the technology, wrong about the value: the question is returns",
+   "rationale": "q21 · Two generations at the fence: Whether this generation learns it differently is open",
    "meaning": {
-    "what": "Right about the technology, wrong about the value: the question is returns",
+    "what": "Whether this generation learns it differently is open",
     "why": "The lesson, stated once, with both generations present.",
     "consequence": "Reflective, open."
    },
-   "world": "w4",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the first generation's page gives way to the new dawn"
    },
-   "acting": [
-    {
-     "who": "Dale (71) and Ines",
-     "wants": "to understand each other's work",
-     "does": "stand side by side at the fence; she points to the halls, he looks back at the old verge",
-     "feels": "shared understanding"
-    }
-   ],
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "scene3d",
-    "peeps"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
   },
   {
-   "id": "q21b",
-   "sequence": "q21",
-   "beat": {
-    "t": "1358.543-1388.228",
-    "narration": "History does not tell us exactly what will happen next. But it reminds us that even the most convincing vision of the future can become dangerous when financial expectations move too far ahead of economic reality. The dot -com generation learned that lesson the hard way. Whether the artificial intelligence generation will learn it differently remains one of the most important financial questions of our time."
-   },
-   "understanding": "History does not predict; it warns when expectations run ahead of reality",
-   "shot": "medium",
-   "focal_point": "the two of them, the sun rising",
-   "technique": [
-    "scene3d",
-    "peeps"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "the brass outline over the campus thins",
-     "why": "the narration's idea made visible on its word"
-    }
-   ],
-   "pace": "emotional",
-   "rationale": "q21 · Two generations at the fence: History does not predict; it warns when expectations run ahead of reality",
-   "meaning": {
-    "what": "History does not predict; it warns when expectations run ahead of reality",
-    "why": "The lesson, stated once, with both generations present.",
-    "consequence": "Reflective, open."
-   },
-   "world": "w4",
-   "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
-   },
-   "acting": [
-    {
-     "who": "Dale (71) and Ines",
-     "wants": "to go in",
-     "does": "turn and walk toward the gate together",
-     "feels": "resolve"
-    }
-   ],
-   "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
-   "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-   "components": [
-    "scene3d",
-    "peeps"
-   ],
-   "status": "planned",
-   "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
-  },
-  {
-   "id": "q21c",
+   "id": "s21l",
    "sequence": "q21",
    "beat": {
     "t": "1388.228-1394.750",
     "narration": "This is the Epoch Ledger. understanding the past, decoding the present."
    },
    "understanding": "The Epoch Ledger",
-   "shot": "wide",
-   "focal_point": "the end screen",
+   "shot": "diagram",
+   "focal_point": "the title over the dawn; fade to black",
    "technique": [
-    "kinetic-type"
+    "diagram"
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "the end screen grows over the live dawn",
+     "kind": "standalone",
+     "what": "the tagline",
      "why": "the narration's idea made visible on its word"
     }
    ],
@@ -4166,14 +4897,14 @@
     "why": "The lesson, stated once, with both generations present.",
     "consequence": "Reflective, open."
    },
-   "world": "abstract: end screen",
+   "world": "abstract: editorial documentary (approved mixed-media direction, 2026-12-03) · illustration",
    "transition_in": {
-    "motive": "continuity: the same world, the camera moves to the next thing the narration names"
+    "motive": "reveal on the narration: the dawn holds the title, then black"
    },
    "camera": "camera moves with a motive (depth.js / scene3d): a slow push toward the focal point",
    "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
    "components": [
-    "kinetic-type"
+    "diagram"
    ],
    "status": "planned",
    "hold_reason": "a mechanism or chart that develops step by step on its words within one composition"
