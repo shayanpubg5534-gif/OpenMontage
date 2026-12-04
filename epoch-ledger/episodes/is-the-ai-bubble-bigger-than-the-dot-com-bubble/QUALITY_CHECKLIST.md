@@ -17,6 +17,10 @@ necessary but **not sufficient**: motion quality is judged on the rendered foota
    recreation).
 4. Every change of value is a process: line draws along its data, bar grows/shrinks, arrow extends with its head,
    counter counts in sync, flow tokens travel origin → destination.
+5. **Craftsmanship (art-direction items 16–22):** list every physical object in the shot; each one uses its
+   detailed illustration / Three.js plate (no cubes, blocks, generic buildings, stick figures), and the entity's
+   established design if it has one. Geometry only for abstract diagrams. Units checked (MW power, MWh energy);
+   illustrative values rounded and labelled.
 
 ## B. Before delivering an act (on the delivered MP4)
 
@@ -38,6 +42,10 @@ necessary but **not sufficient**: motion quality is judged on the rendered foota
    counting, and each change starts on its word.
 4b. **Craft:** diagrams are dimensional and lit (art-direction items 12–14); pipes/connectors joined; state labels
    legible in every state, including empty/zero; moving tags never overlap labels (item 15).
+4c. **Craftsmanship on the footage:** at full size, every physical object reads as a recognizable, professionally
+   drawn thing and meets the opening's level of detail (items 16–17); foreground objects are separated from the
+   navy ground by highlights, edges and shadows (item 19); `grep` the act modules for the retired primitives of any
+   redesigned entity so no weaker version remains anywhere in the documentary (item 18).
 5. Frames from the MP4 at the start, middle and end of every shot: layout, legibility, title-safe (nothing within
    ~96 px of the 1920×1080 design edge), caption band clear (content above y ≈ 850), labels and sources present.
 6. Facts: every figure on screen matches `fact_check.md` / `sources.md`; historical facts, forecasts and

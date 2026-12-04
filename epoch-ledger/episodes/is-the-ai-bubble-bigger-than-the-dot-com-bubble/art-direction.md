@@ -85,6 +85,30 @@ viewer watches the change happen.
     and the frame never looks like a flat presentation slide. Check contrast and legibility on the rendered frames.
 15. **Labels never collide with moving markers.** Legends and series labels sit clear of the path a tip, marker or
     price tag will travel (check the strips where lines cross); a floating value tag must not cover another label.
+16. **Visual craftsmanship standard** (user's Act 2 review, 2026-12-04; binding for every remaining act and revision).
+    Recognizable physical things (factories, fabs, data centres, offices, shops, homes, devices, server racks,
+    cooling plant, pylons, substations, telecom equipment, people) are never finished as primitive cubes,
+    rectangular blocks, generic buildings or stick figures. They are detailed vector illustrations, layered
+    compositions or Three.js renders with enough specific detail to read as professionally designed (e.g. a fab
+    shows its clean-room hall, exhaust stacks and wafers/chips; a data centre shows rack rows, louvres, chillers;
+    a rack shows individual server units, vent grilles and indicator lights). Simple geometry stays correct for
+    abstract financial diagrams and charts (bars, ledgers, arrows, flow paths).
+17. **The opening is the minimum benchmark.** Its data hall (racks, cable trays, cable runs) and exploded
+    accelerator set the level of detail and lighting that any later illustration of a physical object must meet.
+18. **One identity per entity, everywhere.** Once an entity (chip maker, cloud company, AI developer, customers,
+    the Lucent-era equipment maker, the start-up carrier) has an illustration, every appearance in the
+    documentary uses that same design. When an asset is redesigned, search for and replace every older, weaker
+    version; none may remain anywhere.
+19. **Foreground lighting and separation on the navy ground.** Keep the dark navy editorial background and the
+    palette. Foreground objects get a key light, rim/edge definition, contact shadows and distinct materials
+    (metal, glass, concrete, plastic) through selective highlights and shadows, not overall brightness.
+20. **Correct units, honest precision.** Power is MW/GW; energy over time is MWh/GWh. Illustrative counters and
+    meters show rounded orders of magnitude with an "illustrative" label, never invented precise figures.
+21. **Motion stays meaningful.** Animation is narration-driven (charts drawing, arrows growing, counters, money,
+    coolant and electricity flows, progressive explanations); no decorative motion or complexity for its own
+    sake. Licensed archival imagery remains optional and only with verified rights.
+22. **Brief editorial people are allowed** where a consequence needs a human (e.g. the dot-com employee leaving
+    with a cardboard box): professionally illustrated, unnamed, a single beat, never a returning character.
 
 **Motion guidelines (how)**
 
