@@ -234,8 +234,9 @@ def s08c(sid, a, b):
         halls += "".join(f'<circle class="{sid}-led" cx="{iso.p(x0 + 30 + j * 30, 120, 34)[0]:.1f}" cy="{iso.p(x0 + 30 + j * 30, 120, 34)[1]:.1f}" r="3" fill="{TEAL}" opacity="0"/>' for j in range(3))
         at = (t_adv - .1) if k < 2 else (t_vas - .15 + (k - 2) * .28)
         hall_js.append(grow(f"#{sid}-h{k}", bx, by, at, a, .5))
-    liso = Iso(1460, 330, 2.9)                                                   # the laptop on the surface
-    lap = SD.image(SD.get("devices", zoom=3.0), liso, idd=f"{sid}-lap")
+    liso = Iso(1460, 352, 2.9)                                                   # the laptop on the surface
+    # a compact page: an oversized zoomed page (beyond the WebGL drawing buffer) bakes the model off its origin
+    lap = SD.image(SD.render("devices_z3", "devices", {}, 3.0, (1500, 1000)), liso, idd=f"{sid}-lap")
     lx, ly = liso.p(-14, -14, 3)
     cable = f"M{lx:.0f},{ly:.0f} L{lx:.0f},{G + 60} Q{lx:.0f},{G + 110} {lx - 50:.0f},{G + 110} L{iso.p(0, 60)[0] - 40:.0f},{G + 110} L{iso.p(0, 60)[0]:.0f},{iso.p(0, 60)[1]:.0f}"
     svg = (f'<svg class="full" viewBox="0 0 1920 1080"><defs><linearGradient id="{sid}-soil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2218"/>'
