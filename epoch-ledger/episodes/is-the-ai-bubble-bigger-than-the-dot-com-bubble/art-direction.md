@@ -71,6 +71,20 @@ viewer watches the change happen.
     High-quality original recreations, clearly labelled RECREATION, are an accepted alternative.
 11. **Scope.** All of the above applies to the whole documentary (every act, every later revision), in this and any
     future session, without the user restating it.
+12. **Crafted, dimensional objects** (user's final Act 1 review, 2026-12-04). Diagrams of financial machinery are
+    designed objects, not flat boxes: depth (gradients, a lit glass or metal body, a floor shadow), every pipe or
+    connector visibly joined to what it feeds (flanges, joints), direction shown (chevrons plus travelling tokens),
+    the level or state driven smoothly by those flows, and labels that stay legible in every state (a tag that rides
+    a level must remain readable when it is empty). Reference: the ClickWave.com reservoir (`act1.reservoir`), where
+    one clock drives level, tag, contrast charts and counters together.
+13. **Primary visual language:** custom motion graphics, illustrations and 3D (where 3D explains better). Contrasts
+    the narration draws (price up, cash down) are staged as a visible contrast: paired charts or counters moving in
+    opposite directions at the same time.
+14. **Local illumination, same palette.** Keep the established dark editorial palette, but light each scene locally
+    (a soft pool of light behind the subject, glow from the key object, floor shadow) so the subject reads clearly
+    and the frame never looks like a flat presentation slide. Check contrast and legibility on the rendered frames.
+15. **Labels never collide with moving markers.** Legends and series labels sit clear of the path a tip, marker or
+    price tag will travel (check the strips where lines cross); a floating value tag must not cover another label.
 
 **Motion guidelines (how)**
 

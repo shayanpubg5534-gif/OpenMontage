@@ -36,6 +36,8 @@ necessary but **not sufficient**: motion quality is judged on the rendered foota
 4. **Intermediate states:** generate strips (`--strips DIR --step 0.5`) and look at every shot's strip against its
    narration: arrows, lines, bars and flows are seen part-way through their motion, numbers part-way through
    counting, and each change starts on its word.
+4b. **Craft:** diagrams are dimensional and lit (art-direction items 12–14); pipes/connectors joined; state labels
+   legible in every state, including empty/zero; moving tags never overlap labels (item 15).
 5. Frames from the MP4 at the start, middle and end of every shot: layout, legibility, title-safe (nothing within
    ~96 px of the 1920×1080 design edge), caption band clear (content above y ≈ 850), labels and sources present.
 6. Facts: every figure on screen matches `fact_check.md` / `sources.md`; historical facts, forecasts and

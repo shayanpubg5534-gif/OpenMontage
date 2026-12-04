@@ -788,10 +788,10 @@ def s04h(sid, a, b):
            f'<circle id="{sid}-hb" cx="{PB[0][0]}" cy="{PB[0][1]}" r="11" fill="{CORAL}" stroke="{CREAM}" stroke-width="3" opacity="0"/></svg>')
     tick = lambda i, P, col: (f'<div id="{sid}-p{i}" style="position:absolute;left:{P[0][0] + 18}px;top:{P[0][1] - 20}px;font:800 30px Inter;color:{col};opacity:0;white-space:nowrap">'
                               f'${P[0][2]:.2f}</div>')
-    la = (f'<div id="{sid}-la" style="position:absolute;left:{sx(8):.0f}px;top:{sy(pts_a[8]) - 70:.0f}px;padding:8px 14px;border:2px solid {GREEN};border-radius:8px;font:700 26px Inter;color:{GREEN};opacity:0">company A · costs falling</div>'
-          f'<div id="{sid}-lb" style="position:absolute;left:{sx(8):.0f}px;top:{sy(pts_b[8]) + 22:.0f}px;padding:8px 14px;border:2px solid {CORAL};border-radius:8px;font:700 26px Inter;color:{CORAL};opacity:0">company B · costs never falling</div>'
+    la = (f'<div id="{sid}-la" style="position:absolute;left:{X0}px;top:236px;padding:8px 14px;border:2px solid {GREEN};border-radius:8px;font:700 26px Inter;color:{GREEN};opacity:0">company A · costs falling</div>'
+          f'<div id="{sid}-lb" style="position:absolute;left:{X0}px;top:300px;padding:8px 14px;border:2px solid {CORAL};border-radius:8px;font:700 26px Inter;color:{CORAL};opacity:0">company B · costs never falling</div>'
           f'<div id="{sid}-lc" style="position:absolute;left:{sx(30):.0f}px;top:{sy(pts_a[44]) - 150:.0f}px;font:700 34px Inter;color:{GOLD};white-space:nowrap"><span id="{sid}-lct"></span></div>')
-    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + head("TWO SHARE PRICES", "Rising prices hide the difference", 110, 80, 1500, 52)
+    html = (bg("radial-gradient(ellipse 58% 64% at 52% 54%,#1c2a46,#0b111e 64%,#05070d)") + head("TWO SHARE PRICES", "Rising prices hide the difference", 110, 80, 1500, 52)
             + svg + tick("a", PA, GREEN) + tick("b", PB, CORAL) + la + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration · two hypothetical companies", 56, 30))
     t_sto, t_ris, t_dis, t_two, t_dif = W("stock", 192.5), W("rising,", 193.97), W("distinguishing", 195.33), W("two", 196.45), W("difficult.", 198.15)
     on = lambda i: (f"const h = document.getElementById('{sid}-h{i}'), p = document.getElementById('{sid}-p{i}'); h.setAttribute('cx', x); h.setAttribute('cy', y);"
@@ -801,8 +801,8 @@ def s04h(sid, a, b):
            rev(f"#{sid}-la, #{sid}-lb", {"opacity": 0, "x": -12}, {"opacity": 1, "x": 0}, t_sto - .1, a, .4),
            X.trace(f"{sid}-a", PA, a + .15, dur, "power1.in", on("a")), X.trace(f"{sid}-b", PB, a + .15, dur, "power1.in", on("b")),
            # "distinguishing between the two": the labels slide together and blur into one
-           mv(f"#{sid}-la", {"y": 40, "opacity": 0, "filter": "blur(6px)"}, t_dis - .1, 1.4, "power1.inOut"),
-           mv(f"#{sid}-lb", {"y": -40, "opacity": 0, "filter": "blur(6px)"}, t_dis - .1, 1.4, "power1.inOut"),
+           mv(f"#{sid}-la", {"y": 32, "opacity": 0, "filter": "blur(6px)"}, t_dis - .1, 1.4, "power1.inOut"),
+           mv(f"#{sid}-lb", {"y": -32, "opacity": 0, "filter": "blur(6px)"}, t_dis - .1, 1.4, "power1.inOut"),
            f"tl.set('#{sid}-la, #{sid}-lb', {{ filter: 'blur(0px)', y: 0 }}, {a:.3f});",
            mv(f"#{sid}-pb", {"opacity": 0}, t_two, .5),
            # "difficult": one gold line; which is which?
@@ -904,56 +904,205 @@ def s05b(sid, a, b):
     return html, "\n".join(js_)
 
 
-def tank(sid, level_id, full=True):
-    """a company's cash tank with three outflow pipes, a revenue trickle and the investor pipe (illustrative)"""
-    X, Y, Wt, Ht = 760, 250, 400, 470
-    pipes = ""
-    for i, (n, yy) in enumerate([("advertising", 330), ("employees", 470), ("infrastructure", 610)]):
-        pipes += (f'<line x1="{X + Wt}" y1="{Y + yy - 250 + 200}" x2="{X + Wt + 330}" y2="{Y + yy - 250 + 200}" stroke="#3a4660" stroke-width="26"/>'
-                  f'<line id="{sid}-o{i}" class="flow" x1="{X + Wt}" y1="{Y + yy - 250 + 200}" x2="{X + Wt + 330}" y2="{Y + yy - 250 + 200}" stroke="{CORAL}" stroke-width="12" stroke-dasharray="18 16" opacity="0"/>'
-                  f'<text x="{X + Wt + 350}" y="{Y + yy - 250 + 210}" font-family="Inter" font-weight="700" font-size="30" fill="{CREAM}">{n}</text>')
-    svg = (f'<svg class="full" viewBox="0 0 1920 1080">'
-           f'<line x1="{X + 120}" y1="120" x2="{X + 120}" y2="{Y}" stroke="#3a4660" stroke-width="44"/>'
-           f'<line id="{sid}-iv" class="flow" x1="{X + 120}" y1="120" x2="{X + 120}" y2="{Y + 40}" stroke="{GOLD}" stroke-width="28" stroke-dasharray="22 14" opacity="0"/>'
-           f'<rect id="{sid}-vl" x="{X + 86}" y="170" width="68" height="20" rx="4" fill="#8a96b0"/>'
-           f'<text x="{X + 170}" y="150" font-family="Inter" font-weight="700" font-size="30" fill="{GOLD}">investors\' money</text>'
-           f'<line x1="{X - 260}" y1="{Y + 60}" x2="{X}" y2="{Y + 60}" stroke="#3a4660" stroke-width="16"/>'
-           f'<line id="{sid}-rv" class="flow" x1="{X - 260}" y1="{Y + 60}" x2="{X + 10}" y2="{Y + 60}" stroke="{GREEN}" stroke-width="6" stroke-dasharray="8 22" opacity="0"/>'
-           f'<text x="{X - 260}" y="{Y + 30}" font-family="Inter" font-weight="700" font-size="28" fill="{GREEN}">revenue</text>'
-           f'{pipes}</svg>')
-    body = (f'<div style="position:absolute;left:{X}px;top:{Y}px;width:{Wt}px;height:{Ht}px;border:5px solid #6a7690;border-top:none;border-radius:0 0 18px 18px;overflow:hidden;background:rgba(255,255,255,.03)">'
-            f'<div id="{level_id}" style="position:absolute;left:0;right:0;bottom:0;height:100%;transform-origin:50% 100%;transform:scaleY({1 if full else .6});'
-            f'background:linear-gradient(180deg,#f0c464,#a8781e)"></div>'
-            f'<div style="position:absolute;left:0;right:0;top:46%;text-align:center;font:800 40px Inter;color:rgba(20,14,4,.75)">CASH</div></div>'
-            f'<div style="position:absolute;left:{X}px;top:{Y + Ht + 14}px;width:{Wt}px;text-align:center;font:700 28px Inter;color:{CREAM}">ClickWave.com (fictional)</div>')
-    return svg + body
+# ── the cash reservoir (s05c, s06b): one time-driven state for level, tag, charts and counters ───────────────────
+TK = dict(x0=710, x1=1030, cx=870, rx=160, ry=30, yT=290, yB=700)       # glass cylinder; level l in 0..1 of $50M
+TK_FULL_M = 50
+
+
+def _interp_js():
+    """K = [[t, v, mode], …]; mode 's' smoothstep, else linear (from the previous key)"""
+    return ("const I = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) { if (t <= K[i][0]) {"
+            " let w = (t - K[i - 1][0]) / Math.max(1e-6, K[i][0] - K[i - 1][0]); if (K[i][2] === 's') w = w * w * (3 - 2 * w);"
+            " return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * w; } } return K[K.length - 1][1]; };")
+
+
+def _interp(K, t):
+    if t <= K[0][0]:
+        return K[0][1]
+    for i in range(1, len(K)):
+        if t <= K[i][0]:
+            w = (t - K[i - 1][0]) / max(1e-6, K[i][0] - K[i - 1][0])
+            if K[i][2] == "s":
+                w = w * w * (3 - 2 * w)
+            return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * w
+    return K[-1][1]
+
+
+def reservoir(sid, flows_svg, title_k, title):
+    """a lit glass cylinder on a floor, its pipes joined to it with flanges, chevrons showing each pipe's direction"""
+    x0, x1, cx, rx, ry, yT, yB = (TK[k] for k in ("x0", "x1", "cx", "rx", "ry", "yT", "yB"))
+    body = f"M{x0},{yT} L{x0},{yB} A{rx},{ry} 0 0 0 {x1},{yB} L{x1},{yT} A{rx},{ry} 0 0 0 {x0},{yT} Z"
+    defs = (f'<defs><linearGradient id="{sid}-glass" x1="0" x2="1"><stop offset="0" stop-color="#0c1220" stop-opacity=".9"/><stop offset=".45" stop-color="#1a2640" stop-opacity=".55"/>'
+            f'<stop offset="1" stop-color="#070b14" stop-opacity=".95"/></linearGradient>'
+            f'<linearGradient id="{sid}-liq" x1="0" x2="1"><stop offset="0" stop-color="#7a5410"/><stop offset=".38" stop-color="#e9b84e"/><stop offset=".55" stop-color="#f6d27a"/>'
+            f'<stop offset="1" stop-color="#6a460c"/></linearGradient>'
+            f'<radialGradient id="{sid}-surfg" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fff0c0"/><stop offset=".6" stop-color="#f0c460"/><stop offset="1" stop-color="#b88420"/></radialGradient>'
+            f'<linearGradient id="{sid}-hl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<linearGradient id="{sid}-ph" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2c3850"/><stop offset=".35" stop-color="#8090ac"/><stop offset=".55" stop-color="#55627c"/><stop offset="1" stop-color="#1c2436"/></linearGradient>'
+            f'<linearGradient id="{sid}-pvg" x1="0" x2="1"><stop offset="0" stop-color="#2c3850"/><stop offset=".35" stop-color="#8090ac"/><stop offset=".55" stop-color="#55627c"/><stop offset="1" stop-color="#1c2436"/></linearGradient>'
+            f'<radialGradient id="{sid}-glow"><stop offset="0" stop-color="#e8b64c" stop-opacity=".45"/><stop offset="1" stop-color="#e8b64c" stop-opacity="0"/></radialGradient>'
+            f'<filter id="{sid}-blur"><feGaussianBlur stdDeviation="14"/></filter>'
+            f'<clipPath id="{sid}-clip"><path d="{body}"/></clipPath></defs>')
+    hpipe = lambda xa, xb, y, h, d: (f'<rect x="{xa}" y="{y - h / 2}" width="{xb - xa}" height="{h}" fill="url(#{sid}-ph)"/>'
+                                     + "".join(f'<path d="M{x - 6},{y - 7} L{x + 3 * d},{y} L{x - 6},{y + 7}" fill="none" stroke="{CORAL if d > 0 else GREEN}" stroke-width="3" opacity=".75" transform="{"" if d > 0 else f"rotate(180 {x} {y})"}"/>'
+                                               for x in range(int(xa) + 40, int(xb) - 20, 52)))
+    flange = lambda x, y, w, h: f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="3" fill="#8a98b4" stroke="#2a3246" stroke-width="2"/>'
+    outs = [("advertising", 470), ("employees", 570), ("infrastructure", 670)]
+    pipes = (hpipe(430, x0, 440, 22, -1) + flange(x0, 440, 14, 36)                                             # revenue in (left)
+             + "".join(hpipe(x1, 1180, y, 30, 1) + flange(x1, y, 14, 46) + flange(1180, y, 12, 44) for _, y in outs)
+             + f'<rect x="912" y="128" width="36" height="{yT - 128 + 4}" fill="url(#{sid}-pvg)"/>'
+             + "".join(f'<path d="M{930 - 8},{y - 6} L930,{y + 4} L{930 + 8},{y - 6}" fill="none" stroke="{GOLD}" stroke-width="3" opacity=".8"/>' for y in (240, 268))
+             + flange(930, yT - 4, 54, 12) + flange(930, 128, 50, 12))
+    labels = (f'<text x="430" y="418" font-family="Inter" font-weight="700" font-size="28" fill="{GREEN}">revenue</text>'
+              + "".join(f'<text x="1198" y="{y + 10}" font-family="Inter" font-weight="700" font-size="29" fill="{CREAM}">{n}</text>' for n, y in outs)
+              + f'<text x="972" y="166" font-family="Inter" font-weight="700" font-size="29" fill="{GOLD}">investors\' money</text>'
+              + f'<text id="{sid}-vs" x="972" y="200" font-family="Inter" font-weight="700" font-size="22" fill="{MUTED}" letter-spacing="2">VALVE CLOSED</text>'
+              + "".join(f'<line x1="{x0 - 16}" x2="{x0 - 2}" y1="{yB - f * (yB - yT)}" y2="{yB - f * (yB - yT)}" stroke="#6a7690" stroke-width="3"/>'
+                        f'<text x="{x0 - 22}" y="{yB - f * (yB - yT) + 7}" text-anchor="end" font-family="Inter" font-weight="600" font-size="20" fill="{MUTED}">${int(f * TK_FULL_M)}M</text>'
+                        for f in (0, .5, 1)))
+    valve = (f'<g id="{sid}-vw" transform="translate(930,200)"><circle r="30" fill="none" stroke="#c8d2e6" stroke-width="6"/>'
+             + "".join(f'<line x1="0" y1="0" x2="{27 * math.cos(k * math.pi / 2):.1f}" y2="{27 * math.sin(k * math.pi / 2):.1f}" stroke="#c8d2e6" stroke-width="5"/>' for k in range(4))
+             + '<circle r="8" fill="#c8d2e6"/></g>')
+    tank_svg = (f'<ellipse cx="{cx}" cy="{yB + 18}" rx="250" ry="40" fill="#000" opacity=".6" filter="url(#{sid}-blur)"/>'
+                f'<ellipse id="{sid}-glo" cx="{cx}" cy="{yB - 120}" rx="300" ry="260" fill="url(#{sid}-glow)" opacity=".6"/>'
+                f'<path d="{body}" fill="url(#{sid}-glass)"/>'
+                f'<g clip-path="url(#{sid}-clip)"><rect id="{sid}-liqr" x="{x0}" y="{yB}" width="{x1 - x0}" height="{ry + 4}" fill="url(#{sid}-liq)"/>'
+                + "".join(f'<line x1="{x0}" x2="{x1}" y1="{yB - f * (yB - yT)}" y2="{yB - f * (yB - yT)}" stroke="#000" stroke-opacity=".18" stroke-width="2"/>' for f in (.25, .5, .75))
+                + f'</g><ellipse id="{sid}-surf" cx="{cx}" cy="{yB}" rx="{rx - 2}" ry="{ry - 2}" fill="url(#{sid}-surfg)" opacity="0"/>'
+                f'<rect x="{x0 + 34}" y="{yT + 10}" width="34" height="{yB - yT}" fill="url(#{sid}-hl)"/>'
+                f'<rect x="{x1 - 70}" y="{yT + 30}" width="14" height="{yB - yT - 40}" fill="url(#{sid}-hl)" opacity=".6"/>'
+                f'<path d="M{x0},{yT} L{x0},{yB} A{rx},{ry} 0 0 0 {x1},{yB} L{x1},{yT}" fill="none" stroke="#9aa8c4" stroke-width="4"/>'
+                f'<ellipse cx="{cx}" cy="{yT}" rx="{rx}" ry="{ry}" fill="#1a2234" fill-opacity=".85" stroke="#aab6ce" stroke-width="5"/>'
+                f'<ellipse cx="{cx}" cy="{yB}" rx="{rx}" ry="{ry}" fill="none" stroke="#9aa8c4" stroke-width="2" stroke-dasharray="6 8" opacity=".5"/>')
+    svg = f'<svg class="full" viewBox="0 0 1920 1080">{defs}{tank_svg}{pipes}{flows_svg}{valve}{labels}</svg>'
+    tag = (f'<div id="{sid}-tag" style="position:absolute;left:{cx}px;top:{yB - 70}px;transform:translateX(-50%);padding:6px 16px;background:rgba(8,12,20,.86);'
+           f'border:2px solid {GOLD};border-radius:8px;font:800 30px Inter;color:{CREAM};white-space:nowrap;letter-spacing:.04em">CASH · <span id="{sid}-tagv">$0M</span></div>'
+           f'<div style="position:absolute;left:{x0}px;top:{yB + 46}px;width:{x1 - x0}px;text-align:center;font:700 27px Inter;color:{CREAM}">ClickWave.com <span style="color:{MUTED};font-weight:600">(fictional)</span></div>')
+    spark = lambda k, top, lab, col: (f'<div style="position:absolute;left:1440px;top:{top}px;width:380px;height:190px;background:linear-gradient(180deg,#121c2e,#0b111d);'
+                                      f'border:2px solid #2a3a56;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)">'
+                                      f'<div style="position:absolute;left:20px;top:14px;font:700 20px Inter;color:{MUTED};letter-spacing:.12em">{lab}</div>'
+                                      f'<div style="position:absolute;left:20px;top:40px;display:flex;align-items:baseline;gap:14px"><span id="{sid}-{k}v" style="font:800 50px Fraunces;color:{col}"></span>'
+                                      f'<span id="{sid}-{k}c" style="font:800 26px Inter;color:{col}"></span></div>'
+                                      f'<svg style="position:absolute;left:20px;top:110px" width="340" height="66" viewBox="0 0 340 66"><line x1="0" x2="340" y1="64" y2="64" stroke="#2a3650" stroke-width="2"/>'
+                                      f'<path id="{sid}-{k}l" d="M0,0" fill="none" stroke="{col}" stroke-width="4" stroke-linejoin="round"/><circle id="{sid}-{k}d" r="6" fill="{CREAM}"/></svg></div>')
+    panel = spark("p", 250, "CLKW SHARE PRICE", GREEN) + spark("c", 466, "CASH IN THE BANK", GOLD)
+    html = (bg("radial-gradient(ellipse 52% 62% at 47% 50%,#1e2c48,#0b111e 62%,#05070d)") + head(title_k, title, 110, 96, 740, 48) + svg + tag + panel)
+    return html
+
+
+def reservoir_drive(sid, a, b, LV, PR, extra_js=""):
+    """drive the level, tag, both charts and their counters from one tween over [a, b]; LV level keys (0..1 of $50M),
+    PR price keys ($); extra_js runs each update with t and l"""
+    x0, x1, cx, rx, ry, yT, yB = (TK[k] for k in ("x0", "x1", "cx", "rx", "ry", "yT", "yB"))
+    pmax = max(v for _, v, _ in PR) * 1.1
+    l0, p0 = LV[0][1], PR[0][1]
+    return (f"(() => {{ {_interp_js()} const LV = {js(LV)}, PR = {js(PR)}, g = id => document.getElementById('{sid}-' + id), o = {{ t: {a} }};"
+            f" const liq = g('liqr'), surf = g('surf'), tag = g('tag'), tv = g('tagv'), glo = g('glo');"
+            f" const pl = g('pl'), cl = g('cl'), pd = g('pd'), cd = g('cd'), pv = g('pv'), pc = g('pc'), cv = g('cv'), cc = g('cc');"
+            f" const sx = t => (t - {a}) / {b - a} * 340, syp = v => 62 - v / {pmax} * 56, syc = l => 62 - l * 56;"
+            f" const f = () => {{ const t = o.t, l = Math.max(0, I(LV, t)), p = I(PR, t), y = {yB} - l * {yB - yT};"
+            f" liq.setAttribute('y', y); liq.setAttribute('height', {yB + ry + 4} - y); surf.setAttribute('cy', y); surf.setAttribute('opacity', l > .004 ? 1 : 0); liq.setAttribute('opacity', l > .004 ? 1 : 0);"
+            f" glo.setAttribute('opacity', (.15 + .55 * l).toFixed(3));"
+            f" tag.style.top = Math.max({yT + 40}, Math.min({yB - 70}, y - 64)) + 'px';"
+            f" const m = l * {TK_FULL_M}; tv.textContent = m < .05 ? '$0' : '$' + m.toFixed(1) + 'M'; tag.style.borderColor = m < .05 ? '{CORAL}' : (l < .25 ? '#e8884c' : '{GOLD}');"
+            f" tag.style.color = m < .05 ? '{CORAL}' : '{CREAM}';"
+            f" let dp = '', dc = ''; for (let s = {a}; s < t; s += .1) {{ dp += (dp ? 'L' : 'M') + sx(s).toFixed(1) + ',' + syp(I(PR, s)).toFixed(1); dc += (dc ? 'L' : 'M') + sx(s).toFixed(1) + ',' + syc(Math.max(0, I(LV, s))).toFixed(1); }}"
+            f" dp += (dp ? 'L' : 'M') + sx(t).toFixed(1) + ',' + syp(p).toFixed(1); dc += (dc ? 'L' : 'M') + sx(t).toFixed(1) + ',' + syc(l).toFixed(1);"
+            f" pl.setAttribute('d', dp); cl.setAttribute('d', dc); pd.setAttribute('cx', sx(t)); pd.setAttribute('cy', syp(p)); cd.setAttribute('cx', sx(t)); cd.setAttribute('cy', syc(l));"
+            f" pv.textContent = '$' + Math.round(p); cv.textContent = m < .05 ? '$0' : '$' + m.toFixed(1) + 'M';"
+            f" const rp = (p / {p0} - 1) * 100, rc = (l / {l0} - 1) * 100;"
+            f" pc.textContent = Math.abs(rp) < .5 ? '' : (rp > 0 ? '▲ +' : '▼ −') + Math.abs(Math.round(rp)) + '%'; pc.style.color = rp >= 0 ? '{GREEN}' : '{CORAL}'; pv.style.color = rp >= -.5 ? '{GREEN}' : '{CORAL}';"
+            f" cc.textContent = Math.abs(rc) < .5 ? '' : (rc > 0 ? '▲ +' : '▼ −') + Math.abs(Math.round(rc)) + '%'; cc.style.color = rc >= 0 ? '{GREEN}' : '{CORAL}';"
+            f" cl.setAttribute('stroke', l < .25 ? '{CORAL}' : '{GOLD}'); cv.style.color = l < .25 ? '{CORAL}' : '{GOLD}'; {extra_js} }};"
+            f" f(); tl.set(o, {{ t: {a}, onUpdate: f }}, {a:.3f});"
+            f" tl.fromTo(o, {{ t: {a} }}, {{ t: {b}, duration: {b - a:.3f}, ease: 'none', immediateRender: false, onUpdate: f }}, {a:.3f}); }})();")
+
+
+def valve_js(sid, t_switch, opens):
+    a_, b_ = ("VALVE CLOSED", "VALVE OPEN") if opens else ("VALVE OPEN", "VALVE CLOSED")
+    ca, cb = (MUTED, GOLD) if opens else (GOLD, CORAL)
+    return (f"{{ const vs = document.getElementById('{sid}-vs'), on = t >= {t_switch:.3f}; vs.textContent = on ? '{b_}' : '{a_}';"
+            f" vs.setAttribute('fill', on ? '{cb}' : '{ca}'); }}")
+
+
+BUNDLE = '<rect x="-16" y="-10" width="32" height="20" rx="3" fill="#e8b64c" stroke="#6a4c10" stroke-width="2"/><rect x="-4" y="-10" width="8" height="20" fill="#f8e8b8"/>'
+COIN_OUT = '<circle r="10" fill="#e8b64c" stroke="#6a4c10" stroke-width="2.5"/><circle r="4" fill="none" stroke="#6a4c10" stroke-width="1.5"/>'
+COIN_REV = f'<circle r="8" fill="{GREEN}" stroke="#d8f6e4" stroke-width="2"/>'
+OUT_Y = (470, 570, 670)
+
+
+def tank_flows(sid, plan):
+    """plan: list of (name, kind, at, every, until, dur) → svg, js. kind: inv / rev / out0..2. Tokens emitted from `at`
+    every `every` s until `until` (the last emission)."""
+    svg, jsx = "", []
+    for name, kind, at, every, until, dur in plan:
+        if kind == "inv":
+            d = f"M930,118 L930,{TK['yT'] + 40}"
+            tok = BUNDLE
+        elif kind == "rev":
+            d = f"M420,440 L{TK['x0'] + 30},440"
+            tok = COIN_REV
+        else:
+            y = OUT_Y[int(kind[-1])]
+            d = f"M{TK['x1'] - 20},{y} L1186,{y}"
+            tok = COIN_OUT
+        n = max(1, int((until - at) / every) + 1)
+        s, j = X.flow(sid, f"{sid}-{name}", d, n, tok, at, at, every, dur, "none")
+        svg += s
+        jsx.append(j)
+    return svg, "\n".join(jsx)
 
 
 def s05c(sid, a, b):
-    """beneath a rising share price: a company spending faster than it earns, kept alive by investors"""
-    tk = (f'<div id="{sid}-sp" style="position:absolute;left:1420px;top:110px;width:400px;padding:14px 20px;background:#0c1420;border:2px solid #2a3a56;border-radius:10px">'
-          f'<div style="font:700 22px Inter;color:{MUTED};letter-spacing:.1em">CLKW SHARE PRICE</div>'
-          f'<div style="display:flex;align-items:flex-end;gap:16px"><div id="{sid}-spv" style="font:800 56px Fraunces;color:{GREEN}">$41</div>'
-          f'<svg width="200" height="60" viewBox="0 0 200 60">' + X.path(f"{sid}-spk", "M0,54 L20,50 L38,52 L58,44 L76,46 L96,36 L116,38 L136,26 L156,24 L176,12 L198,4", GREEN, 4) + '</svg></div></div>')
-    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + tank(sid, f"{sid}-lv", full=False) + tk
-            + f'<div id="{sid}-ttl" style="position:absolute;left:110px;top:110px" class="kick">BENEATH THE RISING PRICES</div>'
-            + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration · a fictional company", 56, 30))
-    t_ris, t_str = W("rising", 218), W("struggling", 221)
-    t_ad, t_em, t_inf, t_rev, t_inv = W("advertising", 223.5), W("employees", 225), W("infrastructure", 226), W("revenue", 228), W("investors", 232.5)
-    js_ = [count(f"{sid}-spv", 41, 118, t_ris - .2, b - t_ris, "'$' + Math.round(v)", "none"),
-           X.draw(f"#{sid}-spk", t_ris - .2, a, b - t_ris, "none"),
-           rev(f"#{sid}-ttl", {"opacity": 0}, {"opacity": 1}, t_ris - .1, a, .4),
-           rev(f"#{sid}-lv", {"scaleY": .6}, {"scaleY": .45}, t_str - .3, a, .6, "power1.inOut")]
-    for i, t in enumerate((t_ad, t_em, t_inf)):
-        js_ += [rev(f"#{sid}-o{i}", {"opacity": 0}, {"opacity": 1}, t - .2, a, .2),
-                loop(f"#{sid}-o{i}", {"strokeDashoffset": 0}, {"strokeDashoffset": -34}, t - .2, b, .3)]
-    js_ += [f"tl.to('#{sid}-lv', {{ scaleY: .12, duration: {t_inv - t_ad - .5:.3f}, ease: 'none' }}, {t_ad:.3f});",
-            rev(f"#{sid}-rv", {"opacity": 0}, {"opacity": 1}, t_rev - .2, a, .2),
-            loop(f"#{sid}-rv", {"strokeDashoffset": 0}, {"strokeDashoffset": 30}, t_rev - .2, b, .5),
-            rev(f"#{sid}-vl", {"x": 0}, {"x": -80}, t_inv - .5, a, .3),
-            rev(f"#{sid}-iv", {"opacity": 0}, {"opacity": 1}, t_inv - .3, a, .2),
-            loop(f"#{sid}-iv", {"strokeDashoffset": 0}, {"strokeDashoffset": 36}, t_inv - .3, b, .25),
-            f"tl.to('#{sid}-lv', {{ scaleY: .85, duration: 1.8, ease: 'power2.out' }}, {t_inv:.3f});"]
+    """beneath a rising share price: the company's cash drains through three open pipes while the price climbs;
+    investors' money refills it. Level, tag, both contrast charts and counters run off one clock (EXPLAINER)"""
+    t_ris, t_str, t_spe = W("rising", 218.27), W("struggling.", 221.25), W("spending", 222.56)
+    t_ad, t_em, t_inf, t_rev, t_inv = W("advertising,", 223.84), W("employees", 225.18), W("infrastructure", 226.08), W("revenue", 228.26), W("investors", 232.65)
+    fl_svg, fl_js = tank_flows(sid, [("o0", "out0", t_spe, .34, b, 1.1), ("o1", "out1", t_em - .1, .34, b, 1.1), ("o2", "out2", t_inf - .1, .34, b, 1.1),
+                                     ("rv", "rev", t_rev - .1, 1.1, b, 1.8), ("iv", "inv", t_inv - .25, .2, b, .8)])
+    LV = [[a, .62, "l"], [t_spe + .8, .62, "s"], [t_em, .53, "l"], [t_inf, .48, "l"], [t_rev + .9, .27, "l"], [t_inv + .55, .14, "l"],
+          [t_inv + 2.7, .86, "s"], [b + 1, .86, "l"]]
+    PR = [[a, 41, "l"], [t_ris, 41, "l"]]
+    import random
+    rnd, n = random.Random(11), 12
+    for k in range(1, n + 1):
+        PR.append([round(t_ris + k * (b + .5 - t_ris) / n, 3), round(41 + (118 - 41) * (k / n) ** 1.15 + (rnd.uniform(-3, 3) if k < n else 0), 1), "s"])
+    html = reservoir(sid, fl_svg, "BENEATH THE RISING PRICES", "Price up, cash down") + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · a fictional company", 56, 30)
+    vs = valve_js(sid, t_inv - .3, True)
+    js_ = [reservoir_drive(sid, a, b, LV, PR, vs), fl_js,
+           # "investors continuing to provide capital": the valve turns open and the bundles drop in
+           rev(f"#{sid}-vw", {"rotation": 0, "svgOrigin": "930 200"}, {"rotation": 180, "svgOrigin": "930 200"}, t_inv - .7, a, .6, "power2.inOut"),
+           # "struggling": the cash card is singled out
+           rev(f"#{sid}-cv", {"scale": 1}, {"scale": 1.08}, t_str, a, .35, "power2.out"), mv(f"#{sid}-cv", {"scale": 1}, t_str + .5, .4)]
+    return html, "\n".join(js_)
+
+
+def s06b(sid, a, b):
+    """the valve closes on 'declining investor confidence': the last bundles fall, the price slides, the cash drains
+    through the pipes, the months-left counter runs out with it; OUT OF CASH (EXPLAINER)"""
+    t_ext, t_dec, t_exi, t_fre, t_ope = W("external", 249.54), W("declining", 251.5), W("existential", 254.24), W("fresh", 256.36), W("operations.", 259.56)
+    t_close = t_dec + .1
+    fl_svg, fl_js = tank_flows(sid, [("o0", "out0", a - 1.2, .34, t_ope - 1.1, 1.1), ("o1", "out1", a - 1.3, .34, t_ope - 1.0, 1.1),
+                                     ("o2", "out2", a - 1.25, .34, t_ope - .95, 1.1), ("rv", "rev", a - 1.6, 1.1, b, 1.8),
+                                     ("iv", "inv", a - .9, .2, t_close + .25, .8)])
+    full = .86
+    LV = [[a, full, "l"], [t_close + 1.05, full, "l"], [t_close + 1.6, full - .04, "s"], [t_ope - .05, 0, "l"], [b + 1, 0, "l"]]
+    PR = [[a, 118, "l"], [t_dec - .1, 117, "l"], [t_dec + 1.2, 104, "s"], [t_exi + .6, 61, "l"], [t_fre + .5, 33, "l"], [b, 14, "s"]]
+    rw = (f'<div style="position:absolute;left:110px;top:520px;width:300px"><div style="font:700 22px Inter;color:{MUTED};letter-spacing:.1em">MONTHS OF CASH LEFT</div>'
+          f'<div id="{sid}-mo" style="font:800 120px Fraunces;color:{GOLD};line-height:1.1">18</div></div>')
+    stop = (f'<div id="{sid}-st" style="position:absolute;left:{TK["cx"] - 210}px;top:470px;width:420px;text-align:center;padding:12px 0;white-space:nowrap;background:{CORAL};color:#140808;'
+            f'font:900 46px Inter;letter-spacing:.08em;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0">OUT OF CASH</div>')
+    html = (reservoir(sid, fl_svg, "WHEN THE INVESTOR MONEY STOPS", "The valve closes") + rw + stop + grain(sid, .1)
+            + EF.badge("EXPLAINER", "Illustration · a fictional company", 56, 30))
+    months = (f"const mo = document.getElementById('{sid}-mo'), mm = Math.ceil(l / {full} * 18 - 1e-6); mo.textContent = Math.max(0, mm);"
+              f" mo.style.color = mm <= 12 ? '{CORAL}' : '{GOLD}';")
+    vs = valve_js(sid, t_close + .5, False)
+    js_ = [reservoir_drive(sid, a, b, LV, PR, months + ' ' + vs), fl_js,
+           # "external financing": the investor pipe is singled out; "declining investor confidence": the valve turns shut
+           rev(f"#{sid}-vw", {"rotation": 180, "svgOrigin": "930 200"}, {"rotation": 0, "svgOrigin": "930 200"}, t_close, a, .6, "power2.inOut"),
+           rev(f"#{sid}-vw", {"scale": 1, "svgOrigin": "930 200"}, {"scale": 1.18, "svgOrigin": "930 200"}, t_ext - .1, a, .35),
+           mv(f"#{sid}-vw", {"scale": 1}, t_ext + .5, .4),
+           rev(f"#{sid}-st", {"opacity": 0, "scale": 1.25}, {"opacity": 1, "scale": 1}, t_ope - .05, a, .35, "back.out(2)")]
     return html, "\n".join(js_)
 
 
@@ -1013,31 +1162,6 @@ def s06a(sid, a, b):
            # "stock prices started falling": the fall is traced from the peak, its value riding the tip
            mv(f"#{sid}-iv", {"opacity": 1}, t_sto - .2, .2),
            X.trace(f"{sid}-dn", DN, t_sto - .2, b - .3 - (t_sto - .2), "power1.in", on)]
-    return html, "\n".join(js_)
-
-
-def s06b(sid, a, b):
-    """the investor pipe closes; the cash runs out; the company stops (illustrative)"""
-    rw = (f'<div style="position:absolute;left:110px;top:430px;width:400px"><div style="font:700 24px Inter;color:{MUTED};letter-spacing:.1em">MONTHS OF CASH LEFT</div>'
-          f'<div id="{sid}-rw" style="font:800 120px Fraunces;color:{GOLD}">18</div></div>')
-    stop = (f'<div id="{sid}-st" style="position:absolute;left:760px;top:520px;width:400px;text-align:center;font:800 54px Inter;color:{CORAL};opacity:0;letter-spacing:.1em">OUT OF CASH</div>')
-    html = (bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + tank(sid, f"{sid}-lv", full=True) + rw + stop
-            + f'<div style="position:absolute;left:110px;top:110px" class="kick">WHEN THE INVESTOR MONEY STOPS</div>'
-            + grain(sid, .12) + EF.badge("EXPLAINER", "Illustration · a fictional company", 56, 30))
-    t_ext, t_dec, t_exi, t_fre, t_ope = W("external", 249.4), W("declining", 251.4), W("existential", 254), W("fresh", 256.2), W("operations", 259.4)
-    js_ = [f"tl.set('#{sid} .flow', {{ opacity: 1 }}, {a:.3f}); tl.set('#{sid}-lv', {{ scaleY: .85 }}, {a:.3f});",
-           loop(f"#{sid}-iv", {"strokeDashoffset": 0}, {"strokeDashoffset": 36}, a, t_dec + .5, .25),
-           *[loop(f"#{sid}-o{i}", {"strokeDashoffset": 0}, {"strokeDashoffset": -34}, a, t_ope, .3) for i in range(3)],
-           loop(f"#{sid}-rv", {"strokeDashoffset": 0}, {"strokeDashoffset": 30}, a, b, .5),
-           rev(f"#{sid}-iv", {"opacity": 1}, {"opacity": 1}, t_ext - .2, a, .01),
-           rev(f"#{sid}-vl", {"x": -80}, {"x": 0}, t_dec, a, .5, "power2.inOut"),
-           rev(f"#{sid}-iv", {"opacity": 1}, {"opacity": 0}, t_dec + .4, a, .3),
-           f"tl.to('#{sid}-lv', {{ scaleY: 0, duration: {t_ope - t_dec - .2:.3f}, ease: 'power1.in' }}, {t_dec + .2:.3f});",
-           count(f"{sid}-rw", 18, 0, t_dec + .2, t_ope - t_dec - .2, "Math.ceil(v)", "power1.in"),
-           rev(f"#{sid}-rw", {"color": GOLD}, {"color": CORAL}, t_exi - .2, a, .3),
-           *[rev(f"#{sid}-o{i}", {"opacity": 1}, {"opacity": 0}, t_ope - .4 + i * .15, a, .25) for i in range(3)],
-           rev(f"#{sid}-st", {"opacity": 0, "scale": .8}, {"opacity": 1, "scale": 1}, t_ope, a, .3, "back.out(2)")]
-    _ = t_fre
     return html, "\n".join(js_)
 
 
