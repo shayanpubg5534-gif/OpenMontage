@@ -257,7 +257,7 @@ def fcf_drive(sid, a, b, K, extra=""):
             f" const fb = g('fcf').children[0], fs = g('fcf').children[1], ft = g('fcf').children[2], neg = f_ < -.05;"
             f" fb.setAttribute('fill', neg ? 'url(#{sid}-gN)' : 'url(#{sid}-gF)'); fs.setAttribute('fill', neg ? '#6a2a26' : '{shade(GOLD, .55)}'); ft.setAttribute('fill', neg ? '#e07a70' : '{shade(GOLD, 1.3)}');"
             f" const V = (k, v, top) => {{ const e = h('v' + k); e.textContent = (v < -.05 ? '−$' : '$') + Math.abs(v).toFixed(Math.abs(v - Math.round(v)) < .05 ? 0 : 1) + 'B'; e.style.top = (top - 58) + 'px'; }};"
-            f" V('ocf', o_, {FY0} - o_ * {FS}); V('cap', c0 - c1, {FY0} - c0 * {FS}); V('fcf', f_, f_ >= 0 ? {FY0} - f_ * {FS} : {FY0} + 12 + 50);"
+            f" V('ocf', o_, {FY0} - o_ * {FS}); V('cap', c0 - c1, {FY0} - c0 * {FS}); V('fcf', f_, f_ >= 0 ? {FY0} - f_ * {FS} : {FY0} - 4);"
             f" h('vfcf').style.color = neg ? '{CORAL}' : '{GOLD}'; {extra}")
     pre = (INTERP + BARJS + f" const g = id => document.getElementById('{sid}-' + id), h = id => document.getElementById('{sid}-' + id);"
            f" const OCF = {js(K['ocf'])}, C0 = {js(K['c0'])}, C1 = {js(K['c1'])}, FC = {js(K['fcf'])};")
@@ -336,8 +336,8 @@ def s14d(sid, a, b):
              + f'<g id="{sid}-pr2" opacity="0" transform="translate(1525,{ys[2] + 61})">{CERT}</g>'
              + f'<g id="{sid}-pr3" opacity="0">' + ill("bank", 1525, ys[3] + 112, 96) + '</g>')
     fill = f'<rect id="{sid}-fill" x="{FX["fcf"]}" y="{fy(-4)}" width="{FW}" height="0" fill="url(#{sid}-mix)" stroke="{GOLD}" stroke-width="2"/>'
-    defs = (f'<linearGradient id="{sid}-mix" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="{GREEN}"/><stop offset=".33" stop-color="#9aa4b4"/>'
-            f'<stop offset=".66" stop-color="{GOLD}"/><stop offset="1" stop-color="{CORAL}"/></linearGradient>')
+    defs = (f'<linearGradient id="{sid}-mix" x1="0" x2="0" y1="1" y2="0">' + "".join(f'<stop offset="{o0}" stop-color="{c}"/><stop offset="{o1}" stop-color="{c}"/>'
+            for o0, o1, c in ((0, .25, GREEN), (.25, .5, "#9aa4b4"), (.5, .75, GOLD), (.75, 1, CORAL))) + '</linearGradient>')
     fl_svg, fl_js = "", []
     for k, y in enumerate(ys):
         d = f"M1450,{y + 61} C1380,{y + 61} 1400,{fy(-2)} {FX['fcf'] + FW + 10},{fy(-2)}"
@@ -385,7 +385,7 @@ def s14e(sid, a, b):
     co = wrap(f"{sid}-co", ill("cloud", 1440, 560, 230))
     html = (bg(LIT) + head("NO LONGER HYPOTHETICAL", "Below zero", 110, 96, 900, 46) + src + yr
             + svg(floor_shadow(1440, 560, 300) + co + gauge)
-            + label(f"{sid}-gl", 1440, 790, "free cash flow · most large US cloud companies · 2026", 24, CREAM, 700, "opacity:0", "center")
+            + label(f"{sid}-gl", 1440, 826, "free cash flow · most large US cloud companies · 2026", 24, CREAM, 700, "opacity:0", "center")
             + grain(sid, .1) + EF.badge("SOURCE", f"{ECB} · the gauge is schematic (direction only)", 56, 30))
     js_ = [rev(f"#{sid}-yr", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_by, a, .5),
            stamp_in(f"#{sid}-rl", t_hyp - .1, a, -4),
@@ -408,7 +408,7 @@ def s14f(sid, a, b):
     for side, x0 in ((0, 300), (1, 1140)):
         for i in range(100):
             r, c = divmod(i, 10)
-            tiles += (f'<rect class="{sid}-w{side}" x="{x0 + c * P}" y="{280 + r * P}" width="{T}" height="{T}" rx="5" fill="#1a2438" stroke="#2e3e5c" stroke-width="1.5"/>')
+            tiles += (f'<rect class="{sid}-w{side}" x="{x0 + c * P}" y="{280 + r * P}" width="{T}" height="{T}" rx="5" fill="#26365a" stroke="#4e6490" stroke-width="1.5"/>')
     lit = "".join(f'<rect id="{sid}-k{i}" x="{1140 + i * P}" y="{280 + 9 * P}" width="{T}" height="{T}" rx="5" fill="url(#{sid}-bt)" stroke="#ffd0c4" stroke-width="2" opacity="0"/>'
                   for i in range(10))
     sliver = f'<rect id="{sid}-sl" x="300" y="{280 + 9 * P}" width="{T * .8:.1f}" height="{T}" rx="4" fill="url(#{sid}-bt)" stroke="#ffd0c4" stroke-width="2" opacity="0"/>'
@@ -505,7 +505,7 @@ def s15b(sid, a, b):
              f'<text x="562" y="236" font-family="Inter" font-weight="700" font-size="20" fill="{MUTED}" letter-spacing="2">SHARE PRICE · illustrative</text>'
              f'<path id="{sid}-pl" d="M{pts[0][0]},{pts[0][1]}" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linejoin="round"/>'
              f'<circle id="{sid}-pd" cx="{pts[0][0]}" cy="{pts[0][1]}" r="8" fill="{CREAM}"/></g>')
-    certs = "".join(f'<g id="{sid}-ce{k}" transform="translate({x},{470})" opacity="0">{CERT}</g>' for k, (x, _) in enumerate(SH_X))
+    certs = "".join(f'<g id="{sid}-ce{k}" opacity="0"><g transform="translate({x},{395})">{CERT}</g></g>' for k, (x, _) in enumerate(SH_X))
     vals = "".join(tag(f"{sid}-sv{k}", x - 70, 660, "−30%", CORAL, 24, extra="opacity:0") for k, (x, _) in enumerate(SH_X))
     names = "".join(label(f"{sid}-sn{k}", x, 708, n, 22, CREAM, 700, "opacity:0", "center") for k, (x, n) in enumerate(SH_X))
     claim = (X.path(f"{sid}-cl", "M1100,540 C900,600 600,620 430,560", MUTED, 5, 'stroke-dasharray="14 12"')
@@ -540,7 +540,7 @@ def s15c(sid, a, b):
               + wrap(f"{sid}-sh2", ill("house_b", 780, by, 150, "", "house", seed=305, col="#b9c4cf", roof=0x3a4a5a)))
     shops = "".join(wrap(f"{sid}-sp{k}", ill(f"shop{k}", x, 620, 170, "", "house", shop=True, seed=320 + k, col=c, band=bd))
                     for k, (x, c, bd) in enumerate([(1240, "#d9cdb4", "#7a3a5a"), (1480, "#c9d4dc", "#2e6a5a"), (1720, "#e0d0b8", "#8a5a2a")]))
-    dims = "".join(f'<rect id="{sid}-dk{k}" x="{x - 110}" y="450" width="220" height="175" fill="#05070d" opacity="0"/>' for k, x in enumerate((1240, 1480, 1720)))
+    dims = ""
     meters = "".join(f'<div style="position:absolute;left:{x - 70}px;top:600px;width:140px"><div style="font:700 16px Inter;color:{MUTED};letter-spacing:.1em;text-align:center">SAVINGS</div>'
                      f'<div style="margin-top:6px;height:22px;border-radius:5px;background:#1a2438;overflow:hidden"><div id="{sid}-m{k}" style="height:22px;width:90%;background:linear-gradient(90deg,#8a6418,{GOLD})"></div></div></div>'
                      for k, x in enumerate((300, 560, 780)))
@@ -563,7 +563,7 @@ def s15c(sid, a, b):
            mv(f"#{sid}-sh1, #{sid}-sh2", {"y": -10}, t_hou - .2, .3), mv(f"#{sid}-sh1, #{sid}-sh2", {"y": 0}, t_hou + .15, .3),
            *[rev(f"#{sid}-m{k}", {"width": "90%"}, {"width": "38%"}, t_sav - .4 + k * .1, a, 1.0, "power2.inOut") for k in range(3)],
            *[mv(f"#{sid} .{sid}-c{k}-t", {"opacity": 0}, t_spe + .3 + k * .2, .01) for k in range(3) if k == 2],
-           *[rev(f"#{sid}-dk{k}", {"opacity": 0}, {"opacity": .45}, t_los + k * .25, a, .8) for k in range(3)],
+           *[rev(f"#{sid}-sp{k}", {"filter": "brightness(1) saturate(1)"}, {"filter": "brightness(.45) saturate(.4)"}, t_los + k * .25, a, .8) for k in range(3)],
            rev(f"#{sid} .{sid}-rp", {"attr": {"r": 40}, "opacity": .9}, {"attr": {"r": 420}, "opacity": 0, "stagger": .5}, t_wid - .3, a, 1.6, "power1.out"),
            fade_up(f"#{sid}-n2", t_wid - .2, a)]
     _ = t_inc
@@ -583,7 +583,6 @@ def s15d(sid, a, b):
     for k, (x, y, n, o, h, lab) in enumerate(others):
         oth += wrap(f"{sid}-o{k}", ill(n, x, y, h, **o))
         credit += X.path(f"{sid}-cr{k}", f"M1000,{460 + (k - 1) * 30} C1180,{460 + (k - 1) * 30} 1250,{y - h / 2} {x - 110},{y - h / 2}", BLUE, 7)
-        dims += f'<rect id="{sid}-od{k}" x="{x - 100}" y="{y - h}" width="200" height="{h}" fill="#05070d" opacity="0"/>'
         olabs += label(f"{sid}-ol{k}", x, y + 6, lab, 22, CREAM, 700, "", "center")
     loss = (f'<g id="{sid}-ls" opacity="0"><rect x="-40" y="-24" width="80" height="48" rx="6" fill="{CORAL}" stroke="#5a1a10" stroke-width="3"/>'
             f'<text y="9" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#2a0a06">LOSS</text></g>')
@@ -604,7 +603,7 @@ def s15d(sid, a, b):
            mv(f"#{sid}-bk", {"y": 10}, t_len + .1, .25, "power2.in"), mv(f"#{sid}-bk", {"y": 0}, t_len + .35, .4),
            *[X.draw_more(f"#{sid}-cr{k}", t_cut + k * .35, .6, 1, "power2.in") for k in range(3)],
            fade_up(f"#{sid}-cb", t_cut, a),
-           *[rev(f"#{sid}-od{k}", {"opacity": 0}, {"opacity": .5}, t_eve + k * .3, a, .8) for k in range(3)],
+           *[rev(f"#{sid}-o{k}", {"filter": "brightness(1) saturate(1)"}, {"filter": "brightness(.45) saturate(.4)"}, t_eve + k * .3, a, .8) for k in range(3)],
            rev(f"#{sid} .{sid}-rp", {"attr": {"r": 60}, "opacity": .9}, {"attr": {"r": 900}, "opacity": 0, "stagger": .45}, t_spr - .6, a, 1.8, "power1.out")]
     _ = t_wit
     return html, "\n".join(js_)
@@ -628,11 +627,11 @@ def s16a(sid, a, b):
     ax, px = year_axis(f"{sid}-ax", YRX0, YRX1, 720, 20, 5, lambda v: f"year {v}")
     loan = (f'<rect id="{sid}-ln" x="{YRX0}" y="600" width="{15 * px:.0f}" height="60" rx="8" fill="url(#{sid}-gl)" stroke="#5a1a10" stroke-width="2"/>'
             f'<text id="{sid}-lt" x="{YRX0 + 24}" y="640" font-family="Inter" font-weight="800" font-size="26" fill="#2a0a06" opacity="0">LONG-TERM LOAN · illustrative term</text>')
-    chip0 = wrap(f"{sid}-c0", ill("processor", YRX0 + 140, 520, 190))
-    chip1 = wrap(f"{sid}-c1", ill("processor", YRX0 + 3 * px + 140, 520, 190, extra='style="filter:hue-rotate(160deg) saturate(1.4) brightness(1.15)"'))
+    chip0 = wrap(f"{sid}-c0", ill("processor", YRX0 + 160, 520, 190))
+    chip1 = wrap(f"{sid}-c1", ill("processor", YRX0 + 7 * px + 160, 520, 190, extra='style="filter:hue-rotate(160deg) saturate(1.4) brightness(1.15)"'))
     html = (bg(LIT) + head("COMMITMENTS AND TECHNOLOGY", "The loan outlives the chip", 110, 96, 1100, 46)
             + svg(ax + loan + chip0 + chip1, grad(f"{sid}-gl", CORAL))
-            + label(f"{sid}-l0", YRX0 + 40, 300, "today's chips", 24, CREAM, 700, "opacity:0") + label(f"{sid}-l1", int(YRX0 + 3 * px + 40), 300, "newer chips", 24, TEAL, 800, "opacity:0")
+            + label(f"{sid}-l0", YRX0 + 60, 300, "today's chips", 24, CREAM, 700, "opacity:0") + label(f"{sid}-l1", int(YRX0 + 7 * px + 60), 300, "newer chips", 24, TEAL, 800, "opacity:0")
             + stamp(f"{sid}-ou", YRX0 + 60, 360, "OUTDATED", MUTED, -6, 26)
             + label(f"{sid}-st", int(YRX0 + 15 * px) + 20, 612, "still in place", 26, CORAL, 800, "opacity:0")
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · timings illustrative", 56, 30))
@@ -655,7 +654,7 @@ def s16b(sid, a, b):
                                                                          W("owner", 833.6), W("difficulties.", 835.1))
     hall = wrap(f"{sid}-h", ill("dchall_l", 420, 640, 260, "", "dchall", w=170, d=150, h=70))
     nh = wrap(f"{sid}-nh", ill("dchall_s", 1500, 780, 150, "", "dchall", w=120, d=110, h=56, extra='style="filter:hue-rotate(150deg) saturate(1.5) brightness(1.2)"'))
-    loan = f'<g id="{sid}-ld" transform="translate(620,330) rotate(8)" opacity="0">{LOANDOC}</g>'
+    loan = f'<g id="{sid}-ld" opacity="0"><g transform="translate(640,360) rotate(8) scale(1.3)">{LOANDOC}</g></g>'
     MX0, MX1, MY = 860, 1740, 330
     meter = (f'<div id="{sid}-mt" style="position:absolute;left:{MX0}px;top:{MY - 80}px;width:{MX1 - MX0}px;opacity:0">'
              f'<div style="font:700 22px Inter;color:{MUTED};letter-spacing:.1em">EARNED BACK SO FAR</div>'
@@ -665,7 +664,7 @@ def s16b(sid, a, b):
              f'<div style="position:absolute;right:0;top:124px;font:800 22px Inter;color:{GOLD}">original cost</div></div>')
     gap = (f'<div id="{sid}-gp" style="position:absolute;left:{MX0 + int(.56 * (MX1 - MX0))}px;top:{MY + 50}px;width:{int(.44 * (MX1 - MX0))}px;height:20px;'
            f'border:3px solid {CORAL};border-top:none;opacity:0"></div>'
-           + label(f"{sid}-gl", MX0 + int(.78 * (MX1 - MX0)), MY + 84, "not yet earned back · the loan is still owed", 24, CORAL, 800, "opacity:0", "center"))
+           + label(f"{sid}-gl", MX0 + int(.78 * (MX1 - MX0)), MY + 160, "not yet earned back · the loan is still owed", 24, CORAL, 800, "opacity:0", "center"))
     leds = "".join(f'<circle class="{sid}-led" cx="{330 + i * 26}" cy="{520 - i * 4}" r="4" fill="{GREEN}"/>' for i in range(6))
     html = (bg(LIT) + head("CONSIDER A DATA CENTRE", "Overtaken before it pays back", 110, 96, 1100, 46)
             + svg(floor_shadow(420, 640, 300) + floor_shadow(1500, 780, 170) + hall + leds + nh + loan) + meter + gap
@@ -772,19 +771,19 @@ def s16e(sid, a, b):
     reasonable if they really last that long"""
     t_acc, t_spr, t_six, t_thr, t_low, t_rai, t_rea, t_las = (W("accounts,", 867.1), W("spread", 870.2), W("six", 872.1), W("three", 873.7),
                                                               W("lowers", 876.2), W("raises", 878.2), W("reasonable", 880.5), W("lasts", 882.4))
-    rack = wrap(f"{sid}-rk", ill("rack", 250, 420, 230))
+    rack = wrap(f"{sid}-rk", ill("rack", 250, 840, 230))
     defs = grad(f"{sid}-g0", TEAL) + grad(f"{sid}-g1", BLUE) + grad(f"{sid}-gp", GREEN) + grad(f"{sid}-ge", CORAL)
     PY = 640
     pnl = (f'<g id="{sid}-pn" opacity="0"><text x="{DEP_X0}" y="{PY - 14}" font-family="Inter" font-weight="700" font-size="22" fill="{MUTED}" letter-spacing="2">THIS YEAR · illustrative</text>'
            f'<rect id="{sid}-ex" x="{DEP_X0}" y="{PY}" width="{DEP_W / 3:.1f}" height="56" rx="6" fill="url(#{sid}-ge)"/>'
-           f'<text x="{DEP_X0 + 16}" y="{PY + 37}" font-family="Inter" font-weight="800" font-size="22" fill="#2a0a06">yearly expense</text>'
+           f'<text x="{DEP_X0 - 24}" y="{PY + 37}" text-anchor="end" font-family="Inter" font-weight="800" font-size="24" fill="{CORAL}">yearly expense</text>'
            f'<rect id="{sid}-pf" x="{DEP_X0}" y="{PY + 70}" width="300" height="56" rx="6" fill="url(#{sid}-gp)"/>'
-           f'<text x="{DEP_X0 + 16}" y="{PY + 107}" font-family="Inter" font-weight="800" font-size="22" fill="#08200f">reported profit</text></g>')
+           f'<text x="{DEP_X0 - 24}" y="{PY + 107}" text-anchor="end" font-family="Inter" font-weight="800" font-size="24" fill="{GREEN}">reported profit</text></g>')
     cond = (f'<div id="{sid}-cd" style="position:absolute;left:1300px;top:690px;width:500px;padding:12px 18px;border-radius:10px;border:2px solid {GOLD};'
             f'background:rgba(30,24,8,.8);font:700 24px/1.3 Inter;color:{CREAM};opacity:0">✓ reasonable <span style="color:{GOLD}">if the servers really last 6 years</span></div>')
     html = (bg(LIT) + head("IN THE ACCOUNTS", "Six years instead of three", 110, 96, 1000, 46)
-            + svg(floor_shadow(250, 420, 120) + rack + dep_rows(sid) + pnl, defs) + cond
-            + label(f"{sid}-rl", 250, 440, "the servers' cost", 24, CREAM, 700, "opacity:0", "center")
+            + svg(floor_shadow(250, 840, 120) + rack + dep_rows(sid) + pnl, defs) + cond
+            + label(f"{sid}-rl", 250, 856, "the servers' cost", 24, CREAM, 700, "opacity:0", "center")
             + grain(sid, .1) + EF.badge("SOURCE", f"{ECB}: most large cloud companies · amounts illustrative", 56, 30))
     js_ = [rev(f"#{sid}-rk", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_acc - .2, a, .5), fade_up(f"#{sid}-rl", t_acc, a),
            rev(f"#{sid}-r0", {"opacity": 0}, {"opacity": 1}, t_spr - .2, a, .3),
@@ -805,28 +804,29 @@ def s16f(sid, a, b):
     write-down, and the coral loan bar runs on past them all"""
     t_obs, t_fas, t_tod, t_ove, t_wri, t_deb, t_out, t_rep = (W("obsolete", 885.5), W("faster", 886.1), W("today's", 888.1), W("overstated", 889.4),
                                                               W("write", 890.7), W("debt", 893.0), W("outlasts", 895.0), W("repaid.", 897.8))
+    FX0 = 330
     defs = grad(f"{sid}-g0", TEAL) + grad(f"{sid}-gl", CORAL) + hatch(f"{sid}-ho", CORAL, .6)
     w = DEP_W / 6
-    slices = "".join(f'<rect id="{sid}-s{k}" x="{DEP_X0 + k * w + 3:.1f}" y="300" width="{w - 6:.1f}" height="76" rx="8" fill="url(#{sid}-g0)" stroke="#0a0e16" stroke-width="1.5"/>'
-                     f'<text id="{sid}-st{k}" x="{DEP_X0 + k * w + w / 2:.1f}" y="348" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#08121e">year {k + 1}</text>'
+    slices = "".join(f'<rect id="{sid}-s{k}" x="{FX0 + k * w + 3:.1f}" y="300" width="{w - 6:.1f}" height="76" rx="8" fill="url(#{sid}-g0)" stroke="#0a0e16" stroke-width="1.5"/>'
+                     f'<text id="{sid}-st{k}" x="{FX0 + k * w + w / 2:.1f}" y="348" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#08121e">year {k + 1}</text>'
                      for k in range(6))
-    value = [[round(DEP_X0 + u * DEP_W, 1), round(250 - 0 * u, 1), 0] for u in (0,)]
-    vpts = [[round(DEP_X0 + (i / 30) * DEP_W, 1), round(250 + 180 * min(1, (i / 30) * 6 / 2.5) ** .8, 1), 0] for i in range(31)]
-    over = (f'<rect id="{sid}-ov" x="{DEP_X0 + 3}" y="270" width="{w - 6:.1f}" height="30" rx="4" fill="url(#{sid}-ho)" stroke="{CORAL}" stroke-width="2" opacity="0"/>'
-            f'<rect id="{sid}-ov2" x="{DEP_X0 + w + 3:.1f}" y="270" width="{w - 6:.1f}" height="30" rx="4" fill="url(#{sid}-ho)" stroke="{CORAL}" stroke-width="2" opacity="0"/>')
-    wd = (f'<g id="{sid}-wd" opacity="0"><rect x="{DEP_X0 + 3 * w + 3:.1f}" y="300" width="{3 * w - 6:.1f}" height="76" rx="8" fill="#3a1410" stroke="{CORAL}" stroke-width="4"/>'
-          f'<text x="{DEP_X0 + 4.5 * w:.1f}" y="348" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="{CORAL}" letter-spacing="3">WRITE-DOWN</text></g>')
-    loan = (f'<rect id="{sid}-ln" x="{DEP_X0}" y="560" width="{DEP_W * 8 / 6:.0f}" height="62" rx="8" fill="url(#{sid}-gl)" stroke="#5a1a10" stroke-width="2"/>'
-            f'<text x="{DEP_X0 + 20}" y="600" font-family="Inter" font-weight="800" font-size="24" fill="#2a0a06">the debt that paid for them · illustrative term</text>')
-    ax, _ = year_axis(f"{sid}-ax", DEP_X0, DEP_X0 + DEP_W * 8 / 6, 680, 8, 1, lambda v: f"yr {v}")
+    value = [[round(FX0 + u * DEP_W, 1), round(250 - 0 * u, 1), 0] for u in (0,)]
+    vpts = [[round(FX0 + (i / 30) * DEP_W, 1), round(250 + 180 * min(1, (i / 30) * 6 / 2.5) ** .8, 1), 0] for i in range(31)]
+    over = (f'<rect id="{sid}-ov" x="{FX0 + 3}" y="270" width="{w - 6:.1f}" height="30" rx="4" fill="url(#{sid}-ho)" stroke="{CORAL}" stroke-width="2" opacity="0"/>'
+            f'<rect id="{sid}-ov2" x="{FX0 + w + 3:.1f}" y="270" width="{w - 6:.1f}" height="30" rx="4" fill="url(#{sid}-ho)" stroke="{CORAL}" stroke-width="2" opacity="0"/>')
+    wd = (f'<g id="{sid}-wd" opacity="0"><rect x="{FX0 + 3 * w + 3:.1f}" y="300" width="{3 * w - 6:.1f}" height="76" rx="8" fill="#3a1410" stroke="{CORAL}" stroke-width="4"/>'
+          f'<text x="{FX0 + 4.5 * w:.1f}" y="348" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="{CORAL}" letter-spacing="3">WRITE-DOWN</text></g>')
+    loan = (f'<rect id="{sid}-ln" x="{FX0}" y="560" width="{DEP_W * 8 / 6:.0f}" height="62" rx="8" fill="url(#{sid}-gl)" stroke="#5a1a10" stroke-width="2"/>'
+            f'<text x="{FX0 + 20}" y="600" font-family="Inter" font-weight="800" font-size="24" fill="#2a0a06">the debt that paid for them · illustrative term</text>')
+    ax, _ = year_axis(f"{sid}-ax", FX0, FX0 + DEP_W * 8 / 6, 680, 8, 1, lambda v: f"yr {v}")
     s = svg(slices + over + wd + f'<g id="{sid}-lg" opacity="0">{loan}</g>' + ax
             + f'<path id="{sid}-vl" d="M{vpts[0][0]},{vpts[0][1]}" fill="none" stroke="{CREAM}" stroke-width="5" stroke-dasharray="2 0"/>'
             + f'<circle id="{sid}-vd" cx="{vpts[0][0]}" cy="{vpts[0][1]}" r="8" fill="{CREAM}" opacity="0"/>', defs)
     html = (bg(LIT) + head("IF THEY AGE FASTER", "Profits overstated, debt still due", 110, 96, 1100, 46) + s
-            + label(f"{sid}-vlb", DEP_X0 + 10, 206, "what the servers are really worth", 24, CREAM, 700, "opacity:0")
-            + label(f"{sid}-ovl", DEP_X0 - 10, 226, "", 1, CREAM)
+            + label(f"{sid}-vlb", FX0 + 10, 206, "what the servers are really worth", 24, CREAM, 700, "opacity:0")
+            + label(f"{sid}-ovl", FX0 - 10, 226, "", 1, CREAM)
             + tag(f"{sid}-ot", 1360, 220, "today's profits: overstated", CORAL, 22, extra="opacity:0")
-            + label(f"{sid}-sr", int(DEP_X0 + DEP_W * 8 / 6) - 200, 636, "still to be repaid", 24, CORAL, 800, "opacity:0")
+            + label(f"{sid}-sr", int(FX0 + DEP_W * 8 / 6) - 200, 636, "still to be repaid", 24, CORAL, 800, "opacity:0")
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · a hypothetical case; timings illustrative", 56, 30))
     js_ = [f"tl.set('#{sid}-ax', {{ opacity: 1 }}, {a:.3f});",
            rev(f"#{sid}-vd", {"opacity": 0}, {"opacity": 1}, t_obs - .3, a, .2), fade_up(f"#{sid}-vlb", t_obs - .3, a),
@@ -930,8 +930,8 @@ def gdp_chart(sid, ai_h=None):
     grid = "".join(f'<line x1="520" x2="1340" y1="{BY0 - v * BS}" y2="{BY0 - v * BS}" stroke="#22304a" stroke-width="1.5"/>'
                    f'<text x="508" y="{BY0 - v * BS + 7}" text-anchor="end" font-family="Inter" font-weight="600" font-size="20" fill="{MUTED}">{v}%</text>' for v in (1, 2, 3, 4))
     ai = (f'<rect id="{sid}-ai" x="{BXA}" y="{BY0}" width="{BWD}" height="0" fill="url(#{sid}-ha)" stroke="{GOLD}" stroke-width="4" stroke-dasharray="14 9"/>'
-          f'<g id="{sid}-up" opacity="0"><path d="M{BXA + BWD / 2},{BY0 - 3 * BS - 14} l0,-60 m-18,22 l18,-22 l18,22" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round"/>'
-          f'<text x="{BXA + BWD / 2 + 30}" y="{BY0 - 3 * BS - 50}" font-family="Inter" font-weight="800" font-size="22" fill="{GOLD}">more than</text></g>')
+          f'<g id="{sid}-up" opacity="0"><path d="M{BXA + BWD + 44},{BY0 - 3 * BS + 40} l0,-80 m-18,22 l18,-22 l18,22" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round"/>'
+          f'<text x="{BXA + BWD + 70}" y="{BY0 - 3 * BS + 10}" font-family="Inter" font-weight="800" font-size="22" fill="{GOLD}">more than</text></g>')
     net = bar3(f"{sid}-in", BXI, BWD, BLUE, 22, f"url(#{sid}-gi)")
     base = f'<line x1="520" x2="1340" y1="{BY0}" y2="{BY0}" stroke="#8a98b4" stroke-width="3"/>'
     labs = (f'<text x="{BXA + BWD / 2}" y="{BY0 + 36}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="{GOLD}">AI build-out</text>'
@@ -973,7 +973,7 @@ def s17c(sid, a, b):
     arrow = X.arrow(f"{sid}-ar", BXI + BWD / 2, BY0 - 1.1 * BS - 80, BXA + BWD + 60, BY0 - 3 * BS + 20, GREEN, 6, 20)
     html = (bg(LIT) + head("MEASURE 1 · INFRASTRUCTURE", "A projection, not a like-for-like count", 110, 96, 1300, 46) + gdp_chart(sid)
             + svg(arrow)
-            + stamp(f"{sid}-pj", BXA - 50, BY0 - 2 * BS, "PROJECTION · FULL BUILD-OUT", GOLD, -8, 24)
+            + stamp(f"{sid}-pj", BXA - 40, BY0 - 1.3 * BS, "PROJECTION · FULL BUILD-OUT", GOLD, -8, 24)
             + tag(f"{sid}-ne", 1380, 470, "≈ not an exact comparison", CREAM, 26, MUTED, "opacity:0")
             + label(f"{sid}-cl", 1380, 260, "considerably larger,<br>relative to the economy", 34, GREEN, 800, "opacity:0;white-space:normal;width:480px")
             + grain(sid, .1) + EF.badge("FORECAST", f"AI: research cited by the {ECB} (ESTIMATE) · internet boom 1.10%, same source", 56, 30))
@@ -1028,7 +1028,7 @@ def s17d(sid, a, b):
            rev(f"#{sid}-ne", {"opacity": 0, "scale": 1.6, "svgOrigin": "960 380"}, {"opacity": 1, "scale": 1, "svgOrigin": "960 380"}, t_not - .1, a, .4, "back.out(2)"),
            rev(f"#{sid}-bb", {"opacity": 0, "scale": .3, "svgOrigin": "1340 380"}, {"opacity": 1, "scale": 1, "svgOrigin": "1340 380"}, t_not + .4, a, .8, "elastic.out(1,.6)"),
            fade_up(f"#{sid}-t1", t_bub - .3, a),
-           mv(f"#{sid}-tp", {"y": -240, "scale": .55, "svgOrigin": "960 300", "opacity": .9}, t_mar - .3, .7, "power2.inOut"),
+           mv(f"#{sid}-tp", {"y": -110, "scale": .6, "svgOrigin": "960 300", "opacity": .9}, t_mar - .3, .7, "power2.inOut"),
            rev(f"#{sid}-pn", {"opacity": 0}, {"opacity": 1}, t_mar, a, .4),
            driver(a, b, body, pre),
            rev(f"#{sid}-gg", {"opacity": 0}, {"opacity": 1}, t_imf - .2, a, .5),
@@ -1048,8 +1048,8 @@ def s17e(sid, a, b):
     t_deb, t_dot, t_sha, t_tel, t_bor, t_eur, t_rec, t_sha2, t_eve, t_une, t_und, t_six = (
         W("Debt", 996.1), W("dot", 998.4), W("shares,", 1000.6), W("telecom", 1001.6), W("borrowed.", 1003.2), W("European", 1004.5), W("recession", 1007.2),
         W("shallow.", 1008.4), W("Even", 1009.6), W("unemployment", 1011.1), W("under", 1012.8), W("six.", 1014.4))
-    stack = "".join(f'<g class="{sid}-cs" transform="translate({300 + (k % 2) * 8},{690 - k * 34})">{CERT}</g>' for k in range(10))
-    loans = "".join(f'<g class="{sid}-ls" transform="translate({520},{700 - k * 40}) scale(.75)">{LOANDOC}</g>' for k in range(3))
+    stack = "".join(f'<g class="{sid}-cs"><g transform="translate({300 + (k % 2) * 8},{690 - k * 34})">{CERT}</g></g>' for k in range(10))
+    loans = "".join(f'<g class="{sid}-ls"><g transform="translate({520},{700 - k * 40}) scale(.75)">{LOANDOC}</g></g>' for k in range(3))
     U = unrate()
     X0, X1, Y0, Y1, V0, V1 = 980, 1760, 740, 300, 3.0, 7.0
     n = len(U)
@@ -1143,7 +1143,7 @@ def s17g(sid, a, b):
     t_las, t_gap, t_pri, t_rea, t_dep, t_pro, t_ear = (W("last", 1040.1), W("gap", 1041.4), W("price", 1042.0), W("real", 1042.7), W("depends", 1043.7),
                                                        W("profits", 1044.4), W("earned.", 1045.4))
     pre = INTERP + BARJS + f" const g = document.getElementById('{sid}-pr');"
-    coins = "".join(f'<g class="{sid}-fc" transform="translate({1000 + (k % 3) * 40},{360 + (k // 3) * 0})"><circle r="16" fill="none" stroke="{GREEN}" stroke-width="3" stroke-dasharray="5 4"/></g>' for k in range(6))
+    coins = "".join(f'<g class="{sid}-fc"><circle cx="{1040 + (k % 3) * 60}" cy="{420 + (k // 3) * 60}" r="22" fill="none" stroke="{GREEN}" stroke-width="3" stroke-dasharray="5 4"/></g>' for k in range(6))
     s = svg(f'<line x1="560" x2="1360" y1="780" y2="780" stroke="#8a98b4" stroke-width="3"/>' + bar3(f"{sid}-pr", 700, 200, GOLD, 22, f"url(#{sid}-gp)")
             + f'<rect id="{sid}-vo" x="1000" y="380" width="200" height="400" fill="none" stroke="{GREEN}" stroke-width="4" stroke-dasharray="14 9" opacity="0"/>'
             + f'<rect id="{sid}-vf" x="1000" y="640" width="200" height="140" fill="{GREEN}" opacity="0"/>'
@@ -1179,41 +1179,40 @@ def s18a(sid, a, b):
     empty places, a near-empty train, rust and losses"""
     t_rai, t_pro, t_enr, t_gen, t_ret, t_exp, t_pla, t_ins, t_dis = (W("railway", 1046.5), W("productive", 1047.5), W("enormous", 1049.6), W("generate", 1052.1),
                                                                      W("returns.", 1054.2), W("expensive", 1055.6), W("places", 1057.3), W("insufficient", 1058.4), W("disaster.", 1061.0))
-    ia, ib = Iso(140, 250, 1.2), Iso(820, 140, 1.2)
+    SC = 1.3
+    ia, ib = Iso(330, 420, SC), Iso(1060, 250, SC)
     L = 560
     tA = rail(ia, 0, L, 0, f"{sid}-ra")
     tB = rail(ib, 0, L, 0, f"{sid}-rb", "#7a5a44", "#3a2c22")
-    cityA0 = wrap(f"{sid}-a0", ill("town", *ia.p(-40, -20), 150)) if False else ""
     tw = fig("town", None, 150)
-    of = fig("office0", "office2000", 140, lit=.7)
-    cities = (wrap(f"{sid}-a0", put(tw, *ia.p(-70, 8), 150)) + wrap(f"{sid}-a1", put(of, *ia.p(L + 60, 8), 160) + put(tw, ia.p(L + 60, 8)[0] + 150, ia.p(L + 60, 8)[1] + 70, 120)))
+    of = fig("office0", "office2000", 170, lit=.7)
+    cities = (wrap(f"{sid}-a0", put(tw, *ia.p(-50, 8), 150)) + wrap(f"{sid}-a1", put(of, *ia.p(L + 50, 8), 170)))
     hs = fig("house_a", "house", 90, seed=301)
-    places = wrap(f"{sid}-b0", put(hs, *ib.p(-40, 8), 80)) + wrap(f"{sid}-b1", put(hs, *ib.p(L + 40, 8), 80))
-    trA = fig("train_go", "train", 120, n=3, full=.95, notrack=True)
-    trB = fig("train_empty", "train", 100, n=2, full=.08, notrack=True)
-    trR = fig("train_rust2", "train", 100, n=2, full=0, rust=1, notrack=True)
-    pa, pb = ia.p(40, 5), ib.p(60, 5)
-    trains = (f'<g id="{sid}-ta" opacity="0">' + put(trA, pa[0], pa[1] + 30, 120) + '</g>'
-              + f'<g id="{sid}-tb" opacity="0">' + put(trB, pb[0], pb[1] + 26, 100) + f'<g id="{sid}-tr" opacity="0">' + put(trR, pb[0], pb[1] + 26, 100) + '</g></g>')
-    dx, dy = .866 * 1.2, .5 * 1.2
-    ret_d = f"M{ia.p(L, -60)[0]:.0f},{ia.p(L, -60)[1]:.0f} Q{ia.p(L / 2, -160)[0]:.0f},{ia.p(L / 2, -160)[1]:.0f} {ia.p(0, -80)[0]:.0f},{ia.p(0, -80)[1]:.0f}"
+    places = wrap(f"{sid}-b0", put(hs, *ib.p(-40, 8), 90)) + wrap(f"{sid}-b1", put(hs, *ib.p(L + 40, 8), 90))
+    trA = fig("train_go", "train", 170, n=3, full=.95, notrack=True)
+    trB = fig("train_empty", "train", 140, n=2, full=.08, notrack=True)
+    trR = fig("train_rust2", "train", 140, n=2, full=0, rust=1, notrack=True)
+    pa, pb = ia.p(60, 5), ib.p(80, 5)
+    trains = (f'<g id="{sid}-ta" opacity="0">' + put(trA, pa[0], pa[1] + 40, 170) + '</g>'
+              + f'<g id="{sid}-tb" opacity="0">' + put(trB, pb[0], pb[1] + 32, 140) + f'<g id="{sid}-tr" opacity="0">' + put(trR, pb[0], pb[1] + 32, 140) + '</g></g>')
+    dx, dy = .866 * SC, .5 * SC
+    q = lambda P: f"{P[0]:.0f},{P[1]:.0f}"
+    ret_d = f"M{q(ia.p(L, -70))} Q{q(ia.p(L / 2, -190))} {q(ia.p(0, -90))}"
     r_svg, r_js = X.flow(sid, f"{sid}-rt", ret_d, 10, COIN_G, t_gen - .2, a, .3, 1.6, "power1.inOut")
-    inv_d = f"M60,{ia.p(L / 2, 0)[1] - 260:.0f} L{ia.p(L / 2, 0)[0]:.0f},{ia.p(L / 2, 0)[1] - 40:.0f}"
-    i_svg, i_js = X.flow(sid, f"{sid}-iv", inv_d, 8, BUNDLE, t_enr - .3, a, .15, .8, "power1.in")
-    i2_d = f"M{ib.p(L / 2, 0)[0]:.0f},{ib.p(L / 2, 0)[1] - 260:.0f} L{ib.p(L / 2, 0)[0]:.0f},{ib.p(L / 2, 0)[1] - 30:.0f}"
-    i2_svg, i2_js = X.flow(sid, f"{sid}-i2", i2_d, 8, BUNDLE, t_exp - .1, a, .15, .8, "power1.in")
+    m_a, m_b = ia.p(L / 2, 0), ib.p(L / 2, 0)
+    i_svg, i_js = X.flow(sid, f"{sid}-iv", f"M{m_a[0] - 260:.0f},{m_a[1] - 300:.0f} L{m_a[0]:.0f},{m_a[1] - 30:.0f}", 8, BUNDLE, t_enr - .3, a, .15, .8, "power1.in")
+    i2_svg, i2_js = X.flow(sid, f"{sid}-i2", f"M{m_b[0]:.0f},{m_b[1] - 230:.0f} L{m_b[0]:.0f},{m_b[1] - 30:.0f}", 8, BUNDLE, t_exp - .1, a, .15, .8, "power1.in")
     defs = f'<filter id="{sid}-rust"><feColorMatrix type="matrix" values=".9 .3 .1 0 0  .3 .5 .1 0 0  .1 .15 .2 0 0  0 0 0 1 0"/></filter>'
-    s = svg(tA + tB + cities + places + trains + r_svg + i_svg + i2_svg, defs)
-    html = (bg(LIT) + head("AN OLDER STORY", "Two railways", 110, 96, 800, 46) + s
-            + label(f"{sid}-la", 260, 760, "productive cities · substantial long-term returns", 26, GREEN, 800, "opacity:0")
-            + label(f"{sid}-lb", 1080, 640, "too few passengers · a financial disaster", 26, CORAL, 800, "opacity:0")
-            + stamp(f"{sid}-ls", 1420, 520, "LOSSES", CORAL, -6, 30)
+    s_ = svg(tA + tB + cities + places + trains + r_svg + i_svg + i2_svg, defs)
+    html = (bg(LIT) + head("AN OLDER STORY", "Two railways", 110, 96, 800, 46) + s_
+            + label(f"{sid}-la", 110, 700, "productive cities<br>substantial long-term returns", 26, GREEN, 800, "opacity:0;white-space:normal;width:420px")
+            + label(f"{sid}-lb", 1330, 700, "too few passengers<br>a financial disaster", 26, CORAL, 800, "opacity:0;white-space:normal;width:420px")
+            + stamp(f"{sid}-ls", 1520, 560, "LOSSES", CORAL, -6, 30)
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · generic railways, an analogy", 56, 30))
-    da = 300
-    js_ = [X.draw(f"#{sid}-ra", t_rai, a, .01) if False else rev(f"#{sid}-ra", {"opacity": 0}, {"opacity": 1}, t_rai - .1, a, .6),
+    js_ = [rev(f"#{sid}-ra", {"opacity": 0}, {"opacity": 1}, t_rai - .1, a, .6),
            rev(f"#{sid}-a0, #{sid}-a1", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_pro - .2, a, .5),
            i_js, rev(f"#{sid}-ta", {"opacity": 0}, {"opacity": 1}, t_enr + .4, a, .4),
-           rev(f"#{sid}-ta", {"x": 0, "y": 0}, {"x": da * dx, "y": da * dy}, t_enr + .4, a, t_ret + 1.4 - t_enr, "power1.inOut"),
+           rev(f"#{sid}-ta", {"x": 0, "y": 0}, {"x": 330 * dx, "y": 330 * dy}, t_enr + .4, a, t_ret + 1.4 - t_enr, "power1.inOut"),
            r_js, fade_up(f"#{sid}-la", t_gen, a),
            rev(f"#{sid}-rb", {"opacity": 0}, {"opacity": 1}, t_exp - .2, a, .6), i2_js,
            rev(f"#{sid}-b0, #{sid}-b1", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_pla - .2, a, .5),
@@ -1222,7 +1221,6 @@ def s18a(sid, a, b):
            rev(f"#{sid}-tr", {"opacity": 0}, {"opacity": 1}, t_dis - .3, a, 1.0),
            mv(f"#{sid}-rb", {"filter": f"url(#{sid}-rust)"}, t_dis - .3, .01),
            fade_up(f"#{sid}-lb", t_ins, a), stamp_in(f"#{sid}-ls", t_dis, a, -6)]
-    _ = (cityA0, dx)
     return html, "\n".join(js_)
 
 
@@ -1255,7 +1253,7 @@ def verdict_cards(sid, n_shown, mini=True):
                      f'<rect x="80" y="70" width="170" height="60" rx="6" fill="{CORAL}"/><text x="96" y="108" font-family="Inter" font-weight="800" font-size="20" fill="#2a0a06">borrowing</text>'
                      f'<rect x="80" y="140" width="170" height="50" rx="6" fill="url(#vh2)" stroke="#b8a0e8" stroke-width="3" stroke-dasharray="8 6"/>'
                      f'<text x="96" y="172" font-family="Inter" font-weight="800" font-size="18" fill="#cdb8f4">hard to see</text></svg>'
-                     f'<div id="{sid}-res" style="position:absolute;left:280px;top:150px;width:220px;opacity:0"><svg width="220" height="130" viewBox="0 0 220 130">'
+                     f'<div id="{sid}-res" style="position:absolute;left:280px;top:150px;width:220px;opacity:{1 if n_shown >= 3 else 0}"><svg width="220" height="130" viewBox="0 0 220 130">'
                      f'<path d="M110,8 L190,30 L190,70 Q190,110 110,126 Q30,110 30,70 L30,30 Z" fill="#14304a" stroke="{BLUE}" stroke-width="4"/>'
                      f'<path d="M80,68 l20,20 l40,-42" fill="none" stroke="{GREEN}" stroke-width="8" stroke-linecap="round"/></svg>'
                      f'<div style="font:700 18px/1.25 Inter;color:{CREAM};text-align:center">IMF: banks expected to remain broadly resilient</div></div>')
@@ -1322,9 +1320,9 @@ def s18e(sid, a, b):
     html = (bg(LIT) + q_title(sid) + verdict_cards(sid, 3) + meter + grain(sid, .1)
             + EF.badge("EXPLAINER", f"Summary of the evidence in this film · {ECB}; {IMF}", 56, 30))
     js_ = [f"tl.set('#{sid}-v0, #{sid}-v1', {{ opacity: .55 }}, {a:.3f});",
-           mv(f"#{sid}-v0, #{sid}-v1, #{sid}-v2", {"y": -60, "scale": .9, "opacity": .45, "stagger": .08}, t_whe - .2, .8, "power2.inOut"),
+           mv(f"#{sid}-v0, #{sid}-v1, #{sid}-v2", {"y": -40, "scale": .8, "transformOrigin": "50% 0%", "opacity": .6, "stagger": .08}, t_whe - .2, .8, "power2.inOut"),
            mv(f"#{sid}-q", {"y": -20, "opacity": .7}, t_whe - .2, .8),
-           rev(f"#{sid}-mt", {"opacity": 0, "y": 40}, {"opacity": 1, "y": -120}, t_bub - .2, a, .7, "power2.out"),
+           rev(f"#{sid}-mt", {"opacity": 0, "y": 40}, {"opacity": 1, "y": -100}, t_bub - .2, a, .7, "power2.out"),
            mv(f"#{sid}-mt", {"scale": 1.12}, t_ret - .1, .3), mv(f"#{sid}-mt", {"scale": 1}, t_ret + .3, .4),
            loop(f"#{sid}-mt", {"opacity": 1}, {"opacity": .7}, t_ret + .8, b, .5, True)]
     _ = t_dep
