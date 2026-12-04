@@ -722,9 +722,9 @@ def s20d(sid, a, b):
         floats += (f'<g id="{sid}-f{k}" opacity="0"><g id="{sid}-fb{k}"><ellipse cx="{x}" cy="{y}" rx="130" ry="34" fill="#2a3448" stroke="#8a98b4" stroke-width="3"/>{icon}'
                    f'<text x="{x}" y="{y + 70}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="{CREAM}">{n}</text></g></g>')
         ths += X.path(f"{sid}-t{k}", f"M{CX},{CY} L{x},{y}", GOLD, 3, 'stroke-dasharray="1 1" stroke-opacity=".7"')
-    defs = '<radialGradient id="wat" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a2a44"/><stop offset=".7" stop-color="#121226"/><stop offset="1" stop-color="#07070f"/></radialGradient>'
+    defs = f'<radialGradient id="{sid}-wat" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a2a44"/><stop offset=".7" stop-color="#121226"/><stop offset="1" stop-color="#07070f"/></radialGradient>'
     refl = f'<ellipse cx="1500" cy="330" rx="260" ry="40" fill="#e08060" opacity=".18" filter="url(#soft)" id="{sid}-rf"/>'
-    html = (bg(DUSK) + svg(f'<rect width="1920" height="1080" fill="url(#wat)"/>' + rings + ths + stone + floats, defs)
+    html = (bg(DUSK) + svg(f'<rect width="1920" height="1080" fill="url(#{sid}-wat)"/>' + rings + ths + stone + floats, defs)
             + head(K9, "Beyond technology companies", 110, 96, 1500, 52)
             + label(f"{sid}-ls", CX, CY + 70, "technology companies", 26, CREAM, 800, "opacity:0", "center")
             + label(f"{sid}-lx", 960, 860 - 40, "holding technology-related assets", 28, GOLD, 800, "opacity:0", "center")
@@ -732,7 +732,7 @@ def s20d(sid, a, b):
     js_ = [rev(f"#{sid}-st", {"y": -260, "opacity": 0}, {"y": 0, "opacity": 1}, a + .05, a, t_ext - a - .1, "power2.in"), fade_up(f"#{sid}-ls", t_ext, a),
            driver(a, b, body, f"const R = [0,1,2,3,4].map(k => document.getElementById('{sid}-r' + k));"),
            *[rev(f"#{sid}-f{k}", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, tt - .3, a, .5) for k, (n, x, y, tt) in enumerate(FL)],
-           *[loop(f"#{sid}-fb{k}", {"y": 0, "rotation": -1.5, "transformOrigin": "50% 50%"}, {"y": -10, "rotation": 1.5, "transformOrigin": "50% 50%"}, tt + .2, b, 1.1 + .2 * k, True) for k, (n, x, y, tt) in enumerate(FL)],
+           *[loop(f"#{sid}-fb{k}", {"y": 0, "rotation": -1.5, "svgOrigin": f"{x} {y}"}, {"y": -10, "rotation": 1.5, "svgOrigin": f"{x} {y}"}, tt + .2, b, 1.1 + .2 * k, True) for k, (n, x, y, tt) in enumerate(FL)],
            *[X.draw(f"#{sid}-t{k}", t_exp - .2 + .2 * k, a, .7) for k in range(3)], fade_up(f"#{sid}-lx", t_exp + .3, a)]
     _ = t_eff, t_bey
     return html, "\n".join(js_)
