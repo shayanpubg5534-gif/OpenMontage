@@ -189,3 +189,34 @@ Code for this revision: `sb3d_r2.js`, which builds on `sb3d.js`. Stills are in t
 - One continuous fog curve per camera move.
 - Animating the buckle.
 - The A2 → A3 → A3b cut pattern: a purposeful cut from the road into the hall, not continuous travel.
+
+## Revision 3: B2 only (final)
+
+**The approved B2 still.** Revision 2 is approved for every other shot. The code is the last `SH.B2` block in `sb3d_r2.js`. The still is in the private repo at `ep1/v2/storyboard/r3/B2.png`.
+
+**Ground and setting**
+- Uneven ground of dry grass and gravel, with tufts made of individual blades, low scrub, and hills rising in the distance.
+- Low mist lies in the hollows.
+
+**The station**
+- Weathered brick with streaked grime, and a tiled gable roof with missing tiles and moss.
+- A chimney, boarded windows and a boarded door.
+- A ticket office with its shutter down and a "CLOSED" sign.
+- A canopy, an empty bench and a blank nameboard.
+- One working lamp out of three.
+
+**The track and train**
+- Rusted rails, weathered sleepers, and weeds growing through the ballast.
+- The steam locomotive has spoked red driving wheels, coupling and connecting rods, brass boiler bands, a dome, handrails and a red buffer beam.
+- Two empty carriages show their unlit interiors through the windows.
+- A faint wisp of steam rises from the chimney.
+
+**Lighting**
+- Cold, desaturated blue-grey dusk, with a cool side light so the running gear reads on a phone.
+- Even without labels, the contrast with B1 is clear: warm and busy against cold, empty and decaying.
+
+**For the animation**
+- A slow push along the empty platform.
+- Steam drifting from the cold engine, and grass moving in the wind.
+- The working lamp flickers once. The ticket shutter stays shut.
+- No passenger arrives.
