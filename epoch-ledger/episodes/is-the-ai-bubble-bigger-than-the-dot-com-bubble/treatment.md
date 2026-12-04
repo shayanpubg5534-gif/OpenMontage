@@ -186,87 +186,83 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 - **Understand:** AI is a physical industry: chips, servers, cooling, power.
 - **Feel:** Scale and weight.
-- **Human anchor:** Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build
+- **Human anchor:** the people using AI and the businesses adopting it (shown as tasks and services, no characters)
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | A chat window | **rejected** | Shows the software only, which the line says is not enough. |
-| One request, followed down | journey | A phone's question (no brand) leaves a kitchen in 2026 and is followed into the ground, along fibre, into Ines's campus: rack → chip → chiller → substation, each revealed on its word | **chosen** | Concrete before abstract; the request's path makes the infrastructure list a journey. |
+| One request, followed down | journey | A phone's question (no brand) leaves a kitchen in 2026 and is followed into the ground, along fibre, into Ines's campus: rack → chip → chiller → substation, each revealed on its word | **rejected** | Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: Concrete before abstract; the request's path makes the infrastructure list a journey. |
+| One request, followed down (editorial) | journey | A prompt box lights a spreading field; four task cards do their work (write, code, draw, help) and a business cost bar shrinks; a cable leaves the prompt underground to isometric halls; one chip's cores pulse into a number matrix; the hall fills with racks, heat, a cooling loop and a power line, each revealed on its word | **chosen** | Keeps the concrete journey from the software to the physical system without a character; every element is a working mechanism. |
 
 **Beats:** electricity networks → she throws the switch and the hall lights (considered: a pylon stock image (rejected))
 
 **Pace:** illustration
 
-**Acting:** Ines: wants to energise a new section safely; does checks a breaker panel with a tester, then throws the switch with both hands; feels focus
+**Accuracy:** No real product or company UI shown. Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen.
 
-**Accuracy:** No real product or company UI shown.
-
-**Transitions:** → q09: the switch thrown: the campus lights; the camera rises to a ledger tally over the site
+**Transitions:** → q09: the last hall lights; capital flows in to build the next
 
 ## q09: c04_11–c04_16: $5.5T forecast by 2030 (ECB, seven companies)… a forecast, not money spent… spending vs returns
 
 - **Understand:** The forecast scale, and that it is a forecast of all capex.
 - **Feel:** Awe, tempered.
-- **Human anchor:** Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build
+- **Human anchor:** shareholders of the seven firms (the money is theirs to recover)
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | A big number on a card | **rejected** | Cards as main visual. |
-| Brass scaffolding | data | Over the night campus, a brass outline bar (FORECAST) is drawn to $5.5T by 2030 beside a solid ledger line for spending to date; the seven company names appear small along its base as the ECB lists them | **chosen** | Outline = not yet spent: the colour grammar teaches 'forecast' visually. |
+| Brass scaffolding | data | Over the night campus, a brass outline bar (FORECAST) is drawn to $5.5T by 2030 beside a solid ledger line for spending to date; the seven company names appear small along its base as the ECB lists them | **rejected** | Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: Outline = not yet spent: the colour grammar teaches 'forecast' visually. |
+| The bill, and how to read it | data | Capital flows into a rising site; the ECB passage is highlighted; seven equal name plates gather into an outline tower that grows to $5.5T (FORECAST); a receipt stamped NOT YET SPENT, a widening range and an AI/other split read the number correctly; a ruler, today's coins vs tomorrow's outline, and two gauges (spent ≠ returns) | **chosen** | The real number with its caveats staged as objects; the forecast is never shown as spent. |
 
 **Beats:** a forecast, not money spent → the brass bar is an outline, unlike the solid spent line (considered: a big number (rejected))
 
 **Pace:** diagram
 
-**Acting:** Ines: wants a break; does drinks from a flask on the tailgate, watching the crane; feels tired, thoughtful
+**Accuracy:** FORECAST · broker estimates via ECB FSR Nov 2026 · all capex, not only AI · to 2030. Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen.
 
-**Accuracy:** FORECAST · broker estimates via ECB FSR Nov 2026 · all capex, not only AI · to 2030.
-
-**Transitions:** → q10: the camera rises from the campus to a night landscape where four places are joined by one road
+**Transitions:** → q10: ≠ between the gauges: to see where returns come from, build a simplified economy
 
 ## q10: c05_01–c05_11: the simplified AI economy… only final customers bring in revenue from outside… demand expands, everyone benefits
 
 - **Understand:** In the chain, revenue at every stage ultimately depends on outside customers; investors and lenders add funding, not sales.
 - **Feel:** Clarity: I can see the whole system.
-- **Human anchor:** the customers' town (people using AI services); Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build at the cloud campus
+- **Human anchor:** the paying customers in the town
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | Four boxes and arrows | **rejected** | Abstract; nothing to remember. |
 | Water loop | metaphor | Money as water circulating | **rejected** | Implies money is conserved and hides who books what. |
-| The Chain at night | mechanism | A model landscape: chip plant → cloud campus (her site) → AI developer's office → the customers' town. Only the town's money (green) enters from outside the frame; each payment along the road is passed on; an 'investors and lenders' gate on the edge adds funding in brass/coral, labelled funding, not sales | **chosen** | A place the camera can explore step by step; the outside-money source is literally outside. |
+| The Chain at night | mechanism | A model landscape: chip plant → cloud campus (her site) → AI developer's office → the customers' town. Only the town's money (green) enters from outside the frame; each payment along the road is passed on; an 'investors and lenders' gate on the edge adds funding in brass/coral, labelled funding, not sales | **rejected** | Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: A place the camera can explore step by step; the outside-money source is literally outside. |
+| The simplified economy, built in front of us | mechanism | A blueprint ground; four isometric stations grow on their words (chip maker, cloud, AI developer, customers); goods flow one way and coins the other; revenue meters rise; one green coin from outside is followed through the whole chain while investors' and lenders' blue bundles fill separate funding gauges | **chosen** | Shows exactly where outside money enters and that funding is not sales. |
 
 **Beats:** only final customers bring in revenue from outside → the only green arrow enters from beyond the frame edge (considered: a caption (rejected))
 
 **Pace:** mechanism · **Steps:** chip maker → cloud company → AI developer → customers → outside money → growth benefits all
 
-**Acting:** a customer in the town: wants to get help with work; does pays at a counter and walks out with a finished document; feels satisfied
+**Accuracy:** ILLUSTRATION · simplified chain. Every sale shown as real revenue (green) for the seller. Funding never drawn as revenue. Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen.
 
-**Accuracy:** ILLUSTRATION · simplified chain. Every sale shown as real revenue (green) for the seller. Funding never drawn as revenue.
-
-**Transitions:** → q11: the camera follows one coin from the chip plant's own vault: it is marked brass
+**Transitions:** → q11: the four stations fold into a triangle
 
 ## q11 (hero): c05_12–c05_17e: a chip maker invests $1B for shares… the developer buys computing… the cloud buys chips… genuine revenue… paying customers vs financing… can lose twice
 
 - **Understand:** Every sale is real, but part of the chip maker's revenue began as its own investment; reported demand overstates outside demand; it can lose twice.
 - **Feel:** The quiet click of seeing the loop.
-- **Human anchor:** the developer's staff (illustrative) and the chip maker's shareholders
+- **Human anchor:** the chip maker's shareholders and the developer's staff (illustrative, not shown as characters)
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | Arrows in a circle labelled $1B | **rejected** | Implies the money is fake or counted twice. |
 | Bread chain | metaphor | Farmer → miller → baker → shopper | **rejected** | The AI chain is already concrete; the analogy adds a step without adding truth. |
-| The marked billion, booked | mechanism | One brass-marked billion leaves the chip maker for the developer (an ASSET line 'stake in developer' on the chip maker's ledger, never revenue); the developer pays the cloud (green revenue on the cloud ledger as computing is provided); the cloud pays the chip maker (green revenue; equipment on the cloud ledger). The chip maker's green revenue carries a thin brass origin tag. Then the developer stumbles: two lines on the chip maker's ledger dim together (stake and expected orders) | **chosen** | Every transaction booked correctly; the viewer sees exactly what is real and what is circular, with no hint of fraud. |
+| The marked billion, booked | mechanism | One brass-marked billion leaves the chip maker for the developer (an ASSET line 'stake in developer' on the chip maker's ledger, never revenue); the developer pays the cloud (green revenue on the cloud ledger as computing is provided); the cloud pays the chip maker (green revenue; equipment on the cloud ledger). The chip maker's green revenue carries a thin brass origin tag. Then the developer stumbles: two lines on the chip maker's ledger dim together (stake and expected orders) | **rejected** | Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: Every transaction booked correctly; the viewer sees exactly what is real and what is circular, with no hint of fraud. |
+| The marked billion, booked (editorial) | mechanism | The row folds into a triangle; a teal-striped $1B travels to the developer (its ledger counts; the chip maker books an investment in shares, revenue ringed at $0); part travels to the cloud and on to the chip maker as genuine sales; a tracer runs the money back to its origin; a balance weighs paying customers against financed money; the developer cracks and the chip maker's losses count to two | **chosen** | Every transaction booked correctly in live ledgers; the loop is seen without implying fraud. |
 
 **Beats:** that is an investment, not a sale → the officer's pen goes to the asset column (considered: a voice-over only (rejected)) · can lose twice → two ledger lines dim together (considered: a red X (rejected: implies fraud))
 
 **Pace:** mechanism · **Steps:** investment for shares → developer buys computing → cloud buys chips → genuine revenue → origin of the money → lose twice
 
-**Acting:** the chip maker's finance officer (illustrative): wants to record the deal properly; does writes 'stake in developer' in the asset column, then hesitates over the revenue column; feels careful
+**Accuracy:** ILLUSTRATION · $1B. Revenue is shown when goods/services are delivered, not on payment. No step implies fraud or double counting on any company's books (c05_18 says so). The 'lose twice' is the IMF's wrong-way risk. Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen.
 
-**Accuracy:** ILLUSTRATION · $1B. Revenue is shown when goods/services are delivered, not on payment. No step implies fraud or double counting on any company's books (c05_18 says so). The 'lose twice' is the IMF's wrong-way risk.
-
-**Transitions:** → q12: pull back from the one marked coin to the whole landscape: the real totals arrive
+**Transitions:** → q12: from the model to the real industry: the ECB names one chip maker
 
 **Storyboard:** `storyboard/frames/h3_a_chain_wide.jpg` (c05_01–06a · the Chain at night: four places, one road; green customer money enters only from the town) · `storyboard/frames/h3_b_marked_billion.jpg` (c05_13 · the marked billion leaves the chip maker: booked as 'stake in developer' (asset), not revenue) · `storyboard/frames/h3_c_loop_booked.jpg` (c05_15a · the loop closed: green revenue at each seller; the chip maker's revenue carries a brass origin tag) · `storyboard/frames/h3_d_imf_three.jpg` (c05_17b–d · $300B equity (brass), $650B debt (coral, from lenders), $1.4T promised (unfilled outline)) · `storyboard/frames/h3_e_lucent.jpg` (c05_20a–b · the Lucent filing: $8.1B commitments (loans + guarantees); ≈ $2.6B charges)
 
@@ -274,39 +270,41 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 - **Understand:** At real scale, investment, borrowing and promises are three different things; promises are not revenue.
 - **Feel:** Weight.
-- **Human anchor:** the customers' town still the only outside source
+- **Human anchor:** the lenders and shareholders whose money the columns represent
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | Three numbers on a card | **rejected** | Merges three different kinds of money. |
-| Three objects on the landscape | data | $300B arrives as a solid brass block (equity), $650B as a solid coral block entering from a neutral 'lenders' edge (debt; who lent is unspecified), and $1.4T as an outline that is never filled (promised). A revenue meter beside it fills only as chips are delivered and computing provided; a separate cash counter moves only on payment | **chosen** | The colour grammar and fill state make the distinctions physical. |
+| Three objects on the landscape | data | $300B arrives as a solid brass block (equity), $650B as a solid coral block entering from a neutral 'lenders' edge (debt; who lent is unspecified), and $1.4T as an outline that is never filled (promised). A revenue meter beside it fills only as chips are delivered and computing provided; a separate cash counter moves only on payment | **rejected** | Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: The colour grammar and fill state make the distinctions physical. |
+| Real stakes and the IMF's count | data | ECB source card; Nvidia (named by the ECB) with three equal stake lines and certificates to CoreWeave, OpenAI and Anthropic, drawn identically; IMF card; 14 deal cards dealt with a counter; three columns to scale, $300B shares (brass), $650B borrowing from a neutral lenders' edge (coral), $1.4T promised (outline); then NOT REVENUE YET: revenue rises only on delivery, cash only on payment | **chosen** | Real figures, sourced on screen, with equal treatment of the named companies. |
 
 **Beats:** not revenue yet → the outline stays unfilled while the revenue meter waits for deliveries (considered: a 'pending' stamp (rejected: too small))
 
 **Pace:** diagram · **Steps:** stakes exist → $300B equity → $650B debt → $1.4T promised → not revenue yet
 
-**Accuracy:** ACTUAL · 14 publicly disclosed deals since 2023 · IMF GFSR Oct 2026, ch. 1, p. 4. Debt block never drawn from the investor's ledger. ECB names exactly as stated; nothing more claimed.
+**Accuracy:** ACTUAL · 14 publicly disclosed deals since 2023 · IMF GFSR Oct 2026, ch. 1, p. 4. Debt block never drawn from the investor's ledger. ECB names exactly as stated; nothing more claimed. Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen.
 
-**Transitions:** → q13: the empty outline dissolves into a document under a lamp: Lucent's 2002 annual report
+**Transitions:** → q13: the promised outline: has this kind of arrangement gone wrong before?
 
 ## q13: c05_18–c05_23: not fraud… partnerships… gone badly wrong before: Lucent… $8.1B… Winstar… about $2.6B… external value… expectations change quickly
 
 - **Understand:** Vendor financing has a real precedent that ended in losses.
 - **Feel:** Recognition: we have seen this.
-- **Human anchor:** Dale (illustrative): fibre-splicing crew chief, 44 in 1999; puts $10,000 of savings into a tech fund at the peak (the gear he laid)
+- **Human anchor:** Lucent's shareholders and the failed start-ups' staff (named only through the filing)
 
 | Concept | Kind | Idea | Verdict | Why |
 |---|---|---|---|---|
 | literal baseline | literal | Lucent logo and a falling chart | **rejected** | Brand imagery; no mechanism. |
-| The filing, and the strand | reconstruction | The real 2002 annual report on the evidence desk; the commitments table splits into loans and guarantees ($8.1B, Sept 2000); charges $1.8B + $765M stamp in coral; then the camera finds, on the desk, a cut fibre sample from 2001: Dale's trench equipment was Lucent-era gear | **chosen** | Documents carry proof; the fibre ties it back to our people. |
+| The filing, and the strand | reconstruction | The real 2002 annual report on the evidence desk; the commitments table splits into loans and guarantees ($8.1B, Sept 2000); charges $1.8B + $765M stamp in coral; then the camera finds, on the desk, a cut fibre sample from 2001: Dale's trench equipment was Lucent-era gear | **rejected** | Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: Documents carry proof; the fibre ties it back to our people. |
+| Not by itself; then Lucent | reconstruction | A magnifier over the loop: not automatically fraud; a partnership builds a product. The year rolls back to 2000; Lucent (text, sourced) lends to customers and ships equipment, a contract ticks 'financing included', commitments count to $8.1B; customers go dark, Winstar stamped bankrupt, charges $1.8B + $765M ≈ $2.6B; finally the chain rests on a green pillar of outside value, which shrinks while dashed pillars of expectation take the weight until one gives way | **chosen** | Fair to the present, precise about the precedent, and ends the act on the condition that matters. |
 
 **Beats:** gone badly wrong before → the filing's page turns on the desk (considered: a newspaper headline (rejected: secondary))
 
 **Pace:** illustration · **Steps:** not fraud → precedent → $8.1B → $2.6B → external value
 
-**Accuracy:** ACTUAL · Lucent FY2002 annual report (SEC). $8.1B = loans and guarantees, not all cash. About $2.6B ($1.8B FY2001 + $765M FY2002).
+**Accuracy:** ACTUAL · Lucent FY2002 annual report (SEC). $8.1B = loans and guarantees, not all cash. About $2.6B ($1.8B FY2001 + $765M FY2002). Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen.
 
-**Transitions:** → q14: the coral charge stamp becomes a coral 'borrow' arrow on a company's cash ledger
+**Transitions:** → q14: the deck tips: on to how the build is financed (Act 3)
 
 ## q14: c06_01–c06_07: free cash flow example 10/6/14… no longer hypothetical (ECB)… borrowing <1% → 10% (IMF)
 

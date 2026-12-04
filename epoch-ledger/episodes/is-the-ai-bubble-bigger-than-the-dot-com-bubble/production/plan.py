@@ -67,6 +67,11 @@ def _a1(sid):
     return act1.CUTS[sid]
 
 
+def _a2(sid):
+    import act2
+    return act2.CUTS[sid]
+
+
 def _v(name):
     import opening_v3 as O
     return getattr(O, name)
@@ -295,102 +300,151 @@ S("s07c", _a1("s07c"), "chart", ED + " · World Bank and Nasdaq data", ["standal
    ("essential", "the technology side is framed", "g", "", -.2), ("understanding", "the expectations side is framed", "g", "", -.2),
    ("artificial", "AI today: how real is the technology? how realistic are the expectations?", "f", "K", -.1)],
   "the lesson, set up as the question for AI", pace="illustration")
-# ── q08 · one request, followed down (planned) ───────────────────────────────────────────────────────────────────
-S("q08a", "c04_01", "medium", "w2", ["peeps", "2.5d"], "Dale, 71, asking his phone",
-  "AI became something ordinary people could use: ask a machine to write, code or draw",
-  [dict(who="Dale (71)", wants="help with a letter", does="points at his phone as it answers", feels="amused surprise")],
-  [("the", "the kitchen, 2026: Dale with a phone", "x", ""), ("accessible", "he asks it; it answers", "c", "A"), ("write", "a letter writes itself", "g", ""),
-   ("code", "code", "g", ""), ("draw", "a drawing", "g", "K"), ("services", "a business icon lights", "g", "")])
-S("q08b", "c04_05", "establishing", "w4", ["scene3d", "three_kit"], "the request travelling underground",
-  "AI needs more than software: a vast physical system", None, [("but", "the request leaves the house as a pulse", "x", ""), ("behind", "the request drops behind the screen into a network map", "g", ""),
-   ("physical", "it runs along the fibre into the campus", "k", "KM")],
-  "follow the request out of the phone")
-S("q08c", "c04_07", "close-up", "w4", ["three_kit", "scene3d"], "processor → rack → chiller → substation",
-  "Processors, servers, cooling and power, each revealed on its word", None,
-  [("specialized", "a processor, its die lit", "d", "K"), ("servers", "pull back: rows of servers", "d", "K"), ("cooling", "the chillers on the roof", "d", "K"),
-   ("electricity", "the substation feeding it", "d", "K")])
-# ── q09 · brass scaffolding (planned) ────────────────────────────────────────────────────────────────────────────
-S("q09a", "c04_11", "chart", "w4", ["standalone-chart", "scene3d"], "a brass outline bar rising over the campus",
-  f"The ECB cited forecasts of about {F['ecb_capex_2030'].fmt()} of cumulative capex by seven US tech companies by 2030", None,
-  [("building", "the night campus", "x", ""), ("european", "a brass outline bar begins to rise (FORECAST)", "g", "K"), ("alphabet", "seven names along its base, each on its word", "g", "K"),
-   ("55", f"the bar reaches {F['ecb_capex_2030'].fmt()} by 2030", "g", "K")])
-S("q09b", "c04_13", "chart", "w4", ["standalone-chart"], "the FORECAST stamp and the range",
-  "It is a forecast, estimates vary, and it covers all their capital spending, not only AI", None,
-  [("forecast", "a FORECAST stamp", "g", "K"), ("vary", "a wide range band", "g", "K"), ("ai", "the bar splits: AI and the rest", "g", ""), ("scale", "pull back: the bar towers over the halls", "k", "")])
-S("q09c", "c04_15", "medium", "w4", ["scene3d", "peeps", "diagram"], "Ines between a brass outflow and an empty green meter",
-  "Spending now on expected value; spending is not the same as earning a return",
-  [dict(who="Ines", wants="to finish the hall", does="walks past the hall as brass flows out and an empty green meter waits", feels="doubt")],
-  [("companies", "brass spending flows into the hall", "x", "K"), ("tomorrow", "a green returns meter waits, empty", "g", "K"), ("different", "the two split apart", "g", "K")])
-# ── q10 · the Chain at night (planned) ───────────────────────────────────────────────────────────────────────────
-S("q10a", "c05_01", "establishing", "w5", ["scene3d", "diagram"], "the Chain landscape",
-  "A simplified AI economy: chips, cloud, developer, customers", None,
-  [("to", "the model landscape at night", "x", ""), ("semiconductor", "the chip plant lights", "d", "K"), ("cloud", "the cloud campus lights", "d", "K"),
-   ("developer", "the developer's office lights", "d", "K"), ("finally", "the customers' town lights", "d", "K")])
-S("q10b", "c05_06", "wide", "w5", ["scene3d", "diagram"], "green entering only from the town",
-  "Money flows through; only final customers bring in new revenue from outside; investors' money is funding, not sales", None,
-  [("money", "payments travel along the road", "g", "K"), ("only", "green enters only from the town", "g", "K"), ("investors", "a funding gate adds brass and coral", "g", "K"),
-   ("funding", "labelled FUNDING, not sales", "f", "")])
-S("q10c", "c05_07", "wide", "w5", ["scene3d", "diagram"], "the chain brightening station by station",
-  "When demand grows, everyone benefits", None,
-  [("when", "more green from the town", "x", "K"), ("chip", "the chip plant brightens", "d", ""), ("cloud", "the campus", "d", ""), ("developers", "the office", "d", ""),
-   ("investors", "brass expectations rise over it all", "g", "K")])
-# ── q11 · the marked billion, booked (built: financing.py) ───────────────────────────────────────────────────────
-S("q11a", Q11_CUTS["q11a"], "establishing", "w5", ["scene3d", "diagram", "diegetic"], "the brass $1B leaving the chip maker; then the pen in its ledger",
-  "A chip maker invests $1B in an AI developer for shares: it is booked as an investment (an asset), not a sale, so revenue stays empty", None,
-  [("but", "the Chain: four places named", "x", ""), ("finance", "a faint brass loop previews 'one another'", "g", "K"),
-   ("investing", "the $1B leaves the chip maker for the developer; shares come back", "g", "K"),
-   ("shares", "the camera pushes in to the ledger on the chip maker's desk", "k", ""),
-   ("investment", "a hand writes 'Stake in AI developer +$1B' under ASSETS, hovers over REVENUE and writes a dash", "i", "A")],
-  "pull in from the whole chain to one deal")
-S("q11c", Q11_CUTS["q11c"], "wide", "w5", ["scene3d", "diagram", "diegetic"], "the payment to the cloud and computing back",
-  "The developer pays the cloud for computing: real revenue as computing is provided", None,
-  [("that", "back on the Chain: the developer", "x", ""), ("computing", "a payment leaves the developer; computing flows back and the cloud books revenue", "g", "K")],
-  "back to the map to follow the money")
-S("q11d", Q11_CUTS["q11d"], "medium", "w4", ["scene3d", "peeps", "three_kit"], "Ines signing for the rack truck",
-  "The cloud company buys more chips from the original chip maker",
-  [dict(who="Ines", wants="the racks in before the shift ends", does="waves the rack truck in and signs for the delivery", feels="busy")],
-  [("the", "the campus gate at night: a truck of server racks", "x", ""), ("purchases", "Ines waves it in; the racks roll past her with a green 'chips sold' tag", "c", "A")], "the money arrives as something physical at her site")
-S("q11e", Q11_CUTS["q11e"], "diagram", "w5", ["scene3d", "diagram", "diegetic"], "the brass loop through both books",
-  "Both sales are genuine, but part of the money began as the chip maker's own investment; analysts ask how much demand comes from paying customers",
-  None, [("each", "both revenue lines pulse green", "g", ""), ("genuine", "'genuine' on both books", "g", "K"), ("money", "a brass trace runs the loop back to the start", "g", "K"),
-         ("own", "'partly funded by its own $1B'", "g", ""), ("benefit", "the three places brighten", "g", "K"), ("analysts", "two labels: paying customers / financing from within", "g", ""),
-         ("paying", "green from the town", "g", "K"), ("continued", "the brass loop pulses", "g", "K")], "pull back to see the whole loop")
-S("q11f", Q11_CUTS["q11f"], "medium", "w5", ["scene3d", "diagram", "diegetic"], "the developer going dark; two lines dimming",
+# ── q08 · one request, followed down (built: act2.py, editorial direction 2026-12-04) ─────────────────────────────
+S("s08a", _a2("s08a"), "diagram", ED + " · an illustrative prompt box", ["kinetic-type", "diagram"], "a prompt box and the lights spreading from it",
+  "Around 2022 an AI boom began: generative AI spread widely", None,
+  [("boom", "a prompt box types a request; a first light answers", "x", ""), ("accelerated", "lights spread outward from it across the frame", "g", "K", -.2),
+   ("generative", "the spread accelerates: hundreds of points light", "g", "K", -.2), ("widely", "a ring closes around the whole field", "g", "K", -.2)],
+  "from the 2000 lesson to the new boom", pace="illustration")
+S("s08b", _a2("s08b"), "diagram", ED + " · four illustrative tasks; a fictional business", ["diegetic", "diagram"], "four task cards doing their job; a business cost bar",
+  "Anyone can ask it to write, code, draw or help; businesses use it to cut costs and create services", None,
+  [("ask", "a prompt card opens", "x", ""), ("write", "a letter types itself", "f", "K", -.2), ("code", "code types itself", "f", "K", -.2),
+   ("draw", "a drawing draws itself", "g", "K", -.2), ("help", "a checklist ticks", "f", "K", -.2), ("businesses", "a business panel slides in", "g", "K", -.2),
+   ("cut", "a cost bar shrinks from 20 minutes to 2", "g", "K", -.2), ("create", "a NEW SERVICE card is stamped", "g", "K", -.2)],
+  "what it does for people, then for businesses", pace="illustration")
+S("s08c", _a2("s08c"), "diagram", ED + " · an illustrative campus", ["diagram"], "a cable from the prompt down to growing halls",
+  "Behind the software lies a vast physical system", None,
+  [("requires", "a cable leaves the prompt and goes underground", "g", "K", -.2), ("behind", "it runs under the ground line", "g", "", -.2),
+   ("advanced", "isometric halls grow on its path", "g", "K", -.2), ("vast", "more halls; their lights come on", "g", "K", -.2)],
+  "follow the request out of the screen", pace="mechanism")
+S("s08d", _a2("s08d"), "diagram", ED + " · an illustrative processor", ["diagram"], "a processor with its cores lit",
+  "Specialized processors perform enormous numbers of calculations", None,
+  [("specialized", "an isometric chip assembles; 16 cores", "g", "K", -.2), ("perform", "pulses run from the cores into a number matrix", "g", "K", -.2),
+   ("enormous", "a counter runs up", "g", "K", -.2)], "inside one hall, one chip", pace="illustration")
+S("s08e", _a2("s08e"), "diagram", ED + " · an illustrative data hall; energy figures illustrative", ["diagram"], "the hall: racks, heat, cooling loop, power line",
+  "Servers sit in data centres; cooling stops them overheating; power networks keep them running", None,
+  [("servers", "racks grow row by row; LEDs light", "g", "K", -.2), ("data", "the hall completes", "g", "", -.2), ("cooling", "heat glows; the chip gauge climbs", "g", "K", -.2),
+   ("prevent", "a chiller starts; drops travel the cooling loop", "g", "K", -.2), ("electricity", "pylons rise; the wire draws", "g", "K", -.2),
+   ("energy", "bolts travel the wire into the hall", "g", "K", -.2), ("keep", "the meter counts up", "g", "K", -.2)],
+  "from one chip to the whole building", pace="mechanism")
+# ── q09 · the bill, and the forecast (built: act2.py) ────────────────────────────────────────────────────────────
+S("s09a", _a2("s09a"), "diagram", ED + " · an illustrative site", ["diagram"], "capital arriving and a site rising",
+  "Building this takes substantial investment", None,
+  [("building", "money bundles flow into a site", "g", "K", -.2), ("requires", "cranes rise", "g", "", -.2), ("substantial", "halls grow under them", "g", "K", -.2)],
+  "the hall needs paying for", pace="illustration")
+S("s09b", _a2("s09b"), "chart", ED + " · ECB FSR Nov 2026 (broker estimates)", ["diegetic", "standalone-chart"], "the ECB passage, seven name plates, the $5.5T outline tower",
+  "The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030", None,
+  [("november", "the ECB source card", "x", ""), ("european", "its passage; a highlight sweeps the quoted line", "f", "K", -.2),
+   ("cumulative", "capital spending defined", "f", "K", -.2), ("seven", "seven equal name plates, each on its word", "g", "K", -.2),
+   ("could", "a bracket gathers them; an arrow grows", "g", "", -.2), ("approximately", "an outline tower grows, counting", "g", "K", -.2),
+   ("trillion", "$5.5T · FORECAST", "g", "K", -.2)], "from the building to the bill", pace="mechanism")
+S("s09c", _a2("s09c"), "diagram", ED + " · how a forecast is made", ["diegetic", "diagram"], "the FORECAST stamp, a receipt NOT YET SPENT, the range",
+  "It is a forecast, not money spent; estimates vary and include all capital spending, not only AI", None,
+  [("forecast", "FORECAST stamped", "g", "K", -.2), ("analysts", "analyst notes", "f", "", -.2), ("not", "a receipt stamped NOT YET SPENT", "g", "K", -.2),
+   ("vary", "a range band widens", "g", "K", -.2), ("include", "tiles split AI from other spending", "g", "K", -.2), ("only", "the estimate does not separate the two", "f", "K", -.2)],
+  "reading the number correctly", pace="diagram")
+S("s09d", _a2("s09d"), "diagram", ED + " · illustrative", ["diagram"], "a ruler climbing beside a small campus",
+  "Even so, it shows the sheer scale", None, [("even", "a small campus", "x", ""), ("shows", "a ruler climbs $1T…$5T", "g", "K", -.2), ("scale", "it towers over the campus", "g", "K", -.2)],
+  "scale made physical", pace="illustration")
+S("s09e", _a2("s09e"), "diagram", ED + " · illustrative", ["diagram"], "coins into a site today, an arrow to tomorrow's outline",
+  "Companies spend today expecting AI services to generate value tomorrow", None,
+  [("companies", "coins flow into a site: today", "g", "K", -.2), ("expect", "an arrow grows to the future", "g", "K", -.2), ("generate", "an outline of tomorrow's value", "g", "K", -.2),
+   ("tomorrow", "TOMORROW · expected", "f", "", -.2)], "spending now for value later", pace="illustration")
+S("s09f", _a2("s09f"), "diagram", ED + " · illustrative", ["diagram"], "two gauges: money spent and profitable returns",
+  "Spending money and earning profitable returns are different things", None,
+  [("spending", "the spending gauge fills", "g", "K", -.2), ("earning", "the returns gauge stays low", "g", "K", -.2), ("different", "≠", "g", "K", -.2)],
+  "the question the act turns on", pace="illustration")
+# ── q10 · a simplified economy (built: act2.py) ──────────────────────────────────────────────────────────────────
+S("s10a", _a2("s10a"), "diagram", ED + " · a simplified model; fictional companies", ["diagram"], "a blueprint ground with four empty plots",
+  "To understand the risks, imagine a simplified economy", None,
+  [("understand", "a blueprint grid draws", "g", "", -.2), ("imagine", "four plots mark out", "g", "K", -.2), ("economy", "a question mark over them", "g", "", -.2)],
+  "the model is built in front of us", pace="illustration")
+S("s10b", _a2("s10b"), "diagram", ED + " · a simplified model; fictional companies", ["diagram"], "four stations: chips, cloud, AI developer, customers, with flows between",
+  "Chip maker → cloud provider → AI developer → businesses and customers, each paying the one before", None,
+  [("semiconductor", "the chip fab grows", "g", "K", -.2), ("chips", "chips travel to the next plot", "g", "K", -.2), ("cloud", "the cloud station grows; coins pay back", "g", "K", -.2),
+   ("installs", "racks in the hall", "g", "", -.2), ("developer", "the developer station grows", "g", "K", -.2), ("rents", "computing pulses flow; coins back", "g", "K", -.2),
+   ("train", "the model glyph lights", "g", "", -.2), ("businesses", "the town grows", "g", "K", -.2), ("pay", "services out, coins in", "g", "K", -.2)],
+  "a chain, link by link", pace="mechanism")
+S("s10c", _a2("s10c"), "diagram", ED + " · a simplified model", ["diagram"], "revenue meters; one green coin followed from outside; blue funding gauges",
+  "Money supports every company's revenue, but only final customers bring new money from outside; investors and lenders bring funding, not sales", None,
+  [("money", "revenue meters rise on each station", "g", "K", -.2), ("every", "each meter fills", "g", "", -.2), ("only", "green coins enter only from outside", "g", "K", -.2),
+   ("new", "one green coin is followed through the whole chain", "g", "K", -.2), ("investors", "blue bundles fill funding gauges", "g", "K", -.2),
+   ("funding", "funding, not sales", "f", "K", -.2)], "where the money really comes from", pace="mechanism")
+S("s10d", _a2("s10d"), "diagram", ED + " · a simplified model", ["diagram"], "the chain growing busier and the meters rising",
+  "When demand grows, the whole chain benefits, and investors anticipate higher future profits", None,
+  [("demand", "more houses and people", "g", "K", -.2), ("entire", "flows thicken along the chain", "g", "K", -.2), ("chip", "the chip meter rises", "g", "K", -.2),
+   ("cloud", "the cloud meter rises", "g", "K", -.2), ("ai", "the developer meter rises", "g", "K", -.2), ("investors", "a dashed arrow: expected future profits", "g", "K", -.2)],
+  "the good case first", pace="mechanism")
+# ── q11 · the marked billion (built: act2.py, hero H3 in the editorial direction) ────────────────────────────────
+S("s11a", _a2("s11a"), "diagram", ED + " · a simplified model; fictional companies", ["diagram"], "the row folding into a triangle",
+  "But companies in the system can finance one another", None,
+  [("businesses", "the row moves into a triangle; the town fades", "g", "K", -.2), ("finance", "loop arrows draw between them", "g", "K", -.2)],
+  "the chain closes on itself", pace="diagram")
+S("s11b", _a2("s11b"), "diagram", ED + " · a simplified model", ["diagram", "diegetic"], "the marked $1B travelling to the developer; a certificate back",
+  "The chip maker invests $1B in the developer for shares: an investment, not a sale", None,
+  [("imagine", "the three ledgers open", "f", "", -.2), ("investing", "the marked $1B travels to the developer", "g", "K", -.2), ("developer", "its ledger counts to $1B", "g", "K", -.2),
+   ("exchange", "a share certificate travels back", "g", "K", -.2), ("investment", "the fab books investment in shares", "f", "K", -.2), ("sale", "revenue $0 ringed: not a sale", "f", "K", -.2)],
+  "follow the marked money", pace="mechanism")
+S("s11c", _a2("s11c"), "diagram", ED + " · a simplified model", ["diagram", "diegetic"], "part of the $1B to the cloud, then to the chip maker",
+  "The developer spends part on computing; the cloud provider buys chips from the original chip maker", None,
+  [("uses", "part of the money travels to the cloud", "g", "K", -.2), ("purchase", "computing flows back; the cloud books a sale", "g", "K", -.2),
+   ("provider", "the part travels on to the chip maker", "g", "K", -.2), ("chips", "chips travel to the cloud", "g", "K", -.2)],
+  "round the loop", pace="mechanism")
+S("s11d", _a2("s11d"), "diagram", ED + " · a simplified model", ["diagram", "diegetic"], "GENUINE REVENUE, and where it began",
+  "Each sale is genuine revenue, yet part of the payment began as the chip maker's own investment", None,
+  [("genuine", "GENUINE REVENUE stamped", "g", "K", -.2), ("part", "the part at the fab grows", "g", "K", -.2), ("began", "a tracer runs back round the loop", "g", "K", -.2),
+   ("own", "began as the chip maker's own $1B", "f", "K", -.2), ("benefit", "all three glow", "g", "K", -.2)], "the twist: follow the money back to where it began", pace="mechanism")
+S("s11e", _a2("s11e"), "diagram", ED + " · a simplified model", ["diagram"], "a balance: customers' money against financed money",
+  "Analysts ask how much demand comes from paying customers and how much from financing within the industry", None,
+  [("analysts", "a balance appears", "g", "", -.2), ("demand", "it starts to swing", "g", "K", -.2), ("paying", "green coins in one pan", "g", "K", -.2),
+   ("financing", "marked money in the other", "g", "K", -.2), ("industry", "the beam hangs on the question", "g", "K", -.2)], "the analysts' question, weighed", pace="diagram")
+S("s11f", _a2("s11f"), "diagram", ED + " · a simplified model; illustrative values", ["diagram", "diegetic"], "the developer cracking; two losses counted",
   "If the developer struggles, the chip maker loses twice: its investment and the orders it expected", None,
-  [("and", "settle on the developer", "x", ""), ("struggles", "its lights go out", "g", "K"), ("twice", "two chip-maker lines dim together", "g", "K"),
-   ("orders", "'the orders it expected' dims", "g", "")], "settle on the weakest link")
-# ── q12 · three objects (planned) ────────────────────────────────────────────────────────────────────────────────
-S("q12a", "c05_17a", "diagram", "w5", ["diagram", "standalone-chart"], "three stakes from one chip maker",
-  "In the real industry, the ECB notes Nvidia's stakes in CoreWeave, OpenAI and Anthropic", None,
-  [("in", "pull back from the marked coin to the real landscape", "x", ""), ("nvidia", "the chip maker named", "f", "K"), ("coreweave", "a stake line to CoreWeave", "g", ""),
-   ("openai", "…to OpenAI", "g", ""), ("anthropic", "…to Anthropic", "g", "")], "pull back from the hypothetical to the real totals")
-S("q12b", "c05_17b", "diagram", "w5", ["diagram", "standalone-chart"], "brass, coral and an outline block",
-  f"IMF: {F['imf_deals'].fmt()} deals since 2023: about {F['imf_equity'].fmt()} in shares and {F['imf_debt'].fmt()} borrowed, for {F['imf_promised'].fmt()} of promised purchases", None,
-  [("international", "the IMF's count opens", "x", ""), ("14", "fourteen deal lines", "g", "K"), ("300", f"{F['imf_equity'].fmt()} arrives as a solid brass block (shares)", "g", "K"),
-   ("650", f"{F['imf_debt'].fmt()} as a solid coral block (borrowing)", "g", "K"), ("14", f"{F['imf_promised'].fmt()} as an outline, never filled (promised)", "g", "K", 0, 1)])
-S("q12c", "c05_17d", "insert", "w5", ["diegetic", "scene3d"], "a revenue meter on a loading dock that fills only on delivery",
-  "Promises are not revenue: revenue is earned as chips are delivered and computing provided; cash comes when buyers pay", None,
-  [("those", "the outline stays empty", "x", "K"), ("delivered", "a revenue meter ticks as a crate is delivered", "g", "K"), ("provided", "…and as computing runs", "g", ""),
-   ("cash", "cash arrives only when the buyer pays", "g", "K")],
-  None, "insert: the difference between a promise and revenue is a physical delivery, so we watch one crate land")
-# ── q13 · the filing, and the strand (planned) ───────────────────────────────────────────────────────────────────
-S("q13a", "c05_18", "diagram", "w5", ["diagram"], "a handshake between two stations",
-  "Such deals are not automatically fraud; partnerships can build useful technology", None,
-  [("such", "two stations linked", "x", ""), ("fraud", "no alarm: the link stays neutral", "g", "K"), ("partnerships", "a shared project lights between them", "g", "K")])
-S("q13b", "c05_20", "insert", "w8", ["photo-archive", "diegetic"], "Lucent's 2002 annual report on the evidence desk",
-  f"It has gone wrong before: Lucent financed its own customers, {F['lucent_commit'].fmt()} in loans and guarantees by September 2000", None,
-  [("but", "the evidence desk: Lucent's 2002 annual report", "x", ""), ("lucent", "the filing opens", "p", "K"), ("including", "an arrow from Lucent to its customers, start-ups among them: loans", "g", ""),
-   ("condition", "a margin note: financing as a condition of the sale", "g", ""), ("81", f"the commitments table: {F['lucent_commit'].fmt()}", "g", "K")],
-  "from a hypothetical to the record", "insert: the source document itself is the evidence")
-S("q13c", "c05_20b", "insert", "w8", ["diegetic", "2.5d"], "coral charge stamps",
-  f"When telecom collapsed, customers like Winstar went bankrupt; Lucent took about $2.6B of charges ({F['lucent_ch01'].fmt()} + {F['lucent_ch02'].fmt()})", None,
-  [("winstar", "Winstar's bankruptcy filing slides in", "p", "K"), ("26", f"coral stamps: {F['lucent_ch01'].fmt()} (FY2001) + {F['lucent_ch02'].fmt()} (FY2002)", "g", "K")],
-  insert="the stamps make the loss physical on the record")
-S("q13d", "c05_21", "medium", "w8", ["peeps", "diegetic"], "a cut fibre sample on the desk",
-  "The whole chain must earn enough from outside; otherwise it runs on expectations, which can change fast",
-  [dict(who="Dale (71)", wants="to understand what happened to his work", does="turns the cut fibre sample over in his fingers", feels="rueful")],
-  [("in", "on the desk, a cut fibre sample from 2001", "x", ""), ("external", "green arrives from outside the chain", "g", "K"), ("expectations", "a brass outline holds the chain up", "g", "K"),
-   ("frighteningly", "the outline wobbles and drops", "g", "K")])
+  [("struggles", "the developer dims and cracks", "g", "K", -.2), ("twice", "losses counter starts", "g", "K", -.2), ("investment", "shares $1B → $0.2B (illustrative)", "g", "K", -.2),
+   ("orders", "expected orders fade", "g", "K", -.2)], "the risk, shown", pace="diagram")
+# ── q12 · the real deals (built: act2.py) ────────────────────────────────────────────────────────────────────────
+S("s12a", _a2("s12a"), "diagram", ED + " · ECB FSR Nov 2026", ["diegetic", "diagram"], "one chip maker; three equal stake lines",
+  "The ECB notes Nvidia has taken stakes in its customers' world, including CoreWeave, OpenAI and Anthropic", None,
+  [("european", "the ECB source card", "f", "K", -.2), ("nvidia", "the chip maker, named", "g", "K", -.2), ("stakes", "stakes (shares owned)", "f", "K", -.2),
+   ("coreweave", "an arrow and certificate: CoreWeave", "g", "K", -.2), ("openai", "the same: OpenAI", "g", "K", -.2), ("anthropic", "the same: Anthropic", "g", "K", -.2)],
+  "from the model to the real industry", pace="diagram")
+S("s12b", _a2("s12b"), "chart", ED + " · IMF GFSR Oct 2026", ["diegetic", "standalone-chart"], "14 deal cards; three columns to scale",
+  "The IMF counted 14 deals since 2023: ~$300B of shares, ~$650B of borrowing, for ~$1.4T of promised purchases", None,
+  [("october", "the IMF source card", "f", "K", -.2), ("counted", "the deal counter", "f", "", -.2), ("14", "14 deal cards dealt", "g", "K", -.2),
+   ("investment", "the share column grows to $300B", "g", "K", -.2), ("borrowing", "the borrowing column grows from the lenders' edge to $650B", "g", "K", -.2),
+   ("exchange", "in exchange for", "g", "", -.2), ("trillion", "the $1.4T outline grows", "g", "K", -.2), ("promised", "promised future purchases", "f", "K", -.2)],
+  "the scale of the loops", pace="mechanism")
+S("s12c", _a2("s12c"), "diagram", ED + " · illustration of the accounting", ["diagram"], "NOT REVENUE YET; deliveries, then revenue, then cash",
+  "Promises are not revenue: revenue is earned on delivery; cash arrives when buyers pay", None,
+  [("not", "NOT REVENUE YET stamped", "g", "K", -.2), ("delivered", "deliveries leave; revenue meter rises", "g", "K", -.2),
+   ("cash", "cash meter waits", "g", "", -.2), ("pay", "coins arrive; cash rises", "g", "K", -.2)], "how the promise becomes money", pace="diagram")
+# ── q13 · it has gone wrong before (built: act2.py) ──────────────────────────────────────────────────────────────
+S("s13a", _a2("s13a"), "diagram", ED + " · a simplified model", ["diagram"], "a magnifier over the loop; a partnership product",
+  "Such arrangements are not automatically fraud; partnerships can develop useful technology", None,
+  [("arrangements", "a magnifier passes over the loop", "g", "", -.2), ("fraud", "the card answers: not by itself", "f", "K", -.2),
+   ("partnerships", "a link draws between two stations; a product appears", "g", "K", -.2)],
+  "fairness before the precedent", pace="diagram")
+S("s13b", _a2("s13b"), "diagram", ED + " · illustration", ["diagram"], "a supplier lending to its customers; the year rolling back",
+  "Supplier financing has gone badly wrong before", None,
+  [("supplier", "a supplier lends money and ships equipment to its customers", "g", "K", -.2),
+   ("badly", "the year rolls back 2026 → 2000; the frame warms to the archive tone", "g", "K", -.2)], "back to 2000", pace="transition")
+S("s13c", _a2("s13c"), "diagram", ED + " · Lucent Annual Report 2002", ["diegetic", "diagram"], "Lucent lending to customers; the $8.1B bar",
+  "Lucent financed customers, including start-ups, sometimes as a condition of winning contracts: $8.1B committed by Sep 2000", None,
+  [("equipment", "Lucent's station", "g", "K", -.2), ("financed", "loans and equipment flow to four customers; the start-ups light", "g", "K", -.2),
+   ("condition", "a contract ticks: financing included", "f", "K", -.2), ("committed", "the commitments bar grows, counting to $8.1B", "g", "K", -.2)], "the precedent, sourced", pace="mechanism")
+S("s13d", _a2("s13d"), "diagram", ED + " · Lucent Annual Report 2002", ["diegetic", "diagram"], "customers going dark; Winstar bankrupt; charges added",
+  "Telecom collapsed; customers such as Winstar went bankrupt; Lucent took about $2.6B in charges", None,
+  [("collapsed", "customers go dark one by one", "g", "K", -.2), ("winstar", "Winstar named", "f", "K", -.2), ("bankrupt", "BANKRUPT · Chapter 11", "g", "K", -.2),
+   ("took", "$1.8B FY2001 stamped", "g", "K", -.2), ("about", "$765M FY2002 stamped", "g", "K", -.2), ("billion", "the total counts to ≈ $2.6B", "g", "K", -.2)],
+  "how it ended", pace="diagram")
+S("s13e", _a2("s13e"), "diagram", ED + " · illustration", ["diagram"], "the chain on a deck; a green pillar of outside value",
+  "In the end the chain must generate enough external value to support the money invested", None,
+  [("end", "the chain on one deck", "g", "", -.2), ("investment", "invested money stacks on it", "g", "K", -.2),
+   ("generate", "a green pillar rises from the ground", "g", "K", -.2), ("external", "external economic value", "f", "K", -.2)], "the condition", pace="diagram")
+S("s13f", _a2("s13f"), "diagram", ED + " · illustration", ["diagram"], "the pillar shrinking; dashed expectations; one giving way",
+  "Otherwise the system depends on expectations, and expectations can change quickly", None,
+  [("system", "the green pillar shrinks", "g", "K", -.2), ("dependent", "dashed pillars of expectation rise", "g", "K", -.2), ("expectations", "expectations about the future", "f", "K", -.2),
+   ("change", "one flickers", "g", "", -.2), ("frighteningly", "it gives way; the deck tips", "g", "K", -.2)], "the end of the act", pace="diagram")
 # ── q14 · the cash ledger at the site office (planned) ───────────────────────────────────────────────────────────
 S("q14a", "c06_01", "medium", "w4", ["peeps", "diegetic"], "the ledger board in the site office",
   "How the build is financed matters", [dict(who="Ines", wants="her shift's paperwork done", does="pins the day's sheet on the office board", feels="tired")],
@@ -598,7 +652,7 @@ def build():
                      "transition_in": {"motive": motive or "continuity: the same world, the camera moves to the next thing the narration names"},
                      **({"acting": acting} if acting else {}), **({"insert_reason": insert} if insert else {}),
                      "camera": cam, "lighting": "the world's key light (lightfx); people lit to match (kit/peeps.js light)",
-                     "components": tech, "status": "built" if q["id"] in ("q01", "q02", "q03", "q04", "q05", "q06", "q07", "q11") else "planned",
+                     "components": tech, "status": "built" if q["id"] in ("q01", "q02", "q03", "q04", "q05", "q06", "q07", "q08", "q09", "q10", "q11", "q12", "q13") else "planned",
                      **({"hold_reason": "a mechanism or chart that develops step by step on its words within one composition"} if b - a > 6 else {})})
     # every clause the narrator speaks is shown: an authored event, or an explicit hold of the composition on screen
     from importlib import util

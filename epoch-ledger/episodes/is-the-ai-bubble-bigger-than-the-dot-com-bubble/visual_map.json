@@ -417,240 +417,335 @@
    "purpose": "The internet was real; the unrealistic financial expectations were the illusion, and that distinction is the lens for AI"
   },
   {
-   "id": "q08a",
+   "id": "s08a",
    "t0": 338.136,
+   "t1": 346.021,
+   "pace": "illustration",
+   "medium": "kinetic-type",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Around 2022 an AI boom began: generative AI spread widely"
+  },
+  {
+   "id": "s08b",
+   "t0": 346.021,
    "t1": 358.234,
    "pace": "illustration",
-   "medium": "peeps",
+   "medium": "diegetic",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "AI became something ordinary people could use: ask a machine to write, code or draw"
+   "purpose": "Anyone can ask it to write, code, draw or help; businesses use it to cut costs and create services"
   },
   {
-   "id": "q08b",
+   "id": "s08c",
    "t0": 358.234,
    "t1": 368.017,
-   "pace": "illustration",
-   "medium": "scene3d",
+   "pace": "mechanism",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "AI needs more than software: a vast physical system"
+   "purpose": "Behind the software lies a vast physical system"
   },
   {
-   "id": "q08c",
+   "id": "s08d",
    "t0": 368.017,
-   "t1": 387.764,
+   "t1": 373.166,
    "pace": "illustration",
-   "medium": "three_kit",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Processors, servers, cooling and power, each revealed on its word"
+   "purpose": "Specialized processors perform enormous numbers of calculations"
   },
   {
-   "id": "q09a",
+   "id": "s08e",
+   "t0": 373.166,
+   "t1": 387.764,
+   "pace": "mechanism",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Servers sit in data centres; cooling stops them overheating; power networks keep them running"
+  },
+  {
+   "id": "s09a",
    "t0": 387.764,
+   "t1": 392.412,
+   "pace": "illustration",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Building this takes substantial investment"
+  },
+  {
+   "id": "s09b",
+   "t0": 392.412,
    "t1": 414.977,
-   "pace": "diagram",
-   "medium": "standalone-chart",
+   "pace": "mechanism",
+   "medium": "diegetic",
    "introduces": [
     "information"
    ],
-   "purpose": "The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030"
+   "purpose": "The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030"
   },
   {
-   "id": "q09b",
+   "id": "s09c",
    "t0": 414.977,
+   "t1": 427.927,
+   "pace": "diagram",
+   "medium": "diegetic",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "It is a forecast, not money spent; estimates vary and include all capital spending, not only AI"
+  },
+  {
+   "id": "s09d",
+   "t0": 427.927,
    "t1": 431.906,
-   "pace": "diagram",
-   "medium": "standalone-chart",
+   "pace": "illustration",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "It is a forecast, estimates vary, and it covers all their capital spending, not only AI"
+   "purpose": "Even so, it shows the sheer scale"
   },
   {
-   "id": "q09c",
+   "id": "s09e",
    "t0": 431.906,
-   "t1": 448.022,
-   "pace": "diagram",
-   "medium": "scene3d",
+   "t1": 440.346,
+   "pace": "illustration",
+   "medium": "diagram",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "Spending now on expected value; spending is not the same as earning a return"
+   "purpose": "Companies spend today expecting AI services to generate value tomorrow"
   },
   {
-   "id": "q10a",
+   "id": "s09f",
+   "t0": 440.346,
+   "t1": 448.022,
+   "pace": "illustration",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Spending money and earning profitable returns are different things"
+  },
+  {
+   "id": "s10a",
    "t0": 448.022,
+   "t1": 454.845,
+   "pace": "illustration",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "To understand the risks, imagine a simplified economy"
+  },
+  {
+   "id": "s10b",
+   "t0": 454.845,
    "t1": 481.06,
    "pace": "mechanism",
-   "medium": "scene3d",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "A simplified AI economy: chips, cloud, developer, customers"
+   "purpose": "Chip maker → cloud provider → AI developer → businesses and customers, each paying the one before"
   },
   {
-   "id": "q10b",
+   "id": "s10c",
    "t0": 481.06,
    "t1": 498.16,
    "pace": "mechanism",
-   "medium": "scene3d",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Money flows through; only final customers bring in new revenue from outside; investors' money is funding, not sales"
+   "purpose": "Money supports every company's revenue, but only final customers bring new money from outside; investors and lenders bring funding, not sales"
   },
   {
-   "id": "q10c",
+   "id": "s10d",
    "t0": 498.16,
    "t1": 518.356,
    "pace": "mechanism",
-   "medium": "scene3d",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "When demand grows, everyone benefits"
+   "purpose": "When demand grows, the whole chain benefits, and investors anticipate higher future profits"
   },
   {
-   "id": "q11a",
+   "id": "s11a",
    "t0": 518.356,
+   "t1": 524.539,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "But companies in the system can finance one another"
+  },
+  {
+   "id": "s11b",
+   "t0": 524.539,
    "t1": 535.127,
    "pace": "mechanism",
-   "medium": "scene3d",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "A chip maker invests $1B in an AI developer for shares: it is booked as an investment (an asset), not a sale, so revenue stays empty"
+   "purpose": "The chip maker invests $1B in the developer for shares: an investment, not a sale"
   },
   {
-   "id": "q11c",
+   "id": "s11c",
    "t0": 535.127,
-   "t1": 540.485,
-   "pace": "mechanism",
-   "medium": "scene3d",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "The developer pays the cloud for computing: real revenue as computing is provided"
-  },
-  {
-   "id": "q11d",
-   "t0": 540.485,
    "t1": 546.196,
    "pace": "mechanism",
-   "medium": "scene3d",
+   "medium": "diagram",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "The cloud company buys more chips from the original chip maker"
+   "purpose": "The developer spends part on computing; the cloud provider buys chips from the original chip maker"
   },
   {
-   "id": "q11e",
+   "id": "s11d",
    "t0": 546.196,
-   "t1": 570.326,
+   "t1": 559.315,
    "pace": "mechanism",
-   "medium": "scene3d",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Both sales are genuine, but part of the money began as the chip maker's own investment; analysts ask how much demand comes from paying customers"
+   "purpose": "Each sale is genuine revenue, yet part of the payment began as the chip maker's own investment"
   },
   {
-   "id": "q11f",
+   "id": "s11e",
+   "t0": 559.315,
+   "t1": 570.326,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Analysts ask how much demand comes from paying customers and how much from financing within the industry"
+  },
+  {
+   "id": "s11f",
    "t0": 570.326,
    "t1": 578.154,
-   "pace": "mechanism",
-   "medium": "scene3d",
+   "pace": "diagram",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
    "purpose": "If the developer struggles, the chip maker loses twice: its investment and the orders it expected"
   },
   {
-   "id": "q12a",
+   "id": "s12a",
    "t0": 578.154,
    "t1": 591.498,
-   "pace": "diagram",
-   "medium": "diagram",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "In the real industry, the ECB notes Nvidia's stakes in CoreWeave, OpenAI and Anthropic"
-  },
-  {
-   "id": "q12b",
-   "t0": 591.498,
-   "t1": 615.949,
-   "pace": "diagram",
-   "medium": "diagram",
-   "introduces": [
-    "information"
-   ],
-   "purpose": "IMF: 14 deals since 2023: about $300B in shares and $650B borrowed, for $1.4T of promised purchases"
-  },
-  {
-   "id": "q12c",
-   "t0": 615.949,
-   "t1": 627.44,
    "pace": "diagram",
    "medium": "diegetic",
    "introduces": [
     "information"
    ],
-   "purpose": "Promises are not revenue: revenue is earned as chips are delivered and computing provided; cash comes when buyers pay"
+   "purpose": "The ECB notes Nvidia has taken stakes in its customers' world, including CoreWeave, OpenAI and Anthropic"
   },
   {
-   "id": "q13a",
-   "t0": 627.44,
-   "t1": 639.063,
-   "pace": "illustration",
+   "id": "s12b",
+   "t0": 591.498,
+   "t1": 615.949,
+   "pace": "mechanism",
+   "medium": "diegetic",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "The IMF counted 14 deals since 2023: ~$300B of shares, ~$650B of borrowing, for ~$1.4T of promised purchases"
+  },
+  {
+   "id": "s12c",
+   "t0": 615.949,
+   "t1": 627.44,
+   "pace": "diagram",
    "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "Such deals are not automatically fraud; partnerships can build useful technology"
+   "purpose": "Promises are not revenue: revenue is earned on delivery; cash arrives when buyers pay"
   },
   {
-   "id": "q13b",
-   "t0": 639.063,
-   "t1": 662.83,
-   "pace": "illustration",
-   "medium": "photo-archive",
+   "id": "s13a",
+   "t0": 627.44,
+   "t1": 639.063,
+   "pace": "diagram",
+   "medium": "diagram",
    "introduces": [
     "information"
    ],
-   "purpose": "It has gone wrong before: Lucent financed its own customers, $8.1B in loans and guarantees by September 2000"
+   "purpose": "Such arrangements are not automatically fraud; partnerships can develop useful technology"
   },
   {
-   "id": "q13c",
+   "id": "s13b",
+   "t0": 639.063,
+   "t1": 644.733,
+   "pace": "transition",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Supplier financing has gone badly wrong before"
+  },
+  {
+   "id": "s13c",
+   "t0": 644.733,
+   "t1": 662.83,
+   "pace": "mechanism",
+   "medium": "diegetic",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Lucent financed customers, including start-ups, sometimes as a condition of winning contracts: $8.1B committed by Sep 2000"
+  },
+  {
+   "id": "s13d",
    "t0": 662.83,
    "t1": 674.086,
-   "pace": "illustration",
+   "pace": "diagram",
    "medium": "diegetic",
    "introduces": [
     "information",
     "consequence"
    ],
-   "purpose": "When telecom collapsed, customers like Winstar went bankrupt; Lucent took about $2.6B of charges ($1.8B + $765M)"
+   "purpose": "Telecom collapsed; customers such as Winstar went bankrupt; Lucent took about $2.6B in charges"
   },
   {
-   "id": "q13d",
+   "id": "s13e",
    "t0": 674.086,
-   "t1": 694.772,
-   "pace": "illustration",
-   "medium": "peeps",
+   "t1": 682.957,
+   "pace": "diagram",
+   "medium": "diagram",
    "introduces": [
-    "action",
     "information"
    ],
-   "purpose": "The whole chain must earn enough from outside; otherwise it runs on expectations, which can change fast"
+   "purpose": "In the end the chain must generate enough external value to support the money invested"
+  },
+  {
+   "id": "s13f",
+   "t0": 682.957,
+   "t1": 694.772,
+   "pace": "diagram",
+   "medium": "diagram",
+   "introduces": [
+    "information"
+   ],
+   "purpose": "Otherwise the system depends on expectations, and expectations can change quickly"
   },
   {
    "id": "q14a",
@@ -1982,427 +2077,968 @@
    }
   },
   {
-   "id": "k_q08a_accessible",
-   "idea": "he asks it; it answers",
+   "id": "k_s08a_accelerated",
+   "idea": "lights spread outward from it across the frame",
    "anchor": {
-    "word": "accessible",
+    "word": "accelerated",
     "n": 1
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_q08a_draw",
-   "idea": "a drawing",
+   "id": "k_s08a_generative",
+   "idea": "the spread accelerates: hundreds of points light",
+   "anchor": {
+    "word": "generative",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08a_widely",
+   "idea": "a ring closes around the whole field",
+   "anchor": {
+    "word": "widely",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08b_write",
+   "idea": "a letter types itself",
+   "anchor": {
+    "word": "write",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08b_code",
+   "idea": "code types itself",
+   "anchor": {
+    "word": "code",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08b_draw",
+   "idea": "a drawing draws itself",
    "anchor": {
     "word": "draw",
     "n": 1
    }
   },
   {
-   "id": "k_q08b_physical",
-   "idea": "it runs along the fibre into the campus",
+   "id": "k_s08b_help",
+   "idea": "a checklist ticks",
    "anchor": {
-    "word": "physical",
+    "word": "help",
     "n": 1
    }
   },
   {
-   "id": "k_q08c_specialized",
-   "idea": "a processor, its die lit",
+   "id": "k_s08b_businesses",
+   "idea": "a business panel slides in",
+   "anchor": {
+    "word": "businesses",
+    "n": 6
+   }
+  },
+  {
+   "id": "k_s08b_cut",
+   "idea": "a cost bar shrinks from 20 minutes to 2",
+   "anchor": {
+    "word": "cut",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08b_create",
+   "idea": "a NEW SERVICE card is stamped",
+   "anchor": {
+    "word": "create",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08c_requires",
+   "idea": "a cable leaves the prompt and goes underground",
+   "anchor": {
+    "word": "requires",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08c_advanced",
+   "idea": "isometric halls grow on its path",
+   "anchor": {
+    "word": "advanced",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s08c_vast",
+   "idea": "more halls; their lights come on",
+   "anchor": {
+    "word": "vast",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08d_specialized",
+   "idea": "an isometric chip assembles; 16 cores",
    "anchor": {
     "word": "specialized",
     "n": 2
    }
   },
   {
-   "id": "k_q08c_servers",
-   "idea": "pull back: rows of servers",
+   "id": "k_s08d_perform",
+   "idea": "pulses run from the cores into a number matrix",
+   "anchor": {
+    "word": "perform",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08d_enormous",
+   "idea": "a counter runs up",
+   "anchor": {
+    "word": "enormous",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s08e_servers",
+   "idea": "racks grow row by row; LEDs light",
    "anchor": {
     "word": "servers",
     "n": 1
    }
   },
   {
-   "id": "k_q08c_cooling",
-   "idea": "the chillers on the roof",
+   "id": "k_s08e_cooling",
+   "idea": "heat glows; the chip gauge climbs",
    "anchor": {
     "word": "cooling",
     "n": 1
    }
   },
   {
-   "id": "k_q08c_electricity",
-   "idea": "the substation feeding it",
+   "id": "k_s08e_prevent",
+   "idea": "a chiller starts; drops travel the cooling loop",
+   "anchor": {
+    "word": "prevent",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08e_electricity",
+   "idea": "pylons rise; the wire draws",
    "anchor": {
     "word": "electricity",
     "n": 1
    }
   },
   {
-   "id": "k_q09a_european",
-   "idea": "a brass outline bar begins to rise (FORECAST)",
+   "id": "k_s08e_energy",
+   "idea": "bolts travel the wire into the hall",
+   "anchor": {
+    "word": "energy",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s08e_keep",
+   "idea": "the meter counts up",
+   "anchor": {
+    "word": "keep",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09a_building",
+   "idea": "money bundles flow into a site",
+   "anchor": {
+    "word": "building",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s09a_substantial",
+   "idea": "halls grow under them",
+   "anchor": {
+    "word": "substantial",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09b_european",
+   "idea": "its passage; a highlight sweeps the quoted line",
    "anchor": {
     "word": "european",
     "n": 1
    }
   },
   {
-   "id": "k_q09a_alphabet",
-   "idea": "seven names along its base, each on its word",
+   "id": "k_s09b_cumulative",
+   "idea": "capital spending defined",
    "anchor": {
-    "word": "alphabet",
+    "word": "cumulative",
     "n": 1
    }
   },
   {
-   "id": "k_q09a_55",
-   "idea": "the bar reaches $5.5T by 2030",
+   "id": "k_s09b_seven",
+   "idea": "seven equal name plates, each on its word",
    "anchor": {
-    "word": "55",
+    "word": "seven",
     "n": 1
    }
   },
   {
-   "id": "k_q09b_forecast",
-   "idea": "a FORECAST stamp",
+   "id": "k_s09b_approximately",
+   "idea": "an outline tower grows, counting",
+   "anchor": {
+    "word": "approximately",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09b_trillion",
+   "idea": "$5.5T · FORECAST",
+   "anchor": {
+    "word": "trillion",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09c_forecast",
+   "idea": "FORECAST stamped",
    "anchor": {
     "word": "forecast",
     "n": 1
    }
   },
   {
-   "id": "k_q09b_vary",
-   "idea": "a wide range band",
+   "id": "k_s09c_not",
+   "idea": "a receipt stamped NOT YET SPENT",
+   "anchor": {
+    "word": "not",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s09c_vary",
+   "idea": "a range band widens",
    "anchor": {
     "word": "vary",
     "n": 1
    }
   },
   {
-   "id": "k_q09c_companies",
-   "idea": "brass spending flows into the hall",
+   "id": "k_s09c_include",
+   "idea": "tiles split AI from other spending",
+   "anchor": {
+    "word": "include",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09c_only",
+   "idea": "the estimate does not separate the two",
+   "anchor": {
+    "word": "only",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09d_shows",
+   "idea": "a ruler climbs $1T…$5T",
+   "anchor": {
+    "word": "shows",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09d_scale",
+   "idea": "it towers over the campus",
+   "anchor": {
+    "word": "scale",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09e_companies",
+   "idea": "coins flow into a site: today",
    "anchor": {
     "word": "companies",
     "n": 10
    }
   },
   {
-   "id": "k_q09c_tomorrow",
-   "idea": "a green returns meter waits, empty",
+   "id": "k_s09e_expect",
+   "idea": "an arrow grows to the future",
    "anchor": {
-    "word": "tomorrow",
+    "word": "expect",
     "n": 1
    }
   },
   {
-   "id": "k_q09c_different",
-   "idea": "the two split apart",
+   "id": "k_s09e_generate",
+   "idea": "an outline of tomorrow's value",
+   "anchor": {
+    "word": "generate",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s09f_spending",
+   "idea": "the spending gauge fills",
+   "anchor": {
+    "word": "spending",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s09f_earning",
+   "idea": "the returns gauge stays low",
+   "anchor": {
+    "word": "earning",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s09f_different",
+   "idea": "≠",
    "anchor": {
     "word": "different",
     "n": 1
    }
   },
   {
-   "id": "k_q10a_semiconductor",
-   "idea": "the chip plant lights",
+   "id": "k_s10a_imagine",
+   "idea": "four plots mark out",
+   "anchor": {
+    "word": "imagine",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s10b_semiconductor",
+   "idea": "the chip fab grows",
    "anchor": {
     "word": "semiconductor",
     "n": 2
    }
   },
   {
-   "id": "k_q10a_cloud",
-   "idea": "the cloud campus lights",
+   "id": "k_s10b_chips",
+   "idea": "chips travel to the next plot",
+   "anchor": {
+    "word": "chips",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s10b_cloud",
+   "idea": "the cloud station grows; coins pay back",
    "anchor": {
     "word": "cloud",
     "n": 1
    }
   },
   {
-   "id": "k_q10a_developer",
-   "idea": "the developer's office lights",
+   "id": "k_s10b_developer",
+   "idea": "the developer station grows",
    "anchor": {
     "word": "developer",
     "n": 1
    }
   },
   {
-   "id": "k_q10a_finally",
-   "idea": "the customers' town lights",
+   "id": "k_s10b_rents",
+   "idea": "computing pulses flow; coins back",
    "anchor": {
-    "word": "finally",
+    "word": "rents",
     "n": 1
    }
   },
   {
-   "id": "k_q10b_money",
-   "idea": "payments travel along the road",
+   "id": "k_s10b_businesses",
+   "idea": "the town grows",
+   "anchor": {
+    "word": "businesses",
+    "n": 7
+   }
+  },
+  {
+   "id": "k_s10b_pay",
+   "idea": "services out, coins in",
+   "anchor": {
+    "word": "pay",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s10c_money",
+   "idea": "revenue meters rise on each station",
    "anchor": {
     "word": "money",
     "n": 8
    }
   },
   {
-   "id": "k_q10b_only",
-   "idea": "green enters only from the town",
+   "id": "k_s10c_only",
+   "idea": "green coins enter only from outside",
    "anchor": {
     "word": "only",
     "n": 2
    }
   },
   {
-   "id": "k_q10b_investors",
-   "idea": "a funding gate adds brass and coral",
+   "id": "k_s10c_new",
+   "idea": "one green coin is followed through the whole chain",
+   "anchor": {
+    "word": "new",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s10c_investors",
+   "idea": "blue bundles fill funding gauges",
    "anchor": {
     "word": "investors",
     "n": 10
    }
   },
   {
-   "id": "k_q10c_when",
-   "idea": "more green from the town",
+   "id": "k_s10c_funding",
+   "idea": "funding, not sales",
    "anchor": {
-    "word": "when",
+    "word": "funding",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s10d_demand",
+   "idea": "more houses and people",
+   "anchor": {
+    "word": "demand",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s10d_entire",
+   "idea": "flows thicken along the chain",
+   "anchor": {
+    "word": "entire",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s10d_chip",
+   "idea": "the chip meter rises",
+   "anchor": {
+    "word": "chip",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s10d_cloud",
+   "idea": "the cloud meter rises",
+   "anchor": {
+    "word": "cloud",
     "n": 3
    }
   },
   {
-   "id": "k_q10c_investors",
-   "idea": "brass expectations rise over it all",
+   "id": "k_s10d_ai",
+   "idea": "the developer meter rises",
+   "anchor": {
+    "word": "ai",
+    "n": 8
+   }
+  },
+  {
+   "id": "k_s10d_investors",
+   "idea": "a dashed arrow: expected future profits",
    "anchor": {
     "word": "investors",
     "n": 11
    }
   },
   {
-   "id": "k_q11a_finance",
-   "idea": "a faint brass loop previews 'one another'",
+   "id": "k_s11a_businesses",
+   "idea": "the row moves into a triangle; the town fades",
+   "anchor": {
+    "word": "businesses",
+    "n": 8
+   }
+  },
+  {
+   "id": "k_s11a_finance",
+   "idea": "loop arrows draw between them",
    "anchor": {
     "word": "finance",
     "n": 2
    }
   },
   {
-   "id": "k_q11a_investing",
-   "idea": "the $1B leaves the chip maker for the developer; shares come back",
+   "id": "k_s11b_investing",
+   "idea": "the marked $1B travels to the developer",
    "anchor": {
     "word": "investing",
     "n": 2
    }
   },
   {
-   "id": "k_q11a_investment",
-   "idea": "a hand writes 'Stake in AI developer +$1B' under ASSETS, hovers over REVENUE and writes a dash",
+   "id": "k_s11b_developer",
+   "idea": "its ledger counts to $1B",
    "anchor": {
-    "word": "investment",
-    "n": 5
-   },
-   "action": true
+    "word": "developer",
+    "n": 2
+   }
   },
   {
-   "id": "k_q11c_computing",
-   "idea": "a payment leaves the developer; computing flows back and the cloud books revenue",
+   "id": "k_s11b_exchange",
+   "idea": "a share certificate travels back",
    "anchor": {
-    "word": "computing",
+    "word": "exchange",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s11b_investment",
+   "idea": "the fab books investment in shares",
+   "anchor": {
+    "word": "investment",
     "n": 5
    }
   },
   {
-   "id": "k_q11d_purchases",
-   "idea": "Ines waves it in; the racks roll past her with a green 'chips sold' tag",
+   "id": "k_s11b_sale",
+   "idea": "revenue $0 ringed: not a sale",
    "anchor": {
-    "word": "purchases",
+    "word": "sale",
     "n": 2
-   },
-   "action": true
+   }
   },
   {
-   "id": "k_q11e_genuine",
-   "idea": "'genuine' on both books",
+   "id": "k_s11c_uses",
+   "idea": "part of the money travels to the cloud",
+   "anchor": {
+    "word": "uses",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s11c_purchase",
+   "idea": "computing flows back; the cloud books a sale",
+   "anchor": {
+    "word": "purchase",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s11c_provider",
+   "idea": "the part travels on to the chip maker",
+   "anchor": {
+    "word": "provider",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s11c_chips",
+   "idea": "chips travel to the cloud",
+   "anchor": {
+    "word": "chips",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s11d_genuine",
+   "idea": "GENUINE REVENUE stamped",
    "anchor": {
     "word": "genuine",
     "n": 1
    }
   },
   {
-   "id": "k_q11e_money",
-   "idea": "a brass trace runs the loop back to the start",
+   "id": "k_s11d_part",
+   "idea": "the part at the fab grows",
    "anchor": {
-    "word": "money",
-    "n": 10
+    "word": "part",
+    "n": 3
    }
   },
   {
-   "id": "k_q11e_benefit",
-   "idea": "the three places brighten",
+   "id": "k_s11d_began",
+   "idea": "a tracer runs back round the loop",
+   "anchor": {
+    "word": "began",
+    "n": 7
+   }
+  },
+  {
+   "id": "k_s11d_own",
+   "idea": "began as the chip maker's own $1B",
+   "anchor": {
+    "word": "own",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s11d_benefit",
+   "idea": "all three glow",
    "anchor": {
     "word": "benefit",
     "n": 2
    }
   },
   {
-   "id": "k_q11e_paying",
-   "idea": "green from the town",
+   "id": "k_s11e_demand",
+   "idea": "it starts to swing",
+   "anchor": {
+    "word": "demand",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s11e_paying",
+   "idea": "green coins in one pan",
    "anchor": {
     "word": "paying",
-    "n": 1
+    "n": 2
    }
   },
   {
-   "id": "k_q11e_continued",
-   "idea": "the brass loop pulses",
+   "id": "k_s11e_financing",
+   "idea": "marked money in the other",
    "anchor": {
-    "word": "continued",
-    "n": 3
+    "word": "financing",
+    "n": 2
    }
   },
   {
-   "id": "k_q11f_struggles",
-   "idea": "its lights go out",
+   "id": "k_s11e_industry",
+   "idea": "the beam hangs on the question",
+   "anchor": {
+    "word": "industry",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s11f_struggles",
+   "idea": "the developer dims and cracks",
    "anchor": {
     "word": "struggles",
     "n": 1
    }
   },
   {
-   "id": "k_q11f_twice",
-   "idea": "two chip-maker lines dim together",
+   "id": "k_s11f_twice",
+   "idea": "losses counter starts",
    "anchor": {
     "word": "twice",
     "n": 1
    }
   },
   {
-   "id": "k_q12a_nvidia",
-   "idea": "the chip maker named",
+   "id": "k_s11f_investment",
+   "idea": "shares $1B → $0.2B (illustrative)",
+   "anchor": {
+    "word": "investment",
+    "n": 7
+   }
+  },
+  {
+   "id": "k_s11f_orders",
+   "idea": "expected orders fade",
+   "anchor": {
+    "word": "orders",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s12a_european",
+   "idea": "the ECB source card",
+   "anchor": {
+    "word": "european",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s12a_nvidia",
+   "idea": "the chip maker, named",
    "anchor": {
     "word": "nvidia",
     "n": 2
    }
   },
   {
-   "id": "k_q12b_14",
-   "idea": "fourteen deal lines",
+   "id": "k_s12a_stakes",
+   "idea": "stakes (shares owned)",
+   "anchor": {
+    "word": "stakes",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s12a_coreweave",
+   "idea": "an arrow and certificate: CoreWeave",
+   "anchor": {
+    "word": "coreweave",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s12a_openai",
+   "idea": "the same: OpenAI",
+   "anchor": {
+    "word": "openai",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s12a_anthropic",
+   "idea": "the same: Anthropic",
+   "anchor": {
+    "word": "anthropic",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s12b_october",
+   "idea": "the IMF source card",
+   "anchor": {
+    "word": "october",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s12b_14",
+   "idea": "14 deal cards dealt",
    "anchor": {
     "word": "14",
     "n": 1
    }
   },
   {
-   "id": "k_q12b_300",
-   "idea": "$300B arrives as a solid brass block (shares)",
+   "id": "k_s12b_investment",
+   "idea": "the share column grows to $300B",
    "anchor": {
-    "word": "300",
+    "word": "investment",
+    "n": 8
+   }
+  },
+  {
+   "id": "k_s12b_borrowing",
+   "idea": "the borrowing column grows from the lenders' edge to $650B",
+   "anchor": {
+    "word": "borrowing",
     "n": 1
    }
   },
   {
-   "id": "k_q12b_650",
-   "idea": "$650B as a solid coral block (borrowing)",
+   "id": "k_s12b_trillion",
+   "idea": "the $1.4T outline grows",
    "anchor": {
-    "word": "650",
-    "n": 1
-   }
-  },
-  {
-   "id": "k_q12b_14",
-   "idea": "$1.4T as an outline, never filled (promised)",
-   "anchor": {
-    "word": "14",
+    "word": "trillion",
     "n": 2
    }
   },
   {
-   "id": "k_q12c_those",
-   "idea": "the outline stays empty",
+   "id": "k_s12b_promised",
+   "idea": "promised future purchases",
    "anchor": {
-    "word": "those",
-    "n": 3
+    "word": "promised",
+    "n": 1
    }
   },
   {
-   "id": "k_q12c_delivered",
-   "idea": "a revenue meter ticks as a crate is delivered",
+   "id": "k_s12c_not",
+   "idea": "NOT REVENUE YET stamped",
+   "anchor": {
+    "word": "not",
+    "n": 6
+   }
+  },
+  {
+   "id": "k_s12c_delivered",
+   "idea": "deliveries leave; revenue meter rises",
    "anchor": {
     "word": "delivered",
     "n": 1
    }
   },
   {
-   "id": "k_q12c_cash",
-   "idea": "cash arrives only when the buyer pays",
+   "id": "k_s12c_pay",
+   "idea": "coins arrive; cash rises",
    "anchor": {
-    "word": "cash",
-    "n": 1
+    "word": "pay",
+    "n": 2
    }
   },
   {
-   "id": "k_q13a_fraud",
-   "idea": "no alarm: the link stays neutral",
+   "id": "k_s13a_fraud",
+   "idea": "the card answers: not by itself",
    "anchor": {
     "word": "fraud",
     "n": 1
    }
   },
   {
-   "id": "k_q13a_partnerships",
-   "idea": "a shared project lights between them",
+   "id": "k_s13a_partnerships",
+   "idea": "a link draws between two stations; a product appears",
    "anchor": {
     "word": "partnerships",
     "n": 1
    }
   },
   {
-   "id": "k_q13b_lucent",
-   "idea": "the filing opens",
+   "id": "k_s13b_supplier",
+   "idea": "a supplier lends money and ships equipment to its customers",
    "anchor": {
-    "word": "lucent",
+    "word": "supplier",
     "n": 1
    }
   },
   {
-   "id": "k_q13b_81",
-   "idea": "the commitments table: $8.1B",
+   "id": "k_s13b_badly",
+   "idea": "the year rolls back 2026 → 2000; the frame warms to the archive tone",
    "anchor": {
-    "word": "81",
+    "word": "badly",
     "n": 1
    }
   },
   {
-   "id": "k_q13c_winstar",
-   "idea": "Winstar's bankruptcy filing slides in",
+   "id": "k_s13c_equipment",
+   "idea": "Lucent's station",
+   "anchor": {
+    "word": "equipment",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s13c_financed",
+   "idea": "loans and equipment flow to four customers; the start-ups light",
+   "anchor": {
+    "word": "financed",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s13c_condition",
+   "idea": "a contract ticks: financing included",
+   "anchor": {
+    "word": "condition",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s13c_committed",
+   "idea": "the commitments bar grows, counting to $8.1B",
+   "anchor": {
+    "word": "committed",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s13d_collapsed",
+   "idea": "customers go dark one by one",
+   "anchor": {
+    "word": "collapsed",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s13d_winstar",
+   "idea": "Winstar named",
    "anchor": {
     "word": "winstar",
     "n": 1
    }
   },
   {
-   "id": "k_q13c_26",
-   "idea": "coral stamps: $1.8B (FY2001) + $765M (FY2002)",
+   "id": "k_s13d_bankrupt",
+   "idea": "BANKRUPT · Chapter 11",
    "anchor": {
-    "word": "26",
+    "word": "bankrupt",
     "n": 1
    }
   },
   {
-   "id": "k_q13d_external",
-   "idea": "green arrives from outside the chain",
+   "id": "k_s13d_took",
+   "idea": "$1.8B FY2001 stamped",
+   "anchor": {
+    "word": "took",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s13d_about",
+   "idea": "$765M FY2002 stamped",
+   "anchor": {
+    "word": "about",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s13d_billion",
+   "idea": "the total counts to ≈ $2.6B",
+   "anchor": {
+    "word": "billion",
+    "n": 5
+   }
+  },
+  {
+   "id": "k_s13e_investment",
+   "idea": "invested money stacks on it",
+   "anchor": {
+    "word": "investment",
+    "n": 9
+   }
+  },
+  {
+   "id": "k_s13e_generate",
+   "idea": "a green pillar rises from the ground",
+   "anchor": {
+    "word": "generate",
+    "n": 2
+   }
+  },
+  {
+   "id": "k_s13e_external",
+   "idea": "external economic value",
    "anchor": {
     "word": "external",
     "n": 2
    }
   },
   {
-   "id": "k_q13d_expectations",
-   "idea": "a brass outline holds the chain up",
+   "id": "k_s13f_system",
+   "idea": "the green pillar shrinks",
+   "anchor": {
+    "word": "system",
+    "n": 3
+   }
+  },
+  {
+   "id": "k_s13f_dependent",
+   "idea": "dashed pillars of expectation rise",
+   "anchor": {
+    "word": "dependent",
+    "n": 1
+   }
+  },
+  {
+   "id": "k_s13f_expectations",
+   "idea": "expectations about the future",
    "anchor": {
     "word": "expectations",
     "n": 2
    }
   },
   {
-   "id": "k_q13d_frighteningly",
-   "idea": "the outline wobbles and drops",
+   "id": "k_s13f_frighteningly",
+   "idea": "it gives way; the deck tips",
    "anchor": {
     "word": "frighteningly",
     "n": 1
@@ -6632,14 +7268,14 @@
    ]
   },
   {
-   "id": "q08a.1",
+   "id": "s08a.1",
    "anchor": {
-    "word": "the",
-    "n": 31
+    "word": "boom",
+    "n": 3
    },
-   "offset": -0.23,
-   "shot": "q08a",
-   "what": "the kitchen, 2026: Dale with a phone",
+   "offset": -0.25,
+   "shot": "s08a",
+   "what": "a prompt box types a request; a first light answers",
    "medium": "cut",
    "region": [
     0,
@@ -6649,15 +7285,15 @@
    ]
   },
   {
-   "id": "q08a.2",
+   "id": "s08a.2",
    "anchor": {
-    "word": "accessible",
+    "word": "accelerated",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08a",
-   "what": "he asks it; it answers",
-   "medium": "character-action",
+   "offset": -0.2,
+   "shot": "s08a",
+   "what": "lights spread outward from it across the frame",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -6665,53 +7301,115 @@
     1
    ],
    "depicts": [
-    "k_q08a_accessible"
-   ],
-   "shows_action": true
+    "k_s08a_accelerated"
+   ]
   },
   {
-   "id": "q08a.3",
+   "id": "s08a.3",
+   "anchor": {
+    "word": "generative",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08a",
+   "what": "the spread accelerates: hundreds of points light",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08a_generative"
+   ]
+  },
+  {
+   "id": "s08a.4",
+   "anchor": {
+    "word": "widely",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08a",
+   "what": "a ring closes around the whole field",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08a_widely"
+   ]
+  },
+  {
+   "id": "s08b.1",
+   "anchor": {
+    "word": "ask",
+    "n": 1
+   },
+   "offset": -0.25,
+   "shot": "s08b",
+   "what": "a prompt card opens",
+   "medium": "cut",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s08b.2",
    "anchor": {
     "word": "write",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08a",
-   "what": "a letter writes itself",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s08b",
+   "what": "a letter types itself",
+   "medium": "graphic",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s08b_write"
    ]
   },
   {
-   "id": "q08a.4",
+   "id": "s08b.3",
    "anchor": {
     "word": "code",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08a",
-   "what": "code",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s08b",
+   "what": "code types itself",
+   "medium": "graphic",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s08b_code"
    ]
   },
   {
-   "id": "q08a.5",
+   "id": "s08b.4",
    "anchor": {
     "word": "draw",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08a",
-   "what": "a drawing",
+   "offset": -0.2,
+   "shot": "s08b",
+   "what": "a drawing draws itself",
    "medium": "diagram",
    "region": [
     0,
@@ -6720,52 +7418,118 @@
     1
    ],
    "depicts": [
-    "k_q08a_draw"
+    "k_s08b_draw"
    ]
   },
   {
-   "id": "q08a.6",
+   "id": "s08b.5",
    "anchor": {
-    "word": "services",
+    "word": "help",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08a",
-   "what": "a business icon lights",
+   "offset": -0.2,
+   "shot": "s08b",
+   "what": "a checklist ticks",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08b_help"
+   ]
+  },
+  {
+   "id": "s08b.6",
+   "anchor": {
+    "word": "businesses",
+    "n": 6
+   },
+   "offset": -0.2,
+   "shot": "s08b",
+   "what": "a business panel slides in",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s08b_businesses"
    ]
   },
   {
-   "id": "q08b.1",
+   "id": "s08b.7",
    "anchor": {
-    "word": "but",
-    "n": 6
+    "word": "cut",
+    "n": 1
    },
-   "offset": -0.23,
-   "shot": "q08b",
-   "what": "the request leaves the house as a pulse",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s08b",
+   "what": "a cost bar shrinks from 20 minutes to 2",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s08b_cut"
    ]
   },
   {
-   "id": "q08b.2",
+   "id": "s08b.8",
+   "anchor": {
+    "word": "create",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08b",
+   "what": "a NEW SERVICE card is stamped",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08b_create"
+   ]
+  },
+  {
+   "id": "s08c.1",
+   "anchor": {
+    "word": "requires",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08c",
+   "what": "a cable leaves the prompt and goes underground",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08c_requires"
+   ]
+  },
+  {
+   "id": "s08c.2",
    "anchor": {
     "word": "behind",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08b",
-   "what": "the request drops behind the screen into a network map",
+   "offset": -0.2,
+   "shot": "s08c",
+   "what": "it runs under the ground line",
    "medium": "diagram",
    "region": [
     0,
@@ -6775,15 +7539,15 @@
    ]
   },
   {
-   "id": "q08b.3",
+   "id": "s08c.3",
    "anchor": {
-    "word": "physical",
-    "n": 1
+    "word": "advanced",
+    "n": 2
    },
-   "offset": 0.0,
-   "shot": "q08b",
-   "what": "it runs along the fibre into the campus",
-   "medium": "camera",
+   "offset": -0.2,
+   "shot": "s08c",
+   "what": "isometric halls grow on its path",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -6791,20 +7555,39 @@
     1
    ],
    "depicts": [
-    "k_q08b_physical"
-   ],
-   "motivated": "it runs along the fibre into the campus"
+    "k_s08c_advanced"
+   ]
   },
   {
-   "id": "q08c.1",
+   "id": "s08c.4",
+   "anchor": {
+    "word": "vast",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08c",
+   "what": "more halls; their lights come on",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08c_vast"
+   ]
+  },
+  {
+   "id": "s08d.1",
    "anchor": {
     "word": "specialized",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q08c",
-   "what": "a processor, its die lit",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s08d",
+   "what": "an isometric chip assembles; 16 cores",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -6812,19 +7595,59 @@
     1
    ],
    "depicts": [
-    "k_q08c_specialized"
+    "k_s08d_specialized"
    ]
   },
   {
-   "id": "q08c.2",
+   "id": "s08d.2",
+   "anchor": {
+    "word": "perform",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08d",
+   "what": "pulses run from the cores into a number matrix",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08d_perform"
+   ]
+  },
+  {
+   "id": "s08d.3",
+   "anchor": {
+    "word": "enormous",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s08d",
+   "what": "a counter runs up",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08d_enormous"
+   ]
+  },
+  {
+   "id": "s08e.1",
    "anchor": {
     "word": "servers",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08c",
-   "what": "pull back: rows of servers",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s08e",
+   "what": "racks grow row by row; LEDs light",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -6832,19 +7655,36 @@
     1
    ],
    "depicts": [
-    "k_q08c_servers"
+    "k_s08e_servers"
    ]
   },
   {
-   "id": "q08c.3",
+   "id": "s08e.2",
+   "anchor": {
+    "word": "data",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s08e",
+   "what": "the hall completes",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s08e.3",
    "anchor": {
     "word": "cooling",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08c",
-   "what": "the chillers on the roof",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s08e",
+   "what": "heat glows; the chip gauge climbs",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -6852,19 +7692,39 @@
     1
    ],
    "depicts": [
-    "k_q08c_cooling"
+    "k_s08e_cooling"
    ]
   },
   {
-   "id": "q08c.4",
+   "id": "s08e.4",
+   "anchor": {
+    "word": "prevent",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08e",
+   "what": "a chiller starts; drops travel the cooling loop",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08e_prevent"
+   ]
+  },
+  {
+   "id": "s08e.5",
    "anchor": {
     "word": "electricity",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q08c",
-   "what": "the substation feeding it",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s08e",
+   "what": "pylons rise; the wire draws",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -6872,18 +7732,115 @@
     1
    ],
    "depicts": [
-    "k_q08c_electricity"
+    "k_s08e_electricity"
    ]
   },
   {
-   "id": "q09a.1",
+   "id": "s08e.6",
+   "anchor": {
+    "word": "energy",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08e",
+   "what": "bolts travel the wire into the hall",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08e_energy"
+   ]
+  },
+  {
+   "id": "s08e.7",
+   "anchor": {
+    "word": "keep",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s08e",
+   "what": "the meter counts up",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s08e_keep"
+   ]
+  },
+  {
+   "id": "s09a.1",
    "anchor": {
     "word": "building",
     "n": 2
    },
-   "offset": -0.23,
-   "shot": "q09a",
-   "what": "the night campus",
+   "offset": -0.2,
+   "shot": "s09a",
+   "what": "money bundles flow into a site",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09a_building"
+   ]
+  },
+  {
+   "id": "s09a.2",
+   "anchor": {
+    "word": "requires",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s09a",
+   "what": "cranes rise",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s09a.3",
+   "anchor": {
+    "word": "substantial",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s09a",
+   "what": "halls grow under them",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09a_substantial"
+   ]
+  },
+  {
+   "id": "s09b.1",
+   "anchor": {
+    "word": "november",
+    "n": 1
+   },
+   "offset": -0.25,
+   "shot": "s09b",
+   "what": "the ECB source card",
    "medium": "cut",
    "region": [
     0,
@@ -6893,15 +7850,15 @@
    ]
   },
   {
-   "id": "q09a.2",
+   "id": "s09b.2",
    "anchor": {
     "word": "european",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09a",
-   "what": "a brass outline bar begins to rise (FORECAST)",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s09b",
+   "what": "its passage; a highlight sweeps the quoted line",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -6909,19 +7866,19 @@
     1
    ],
    "depicts": [
-    "k_q09a_european"
+    "k_s09b_european"
    ]
   },
   {
-   "id": "q09a.3",
+   "id": "s09b.3",
    "anchor": {
-    "word": "alphabet",
+    "word": "cumulative",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09a",
-   "what": "seven names along its base, each on its word",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s09b",
+   "what": "capital spending defined",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -6929,18 +7886,18 @@
     1
    ],
    "depicts": [
-    "k_q09a_alphabet"
+    "k_s09b_cumulative"
    ]
   },
   {
-   "id": "q09a.4",
+   "id": "s09b.4",
    "anchor": {
-    "word": "55",
+    "word": "seven",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09a",
-   "what": "the bar reaches $5.5T by 2030",
+   "offset": -0.2,
+   "shot": "s09b",
+   "what": "seven equal name plates, each on its word",
    "medium": "diagram",
    "region": [
     0,
@@ -6949,18 +7906,75 @@
     1
    ],
    "depicts": [
-    "k_q09a_55"
+    "k_s09b_seven"
    ]
   },
   {
-   "id": "q09b.1",
+   "id": "s09b.5",
+   "anchor": {
+    "word": "could",
+    "n": 10
+   },
+   "offset": -0.2,
+   "shot": "s09b",
+   "what": "a bracket gathers them; an arrow grows",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s09b.6",
+   "anchor": {
+    "word": "approximately",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s09b",
+   "what": "an outline tower grows, counting",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09b_approximately"
+   ]
+  },
+  {
+   "id": "s09b.7",
+   "anchor": {
+    "word": "trillion",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s09b",
+   "what": "$5.5T · FORECAST",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09b_trillion"
+   ]
+  },
+  {
+   "id": "s09c.1",
    "anchor": {
     "word": "forecast",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09b",
-   "what": "a FORECAST stamp",
+   "offset": -0.2,
+   "shot": "s09c",
+   "what": "FORECAST stamped",
    "medium": "diagram",
    "region": [
     0,
@@ -6969,18 +7983,55 @@
     1
    ],
    "depicts": [
-    "k_q09b_forecast"
+    "k_s09c_forecast"
    ]
   },
   {
-   "id": "q09b.2",
+   "id": "s09c.2",
+   "anchor": {
+    "word": "analysts",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s09c",
+   "what": "analyst notes",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s09c.3",
+   "anchor": {
+    "word": "not",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s09c",
+   "what": "a receipt stamped NOT YET SPENT",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09c_not"
+   ]
+  },
+  {
+   "id": "s09c.4",
    "anchor": {
     "word": "vary",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09b",
-   "what": "a wide range band",
+   "offset": -0.2,
+   "shot": "s09c",
+   "what": "a range band widens",
    "medium": "diagram",
    "region": [
     0,
@@ -6989,19 +8040,59 @@
     1
    ],
    "depicts": [
-    "k_q09b_vary"
+    "k_s09c_vary"
    ]
   },
   {
-   "id": "q09b.3",
+   "id": "s09c.5",
    "anchor": {
-    "word": "ai",
-    "n": 4
+    "word": "include",
+    "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09b",
-   "what": "the bar splits: AI and the rest",
+   "offset": -0.2,
+   "shot": "s09c",
+   "what": "tiles split AI from other spending",
    "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09c_include"
+   ]
+  },
+  {
+   "id": "s09c.6",
+   "anchor": {
+    "word": "only",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s09c",
+   "what": "the estimate does not separate the two",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09c_only"
+   ]
+  },
+  {
+   "id": "s09d.1",
+   "anchor": {
+    "word": "even",
+    "n": 3
+   },
+   "offset": -0.23,
+   "shot": "s09d",
+   "what": "a small campus",
+   "medium": "cut",
    "region": [
     0,
     0,
@@ -7010,32 +8101,55 @@
    ]
   },
   {
-   "id": "q09b.4",
+   "id": "s09d.2",
+   "anchor": {
+    "word": "shows",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s09d",
+   "what": "a ruler climbs $1T…$5T",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09d_shows"
+   ]
+  },
+  {
+   "id": "s09d.3",
    "anchor": {
     "word": "scale",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09b",
-   "what": "pull back: the bar towers over the halls",
-   "medium": "camera",
+   "offset": -0.2,
+   "shot": "s09d",
+   "what": "it towers over the campus",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s09d_scale"
    ]
   },
   {
-   "id": "q09c.1",
+   "id": "s09e.1",
    "anchor": {
     "word": "companies",
     "n": 10
    },
-   "offset": -0.23,
-   "shot": "q09c",
-   "what": "brass spending flows into the hall",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s09e",
+   "what": "coins flow into a site: today",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -7043,18 +8157,75 @@
     1
    ],
    "depicts": [
-    "k_q09c_companies"
+    "k_s09e_companies"
    ]
   },
   {
-   "id": "q09c.2",
+   "id": "s09e.2",
+   "anchor": {
+    "word": "expect",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s09e",
+   "what": "an arrow grows to the future",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09e_expect"
+   ]
+  },
+  {
+   "id": "s09e.3",
+   "anchor": {
+    "word": "generate",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s09e",
+   "what": "an outline of tomorrow's value",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09e_generate"
+   ]
+  },
+  {
+   "id": "s09e.4",
    "anchor": {
     "word": "tomorrow",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09c",
-   "what": "a green returns meter waits, empty",
+   "offset": -0.2,
+   "shot": "s09e",
+   "what": "TOMORROW · expected",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s09f.1",
+   "anchor": {
+    "word": "spending",
+    "n": 5
+   },
+   "offset": -0.2,
+   "shot": "s09f",
+   "what": "the spending gauge fills",
    "medium": "diagram",
    "region": [
     0,
@@ -7063,18 +8234,38 @@
     1
    ],
    "depicts": [
-    "k_q09c_tomorrow"
+    "k_s09f_spending"
    ]
   },
   {
-   "id": "q09c.3",
+   "id": "s09f.2",
+   "anchor": {
+    "word": "earning",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s09f",
+   "what": "the returns gauge stays low",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s09f_earning"
+   ]
+  },
+  {
+   "id": "s09f.3",
    "anchor": {
     "word": "different",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q09c",
-   "what": "the two split apart",
+   "offset": -0.2,
+   "shot": "s09f",
+   "what": "≠",
    "medium": "diagram",
    "region": [
     0,
@@ -7083,19 +8274,19 @@
     1
    ],
    "depicts": [
-    "k_q09c_different"
+    "k_s09f_different"
    ]
   },
   {
-   "id": "q10a.1",
+   "id": "s10a.1",
    "anchor": {
-    "word": "to",
-    "n": 19
+    "word": "understand",
+    "n": 2
    },
-   "offset": -0.23,
-   "shot": "q10a",
-   "what": "the model landscape at night",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s10a",
+   "what": "a blueprint grid draws",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -7104,15 +8295,52 @@
    ]
   },
   {
-   "id": "q10a.2",
+   "id": "s10a.2",
+   "anchor": {
+    "word": "imagine",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s10a",
+   "what": "four plots mark out",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s10a_imagine"
+   ]
+  },
+  {
+   "id": "s10a.3",
+   "anchor": {
+    "word": "economy",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s10a",
+   "what": "a question mark over them",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s10b.1",
    "anchor": {
     "word": "semiconductor",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q10a",
-   "what": "the chip plant lights",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "the chip fab grows",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -7120,19 +8348,39 @@
     1
    ],
    "depicts": [
-    "k_q10a_semiconductor"
+    "k_s10b_semiconductor"
    ]
   },
   {
-   "id": "q10a.3",
+   "id": "s10b.2",
+   "anchor": {
+    "word": "chips",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "chips travel to the next plot",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s10b_chips"
+   ]
+  },
+  {
+   "id": "s10b.3",
    "anchor": {
     "word": "cloud",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q10a",
-   "what": "the cloud campus lights",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "the cloud station grows; coins pay back",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -7140,19 +8388,36 @@
     1
    ],
    "depicts": [
-    "k_q10a_cloud"
+    "k_s10b_cloud"
    ]
   },
   {
-   "id": "q10a.4",
+   "id": "s10b.4",
+   "anchor": {
+    "word": "installs",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "racks in the hall",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s10b.5",
    "anchor": {
     "word": "developer",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q10a",
-   "what": "the developer's office lights",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "the developer station grows",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -7160,19 +8425,19 @@
     1
    ],
    "depicts": [
-    "k_q10a_developer"
+    "k_s10b_developer"
    ]
   },
   {
-   "id": "q10a.5",
+   "id": "s10b.6",
    "anchor": {
-    "word": "finally",
+    "word": "rents",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q10a",
-   "what": "the customers' town lights",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "computing pulses flow; coins back",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -7180,18 +8445,75 @@
     1
    ],
    "depicts": [
-    "k_q10a_finally"
+    "k_s10b_rents"
    ]
   },
   {
-   "id": "q10b.1",
+   "id": "s10b.7",
+   "anchor": {
+    "word": "train",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "the model glyph lights",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s10b.8",
+   "anchor": {
+    "word": "businesses",
+    "n": 7
+   },
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "the town grows",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s10b_businesses"
+   ]
+  },
+  {
+   "id": "s10b.9",
+   "anchor": {
+    "word": "pay",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s10b",
+   "what": "services out, coins in",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s10b_pay"
+   ]
+  },
+  {
+   "id": "s10c.1",
    "anchor": {
     "word": "money",
     "n": 8
    },
-   "offset": 0.0,
-   "shot": "q10b",
-   "what": "payments travel along the road",
+   "offset": -0.2,
+   "shot": "s10c",
+   "what": "revenue meters rise on each station",
    "medium": "diagram",
    "region": [
     0,
@@ -7200,18 +8522,35 @@
     1
    ],
    "depicts": [
-    "k_q10b_money"
+    "k_s10c_money"
    ]
   },
   {
-   "id": "q10b.2",
+   "id": "s10c.2",
+   "anchor": {
+    "word": "every",
+    "n": 4
+   },
+   "offset": -0.2,
+   "shot": "s10c",
+   "what": "each meter fills",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s10c.3",
    "anchor": {
     "word": "only",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q10b",
-   "what": "green enters only from the town",
+   "offset": -0.2,
+   "shot": "s10c",
+   "what": "green coins enter only from outside",
    "medium": "diagram",
    "region": [
     0,
@@ -7220,18 +8559,38 @@
     1
    ],
    "depicts": [
-    "k_q10b_only"
+    "k_s10c_only"
    ]
   },
   {
-   "id": "q10b.3",
+   "id": "s10c.4",
+   "anchor": {
+    "word": "new",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s10c",
+   "what": "one green coin is followed through the whole chain",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s10c_new"
+   ]
+  },
+  {
+   "id": "s10c.5",
    "anchor": {
     "word": "investors",
     "n": 10
    },
-   "offset": 0.0,
-   "shot": "q10b",
-   "what": "a funding gate adds brass and coral",
+   "offset": -0.2,
+   "shot": "s10c",
+   "what": "blue bundles fill funding gauges",
    "medium": "diagram",
    "region": [
     0,
@@ -7240,36 +8599,19 @@
     1
    ],
    "depicts": [
-    "k_q10b_investors"
+    "k_s10c_investors"
    ]
   },
   {
-   "id": "q10b.4",
+   "id": "s10c.6",
    "anchor": {
     "word": "funding",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q10b",
-   "what": "labelled FUNDING, not sales",
+   "offset": -0.2,
+   "shot": "s10c",
+   "what": "funding, not sales",
    "medium": "graphic",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q10c.1",
-   "anchor": {
-    "word": "when",
-    "n": 3
-   },
-   "offset": -0.23,
-   "shot": "q10c",
-   "what": "more green from the town",
-   "medium": "cut",
    "region": [
     0,
     0,
@@ -7277,69 +8619,118 @@
     1
    ],
    "depicts": [
-    "k_q10c_when"
+    "k_s10c_funding"
    ]
   },
   {
-   "id": "q10c.2",
+   "id": "s10d.1",
+   "anchor": {
+    "word": "demand",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s10d",
+   "what": "more houses and people",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s10d_demand"
+   ]
+  },
+  {
+   "id": "s10d.2",
+   "anchor": {
+    "word": "entire",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s10d",
+   "what": "flows thicken along the chain",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s10d_entire"
+   ]
+  },
+  {
+   "id": "s10d.3",
    "anchor": {
     "word": "chip",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q10c",
-   "what": "the chip plant brightens",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s10d",
+   "what": "the chip meter rises",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s10d_chip"
    ]
   },
   {
-   "id": "q10c.3",
+   "id": "s10d.4",
    "anchor": {
     "word": "cloud",
     "n": 3
    },
-   "offset": 0.0,
-   "shot": "q10c",
-   "what": "the campus",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s10d",
+   "what": "the cloud meter rises",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s10d_cloud"
    ]
   },
   {
-   "id": "q10c.4",
+   "id": "s10d.5",
    "anchor": {
-    "word": "developers",
-    "n": 1
+    "word": "ai",
+    "n": 8
    },
-   "offset": 0.0,
-   "shot": "q10c",
-   "what": "the office",
-   "medium": "3d",
+   "offset": -0.2,
+   "shot": "s10d",
+   "what": "the developer meter rises",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s10d_ai"
    ]
   },
   {
-   "id": "q10c.5",
+   "id": "s10d.6",
    "anchor": {
     "word": "investors",
     "n": 11
    },
-   "offset": 0.0,
-   "shot": "q10c",
-   "what": "brass expectations rise over it all",
+   "offset": -0.2,
+   "shot": "s10d",
+   "what": "a dashed arrow: expected future profits",
    "medium": "diagram",
    "region": [
     0,
@@ -7348,35 +8739,38 @@
     1
    ],
    "depicts": [
-    "k_q10c_investors"
+    "k_s10d_investors"
    ]
   },
   {
-   "id": "q11a.1",
+   "id": "s11a.1",
    "anchor": {
-    "word": "but",
-    "n": 9
+    "word": "businesses",
+    "n": 8
    },
-   "offset": -0.23,
-   "shot": "q11a",
-   "what": "the Chain: four places named",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s11a",
+   "what": "the row moves into a triangle; the town fades",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s11a_businesses"
    ]
   },
   {
-   "id": "q11a.2",
+   "id": "s11a.2",
    "anchor": {
     "word": "finance",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q11a",
-   "what": "a faint brass loop previews 'one another'",
+   "offset": -0.2,
+   "shot": "s11a",
+   "what": "loop arrows draw between them",
    "medium": "diagram",
    "region": [
     0,
@@ -7385,18 +8779,35 @@
     1
    ],
    "depicts": [
-    "k_q11a_finance"
+    "k_s11a_finance"
    ]
   },
   {
-   "id": "q11a.3",
+   "id": "s11b.1",
+   "anchor": {
+    "word": "imagine",
+    "n": 4
+   },
+   "offset": -0.2,
+   "shot": "s11b",
+   "what": "the three ledgers open",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s11b.2",
    "anchor": {
     "word": "investing",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q11a",
-   "what": "the $1B leaves the chip maker for the developer; shares come back",
+   "offset": -0.2,
+   "shot": "s11b",
+   "what": "the marked $1B travels to the developer",
    "medium": "diagram",
    "region": [
     0,
@@ -7405,373 +8816,58 @@
     1
    ],
    "depicts": [
-    "k_q11a_investing"
+    "k_s11b_investing"
    ]
   },
   {
-   "id": "q11a.4",
+   "id": "s11b.3",
    "anchor": {
-    "word": "shares",
-    "n": 1
+    "word": "developer",
+    "n": 2
    },
-   "offset": 0.0,
-   "shot": "q11a",
-   "what": "the camera pushes in to the ledger on the chip maker's desk",
-   "medium": "camera",
+   "offset": -0.2,
+   "shot": "s11b",
+   "what": "its ledger counts to $1B",
+   "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s11b_developer"
    ]
   },
   {
-   "id": "q11a.5",
+   "id": "s11b.4",
+   "anchor": {
+    "word": "exchange",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s11b",
+   "what": "a share certificate travels back",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11b_exchange"
+   ]
+  },
+  {
+   "id": "s11b.5",
    "anchor": {
     "word": "investment",
     "n": 5
    },
-   "offset": 0.0,
-   "shot": "q11a",
-   "what": "a hand writes 'Stake in AI developer +$1B' under ASSETS, hovers over REVENUE and writes a dash",
-   "medium": "insert",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11a_investment"
-   ],
-   "shows_action": true
-  },
-  {
-   "id": "q11c.1",
-   "anchor": {
-    "word": "that",
-    "n": 18
-   },
-   "offset": -0.23,
-   "shot": "q11c",
-   "what": "back on the Chain: the developer",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q11c.2",
-   "anchor": {
-    "word": "computing",
-    "n": 5
-   },
-   "offset": 0.0,
-   "shot": "q11c",
-   "what": "a payment leaves the developer; computing flows back and the cloud books revenue",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11c_computing"
-   ]
-  },
-  {
-   "id": "q11d.1",
-   "anchor": {
-    "word": "the",
-    "n": 41
-   },
-   "offset": -0.23,
-   "shot": "q11d",
-   "what": "the campus gate at night: a truck of server racks",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q11d.2",
-   "anchor": {
-    "word": "purchases",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q11d",
-   "what": "Ines waves it in; the racks roll past her with a green 'chips sold' tag",
-   "medium": "character-action",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11d_purchases"
-   ],
-   "shows_action": true
-  },
-  {
-   "id": "q11e.1",
-   "anchor": {
-    "word": "each",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q11e",
-   "what": "both revenue lines pulse green",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q11e.2",
-   "anchor": {
-    "word": "genuine",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q11e",
-   "what": "'genuine' on both books",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11e_genuine"
-   ]
-  },
-  {
-   "id": "q11e.3",
-   "anchor": {
-    "word": "money",
-    "n": 10
-   },
-   "offset": 0.0,
-   "shot": "q11e",
-   "what": "a brass trace runs the loop back to the start",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11e_money"
-   ]
-  },
-  {
-   "id": "q11e.4",
-   "anchor": {
-    "word": "own",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q11e",
-   "what": "'partly funded by its own $1B'",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q11e.5",
-   "anchor": {
-    "word": "benefit",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q11e",
-   "what": "the three places brighten",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11e_benefit"
-   ]
-  },
-  {
-   "id": "q11e.6",
-   "anchor": {
-    "word": "analysts",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q11e",
-   "what": "two labels: paying customers / financing from within",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q11e.7",
-   "anchor": {
-    "word": "paying",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q11e",
-   "what": "green from the town",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11e_paying"
-   ]
-  },
-  {
-   "id": "q11e.8",
-   "anchor": {
-    "word": "continued",
-    "n": 3
-   },
-   "offset": 0.0,
-   "shot": "q11e",
-   "what": "the brass loop pulses",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11e_continued"
-   ]
-  },
-  {
-   "id": "q11f.1",
-   "anchor": {
-    "word": "and",
-    "n": 25
-   },
-   "offset": -0.23,
-   "shot": "q11f",
-   "what": "settle on the developer",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q11f.2",
-   "anchor": {
-    "word": "struggles",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q11f",
-   "what": "its lights go out",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11f_struggles"
-   ]
-  },
-  {
-   "id": "q11f.3",
-   "anchor": {
-    "word": "twice",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q11f",
-   "what": "two chip-maker lines dim together",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q11f_twice"
-   ]
-  },
-  {
-   "id": "q11f.4",
-   "anchor": {
-    "word": "orders",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q11f",
-   "what": "'the orders it expected' dims",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q12a.1",
-   "anchor": {
-    "word": "in",
-    "n": 17
-   },
-   "offset": -0.23,
-   "shot": "q12a",
-   "what": "pull back from the marked coin to the real landscape",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q12a.2",
-   "anchor": {
-    "word": "nvidia",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q12a",
-   "what": "the chip maker named",
+   "offset": -0.2,
+   "shot": "s11b",
+   "what": "the fab books investment in shares",
    "medium": "graphic",
    "region": [
     0,
@@ -7780,70 +8876,536 @@
     1
    ],
    "depicts": [
-    "k_q12a_nvidia"
+    "k_s11b_investment"
    ]
   },
   {
-   "id": "q12a.3",
+   "id": "s11b.6",
+   "anchor": {
+    "word": "sale",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s11b",
+   "what": "revenue $0 ringed: not a sale",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11b_sale"
+   ]
+  },
+  {
+   "id": "s11c.1",
+   "anchor": {
+    "word": "uses",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s11c",
+   "what": "part of the money travels to the cloud",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11c_uses"
+   ]
+  },
+  {
+   "id": "s11c.2",
+   "anchor": {
+    "word": "purchase",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s11c",
+   "what": "computing flows back; the cloud books a sale",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11c_purchase"
+   ]
+  },
+  {
+   "id": "s11c.3",
+   "anchor": {
+    "word": "provider",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s11c",
+   "what": "the part travels on to the chip maker",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11c_provider"
+   ]
+  },
+  {
+   "id": "s11c.4",
+   "anchor": {
+    "word": "chips",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s11c",
+   "what": "chips travel to the cloud",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11c_chips"
+   ]
+  },
+  {
+   "id": "s11d.1",
+   "anchor": {
+    "word": "genuine",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s11d",
+   "what": "GENUINE REVENUE stamped",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11d_genuine"
+   ]
+  },
+  {
+   "id": "s11d.2",
+   "anchor": {
+    "word": "part",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s11d",
+   "what": "the part at the fab grows",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11d_part"
+   ]
+  },
+  {
+   "id": "s11d.3",
+   "anchor": {
+    "word": "began",
+    "n": 7
+   },
+   "offset": -0.2,
+   "shot": "s11d",
+   "what": "a tracer runs back round the loop",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11d_began"
+   ]
+  },
+  {
+   "id": "s11d.4",
+   "anchor": {
+    "word": "own",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s11d",
+   "what": "began as the chip maker's own $1B",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11d_own"
+   ]
+  },
+  {
+   "id": "s11d.5",
+   "anchor": {
+    "word": "benefit",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s11d",
+   "what": "all three glow",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11d_benefit"
+   ]
+  },
+  {
+   "id": "s11e.1",
+   "anchor": {
+    "word": "analysts",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s11e",
+   "what": "a balance appears",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s11e.2",
+   "anchor": {
+    "word": "demand",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s11e",
+   "what": "it starts to swing",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11e_demand"
+   ]
+  },
+  {
+   "id": "s11e.3",
+   "anchor": {
+    "word": "paying",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s11e",
+   "what": "green coins in one pan",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11e_paying"
+   ]
+  },
+  {
+   "id": "s11e.4",
+   "anchor": {
+    "word": "financing",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s11e",
+   "what": "marked money in the other",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11e_financing"
+   ]
+  },
+  {
+   "id": "s11e.5",
+   "anchor": {
+    "word": "industry",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s11e",
+   "what": "the beam hangs on the question",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11e_industry"
+   ]
+  },
+  {
+   "id": "s11f.1",
+   "anchor": {
+    "word": "struggles",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s11f",
+   "what": "the developer dims and cracks",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11f_struggles"
+   ]
+  },
+  {
+   "id": "s11f.2",
+   "anchor": {
+    "word": "twice",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s11f",
+   "what": "losses counter starts",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11f_twice"
+   ]
+  },
+  {
+   "id": "s11f.3",
+   "anchor": {
+    "word": "investment",
+    "n": 7
+   },
+   "offset": -0.2,
+   "shot": "s11f",
+   "what": "shares $1B → $0.2B (illustrative)",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11f_investment"
+   ]
+  },
+  {
+   "id": "s11f.4",
+   "anchor": {
+    "word": "orders",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s11f",
+   "what": "expected orders fade",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s11f_orders"
+   ]
+  },
+  {
+   "id": "s12a.1",
+   "anchor": {
+    "word": "european",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s12a",
+   "what": "the ECB source card",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s12a_european"
+   ]
+  },
+  {
+   "id": "s12a.2",
+   "anchor": {
+    "word": "nvidia",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s12a",
+   "what": "the chip maker, named",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s12a_nvidia"
+   ]
+  },
+  {
+   "id": "s12a.3",
+   "anchor": {
+    "word": "stakes",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s12a",
+   "what": "stakes (shares owned)",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s12a_stakes"
+   ]
+  },
+  {
+   "id": "s12a.4",
    "anchor": {
     "word": "coreweave",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q12a",
-   "what": "a stake line to CoreWeave",
+   "offset": -0.2,
+   "shot": "s12a",
+   "what": "an arrow and certificate: CoreWeave",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s12a_coreweave"
    ]
   },
   {
-   "id": "q12a.4",
+   "id": "s12a.5",
    "anchor": {
     "word": "openai",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q12a",
-   "what": "…to OpenAI",
+   "offset": -0.2,
+   "shot": "s12a",
+   "what": "the same: OpenAI",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s12a_openai"
    ]
   },
   {
-   "id": "q12a.5",
+   "id": "s12a.6",
    "anchor": {
     "word": "anthropic",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q12a",
-   "what": "…to Anthropic",
+   "offset": -0.2,
+   "shot": "s12a",
+   "what": "the same: Anthropic",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s12a_anthropic"
    ]
   },
   {
-   "id": "q12b.1",
+   "id": "s12b.1",
    "anchor": {
-    "word": "international",
+    "word": "october",
     "n": 1
    },
-   "offset": -0.25,
-   "shot": "q12b",
-   "what": "the IMF's count opens",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s12b",
+   "what": "the IMF source card",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s12b_october"
+   ]
+  },
+  {
+   "id": "s12b.2",
+   "anchor": {
+    "word": "counted",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s12b",
+   "what": "the deal counter",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -7852,14 +9414,14 @@
    ]
   },
   {
-   "id": "q12b.2",
+   "id": "s12b.3",
    "anchor": {
     "word": "14",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q12b",
-   "what": "fourteen deal lines",
+   "offset": -0.2,
+   "shot": "s12b",
+   "what": "14 deal cards dealt",
    "medium": "diagram",
    "region": [
     0,
@@ -7868,18 +9430,38 @@
     1
    ],
    "depicts": [
-    "k_q12b_14"
+    "k_s12b_14"
    ]
   },
   {
-   "id": "q12b.3",
+   "id": "s12b.4",
    "anchor": {
-    "word": "300",
+    "word": "investment",
+    "n": 8
+   },
+   "offset": -0.2,
+   "shot": "s12b",
+   "what": "the share column grows to $300B",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s12b_investment"
+   ]
+  },
+  {
+   "id": "s12b.5",
+   "anchor": {
+    "word": "borrowing",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q12b",
-   "what": "$300B arrives as a solid brass block (shares)",
+   "offset": -0.2,
+   "shot": "s12b",
+   "what": "the borrowing column grows from the lenders' edge to $650B",
    "medium": "diagram",
    "region": [
     0,
@@ -7888,38 +9470,35 @@
     1
    ],
    "depicts": [
-    "k_q12b_300"
+    "k_s12b_borrowing"
    ]
   },
   {
-   "id": "q12b.4",
+   "id": "s12b.6",
    "anchor": {
-    "word": "650",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q12b",
-   "what": "$650B as a solid coral block (borrowing)",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "depicts": [
-    "k_q12b_650"
-   ]
-  },
-  {
-   "id": "q12b.5",
-   "anchor": {
-    "word": "14",
+    "word": "exchange",
     "n": 2
    },
-   "offset": 0,
-   "shot": "q12b",
-   "what": "$1.4T as an outline, never filled (promised)",
+   "offset": -0.2,
+   "shot": "s12b",
+   "what": "in exchange for",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s12b.7",
+   "anchor": {
+    "word": "trillion",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s12b",
+   "what": "the $1.4T outline grows",
    "medium": "diagram",
    "region": [
     0,
@@ -7928,19 +9507,19 @@
     1
    ],
    "depicts": [
-    "k_q12b_14"
+    "k_s12b_trillion"
    ]
   },
   {
-   "id": "q12c.1",
+   "id": "s12b.8",
    "anchor": {
-    "word": "those",
-    "n": 3
+    "word": "promised",
+    "n": 1
    },
-   "offset": -0.23,
-   "shot": "q12c",
-   "what": "the outline stays empty",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s12b",
+   "what": "promised future purchases",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -7948,18 +9527,38 @@
     1
    ],
    "depicts": [
-    "k_q12c_those"
+    "k_s12b_promised"
    ]
   },
   {
-   "id": "q12c.2",
+   "id": "s12c.1",
+   "anchor": {
+    "word": "not",
+    "n": 6
+   },
+   "offset": -0.2,
+   "shot": "s12c",
+   "what": "NOT REVENUE YET stamped",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s12c_not"
+   ]
+  },
+  {
+   "id": "s12c.2",
    "anchor": {
     "word": "delivered",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q12c",
-   "what": "a revenue meter ticks as a crate is delivered",
+   "offset": -0.2,
+   "shot": "s12c",
+   "what": "deliveries leave; revenue meter rises",
    "medium": "diagram",
    "region": [
     0,
@@ -7968,35 +9567,35 @@
     1
    ],
    "depicts": [
-    "k_q12c_delivered"
+    "k_s12c_delivered"
    ]
   },
   {
-   "id": "q12c.3",
-   "anchor": {
-    "word": "provided",
-    "n": 1
-   },
-   "offset": 0.0,
-   "shot": "q12c",
-   "what": "…and as computing runs",
-   "medium": "diagram",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q12c.4",
+   "id": "s12c.3",
    "anchor": {
     "word": "cash",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q12c",
-   "what": "cash arrives only when the buyer pays",
+   "offset": -0.2,
+   "shot": "s12c",
+   "what": "cash meter waits",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s12c.4",
+   "anchor": {
+    "word": "pay",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s12c",
+   "what": "coins arrive; cash rises",
    "medium": "diagram",
    "region": [
     0,
@@ -8005,19 +9604,19 @@
     1
    ],
    "depicts": [
-    "k_q12c_cash"
+    "k_s12c_pay"
    ]
   },
   {
-   "id": "q13a.1",
+   "id": "s13a.1",
    "anchor": {
-    "word": "such",
-    "n": 2
+    "word": "arrangements",
+    "n": 1
    },
-   "offset": -0.23,
-   "shot": "q13a",
-   "what": "two stations linked",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s13a",
+   "what": "a magnifier passes over the loop",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -8026,15 +9625,15 @@
    ]
   },
   {
-   "id": "q13a.2",
+   "id": "s13a.2",
    "anchor": {
     "word": "fraud",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13a",
-   "what": "no alarm: the link stays neutral",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s13a",
+   "what": "the card answers: not by itself",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -8042,18 +9641,18 @@
     1
    ],
    "depicts": [
-    "k_q13a_fraud"
+    "k_s13a_fraud"
    ]
   },
   {
-   "id": "q13a.3",
+   "id": "s13a.3",
    "anchor": {
     "word": "partnerships",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13a",
-   "what": "a shared project lights between them",
+   "offset": -0.2,
+   "shot": "s13a",
+   "what": "a link draws between two stations; a product appears",
    "medium": "diagram",
    "region": [
     0,
@@ -8062,36 +9661,19 @@
     1
    ],
    "depicts": [
-    "k_q13a_partnerships"
+    "k_s13a_partnerships"
    ]
   },
   {
-   "id": "q13b.1",
+   "id": "s13b.1",
    "anchor": {
-    "word": "but",
-    "n": 12
-   },
-   "offset": -0.23,
-   "shot": "q13b",
-   "what": "the evidence desk: Lucent's 2002 annual report",
-   "medium": "cut",
-   "region": [
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "id": "q13b.2",
-   "anchor": {
-    "word": "lucent",
+    "word": "supplier",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13b",
-   "what": "the filing opens",
-   "medium": "prop",
+   "offset": -0.2,
+   "shot": "s13b",
+   "what": "a supplier lends money and ships equipment to its customers",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -8099,52 +9681,98 @@
     1
    ],
    "depicts": [
-    "k_q13b_lucent"
+    "k_s13b_supplier"
    ]
   },
   {
-   "id": "q13b.3",
+   "id": "s13b.2",
    "anchor": {
-    "word": "including",
-    "n": 2
+    "word": "badly",
+    "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13b",
-   "what": "an arrow from Lucent to its customers, start-ups among them: loans",
+   "offset": -0.2,
+   "shot": "s13b",
+   "what": "the year rolls back 2026 → 2000; the frame warms to the archive tone",
    "medium": "diagram",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s13b_badly"
    ]
   },
   {
-   "id": "q13b.4",
+   "id": "s13c.1",
+   "anchor": {
+    "word": "equipment",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s13c",
+   "what": "Lucent's station",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13c_equipment"
+   ]
+  },
+  {
+   "id": "s13c.2",
+   "anchor": {
+    "word": "financed",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s13c",
+   "what": "loans and equipment flow to four customers; the start-ups light",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13c_financed"
+   ]
+  },
+  {
+   "id": "s13c.3",
    "anchor": {
     "word": "condition",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13b",
-   "what": "a margin note: financing as a condition of the sale",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s13c",
+   "what": "a contract ticks: financing included",
+   "medium": "graphic",
    "region": [
     0,
     0,
     1,
     1
+   ],
+   "depicts": [
+    "k_s13c_condition"
    ]
   },
   {
-   "id": "q13b.5",
+   "id": "s13c.4",
    "anchor": {
-    "word": "81",
+    "word": "committed",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13b",
-   "what": "the commitments table: $8.1B",
+   "offset": -0.2,
+   "shot": "s13c",
+   "what": "the commitments bar grows, counting to $8.1B",
    "medium": "diagram",
    "region": [
     0,
@@ -8153,19 +9781,39 @@
     1
    ],
    "depicts": [
-    "k_q13b_81"
+    "k_s13c_committed"
    ]
   },
   {
-   "id": "q13c.1",
+   "id": "s13d.1",
+   "anchor": {
+    "word": "collapsed",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s13d",
+   "what": "customers go dark one by one",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13d_collapsed"
+   ]
+  },
+  {
+   "id": "s13d.2",
    "anchor": {
     "word": "winstar",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13c",
-   "what": "Winstar's bankruptcy filing slides in",
-   "medium": "prop",
+   "offset": -0.2,
+   "shot": "s13d",
+   "what": "Winstar named",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -8173,18 +9821,18 @@
     1
    ],
    "depicts": [
-    "k_q13c_winstar"
+    "k_s13d_winstar"
    ]
   },
   {
-   "id": "q13c.2",
+   "id": "s13d.3",
    "anchor": {
-    "word": "26",
+    "word": "bankrupt",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13c",
-   "what": "coral stamps: $1.8B (FY2001) + $765M (FY2002)",
+   "offset": -0.2,
+   "shot": "s13d",
+   "what": "BANKRUPT · Chapter 11",
    "medium": "diagram",
    "region": [
     0,
@@ -8193,19 +9841,79 @@
     1
    ],
    "depicts": [
-    "k_q13c_26"
+    "k_s13d_bankrupt"
    ]
   },
   {
-   "id": "q13d.1",
+   "id": "s13d.4",
    "anchor": {
-    "word": "in",
-    "n": 23
+    "word": "took",
+    "n": 1
    },
-   "offset": -0.23,
-   "shot": "q13d",
-   "what": "on the desk, a cut fibre sample from 2001",
-   "medium": "cut",
+   "offset": -0.2,
+   "shot": "s13d",
+   "what": "$1.8B FY2001 stamped",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13d_took"
+   ]
+  },
+  {
+   "id": "s13d.5",
+   "anchor": {
+    "word": "about",
+    "n": 5
+   },
+   "offset": -0.2,
+   "shot": "s13d",
+   "what": "$765M FY2002 stamped",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13d_about"
+   ]
+  },
+  {
+   "id": "s13d.6",
+   "anchor": {
+    "word": "billion",
+    "n": 5
+   },
+   "offset": -0.2,
+   "shot": "s13d",
+   "what": "the total counts to ≈ $2.6B",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13d_billion"
+   ]
+  },
+  {
+   "id": "s13e.1",
+   "anchor": {
+    "word": "end",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s13e",
+   "what": "the chain on one deck",
+   "medium": "diagram",
    "region": [
     0,
     0,
@@ -8214,14 +9922,74 @@
    ]
   },
   {
-   "id": "q13d.2",
+   "id": "s13e.2",
+   "anchor": {
+    "word": "investment",
+    "n": 9
+   },
+   "offset": -0.2,
+   "shot": "s13e",
+   "what": "invested money stacks on it",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13e_investment"
+   ]
+  },
+  {
+   "id": "s13e.3",
+   "anchor": {
+    "word": "generate",
+    "n": 2
+   },
+   "offset": -0.2,
+   "shot": "s13e",
+   "what": "a green pillar rises from the ground",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13e_generate"
+   ]
+  },
+  {
+   "id": "s13e.4",
    "anchor": {
     "word": "external",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q13d",
-   "what": "green arrives from outside the chain",
+   "offset": -0.2,
+   "shot": "s13e",
+   "what": "external economic value",
+   "medium": "graphic",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13e_external"
+   ]
+  },
+  {
+   "id": "s13f.1",
+   "anchor": {
+    "word": "system",
+    "n": 3
+   },
+   "offset": -0.2,
+   "shot": "s13f",
+   "what": "the green pillar shrinks",
    "medium": "diagram",
    "region": [
     0,
@@ -8230,19 +9998,39 @@
     1
    ],
    "depicts": [
-    "k_q13d_external"
+    "k_s13f_system"
    ]
   },
   {
-   "id": "q13d.3",
+   "id": "s13f.2",
+   "anchor": {
+    "word": "dependent",
+    "n": 1
+   },
+   "offset": -0.2,
+   "shot": "s13f",
+   "what": "dashed pillars of expectation rise",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "depicts": [
+    "k_s13f_dependent"
+   ]
+  },
+  {
+   "id": "s13f.3",
    "anchor": {
     "word": "expectations",
     "n": 2
    },
-   "offset": 0.0,
-   "shot": "q13d",
-   "what": "a brass outline holds the chain up",
-   "medium": "diagram",
+   "offset": -0.2,
+   "shot": "s13f",
+   "what": "expectations about the future",
+   "medium": "graphic",
    "region": [
     0,
     0,
@@ -8250,18 +10038,35 @@
     1
    ],
    "depicts": [
-    "k_q13d_expectations"
+    "k_s13f_expectations"
    ]
   },
   {
-   "id": "q13d.4",
+   "id": "s13f.4",
+   "anchor": {
+    "word": "change",
+    "n": 4
+   },
+   "offset": -0.2,
+   "shot": "s13f",
+   "what": "one flickers",
+   "medium": "diagram",
+   "region": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "s13f.5",
    "anchor": {
     "word": "frighteningly",
     "n": 1
    },
-   "offset": 0.0,
-   "shot": "q13d",
-   "what": "the outline wobbles and drops",
+   "offset": -0.2,
+   "shot": "s13f",
+   "what": "it gives way; the deck tips",
    "medium": "diagram",
    "region": [
     0,
@@ -8270,7 +10075,7 @@
     1
    ],
    "depicts": [
-    "k_q13d_frighteningly"
+    "k_s13f_frighteningly"
    ]
   },
   {
@@ -10519,291 +12324,207 @@
    "held": true
   },
   {
-   "id": "q09a.hc103",
-   "anchor": {
-    "word": "in",
-    "n": 11
-   },
-   "offset": 0.0,
-   "shot": "q09a",
-   "what": "held: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q09a.hc104",
+   "id": "s09b.hc104",
    "anchor": {
     "word": "2026",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q09a",
-   "what": "held: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
-   "medium": "graphic",
+   "shot": "s09b",
+   "what": "held: The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030",
+   "medium": "camera",
    "held": true
   },
   {
-   "id": "q09a.hc107",
+   "id": "s09b.hc106",
+   "anchor": {
+    "word": "alphabet",
+    "n": 1
+   },
+   "offset": 0.0,
+   "shot": "s09b",
+   "what": "held: The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030",
+   "medium": "camera",
+   "held": true
+  },
+  {
+   "id": "s09b.hc107",
    "anchor": {
     "word": "amazon",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q09a",
-   "what": "held: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
-   "medium": "graphic",
+   "shot": "s09b",
+   "what": "held: The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030",
+   "medium": "camera",
    "held": true
   },
   {
-   "id": "q09a.hc108",
+   "id": "s09b.hc108",
    "anchor": {
     "word": "broadcom",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q09a",
-   "what": "held: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
-   "medium": "graphic",
+   "shot": "s09b",
+   "what": "held: The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030",
+   "medium": "camera",
    "held": true
   },
   {
-   "id": "q09a.hc109",
+   "id": "s09b.hc109",
    "anchor": {
     "word": "meta",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q09a",
-   "what": "held: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
-   "medium": "graphic",
+   "shot": "s09b",
+   "what": "held: The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030",
+   "medium": "camera",
    "held": true
   },
   {
-   "id": "q09a.hc110",
+   "id": "s09b.hc110",
    "anchor": {
     "word": "microsoft",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q09a",
-   "what": "held: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
-   "medium": "graphic",
+   "shot": "s09b",
+   "what": "held: The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030",
+   "medium": "camera",
    "held": true
   },
   {
-   "id": "q09a.hc111",
+   "id": "s09b.hc111",
    "anchor": {
     "word": "nvidia",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q09a",
-   "what": "held: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
-   "medium": "graphic",
+   "shot": "s09b",
+   "what": "held: The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030",
+   "medium": "camera",
    "held": true
   },
   {
-   "id": "q09a.hc112",
+   "id": "s09b.hc112",
    "anchor": {
     "word": "and",
     "n": 17
    },
    "offset": 0.0,
-   "shot": "q09a",
-   "what": "held: The ECB cited forecasts of about $5.5T of cumulative capex by seven US tech companies by 2030",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q09b.hc115",
-   "anchor": {
-    "word": "not",
-    "n": 2
-   },
-   "offset": 0.0,
-   "shot": "q09b",
-   "what": "held: It is a forecast, estimates vary, and it covers all their capital spending, not only AI",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q09b.hc117",
-   "anchor": {
-    "word": "and",
-    "n": 18
-   },
-   "offset": 0.0,
-   "shot": "q09b",
-   "what": "held: It is a forecast, estimates vary, and it covers all their capital spending, not only AI",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q09b.hc119",
-   "anchor": {
-    "word": "even",
-    "n": 3
-   },
-   "offset": 0.0,
-   "shot": "q09b",
-   "what": "held: It is a forecast, estimates vary, and it covers all their capital spending, not only AI",
-   "medium": "graphic",
-   "held": true
-  },
-  {
-   "id": "q10a.hc124",
-   "anchor": {
-    "word": "imagine",
-    "n": 3
-   },
-   "offset": 0.0,
-   "shot": "q10a",
-   "what": "held: A simplified AI economy: chips, cloud, developer, customers",
+   "shot": "s09b",
+   "what": "held: The ECB cites estimates that seven US big tech firms' cumulative capital spending could reach about $5.5T by 2030",
    "medium": "camera",
    "held": true
   },
   {
-   "id": "q10a.hc129",
+   "id": "s10b.hc128",
    "anchor": {
-    "word": "businesses",
-    "n": 7
-   },
-   "offset": 0.0,
-   "shot": "q10a",
-   "what": "held: A simplified AI economy: chips, cloud, developer, customers",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q10b.hc131",
-   "anchor": {
-    "word": "supporting",
+    "word": "finally",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q10b",
-   "what": "held: Money flows through; only final customers bring in new revenue from outside; investors' money is funding, not sales",
-   "medium": "camera",
+   "shot": "s10b",
+   "what": "held: Chip maker → cloud provider → AI developer → businesses and customers, each paying the one before",
+   "medium": "graphic",
    "held": true
   },
   {
-   "id": "q10b.hc132",
+   "id": "s10c.hc132",
    "anchor": {
     "word": "in",
     "n": 12
    },
    "offset": 0.0,
-   "shot": "q10b",
-   "what": "held: Money flows through; only final customers bring in new revenue from outside; investors' money is funding, not sales",
-   "medium": "camera",
+   "shot": "s10c",
+   "what": "held: Money supports every company's revenue, but only final customers bring new money from outside; investors and lenders bring funding, not sales",
+   "medium": "graphic",
    "held": true
   },
   {
-   "id": "q10b.hc136",
+   "id": "s10c.hc136",
    "anchor": {
     "word": "not",
     "n": 4
    },
    "offset": 0.0,
-   "shot": "q10b",
-   "what": "held: Money flows through; only final customers bring in new revenue from outside; investors' money is funding, not sales",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q10c.hc138",
-   "anchor": {
-    "word": "the",
-    "n": 40
-   },
-   "offset": 0.0,
-   "shot": "q10c",
-   "what": "held: When demand grows, everyone benefits",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q11a.hc146",
-   "anchor": {
-    "word": "not",
-    "n": 5
-   },
-   "offset": 0.0,
-   "shot": "q11a",
-   "what": "held: A chip maker invests $1B in an AI developer for shares: it is booked as an investment (an asset), not a sale, so revenue stays empty",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q12b.hc158",
-   "anchor": {
-    "word": "and",
-    "n": 28
-   },
-   "offset": 0.0,
-   "shot": "q12b",
-   "what": "held: IMF: 14 deals since 2023: about $300B in shares and $650B borrowed, for $1.4T of promised purchases",
+   "shot": "s10c",
+   "what": "held: Money supports every company's revenue, but only final customers bring new money from outside; investors and lenders bring funding, not sales",
    "medium": "graphic",
    "held": true
   },
   {
-   "id": "q12b.hc159",
+   "id": "s12a.hc155",
+   "anchor": {
+    "word": "in",
+    "n": 17
+   },
+   "offset": 0.0,
+   "shot": "s12a",
+   "what": "held: The ECB notes Nvidia has taken stakes in its customers' world, including CoreWeave, OpenAI and Anthropic",
+   "medium": "camera",
+   "held": true
+  },
+  {
+   "id": "s12b.hc159",
    "anchor": {
     "word": "2026",
     "n": 2
    },
    "offset": 0.0,
-   "shot": "q12b",
-   "what": "held: IMF: 14 deals since 2023: about $300B in shares and $650B borrowed, for $1.4T of promised purchases",
-   "medium": "graphic",
+   "shot": "s12b",
+   "what": "held: The IMF counted 14 deals since 2023: ~$300B of shares, ~$650B of borrowing, for ~$1.4T of promised purchases",
+   "medium": "camera",
    "held": true
   },
   {
-   "id": "q13b.hc167",
+   "id": "s13c.hc167",
    "anchor": {
     "word": "during",
     "n": 3
    },
    "offset": 0.0,
-   "shot": "q13b",
-   "what": "held: It has gone wrong before: Lucent financed its own customers, $8.1B in loans and guarantees by September 2000",
+   "shot": "s13c",
+   "what": "held: Lucent financed customers, including start-ups, sometimes as a condition of winning contracts: $8.1B committed by Sep 2000",
    "medium": "camera",
    "held": true
   },
   {
-   "id": "q13b.hc171",
+   "id": "s13c.hc169",
+   "anchor": {
+    "word": "including",
+    "n": 2
+   },
+   "offset": 0.0,
+   "shot": "s13c",
+   "what": "held: Lucent financed customers, including start-ups, sometimes as a condition of winning contracts: $8.1B committed by Sep 2000",
+   "medium": "camera",
+   "held": true
+  },
+  {
+   "id": "s13c.hc171",
    "anchor": {
     "word": "by",
     "n": 7
    },
    "offset": 0.0,
-   "shot": "q13b",
-   "what": "held: It has gone wrong before: Lucent financed its own customers, $8.1B in loans and guarantees by September 2000",
+   "shot": "s13c",
+   "what": "held: Lucent financed customers, including start-ups, sometimes as a condition of winning contracts: $8.1B committed by Sep 2000",
    "medium": "camera",
    "held": true
   },
   {
-   "id": "q13c.hc173",
-   "anchor": {
-    "word": "when",
-    "n": 6
-   },
-   "offset": 0.0,
-   "shot": "q13c",
-   "what": "held: When telecom collapsed, customers like Winstar went bankrupt; Lucent took about $2.6B of charges ($1.8B + $765M)",
-   "medium": "camera",
-   "held": true
-  },
-  {
-   "id": "q13d.hc177",
+   "id": "s13f.hc177",
    "anchor": {
     "word": "otherwise",
     "n": 1
    },
    "offset": 0.0,
-   "shot": "q13d",
-   "what": "held: The whole chain must earn enough from outside; otherwise it runs on expectations, which can change fast",
-   "medium": "camera",
+   "shot": "s13f",
+   "what": "held: Otherwise the system depends on expectations, and expectations can change quickly",
+   "medium": "graphic",
    "held": true
   },
   {

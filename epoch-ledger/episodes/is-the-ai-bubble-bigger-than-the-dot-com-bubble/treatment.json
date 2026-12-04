@@ -669,29 +669,30 @@
      "name": "One request, followed down",
      "kind": "journey",
      "idea": "A phone's question (no brand) leaves a kitchen in 2026 and is followed into the ground, along fibre, into Ines's campus: rack → chip → chiller → substation, each revealed on its word",
+     "verdict": "rejected",
+     "why": "Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: Concrete before abstract; the request's path makes the infrastructure list a journey."
+    },
+    {
+     "name": "One request, followed down (editorial)",
+     "kind": "journey",
+     "idea": "A prompt box lights a spreading field; four task cards do their work (write, code, draw, help) and a business cost bar shrinks; a cable leaves the prompt underground to isometric halls; one chip's cores pulse into a number matrix; the hall fills with racks, heat, a cooling loop and a power line, each revealed on its word",
      "verdict": "chosen",
-     "why": "Concrete before abstract; the request's path makes the infrastructure list a journey."
+     "why": "Keeps the concrete journey from the software to the physical system without a character; every element is a working mechanism."
     }
    ],
    "accuracy": [
-    "No real product or company UI shown."
+    "No real product or company UI shown.",
+    "Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen."
    ],
-   "human_anchor": "Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build",
+   "human_anchor": "the people using AI and the businesses adopting it (shown as tasks and services, no characters)",
    "worlds": [
     "w4"
    ],
-   "acting": [
-    {
-     "who": "Ines",
-     "wants": "to energise a new section safely",
-     "does": "checks a breaker panel with a tester, then throws the switch with both hands",
-     "feels": "focus"
-    }
-   ],
+   "acting": [],
    "transitions": [
     {
      "to": "q09",
-     "motive": "the switch thrown: the campus lights; the camera rises to a ledger tally over the site"
+     "motive": "the last hall lights; capital flows in to build the next"
     }
    ],
    "beats": [
@@ -711,7 +712,8 @@
    "t": [
     0,
     49.3
-   ]
+   ],
+   "revision": "2026-12-04: replanned in the editorial documentary style without Dale/Ines (user's Act 1 final review)."
   },
   {
    "id": "q09",
@@ -732,30 +734,31 @@
      "name": "Brass scaffolding",
      "kind": "data",
      "idea": "Over the night campus, a brass outline bar (FORECAST) is drawn to $5.5T by 2030 beside a solid ledger line for spending to date; the seven company names appear small along its base as the ECB lists them",
+     "verdict": "rejected",
+     "why": "Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: Outline = not yet spent: the colour grammar teaches 'forecast' visually."
+    },
+    {
+     "name": "The bill, and how to read it",
+     "kind": "data",
+     "idea": "Capital flows into a rising site; the ECB passage is highlighted; seven equal name plates gather into an outline tower that grows to $5.5T (FORECAST); a receipt stamped NOT YET SPENT, a widening range and an AI/other split read the number correctly; a ruler, today's coins vs tomorrow's outline, and two gauges (spent ≠ returns)",
      "verdict": "chosen",
-     "why": "Outline = not yet spent: the colour grammar teaches 'forecast' visually."
+     "why": "The real number with its caveats staged as objects; the forecast is never shown as spent."
     }
    ],
    "accuracy": [
-    "FORECAST · broker estimates via ECB FSR Nov 2026 · all capex, not only AI · to 2030."
+    "FORECAST · broker estimates via ECB FSR Nov 2026 · all capex, not only AI · to 2030.",
+    "Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen."
    ],
-   "human_anchor": "Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build",
+   "human_anchor": "shareholders of the seven firms (the money is theirs to recover)",
    "worlds": [
     "w4",
     "w6"
    ],
-   "acting": [
-    {
-     "who": "Ines",
-     "wants": "a break",
-     "does": "drinks from a flask on the tailgate, watching the crane",
-     "feels": "tired, thoughtful"
-    }
-   ],
+   "acting": [],
    "transitions": [
     {
      "to": "q10",
-     "motive": "the camera rises from the campus to a night landscape where four places are joined by one road"
+     "motive": "≠ between the gauges: to see where returns come from, build a simplified economy"
     }
    ],
    "beats": [
@@ -775,7 +778,8 @@
    "t": [
     0,
     62.6
-   ]
+   ],
+   "revision": "2026-12-04: replanned in the editorial documentary style without Dale/Ines (user's Act 1 final review)."
   },
   {
    "id": "q10",
@@ -803,31 +807,32 @@
      "name": "The Chain at night",
      "kind": "mechanism",
      "idea": "A model landscape: chip plant → cloud campus (her site) → AI developer's office → the customers' town. Only the town's money (green) enters from outside the frame; each payment along the road is passed on; an 'investors and lenders' gate on the edge adds funding in brass/coral, labelled funding, not sales",
+     "verdict": "rejected",
+     "why": "Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: A place the camera can explore step by step; the outside-money source is literally outside."
+    },
+    {
+     "name": "The simplified economy, built in front of us",
+     "kind": "mechanism",
+     "idea": "A blueprint ground; four isometric stations grow on their words (chip maker, cloud, AI developer, customers); goods flow one way and coins the other; revenue meters rise; one green coin from outside is followed through the whole chain while investors' and lenders' blue bundles fill separate funding gauges",
      "verdict": "chosen",
-     "why": "A place the camera can explore step by step; the outside-money source is literally outside."
+     "why": "Shows exactly where outside money enters and that funding is not sales."
     }
    ],
    "accuracy": [
     "ILLUSTRATION · simplified chain.",
     "Every sale shown as real revenue (green) for the seller.",
-    "Funding never drawn as revenue."
+    "Funding never drawn as revenue.",
+    "Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen."
    ],
-   "human_anchor": "the customers' town (people using AI services); Ines (illustrative): his daughter; 7 in 1999, 34 in 2026, a high-voltage electrician on a data-centre build at the cloud campus",
+   "human_anchor": "the paying customers in the town",
    "worlds": [
     "w5"
    ],
-   "acting": [
-    {
-     "who": "a customer in the town",
-     "wants": "to get help with work",
-     "does": "pays at a counter and walks out with a finished document",
-     "feels": "satisfied"
-    }
-   ],
+   "acting": [],
    "transitions": [
     {
      "to": "q11",
-     "motive": "the camera follows one coin from the chip plant's own vault: it is marked brass"
+     "motive": "the four stations fold into a triangle"
     }
    ],
    "steps": [
@@ -856,7 +861,8 @@
    "t": [
     0,
     71.4
-   ]
+   ],
+   "revision": "2026-12-04: replanned in the editorial documentary style without Dale/Ines (user's Act 1 final review)."
   },
   {
    "id": "q11",
@@ -884,33 +890,34 @@
      "name": "The marked billion, booked",
      "kind": "mechanism",
      "idea": "One brass-marked billion leaves the chip maker for the developer (an ASSET line 'stake in developer' on the chip maker's ledger, never revenue); the developer pays the cloud (green revenue on the cloud ledger as computing is provided); the cloud pays the chip maker (green revenue; equipment on the cloud ledger). The chip maker's green revenue carries a thin brass origin tag. Then the developer stumbles: two lines on the chip maker's ledger dim together (stake and expected orders)",
+     "verdict": "rejected",
+     "why": "Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: Every transaction booked correctly; the viewer sees exactly what is real and what is circular, with no hint of fraud."
+    },
+    {
+     "name": "The marked billion, booked (editorial)",
+     "kind": "mechanism",
+     "idea": "The row folds into a triangle; a teal-striped $1B travels to the developer (its ledger counts; the chip maker books an investment in shares, revenue ringed at $0); part travels to the cloud and on to the chip maker as genuine sales; a tracer runs the money back to its origin; a balance weighs paying customers against financed money; the developer cracks and the chip maker's losses count to two",
      "verdict": "chosen",
-     "why": "Every transaction booked correctly; the viewer sees exactly what is real and what is circular, with no hint of fraud."
+     "why": "Every transaction booked correctly in live ledgers; the loop is seen without implying fraud."
     }
    ],
    "accuracy": [
     "ILLUSTRATION · $1B.",
     "Revenue is shown when goods/services are delivered, not on payment.",
     "No step implies fraud or double counting on any company's books (c05_18 says so).",
-    "The 'lose twice' is the IMF's wrong-way risk."
+    "The 'lose twice' is the IMF's wrong-way risk.",
+    "Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen."
    ],
-   "human_anchor": "the developer's staff (illustrative) and the chip maker's shareholders",
+   "human_anchor": "the chip maker's shareholders and the developer's staff (illustrative, not shown as characters)",
    "worlds": [
     "w5",
     "w6"
    ],
-   "acting": [
-    {
-     "who": "the chip maker's finance officer (illustrative)",
-     "wants": "to record the deal properly",
-     "does": "writes 'stake in developer' in the asset column, then hesitates over the revenue column",
-     "feels": "careful"
-    }
-   ],
+   "acting": [],
    "transitions": [
     {
      "to": "q12",
-     "motive": "pull back from the one marked coin to the whole landscape: the real totals arrive"
+     "motive": "from the model to the real industry: the ECB names one chip maker"
     }
    ],
    "storyboard": [
@@ -970,7 +977,9 @@
    "t": [
     0,
     72.0
-   ]
+   ],
+   "storyboard_note": "Hero H3 approved earlier; rebuilt 2026-12-04 in the editorial direction with the same beats (marked billion, booked; loop; IMF three; Lucent).",
+   "revision": "2026-12-04: replanned in the editorial documentary style without Dale/Ines (user's Act 1 final review)."
   },
   {
    "id": "q12",
@@ -991,25 +1000,32 @@
      "name": "Three objects on the landscape",
      "kind": "data",
      "idea": "$300B arrives as a solid brass block (equity), $650B as a solid coral block entering from a neutral 'lenders' edge (debt; who lent is unspecified), and $1.4T as an outline that is never filled (promised). A revenue meter beside it fills only as chips are delivered and computing provided; a separate cash counter moves only on payment",
+     "verdict": "rejected",
+     "why": "Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: The colour grammar and fill state make the distinctions physical."
+    },
+    {
+     "name": "Real stakes and the IMF's count",
+     "kind": "data",
+     "idea": "ECB source card; Nvidia (named by the ECB) with three equal stake lines and certificates to CoreWeave, OpenAI and Anthropic, drawn identically; IMF card; 14 deal cards dealt with a counter; three columns to scale, $300B shares (brass), $650B borrowing from a neutral lenders' edge (coral), $1.4T promised (outline); then NOT REVENUE YET: revenue rises only on delivery, cash only on payment",
      "verdict": "chosen",
-     "why": "The colour grammar and fill state make the distinctions physical."
+     "why": "Real figures, sourced on screen, with equal treatment of the named companies."
     }
    ],
    "accuracy": [
     "ACTUAL · 14 publicly disclosed deals since 2023 · IMF GFSR Oct 2026, ch. 1, p. 4.",
     "Debt block never drawn from the investor's ledger.",
-    "ECB names exactly as stated; nothing more claimed."
+    "ECB names exactly as stated; nothing more claimed.",
+    "Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen."
    ],
-   "human_anchor": "the customers' town still the only outside source",
+   "human_anchor": "the lenders and shareholders whose money the columns represent",
    "worlds": [
-    "w5",
-    "w8"
+    "w5"
    ],
    "acting": [],
    "transitions": [
     {
      "to": "q13",
-     "motive": "the empty outline dissolves into a document under a lamp: Lucent's 2002 annual report"
+     "motive": "the promised outline: has this kind of arrangement gone wrong before?"
     }
    ],
    "steps": [
@@ -1037,7 +1053,8 @@
    "t": [
     0,
     59.2
-   ]
+   ],
+   "revision": "2026-12-04: replanned in the editorial documentary style without Dale/Ines (user's Act 1 final review)."
   },
   {
    "id": "q13",
@@ -1058,16 +1075,24 @@
      "name": "The filing, and the strand",
      "kind": "reconstruction",
      "idea": "The real 2002 annual report on the evidence desk; the commitments table splits into loans and guarantees ($8.1B, Sept 2000); charges $1.8B + $765M stamp in coral; then the camera finds, on the desk, a cut fibre sample from 2001: Dale's trench equipment was Lucent-era gear",
+     "verdict": "rejected",
+     "why": "Dropped with the character-driven storyline (user's direction, 2026-12-04): Act 2 is told in the approved editorial documentary style (act2.py). Previously: Documents carry proof; the fibre ties it back to our people."
+    },
+    {
+     "name": "Not by itself; then Lucent",
+     "kind": "reconstruction",
+     "idea": "A magnifier over the loop: not automatically fraud; a partnership builds a product. The year rolls back to 2000; Lucent (text, sourced) lends to customers and ships equipment, a contract ticks 'financing included', commitments count to $8.1B; customers go dark, Winstar stamped bankrupt, charges $1.8B + $765M ≈ $2.6B; finally the chain rests on a green pillar of outside value, which shrinks while dashed pillars of expectation take the weight until one gives way",
      "verdict": "chosen",
-     "why": "Documents carry proof; the fibre ties it back to our people."
+     "why": "Fair to the present, precise about the precedent, and ends the act on the condition that matters."
     }
    ],
    "accuracy": [
     "ACTUAL · Lucent FY2002 annual report (SEC).",
     "$8.1B = loans and guarantees, not all cash.",
-    "About $2.6B ($1.8B FY2001 + $765M FY2002)."
+    "About $2.6B ($1.8B FY2001 + $765M FY2002).",
+    "Editorial direction (act2.py): no characters; fictional companies and illustrations labelled on screen."
    ],
-   "human_anchor": "Dale (illustrative): fibre-splicing crew chief, 44 in 1999; puts $10,000 of savings into a tech fund at the peak (the gear he laid)",
+   "human_anchor": "Lucent's shareholders and the failed start-ups' staff (named only through the filing)",
    "worlds": [
     "w8"
    ],
@@ -1075,7 +1100,7 @@
    "transitions": [
     {
      "to": "q14",
-     "motive": "the coral charge stamp becomes a coral 'borrow' arrow on a company's cash ledger"
+     "motive": "the deck tips: on to how the build is financed (Act 3)"
     }
    ],
    "steps": [
@@ -1103,7 +1128,8 @@
    "t": [
     0,
     72.5
-   ]
+   ],
+   "revision": "2026-12-04: replanned in the editorial documentary style without Dale/Ines (user's Act 1 final review)."
   },
   {
    "id": "q14",
