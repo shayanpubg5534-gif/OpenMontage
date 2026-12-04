@@ -265,7 +265,7 @@ def s08d(sid, a, b):
     svg = f'<svg class="full" viewBox="0 0 1920 1080">{chip}{grid}</svg>'
     fl_svg, fl_js = X.flow(sid, f"{sid}-f", f"M{iso.p(340, 170, 40)[0]:.0f},{iso.p(340, 170, 40)[1]:.0f} C1000,420 1060,420 1120,420", 14, PULSE, t_per, t_per, .2, .7, "power1.in")
     svg = svg.replace("</svg>", fl_svg + "</svg>")
-    lab = (label(f"{sid}-l1", 110, 836, "specialized processor", 30, GOLD) + label(f"{sid}-l2", 1130, 770, "numbers multiplied, added, passed on", 26, MUTED, 600)
+    lab = (label(f"{sid}-l1", 200, 440, "specialized processor", 30, GOLD) + label(f"{sid}-l2", 1130, 770, "numbers multiplied, added, passed on", 26, MUTED, 600)
            + f'<div id="{sid}-ct" style="position:absolute;left:1130px;top:200px;font:700 24px Inter;letter-spacing:.12em;color:{MUTED}">'
            f'CALCULATIONS <span id="{sid}-cv" style="color:{TEAL}">0</span></div>')
     html = (bg(LIT) + head("1 · PROCESSORS", "Calculation at scale", 110, 96, 900, 46) + svg + lab
@@ -535,7 +535,7 @@ def s09d(sid, a, b):
            f'<rect x="{X0}" y="{YT}" width="{X1 - X0}" height="{YB - YT}" fill="none" stroke="{GOLD}" stroke-width="4" stroke-dasharray="14 10"/>{marks}'
            f'<g id="{sid}-cp">{campus}</g><line id="{sid}-rl" x1="{X0 - 8}" x2="{X0 - 8}" y1="{YB}" y2="{YB}" stroke="{CREAM}" stroke-width="4"/></svg>')
     labs = (label(f"{sid}-tv", (X0 + X1) // 2, YT - 70, "$5.5T", 54, GOLD, 800, "font-family:Fraunces", "center")
-            + label(f"{sid}-cl", 1300, 826, "one campus, for scale of the idea", 22, MUTED, 600, "opacity:0"))
+            + label(f"{sid}-cl", 1290, 676, "one campus, for scale of the idea", 22, MUTED, 600, "opacity:0"))
     html = (bg(LIT) + head("EVEN SO", "The sheer scale", 110, 96, 700, 46) + svg + labs
             + grain(sid, .1) + EF.badge("FORECAST", "ECB FSR Nov 2026 · broker estimates, all capital spending", 56, 30))
     dur = t_exp + .3 - (t_sho - .1)
