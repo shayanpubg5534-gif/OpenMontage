@@ -38,6 +38,7 @@ import math
 import random
 
 import act1 as A1
+import studio as SD
 import editorial_frames as EF
 import explain as X
 from common import line
@@ -225,29 +226,34 @@ def s08c(sid, a, b):
     iso = Iso(700, 470, .62)
     halls = ""
     hall_js = []
+    hp = SD.get("dchall")
     for k in range(7):
         x0 = k * 150
         bx, by = iso.base(x0 + 130, 120)
-        halls += iso.box(x0, 0, 0, 130, 120, 60, "#3a4a68", idd=f"{sid}-h{k}")
+        halls += SD.image(hp, iso, x0, 0, 0, idd=f"{sid}-h{k}")
         halls += "".join(f'<circle class="{sid}-led" cx="{iso.p(x0 + 30 + j * 30, 120, 34)[0]:.1f}" cy="{iso.p(x0 + 30 + j * 30, 120, 34)[1]:.1f}" r="3" fill="{TEAL}" opacity="0"/>' for j in range(3))
         at = (t_adv - .1) if k < 2 else (t_vas - .15 + (k - 2) * .28)
         hall_js.append(grow(f"#{sid}-h{k}", bx, by, at, a, .5))
-    cable = f"M960,250 L960,{G + 60} Q960,{G + 110} 1010,{G + 110} L{iso.p(0, 60)[0] - 40:.0f},{G + 110} L{iso.p(0, 60)[0]:.0f},{iso.p(0, 60)[1]:.0f}"
+    liso = Iso(1000, 352, 2.2)                                                   # the laptop on the surface
+    lap = SD.image(SD.get("devices", zoom=2.5), liso, idd=f"{sid}-lap")
+    lx, ly = liso.p(-14, -14, 3)
+    cable = f"M{lx:.0f},{ly:.0f} L{lx:.0f},{G + 60} Q{lx:.0f},{G + 110} {lx + 50:.0f},{G + 110} L{iso.p(0, 60)[0] - 40:.0f},{G + 110} L{iso.p(0, 60)[0]:.0f},{iso.p(0, 60)[1]:.0f}"
     svg = (f'<svg class="full" viewBox="0 0 1920 1080"><defs><linearGradient id="{sid}-soil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2218"/>'
            f'<stop offset="1" stop-color="#120f0a"/></linearGradient></defs>'
            f'<rect id="{sid}-soil" x="0" y="{G}" width="1920" height="{820 - G}" fill="url(#{sid}-soil)" opacity="0"/>'
            f'<line id="{sid}-gl" x1="0" x2="1920" y1="{G}" y2="{G}" stroke="#6a5a40" stroke-width="3" opacity="0"/>'
-           + X.path(f"{sid}-cab", cable, TEAL, 6) + f'<g id="{sid}-pk" opacity="0">{PULSE}</g>{halls}</svg>')
-    box = (f'<div id="{sid}-bx" style="position:absolute;left:760px;top:170px;width:400px;height:72px;border-radius:36px;background:#16213a;border:2px solid #3a4c70;'
+           + X.path(f"{sid}-cab", cable, TEAL, 6) + lap + f'<g id="{sid}-pk" opacity="0">{PULSE}</g>{halls}</svg>')
+    box = (f'<div id="{sid}-bx" style="position:absolute;left:600px;top:150px;width:400px;height:72px;border-radius:36px;background:#16213a;border:2px solid #3a4c70;'
            f'font:500 26px/72px Inter;color:{CREAM};text-align:center">Write a thank-you note…</div>'
-           f'<div id="{sid}-sw" style="position:absolute;left:1190px;top:186px;font:700 26px Inter;color:{MUTED};opacity:0">← the software you see</div>')
+           f'<div id="{sid}-sw" style="position:absolute;left:1030px;top:166px;font:700 26px Inter;color:{MUTED};opacity:0">← the software you see</div>')
     labs = (label(f"{sid}-l1", 260, 760, "the physical infrastructure behind it", 30, GOLD)
             + label(f"{sid}-l2", 260, 800, "processors · servers · cooling · electricity", 24, MUTED, 600))
     html = (bg(LIT) + head("MORE THAN SOFTWARE", "Behind the screen", 110, 96, 600, 46) + svg + box + labs
-            + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · schematic, not to scale", 56, 30))
+            + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · generic laptop and data-centre halls, not to scale", 56, 30))
     pk_svg, pk_js = X.flow(sid, f"{sid}-pf", cable, 4, PULSE, t_beh, t_beh, .45, 1.6, "power1.inOut")
     html = html.replace(f'<g id="{sid}-pk" opacity="0">{PULSE}</g>', pk_svg)
-    js_ = [rev(f"#{sid}-sw", {"opacity": 0, "x": -12}, {"opacity": 1, "x": 0}, t_sof - .2, a, .4),
+    js_ = [rev(f"#{sid}-lap", {"opacity": 0, "y": 18}, {"opacity": 1, "y": 0}, a + .05, a, .5),
+           rev(f"#{sid}-sw", {"opacity": 0, "x": -12}, {"opacity": 1, "x": 0}, t_sof - .2, a, .4),
            rev(f"#{sid}-gl", {"opacity": 0}, {"opacity": 1}, t_req - .1, a, .4),
            rev(f"#{sid}-soil", {"opacity": 1, "attr": {"y": 820, "height": 0}}, {"opacity": 1, "attr": {"y": G, "height": 820 - G}}, a + .1, a, t_req - a - .05, "power1.inOut"),
            X.draw(f"#{sid}-cab", t_req, a, t_beh + .6 - t_req, "power1.inOut"), pk_js, *hall_js,
@@ -261,25 +267,26 @@ def s08c(sid, a, b):
 def s08d(sid, a, b):
     """a processor, lit; numbers stream through its grid of cores and out as results (ILLUSTRATION)"""
     t_spe, t_pro, t_per, t_eno, t_cal = W("Specialized", 368.3), W("processors", 369.0), W("perform", 369.6), W("enormous", 370.5), W("calculations.", 371.9)
-    iso = Iso(620, 560, 1.0)
-    chip = (iso.box(-40, -40, 0, 420, 420, 18, "#1f6a50", idd=f"{sid}-pcb")
-            + iso.box(60, 60, 18, 220, 220, 22, "#3a4256", idd=f"{sid}-pkg")
-            + "".join(iso.box(80 + i * 50, 80 + j * 50, 40, 40, 40, 6, "#5a6a8a", idd=f"{sid}-core{i}{j}") for j in range(4) for i in range(4)))
+    iso = Iso(650, 410, 1.0)
+    chip = SD.image(SD.get("processor", zoom=1.3), iso, idd=f"{sid}-pcb")
+    tile = lambda i, j: [iso.p(90 + i * 40 + u, 90 + j * 40 + v, 15) for u, v in ((1, 1), (38, 1), (38, 38), (1, 38))]
+    chip += "".join(f'<polygon id="{sid}-core{i}{j}" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in tile(i, j))}" fill="#6ad8ff" opacity="0" style="mix-blend-mode:screen"/>'
+                    for j in range(4) for i in range(4))
     rnd = random.Random(5)
     grid = "".join(f'<text class="{sid}-n" x="{1130 + c * 82}" y="{330 + r * 62}" font-family="Liberation Mono" font-size="34" fill="{CREAM}" opacity="0">'
                    f'{rnd.randint(0, 9)}.{rnd.randint(0, 9)}</text>' for r in range(7) for c in range(8))
     svg = f'<svg class="full" viewBox="0 0 1920 1080">{chip}{grid}</svg>'
-    fl_svg, fl_js = X.flow(sid, f"{sid}-f", f"M{iso.p(340, 170, 40)[0]:.0f},{iso.p(340, 170, 40)[1]:.0f} C1000,420 1060,420 1120,420", 14, PULSE, t_per, t_per, .2, .7, "power1.in")
+    fl_svg, fl_js = X.flow(sid, f"{sid}-f", f"M{iso.p(252, 170, 15)[0]:.0f},{iso.p(252, 170, 15)[1]:.0f} C1000,420 1060,420 1120,420", 14, PULSE, t_per, t_per, .2, .7, "power1.in")
     svg = svg.replace("</svg>", fl_svg + "</svg>")
-    lab = (label(f"{sid}-l1", 200, 440, "specialized processor", 30, GOLD) + label(f"{sid}-l2", 1130, 770, "numbers multiplied, added, passed on", 26, MUTED, 600)
+    lab = (label(f"{sid}-l1", 170, 380, "specialized processor", 30, GOLD) + label(f"{sid}-l2", 1130, 770, "numbers multiplied, added, passed on", 26, MUTED, 600)
            + f'<div id="{sid}-ct" style="position:absolute;left:1130px;top:200px;font:700 24px Inter;letter-spacing:.12em;color:{MUTED}">'
            f'CALCULATIONS <span id="{sid}-cv" style="color:{TEAL}">0</span></div>')
     html = (bg(LIT) + head("1 · PROCESSORS", "Calculation at scale", 110, 96, 900, 46) + svg + lab
-            + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · schematic chip; the counter is illustrative", 56, 30))
+            + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · a generic processor on its board; the counter is illustrative", 56, 30))
     cores = [f"#{sid}-core{i}{j}" for j in range(4) for i in range(4)]
-    js_ = [rev(f"#{sid}-pcb, #{sid}-pkg", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, a + .05, a, .5),
-           rev(", ".join(cores), {"opacity": 0}, {"opacity": 1, "stagger": .05}, t_spe - .1, a, .3),
-           rev(", ".join(cores), {"filter": "brightness(1)"}, {"filter": "brightness(1.9)", "stagger": .04}, t_pro - .1, a, .25),
+    js_ = [rev(f"#{sid}-pcb", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, a + .05, a, .5),
+           rev(", ".join(cores), {"opacity": 0}, {"opacity": .28, "stagger": .05}, t_spe - .1, a, .3),
+           rev(", ".join(cores), {"opacity": .28}, {"opacity": .8, "stagger": .04}, t_pro - .1, a, .25),
            rev(f"#{sid}-l1", {"opacity": 0, "y": 14}, {"opacity": 1, "y": 0}, t_pro, a, .4),
            fl_js,
            driver(a, b, f"const n = Math.max(0, t - {t_per:.3f}); cv.textContent = n <= 0 ? '0' : Math.round(Math.pow(10, Math.min(15, 3 + n * 3.4))).toLocaleString('en-US');"
@@ -292,80 +299,97 @@ def s08d(sid, a, b):
     return html, "\n".join(js_)
 
 
+def pipe_svg(idd, d, col, w=12, extra=""):
+    """a pipe drawn as a lit cylinder: dark casing, body colour, specular line (all three draw together)"""
+    return (f'<g {extra}>' + X.path(f"{idd}-o", d, "#0a0e16", w + 5) + X.path(f"{idd}", d, col, w)
+            + X.path(f"{idd}-h", d, shade(col, 1.55), max(2, w * .22), 'transform="translate(0,-2.5)" stroke-opacity=".8"') + '</g>')
+
+
 def s08e(sid, a, b):
-    """a hall in cutaway: racks rise in rows (servers); a chiller's loop draws and cold water travels, the heat gauge
-    falls (cooling); pylons carry power in, pulses travel, the meter runs (electricity)"""
+    """a data hall in cutaway: detailed racks rise in rows (servers); an air-cooled chiller's supply and return pipes
+    draw over the aisles and coolant circulates, the heat gauge falls (cooling); lattice pylons carry a line to a
+    substation and a feeder into the hall, current flows, the demand meter climbs in MW (electricity)"""
     t_ser, t_ins, t_dat, t_coo, t_pre, t_ove = W("Servers", 373.4), W("inside", 374.4), W("data", 376.1), W("Cooling", 377.9), W("prevent", 378.7), W("overheating.", 380.4)
     t_ele, t_net, t_sup, t_ene, t_kee, t_run = W("Electricity", 381.9), W("networks", 382.4), W("supply", 383.2), W("energy", 384.1), W("keep", 385.7), W("running.", 386.8)
-    iso = Iso(700, 470, 1.0)
-    floor = iso.box(0, 0, -10, 620, 420, 10, "#283248", idd=f"{sid}-fl")
-    wall = iso.poly([(0, 0, 0), (620, 0, 0), (620, 0, 160), (0, 0, 160)], "#1c2438", f'id="{sid}-wl" stroke="#0a0e16" stroke-width="1.5"')
+    iso = Iso(560, 440, .92)
+    hall = SD.image(SD.get("hall", w=620, d=420), iso, idd=f"{sid}-fl")
     racks, rjs = "", []
+    rp = [SD.get(f"rack{v}", "rack", seed=3 + v) for v in range(3)]
     order = 0
     for row in range(3):
         for k in range(6):
             x, y = 40 + k * 95, 60 + row * 120
             bx, by = iso.base(x + 60, y + 50)
-            racks += iso.box(x, y, 0, 60, 50, 110, "#3c4a66", idd=f"{sid}-r{row}{k}")
-            racks += "".join(f'<circle class="{sid}-led" cx="{iso.p(x + 12 + j * 18, y + 50, 90 - 0)[0]:.1f}" cy="{iso.p(x + 12 + j * 18, y + 50, 90)[1]:.1f}" r="2.6" fill="{TEAL}" opacity="0"/>' for j in range(3))
+            racks += f'<g id="{sid}-r{row}{k}">' + SD.image(rp[(row + k) % 3], iso, x, y) + '</g>'
+            racks += "".join(f'<circle class="{sid}-led" cx="{iso.p(x + 49 - j * 3, y + 50, 20 + j * 31)[0]:.1f}" cy="{iso.p(x + 49 - j * 3, y + 50, 20 + j * 31)[1]:.1f}" r="2.2" fill="#3cff8a" opacity="0"/>' for j in range(3))
             at = (t_ser - .1 + order * .4) if order < 6 else (t_dat - .3 + (order - 6) * .06)
             rjs.append(grow(f"#{sid}-r{row}{k}", bx, by, at, a, .4))
             order += 1
-    heat = f'<ellipse id="{sid}-heat" cx="{iso.p(310, 210, 120)[0]:.0f}" cy="{iso.p(310, 210, 120)[1]:.0f}" rx="330" ry="150" fill="url(#{sid}-hg)" opacity="0"/>'
-    chiller = iso.box(-260, 140, 0, 150, 130, 90, "#3a5a7a", idd=f"{sid}-ch")
-    cx0, cy0 = iso.p(-110, 205, 60)
-    loop_d = (f"M{cx0:.0f},{cy0:.0f} L{iso.p(20, 205, 120)[0]:.0f},{iso.p(20, 205, 120)[1]:.0f} L{iso.p(600, 205, 120)[0]:.0f},{iso.p(600, 205, 120)[1]:.0f} "
-              f"L{iso.p(600, 330, 120)[0]:.0f},{iso.p(600, 330, 120)[1]:.0f} L{iso.p(20, 330, 120)[0]:.0f},{iso.p(20, 330, 120)[1]:.0f} L{iso.p(-110, 250, 60)[0]:.0f},{iso.p(-110, 250, 60)[1]:.0f}")
-    dr_svg, dr_js = X.flow(sid, f"{sid}-cw", loop_d, 18, DROP, t_coo, t_coo, .2, 2.4, "none", keep=False)
-    pyl = ""
-    pts = [(1840, 330), (1640, 380), (1440, 430), (1260, 480)]
-    for k, (px, py) in enumerate(pts):
-        pyl += (f'<g id="{sid}-py{k}"><path d="M{px - 26},{py + 150} L{px},{py} L{px + 26},{py + 150} M{px - 40},{py + 30} L{px + 40},{py + 30} M{px - 18},{py + 80} L{px + 18},{py + 80}" '
-                f'fill="none" stroke="#8a96b0" stroke-width="5" stroke-linejoin="round"/></g>')
-    sx_, sy_ = iso.p(640, 120, 40)
-    wire = "M" + " L".join(f"{px},{py + 30}" for px, py in pts) + f" L{sx_ + 60:.0f},{sy_:.0f}"
-    sub = f'<g id="{sid}-sub">{iso.box(650, 60, 0, 90, 90, 50, "#5a5030")}</g>'
-    bo_svg, bo_js = X.flow(sid, f"{sid}-pw", wire, 12, BOLT, t_sup - .1, t_sup - .1, .3, 1.4, "none")
-    svg = (f'<svg class="full" viewBox="0 0 1920 1080"><defs><radialGradient id="{sid}-hg"><stop offset="0" stop-color="{CORAL}" stop-opacity=".55"/>'
-           f'<stop offset="1" stop-color="{CORAL}" stop-opacity="0"/></radialGradient></defs>{floor}{wall}{chiller}{racks}{heat}'
-           + X.path(f"{sid}-lp", loop_d, COOL, 7, 'opacity="0"') + dr_svg + pyl + sub + X.path(f"{sid}-wire", wire, "#ffd84a", 4) + bo_svg + '</svg>')
-    gauge = (f'<div id="{sid}-g" style="position:absolute;left:150px;top:560px;width:250px;padding:14px 18px;border-radius:12px;background:#0e1626;border:2px solid #2a3a56">'
+    heat = f'<ellipse id="{sid}-heat" cx="{iso.p(310, 210, 120)[0]:.0f}" cy="{iso.p(310, 210, 120)[1]:.0f}" rx="300" ry="140" fill="url(#{sid}-hg)" opacity="0"/>'
+    CX, CY = -250, 150                                                     # the chiller, outside the hall's left wall
+    chiller = f'<g id="{sid}-ch">' + SD.image(SD.get("chiller"), iso, CX, CY) + '</g>'
+    sx, sy, sz = CX - 30, CY + 40, 60                                      # supply header (anchor), return header below
+    rx_, ry_, rz = CX - 18, CY + 90, 64
+    Z = 128                                                                # pipe run height, above the racks
+    pts = lambda L: "M" + " L".join(f"{iso.p(*q)[0]:.1f},{iso.p(*q)[1]:.1f}" for q in L)
+    sup = pts([(sx, sy, sz), (sx, sy, Z), (sx, 145, Z), (620, 145, Z), (620, 265, Z)])
+    ret = pts([(620, 265, Z), (rx_, 265, Z), (rx_, ry_, Z), (rx_, ry_, rz)])
+    d1, j1 = X.flow(sid, f"{sid}-cw", sup, 16, DROP, t_coo + .4, t_coo + .4, .22, 2.2, "none", keep=False)
+    d2, j2 = X.flow(sid, f"{sid}-hw", ret, 16, DROP.replace(COOL, "#ff8a5c").replace("#d8f0ff", "#ffe0d0"), t_coo + 1.4, t_coo + 1.4, .22, 2.2, "none", keep=False)
+    # power: three lattice pylons recede to the upper right; the line lands on a substation; a feeder enters the hall
+    py = SD.get("pylon", h=120)
+    PYL = [(560, -330), (470, -560), (380, -790)]
+    pyl = "".join(f'<g id="{sid}-py{k}">' + SD.image(py, iso, x, y) + '</g>' for k, (x, y) in enumerate(PYL))
+    tips = [iso.p(x + 18 - (18 - 4) * (.72 ** .75) + 23, y, 120 * .72 - 11) for x, y in PYL]
+    SX, SY_ = 600, -130
+    sub = f'<g id="{sid}-sub">' + SD.image(SD.get("substation"), iso, SX, SY_) + '</g>'
+    sin = iso.p(SX, SY_ - 32, 44)
+    feed = iso.p(SX - 40, SY_ + 40, 30), iso.p(560, -6, 30)
+    far = (tips[2][0] + 160, tips[2][1] - 70)
+    sag = lambda p, q: f"Q{(p[0] + q[0]) / 2:.0f},{(p[1] + q[1]) / 2 + 22:.0f} {q[0]:.0f},{q[1]:.0f}"
+    wire = (f"M{far[0]:.0f},{far[1]:.0f} " + sag(far, tips[2]) + " " + sag(tips[2], tips[1]) + " " + sag(tips[1], tips[0]) + " " + sag(tips[0], sin)
+            + f" L{feed[0][0]:.0f},{feed[0][1]:.0f} L{feed[1][0]:.0f},{feed[1][1]:.0f}")
+    bo_svg, bo_js = X.flow(sid, f"{sid}-pw", wire, 12, BOLT, t_sup - .1, t_sup - .1, .3, 1.6, "none")
+    svg = (f'<svg class="full" viewBox="0 0 1920 1080"><defs><radialGradient id="{sid}-hg"><stop offset="0" stop-color="{CORAL}" stop-opacity=".5"/>'
+           f'<stop offset="1" stop-color="{CORAL}" stop-opacity="0"/></radialGradient></defs>{hall}{chiller}{racks}{heat}'
+           + pipe_svg(f"{sid}-lp", sup, "#2f7fd8", 11, 'opacity="1"') + pipe_svg(f"{sid}-rp", ret, "#d8503a", 11) + d1 + d2
+           + pyl + sub + X.path(f"{sid}-wire", wire, "#ffd84a", 3.5) + bo_svg + '</svg>')
+    gauge = (f'<div id="{sid}-g" style="position:absolute;left:110px;top:640px;width:250px;padding:14px 18px;border-radius:12px;background:#0e1626;border:2px solid #2a3a56">'
              f'<div style="font:700 20px Inter;letter-spacing:.12em;color:{MUTED}">CHIP TEMPERATURE</div>'
              f'<div style="position:relative;margin-top:12px;height:18px;border-radius:9px;background:linear-gradient(90deg,{COOL},{GOLD},{CORAL})">'
              f'<div id="{sid}-gn" style="position:absolute;top:-6px;left:0;width:6px;height:30px;background:{CREAM};border-radius:3px"></div></div>'
              f'<div id="{sid}-gt" style="margin-top:10px;font:800 30px Inter;color:{CREAM}">safe</div></div>')
-    meter = (f'<div id="{sid}-m" style="position:absolute;left:1440px;top:640px;width:340px;padding:14px 18px;border-radius:12px;background:#0e1626;border:2px solid #3a3420">'
-             f'<div style="font:700 20px Inter;letter-spacing:.12em;color:{MUTED}">POWER DRAWN</div>'
-             f'<div id="{sid}-mv" style="font:800 40px Fraunces;color:#ffd84a">0 MWh</div></div>')
-    labs = (label(f"{sid}-l1", 600, 842, "2 · servers in a data centre", 28, GOLD) + label(f"{sid}-l2", 150, 500, "3 · cooling", 28, COOL)
-            + label(f"{sid}-l3", 1440, 270, "4 · electricity", 28, "#ffd84a"))
+    meter = (f'<div id="{sid}-m" style="position:absolute;left:1500px;top:640px;width:330px;padding:14px 18px;border-radius:12px;background:#0e1626;border:2px solid #3a3420">'
+             f'<div style="font:700 20px Inter;letter-spacing:.12em;color:{MUTED}">POWER DEMAND</div>'
+             f'<div id="{sid}-mv" style="font:800 40px Fraunces;color:#ffd84a">0 MW</div>'
+             f'<div style="font:600 17px Inter;color:{MUTED};margin-top:2px">illustrative · rounded</div></div>')
+    labs = (label(f"{sid}-l1", 640, 800, "2 · servers in a data centre", 28, GOLD) + label(f"{sid}-l2", 110, 590, "3 · cooling", 28, COOL)
+            + label(f"{sid}-l3", 1500, 590, "4 · electricity", 28, "#ffd84a"))
     html = (bg(LIT) + head("THE PHYSICAL STACK", "Halls, cold water and power", 110, 96, 900, 46) + svg + gauge + meter + labs
-            + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · schematic data centre; gauge and meter illustrative", 56, 30))
-    ncool = .5
-    js_ = [rev(f"#{sid}-fl, #{sid}-wl", {"opacity": 0}, {"opacity": 1}, a + .05, a, .4), *rjs,
+            + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · generic data hall, chiller and grid; gauge and meter illustrative", 56, 30))
+    pdraw = lambda p: f"#{p}, #{p}-o, #{p}-h"
+    js_ = [rev(f"#{sid}-fl", {"opacity": 0}, {"opacity": 1}, a + .05, a, .4), *rjs,
            rev(f"#{sid}-l1", {"opacity": 0, "y": 14}, {"opacity": 1, "y": 0}, t_ins, a, .4),
            f"tl.set('#{sid} .{sid}-led', {{ opacity: 0 }}, {a:.3f});",
            loop(f"#{sid} .{sid}-led", {"opacity": .2}, {"opacity": 1}, t_dat, b, .35, True),
-           # cooling: the heat is there before the water; the loop draws; drops travel; the gauge falls to safe
            rev(f"#{sid}-heat", {"opacity": 0}, {"opacity": 1}, t_dat + .2, a, 1.2),
            rev(f"#{sid}-g", {"opacity": 0}, {"opacity": 1}, t_dat + .2, a, .4),
            rev(f"#{sid}-gn", {"left": 6}, {"left": 214}, t_dat + .2, a, 1.3, "power1.in"),
            f"tl.set('#{sid}-gt', {{ color: '{CREAM}' }}, {a:.3f});",
-           grow(f"#{sid}-ch", *iso.base(-110, 270), t_coo - .2, a, .5),
+           grow(f"#{sid}-ch", *iso.base(CX + 150, CY + 130), t_coo - .3, a, .5),
            rev(f"#{sid}-l2", {"opacity": 0, "y": 14}, {"opacity": 1, "y": 0}, t_coo - .1, a, .4),
-           X.draw(f"#{sid}-lp", t_coo, a, 1.0, "power1.inOut"), dr_js,
+           X.draw(pdraw(f"{sid}-lp"), t_coo, a, 1.0, "power1.inOut"), X.draw(pdraw(f"{sid}-rp"), t_coo + .8, a, 1.0, "power1.inOut"), j1, j2,
            mv(f"#{sid}-heat", {"opacity": .1}, t_pre, 2.2, "power1.inOut"),
            mv(f"#{sid}-gn", {"left": 40}, t_pre, 2.2, "power1.inOut"),
            driver(a, b, f"gt.textContent = t < {t_dat + .6:.3f} ? 'safe' : (t < {t_pre + 1.6:.3f} ? 'too hot' : 'safe'); gt.style.color = (t >= {t_dat + .6:.3f} && t < {t_pre + 1.6:.3f}) ? '{CORAL}' : '{CREAM}';",
                   f"const gt = document.getElementById('{sid}-gt');"),
-           # electricity: pylons rise in from the right, the wire draws, power pulses travel, the meter runs
-           *[grow(f"#{sid}-py{k}", pts[k][0], pts[k][1] + 150, t_ele - .2 + k * .15, a, .45) for k in range(4)],
+           *[grow(f"#{sid}-py{k}", *iso.p(x, y), t_ele - .2 + (2 - k) * .18, a, .5) for k, (x, y) in enumerate(PYL)],
            rev(f"#{sid}-sub", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_net - .1, a, .4),
            rev(f"#{sid}-l3", {"opacity": 0, "y": 14}, {"opacity": 1, "y": 0}, t_ele, a, .4),
-           X.draw(f"#{sid}-wire", t_net, a, .9, "power1.inOut"), bo_js,
+           X.draw(f"#{sid}-wire", t_net, a, 1.0, "power1.inOut"), bo_js,
            rev(f"#{sid}-m", {"opacity": 0}, {"opacity": 1}, t_ene - .3, a, .4),
-           count(f"{sid}-mv", 0, 2400, t_ene - .2, b - t_ene, "Math.round(v).toLocaleString('en-US') + ' MWh'", "none")]
-    _ = (t_ove, t_kee, t_run, ncool)
+           count(f"{sid}-mv", 0, 100, t_ene - .2, t_kee - t_ene + .6, "'≈ ' + Math.round(v / 10) * 10 + ' MW'", "power1.out")]
+    _ = (t_ove, t_run)
     return html, "\n".join(js_)
 
 
@@ -376,38 +400,43 @@ CAPEX_T = 5.5                                                   # ECB FSR Nov 20
 SEVEN = ["Alphabet", "Amazon", "Broadcom", "Meta", "Microsoft", "Nvidia", "Oracle"]
 
 
-def crane(idd, x, y, h=260, arm=200):
-    return (f'<g id="{idd}"><path d="M{x},{y} L{x},{y - h} M{x - 50},{y - h + 12} L{x + arm},{y - h + 12} M{x},{y - h - 30} L{x + arm * .7},{y - h + 12} '
-            f'M{x},{y - h - 30} L{x - 50},{y - h + 12} M{x + arm * .8},{y - h + 12} L{x + arm * .8},{y - h + 90}" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linejoin="round"/>'
-            + "".join(f'<path d="M{x - 10},{y - k * 40} L{x + 10},{y - k * 40 - 40}" stroke="{GOLD}" stroke-width="2.5" opacity=".7"/>' for k in range(int(h / 40)))
-            + '</g>')
-
-
 def s09a(sid, a, b):
     """capital flows in from the left; cranes rise; new halls grow as the money arrives (ILLUSTRATION)"""
     t_bui, t_inf, t_req, t_sub, t_inv = W("Building", 388.0), W("infrastructure", 388.7), W("requires", 389.3), W("substantial", 390.4), W("investment.", 391.1)
     iso = Iso(900, 520, 1.0)
     halls, hj = "", []
+    fin, frm = SD.get("dchall_s", "dchall", w=120, d=110, h=56), SD.get("dcframe_s", "dchall", w=120, d=110, h=56, frame=.45)
     for k in range(6):
         x0 = k * 140
         bx, by = iso.base(x0 + 120, 110)
-        halls += iso.box(x0, 0, 0, 120, 110, 56, "#3a4a68", idd=f"{sid}-h{k}")
-        if k >= 2:
-            hj.append(grow(f"#{sid}-h{k}", bx, by, t_req + .5 + (k - 2) * .55, a, .5))
-    cr = crane(f"{sid}-cr0", iso.p(330, -40)[0], iso.p(330, -40)[1]) + crane(f"{sid}-cr1", iso.p(620, -40)[0], iso.p(620, -40)[1], 230, 170)
+        if k < 2:
+            halls += SD.image(fin, iso, x0, 0, idd=f"{sid}-h{k}")
+        else:
+            at = t_req + .5 + (k - 2) * .55
+            halls += f'<g id="{sid}-f{k}">' + SD.image(frm, iso, x0, 0) + '</g>' + SD.image(fin, iso, x0, 0, idd=f"{sid}-h{k}")
+            hj += [rev(f"#{sid}-f{k}", {"opacity": 1}, {"opacity": 1}, a, a, .01),
+                   grow(f"#{sid}-h{k}", bx, by, at, a, .5, "power2.out"), mv(f"#{sid}-f{k}", {"opacity": 0}, at + .35, .2)]
+    c0, c1 = SD.get("crane"), SD.get("crane2", "crane", h=230, jib=170)
+    cr = (f'<g id="{sid}-cr0">' + SD.image(c0, iso, 330, -40) + '</g>' + f'<g id="{sid}-cr1">' + SD.image(c1, iso, 620, -40) + '</g>')
+    hk = iso.p(620 + 170 * .8, -40, 230 - 76)                                     # crane 2's hook
+    load = (f'<line id="{sid}-ld" x1="{hk[0]:.0f}" y1="{hk[1]:.0f}" x2="{hk[0]:.0f}" y2="{hk[1] + 150:.0f}" stroke="#1a1d22" stroke-width="1.5"/>'
+            f'<g id="{sid}-lb"><rect x="{hk[0] - 26:.0f}" y="{hk[1] + 150:.0f}" width="52" height="10" fill="#c3c9d1" stroke="#55607a" stroke-width="1.5"/>'
+            f'<rect x="{hk[0] - 26:.0f}" y="{hk[1] + 141:.0f}" width="52" height="9" fill="#aeb6c0" stroke="#55607a" stroke-width="1.5"/></g>')
+    cr += load
     path = f"M60,620 C300,620 420,{iso.p(280, 55)[1] + 40:.0f} {iso.p(280, 55)[0]:.0f},{iso.p(280, 55)[1]:.0f}"
     fl_svg, fl_js = X.flow(sid, f"{sid}-m", path, 16, BUNDLE, t_req - .2, t_req - .2, .2, 1.1, "power1.inOut")
     svg = f'<svg class="full" viewBox="0 0 1920 1080">{halls}{cr}' + X.path(f"{sid}-pth", path, "#3a4660", 18, 'stroke-opacity=".7"') + fl_svg + '</svg>'
     labs = label(f"{sid}-l0", 110, 560, "capital", 30, GOLD) + label(f"{sid}-l1", 1250, 760, "new halls, under construction", 28, CREAM)
     html = (bg(LIT) + head("THE BUILD-OUT", "Building it takes money", 110, 96, 900, 46) + svg + labs
-            + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · schematic, not to scale", 56, 30))
+            + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · generic data-centre halls under construction, not to scale", 56, 30))
     js_ = [rev(f"#{sid}-h0, #{sid}-h1", {"opacity": 0}, {"opacity": 1}, a + .05, a, .4),
            grow(f"#{sid}-cr0", iso.p(330, -40)[0], iso.p(330, -40)[1], t_bui - .1, a, .7, "power2.out"),
            grow(f"#{sid}-cr1", iso.p(620, -40)[0], iso.p(620, -40)[1], t_inf - .1, a, .7, "power2.out"),
            X.draw(f"#{sid}-pth", t_req - .4, a, .6, "power1.out"), fl_js, *hj,
            rev(f"#{sid}-l0", {"opacity": 0, "x": -12}, {"opacity": 1, "x": 0}, t_req - .3, a, .4),
            rev(f"#{sid}-l1", {"opacity": 0, "y": 12}, {"opacity": 1, "y": 0}, t_sub, a, .4),
-           mv(f"#{sid}-cr1", {"rotation": -6, "svgOrigin": f"{iso.p(620, -40)[0]:.0f} {iso.p(620, -40)[1]:.0f}"}, t_inv, 1.2, "sine.inOut")]
+           rev(f"#{sid}-lb", {"y": 0}, {"y": -138}, t_sub - .2, a, t_inv + 1.0 - t_sub, "power1.inOut"),
+           rev(f"#{sid}-ld", {"attr": {"y2": hk[1] + 150}}, {"attr": {"y2": hk[1] + 12}}, t_sub - .2, a, t_inv + 1.0 - t_sub, "power1.inOut")]
     return html, "\n".join(js_)
 
 
@@ -542,7 +571,7 @@ def s09d(sid, a, b):
     marks = "".join(f'<g class="{sid}-mk" opacity="0"><line x1="{X0 - 30}" x2="{X0}" y1="{YB - k * per:.0f}" y2="{YB - k * per:.0f}" stroke="{CREAM}" stroke-width="3"/>'
                     f'<text x="{X0 - 40}" y="{YB - k * per + 9:.0f}" text-anchor="end" font-family="Inter" font-weight="700" font-size="28" fill="{CREAM}">${k}T</text></g>' for k in range(1, 6))
     iso = Iso(1300, 760, .55)
-    campus = "".join(iso.box(k * 140, 0, 0, 120, 110, 56, "#3a4a68") for k in range(4))
+    campus = "".join(SD.image(SD.get("dchall_s", "dchall", w=120, d=110, h=56), iso, k * 140, 0) for k in range(4))
     svg = (f'<svg class="full" viewBox="0 0 1920 1080"><defs>{HATCH(sid)}</defs><line x1="300" x2="1800" y1="{YB}" y2="{YB}" stroke="#55607a" stroke-width="3"/>'
            f'<rect x="{X0}" y="{YT}" width="{X1 - X0}" height="{YB - YT}" fill="url(#{sid}-hatch)"/>'
            f'<rect x="{X0}" y="{YT}" width="{X1 - X0}" height="{YB - YT}" fill="none" stroke="{GOLD}" stroke-width="4" stroke-dasharray="14 10"/>{marks}'
@@ -567,8 +596,9 @@ def s09e(sid, a, b):
                                                                           W("expect", 434.8), W("services", 435.7), W("generate", 437.1), W("substantial", 437.5),
                                                                           W("value", 439.0), W("tomorrow.", 439.5))
     iso = Iso(330, 560, .8)
-    co = iso.box(0, 0, 0, 160, 140, 170, "#4a5a7a", idd=f"{sid}-co")
-    site = iso.box(380, -40, 0, 170, 150, 70, "#3a4a68", idd=f"{sid}-si")
+    co = SD.image(SD.get("hq"), iso, 0, 0, idd=f"{sid}-co")
+    site = (f'<g id="{sid}-si">' + SD.image(SD.get("dcframe_l", "dchall", w=170, d=150, h=70, frame=.35), iso, 380, -40) + '</g>'
+            + SD.image(SD.get("dchall_l", "dchall", w=170, d=150, h=70), iso, 380, -40, idd=f"{sid}-sd"))
     p0, p1 = iso.p(160, 70, 120), iso.p(380, 40, 70)
     path = f"M{p0[0]:.0f},{p0[1]:.0f} Q{(p0[0] + p1[0]) / 2:.0f},{min(p0[1], p1[1]) - 120:.0f} {p1[0]:.0f},{p1[1]:.0f}"
     fl_svg, fl_js = X.flow(sid, f"{sid}-m", path, 18, COIN, t_spe - .1, t_spe - .1, .3, 1.0, "power1.inOut")
@@ -583,7 +613,7 @@ def s09e(sid, a, b):
     html = (bg(LIT) + head("THE BET", "Spend today, earn tomorrow", 110, 96, 900, 46) + svg + labs
             + grain(sid, .1) + EF.badge("EXPLAINER", "Illustration · not to scale", 56, 30))
     js_ = [rev(f"#{sid}-co, #{sid}-si", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, t_com - .1, a, .45), fl_js,
-           mv(f"#{sid}-si", {"scaleY": 1.6, "svgOrigin": f"{iso.p(550, 110)[0]:.0f} {iso.p(550, 110)[1]:.0f}"}, t_tod, t_exp - t_tod + 1.5, "power1.inOut"),
+           grow(f"#{sid}-sd", *iso.p(550, 110), t_tod, a, t_exp - t_tod + 1.5, "power1.inOut"),
            X.arrow_grow(f"{sid}-ar", 820, 600, 1320, 600, t_bec, a, t_exp + .3 - t_bec, "power2.inOut"),
            rev(f"#{sid}-tm", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, t_exp, a, .4),
            rev(f"#{sid}-sv", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0}, t_ser - .2, a, .4),
@@ -627,22 +657,19 @@ STAGES = {"fab": 1, "cloud": 2, "dev": 3, "town": 4}
 
 
 def station(sid, key, cx, cy=SY, s=.62):
-    """an isometric station (dimensional, lit) centred on cx; returns svg"""
+    """a station: the entity's detailed illustration (plate studio, studio3d.js), centred on cx; returns svg.
+    One design per entity everywhere (art direction 18): fab = chip maker, cloud = cloud company, dev = AI developer,
+    town = businesses & customers (high street; consumer devices ride the service flows)."""
+    s *= 1.25                                  # detailed plates need more room than the old blocks to read
     iso = Iso(cx, cy - 60, s)
-    if key == "fab":
-        body = (iso.box(-120, -70, 0, 260, 150, 70, "#3a6a6a") + iso.box(-80, -50, 70, 90, 60, 60, "#2f5a5c")
-                + iso.box(40, -50, 70, 40, 40, 120, "#4a7a78") + iso.box(90, -50, 70, 40, 40, 90, "#4a7a78"))
-    elif key == "cloud":
-        body = "".join(iso.box(-140 + k * 100, -60, 0, 80, 140, 80, "#3a4a68") for k in range(3)) + iso.box(-150, 100, 0, 300, 20, 6, "#55607a")
-    elif key == "dev":
-        body = iso.box(-70, -60, 0, 150, 130, 210, "#4a4a72") + iso.box(-60, -50, 210, 130, 110, 20, "#5a5a86")
-        gx, gy = iso.p(10, 70, 150)
-        body += (f'<g id="{sid}-nn" opacity="0">' + "".join(f'<circle cx="{gx - 34 + i * 34:.0f}" cy="{gy - 30 + j * 30:.0f}" r="7" fill="{TEAL}"/>' for i in range(3) for j in range(3))
-                 + "".join(f'<line x1="{gx - 34 + i * 34:.0f}" y1="{gy - 30 + j * 30:.0f}" x2="{gx + i * 34:.0f}" y2="{gy - 30 + k * 30:.0f}" stroke="{TEAL}" stroke-width="1.5" opacity=".6"/>'
+    body = SD.image(SD.get(key), iso)
+    if key == "dev":     # the model at work: a network glowing on the tower's glass (animated by the shots)
+        gx, gy = iso.p(-14, 70, 92)
+        body += (f'<g id="{sid}-nn" opacity="0">' + "".join(f'<circle cx="{gx - 34 * s / .62 + i * 34 * s / .62:.0f}" cy="{gy - 30 * s / .62 + j * 30 * s / .62 + i * 17 * s / .62:.0f}" r="{6 * s / .62:.1f}" fill="{TEAL}"/>'
+                                                       for i in range(3) for j in range(3))
+                 + "".join(f'<line x1="{gx - 34 * s / .62 + i * 34 * s / .62:.0f}" y1="{gy - 30 * s / .62 + j * 30 * s / .62 + i * 17 * s / .62:.0f}" x2="{gx + i * 34 * s / .62:.0f}" '
+                           f'y2="{gy - 30 * s / .62 + k * 30 * s / .62 + (i + 1) * 17 * s / .62:.0f}" stroke="{TEAL}" stroke-width="1.5" opacity=".7"/>'
                            for i in range(2) for j in range(3) for k in range(3)) + '</g>')
-    else:
-        body = "".join(iso.box(-170 + (k % 4) * 95, -90 + (k // 4) * 110, 0, 60, 60, 40 + (k * 13) % 50, ["#6a5a48", "#5a6a58", "#6a5060", "#4a6070"][k % 4],
-                               idd=f"{sid}-hs{k}") for k in range(8))
     return f'<g id="{sid}-{key}">{body}</g>'
 
 
@@ -697,7 +724,7 @@ def s10a(sid, a, b):
     t_und, t_fin, t_ris, t_ima, t_sim, t_eco = W("understand", 448.4), W("financial", 449.5), W("risks,", 450.0), W("imagine", 451.4), W("simplified", 451.8), W("economy.", 453.9)
     grid = "".join(f'<line x1="{x}" x2="{x}" y1="160" y2="840" stroke="#1a2a48" stroke-width="1"/>' for x in range(120, 1820, 80)) + \
            "".join(f'<line x1="120" x2="1800" y1="{y}" y2="{y}" stroke="#1a2a48" stroke-width="1"/>' for y in range(160, 850, 80))
-    plots = "".join(f'<g id="{sid}-pl{k}" opacity="0">' + Iso(cx, SY - 60, .62).poly([(-150, -90, 0), (150, -90, 0), (150, 90, 0), (-150, 90, 0)], "none",
+    plots = "".join(f'<g id="{sid}-pl{k}" opacity="0">' + Iso(cx, SY - 60, .775).poly([(-150, -90, 0), (150, -90, 0), (150, 90, 0), (-150, 90, 0)], "none",
                     f'stroke="{BLUE}" stroke-width="3" stroke-dasharray="10 8"') + '</g>' for k, (_, _, cx) in enumerate(ST))
     svg = (f'<svg class="full" viewBox="0 0 1920 1080"><g id="{sid}-grid" opacity="0">{grid}</g>{plots}'
            + X.path(f"{sid}-gr", "M120,560 L1800,560", "#3a5070", 3) + '</svg>')
@@ -798,8 +825,12 @@ def s10d(sid, a, b):
             ("c12b", 1, 2, "g", PULSE, t_ren - .2, .28, b, 1.5), ("m21b", 2, 1, "m", COIN, t_ren + .2, .28, b, 1.5), ("c23b", 2, 3, "g", SERVICE, t_att - .2, .28, b, 1.4)]
     fl_svg, fl_js = chain_flows(sid, spec)
     rnd = random.Random(4)
-    people = "".join(f'<circle class="{sid}-pp" cx="{ST[3][2] - 190 + rnd.uniform(0, 380):.0f}" cy="{SY + 30 + rnd.uniform(0, 50):.0f}" r="7" fill="{CREAM}" opacity="0"/>' for _ in range(40))
-    town_more = "".join(f'<g id="{sid}-nx{k}">' + Iso(ST[3][2], SY - 60, .62).box(-170 + k * 95, 140, 0, 60, 60, 46, "#5a5a6a") + '</g>' for k in range(4))
+    phone = (f'<rect x="-6" y="-11" width="12" height="22" rx="2.5" fill="#1b1e24" stroke="#8a96b0" stroke-width="1.2"/>'
+             f'<rect x="-4.5" y="-8.5" width="9" height="15" rx="1" fill="{TEAL}" opacity=".85"/>')
+    people = "".join(f'<g transform="translate({ST[3][2] - 200 + rnd.uniform(0, 400):.0f},{SY + 46 + rnd.uniform(0, 40):.0f})"><g class="{sid}-pp" opacity="0">{phone}</g></g>' for _ in range(32))
+    tiso = Iso(ST[3][2], SY - 60, .775)
+    town_more = "".join(f'<g id="{sid}-nx{k}">' + SD.image(SD.get(f"house{k}", "house", shop=k % 2 == 1, seed=300 + k, col=["#cdb89a", "#c9d4dc", "#b8c4a8", "#d9cdb4"][k],
+                                                                  roof=[0x5a3a32, 0x3a4452, 0x4a3a2a, 0x5a3a32][k]), tiso, -150 + k * 82, 64) + '</g>' for k in range(4))
     arrow_up = X.path(f"{sid}-ex", f"M240,250 C700,250 1200,220 1700,140", GOLD, 5, 'stroke-dasharray="1 1"')
     html = (bg("radial-gradient(ellipse 60% 64% at 50% 52%,#18284a,#0a1020 64%,#05070d)") + head("WHEN DEMAND EXPANDS", "Everyone in the chain benefits", 110, 96, 1000, 46)
             + f'<svg class="full" viewBox="0 0 1920 1080">{lanes}{svg}{town_more}{people}{fl_svg}'
@@ -808,7 +839,7 @@ def s10d(sid, a, b):
             + grain(sid, .1) + EF.badge("EXPLAINER", "A simplified model · fictional companies · levels illustrative", 56, 30))
     js_ = [fl_js, f"tl.set('#{sid}-mr0', {{ height: 70 }}, {a:.3f}); tl.set('#{sid}-mr1', {{ height: 76 }}, {a:.3f}); tl.set('#{sid}-mr2', {{ height: 82 }}, {a:.3f});"
            f" tl.set('#{sid}-mf1, #{sid}-mf2', {{ height: 60 }}, {a:.3f});",
-           *[grow(f"#{sid}-nx{k}", *Iso(ST[3][2], SY - 60, .62).p(-110 + k * 95, 200), t_dem - .1 + k * .2, a, .45) for k in range(4)],
+           *[grow(f"#{sid}-nx{k}", *tiso.p(-150 + k * 82 + 60, 64 + 70), t_dem - .1 + k * .2, a, .45) for k in range(4)],
            rev(f"#{sid} .{sid}-pp", {"opacity": 0}, {"opacity": .9, "stagger": .04}, t_exp, a, .2),
            *[mv(f"#{sid}-mr{k}", {"height": 96 + k * 4}, t_ben - .2, .8) for k in range(3)],
            mv(f"#{sid}-mr0", {"height": 132}, t_sel, 1.4), mv(f"#{sid}-mr1", {"height": 136}, t_ren, 1.4), mv(f"#{sid}-mr2", {"height": 140}, t_att, 1.4),
@@ -1283,9 +1314,13 @@ CUSTS = [("start-up", 1380, 300), ("Winstar", 1560, 450), ("start-up", 1380, 600
 
 def lucent_scene(sid, dark=0):
     """the equipment maker and four customers (three generic start-ups; Winstar, named by the narration)"""
-    st = station(sid, "fab", 520, 620, .7)
-    cs = "".join(f'<g id="{sid}-cu{k}" style="filter:grayscale({1 if k < dark else 0}) brightness({.5 if k < dark else 1})">'
-                 + Iso(x, y - 20, .5).box(-50, -40, 0, 100, 80, 50 + k * 8, "#6a5a48") + '</g>' for k, (_, x, y) in enumerate(CUSTS))
+    st = SD.image(SD.get("telecom"), Iso(520, 560, .85))
+    cs = ""
+    for k, (_, x, y) in enumerate(CUSTS):
+        o = dict(floors=[2, 4, 3, 2][k], seed=201 + k, col=["#9a7a5a", "#8a6a58", "#a08a6a", "#7a6a5a"][k], glass=k == 1)
+        ci = Iso(x, y - 20, .68)
+        cs += (f'<g id="{sid}-cu{k}" style="filter:grayscale({.6 if k < dark else 0}) brightness({.8 if k < dark else 1})">' + SD.image(SD.get(f"clec{k}", "clec", **o), ci, -45, -35)
+               + SD.image(SD.get(f"clec{k}d", "clec", lit=0, **o), ci, -45, -35, idd=f"{sid}-cd{k}", extra=f'opacity="{1 if k < dark else 0}"') + '</g>')
     names = "".join(label(f"{sid}-cn{k}", x + 90, y - 50, n, 24, CREAM, 700, "", "left") for k, (n, x, y) in enumerate(CUSTS))
     return st, cs, names
 
@@ -1365,8 +1400,9 @@ def s13d(sid, a, b):
             + f'<div id="{sid}-tt" style="position:absolute;left:880px;top:764px;font:800 52px Fraunces;color:{CORAL};opacity:0">= $0B</div>'
             + label(f"{sid}-ttl", 880, 830, "charges on customer financing", 22, CREAM, 700, "opacity:0")
             + grain(sid, .12) + EF.badge("SOURCE", "Lucent Technologies Annual Report 2002 (Form 10-K, Exhibit 13) · customers schematic", 56, 30))
-    js_ = [*[rev(f"#{sid}-cu{k}", {"filter": "grayscale(0) brightness(1)"}, {"filter": "grayscale(1) brightness(.45)"}, t_col - .2 + k * .4, a, .5) for k in (0, 2, 3)],
-           rev(f"#{sid}-cu1", {"filter": "grayscale(0) brightness(1)"}, {"filter": "grayscale(1) brightness(.45)"}, t_ban - .2, a, .5),
+    dk = lambda k, t: [rev(f"#{sid}-cd{k}", {"opacity": 0}, {"opacity": 1}, t, a, .7, "power1.inOut"),
+                       rev(f"#{sid}-cu{k}", {"filter": "grayscale(0) brightness(1)"}, {"filter": "grayscale(.6) brightness(.8)"}, t, a, .7)]
+    js_ = [*[j for k in (0, 2, 3) for j in dk(k, t_col - .2 + k * .4)], *dk(1, t_ban - .2),
            rev(f"#{sid}-cn1", {"color": CREAM}, {"color": GOLD}, t_win - .1, a, .3),
            rev(f"#{sid}-bk", {"opacity": 0, "scale": 1.5}, {"opacity": 1, "scale": 1}, t_ban, a, .3, "back.out(2)"),
            rev(f"#{sid}-c0", {"opacity": 0, "scale": 1.5}, {"opacity": 1, "scale": 1}, t_too - .1, a, .3, "back.out(2)"),

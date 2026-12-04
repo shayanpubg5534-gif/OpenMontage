@@ -41,6 +41,7 @@ from datetime import date
 
 import editorial_frames as EF
 import explain as X
+import studio as SD
 import opening_v3 as O
 import opening_v3_motion as MO
 from common import W as _W, line
@@ -1165,18 +1166,77 @@ def s06a(sid, a, b):
     return html, "\n".join(js_)
 
 
+def driver(a, b, body, pre=""):
+    """one clock over [a, b]: `body` is JS run with t on every update (deterministic seeking)"""
+    return (f"(() => {{ {pre} const o = {{ t: {a} }}, f = () => {{ const t = o.t; {body} }}; f(); tl.set(o, {{ t: {a}, onUpdate: f }}, {a:.3f});"
+            f" tl.fromTo(o, {{ t: {a} }}, {{ t: {b}, duration: {b - a:.3f}, ease: 'none', immediateRender: false, onUpdate: f }}, {a:.3f}); }})();")
+
+
+OFFICE_LIT = (.85, .66, .48, .3, .14, 0)          # window-lighting states of the dot-com office (same windows, fewer lit)
+
+
+def employee(sid: str) -> str:
+    """an editorial illustration of an office worker carrying a cardboard box of belongings (side view, facing right).
+    Origin at the feet; legs pivot at the hip (0,-150), driven by the shot's walk clock. Unnamed, a single beat."""
+    sk, sks, hair, sh, shs, tr, trs, shoe = "#e2b48e", "#c8956e", "#3a2a20", "#8fb3d9", "#6f93bb", "#2f3846", "#232a36", "#2a1d16"
+    bx, bxs, bxd = "#c79a5a", "#e0b878", "#9a6e38"
+    leg = lambda idd, c, cs: (f'<g id="{sid}-{idd}"><path d="M-14,-152 C-16,-110 -12,-60 -10,-14 L10,-14 C11,-60 14,-110 16,-152 Z" fill="{c}"/>'
+                              f'<path d="M4,-150 C6,-110 8,-60 8,-16" stroke="{cs}" stroke-width="3" fill="none" opacity=".6"/>'
+                              f'<path d="M-12,-16 L12,-16 C24,-15 31,-10 31,-3 L31,0 L-13,0 Z" fill="{shoe}"/><path d="M-13,0 L31,0" stroke="#120c08" stroke-width="3"/></g>')
+    return (f'<g id="{sid}-emp"><ellipse cx="8" cy="2" rx="62" ry="9" fill="#000" opacity=".35"/><g id="{sid}-bob">'
+            + leg("lb", trs, "#1a2029")
+            # back arm, behind the box
+            + f'<path d="M2,-240 L16,-202 L52,-200" fill="none" stroke="{shs}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="-200" r="7" fill="{sks}"/>'
+            + leg("lf", tr, trs)
+            # torso, belt, collar, neck, head (tilted down: a heavy moment)
+            + f'<path d="M-20,-148 C-25,-190 -24,-232 -14,-252 Q2,-262 16,-252 C26,-232 26,-190 22,-148 Z" fill="{sh}"/>'
+            f'<path d="M-20,-148 C-25,-190 -24,-232 -14,-252 Q-6,-256 -2,-256 C-12,-230 -12,-190 -8,-148 Z" fill="{shs}" opacity=".7"/>'
+            f'<rect x="-21" y="-158" width="44" height="9" rx="2" fill="#1c1712"/><rect x="12" y="-157" width="7" height="7" fill="#b8a070"/>'
+            f'<rect x="-5" y="-270" width="13" height="18" fill="{sks}"/><path d="M-8,-256 L4,-246 L14,-257 L10,-262 L4,-252 L-3,-262 Z" fill="#e8eef6"/>'
+            f'<g transform="rotate(9 2 -266)"><circle cx="3" cy="-287" r="21" fill="{sk}"/><ellipse cx="-5" cy="-285" rx="4.5" ry="6.5" fill="{sks}"/>'
+            f'<path d="M22,-293 q7,5 1,10" fill="{sk}" stroke="{sks}" stroke-width="1.5"/>'
+            f'<path d="M-19,-288 C-23,-312 8,-320 23,-302 C16,-306 4,-305 -3,-299 C-8,-294 -10,-284 -15,-277 Z" fill="{hair}"/>'
+            f'<circle cx="14" cy="-290" r="2.2" fill="#2a1e16"/><path d="M9,-297 L18,-296" stroke="{hair}" stroke-width="2.4" stroke-linecap="round"/>'
+            f'<path d="M12,-276 q4,-2 8,0" stroke="#8a4a3a" stroke-width="2" fill="none"/></g>'
+            # the box: front, top, side, open flaps, tape; belongings peeking out (a plant, a framed photo, a desk lamp)
+            + f'<path d="M74,-252 C70,-272 60,-280 52,-286 M80,-252 C84,-276 96,-282 104,-290 M77,-252 L78,-292" stroke="#2f6a3c" stroke-width="3" fill="none"/>'
+            f'<ellipse cx="54" cy="-286" rx="9" ry="5" fill="#3e8a4e" transform="rotate(-30 54 -286)"/><ellipse cx="103" cy="-290" rx="10" ry="5" fill="#3e8a4e" transform="rotate(25 103 -290)"/>'
+            f'<ellipse cx="78" cy="-294" rx="5" ry="9" fill="#4a9a5a"/><ellipse cx="66" cy="-274" rx="8" ry="4.5" fill="#357a45" transform="rotate(-15 66 -274)"/>'
+            f'<g transform="rotate(-12 104 -258)"><rect x="92" y="-276" width="26" height="32" fill="#3a2a1a"/><rect x="96" y="-272" width="18" height="24" fill="#a8c0d8"/>'
+            f'<path d="M96,-252 L104,-262 L109,-256 L114,-262 L114,-248 L96,-248 Z" fill="#6a8a5a"/></g>'
+            f'<path d="M50,-246 L58,-272 L66,-268" stroke="#2a2e36" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M62,-272 L74,-262 L70,-258 Z" fill="#2a2e36"/>'
+            f'<polygon points="40,-238 118,-238 130,-248 52,-248" fill="{bxs}"/><polygon points="118,-238 130,-248 130,-186 118,-176" fill="{bxd}"/>'
+            f'<rect x="40" y="-238" width="78" height="62" fill="{bx}"/><rect x="74" y="-238" width="10" height="62" fill="#e8d2a0" opacity=".75"/>'
+            f'<polygon points="40,-238 52,-248 40,-262 28,-252" fill="{bxs}" stroke="{bxd}" stroke-width="1.2"/><polygon points="118,-238 130,-248 140,-236 128,-226" fill="{bxd}" stroke="#7a5428" stroke-width="1.2"/>'
+            f'<path d="M44,-200 L60,-200 M44,-194 L56,-194" stroke="{bxd}" stroke-width="2"/>'
+            # front arm, hand under the box
+            + f'<path d="M8,-240 L18,-200 L44,-182" fill="none" stroke="{sh}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M14,-214 L22,-206" stroke="#e8eef6" stroke-width="5" stroke-linecap="round"/><ellipse cx="47" cy="-182" rx="9" ry="7" fill="{sk}"/>'
+            + '</g></g>')
+
+
 def s06c(sid, a, b):
-    """three consequences: an office goes dark; staff leave with their boxes; savings drain away (illustrative)"""
-    win = "".join(f'<rect class="win" x="{40 + c * 62}" y="{60 + r * 70}" width="40" height="44" fill="#ffd27a"/>' for r in range(6) for c in range(6))
-    office = (f'<svg width="440" height="520" viewBox="0 0 440 520"><rect x="20" y="30" width="400" height="490" fill="#1c2433" stroke="#3a4660" stroke-width="4"/>{win}'
-              f'<g id="{sid}-cl" transform="translate(140,450)"><rect width="160" height="54" fill="#f3ead8" stroke="#8a2a1a" stroke-width="4"/>'
-              f'<text x="80" y="38" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#8a2a1a">CLOSED</text></g></svg>')
-    person = lambda i: (f'<g class="pp" id="{sid}-pp{i}" transform="translate({30 + i * 120},300)"><circle cx="30" cy="0" r="22" fill="#9aa4b8"/>'
-                        f'<path d="M4 120 C4 50 56 50 56 120Z" fill="#9aa4b8"/><rect x="-6" y="56" width="72" height="46" fill="#c9a35a" stroke="#7a5a20" stroke-width="3"/>'
-                        f'<rect x="56" y="120" width="10" height="70" fill="#9aa4b8"/><rect x="0" y="120" width="10" height="70" fill="#9aa4b8"/></g>')
-    staff = (f'<svg width="440" height="520" viewBox="0 0 440 520"><rect x="0" y="80" width="120" height="420" fill="#2a3446"/>'
-             f'<rect x="10" y="300" width="100" height="200" fill="#121a26"/>{"".join(person(i) for i in range(3))}'
-             f'<line x1="0" y1="500" x2="440" y2="500" stroke="#55607a" stroke-width="4"/></svg>')
+    """three consequences: an office goes dark window by window and closes; an employee walks out with a box of
+    belongings; savings drain away (illustrative)"""
+    ofp = [SD.get(f"office{k}", "office2000", zoom=2.2, lit=v) for k, v in enumerate(OFFICE_LIT)]
+    S_ = 1.95
+    c0 = SD.Iso(0, 0, S_).p(60, 40, 52)                                 # the building's centre → panel (215, 250)
+    iso = SD.Iso(215 - c0[0], 250 - c0[1], S_)
+    imgs = "".join(SD.image(p, iso, idd=f"{sid}-o{k}", extra=f'opacity="{1 if k == 0 else 0}"') for k, p in enumerate(ofp))
+    office = (f'<svg width="440" height="520" viewBox="0 0 440 520">{imgs}'
+              f'<g transform="translate(150,436) rotate(-4)"><g id="{sid}-cl"><rect width="150" height="52" rx="3" fill="#f3ead8" stroke="#8a2a1a" stroke-width="4"/>'
+              f'<text x="75" y="36" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#8a2a1a">CLOSED</text>'
+              f'<rect x="20" y="-8" width="30" height="12" fill="#e8dcb0" opacity=".8" transform="rotate(-8 35 -2)"/><rect x="100" y="-8" width="30" height="12" fill="#e8dcb0" opacity=".8" transform="rotate(6 115 -2)"/></g></g></svg>')
+    door = ('<defs><linearGradient id="{0}-lob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6440"/><stop offset="1" stop-color="#3a2e1e"/></linearGradient>'
+            '<radialGradient id="{0}-spill" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd79a" stop-opacity=".28"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></radialGradient></defs>').format(sid)
+    door += ('<rect x="0" y="40" width="190" height="452" fill="#4e5562"/>' + "".join(f'<line x1="0" x2="190" y1="{y}" y2="{y}" stroke="#3e444f" stroke-width="2"/>' for y in range(80, 490, 40))
+             + '<rect x="0" y="40" width="190" height="12" fill="#6a717c"/><rect x="24" y="210" width="140" height="280" fill="#c4ccd4"/>'
+             + f'<rect x="32" y="218" width="60" height="272" fill="url(#{sid}-lob)"/><rect x="96" y="218" width="60" height="272" fill="url(#{sid}-lob)"/>'
+             + '<path d="M40,226 L80,226 L40,300 Z M104,226 L130,226 L104,270 Z" fill="#fff" opacity=".1"/>'
+             + '<rect x="84" y="330" width="4" height="60" rx="2" fill="#e8eef6"/><rect x="100" y="330" width="4" height="60" rx="2" fill="#e8eef6"/>'
+             + '<rect x="20" y="186" width="148" height="18" fill="#2a3040"/><line x1="0" x2="440" y1="492" y2="492" stroke="#6a717c" stroke-width="5"/>'
+             + f'<rect x="0" y="494" width="440" height="26" fill="#2a2f38"/><ellipse cx="96" cy="494" rx="150" ry="22" fill="url(#{sid}-spill)"/>')
+    staff = f'<svg width="440" height="520" viewBox="0 0 440 520">{door}<g transform="translate(0,492)">{employee(sid)}</g></svg>'
     stmt = (f'<div style="width:440px;height:520px;background:#f3ead8;color:#1a1a1a;padding:30px;box-sizing:border-box;font:24px \'Liberation Serif\'">'
             f'<div style="font:bold 18px \'Liberation Sans\';letter-spacing:.14em;color:#555">BROKERAGE STATEMENT</div>'
             f'<div style="margin-top:20px">NVTG · FSPN · EGRO · CLKW</div><div style="margin-top:30px;font:bold 20px \'Liberation Sans\';color:#555">ACCOUNT VALUE</div>'
@@ -1186,13 +1246,18 @@ def s06c(sid, a, b):
     panels = "".join(f'<div id="{sid}-c{i}" style="position:absolute;left:{110 + i * 590}px;top:180px;width:440px">{h}'
                      f'<div style="margin-top:18px;font:700 30px Inter;color:{CREAM};text-align:center">{t}</div></div>' for i, (h, t, _) in enumerate(cols))
     html = bg("radial-gradient(ellipse 85% 80% at 50% 45%,#141e32,#070a12)") + panels + grain(sid, .12) \
-        + EF.badge("EXPLAINER", "Illustration · fictional company, staff and account", 56, 30)
+        + EF.badge("EXPLAINER", "Illustration · fictional company, employee and account", 56, 30)
     t_sh, t_em, t_sa, t_ev = W("shutting", 261.6), W("employees", 263.2), W("savings", 266.3), W("evaporate", 266.8)
+    w0, w1 = t_em - .3, t_em + 2.6                                    # the walk: out of the door, three steps, a stop
     js_ = [rev(f"#{sid}-c0", {"opacity": 0}, {"opacity": 1}, a + .1, a, .3),
-           f"tl.set('#{sid} .win', {{ opacity: 1 }}, {a:.3f}); tl.to('#{sid} .win', {{ opacity: .08, duration: .05, stagger: {{ each: .035, from: 'random' }} }}, {t_sh - .3:.3f});",
-           rev(f"#{sid}-cl", {"opacity": 0}, {"opacity": 1}, t_sh + .4, a, .2),
-           rev(f"#{sid}-c1", {"opacity": 0}, {"opacity": 1}, t_em - .4, a, .3),
-           f"tl.set('#{sid} .pp', {{ x: 0 }}, {a:.3f}); tl.to('#{sid} .pp', {{ x: 300, duration: 2.6, stagger: .35, ease: 'none' }}, {t_em - .2:.3f});",
+           *[rev(f"#{sid}-o{k}", {"opacity": 0}, {"opacity": 1}, t_sh - .35 + (k - 1) * .24, a, .26, "power1.inOut") for k in range(1, len(ofp))],
+           rev(f"#{sid}-cl", {"opacity": 0, "y": -24}, {"opacity": 1, "y": 0}, t_sh + .9, a, .35, "back.out(1.6)"),
+           rev(f"#{sid}-c1", {"opacity": 0}, {"opacity": 1}, t_em - .6, a, .3),
+           driver(a, b, f"const u = Math.max(0, Math.min(1, (t - {w0:.3f}) / {w1 - w0:.3f})), e = 1 - Math.pow(1 - u, 1.6), x = 70 + 240 * e,"
+                        f" ph = (x - 70) / 240 * 3 * Math.PI, ang = 22 * Math.sin(ph);"
+                        f" emp.setAttribute('transform', `translate(${{x}},0)`); bob.setAttribute('transform', `translate(0,${{-3 * Math.abs(Math.sin(ph))}})`);"
+                        f" lf.setAttribute('transform', `rotate(${{ang}} 0 -150)`); lb.setAttribute('transform', `rotate(${{-ang}} 0 -150)`);",
+                  f"const emp = document.getElementById('{sid}-emp'), bob = document.getElementById('{sid}-bob'), lf = document.getElementById('{sid}-lf'), lb = document.getElementById('{sid}-lb');"),
            rev(f"#{sid}-c2", {"opacity": 0}, {"opacity": 1}, t_sa - .9, a, .3),
            count(f"{sid}-sv", 48200, 6100, t_sa - .3, 1.3, "'$' + Math.round(v).toLocaleString('en-US')", "power2.in"),
            rev(f"#{sid}-sv", {"opacity": 1, "filter": "blur(0px)", "y": 0}, {"opacity": .35, "filter": "blur(3px)", "y": -12}, t_ev + .1, a, .7),
