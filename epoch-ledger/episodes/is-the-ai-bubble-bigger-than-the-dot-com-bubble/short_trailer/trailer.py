@@ -178,7 +178,8 @@ def paper(kind: str, caps: list) -> str:
   <img id="stp" src="{T['stamp']}" style="position:absolute;left:{x0}px;top:{y0}px;width:{x1 - x0}px;height:{y1 - y0}px;transform-origin:{(x1 - x0) / 2}px {(y1 - y0) / 2}px;opacity:0"/>
   <div id="fl" style="position:absolute;left:{x0 - 200}px;top:{y0 - 200}px;width:{x1 - x0 + 400}px;height:{y1 - y0 + 400}px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,236,200,.55),rgba(255,236,200,0) 70%);mix-blend-mode:screen;opacity:0"></div></div>
 <div id="hd" style="position:absolute;left:0;width:{VW}px;top:975px;text-align:center;font:700 56px/1.1 'Liberation Serif',serif;color:#f3ead8;letter-spacing:2px;text-shadow:0 2px 14px rgba(0,0,0,.8);opacity:0">THE DOT-COM CRASH<br><span style="font-size:40px;font-weight:400;letter-spacing:6px">2000 – 2002</span></div>
-<div id="yr" style="position:absolute;left:0;width:{VW}px;top:1380px;text-align:center;font:700 86px/1 'Liberation Serif',serif;color:#f2c66d;letter-spacing:4px;text-shadow:0 0 30px rgba(242,198,109,.35)"></div>"""
+<div id="yrb" style="position:absolute;left:60px;width:960px;top:1330px;height:190px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(4,6,16,.78),rgba(4,6,16,.5) 55%,rgba(4,6,16,0) 100%);opacity:0"></div>
+<div id="yr" style="position:absolute;left:0;width:{VW}px;top:1380px;text-align:center;font:700 86px/1 'Liberation Serif',serif;color:#f2c66d;letter-spacing:4px;text-shadow:0 3px 12px rgba(0,0,0,.9),0 0 30px rgba(242,198,109,.35)"></div>"""
         js = """const d = t - .3, P = 6.283;
 // the stamp: falls from above the page and lands at 0.30 s; the page shudders; the stamped page takes over on contact
 const kf = clp((t - .16) / .14), p = kf * kf; const stp = q('stp');
@@ -193,7 +194,7 @@ q('pw').style.opacity = (1 - k).toFixed(3);
 const ha = smo((t - .42) / .4) * (1 - smo((t - 2.6) / .6)); q('hd').style.opacity = ha.toFixed(3); q('hd').style.transform = `translateY(${(12 * (1 - smo((t - .42) / .4))).toFixed(1)}px)`;
 q('vall').style.opacity = k.toFixed(3); q('vall').style.transform = `scale(${(1 + .05 * smo((t - 2.9) / 4.1)).toFixed(4)})`;
 const yr = Math.round(2000 + 26 * smo((t - 2.6) / 1.5)); q('yr').innerHTML = t > 2.4 ? (yr >= 2026 ? '2026 <span style="color:#f3ead8">·</span> AI BOOM' : yr) : '';
-q('yr').style.opacity = smo((t - 2.4) / .2).toFixed(3); q('yr').style.transform = `scale(${(1 + (t > 4.1 ? .06 * Math.exp(-(t - 4.1) / .15) : 0)).toFixed(4)})`;
+q('yr').style.opacity = smo((t - 2.4) / .2).toFixed(3); q('yrb').style.opacity = smo((t - 2.4) / .3).toFixed(3); q('yr').style.transform = `scale(${(1 + (t > 4.1 ? .06 * Math.exp(-(t - 4.1) / .15) : 0)).toFixed(4)})`;
 const bd = q('badge'); if (t > 3.4 && !bd.dataset.v) { bd.dataset.v = 1; bd.innerHTML = '<b style="background:#1f7a78">EXPLAINER</b><span>A simplified model · a fictional AI campus, 2026</span>'; }
 bd.style.opacity = (1 - Math.max(0, 1 - Math.abs(t - 3.4) / .18)).toFixed(3);"""
         badge = ("RECREATION", "A fictional 1999 brokerage page · Nasdaq, daily closes"); extra_css = ""
@@ -225,7 +226,7 @@ bd.style.opacity = (1 - Math.max(0, 1 - Math.abs(t - 3.4) / .18)).toFixed(3);"""
   <div style="font-size:34px">share of the population · 2000 → 2002</div></div>"""
         js = f"""const PTS = window.PTS || (window.PTS = {json.dumps(pts)});
 // camera on the paper: [tt, left, top, scale] (rotateZ 1°, origin 0 0)
-const CK = [[7.0, -780, 171, .95], [8.2, -780, 171, .95], [9.4, -1417, -87, 1.38], [12.9, -1500, -130, 1.44], [13.82, {540 - 2.1 * lx:.0f}, {960 - 2.1 * ly:.0f}, 2.1]];
+const CK = [[7.0, -780, 40, .95], [8.2, -780, 40, .95], [9.4, -1417, -87, 1.38], [12.9, -1500, -130, 1.44], [13.82, {540 - 2.1 * lx:.0f}, {960 - 2.1 * ly:.0f}, 2.1]];
 let i = 0; while (i < CK.length - 2 && t > CK[i + 1][0]) i++; const a = CK[i], b = CK[i + 1], h = b[0] - a[0], kk = clp((t - a[0]) / h);
 const tan = (j, c) => (j <= 1 || j >= CK.length - 1) ? 0 : ((c === 3 ? Math.log(CK[j + 1][c]) - Math.log(CK[j - 1][c]) : CK[j + 1][c] - CK[j - 1][c]) / (CK[j + 1][0] - CK[j - 1][0]));
 const H = (c) => {{ const f = v => c === 3 ? Math.log(v) : v, k2 = kk * kk, k3 = k2 * kk; const v = (2 * k3 - 3 * k2 + 1) * f(a[c]) + (k3 - 2 * k2 + kk) * tan(i, c) * h + (-2 * k3 + 3 * k2) * f(b[c]) + (k3 - k2) * tan(i + 1, c) * h; return c === 3 ? Math.exp(v) : v; }};
@@ -294,9 +295,10 @@ def assemble(out: Path):
     names = [s[0] for s in SEGMENTS]; a, b, ov = XFADE
     inputs = []; [inputs.extend(["-i", str(segs[n])]) for n in names]; inputs += ["-i", str(out / "narration.wav")]
     ia, ib = names.index(a), names.index(b); fa = [s for s in SEGMENTS if s[0] == a][0]
-    pre = "".join(f"[{i}:v]" for i in range(ia + 1)); off = (fa[3] - ov) / FPS
-    fg = (f"{pre}concat=n={ia + 1}:v=1:a=0[pre];[pre][{ib}:v]xfade=transition=fade:duration={ov / FPS:.4f}:offset={off:.4f}[x];"
-          + "[x]" + "".join(f"[{i}:v]" for i in range(ib + 1, len(names))) + f"concat=n={len(names) - ib}:v=1:a=0,setpts=N/{FPS}/TB,"
+    norm = "".join(f"[{i}:v]settb=1/{FPS},setpts=N[v{i}];" for i in range(len(names)))
+    pre = "".join(f"[v{i}]" for i in range(ia + 1)); off = (fa[3] - ov) / FPS
+    fg = (norm + f"{pre}concat=n={ia + 1}:v=1:a=0,settb=1/{FPS}[pre];[pre][v{ib}]xfade=transition=fade:duration={ov / FPS:.4f}:offset={off:.4f}[x];"
+          + "[x]" + "".join(f"[v{i}]" for i in range(ib + 1, len(names))) + f"concat=n={len(names) - ib}:v=1:a=0,setpts=N/{FPS}/TB,"
           + "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]")
     dst = out / "trailer.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fg, "-map", "[v]", "-map", f"{len(names)}:a",
