@@ -49,9 +49,19 @@ window.blcam = (K) => { const D = SHOTS.BL, up = D.update; D.update = (w, r, t) 
 // keep every in-world label inside the frame's safe width (40 px margins, clear of the Shorts action column)
 { const f0 = window.frame; window.frame = async (t, c) => { await f0(t, c); document.querySelectorAll('#labels > *').forEach(e => { e.style.maxWidth = '880px'; e.style.whiteSpace = 'normal';
     const b = e.getBoundingClientRect(); const dx = b.right > 900 ? 900 - b.right : b.left < 40 ? 40 - b.left : 0; if (dx) e.style.marginLeft = dx + 'px'; }); return true; }; }
+window.forecastCard = (t0) => { const ov = document.createElement('div'); document.body.insertBefore(ov, document.getElementById('badge'));
+  const f = window.frame; window.frame = async (t, c) => { await f(t, c); document.querySelectorAll('#labels > *').forEach(e => { if (e.textContent.includes('5.5')) e.style.display = 'none'; });
+    const a = Math.min(1, Math.max(0, (t - t0) / .5));
+    ov.innerHTML = `<div style="position:absolute;left:50px;width:980px;top:360px;opacity:${a};text-align:center;font-family:Inter,system-ui,sans-serif;color:#f3ead8;
+      background:radial-gradient(ellipse 60% 62% at 50% 50%,rgba(6,10,24,.78),rgba(6,10,24,.55) 65%,rgba(6,10,24,0) 100%);padding:36px 0 44px">
+      <div style="display:inline-block;background:#d4a24c;color:#14110c;font-weight:800;font-size:30px;letter-spacing:3px;padding:6px 16px;border-radius:6px">FORECAST</div>
+      <div style="font-weight:800;font-size:128px;line-height:1.05;color:#f2c66d;margin-top:14px;text-shadow:0 0 34px rgba(242,198,109,.35)">$5.5 trillion</div>
+      <div style="font-size:38px;line-height:1.3;font-weight:600;margin-top:10px">cumulative capital spending through 2030<br>by seven major US tech companies</div>
+      <div style="font-size:33px;line-height:1.35;margin-top:12px;color:#e8e2d4">includes spending beyond AI · <b style="color:#fff">not money already spent</b></div></div>`; return true; }; };
 window.endcard = (t0) => { window.CAPS = []; const L = document.getElementById('labels'); const ov = document.createElement('div'); ov.id = 'endc'; document.body.appendChild(ov);
   const f = window.frame; window.frame = async t => { await f(t); const a = Math.min(1, Math.max(0, (t - t0) / .8));
-    ov.innerHTML = `<div class="endc" style="top:640px;opacity:${a};font-size:92px;letter-spacing:6px;font-weight:700">THE EPOCH LEDGER</div>
+    ov.innerHTML = `<div style="position:absolute;left:0;right:0;top:520px;height:720px;opacity:${a};background:linear-gradient(rgba(12,9,6,0),rgba(12,9,6,.62) 22%,rgba(12,9,6,.62) 78%,rgba(12,9,6,0))"></div>
+    <div class="endc" style="top:650px;opacity:${a};font-size:74px;letter-spacing:3px;font-weight:700;padding:0 80px;box-sizing:border-box">THE EPOCH LEDGER</div>
     <div class="endc" style="top:790px;opacity:${a};font-size:46px;font-style:italic;padding:0 110px;box-sizing:border-box;line-height:1.25">Is the AI Bubble Bigger Than<br>the Dot-Com Bubble?</div>
     <div class="endc" style="top:975px;opacity:${Math.min(1, Math.max(0, (t - t0 - .5) / .6))};font-family:Inter,system-ui,sans-serif;font-size:46px;font-weight:600;color:#f2c66d">Watch the full documentary</div>
     <div class="endc" style="top:1052px;opacity:${Math.min(1, Math.max(0, (t - t0 - .5) / .6))};font-family:Inter,system-ui,sans-serif;font-size:40px;color:#e8e2d4">through the related video link</div>`;
@@ -82,19 +92,25 @@ def paper(kind: str) -> str:
     if kind == "R1":
         body = f"""<div class="desk"></div>
 <div id="vall" style="position:absolute;left:0;top:0;width:{VW}px;height:{VH}px;background:url(VALLEY) center 62%/cover;opacity:0;filter:brightness(1.5) saturate(1.15)"></div>
-<div id="pg" style="position:absolute;left:-560px;top:430px;width:1816px;height:700px;background:url({A['page']}) 0 0/1816px 700px;
-  transform:perspective(1800px) rotateX(16deg) rotateZ(-4deg) scale(1.12);transform-origin:1100px 400px;box-shadow:0 40px 90px rgba(0,0,0,.7)"></div>
-<div id="yr" style="position:absolute;left:0;width:{VW}px;top:1390px;text-align:center;font:700 110px/1 'Liberation Serif',serif;color:#f2c66d;letter-spacing:4px;text-shadow:0 0 30px rgba(242,198,109,.35)"></div>"""
-        js = """const yr = Math.round(Math.min(2026, 2000 + 26 * Math.max(0, Math.min(1, (t - 2.6) / 1.6)))); q('yr').textContent = t > 2.4 ? yr : '';
-q('vall').style.opacity = Math.max(0, Math.min(1, (t - 2.8) / 1.8)); q('pg').style.opacity = 1 - .55 * Math.max(0, Math.min(1, (t - 3.2) / 1.8));"""
+<div id="pg" style="position:absolute;left:-546px;top:270px;width:1816px;height:700px;background:url({A['page']}) 0 0/1816px 700px;
+  transform:rotateZ(-1.5deg) scale(.92);transform-origin:1180px 570px;box-shadow:0 40px 90px rgba(0,0,0,.7)"></div>
+<div id="hd" style="position:absolute;left:0;width:{VW}px;top:975px;text-align:center;font:700 56px/1.1 'Liberation Serif',serif;color:#f3ead8;letter-spacing:2px;text-shadow:0 2px 14px rgba(0,0,0,.8)">THE DOT-COM CRASH<br><span style="font-size:40px;font-weight:400;letter-spacing:6px">2000 – 2002</span></div>
+<div id="yr" style="position:absolute;left:0;width:{VW}px;top:1380px;text-align:center;font:700 86px/1 'Liberation Serif',serif;color:#f2c66d;letter-spacing:4px;text-shadow:0 0 30px rgba(242,198,109,.35)"></div>"""
+        js = """const cl = x => Math.max(0, Math.min(1, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const yr = Math.round(2000 + 26 * sm((t - 2.6) / 1.5)); q('yr').innerHTML = t > 2.4 ? (yr >= 2026 ? '2026 <span style="color:#f3ead8">·</span> AI BOOM' : yr) : '';
+const k = sm((t - 2.9) / 1.4); q('vall').style.opacity = k; q('pg').style.opacity = 1 - k; q('hd').style.opacity = 1 - sm((t - 2.6) / .6);
+q('pg').style.transform = `translateY(${-420 * k}px) rotateZ(${-1.5 - 3 * k}deg) scale(${.92 - .12 * k})`;
+if (t > 3.4 && !q('badge').dataset.v) { q('badge').dataset.v = 1; q('badge').innerHTML = '<b style="background:#1f7a78">EXPLAINER</b><span>A simplified model · a fictional AI campus, 2026</span>'; }"""
         badge = ("RECREATION", "A fictional 1999 brokerage page · Nasdaq, daily closes")
     else:
         body = f"""<div class="desk"></div>
-<div id="np" style="position:absolute;left:-1010px;top:330px;width:1900px;height:1080px;background:url({A['paper']}) 0 0/1900px 1080px;
-  transform:perspective(2000px) rotateX(10deg) rotateZ(2deg) scale(1.38);transform-origin:1400px 500px;box-shadow:0 40px 90px rgba(0,0,0,.7)">
+<div id="np" style="position:absolute;left:-1417px;top:-87px;width:1900px;height:1080px;background:url({A['paper']}) 0 0/1900px 1080px;
+  transform:rotateZ(1deg) scale(1.38);transform-origin:0 0;box-shadow:0 40px 90px rgba(0,0,0,.7)">
   <div id="mk" style="position:absolute;left:1622px;top:780px;width:22px;height:22px;margin:-11px;border-radius:50%;background:#c8322a;box-shadow:0 0 0 8px rgba(200,50,42,.25)"></div>
-  <div id="mkl" style="position:absolute;left:1440px;top:690px;font:700 34px/1.1 Inter,system-ui,sans-serif;color:#c8322a;white-space:nowrap">1,114.11<br><span style="font-size:24px;font-weight:600">9 Oct 2002</span></div>
-  <div style="position:absolute;left:1105px;top:385px;font:700 30px/1.1 Inter,system-ui,sans-serif;color:#1d1a16;white-space:nowrap">5,048.62 · 10 Mar 2000</div></div>"""
+  <div id="mkl" style="position:absolute;left:1430px;top:672px;background:rgba(243,236,220,.92);padding:2px 6px;font:700 34px/1.1 Inter,system-ui,sans-serif;color:#c8322a;white-space:nowrap">1,114.11<br><span style="font-size:24px;font-weight:600">9 Oct 2002</span></div>
+  <div style="position:absolute;left:1112px;top:380px;font:700 30px/1.1 Inter,system-ui,sans-serif;color:#1d1a16;white-space:nowrap;background:rgba(243,236,220,.92);padding:2px 6px">5,048.62 · 10 Mar 2000</div>
+  <div style="position:absolute;left:1150px;top:442px;width:16px;height:16px;margin:-8px;border-radius:50%;background:#1d1a16"></div></div>
+<div style="position:absolute;left:0;top:0;width:{VW}px;height:370px;background:linear-gradient(rgba(20,15,10,.94) 74%,rgba(20,15,10,0))"></div>"""
         js = ""
         badge = ("DATA", "Nasdaq Composite · daily closes · Nasdaq / FRED (NASDAQCOM)")
     return f"""<!doctype html><html><head><meta charset="utf-8"><base href="{anim.WS.as_uri()}/">
