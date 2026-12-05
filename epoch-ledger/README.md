@@ -1,5 +1,12 @@
 # The Epoch Ledger — production kit
 
+> **Mandatory before production of any new documentary:** read and follow
+> "THE EPOCH LEDGER — PRODUCTION RETROSPECTIVE & CREATIVE STANDARDS",
+> `standards/EPOCH_LEDGER_PRODUCTION_RETROSPECTIVE_AND_CREATIVE_STANDARDS.md` in the private repo
+> `shayanpubg5534-gif/openmontage-renders`, branch `claude/pensive-darwin-9kc9yq`. If the repo is not attached or
+> the file is unreadable, request access from the user before proceeding. Episode 1's signature compositions are
+> retired (`direction/used_devices.json`).
+
 Reusable series kit for **The Epoch Ledger** (finance, economics and history documentaries):
 the approved pilot's characters, set pieces, Three.js vault, caption style, narration settings
 and render configuration, plus scripts that turn a narration script into a 1080p30 MP4.
