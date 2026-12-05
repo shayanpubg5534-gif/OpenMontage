@@ -11,7 +11,7 @@ of core.js and shots_d.js are generated here by string replacement; nothing in d
 Nine of the ten narration lines are the film's own recordings (Kokoro bm_george, speed 0.95); the call to action is new,
 generated with the same voice and speed, trimmed like the others. Each 3D segment maps trailer time to film time (MAP).
 """
-import json, math, subprocess, sys
+import json, math, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -29,25 +29,25 @@ GAIN = 1.3124          # the film's narration mix level relative to the raw line
 CTA_TEXT = "Watch the full documentary through the related video link."
 
 # ── narration: [line id, trailer start (s)] ─────────────────────────────────────────────────────────────────────────
-LINES = [("c01_01", 0.45), ("c01_02", 7.05), ("c01_03", 8.35), ("c01_05", 13.82), ("c01_06", 21.15), ("c04_16", 26.45),
-         ("c07_13", 32.75), ("c07_16", 32.75 + (1062.952 - 1055.566)), ("c10_09", 44.20), ("CTA", 48.40)]
-END_F = 1587           # 52.9 s
+LINES = [("c01_01", 0.45), ("c01_02", 7.05), ("c01_03", 8.35), ("c01_05", 13.82), ("c01_06", 21.15), ("c04_16", 23.55),
+         ("c07_13", 29.85), ("c07_16", 29.85 + (1062.952 - 1055.566)), ("c10_09", 41.30), ("CTA", 45.50)]
+END_F = 1500           # 50.0 s
 
 # ── picture: [name, page, f0, f1 (trailer frames), film-time knots [[tt, t], …] or None, hook JS] ─────────────────
-B_OFF = 1055.566 - 32.75   # B2 and the ledger run in the film's own sync with c07_13 / c07_16
+B_OFF = 1055.566 - 29.85   # B2 and the ledger run in the film's own sync with c07_13 / c07_16
 SEGMENTS = [
     ("R1", "R1", 0, 210, None, ""),
     ("R3", "R3", 210, 415, None, ""),
     ("A1", "A1", 403, 630, [[403 / 30, 448.0333], [630 / 30, 455.0]],
      "vcam({f:.62, dl:[0,-60,0]}); SHOTS.A1.badges=[[0,'EXPLAINER','A simplified model · a fictional AI campus, 2026']]; document.getElementById('labels').style.visibility='hidden';"),
-    ("E", "E", 630, 789, [[630 / 30, 12838 / 30], [789 / 30, 12957 / 30]], "vcam({f:.7, dl:[0,140,0]}); fcardT(21.1);"),
-    ("B1", "B1", 789, 981, [[789 / 30, 1046.2], [981 / 30, 1046.2 + 192 / 30]], "vcam({f:.6});"),
-    ("B2", "B2", 981, 1197, [[0, B_OFF], [100, 100 + B_OFF]], "vcam({f:.6});"),
-    ("BL", "BL", 1197, 1322, [[0, B_OFF], [100, 100 + B_OFF]], "blpath();"),
-    ("D", "D", 1322, END_F, [[1322 / 30, 1379.8], [48.5, 1389.5], [END_F / 30, 1393.6]], "vcam({f:.72}); endcardT(48.45);"),
+    ("E", "E", 630, 774, [[630 / 30, 12838 / 30], [774 / 30, 12957 / 30]], "vcam({f:.7, dl:[0,140,0]}); fcardT(21.1);"),
+    ("B1", "B1", 774, 894, [[774 / 30, 1046.2], [894 / 30, 1046.2 + 120 / 30]], "vcam({f:.6});"),
+    ("B2", "B2", 894, 1110, [[0, B_OFF], [100, 100 + B_OFF]], "vcam({f:.6});"),
+    ("BL", "BL", 1110, 1235, [[0, B_OFF], [100, 100 + B_OFF]], "blpath();"),
+    ("D", "D", 1235, END_F, [[1235 / 30, 1379.8], [45.6, 1389.5], [END_F / 30, 1393.6]], "vcam({f:.72}); endcardT(45.55);"),
 ]
 XFADE = ("R3", "A1", 12)   # the falling line's glow dissolves into the valley's lights (frames of overlap)
-FREEZE_T = 1196 / 30 + B_OFF   # B2's last trailer frame, in film time: the engraving is made from exactly this frame
+FREEZE_T = 1109 / 30 + B_OFF   # B2's last trailer frame, in film time: the engraving is made from exactly this frame
 
 
 def captions() -> list:
@@ -163,6 +163,7 @@ def page3d(name: str, shot: str, knots, hook: str, out: Path, caps: list, P: dic
     h = re.sub(r"window\.CAPS = \[.*?\]; window\.BASSETS = \{.*?\};</script>",
                lambda m: f"window.CAPS = []; window.TCAPS = {json.dumps(caps)}; window.MAPK = {json.dumps(knots)}; window.BASSETS = {json.dumps(A)};</script>", h, count=1, flags=re.S)
     assert "window.TCAPS" in h
+    h = h.replace("</style>", ".ecap{padding-bottom:440px!important}</style>", 1)
     return h.replace(f"<script>{build.HOOK}</script>", f"<script>{build.HOOK}{TJS}\nwindow.__trailerHook = () => {{ {hook} }};</script>")
 
 
@@ -178,8 +179,8 @@ def paper(kind: str, caps: list) -> str:
   <img id="stp" src="{T['stamp']}" style="position:absolute;left:{x0}px;top:{y0}px;width:{x1 - x0}px;height:{y1 - y0}px;transform-origin:{(x1 - x0) / 2}px {(y1 - y0) / 2}px;opacity:0"/>
   <div id="fl" style="position:absolute;left:{x0 - 200}px;top:{y0 - 200}px;width:{x1 - x0 + 400}px;height:{y1 - y0 + 400}px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,236,200,.55),rgba(255,236,200,0) 70%);mix-blend-mode:screen;opacity:0"></div></div>
 <div id="hd" style="position:absolute;left:0;width:{VW}px;top:975px;text-align:center;font:700 56px/1.1 'Liberation Serif',serif;color:#f3ead8;letter-spacing:2px;text-shadow:0 2px 14px rgba(0,0,0,.8);opacity:0">THE DOT-COM CRASH<br><span style="font-size:40px;font-weight:400;letter-spacing:6px">2000 – 2002</span></div>
-<div id="yrb" style="position:absolute;left:60px;width:960px;top:1330px;height:190px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(4,6,16,.78),rgba(4,6,16,.5) 55%,rgba(4,6,16,0) 100%);opacity:0"></div>
-<div id="yr" style="position:absolute;left:0;width:{VW}px;top:1380px;text-align:center;font:700 86px/1 'Liberation Serif',serif;color:#f2c66d;letter-spacing:4px;text-shadow:0 3px 12px rgba(0,0,0,.9),0 0 30px rgba(242,198,109,.35)"></div>"""
+<div id="yrb" style="position:absolute;left:60px;width:960px;top:1130px;height:190px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(4,6,16,.78),rgba(4,6,16,.5) 55%,rgba(4,6,16,0) 100%);opacity:0"></div>
+<div id="yr" style="position:absolute;left:0;width:{VW}px;top:1180px;text-align:center;font:700 86px/1 'Liberation Serif',serif;color:#f2c66d;letter-spacing:4px;text-shadow:0 3px 12px rgba(0,0,0,.9),0 0 30px rgba(242,198,109,.35)"></div>"""
         js = """const d = t - .3, P = 6.283;
 // the stamp: falls from above the page and lands at 0.30 s; the page shudders; the stamped page takes over on contact
 const kf = clp((t - .16) / .14), p = kf * kf; const stp = q('stp');
@@ -197,46 +198,56 @@ const yr = Math.round(2000 + 26 * smo((t - 2.6) / 1.5)); q('yr').innerHTML = t >
 q('yr').style.opacity = smo((t - 2.4) / .2).toFixed(3); q('yrb').style.opacity = smo((t - 2.4) / .3).toFixed(3); q('yr').style.transform = `scale(${(1 + (t > 4.1 ? .06 * Math.exp(-(t - 4.1) / .15) : 0)).toFixed(4)})`;
 const bd = q('badge'); if (t > 3.4 && !bd.dataset.v) { bd.dataset.v = 1; bd.innerHTML = '<b style="background:#1f7a78">EXPLAINER</b><span>A simplified model · a fictional AI campus, 2026</span>'; }
 bd.style.opacity = (1 - Math.max(0, 1 - Math.abs(t - 3.4) / .18)).toFixed(3);"""
-        badge = ("RECREATION", "A fictional 1999 brokerage page · Nasdaq, daily closes"); extra_css = ""
+        badge = ("RECREATION", "A fictional 1999 brokerage page · Nasdaq, daily closes"); extra_css = ".ecap{padding-bottom:440px!important}"
     else:
-        F = json.load(open(TA / "chartfit.json")); import csv, datetime as D
+        # the 2002 newspaper chart, rebuilt natively for 9:16 from the daily closes (Jan 1998 → the low, 9 Oct 2002)
+        import csv, datetime as D
         rows = [r for r in csv.reader(open(EP / "data/nasdaq_composite_daily_1994-12_2004-01.csv"))][1:]
-        d0 = D.date(2000, 3, 10).toordinal(); c, s_ = math.cos(F["th"]), math.sin(F["th"])
-        pts = []
+        a0, a1 = D.date(1998, 1, 2).toordinal(), D.date(2002, 10, 31).toordinal()
+        X0, X1, YB, YT, VMAX = 110, 850, 820, 230, 5500      # plot box in paper px; paper at screen (40, 330)
+        fx = lambda o: X0 + (o - a0) / (a1 - a0) * (X1 - X0); fy = lambda v: YB - v / VMAX * (YB - YT)
+        allp, pts = [], []
         for r in rows:
             if r[1] in ("", "."): continue
             dd = D.date.fromisoformat(r[0])
-            if not (D.date(2000, 3, 10) <= dd <= D.date(2002, 10, 9)): continue
-            u, v = (dd.toordinal() - d0) * F["sx"], (float(r[1]) - 5048.62) * F["sy"]
-            pts.append([round(F["x0"] + c * u - s_ * v, 2), round(F["y0"] + s_ * u + c * v, 2), r[1], f"{dd.day} {dd.strftime('%b %Y')}"])
+            if not (D.date(1998, 1, 2) <= dd <= D.date(2002, 10, 9)): continue
+            q = [round(fx(dd.toordinal()), 2), round(fy(float(r[1])), 2)]; allp.append(q)
+            if dd >= D.date(2000, 3, 10): pts.append(q + [r[1], f"{dd.day} {dd.strftime('%b %Y')}"])
         assert pts[0][2] == "5048.62" and pts[-1][2] == "1114.11", (pts[0], pts[-1])
         px, py = pts[0][:2]; lx, ly = pts[-1][:2]
+        line = "M" + " L".join(f"{x} {y}" for x, y in allp)
+        grid = "".join(f'<line x1="{X0}" x2="{X1}" y1="{fy(v):.1f}" y2="{fy(v):.1f}" stroke="#b9ad94" stroke-width="{2 if v == 0 else 1}"/>'
+                       f'<text x="{X0 - 14}" y="{fy(v) + 9:.1f}" text-anchor="end" style="font:600 25px Inter,system-ui,sans-serif;fill:#5a5040">{v:,}</text>' for v in range(0, 5001, 1000))
+        yrs = "".join(f'<line x1="{fx(D.date(y, 1, 1).toordinal()):.1f}" x2="{fx(D.date(y, 1, 1).toordinal()):.1f}" y1="{YB}" y2="{YB + 12}" stroke="#5a5040" stroke-width="2"/>'
+                      f'<text x="{fx(D.date(y, 7, 1).toordinal()) if y < 2002 else fx(D.date(2002, 5, 15).toordinal()):.1f}" y="{YB + 46}" text-anchor="middle" style="font:700 27px Inter,system-ui,sans-serif;fill:#3a3226">{y}</text>' for y in range(1998, 2003))
         body = f"""<div class="desk"></div>
-<div id="np" style="position:absolute;left:0;top:0;width:1900px;height:1080px;background:url({A['paper']}) 0 0/1900px 1080px;transform-origin:0 0;box-shadow:0 40px 90px rgba(0,0,0,.7)">
-  <svg width="1900" height="1080" style="position:absolute;left:0;top:0;overflow:visible"><path id="trail" fill="none" stroke="#c8322a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" d=""/></svg>
-  <div id="pkl" style="position:absolute;left:{px - 42:.0f}px;top:{py - 62:.0f}px;font:700 30px/1.1 Inter,system-ui,sans-serif;color:#1d1a16;white-space:nowrap;background:rgba(243,236,220,.92);padding:2px 6px;opacity:0">5,048.62 · 10 Mar 2000</div>
+<div id="np" style="position:absolute;left:40px;top:330px;width:1000px;height:980px;background:linear-gradient(170deg,#f4ecda,#ebe0c8 60%,#e4d7bc);transform-origin:500px 490px;box-shadow:0 40px 90px rgba(0,0,0,.7)">
+  <div style="position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(0deg,rgba(90,70,40,.06) 0 1px,rgba(0,0,0,0) 1px 4px)"></div>
+  <div style="position:absolute;left:40px;right:40px;top:22px;border-top:3px solid #2a241c;border-bottom:1px solid #2a241c;padding:8px 0 6px;text-align:center;font:700 48px/1 'Liberation Serif',serif;letter-spacing:3px;color:#1d1a16">THE DAILY LEDGER</div>
+  <div style="position:absolute;left:40px;right:40px;top:92px;text-align:center;font:italic 24px 'Liberation Serif',serif;color:#3a3226">Thursday, October 10, 2002</div>
+  <div style="position:absolute;left:60px;top:140px;font:800 34px Inter,system-ui,sans-serif;color:#1d1a16">Nasdaq Composite <span style="font-weight:500;color:#5a5040">· daily close</span></div>
+  <svg width="1000" height="980" style="position:absolute;left:0;top:0;overflow:visible">{grid}{yrs}
+    <path d="{line}" fill="none" stroke="#1d1a16" stroke-width="3" stroke-linejoin="round"/>
+    <path id="trail" fill="none" stroke="#c8322a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d=""/></svg>
+  <div style="position:absolute;left:60px;top:925px;font:500 21px Inter,system-ui,sans-serif;color:#5a5040">Source: Nasdaq / FRED (NASDAQCOM), daily closing values</div>
+  <div id="pkl" style="position:absolute;left:{px - 40:.0f}px;top:{py - 64:.0f}px;font:700 30px/1.1 Inter,system-ui,sans-serif;color:#1d1a16;white-space:nowrap;background:rgba(244,236,218,.95);padding:3px 8px;opacity:0">5,048.62 · 10 Mar 2000</div>
   <div id="pkd" style="position:absolute;left:{px}px;top:{py}px;width:16px;height:16px;margin:-8px;border-radius:50%;background:#1d1a16;opacity:0"></div>
-  <div id="glow" style="position:absolute;left:{lx - 700:.0f}px;top:{ly - 700:.0f}px;width:1400px;height:1400px;background:radial-gradient(circle,rgba(255,226,170,1) 0,rgba(255,196,120,.75) 12%,rgba(255,170,90,.25) 34%,rgba(255,170,90,0) 60%);mix-blend-mode:screen;opacity:0"></div>
+  <div id="glow" style="position:absolute;left:{lx - 600:.0f}px;top:{ly - 600:.0f}px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(255,226,170,1) 0,rgba(255,196,120,.7) 10%,rgba(255,170,90,.22) 30%,rgba(255,170,90,0) 55%);mix-blend-mode:screen;opacity:0;pointer-events:none"></div>
   <div id="mk" style="position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px;border-radius:50%;background:#c8322a;box-shadow:0 0 0 8px rgba(200,50,42,.25);opacity:0"></div>
-  <div id="mkl" style="position:absolute;left:0;top:0;background:rgba(243,236,220,.94);padding:2px 8px;font:700 34px/1.1 Inter,system-ui,sans-serif;color:#c8322a;white-space:nowrap;text-align:right;opacity:0"><span id="mkv"></span><br><span id="mkd" style="font-size:24px;font-weight:600"></span></div></div>
-<div style="position:absolute;left:0;top:0;width:{VW}px;height:370px;background:linear-gradient(rgba(20,15,10,.94) 74%,rgba(20,15,10,0))"></div>
-<div id="stat" style="position:absolute;left:90px;width:900px;top:345px;text-align:center;background:rgba(14,12,10,.88);border-radius:18px;padding:28px 0 32px;color:#f3ead8;font-family:Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+  <div id="mkl" style="position:absolute;left:0;top:0;background:rgba(244,236,218,.95);padding:2px 8px;font:700 34px/1.1 Inter,system-ui,sans-serif;color:#c8322a;white-space:nowrap;text-align:right;opacity:0"><span id="mkv"></span><br><span id="mkd" style="font-size:24px;font-weight:600"></span></div></div>
+<div id="stat" style="position:absolute;left:90px;width:900px;top:420px;text-align:center;background:rgba(14,12,10,.9);border-radius:18px;padding:28px 0 32px;color:#f3ead8;font-family:Inter,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.5)">
   <div style="font-size:30px;letter-spacing:4px;font-weight:700;color:#d8cdb8">US INTERNET USERS</div>
   <div style="font-size:120px;font-weight:800;line-height:1.1;color:#f2c66d">43% <span style="color:#f3ead8;font-weight:400">→</span> <span id="s1">43%</span></div>
   <div style="font-size:34px">share of the population · 2000 → 2002</div></div>"""
         js = f"""const PTS = window.PTS || (window.PTS = {json.dumps(pts)});
-// camera on the paper: [tt, left, top, scale] (rotateZ 1°, origin 0 0)
-const CK = [[7.0, -780, 40, .95], [8.2, -780, 40, .95], [9.4, -1417, -87, 1.38], [12.9, -1500, -130, 1.44], [13.82, {540 - 2.1 * lx:.0f}, {960 - 2.1 * ly:.0f}, 2.1]];
-let i = 0; while (i < CK.length - 2 && t > CK[i + 1][0]) i++; const a = CK[i], b = CK[i + 1], h = b[0] - a[0], kk = clp((t - a[0]) / h);
-const tan = (j, c) => (j <= 1 || j >= CK.length - 1) ? 0 : ((c === 3 ? Math.log(CK[j + 1][c]) - Math.log(CK[j - 1][c]) : CK[j + 1][c] - CK[j - 1][c]) / (CK[j + 1][0] - CK[j - 1][0]));
-const H = (c) => {{ const f = v => c === 3 ? Math.log(v) : v, k2 = kk * kk, k3 = k2 * kk; const v = (2 * k3 - 3 * k2 + 1) * f(a[c]) + (k3 - 2 * k2 + kk) * tan(i, c) * h + (-2 * k3 + 3 * k2) * f(b[c]) + (k3 - k2) * tan(i + 1, c) * h; return c === 3 ? Math.exp(v) : v; }};
-q('np').style.transform = `translate(${{H(1).toFixed(2)}}px,${{H(2).toFixed(2)}}px) rotateZ(1deg) scale(${{H(3).toFixed(4)}})`;
+// a slow push on the whole page (never past the frame's safe width)
+q('np').style.transform = `scale(${{(1 + .02 * smo((t - 7.0) / 6.8)).toFixed(4)}})`;
 // "They were right": US internet users, 2000 → 2002
 const sa = smo((t - 7.0) / .12) * (1 - smo((t - 8.15) / .3)); q('stat').style.opacity = sa.toFixed(3); q('stat').style.transform = `translateY(${{(-30 * smo((t - 8.15) / .3)).toFixed(1)}}px)`;
 q('s1').textContent = Math.round(43 + 16 * smo((t - 7.15) / .7)) + '%';
 const bd = q('badge'); const bk = t < 8.3 ? 0 : 1; if (bd.dataset.k !== String(bk)) {{ bd.dataset.k = bk; bd.innerHTML = bk ? '<b style="background:#1f7a78">DATA</b><span>Nasdaq Composite · daily closes · Nasdaq / FRED (NASDAQCOM)</span>' : '<b style="background:#1f7a78">DATA</b><span>US internet users, % of population · World Bank (IT.NET.USER.ZS)</span>'; }}
 bd.style.opacity = (1 - Math.max(0, 1 - Math.abs(t - 8.3) / .15)).toFixed(3);
-// the peak, then a live marker riding the daily closes down to the low; the falling line is inked red behind it
+// the peak, then a live marker riding the daily closes down to the low; the fall is inked red behind it
 const pa = smo((t - 8.45) / .35); q('pkl').style.opacity = pa.toFixed(3); q('pkd').style.opacity = pa.toFixed(3);
 const pr = smo((t - 9.27) / 3.33), n = PTS.length - 1, j = Math.round(pr * n), P = PTS[j];
 q('trail').setAttribute('d', t < 9.27 ? '' : 'M' + PTS.slice(0, j + 1).map(p => p[0] + ' ' + p[1]).join(' L'));
@@ -245,7 +256,7 @@ const la = smo((pr - .04) / .06); const ml = q('mkl'); ml.style.opacity = la.toF
 ml.style.left = (P[0] - 20 - ml.offsetWidth) + 'px'; ml.style.top = (P[1] + 18) + 'px';
 // the beat: the low point blooms into light (dissolving to the valley's lights)
 q('glow').style.opacity = smo((t - 13.2) / .62).toFixed(3);"""
-        badge = ("DATA", "US internet users, % of population · World Bank (IT.NET.USER.ZS)"); extra_css = ".ecap{padding-bottom:430px!important}"
+        badge = ("DATA", "US internet users, % of population · World Bank (IT.NET.USER.ZS)"); extra_css = ".ecap{padding-bottom:420px!important}"
     return f"""<!doctype html><html><head><meta charset="utf-8"><base href="{anim.WS.as_uri()}/">
 <style>{anim.C.CSS}{build.CSS}{extra_css}
 .desk{{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 55% 40%,#3a2a1a 0%,#1a120b 60%,#0b0806 100%)}}</style></head><body>
@@ -272,6 +283,12 @@ def pages(out: Path):
     print("pages", pg, len(jobs), "jobs")
 
 
+def loud(f):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    t = r[r.rindex("Summary:"):]; num = lambda k: float(re.search(k + r"\s*(-?[\d.]+)", t).group(1))
+    return {"I": num("I:"), "TP": num("Peak:"), "LRA": num("LRA:")}
+
+
 def audio(out: Path):
     import numpy as np, soundfile as sf
     sr = 24000; buf = np.zeros(int(END_F / FPS * sr) + sr, np.float32); place = []
@@ -281,7 +298,11 @@ def audio(out: Path):
         place.append({"id": lid, "start": ts, "end": round(ts + len(x) / sr, 3), "text": CTA_TEXT if lid == "CTA" else SEG[lid]["text"]})
     buf = buf[:int(END_F / FPS * sr)]; assert np.abs(buf).max() < .99
     sf.write(str(out / "narration_24k.wav"), buf, sr)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out / "narration_24k.wav"), "-af", "aresample=48000:resampler=soxr", "-ac", "2", str(out / "narration.wav")], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out / "narration_24k.wav"), "-af", "aresample=48000:resampler=soxr", "-ac", "2", str(out / "narration_48k_raw.wav")], check=True)
+    # loudness for Shorts: one static linear gain to -16 LUFS integrated (no compression, no limiting); true peak must stay < -1 dBTP
+    m = loud(out / "narration_48k_raw.wav"); g = -16.0 - m["I"]; assert m["TP"] + g < -1.0, (m, g)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out / "narration_48k_raw.wav"), "-af", f"volume={g:.3f}dB", "-c:a", "pcm_s24le", str(out / "narration.wav")], check=True)
+    print("loudness before", m, "gain", round(g, 2), "dB → after", loud(out / "narration.wav"))
     (out / "narration_placement.json").write_text(json.dumps(place, indent=1)); print("audio", out / "narration.wav", place[-1])
 
 
