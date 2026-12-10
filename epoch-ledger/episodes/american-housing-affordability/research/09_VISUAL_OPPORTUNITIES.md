@@ -18,3 +18,22 @@ All visuals use only the series in 02 and 03, with source lines on screen.
 - labels of 3–4 words;
 - big numerals;
 - subtitle-safe lower third.
+
+---
+
+## Phase 2B updates
+
+**Withdrawn:** concept 1's "Two receipts" may continue only if it is labelled "median new home" and **never framed as the same house**.
+
+**Priority order** (from the user's list; evidence status in 07):
+1. **The down-payment clock.** A stopwatch or calendar runs to 5.4 years (1970) and 9.5 years (2025) on household income. A one-line label reads "saving 10% of income".
+   - A third clock for two-earner households (5.7 → 5.9 since 1987) shows who is squeezed.
+2. **The interest-rate paradox.** Split screen:
+   - 1981: a small price block (3.6× income) under a huge rate block (14.1%), so the payment bar fills 41% of income.
+   - 2025: a big price block (4.8×), a medium rate block (6.3%), and a payment bar at 28%.
+   - Caption: "Different walls."
+3. **Mortgage rate lock-in.** 100 houses coloured by rate band, morphing from Q4 2021 (64 below 4%) to Q2 2026 (49 below 4%). A "for sale" sign flickers only on the 6%+ houses.
+4. **The post-2008 construction collapse.** Single-family starts bars fall 75% (2005→2011) and climb back only part-way. A household-growth line overlays the 2010s, when completions fell to 0.84 per added household.
+5. **Prices vs earnings across generations.** A ladder of income definitions (household, men full-time, women full-time, one earner, two earners), each with its own price-to-income bar for 1970/1981/2025. Each definition stays visually separate.
+
+**Regional overlay:** price ÷ regional household income. In 1975 all four regions sat between 3.15 and 3.57; in 2025 the Northeast is at 7.89 and the Midwest at 4.51.

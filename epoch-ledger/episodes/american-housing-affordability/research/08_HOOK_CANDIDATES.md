@@ -1,32 +1,27 @@
-# 08 — Evidence-supported opening hook candidates (concepts, not narration)
+# 08 — Opening hook candidates (Phase 2B revision; concepts, not narration)
 
-## Context from Episode 005 (80 hours, small sample; directional only)
+**Episode 005 context (80 hours, small sample):**
+- Retention at 30 s: 43%
+- Watched with subtitles: 56%
+- Watch time on mobile: 66%
 
-| Metric | Value |
-|---|---|
-| Impressions | 1,036 |
-| Click-through rate | 2.1% |
-| Traffic from Browse | about 87% |
-| Retention at 30 s | 43% |
-| Retention at 3:17 | 27% |
-| Average percentage viewed | 17.9% |
-| Average view duration | 4:09 |
-| Mobile share of watch time | 66.1% |
-| Viewers in the US | 20.7% |
-| Watched with English subtitles | 56% |
+Each hook needs one number, legible without audio, with its payoff before 0:30.
 
-What this implies:
-- The promise in the title and thumbnail must be **paid off inside 30 seconds**, with one number.
-- The number must be readable on a phone and understandable without audio. Large numerals and few words help both the subtitle viewers and the many viewers outside the US.
+**Rules applied after the Phase 2B corrections:**
+- Never "the same house".
+- Name the income definition.
+- Label the savings assumption.
+- Do not imply 2025 is the worst year ever (2022–23 were worse).
 
-## Candidates
+| Rank | Hook concept | Verified numbers (04) | Why it works / risk |
+|---|---|---|---|
+| **1** | **The down-payment clock.** A countdown to the deposit for the median new home: 5.4 years of saving (1970) vs 9.5 years (2025), saving 10% of median household income. | 13 (robust) | Personal and visual; one assumption to label. Risk: the two-earner nuance must follow early in Act 1. |
+| 2 | **Years of income.** The median new home cost 2.7 years of median household income in 1970 and 4.8 in 2025. | 4a (robust) | The simplest ratio. Less emotional than the clock. |
+| 3 | **The interest-rate paradox.** "In 1981 the house cost fewer years of income, yet the monthly payment was heavier." Lower price ratio, crushing 14% rate; the twist resolves inside 30 s. | 6, 8 | Strong curiosity gap and fairness. Risk: explaining the mixed fixed/adjustable rate needs a later beat. |
+| 4 | **The 2021 → 2023 jolt.** Same loan amount, rate 3.1% (2021) → 6.5% (2023): P&I up about 48%. | 7, 11 | Recent memory. Risk: annual averages only. |
+| 5 | **Half of all mortgages are below 4%.** | 19 | Best as the Act 2 turn (lock-in), not the opener. |
 
-| # | Hook concept | Verified basis (04) | Payoff within 30 s | Risk |
-|---|---|---|---|---|
-| H1 | **"Same house, different world."** The 1970 price tag for the median new home ($23,400; $194,000 in today's money) beside 2025's ($417,400). Then the turn: the problem isn't only the price. | 1, 2 | Price doubles in real terms, then "your parents had their own wall: 14%" | Must say "new houses". Strong match to the approved thumbnail direction. |
-| H2 | **The down-payment clock.** A savings counter: 6.6 years in 1970 vs 13.3 years in 2025 to save 20%. | 13 | Twice as long, stated in one shot | The savings assumption must be on screen |
-| H3 | **"Your parents paid 14%."** Open on the 1981 rate, then reveal that today's buyers face a smaller rate but a far bigger price. | 6, 8 | Fairness twist in 20 s; prevents a blame reading | Needs a quick payoff, or viewers may feel "lectured" |
-| H4 | **The 2021 → 2023 jolt.** Same house, same price; the rate goes from 3.1% to 6.5% and the monthly payment jumps. | 7, 11 | Immediate and visceral; recent memory | Use the model with stated assumptions; avoid "overnight" if annual averages are used |
-| H5 | **"Half of all mortgages are below 4%."** The lock-in reveal: why nobody is selling. | 19 | One number, instantly understood | Less personal; better as an Act 2 turn than an opener |
-
-**Recommendation for review:** H1 as the opener, with H3's fairness twist arriving inside the first 30 seconds and H2 as the first act payoff. This keeps the title promise ("your parents could… you can't"), resolves it honestly, and fits "OUT OF REACH / SAME HOUSE. DIFFERENT WORLD."
+**Recommendation for review:**
+- Open on **H1, the down-payment clock**.
+- Pivot with **H3's paradox** before 0:30, so the episode is fair to the parents' generation from the start.
+- Hold the two-earner finding as the Act 1 complication.

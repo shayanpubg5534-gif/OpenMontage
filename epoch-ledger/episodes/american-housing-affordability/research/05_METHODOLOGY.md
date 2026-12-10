@@ -79,3 +79,96 @@ The scripts need Python 3 with `openpyxl`. The `.xls` files are first converted 
   - lock-in;
   - latest partial-year values.
 - **`data/derived/model_burden_series_1979_2025.csv`:** the annual burden and ratio series (with method-break column `rate_source`).
+
+---
+
+# Phase 2B additions
+
+## Reproduce
+
+Run these after the two Phase 2 scripts.
+
+```bash
+python3 -I epoch-ledger/episodes/american-housing-affordability/research/scripts/build_phase2b.py RAW2B RAW2 AHS_HOUSEHOLD_CSV epoch-ledger/episodes/american-housing-affordability/research/data/derived
+```
+
+```bash
+python3 -I epoch-ledger/episodes/american-housing-affordability/research/scripts/model_2b.py epoch-ledger/episodes/american-housing-affordability/research/data/derived
+```
+
+Inputs:
+- **RAW2B:** the Census CPS tables, archived in `data/raw/phase2b/`. `hh1.xls` is converted to xlsx with LibreOffice.
+- **RAW2:** the Phase 2 raw folder.
+- **AHS_HOUSEHOLD_CSV:** `household.csv` from the AHS 2023 National PUF v1.1 CSV zip. Re-download it from the URL in 03.
+
+## Income definitions (never spliced; each runs over its own years)
+
+| Code | Measure | Source | Years | Unit |
+|---|---|---|---|---|
+| A | Median household money income, all households | Census H-5 | 1967–2025 | Household |
+| B | Median income, one-earner households | Census H-12 | 1987–2025 | Household |
+| C | Median income, two-earner households | Census H-12 | 1987–2025 | Household |
+| D | Median earnings, men, full-time year-round | Census P-38 | 1960–2025 | Person |
+| E | Median earnings, women, full-time year-round | Census P-38 | 1960–2025 | Person |
+| F | Median usual weekly earnings, full-time × 52 | BLS CPS | 1979–2025 | Person |
+| G | Average hourly earnings, production and nonsupervisory × 2,080 | BLS CES | 1964–2025 | Person; **illustrative** (an average, plus an hours assumption) |
+
+**Robustness tests,** run for each definition:
+1. 2025 price-to-income above every year before 2020?
+2. 1981 P&I share above 2025?
+3. 2025 P&I share above 2020?
+4. 2025 deposit-years above 1981?
+
+All tests pass for A, D, E, F and G. For B and C there are no data before 1987; for C, test 1 **fails**, because 2025 (2.94) is below 2008 (2.96) and 2020 (3.01).
+
+## Mortgage rates: definitions and comparability
+
+- **MIRS (1963–2018):** average contract rate on conventional single-family **purchase** loans.
+  - Includes both fixed and adjustable loans: the adjustable share was 41% in 1982 and 59% in 1984.
+  - Excludes FHA and VA loans.
+  - The "effective rate" adds fees amortised over an assumed 10-year life.
+- **NMDB (1998–2025):** average contract rate at origination on **all** first-lien purchase mortgages, including FHA, VA and ARMs.
+  - Uses a 1-in-20 sample of credit-bureau records.
+  - Latest release: 30 Sep 2026. New-loan data run to Q4 2025, outstanding-loan data to Q2 2026.
+- **Comparability.** Both measure the contract rate at origination, but they cover different universes. NMDB runs 0.3–0.4 points higher in the overlap years (2008, 2018).
+
+## Payment verification
+
+- The closed-form P&I formula reproduces the textbook figure ($100,000 at 6% over 30 years = $599.55).
+- A month-by-month amortisation simulation ends at a zero balance for every year modelled.
+
+## Deposit and mortgage-insurance scenarios
+
+- Deposits tested: 5%, 10% and 20% of the price.
+- Conventional private mortgage insurance is an **assumption**: low, base and high annual premiums as a % of the loan.
+
+| Down payment | Low | Base | High |
+|---|---|---|---|
+| 5% | 0.4% | 0.6% | 1.0% |
+| 10% | 0.3% | 0.45% | 0.8% |
+| 20% | 0 | 0 | 0 |
+
+- No cleared official source exists. hud.gov (FHA premiums) is blocked, and FHA's 3.5% product is not modelled.
+
+## Three cost layers, always reported separately
+
+1. Gross income (as defined above).
+2. Principal and interest (P&I).
+3. Full ownership cost: P&I, plus property tax and insurance (AHS 2023 measured median ratios: 0.88% and 0.40% of value), plus mortgage insurance where the deposit is below 20%. HOA fees are excluded (the AHS owner median is $0).
+
+## Savings assumptions (labelled everywhere)
+
+- Base: 10% of gross income. Sensitivities: 5% and 15%.
+- No interest earned, no price change while saving, no gifts or other help.
+- This is a yardstick for comparing years, not an estimate of how long real buyers take.
+
+## Inflation
+
+- CPI-U annual average (BLS) is the base deflator.
+- Census's income tables use their own deflator, which gives a smaller 1970→2025 multiplier: 6.93 vs CPI-U's 8.30.
+- Real prices are shown under both; ratios are unaffected.
+
+## Supply pointer
+
+- Census NRC completions (total units, years a to b−1) ÷ the change in CPS HH-1 households (March a to March b).
+- The ratio counts neither demolitions nor manufactured homes.

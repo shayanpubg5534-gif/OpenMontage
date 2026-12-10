@@ -1,6 +1,6 @@
 # Episode 006: Phase 2 research
 
-**Status:** awaiting the Phase 2 approval gate.
+**Status:** Phase 2 provisionally approved; Phase 2B complete, awaiting the Phase 2B approval gate.
 
 ## Contents
 
@@ -16,7 +16,10 @@
 | `08_HOOK_CANDIDATES.md` | Opening hook candidates |
 | `09_VISUAL_OPPORTUNITIES.md` | Visual storytelling opportunities |
 | `scripts/build_evidence.py` | Measured-series extraction |
-| `scripts/model.py` | Illustrative model |
+| `scripts/model.py` | Illustrative model (Phase 2) |
+| `scripts/build_phase2b.py`, `scripts/model_2b.py` | Phase 2B: income tables, AHS ownership costs, robustness model, validations |
+| `data/derived/model_2b_vertical.md` | Full vertical year-by-year comparison (generated) |
+| `data/raw/phase2b/` | Census CPS income and household tables (archived) |
 | `data/raw/` | Archived small primary-source originals (BLS JSON responses contain no credentials) |
 | `data/derived/` | Tidy CSVs, `measured.json`, `model_outputs.json` |
 

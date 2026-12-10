@@ -1,38 +1,45 @@
-# 06 — Conflicting evidence and unresolved questions
+# 06 — Conflicting evidence and unresolved questions (Phase 2B revision)
 
-## Conflicts found
+## Corrections made in Phase 2B
 
-1. **The new-home median vs every other price measure, 2020–2025.**
-   - The Census new-home median rose 26%. FHFA HPI rose 52% and the NMDB average purchase price rose 35%.
-   - Builders shifted to smaller homes, and the median sold size fell from 2,318 to 2,194 sq ft.
-   - Using only the new-home median would **understate** the recent run-up. Using only HPI would overstate the cost of the *typical new* house.
-   - Resolution: show both, clearly labelled.
-2. **The "bigger houses" objection.**
-   - Size explains part of the long-run rise: about +41% in median sold floor area from 1981 to 2025.
-   - Price per square foot has also surged since 2020 (+37.6%), and lots are smaller than in the 1970s.
-   - So size is a real but partial explanation. 1970 price per square foot is not available, because that series starts in 2002.
-3. **"Today is the worst ever."**
-   - On payment burden, 1979–1991 was worse than 2025: about 52–54% vs about 40% in the illustration.
-   - On price-to-income, today is near the record: 2022 holds the 1979–2025 maximum.
-   - The two measures tell different stories. The fair framing is that the 1980s problem was the rate, while today's problem is the price **plus** the rate.
-4. **First-time buyers.**
-   - FHFA NMDB shows first-time buyers at about 54% of purchase mortgages in 2025, which is not a collapse.
-   - Industry surveys widely reported elsewhere use different definitions; they were not verified or used here.
-5. **Rate sources.** NMDB (all loans) runs 0.3–0.4 points above MIRS (conventional) in overlap years.
-6. **The NMDB "average payment" field.** It exceeds the computed P&I by about $475–535 (2021 and 2025). The definition needs confirmation before any use.
+1. **Income splice removed.**
+   - Phase 2 used BLS average production-worker pay for 1970 and the BLS median full-time wage for later years.
+   - Every comparison now uses one definition across all years. Seven definitions are tested separately, and the 1970 bridge is withdrawn.
+2. **"Same house" framing withdrawn.** The median new home is a different house in each year. The approved thumbnail line "SAME HOUSE. DIFFERENT WORLD." is now editorially risky; it is flagged for the packaging phase, with no thumbnail work done.
+3. **Tax and insurance assumptions replaced by measured 2023 ratios.**
+   - AHS 2023 owner-occupied medians: property tax 0.88% of value, insurance 0.40%; combined 1.32%. For owners who moved in 2019 or later, the combined figure is 1.31%.
+   - The Phase 2 base assumptions (1.1% and 0.5%) were too high.
+4. **Under-35 homeownership validated.** Computed and published figures agree within 0.1 point in 2008, 2020, 2021 and 2025.
+5. **NMDB average-payment discrepancy resolved for use.** The field is not principal and interest, and it is excluded (claim 31).
+6. **Inflation adjustment.**
+   - CPI-U and the Census income-table deflator give different real 1970 prices: $194k vs $162k.
+   - Ratios (price ÷ income, payment ÷ income) use nominal values on both sides, so the deflator does not affect them.
 
-## Unresolved questions and data gaps
+## Conflicts that remain (all shown, not hidden)
 
-| # | Gap | Impact | Proposed resolution (needs user decision where marked) |
-|---|---|---|---|
-| 1 | **Household median income** (Census CPS H-5/H-8, 1967–2024) | Cannot show household price-to-income or single-income vs dual-income households from measured data | **User decision:** allow `www2.census.gov` in the environment network settings |
-| 2 | **2026 mortgage rate** | No cleared source after 2025 Q4 | **User decision:** allow `www.freddiemac.com` so the PMMS terms can be read, or accept 2025 Q4 NMDB as "latest" |
-| 3 | Property taxes and homeowners insurance (measured) | Ownership-cost rows are assumption-based | **User decision:** a Census API key (secure network secret, like BLS) for ACS B25103/B25141 tables. Or accept the assumption ranges. |
-| 4 | Housing shortage estimate | Supply discussion stays qualitative | Candidates: Census decennial household counts plus NRC completions (needs www2), or published agency estimates. Third-party estimates (e.g. Freddie Mac, NAR, Zillow, Up for Growth) are proprietary or unverified, so they are excluded unless their terms are checked. |
-| 5 | Institutional vs small investors | Cannot quantify | Candidates: GAO report on institutional single-family rental investors (public), Census AHS and Rental Housing Finance Survey, CFPB HMDA. To fetch in a Phase 2b if approved. |
-| 6 | Land and zoning | No measured national series used | Candidate: the FHFA working-paper land-price dataset (fhfa.gov; terms to check). Zoning indices (Wharton WRLURI) are academic-licensed, so they need a check. |
-| 7 | Regional earnings | Regional price differences are not yet matched to regional pay | BLS state or area earnings via the existing API |
-| 8 | Published homeownership rates by age (to validate the rates computed from counts in Table 15) | Small risk of mismatch | Compare with HVS Table 19 (already archived) quarterly averages in Phase 2b |
-| 9 | BLS copyright and API terms page | Licence status unverified (403 to automated access) | **User:** confirm manually (BLS states its data are public domain) |
-| 10 | 1970 floor area and price per square foot for sold homes | Size comparison starts 1973 (completed) or 1978 (sold) | Accept and disclose |
-| 11 | 2020 HVS pandemic effects; 2025 October gap (CPS, HVS, CPI) | Small | Footnote |
+1. **Single vs dual income.**
+   - For two-earner households, price-to-income has been flat since 1987: 2.86 → 2.94.
+   - For one-earner households it rose: 4.84 → 5.77.
+   - The title's generational claim therefore holds most strongly for single-income buyers, and for any comparison reaching back to 1970.
+   - Earner-specific medians do not exist before 1987.
+2. **Is 2025 the worst?**
+   - **Price-to-income:** near the top of its 1967–2025 range on household income, but below 2022.
+   - **Payment burden:** below 1978–91, 2005–07 and 2022–24.
+   - **Deposit years:** 9.5 on household income, below 2022's 11.65.
+   - The worst recent year on all three is 2022–23, not 2025.
+3. **The new-home median vs the quality-adjusted index.** Since 2020, the new-home median understates the run-up.
+4. **The rate series break in 2019** (MIRS to NMDB). In the early 1980s, the MIRS average includes adjustable-rate loans: 41% in 1982 and 59% in 1984.
+
+## Unresolved
+
+| # | Gap | Status / proposal |
+|---|---|---|
+| 1 | GAO-24-106643 and GAO-26-108675 (institutional vs small investors; ownership stock vs purchase flows; regional concentration) | **Blocked.** GAO's site returns 403 to automated requests although the network allows the domain. **Proposal:** the user uploads the two PDFs (or their Highlights pages) to the session or repository, and they are reviewed in Phase 2C. No GAO figure is used until then. |
+| 2 | Investor purchases, including cash buyers | Depends on the GAO reports. CFPB HMDA covers mortgage-financed purchases only. |
+| 3 | Land costs | No cleared national series. Candidate: FHFA land-price working-paper dataset (terms to check). |
+| 4 | Zoning | No official national measure. Academic indices need a licence check. Qualitative treatment only, unless the GAO reports cover it. |
+| 5 | Housing shortage size | Not estimated. The completions-per-household ratio is a pointer only (demolitions and manufactured homes are not counted). |
+| 6 | Historical property taxes and insurance | No comparable measured history was cleared. Measured 2023 ratios are applied as an assumption to all years. |
+| 7 | Mortgage-insurance premiums | hud.gov is blocked, and industry rate cards are not licensed. Assumption ranges are used, and labelled. |
+| 8 | A 2026 mortgage rate | None. 2025 is the latest complete year (Freddie Mac suspended; FRED suspended). |
+| 9 | Regional earnings by worker type | H-6 household income by region is used; finer regional splits are not needed yet |

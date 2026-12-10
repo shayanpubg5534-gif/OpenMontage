@@ -34,9 +34,60 @@ Each item lists its claim-register numbers from 04.
 8. **The young-adult ownership slide is real but gradual (claim 18).**
    - Under-35 homeownership: 41.2% (1982), 41.0% (2008), 37.0% (2025).
    - That is a decline of about 4 points, not a collapse. It needs validation against published rates before use.
-9. **Myths the data do not support (claims 23, 28).**
-   - "First-time buyers have vanished": NMDB has them at 54.5% of purchase mortgages in 2025.
-   - "Investors are buying everything": non-owner-occupied purchases are 4.3% of *mortgage-financed* buys, down from 14.2% in 2005. Cash and institutional buyers are not captured, so this stays unresolved, not debunked.
+9. **Two claims that need caution, not debunking (Phase 2B correction; claims 23, 28).**
+   - The first-time-buyer share of purchase mortgages (54.5%, NMDB) counts only people who **did** buy with a mortgage. It says nothing about those priced out, and it is **not** evidence of easy affordability.
+   - The 4.3% non-owner-occupied share covers only **mortgage-financed** purchases. Cash purchases, where investors are concentrated, are excluded, so it **cannot** be used to dismiss investor activity.
+   - Investor ownership stays **unresolved** until the GAO reports can be reviewed.
 10. **Geography multiplies everything (claim 25).** The Northeast's new-home median is now twice the South's (2.01×; 1.49× in 1970).
 
 **Strongest emotional findings, with verified payoff:** discoveries 1, 3 and 2.
+
+---
+
+# Phase 2B: testing the emerging conclusion
+
+**Hypothesis:** earlier generations faced a *borrowing-cost* barrier; today's buyers increasingly face a *purchase-price and deposit* barrier.
+
+## Verdict: supported, with three qualifiers
+
+**Supported, under every income definition available for these years:**
+- **Price ÷ income rose from 1970 and 1981 to 2025.**
+  - Household: 2.68 → 3.61 → 4.77
+  - Men full-time: 2.61 → 3.40 → 5.77
+  - Women full-time: 4.40 → 5.74 → 6.87
+- **Years to save a deposit rose.**
+  - Household: 5.4 → 7.2 → 9.5
+  - Men full-time: 5.2 → 6.8 → 11.5
+- **The P&I share in 1981–82 was above 2025's.**
+  - Household: 41% vs 28%
+  - Women full-time: 66% vs 41%
+
+**Qualifiers that must stay in the film:**
+1. **Two-earner households have kept pace since 1987.** Price ÷ income is about 2.9–3.0 throughout, and deposit-years about 5.7–5.9. The barrier is sharpest for single-income buyers. Two-earner households are the main reason the overall picture is not worse.
+2. **2025 is not the peak.** 2022–23 were worse on every measure. Today combines both barriers: a price near its record **and** rates roughly double 2021's.
+3. **"Your parents" covers several generations.**
+   - 1970 buyers had both low prices relative to income **and** moderate rates. Their burden (household basis, 19%) was the lowest in the record.
+   - The rate barrier belongs to roughly 1979–91 buyers.
+   - The "parents" comparison is fairest when the film names a year.
+
+## Priority sequences: evidence readiness
+
+| Sequence | Evidence | Status |
+|---|---|---|
+| **The down-payment clock** | Deposit-years 5.4 (1970) → 9.5 (2025) on household income; 5.2 → 11.5 for men full-time. Two-earner flat since 1987. Savings assumption labelled. | Ready |
+| **The interest-rate paradox** | 1981: lower price ratio (3.61×) but 14.1% rates, so 41% of household income went on P&I. 2025: higher price ratio (4.77×), 6.3% rates, 28%. | Ready; must show the adjustable-loan share and the "illustration" label |
+| **Rate lock-in** | 64.2% → 49.1% of mortgages below 4%; 4.4% outstanding vs 6.1% on new loans | Ready |
+| **The post-2008 construction collapse** | Starts −75% (2005→2011), still −45%. 2010s: 0.84 completions per added household, the lowest decade. | Ready; no shortage figure |
+| **Prices vs earnings across generations** | Seven income definitions; vertical table in 02 | Ready; must keep definitions separate on screen |
+
+## Strongest verified 30-second payoff
+
+The **down-payment clock** on median household income:
+- 20% of the median new home = **5.4 years** of saving 10% of income in 1970.
+- **9.5 years** in 2025.
+
+This is robust under every 1970-available definition, intuitive on a phone and readable without audio. The savings assumption fits on a single label.
+
+**Second choice:** price in years of income.
+- Household: 2.7 → 4.8.
+- One full-time man: 2.6 → 5.8.
