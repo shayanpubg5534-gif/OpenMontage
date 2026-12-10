@@ -66,7 +66,7 @@ The evidence supports the episode's emerging conclusion, with qualifiers. Earlie
 
 ## Blocked
 
-- **GAO reports:** GAO's site refuses automated access, even though the network allows it. Investor findings stay unresolved until the PDFs are supplied.
+- **GAO reports:** GAO's site refuses automated access. *(Resolved: the user supplied the PDFs; see "Final research closeout".)*
 - **hud.gov:** not allowed by the network. FHA premiums are not modelled; private mortgage insurance is an assumption range.
 
 ---
@@ -88,8 +88,16 @@ The evidence supports the episode's emerging conclusion, with qualifiers. Earlie
 
 **Title flag:** the leading title is flagged for final editorial review. Affordability differs by generation (1981–82 payments were heavier than 2025's), by household type (two-earner ratio flat since 1987) and by region (Midwest 4.51 vs Northeast 7.89).
 
+**Institutional investors: GAO reports reviewed** (claims 33a–33i; full extraction in `10_GAO_INVESTOR_EVIDENCE.md`):
+- **History:** large single-family landlords are a post-crisis creation. No investor owned more than 1,000 homes in late 2011. By 2015 there were 170,000–300,000 such homes, and by June 2022 about 450,000 (GAO-24-106643, pp. 10–13).
+- **National stock:** about **3% of single-family rentals** (June 2022, investors with more than 1,000 homes; Urban Institute data reported by GAO). No national share of *all* single-family homes exists in either report.
+- **Regional concentration:** Sunbelt-heavy. About 25% (Atlanta), 21% (Jacksonville) and 18% (Charlotte) of single-family rentals in 2022; GAO says these may be overstated. In six GAO-selected metros in 2024 (investors with 5,000+ homes): 4–22% of rentals, but **under 1% to 3% of all single-family homes**. Holdings grew fastest in 2021–2023 and **fell in all six in 2024** (GAO-26-108675, Figs. 2 and 5).
+- **Flows (six metros, 2018–2024):** 17–35% of institutional purchases came from owner-occupants. Some growth was new build-to-rent construction.
+- **Effects:** the literature GAO reviewed finds they **may have contributed** to higher prices and rents after the crisis, mainly where concentrated, and also helped stabilise distressed areas. Evidence on homeownership is associational. The price studies cover only the crisis and post-crisis years. **No reviewed evidence quantifies an investor effect on 2020s affordability.**
+- **Editorial result:** investors are a regional and Sunbelt story, not a national cause of the 1970→2025 gap. They are not a myth either. Definitions (1,000 vs 5,000 homes) and denominators (rentals vs all homes) must be shown on screen.
+
 **Unresolved:**
-1. **GAO reports not reviewed.** The attachments did not reach this session, and gao.gov blocks automated access. The GAO licence is verified, but no GAO finding is recorded. Investor ownership stays unresolved.
+1. **Investor purchases of all sizes, nationally (including cash buyers):** still unmeasured. NMDB covers mortgage-financed purchases only, and GAO's flow data cover six metros.
 2. **Not available as measured data:**
    - land costs;
    - zoning effects;

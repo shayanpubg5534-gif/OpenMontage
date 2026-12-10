@@ -15,6 +15,7 @@
 | `07_NARRATIVE_DISCOVERIES.md` | Narrative discoveries (not narration) |
 | `08_HOOK_CANDIDATES.md` | Opening hook candidates |
 | `09_VISUAL_OPPORTUNITIES.md` | Visual storytelling opportunities |
+| `10_GAO_INVESTOR_EVIDENCE.md` | GAO-24-106643 and GAO-26-108675: institutional-investor findings with pages, figures, definitions, dates and limitations (PDFs in `data/raw/gao/`) |
 | `scripts/build_evidence.py` | Measured-series extraction |
 | `scripts/model.py` | Illustrative model (Phase 2) |
 | `scripts/build_phase2b.py`, `scripts/model_2b.py` | Phase 2B: income tables, AHS ownership costs, robustness model, validations |

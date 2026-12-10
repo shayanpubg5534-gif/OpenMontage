@@ -34,10 +34,10 @@
 
 | # | Gap | Status / proposal |
 |---|---|---|
-| 1 | GAO-24-106643 and GAO-26-108675 (institutional vs small investors; ownership stock vs purchase flows; regional concentration) | **Blocked.** GAO's site returns 403 to automated requests although the network allows the domain. **Proposal:** the user uploads the two PDFs (or their Highlights pages) to the session or repository, and they are reviewed in Phase 2C. No GAO figure is used until then. |
-| 2 | Investor purchases, including cash buyers | Depends on the GAO reports. CFPB HMDA covers mortgage-financed purchases only. |
+| 1 | GAO-24-106643 and GAO-26-108675 | **Resolved 2026-12-10.** The PDFs were supplied and reviewed (`10_GAO_INVESTOR_EVIDENCE.md`; claims 33a–33i). **Remaining conflict:** the two reports define "institutional investor" differently (≥1,000 homes vs ≥5,000 homes in at least five MSAs), and GAO-24's city shares may be overstated. Jacksonville's 21% (2022) and 22% (2024) are therefore **not** a trend and must not be joined. |
+| 2 | Investor purchases, including cash buyers, nationally | **Still open.** CFPB HMDA and NMDB cover mortgage-financed purchases only. GAO's flow data cover six nongeneralizable metros. |
 | 3 | Land costs | No cleared national series. Candidate: FHFA land-price working-paper dataset (terms to check). |
-| 4 | Zoning | **Unquantified: no effect size may be stated on screen.** No official national measure. Academic indices need a licence check. Qualitative treatment only, unless the GAO reports cover it. |
+| 4 | Zoning | **Unquantified: no effect size may be stated on screen.** No official national measure. Academic indices need a licence check. Qualitative treatment only. The GAO reports do not quantify zoning; GAO-24 p. 20 reports only one study's finding that supply elasticity changed whether investors moved rents or prices. |
 | 5 | Housing shortage size | Not estimated. The completions-per-household ratio is a pointer only (demolitions and manufactured homes are not counted). |
 | 6 | Historical property taxes and insurance | No comparable measured history was cleared. Measured 2023 ratios are applied as an assumption to all years. |
 | 7 | Mortgage-insurance premiums | hud.gov is blocked, and industry rate cards are not licensed. Assumption ranges are used, and labelled. |

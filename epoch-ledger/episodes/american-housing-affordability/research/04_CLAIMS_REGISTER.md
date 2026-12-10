@@ -66,7 +66,7 @@
 
 | # | Claim | Evidence | Status | Wording constraint |
 |---|---|---|---|---|
-| 23 | Investor activity | Only NMDB: non-owner-occupied share of **mortgage-financed** purchases, 4.3% (2025) | **U** | Cash purchases are excluded, so this **must not** be used to dismiss investor activity. The GAO reports could not be reviewed (blocked). |
+| 23 | Investor activity | NMDB: non-owner-occupied share of **mortgage-financed** purchases, 4.3% (2025). Institutional ownership: see claims 33a–33h (GAO). | **V (narrow)** | Cash purchases are excluded, so the 4.3% **must not** be used to dismiss investor activity. **Investor purchase activity of all sizes, nationally, stays unmeasured here.** |
 | 28 | First-time buyers made up 54.5% of purchase mortgages in 2025 | NMDB | V (narrow) | Says nothing about how many people **cannot** buy, and does not show easy affordability. Use only as context, if at all. |
 | 29 | Average debt-to-income of purchase borrowers rose from 36.4% (2021) to 39.2% (2025) | NMDB | V | |
 
@@ -99,8 +99,23 @@
 6. Land, zoning and the size of any supply shortage are **unquantified** (claims 21b and 22). The film may name them as factors that researchers and officials discuss, but may not state their size or a causal share.
 7. **Title flag for final editorial review:** "Why Your Parents Could Afford a House and You Can't" generalises across generations, households and regions. The evidence varies by income type (two-earner households' ratio is flat since 1987), by region (Midwest 4.51 vs Northeast 7.89) and by era (1981–82 payments heavier than 2025). It needs final review before packaging.
 
-### GAO reports (investor ownership)
+### GAO reports (investor ownership): reviewed 2026-12-10
 
-| # | Item | Status |
-|---|---|---|
-| 33 | GAO-24-106643 (May 2024) and GAO-26-108675 (March 2026) | **PENDING: content not reviewed.** The user described the two reports as attached to the closeout request, but no file reached this session (the upload folders and repository were checked). GAO's website also refuses automated access. **No GAO finding, figure, definition, page or figure number is recorded or used.** Claims 23 (investors) and 28 (first-time buyers) stay unresolved or narrow, as before. |
+Full extraction, with pages, figures, definitions, dates and limitations: `10_GAO_INVESTOR_EVIDENCE.md`.
+
+Rules for every claim below:
+- Each figure must carry its own definition on screen (≥1,000 homes, or ≥5,000 homes in at least five MSAs).
+- Each figure must name its denominator (single-family **rentals** or **all** single-family homes) and its date.
+- Credit: "Source: U.S. Government Accountability Office, GAO-xx-xxxxxx (date)". No implied endorsement.
+
+| # | Claim | Source (printed page / figure) | Status | Wording constraint |
+|---|---|---|---|---|
+| 33a | Large institutional single-family landlords emerged after the 2007–2009 crisis by bulk-buying foreclosed homes, often for cash. As of late 2011, no single investor owned more than 1,000 homes. | GAO-24-106643, Highlights; pp. 9–11 | V | History only |
+| 33b | By 2015 they owned an estimated 170,000–300,000 homes, about 1–2% of single-family rentals. | GAO-24, pp. 10–11, fn. 19 | V (range) | Show the range. Definitions vary across studies. |
+| 33c | June 2022: 32 investors with more than 1,000 homes each owned nearly 450,000 homes in total, **about 3% of single-family rental homes nationally**. End of 2022: the five largest owned about 300,000 (nearly 2%). | GAO-24, p. 13, fn. 31 (Urban Institute data); GAO's own filings analysis | V | The denominator is **rentals**, not all homes. Credit "Urban Institute data, as reported by GAO" for the 450,000. |
+| 33d | Concentrated in Sunbelt metros. As of June 2022 they held about 25% (Atlanta), 21% (Jacksonville) and 18% (Charlotte) of the single-family **rental** market. | GAO-24, pp. 14–15, Fig. 6 (p. 16) | V (upper bound) | GAO says these shares **may be overstated**. Regional, not national. |
+| 33e | Six selected metros, 2024 (≥5,000-home definition): 4–22% of single-family **rentals**, but under 1% to 3% of **all** single-family homes. Jacksonville rose from 7% to 22% of rentals between 2018 and 2024. | GAO-26-108675, Fig. 2 (p. 4); Fig. 5 (pp. 12–13) | V | The sample is **nongeneralizable**. Never present it as national. Not comparable with 33d. |
+| 33f | In those six metros, holdings grew fastest in 2021–2023, then declined in all six in 2024. Dallas and Phoenix held about 30,000 each in 2024. Growth includes new construction (for example, nearly 15% of Nashville holdings were newly built). | GAO-26, pp. 4, 11–13, 16; Figs. 1, 4, 8 | V | Stock change, not purchases |
+| 33g | Between 17% and 35% of institutional acquisitions in 2018–2024 (six metros) were bought from owner-occupants. Annual sales were small; the average annual share sold to owner-occupants ranged from 38% (Seattle) to 64% (Nashville). | GAO-26, pp. 15–18; Figs. 8–9 | V | Flows in six metros only |
+| 33h | Effects on affordability: studies GAO reviewed found institutional investors **may have contributed** to higher prices and rents after the crisis, especially where they were concentrated. They also helped stabilise distressed neighbourhoods. Effects on homeownership were associations. | GAO-24, pp. 17–21 | **V as a literature summary; causal effect not established for today** | The price studies cover the crisis and post-crisis years only (p. 18, fn. 44). Several use definitions that include small investors. "Few of the effects... can be attributed directly to institutional investors versus investors more generally" (p. 17). **Do not say investors caused the 2020s affordability decline. Do not say they had no effect.** |
+| 33i | National institutional share of **all** single-family homes | — | **U** | Neither report gives one. GAO-26 (p. 1) says public data are lacking. |
