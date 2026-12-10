@@ -53,6 +53,48 @@ TREAT = json.loads((HERE.parent / "treatment.json").read_text())
 SEQ_WORLDS = {q["id"]: set(q["worlds"]) for q in TREAT["sequences"]}
 world_errors = [f"{sc['id']}: world {w} is not in sequence {sc['seq']}'s worlds {sorted(SEQ_WORLDS[sc['seq']])}"
                 for sc in SCENES for w in sc["world"].split("+") if w not in SEQ_WORLDS[sc["seq"]]]
+USED_WORLDS = sorted({w for sc in SCENES for w in sc["world"].split("+")})
+world_errors += [f"treatment world {w} is used by no scene" for w in WORLD_NAMES if w not in USED_WORLDS]
+from sb_merges import MERGES
+
+
+def _tat(sh, t0, t1):
+    """absolute appearance time of each text item of a shot, as the builder would place it"""
+    if sh.get("tat"): return [at(a) if isinstance(a, str) else a for a in sh["tat"]]
+    return [t0 + min(0.7 + 0.8 * n, max(0.0, (t1 - t0) * 0.6)) for n in range(len(sh["txt"]))]
+
+
+def apply_merges():
+    """fold each absorbed shot into its kept shot (sb_merges.py); text keeps the times it had"""
+    flat = [s for sc in SCENES for s in sc["shots"]]
+    starts = {s["id"]: at(s["at"]) for s in flat}
+    order = [s["id"] for s in flat]
+    end_of = {sid: (starts[order[k + 1]] if k + 1 < len(order) else None) for k, sid in enumerate(order)}
+    for gone, (keep, (med, what), ov) in MERGES.items():
+        sc = next(sc for sc in SCENES if any(s["id"] == gone for s in sc["shots"]))
+        A = next(s for s in sc["shots"] if s["id"] == keep); B = next(s for s in sc["shots"] if s["id"] == gone)
+        cur = [s["id"] for c in SCENES for s in c["shots"]]
+        assert cur.index(gone) == cur.index(keep) + 1, (keep, gone)      # adjacent once earlier merges are applied
+        ta = _tat(A, starts[keep], starts[gone]); tb = _tat(B, starts[gone], end_of[gone])
+        txt, tat = [], []
+        for x, t in list(zip(A["txt"], ta)) + list(zip(B["txt"], tb)):
+            if x in ov.get("drop", []): continue
+            txt.append(ov.get("join", {}).get(x, x)); tat.append(t)
+        A["txt"], A["tat"] = txt, tat
+        A.pop("tend", None)
+        A["see"] = A["see"] + " Then, without a cut: " + B["see"]
+        A["dev"] = list(A.get("dev", [])) + [(B["at"], med, what)] + list(B.get("dev", []))
+        A["act"] = list(A.get("act", [])) + list(B.get("act", []))
+        A["badge"] = list(dict.fromkeys(A["badge"] + B["badge"])); A["src"] = list(dict.fromkeys(A["src"] + B["src"]))
+        A["und"] = A["und"] + " " + B["und"]; A["cons"] = B["cons"]
+        A["merged"] = gone
+        for k in ("sz", "pace", "cam", "hold"):
+            if k in ov: A[k] = ov[k]
+        A.pop("ins", None) if A.get("sz") != "insert" else None
+        sc["shots"].remove(B)
+
+
+apply_merges()
 shots = []
 for sc in SCENES:
     for i, s in enumerate(sc["shots"]):
@@ -68,18 +110,24 @@ for j, (sc, i, s, t0) in enumerate(shots):
     if data_txt and not set(s["badge"]) & {"M", "MD", "E", "D", "R"}:
         checks["evidence"].append(f"{s['id']}: figures on screen without a data badge: {data_txt}")
     if data_txt and not s["src"]: checks["sources"].append(f"{s['id']}: figures on screen without a source: {data_txt}")
-    for x in s["txt"]:
+    for x in (ln for t in s["txt"] for ln in t.split(" ¶ ")):         # a block (a tag, a card) is one item of short lines
         if words(x) > 7 and not x.startswith("Why Buying") and not x.startswith("Sources:"):
             checks["label_words"].append(f"{s['id']}: '{x}' has {words(x)} words (labels ≤ 7)")
     if len(s["txt"]) > 4: checks["text_lines"].append(f"{s['id']}: {len(s['txt'])} text items (≤ 4 besides captions)")
-    need = sum(0.5 + words(x) / 3 for x in s["txt"]) * 0.8          # staggered reveals overlap: 80 % of the serial sum
+    if s.get("tat"):                                                  # explicit stagger: each line keyed to its own word
+        assert len(s["tat"]) == len(s["txt"]), s["id"]
+        ta = [at(a) if isinstance(a, str) else a for a in s["tat"]]
+        ends = [at(e) if (s.get("tend") and s["tend"][n]) else t1 for n, e in enumerate(s.get("tend") or [None] * len(s["txt"]))]
+        need = max(0.0, max(a - t0 + 0.5 + words(x) / 3 - (e - t1) for a, x, e in zip(ta, s["txt"], ends)))
+    else:
+        need = sum(0.5 + words(x) / 3 for x in s["txt"]) * 0.8      # staggered reveals overlap: 80 % of the serial sum
     if s["txt"] and need > (t1 - t0) + 0.01:
         checks["reading_time"].append(f"{s['id']}: on-screen text needs ≈{need:.1f} s, shot is {t1 - t0:.1f} s")
     if "peeps" in s["tech"] and not s.get("act"): checks["acting"].append(f"{s['id']}: people on screen without acting")
     graphics = []
     for x in s["txt"]:
         kind = "diegetic" if ("diegetic" in s["tech"] or "map" in s["tech"] or "iso" in s["tech"]) else ("standalone" if "standalone-chart" in s["tech"] else "overlay")
-        g = {"kind": kind, "what": x}
+        g = {"kind": kind, "what": x.replace(" ¶ ", " / ")}
         if kind == "overlay": g["why"] = "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
         graphics.append(g)
     for b in s["badge"]:
@@ -92,7 +140,7 @@ for j, (sc, i, s, t0) in enumerate(shots):
         "technique": s["tech"], "components": [COMPONENTS[t] for t in s["tech"] if t in COMPONENTS],
         "graphics": graphics, "rationale": s["why"], "meaning": {"what": s["und"], "why": s["why"], "consequence": s["cons"]},
         "world": f"{sc['world']}: {sc['title']}", "transition_in": {"motive": tr}, "pace": s["pace"],
-        "picture": s["see"], "on_screen_text": s["txt"], "evidence": [BADGES[b][0] for b in s["badge"]], "sources": [SRC[k] for k in s["src"]],
+        "picture": s["see"], "on_screen_text": [x.replace(" ¶ ", " / ") for x in s["txt"]], "evidence": [BADGES[b][0] for b in s["badge"]], "sources": [SRC[k] for k in s["src"]],
     }
     if s.get("act"): shot["acting"] = [dict(zip(("who", "wants", "does", "feels"), a)) for a in s["act"]]
     if s.get("hold"): shot["hold_reason"] = s["hold"]
@@ -107,8 +155,10 @@ for j, (sc, i, s, t0) in enumerate(shots):
         if med == "camera": e["motivated"] = s["cam"]
         events.append(e)
     for n, x in enumerate(s["txt"]):
-        a = t0 + (0.2 if s["pace"] == "transition" and s["cue"] == "(breath)" else min(0.7 + 0.8 * n, max(0.0, (t1 - t0) * 0.6)))  # chapter cards: text is the only element
-        texts.append({"text": x, "t0": round(a, 2), "t1": round(t1, 2), "role": "key" if n == 0 else "support"})
+        if s.get("tat"): a = at(s["tat"][n]) if isinstance(s["tat"][n], str) else s["tat"][n]
+        else: a = t0 + (0.05 if s["pace"] == "transition" and s["cue"] == "(breath)" else min(0.7 + 0.8 * n, max(0.0, (t1 - t0) * 0.6)))  # chapter cards: text is the only element
+        e1 = at(s["tend"][n]) if s.get("tend") and s["tend"][n] else t1      # a label that stays in frame into later shots
+        texts.append({"text": x.replace(" ¶ ", " / "), "t0": round(a, 2), "t1": round(e1, 2), "role": "key" if n == 0 else "support"})
 
 plan = {"episode": "american-housing-affordability", "direction": 2,
         "_note": "Phase 5 plan for approval. Times are estimates from timing.py (125.9 wpm + 0.55 s per sentence + 2.5 s per chapter); every shot is re-keyed to its cue word in words.json after narration is generated.",
@@ -121,7 +171,7 @@ plan = {"episode": "american-housing-affordability", "direction": 2,
 L = ["# Episode 006 storyboard: Why Buying a House in America Got So Hard", "",
      "Phase 5 planning for approval. Nothing here is animated, voiced or rendered.", "",
      f"- Narration: final script, Revision 5 (`../phase4_final/`), {len(SENT)} sentences, estimated {fmt(SENT[-1][4])} plus a {END_SCREEN_S:.0f} s end screen.",
-     f"- {len(SCENES)} scenes, {len(plan_shots)} shots, 16 worlds (all new to the series). Treatment: `../treatment.md`. Production plan, execution plans, transitions, retention and test scenes: `PRODUCTION_PLAN.md`.",
+     f"- {len(SCENES)} scenes, {len(plan_shots)} shots, {len(USED_WORLDS)} worlds (all new to the series). Treatment: `../treatment.md`. Production plan, execution plans, transitions, retention and test scenes: `PRODUCTION_PLAN.md`.",
      "- Times are estimates from the narration calibration. After narration is generated, each shot is re-keyed to its cue word (Whisper word times), so a shot's length can move by a second or two.",
      "", "## Evidence labels used on screen", "", "Every element that carries a number or a claim shows one of these. Its wording on screen is in brackets.", ""]
 L += [f"- **{v[0]}** [{BADGE_TEXT[k]}]: {v[1]}." for k, v in BADGES.items()]

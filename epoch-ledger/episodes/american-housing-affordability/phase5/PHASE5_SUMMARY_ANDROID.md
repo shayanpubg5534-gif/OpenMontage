@@ -73,3 +73,9 @@ No audio, animation or rendering.
 
 1. Approve Phase 5?
 2. Allow justice.gov (or another host) for a dated access line?
+
+## Phase 6A update (2026-12-10)
+
+- Shots: 99 (was 118). 19 cuts now develop inside one composition. See `../phase6a/PACING_REVIEW.md`.
+- Pacing: 0 high, 34 medium (was 58).
+- Test scenes: T1 cold open now runs 0:00 to 0:53. New T7 covers the paycheck sequence, about 3:13 to 3:53.

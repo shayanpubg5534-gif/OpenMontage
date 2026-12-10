@@ -33,8 +33,9 @@ SRC = {
     "PPI": "BLS, Producer Price Index, residential construction inputs (materials)",
     "AHS": "U.S. Census Bureau / HUD, American Housing Survey 2023 (tax and insurance ratios)",
     "FOMC": "Board of Governors of the Federal Reserve System, FOMC meeting transcript, 6 Oct 1979 (public domain)",
-    "GAO24": "GAO-24-106643 (2024)",
-    "GAO26": "GAO-26-108675 (2026)",
+    "GAO24": "U.S. GAO, GAO-24-106643 (May 2024)",
+    "GAO24U": "Urban Institute data, as reported by U.S. GAO, GAO-24-106643 (May 2024)",
+    "GAO26": "U.S. GAO analysis of ICE property records, GAO-26-108675 (Mar 2026)",
     "MODEL": "Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still",
     "PI": "Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate",
 }

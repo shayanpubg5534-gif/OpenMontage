@@ -9,32 +9,41 @@
    "scene": "S01",
    "sequence": "q0",
    "beat": {
-    "t": "0.00-2.93",
-    "narration": "Nine and a half years.",
+    "t": "0.00-9.75",
+    "narration": "Nine and a half years. Not to pay off a house. Just to save the down payment.",
     "cue": "years"
    },
-   "understanding": "The number is 9.5 years and it is about time, not money owed.",
+   "understanding": "The number is 9.5 years, it is about time, and it is a model, not anyone's real savings. The 9.5 years is not a loan term. What is being saved for is the entry money.",
    "shot": "close-up",
-   "focal_point": "A hand turns the hourglass over on 'years'",
-   "camera": "locked close-up, 2% push",
+   "focal_point": "Frame 1: the hourglass on the counter already wears its paper tag, printed in full and readable at phone size: MODEL · not real savings / 10% of median household income a year / toward 20% down · 2025 median new home / no interest · prices and pay held still",
+   "camera": "locked close-up with a 2% push; then a 15% pull back, motivated: reveal the jar",
    "lighting": "Low cool window key from frame left, soft morning haze; a thin warm under-cabinet strip as fill. No vignette.",
    "technique": [
     "peeps",
     "scene3d",
     "lightfx",
-    "kinetic-type"
+    "kinetic-type",
+    "diegetic"
    ],
    "components": [
     "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
     "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
     "kit/lightfx.py (sky, haze, beams, grade)",
-    "kit/motion.py ktext + mReveal/mWordsAt"
+    "kit/motion.py ktext + mReveal/mWordsAt",
+    "kit/diegetic.py objects + finstate.Ledger figures"
    ],
    "graphics": [
     {
-     "kind": "overlay",
-     "what": "9.5 years",
-     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
+     "kind": "diegetic",
+     "what": "9.5 years"
+    },
+    {
+     "kind": "diegetic",
+     "what": "Model · not real savings / 10% of median household income a year / toward 20% down · 2025 median new home / no interest · prices and pay held still"
+    },
+    {
+     "kind": "diegetic",
+     "what": "the down payment"
     },
     {
      "kind": "overlay",
@@ -45,29 +54,39 @@
      "kind": "overlay",
      "what": "evidence badge: Concept · not to scale",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
+    },
+    {
+     "kind": "overlay",
+     "what": "evidence badge: Illustration",
+     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "An object that measures time is the fastest honest picture of 'years'.",
+   "rationale": "An object that measures time is the fastest honest picture of 'years'; the tag tied to it means the disclosure is on screen before the number, from the first frame.",
    "meaning": {
-    "what": "The number is 9.5 years and it is about time, not money owed.",
-    "why": "An object that measures time is the fastest honest picture of 'years'.",
-    "consequence": "Sets the stakes before any explanation."
+    "what": "The number is 9.5 years, it is about time, and it is a model, not anyone's real savings. The 9.5 years is not a loan term. What is being saved for is the entry money.",
+    "why": "An object that measures time is the fastest honest picture of 'years'; the tag tied to it means the disclosure is on screen before the number, from the first frame.",
+    "consequence": "Introduces the jar that the model fills."
    },
    "world": "w1: The hourglass on the counter",
    "transition_in": {
     "motive": "Hand flips the hourglass on the word 'years'; sand is a deterministic particle stream; slow 3% push over the scene"
    },
    "pace": "hook",
-   "picture": "A hand turns the hourglass over on 'years'. Sand starts to fall. The figure lands on the counter edge in Fraunces, gold.",
+   "picture": "Frame 1: the hourglass on the counter already wears its paper tag, printed in full and readable at phone size: MODEL · not real savings / 10% of median household income a year / toward 20% down · 2025 median new home / no interest · prices and pay held still. A hand turns the glass over on 'years'; sand starts to fall; '9.5 years' lands on the counter edge in Fraunces, deep amber. Then, without a cut: The hand slides a folded mortgage statement off the counter edge, out of frame: not that. Then, without a cut: Pull back: a glass jar beside the hourglass, a few bills inside, a paper band reading DOWN PAYMENT.",
    "on_screen_text": [
-    "9.5 years"
+    "9.5 years",
+    "Model · not real savings / 10% of median household income a year / toward 20% down · 2025 median new home / no interest · prices and pay held still",
+    "the down payment"
    ],
    "evidence": [
     "Modeled calculation",
-    "Conceptual metaphor"
+    "Conceptual metaphor",
+    "Historical illustration"
    ],
    "sources": [
-    "Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still"
+    "Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still",
+    "U.S. Census Bureau, CPS ASEC Table H-5 (median household income)",
+    "U.S. Census Bureau, New Residential Sales (median new home sold)"
    ],
    "acting": [
     {
@@ -75,56 +94,7 @@
      "wants": "to start the count",
      "does": "grips the hourglass and turns it over in one motion",
      "feels": "resolve"
-    }
-   ]
-  },
-  {
-   "id": "s01b",
-   "scene": "S01",
-   "sequence": "q0",
-   "beat": {
-    "t": "2.93-6.34",
-    "narration": "Not to pay off a house.",
-    "cue": "pay"
-   },
-   "understanding": "The 9.5 years is not a loan term.",
-   "shot": "insert",
-   "focal_point": "The hand slides a folded mortgage statement off the counter edge, out of frame: not that",
-   "camera": "locked insert",
-   "lighting": "Low cool window key from frame left, soft morning haze; a thin warm under-cabinet strip as fill. No vignette.",
-   "technique": [
-    "peeps",
-    "2.5d"
-   ],
-   "components": [
-    "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
-    "kit/depth.py layered plates"
-   ],
-   "graphics": [
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Illustration",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "A gesture of rejection reads faster than a crossed-out word.",
-   "meaning": {
-    "what": "The 9.5 years is not a loan term.",
-    "why": "A gesture of rejection reads faster than a crossed-out word.",
-    "consequence": "Narrows the meaning to saving."
-   },
-   "world": "w1: The hourglass on the counter",
-   "transition_in": {
-    "motive": "cut on the cue word 'pay' inside The hourglass on the counter (same world, next development)"
-   },
-   "pace": "hook",
-   "picture": "The hand slides a folded mortgage statement off the counter edge, out of frame: not that.",
-   "on_screen_text": [],
-   "evidence": [
-    "Historical illustration"
-   ],
-   "sources": [],
-   "acting": [
+    },
     {
      "who": "2025 renter (hand only)",
      "wants": "to set the mortgage question aside",
@@ -132,62 +102,7 @@
      "feels": "dismissive"
     }
    ],
-   "insert_reason": "the push-away gesture makes 'not to pay off a house' legible without text"
-  },
-  {
-   "id": "s01c",
-   "scene": "S01",
-   "sequence": "q0",
-   "beat": {
-    "t": "6.34-9.75",
-    "narration": "Just to save the down payment.",
-    "cue": "down"
-   },
-   "understanding": "What is being saved for is the entry money.",
-   "shot": "medium",
-   "focal_point": "Pull back: a glass jar beside the hourglass, a few bills inside, a paper band reading DOWN PAYMENT",
-   "camera": "pull back 15%, motivated: reveal the jar",
-   "lighting": "Low cool window key from frame left, soft morning haze; a thin warm under-cabinet strip as fill. No vignette.",
-   "technique": [
-    "scene3d",
-    "diegetic",
-    "lightfx"
-   ],
-   "components": [
-    "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/lightfx.py (sky, haze, beams, grade)"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "the down payment"
-    },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Concept · not to scale",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "The jar names the goal in the world, not in a caption.",
-   "meaning": {
-    "what": "What is being saved for is the entry money.",
-    "why": "The jar names the goal in the world, not in a caption.",
-    "consequence": "Introduces the jar that the model fills."
-   },
-   "world": "w1: The hourglass on the counter",
-   "transition_in": {
-    "motive": "cut on the cue word 'down' inside The hourglass on the counter (same world, next development)"
-   },
-   "pace": "hook",
-   "picture": "Pull back: a glass jar beside the hourglass, a few bills inside, a paper band reading DOWN PAYMENT.",
-   "on_screen_text": [
-    "the down payment"
-   ],
-   "evidence": [
-    "Conceptual metaphor"
-   ],
-   "sources": []
+   "hold_reason": "the hook is one take: flip, figure, the statement pushed away, then the pull back to the jar; the tag is in frame throughout"
   },
   {
    "id": "s01d",
@@ -200,38 +115,28 @@
    },
    "understanding": "This is a calculation, not observed behaviour.",
    "shot": "close-up",
-   "focal_point": "Macro on the hourglass's paper tag",
+   "focal_point": "Macro on the hourglass's paper tag (already complete since frame 1)",
    "camera": "macro, locked",
    "lighting": "Low cool window key from frame left, soft morning haze; a thin warm under-cabinet strip as fill. No vignette.",
    "technique": [
     "diegetic",
-    "kinetic-type",
     "motion.js"
    ],
    "components": [
     "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/motion.py ktext + mReveal/mWordsAt",
     "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
    ],
    "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "Model · not real savings"
-    },
-    {
-     "kind": "diegetic",
-     "what": "10% of household income a year"
-    },
     {
      "kind": "overlay",
      "what": "evidence badge: Model",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "The disclosure lives on the object, so the film never stops for a caveat card.",
+   "rationale": "The disclosure lives on the object, so the film never stops for a caveat card; the spoken line and the printed line meet.",
    "meaning": {
     "what": "This is a calculation, not observed behaviour.",
-    "why": "The disclosure lives on the object, so the film never stops for a caveat card.",
+    "why": "The disclosure lives on the object, so the film never stops for a caveat card; the spoken line and the printed line meet.",
     "consequence": "Every later clock inherits this tag."
    },
    "world": "w1: The hourglass on the counter",
@@ -239,11 +144,8 @@
     "motive": "cut on the cue word 'model' inside The hourglass on the counter (same world, next development)"
    },
    "pace": "hook",
-   "picture": "Macro on the hourglass's paper tag. Lines print on their words: MODEL, not real savings / saves 10% of household income a year.",
-   "on_screen_text": [
-    "Model · not real savings",
-    "10% of household income a year"
-   ],
+   "picture": "Macro on the hourglass's paper tag (already complete since frame 1). As each assumption is spoken its line is underlined in pencil: 'Model · not real savings', then '10% of median household income a year'.",
+   "on_screen_text": [],
    "evidence": [
     "Modeled calculation"
    ],
@@ -251,7 +153,7 @@
     "Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still",
     "U.S. Census Bureau, CPS ASEC Table H-5 (median household income)"
    ],
-   "hold_reason": "the tag prints its lines one by one on their words"
+   "hold_reason": "the tag's lines are underlined one by one on their words"
   },
   {
    "id": "s01e",
@@ -262,7 +164,7 @@
     "narration": "That's a model, not real savings: a tenth of median household income a year, put toward twenty percent down on the median new home, in 2025.",
     "cue": "twenty"
    },
-   "understanding": "The three assumptions: a tenth of income, 20% down, the median new home in 2025.",
+   "understanding": "The assumptions: a tenth of income, 20% down, the median new home in 2025.",
    "shot": "medium-close",
    "focal_point": "A pay slip on the counter is scored into ten strips; one strip folds into the jar",
    "camera": "slight tilt down to the slip",
@@ -279,14 +181,6 @@
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "20% down · median new home"
-    },
-    {
-     "kind": "diegetic",
-     "what": "2025"
-    },
-    {
      "kind": "overlay",
      "what": "evidence badge: Model",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
@@ -294,7 +188,7 @@
    ],
    "rationale": "Shows the arithmetic as an action.",
    "meaning": {
-    "what": "The three assumptions: a tenth of income, 20% down, the median new home in 2025.",
+    "what": "The assumptions: a tenth of income, 20% down, the median new home in 2025.",
     "why": "Shows the arithmetic as an action.",
     "consequence": "The viewer can now read every later clock."
    },
@@ -303,11 +197,8 @@
     "motive": "cut on the cue word 'twenty' inside The hourglass on the counter (same world, next development)"
    },
    "pace": "hook",
-   "picture": "A pay slip on the counter is scored into ten strips; one strip folds into the jar. The tag completes: 20% down · median new home · 2025.",
-   "on_screen_text": [
-    "20% down · median new home",
-    "2025"
-   ],
+   "picture": "A pay slip on the counter is scored into ten strips; one strip folds into the jar. On the tag, 'toward 20% down · 2025 median new home' and 'no interest · prices and pay held still' are underlined on their words.",
+   "on_screen_text": [],
    "evidence": [
     "Modeled calculation"
    ],
@@ -323,7 +214,7 @@
      "feels": "practical"
     }
    ],
-   "hold_reason": "tear, drop, then two tag lines: four developments in one composition"
+   "hold_reason": "tear, drop, then two tag lines underlined: four developments in one composition"
   },
   {
    "id": "s02a",
@@ -999,14 +890,14 @@
    "scene": "S05",
    "sequence": "q1",
    "beat": {
-    "t": "87.81-92.65",
-    "narration": "Household income here means everyone in the household combined.",
+    "t": "87.81-99.87",
+    "narration": "Household income here means everyone in the household combined. The savings earn no interest, and prices and pay hold still while you save.",
     "cue": "household"
    },
-   "understanding": "Household income combines everyone in the household.",
+   "understanding": "Household income combines everyone in the household. The model's simplifications.",
    "shot": "medium-close",
    "focal_point": "A rule card pins in: three generic pay slips of different sizes slide together into one bar labelled 'household income = all earners combined'",
-   "camera": "push to the card",
+   "camera": "push to the first card, then a lateral slide along the board to the next two",
    "lighting": "Each half keeps its era's light (warm right-raking sun; cool left window). The split line is a thin vertical seam of shadow, not a graphic divider.",
    "technique": [
     "diegetic",
@@ -1026,58 +917,6 @@
      "what": "everyone in the household combined"
     },
     {
-     "kind": "overlay",
-     "what": "evidence badge: Data",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "Shows 'combined' as slips merging, with no count of earners (the two-earner reveal waits).",
-   "meaning": {
-    "what": "Household income combines everyone in the household.",
-    "why": "Shows 'combined' as slips merging, with no count of earners (the two-earner reveal waits).",
-    "consequence": "Separates household income from one paycheck for chapter 1's second half."
-   },
-   "world": "w1+w2: The calendar of years",
-   "transition_in": {
-    "motive": "cut on the cue word 'household' inside The calendar of years (same world, next development)"
-   },
-   "pace": "illustration",
-   "picture": "A rule card pins in: three generic pay slips of different sizes slide together into one bar labelled 'household income = all earners combined'.",
-   "on_screen_text": [
-    "household income",
-    "everyone in the household combined"
-   ],
-   "evidence": [
-    "Measured data"
-   ],
-   "sources": [
-    "U.S. Census Bureau, CPS ASEC Table H-5 (median household income)"
-   ]
-  },
-  {
-   "id": "s05d",
-   "scene": "S05",
-   "sequence": "q1",
-   "beat": {
-    "t": "92.65-99.87",
-    "narration": "The savings earn no interest, and prices and pay hold still while you save.",
-    "cue": "interest"
-   },
-   "understanding": "The model's simplifications.",
-   "shot": "medium-close",
-   "focal_point": "Two more rule cards pin in: a coin with a slash ('no interest') and a price tag and pay slip held by one pushpin ('prices and pay held still')",
-   "camera": "lateral slide card to card",
-   "lighting": "Each half keeps its era's light (warm right-raking sun; cool left window). The split line is a thin vertical seam of shadow, not a graphic divider.",
-   "technique": [
-    "diegetic",
-    "motion.js"
-   ],
-   "components": [
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
      "kind": "diegetic",
      "what": "no interest"
     },
@@ -1087,33 +926,42 @@
     },
     {
      "kind": "overlay",
+     "what": "evidence badge: Data",
+     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
+    },
+    {
+     "kind": "overlay",
      "what": "evidence badge: Model",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "Pins are a literal 'held still'.",
+   "rationale": "Shows 'combined' as slips merging, with no count of earners (the two-earner reveal waits).",
    "meaning": {
-    "what": "The model's simplifications.",
-    "why": "Pins are a literal 'held still'.",
+    "what": "Household income combines everyone in the household. The model's simplifications.",
+    "why": "Shows 'combined' as slips merging, with no count of earners (the two-earner reveal waits).",
     "consequence": "The viewer now has all the assumptions."
    },
    "world": "w1+w2: The calendar of years",
    "transition_in": {
-    "motive": "cut on the cue word 'interest' inside The calendar of years (same world, next development)"
+    "motive": "cut on the cue word 'household' inside The calendar of years (same world, next development)"
    },
    "pace": "illustration",
-   "picture": "Two more rule cards pin in: a coin with a slash ('no interest') and a price tag and pay slip held by one pushpin ('prices and pay held still').",
+   "picture": "A rule card pins in: three generic pay slips of different sizes slide together into one bar labelled 'household income = all earners combined'. Then, without a cut: Two more rule cards pin in: a coin with a slash ('no interest') and a price tag and pay slip held by one pushpin ('prices and pay held still').",
    "on_screen_text": [
+    "household income",
+    "everyone in the household combined",
     "no interest",
     "prices and pay held still"
    ],
    "evidence": [
+    "Measured data",
     "Modeled calculation"
    ],
    "sources": [
+    "U.S. Census Bureau, CPS ASEC Table H-5 (median household income)",
     "Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still"
    ],
-   "hold_reason": "two cards arrive on their own words"
+   "hold_reason": "three rule cards pin in on their words along one board: one camera path, no cut"
   },
   {
    "id": "s05e",
@@ -1561,11 +1409,11 @@
    "scene": "S06",
    "sequence": "q1b",
    "beat": {
-    "t": "159.48-173.37",
-    "narration": "Beyond size, a new home's price reflects what it costs to build, what the land under it costs, and how many buyers are competing for the homes available.",
+    "t": "159.48-181.07",
+    "narration": "Beyond size, a new home's price reflects what it costs to build, what the land under it costs, and how many buyers are competing for the homes available. Any of those can push the price up, and the film comes back to each.",
     "cue": "build"
    },
-   "understanding": "A new home's price reflects build cost, land and competition.",
+   "understanding": "A new home's price reflects build cost, land and competition. Any of them can raise prices; the film will return to each.",
    "shot": "medium-close",
    "focal_point": "Three acetate overlays slide over the plan, each glowing on the light table: 'cost to build', 'land under it', 'buyers per home'",
    "camera": "overhead to 30° tilt, motivated: show the stack's depth",
@@ -1598,26 +1446,32 @@
     },
     {
      "kind": "overlay",
+     "what": "can push the price up / more in chapters 3 and 5",
+     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
+    },
+    {
+     "kind": "overlay",
      "what": "evidence badge: Concept · not to scale",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
    "rationale": "Overlays are equal-sized and carry no numbers, so nothing is ranked or sized.",
    "meaning": {
-    "what": "A new home's price reflects build cost, land and competition.",
+    "what": "A new home's price reflects build cost, land and competition. Any of them can raise prices; the film will return to each.",
     "why": "Overlays are equal-sized and carry no numbers, so nothing is ranked or sized.",
-    "consequence": "Plants the mechanisms paid off in chapters 3 and 5."
+    "consequence": "Retention: an open loop."
    },
    "world": "w4: The drafting room",
    "transition_in": {
     "motive": "cut on the cue word 'build' inside The drafting room (same world, next development)"
    },
    "pace": "diagram",
-   "picture": "Three acetate overlays slide over the plan, each glowing on the light table: 'cost to build', 'land under it', 'buyers per home'. Tag: 'a way to read a price · not measured shares'.",
+   "picture": "Three acetate overlays slide over the plan, each glowing on the light table: 'cost to build', 'land under it', 'buyers per home'. Tag: 'a way to read a price · not measured shares'. Then, without a cut: Each overlay gets a small tab: 'chapter 3' (buyers: lock-in), 'chapter 5' (cost; land; building pace).",
    "on_screen_text": [
     "cost to build",
     "land under it",
-    "buyers competing for homes"
+    "buyers competing for homes",
+    "can push the price up / more in chapters 3 and 5"
    ],
    "evidence": [
     "Conceptual metaphor"
@@ -1631,68 +1485,7 @@
      "feels": "neutral"
     }
    ],
-   "hold_reason": "three overlays arrive on their own phrases"
-  },
-  {
-   "id": "s06e",
-   "scene": "S06",
-   "sequence": "q1b",
-   "beat": {
-    "t": "173.37-181.07",
-    "narration": "Any of those can push the price up, and the film comes back to each.",
-    "cue": "push"
-   },
-   "understanding": "Any of them can raise prices; the film will return to each.",
-   "shot": "medium",
-   "focal_point": "Each overlay gets a small tab: 'chapter 3' (buyers: lock-in), 'chapter 5' (cost; land; building pace)",
-   "camera": "locked",
-   "lighting": "Soft north daylight from above; the light table underlights the vellum so overlays glow when laid down.",
-   "technique": [
-    "kinetic-type",
-    "diagram"
-   ],
-   "components": [
-    "kit/motion.py ktext + mReveal/mWordsAt",
-    "kit/motion.py diagram_node/edge + mDiagram"
-   ],
-   "graphics": [
-    {
-     "kind": "overlay",
-     "what": "can push the price up",
-     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
-    },
-    {
-     "kind": "overlay",
-     "what": "returns in chapters 3 and 5",
-     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
-    },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Concept · not to scale",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "Tabs promise payoffs and keep the viewer.",
-   "meaning": {
-    "what": "Any of them can raise prices; the film will return to each.",
-    "why": "Tabs promise payoffs and keep the viewer.",
-    "consequence": "Retention: an open loop."
-   },
-   "world": "w4: The drafting room",
-   "transition_in": {
-    "motive": "cut on the cue word 'push' inside The drafting room (same world, next development)"
-   },
-   "pace": "diagram",
-   "picture": "Each overlay gets a small tab: 'chapter 3' (buyers: lock-in), 'chapter 5' (cost; land; building pace).",
-   "on_screen_text": [
-    "can push the price up",
-    "returns in chapters 3 and 5"
-   ],
-   "evidence": [
-    "Conceptual metaphor"
-   ],
-   "sources": [],
-   "hold_reason": "tabs attach to each overlay in turn"
+   "hold_reason": "three overlays stack, then their chapter tabs: one light table, one tilt"
   },
   {
    "id": "s07a",
@@ -1763,14 +1556,14 @@
    "scene": "S07",
    "sequence": "q1c",
    "beat": {
-    "t": "193.53-197.90",
-    "narration": "On a single paycheck, the clock looks harsher.",
+    "t": "193.53-208.93",
+    "narration": "On a single paycheck, the clock looks harsher. For a man earning the median full-time pay, it more than doubled, from five point two years to eleven and a half.",
     "cue": "single"
    },
-   "understanding": "Now one person's pay, not a household's.",
+   "understanding": "Now one person's pay, not a household's. On a man's median full-time pay, the clock more than doubled.",
    "shot": "medium",
    "focal_point": "The clerk slides a single envelope under the grille",
-   "camera": "through the grille",
+   "camera": "through the grille, then a push in on the envelope and its glass",
    "lighting": "Warm practical lamp inside the window, cool daylight on the employee side: the grille splits the two.",
    "technique": [
     "peeps",
@@ -1783,75 +1576,18 @@
    "graphics": [
     {
      "kind": "overlay",
-     "what": "one paycheck",
+     "what": "men · median full-time, year-round pay",
+     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
+    },
+    {
+     "kind": "overlay",
+     "what": "5.2 → 11.5 years",
      "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
     },
     {
      "kind": "overlay",
      "what": "evidence badge: Illustration",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "One envelope is one income.",
-   "meaning": {
-    "what": "Now one person's pay, not a household's.",
-    "why": "One envelope is one income.",
-    "consequence": "Sets up the harsher clocks."
-   },
-   "world": "w5: The payroll window",
-   "transition_in": {
-    "motive": "cut on the cue word 'single' inside The payroll window (same world, next development)"
-   },
-   "pace": "character",
-   "picture": "The clerk slides a single envelope under the grille.",
-   "on_screen_text": [
-    "one paycheck"
-   ],
-   "evidence": [
-    "Historical illustration"
-   ],
-   "sources": [],
-   "acting": [
-    {
-     "who": "payroll clerk",
-     "wants": "to hand out pay",
-     "does": "slides one envelope under the grille with two fingers",
-     "feels": "routine"
-    }
-   ]
-  },
-  {
-   "id": "s07c",
-   "scene": "S07",
-   "sequence": "q1c",
-   "beat": {
-    "t": "197.90-208.93",
-    "narration": "For a man earning the median full-time pay, it more than doubled, from five point two years to eleven and a half.",
-    "cue": "man"
-   },
-   "understanding": "On a man's median full-time pay, the clock more than doubled.",
-   "shot": "medium-close",
-   "focal_point": "A man's envelope; beside it an hourglass fills from 5",
-   "camera": "push in",
-   "lighting": "Warm practical lamp inside the window, cool daylight on the employee side: the grille splits the two.",
-   "technique": [
-    "peeps",
-    "diegetic",
-    "motion.js"
-   ],
-   "components": [
-    "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "one man's full-time pay"
-    },
-    {
-     "kind": "diegetic",
-     "what": "5.2 → 11.5 years"
     },
     {
      "kind": "overlay",
@@ -1859,23 +1595,24 @@
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "Each definition gets its own glass, never a shared axis.",
+   "rationale": "One envelope is one income.",
    "meaning": {
-    "what": "On a man's median full-time pay, the clock more than doubled.",
-    "why": "Each definition gets its own glass, never a shared axis.",
+    "what": "Now one person's pay, not a household's. On a man's median full-time pay, the clock more than doubled.",
+    "why": "One envelope is one income.",
     "consequence": "Individual earnings kept apart from household income."
    },
    "world": "w5: The payroll window",
    "transition_in": {
-    "motive": "cut on the cue word 'man' inside The payroll window (same world, next development)"
+    "motive": "cut on the cue word 'single' inside The payroll window (same world, next development)"
    },
    "pace": "illustration",
-   "picture": "A man's envelope; beside it an hourglass fills from 5.2 (1970) to 11.5 (2025).",
+   "picture": "The clerk slides a single envelope under the grille. Then, without a cut: A man's envelope; beside it an hourglass fills from 5.2 (1970) to 11.5 (2025).",
    "on_screen_text": [
-    "one man's full-time pay",
+    "men · median full-time, year-round pay",
     "5.2 → 11.5 years"
    ],
    "evidence": [
+    "Historical illustration",
     "Modeled calculation"
    ],
    "sources": [
@@ -1884,13 +1621,19 @@
    ],
    "acting": [
     {
+     "who": "payroll clerk",
+     "wants": "to hand out pay",
+     "does": "slides one envelope under the grille with two fingers",
+     "feels": "routine"
+    },
+    {
      "who": "worker (man)",
      "wants": "to see what his pay buys",
      "does": "turns the envelope over and reads the stub",
      "feels": "sobered"
     }
    ],
-   "hold_reason": "the hourglass fills continuously from 5.2 to 11.5 while the worker reads the stub"
+   "hold_reason": "one continuous take: envelope slides, the worker takes it, reads the stub, the glass fills 5.2 → 11.5"
   },
   {
    "id": "s07d",
@@ -1919,7 +1662,7 @@
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "one woman's full-time pay"
+     "what": "women · median full-time, year-round pay"
     },
     {
      "kind": "diegetic",
@@ -1944,7 +1687,7 @@
    "pace": "illustration",
    "picture": "A woman's envelope at the next window; her own hourglass: 8.8 (1970) to 13.7 (2025).",
    "on_screen_text": [
-    "one woman's full-time pay",
+    "women · median full-time, year-round pay",
     "8.8 → 13.7 years"
    ],
    "evidence": [
@@ -2683,12 +2426,12 @@
    "graphics": [
     {
      "kind": "overlay",
-     "what": "1981 payment took more of income",
-     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
+     "what": "evidence badge: Model",
+     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     },
     {
      "kind": "overlay",
-     "what": "evidence badge: Model",
+     "what": "evidence badge: Illustration",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
@@ -2704,11 +2447,10 @@
    },
    "pace": "character",
    "picture": "The adult child holds the 1981 book up to the skylight; the two bars stay on the boards below.",
-   "on_screen_text": [
-    "1981 payment took more of income"
-   ],
+   "on_screen_text": [],
    "evidence": [
-    "Modeled calculation"
+    "Modeled calculation",
+    "Historical illustration"
    ],
    "sources": [
     "Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate"
@@ -3161,11 +2903,11 @@
    "scene": "S10",
    "sequence": "q2c",
    "beat": {
-    "t": "401.29-413.28",
-    "narration": "One caution: rates before and after 2019 come from two federal series, and the newer one runs a few tenths of a point higher.",
+    "t": "401.29-417.14",
+    "narration": "One caution: rates before and after 2019 come from two federal series, and the newer one runs a few tenths of a point higher. Next to fourteen percent against six, that's small.",
     "cue": "caution"
    },
-   "understanding": "Rates before and after 2019 come from two series; the newer one runs a few tenths higher.",
+   "understanding": "Rates before and after 2019 come from two series; the newer one runs a few tenths higher. The break is small next to the change it sits in.",
    "shot": "chart",
    "focal_point": "A clean standalone chart (mobile layout): mortgage rate 1979–2025, one line; a dotted seam at 2019 marked 'source changes: MIRS → NMDB'",
    "camera": "locked",
@@ -3188,60 +2930,6 @@
      "what": "2019: source changes"
     },
     {
-     "kind": "overlay",
-     "what": "evidence badge: Data",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "A visible seam is the honest way to show a series break.",
-   "meaning": {
-    "what": "Rates before and after 2019 come from two series; the newer one runs a few tenths higher.",
-    "why": "A visible seam is the honest way to show a series break.",
-    "consequence": "Keeps trust before the window chapter."
-   },
-   "world": "w8: The two walls",
-   "transition_in": {
-    "motive": "cut on the cue word 'caution' inside The two walls (same world, next development)"
-   },
-   "pace": "diagram",
-   "picture": "A clean standalone chart (mobile layout): mortgage rate 1979–2025, one line; a dotted seam at 2019 marked 'source changes: MIRS → NMDB'.",
-   "on_screen_text": [
-    "mortgage rates, 1979–2025",
-    "2019: source changes"
-   ],
-   "evidence": [
-    "Measured data"
-   ],
-   "sources": [
-    "FHFA, Monthly Interest Rate Survey, Table 10 (to 2018)",
-    "FHFA, National Mortgage Database (2019 on; outstanding loans)"
-   ],
-   "hold_reason": "the line draws, then the seam appears on 'two federal series'"
-  },
-  {
-   "id": "s10e",
-   "scene": "S10",
-   "sequence": "q2c",
-   "beat": {
-    "t": "413.28-417.14",
-    "narration": "Next to fourteen percent against six, that's small.",
-    "cue": "small"
-   },
-   "understanding": "The break is small next to the change it sits in.",
-   "shot": "chart",
-   "focal_point": "A small bracket compares the seam (a few tenths) with the 14 → 6 drop on the same axis",
-   "camera": "locked",
-   "lighting": "Bright overcast top light, soft and shadowless: a 'diagram light' for a conceptual set.",
-   "technique": [
-    "standalone-chart",
-    "motion.js"
-   ],
-   "components": [
-    "kit/explain.py-style chart from the Ledger, mobile layout",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
      "kind": "standalone",
      "what": "a few tenths vs 14% → 6%"
     },
@@ -3251,19 +2939,21 @@
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "Same axis makes 'small' visible.",
+   "rationale": "A visible seam is the honest way to show a series break.",
    "meaning": {
-    "what": "The break is small next to the change it sits in.",
-    "why": "Same axis makes 'small' visible.",
+    "what": "Rates before and after 2019 come from two series; the newer one runs a few tenths higher. The break is small next to the change it sits in.",
+    "why": "A visible seam is the honest way to show a series break.",
     "consequence": "Closes chapter 2."
    },
    "world": "w8: The two walls",
    "transition_in": {
-    "motive": "cut on the cue word 'small' inside The two walls (same world, next development)"
+    "motive": "cut on the cue word 'caution' inside The two walls (same world, next development)"
    },
-   "pace": "illustration",
-   "picture": "A small bracket compares the seam (a few tenths) with the 14 → 6 drop on the same axis.",
+   "pace": "diagram",
+   "picture": "A clean standalone chart (mobile layout): mortgage rate 1979–2025, one line; a dotted seam at 2019 marked 'source changes: MIRS → NMDB'. Then, without a cut: A small bracket compares the seam (a few tenths) with the 14 → 6 drop on the same axis.",
    "on_screen_text": [
+    "mortgage rates, 1979–2025",
+    "2019: source changes",
     "a few tenths vs 14% → 6%"
    ],
    "evidence": [
@@ -3272,7 +2962,8 @@
    "sources": [
     "FHFA, Monthly Interest Rate Survey, Table 10 (to 2018)",
     "FHFA, National Mortgage Database (2019 on; outstanding loans)"
-   ]
+   ],
+   "hold_reason": "the line draws, the 2019 seam marks, then the bracket: one chart developing"
   },
   {
    "id": "s10f",
@@ -3711,14 +3402,14 @@
    "scene": "S11",
    "sequence": "q3",
    "beat": {
-    "t": "470.69-475.06",
-    "narration": "And rates doubled, to six point three percent.",
+    "t": "470.69-490.38",
+    "narration": "And rates doubled, to six point three percent. On the same loan at 2025 prices, going from the 2020 average of three point three percent to six point three raises the monthly principal and interest by about forty-one percent.",
     "cue": "doubled"
    },
-   "understanding": "Rates doubled to 6.3%.",
-   "shot": "medium-close",
+   "understanding": "Rates doubled to 6.3%. The rate rise alone raises the monthly payment on the same loan by about 41%.",
+   "shot": "medium",
    "focal_point": "The same table in 2023's flat light: the rate sheet now reads 6",
-   "camera": "locked (matches s11c)",
+   "camera": "locked on the rate sheet, then a tilt down onto the calculator tape",
    "lighting": "High-key morning sun through tall windows, crisp shadows (2021); flat overcast through the same windows (2023).",
    "technique": [
     "scene3d",
@@ -3736,59 +3427,6 @@
      "what": "2025: 6.3%"
     },
     {
-     "kind": "overlay",
-     "what": "evidence badge: Data",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "Same room, colder light: the window has closed.",
-   "meaning": {
-    "what": "Rates doubled to 6.3%.",
-    "why": "Same room, colder light: the window has closed.",
-    "consequence": "Sets up the payment jump."
-   },
-   "world": "w9+w8: The window: 2020–2025",
-   "transition_in": {
-    "motive": "light change on the same frame: spring sun drains to flat overcast"
-   },
-   "pace": "illustration",
-   "picture": "The same table in 2023's flat light: the rate sheet now reads 6.3%.",
-   "on_screen_text": [
-    "2025: 6.3%"
-   ],
-   "evidence": [
-    "Measured data"
-   ],
-   "sources": [
-    "FHFA, National Mortgage Database (2019 on; outstanding loans)"
-   ]
-  },
-  {
-   "id": "s11h",
-   "scene": "S11",
-   "sequence": "q3",
-   "beat": {
-    "t": "475.06-490.38",
-    "narration": "On the same loan at 2025 prices, going from the 2020 average of three point three percent to six point three raises the monthly principal and interest by about forty-one percent.",
-    "cue": "forty-one"
-   },
-   "understanding": "The rate rise alone raises the monthly payment on the same loan by about 41%.",
-   "shot": "medium",
-   "focal_point": "A desk calculator prints a tape: same loan at 2025 prices, 3",
-   "camera": "high angle onto the tape",
-   "lighting": "High-key morning sun through tall windows, crisp shadows (2021); flat overcast through the same windows (2023).",
-   "technique": [
-    "diegetic",
-    "motion.js",
-    "peeps"
-   ],
-   "components": [
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)",
-    "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)"
-   ],
-   "graphics": [
-    {
      "kind": "diegetic",
      "what": "same loan, 2025 price"
     },
@@ -3802,33 +3440,40 @@
     },
     {
      "kind": "overlay",
+     "what": "evidence badge: Data",
+     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
+    },
+    {
+     "kind": "overlay",
      "what": "evidence badge: Model",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "A printed tape is arithmetic, plainly.",
+   "rationale": "Same room, colder light: the window has closed.",
    "meaning": {
-    "what": "The rate rise alone raises the monthly payment on the same loan by about 41%.",
-    "why": "A printed tape is arithmetic, plainly.",
+    "what": "Rates doubled to 6.3%. The rate rise alone raises the monthly payment on the same loan by about 41%.",
+    "why": "Same room, colder light: the window has closed.",
     "consequence": "Quantifies the returning wall."
    },
    "world": "w9+w8: The window: 2020–2025",
    "transition_in": {
-    "motive": "cut on the cue word 'forty-one' inside The window: 2020–2025 (same world, next development)"
+    "motive": "light change on the same frame: spring sun drains to flat overcast"
    },
    "pace": "mechanism",
-   "picture": "A desk calculator prints a tape: same loan at 2025 prices, 3.3% → 6.3%: principal and interest +41%. Two bars on the tape.",
+   "picture": "The same table in 2023's flat light: the rate sheet now reads 6.3%. Then, without a cut: A desk calculator prints a tape: same loan at 2025 prices, 3.3% → 6.3%: principal and interest +41%. Two bars on the tape.",
    "on_screen_text": [
+    "2025: 6.3%",
     "same loan, 2025 price",
     "3.3% → 6.3%",
     "monthly P&I +41%"
    ],
    "evidence": [
+    "Measured data",
     "Modeled calculation"
    ],
    "sources": [
-    "Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate",
-    "FHFA, National Mortgage Database (2019 on; outstanding loans)"
+    "FHFA, National Mortgage Database (2019 on; outstanding loans)",
+    "Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate"
    ],
    "acting": [
     {
@@ -3838,7 +3483,7 @@
      "feels": "deflation"
     }
    ],
-   "hold_reason": "tape prints line by line"
+   "hold_reason": "the rate sheet reads 6.3%, then the tape prints the same-loan comparison: one closing table"
   },
   {
    "id": "s11i",
@@ -3969,11 +3614,11 @@
    "scene": "S12",
    "sequence": "q3b",
    "beat": {
-    "t": "510.62-518.79",
-    "narration": "At the end of 2021, almost two-thirds of outstanding mortgages carried a rate under four percent.",
+    "t": "510.62-528.87",
+    "narration": "At the end of 2021, almost two-thirds of outstanding mortgages carried a rate under four percent. By mid-2026, about half still did, while new purchase loans at the end of 2025 averaged about six point one.",
     "cue": "two-thirds"
    },
-   "understanding": "At the end of 2021, almost two-thirds of outstanding mortgages were under 4%.",
+   "understanding": "At the end of 2021, almost two-thirds of outstanding mortgages were under 4%. By mid-2026 about half still were, while new loans averaged 6.1%.",
    "shot": "map",
    "focal_point": "Crane up to iso: 30 houses; 19 teal flags",
    "camera": "crane up to isometric, motivated: count the street",
@@ -3998,6 +3643,14 @@
      "what": "each house ≈ 1/30 of mortgages"
     },
     {
+     "kind": "diegetic",
+     "what": "mid-2026: about half under 4%"
+    },
+    {
+     "kind": "diegetic",
+     "what": "new purchase loans: 6.1% (Q4 2025) / average outstanding: 4.4% (mid-2026)"
+    },
+    {
      "kind": "overlay",
      "what": "evidence badge: Data",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
@@ -4005,87 +3658,21 @@
    ],
    "rationale": "A street is an icon array the viewer can count.",
    "meaning": {
-    "what": "At the end of 2021, almost two-thirds of outstanding mortgages were under 4%.",
+    "what": "At the end of 2021, almost two-thirds of outstanding mortgages were under 4%. By mid-2026 about half still were, while new loans averaged 6.1%.",
     "why": "A street is an icon array the viewer can count.",
-    "consequence": "Sets the baseline stock of cheap loans."
+    "consequence": "Sets up the owner's choice."
    },
    "world": "w10: The cul-de-sac of rate flags",
    "transition_in": {
     "motive": "cut on the cue word 'two-thirds' inside The cul-de-sac of rate flags (same world, next development)"
    },
    "pace": "mechanism",
-   "picture": "Crane up to iso: 30 houses; 19 teal flags. Legend: 'each house ≈ 1/30 of outstanding mortgages'.",
+   "picture": "Crane up to iso: 30 houses; 19 teal flags. Legend: 'each house ≈ 1/30 of outstanding mortgages'. Then, without a cut: Flags flip: 15 teal remain (mid-2026). A corner board: 'new purchase loans: 6.1% (Q4 2025)' and 'average outstanding: 4.4%'.",
    "on_screen_text": [
     "end of 2021: 64% under 4%",
-    "each house ≈ 1/30 of mortgages"
-   ],
-   "evidence": [
-    "Measured data"
-   ],
-   "sources": [
-    "FHFA, National Mortgage Database (2019 on; outstanding loans)"
-   ],
-   "hold_reason": "crane then flags settle on the figure"
-  },
-  {
-   "id": "s12c",
-   "scene": "S12",
-   "sequence": "q3b",
-   "beat": {
-    "t": "518.79-528.87",
-    "narration": "By mid-2026, about half still did, while new purchase loans at the end of 2025 averaged about six point one.",
-    "cue": "half"
-   },
-   "understanding": "By mid-2026 about half still were, while new loans averaged 6.1%.",
-   "shot": "map",
-   "focal_point": "Flags flip: 15 teal remain (mid-2026)",
-   "camera": "locked iso",
-   "lighting": "Dusk ambient plus porch practicals and window glow. Dusk is chosen because lit porches make 'staying put' legible; it is the film's only low-light exterior.",
-   "technique": [
-    "iso",
-    "motion.js",
-    "diegetic"
-   ],
-   "components": [
-    "kit/motion.py iso, iso_box, iso_grid",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)",
-    "kit/diegetic.py objects + finstate.Ledger figures"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "mid-2026: about half under 4%"
-    },
-    {
-     "kind": "diegetic",
-     "what": "new loans: 6.1%"
-    },
-    {
-     "kind": "diegetic",
-     "what": "average outstanding: 4.4%"
-    },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Data",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "The gap between the street's flags and the board is the lock-in gap.",
-   "meaning": {
-    "what": "By mid-2026 about half still were, while new loans averaged 6.1%.",
-    "why": "The gap between the street's flags and the board is the lock-in gap.",
-    "consequence": "Sets up the owner's choice."
-   },
-   "world": "w10: The cul-de-sac of rate flags",
-   "transition_in": {
-    "motive": "cut on the cue word 'half' inside The cul-de-sac of rate flags (same world, next development)"
-   },
-   "pace": "mechanism",
-   "picture": "Flags flip: 15 teal remain (mid-2026). A corner board: 'new purchase loans: 6.1% (Q4 2025)' and 'average outstanding: 4.4%'.",
-   "on_screen_text": [
+    "each house ≈ 1/30 of mortgages",
     "mid-2026: about half under 4%",
-    "new loans: 6.1%",
-    "average outstanding: 4.4%"
+    "new purchase loans: 6.1% (Q4 2025) / average outstanding: 4.4% (mid-2026)"
    ],
    "evidence": [
     "Measured data"
@@ -4093,7 +3680,7 @@
    "sources": [
     "FHFA, National Mortgage Database (2019 on; outstanding loans)"
    ],
-   "hold_reason": "flags flip, then the board"
+   "hold_reason": "crane up to the 30-house street, then the flags flip and the corner board fills: one street"
   },
   {
    "id": "s12d",
@@ -4607,11 +4194,11 @@
    "scene": "S13",
    "sequence": "q4",
    "beat": {
-    "t": "603.67-616.20",
-    "narration": "That year, for households with two earners, the median new home cost about two point nine years of income. In 2025, it still did.",
+    "t": "603.67-622.47",
+    "narration": "That year, for households with two earners, the median new home cost about two point nine years of income. In 2025, it still did. Their clock moved from five point seven years to five point nine.",
     "cue": "two"
    },
-   "understanding": "For two-earner households, the median new home cost about 2.9 years of income in 1987 and still did in 2025.",
+   "understanding": "For two-earner households, the median new home cost about 2.9 years of income in 1987 and still did in 2025. Their clock barely moved.",
    "shot": "medium-close",
    "focal_point": "Two printout stacks labelled 'two earners': 1987 and 2025, both 2",
    "camera": "profile, locked",
@@ -4634,62 +4221,13 @@
      "what": "2.9 years (2025)"
     },
     {
+     "kind": "diegetic",
+     "what": "clock: 5.7 → 5.9 years"
+    },
+    {
      "kind": "overlay",
      "what": "evidence badge: Data",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "Equal stacks show 'still did' instantly.",
-   "meaning": {
-    "what": "For two-earner households, the median new home cost about 2.9 years of income in 1987 and still did in 2025.",
-    "why": "Equal stacks show 'still did' instantly.",
-    "consequence": "The key qualifier of the film."
-   },
-   "world": "w11+w1: The 1987 tabulation office",
-   "transition_in": {
-    "motive": "cut on the cue word 'two' inside The 1987 tabulation office (same world, next development)"
-   },
-   "pace": "diagram",
-   "picture": "Two printout stacks labelled 'two earners': 1987 and 2025, both 2.9 years of income high.",
-   "on_screen_text": [
-    "two earners: 2.9 years (1987)",
-    "2.9 years (2025)"
-   ],
-   "evidence": [
-    "Measured data"
-   ],
-   "sources": [
-    "U.S. Census Bureau, New Residential Sales (median new home sold)",
-    "U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners)"
-   ],
-   "hold_reason": "two stacks build on their years"
-  },
-  {
-   "id": "s13c",
-   "scene": "S13",
-   "sequence": "q4",
-   "beat": {
-    "t": "616.20-622.47",
-    "narration": "Their clock moved from five point seven years to five point nine.",
-    "cue": "five"
-   },
-   "understanding": "Their clock barely moved.",
-   "shot": "medium-close",
-   "focal_point": "Two small hourglasses on the printer: 5",
-   "camera": "locked",
-   "lighting": "Overhead fluorescent and grey winter window; terminal glow as a small accent. Midday daylight for the cut-away.",
-   "technique": [
-    "diegetic",
-    "motion.js"
-   ],
-   "components": [
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "clock: 5.7 → 5.9 years"
     },
     {
      "kind": "overlay",
@@ -4697,29 +4235,33 @@
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "The through-line object, same design.",
+   "rationale": "Equal stacks show 'still did' instantly.",
    "meaning": {
-    "what": "Their clock barely moved.",
-    "why": "The through-line object, same design.",
+    "what": "For two-earner households, the median new home cost about 2.9 years of income in 1987 and still did in 2025. Their clock barely moved.",
+    "why": "Equal stacks show 'still did' instantly.",
     "consequence": "Closes the two-earner price point."
    },
    "world": "w11+w1: The 1987 tabulation office",
    "transition_in": {
-    "motive": "cut on the cue word 'five' inside The 1987 tabulation office (same world, next development)"
+    "motive": "cut on the cue word 'two' inside The 1987 tabulation office (same world, next development)"
    },
-   "pace": "illustration",
-   "picture": "Two small hourglasses on the printer: 5.7 and 5.9 years.",
+   "pace": "diagram",
+   "picture": "Two printout stacks labelled 'two earners': 1987 and 2025, both 2.9 years of income high. Then, without a cut: Two small hourglasses on the printer: 5.7 and 5.9 years.",
    "on_screen_text": [
+    "two earners: 2.9 years (1987)",
+    "2.9 years (2025)",
     "clock: 5.7 → 5.9 years"
    ],
    "evidence": [
+    "Measured data",
     "Modeled calculation"
    ],
    "sources": [
-    "Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still",
-    "U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners)"
+    "U.S. Census Bureau, New Residential Sales (median new home sold)",
+    "U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners)",
+    "Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still"
    ],
-   "hold_reason": "two glasses settle side by side"
+   "hold_reason": "two stacks at 2.9, then the two glasses 5.7 and 5.9 on the same printer"
   },
   {
    "id": "s13d",
@@ -4749,12 +4291,8 @@
    ],
    "graphics": [
     {
-     "kind": "diegetic",
-     "what": "kept pace on price"
-    },
-    {
      "kind": "overlay",
-     "what": "evidence badge: Data",
+     "what": "evidence badge: Illustration",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
@@ -4770,16 +4308,11 @@
    },
    "pace": "character",
    "picture": "Cut-away: the 2025 pair at their counter, midday; one holds a phone showing a payment share bar 14% → 17.5%.",
-   "on_screen_text": [
-    "kept pace on price"
-   ],
+   "on_screen_text": [],
    "evidence": [
-    "Measured data"
+    "Historical illustration"
    ],
-   "sources": [
-    "U.S. Census Bureau, New Residential Sales (median new home sold)",
-    "U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners)"
-   ],
+   "sources": [],
    "acting": [
     {
      "who": "the 2025 pair",
@@ -5375,24 +4908,26 @@
    "scene": "S15",
    "sequence": "q5",
    "beat": {
-    "t": "711.42-719.66",
-    "narration": "Start with the bust. In 2005, builders started about one point seven million single-family homes.",
+    "t": "711.42-736.02",
+    "narration": "Start with the bust. In 2005, builders started about one point seven million single-family homes. By 2011, after the housing crash, starts were down three-quarters, to about four hundred thirty thousand. In 2025, at about nine hundred forty thousand, they were still forty-five percent below that peak.",
     "cue": "2005"
    },
-   "understanding": "In 2005 builders started about 1.7 million single-family homes.",
+   "understanding": "Single-family starts fell three-quarters from 2005 to 2011 and in 2025 were still 45% below the peak.",
    "shot": "wide",
-   "focal_point": "2005, summer: a framing crew raises a wall",
-   "camera": "locked-off",
+   "focal_point": "One locked-off tripod, one continuous time-lapse take",
+   "camera": "locked-off (tripod), no camera move: the world moves",
    "lighting": "2005 hard noon sun; 2011 low overcast; 2025 clear morning. The light is the calendar.",
    "technique": [
     "scene3d",
     "peeps",
-    "diegetic"
+    "diegetic",
+    "motion.js"
    ],
    "components": [
     "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
     "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
-    "kit/diegetic.py objects + finstate.Ledger figures"
+    "kit/diegetic.py objects + finstate.Ledger figures",
+    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
    ],
    "graphics": [
     {
@@ -5400,134 +4935,9 @@
      "what": "2005: 1.72 million starts"
     },
     {
-     "kind": "overlay",
-     "what": "evidence badge: Data",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "The boom as a working site.",
-   "meaning": {
-    "what": "In 2005 builders started about 1.7 million single-family homes.",
-    "why": "The boom as a working site.",
-    "consequence": "Baseline for the bust."
-   },
-   "world": "w13: One lot, one tripod, twenty years",
-   "transition_in": {
-    "motive": "cut on the cue word '2005' inside One lot, one tripod, twenty years (same world, next development)"
-   },
-   "pace": "mechanism",
-   "picture": "2005, summer: a framing crew raises a wall. Board: '2005: 1.72 million single-family starts'.",
-   "on_screen_text": [
-    "2005: 1.72 million starts"
-   ],
-   "evidence": [
-    "Measured data"
-   ],
-   "sources": [
-    "U.S. Census Bureau, New Residential Construction"
-   ],
-   "acting": [
-    {
-     "who": "framing carpenter",
-     "wants": "to finish the frame",
-     "does": "nails a top plate while two others raise a wall",
-     "feels": "busy"
-    }
-   ],
-   "hold_reason": "crew works, then the counter changes"
-  },
-  {
-   "id": "s15c",
-   "scene": "S15",
-   "sequence": "q5",
-   "beat": {
-    "t": "719.66-727.84",
-    "narration": "By 2011, after the housing crash, starts were down three-quarters, to about four hundred thirty thousand.",
-    "cue": "2011"
-   },
-   "understanding": "By 2011 starts were down three-quarters.",
-   "shot": "wide",
-   "focal_point": "Time-lapse to 2011: the crew walks off, the frame is gone, weeds rise, a faded sign",
-   "camera": "locked-off",
-   "lighting": "2005 hard noon sun; 2011 low overcast; 2025 clear morning. The light is the calendar.",
-   "technique": [
-    "scene3d",
-    "peeps",
-    "motion.js"
-   ],
-   "components": [
-    "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
-    "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
-     "kind": "overlay",
-     "what": "2011: 431,000 · −75%",
-     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
+     "kind": "diegetic",
+     "what": "2011: 431,000 · −75%"
     },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Data",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "Disappearance is the bust.",
-   "meaning": {
-    "what": "By 2011 starts were down three-quarters.",
-    "why": "Disappearance is the bust.",
-    "consequence": "The low point."
-   },
-   "world": "w13: One lot, one tripod, twenty years",
-   "transition_in": {
-    "motive": "cut on the cue word '2011' inside One lot, one tripod, twenty years (same world, next development)"
-   },
-   "pace": "mechanism",
-   "picture": "Time-lapse to 2011: the crew walks off, the frame is gone, weeds rise, a faded sign. Board: '2011: 431,000 · −75%'.",
-   "on_screen_text": [
-    "2011: 431,000 · −75%"
-   ],
-   "evidence": [
-    "Measured data"
-   ],
-   "sources": [
-    "U.S. Census Bureau, New Residential Construction"
-   ],
-   "acting": [
-    {
-     "who": "framing carpenter",
-     "wants": "to keep working",
-     "does": "picks up a toolbox and walks off the lot",
-     "feels": "loss"
-    }
-   ],
-   "hold_reason": "the time-lapse spans the sentence"
-  },
-  {
-   "id": "s15d",
-   "scene": "S15",
-   "sequence": "q5",
-   "beat": {
-    "t": "727.84-736.02",
-    "narration": "In 2025, at about nine hundred forty thousand, they were still forty-five percent below that peak.",
-    "cue": "2025"
-   },
-   "understanding": "In 2025 starts were still 45% below the peak.",
-   "shot": "wide",
-   "focal_point": "2025, spring: a half-built frame in house wrap; the carpenter is back",
-   "camera": "locked-off",
-   "lighting": "2005 hard noon sun; 2011 low overcast; 2025 clear morning. The light is the calendar.",
-   "technique": [
-    "scene3d",
-    "peeps",
-    "diegetic"
-   ],
-   "components": [
-    "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
-    "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
-    "kit/diegetic.py objects + finstate.Ledger figures"
-   ],
-   "graphics": [
     {
      "kind": "diegetic",
      "what": "2025: 940,000 · still −45%"
@@ -5538,19 +4948,21 @@
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "A half-built frame is a partial recovery.",
+   "rationale": "One frame that never cuts makes twenty years of building one place the viewer watches change: the bust is felt as absence, the recovery as a half-built frame.",
    "meaning": {
-    "what": "In 2025 starts were still 45% below the peak.",
-    "why": "A half-built frame is a partial recovery.",
-    "consequence": "Sets up the ratio."
+    "what": "Single-family starts fell three-quarters from 2005 to 2011 and in 2025 were still 45% below the peak.",
+    "why": "One frame that never cuts makes twenty years of building one place the viewer watches change: the bust is felt as absence, the recovery as a half-built frame.",
+    "consequence": "Sets up the completions ratio."
    },
    "world": "w13: One lot, one tripod, twenty years",
    "transition_in": {
-    "motive": "cut on the cue word '2025' inside One lot, one tripod, twenty years (same world, next development)"
+    "motive": "cut on the cue word '2005' inside One lot, one tripod, twenty years (same world, next development)"
    },
    "pace": "mechanism",
-   "picture": "2025, spring: a half-built frame in house wrap; the carpenter is back. Board: '2025: 940,000 · still −45%'.",
+   "picture": "One locked-off tripod, one continuous time-lapse take. 2005, summer: a framing crew raises a wall (board '2005: 1.72 million starts'). The crew walks off, the frame comes down, weeds rise to 2011 (board '2011: 431,000 · −75%'). Spring 2025: a half-built frame in house wrap, the carpenter back (board '2025: 940,000 · still −45%'). The board is a contractor's chalk sign on the site fence; each figure is rewritten by hand.",
    "on_screen_text": [
+    "2005: 1.72 million starts",
+    "2011: 431,000 · −75%",
     "2025: 940,000 · still −45%"
    ],
    "evidence": [
@@ -5562,12 +4974,12 @@
    "acting": [
     {
      "who": "framing carpenter",
-     "wants": "to build again",
-     "does": "returns with a nail gun to the half-built frame",
-     "feels": "cautious return"
+     "wants": "to finish the frame, then to keep working, then to build again",
+     "does": "nails a top plate while two others raise a wall; later picks up his toolbox and walks off; in 2025 returns with a nail gun",
+     "feels": "busy, then loss, then cautious return"
     }
    ],
-   "hold_reason": "the carpenter returns, then the counter"
+   "hold_reason": "one continuous time-lapse across three sentences: each year's state and its figure land on that year's sentence"
   },
   {
    "id": "s15e",
@@ -5772,11 +5184,11 @@
    "scene": "S16",
    "sequence": "q5",
    "beat": {
-    "t": "777.37-786.50",
-    "narration": "Building also got more expensive: prices for residential construction materials rose about forty-two percent from 2020 to 2025.",
+    "t": "777.37-796.58",
+    "narration": "Building also got more expensive: prices for residential construction materials rose about forty-two percent from 2020 to 2025. Higher costs raise the price a builder needs to break even, and where buyers can't pay it, projects can stall.",
     "cue": "expensive"
    },
-   "understanding": "Residential construction material prices rose about 42% from 2020 to 2025.",
+   "understanding": "Residential construction material prices rose about 42% from 2020 to 2025. Higher costs raise the break-even price, and where buyers cannot pay it, projects can stall.",
    "shot": "medium",
    "focal_point": "Lumber yard: a carpenter loads a cart; the price board is rewritten: 'materials +42% (2020→2025)'",
    "camera": "medium, slight push",
@@ -5801,29 +5213,45 @@
      "what": "2020 → 2025"
     },
     {
+     "kind": "diegetic",
+     "what": "higher costs → higher break-even price"
+    },
+    {
+     "kind": "diegetic",
+     "what": "projects can stall"
+    },
+    {
      "kind": "overlay",
      "what": "evidence badge: Data",
+     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
+    },
+    {
+     "kind": "overlay",
+     "what": "evidence badge: Concept · not to scale",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
    "rationale": "A yard price board is where the cost appears.",
    "meaning": {
-    "what": "Residential construction material prices rose about 42% from 2020 to 2025.",
+    "what": "Residential construction material prices rose about 42% from 2020 to 2025. Higher costs raise the break-even price, and where buyers cannot pay it, projects can stall.",
     "why": "A yard price board is where the cost appears.",
-    "consequence": "Measured cost pressure."
+    "consequence": "Cost becomes fewer homes."
    },
    "world": "w14: Lumber yard and planning counter",
    "transition_in": {
     "motive": "follow the carpenter: from the 2025 frame to the yard that supplies it"
    },
    "pace": "mechanism",
-   "picture": "Lumber yard: a carpenter loads a cart; the price board is rewritten: 'materials +42% (2020→2025)'.",
+   "picture": "Lumber yard: a carpenter loads a cart; the price board is rewritten: 'materials +42% (2020→2025)'. Then, without a cut: Inset on the yard's clipboard: a cost stack rises past a 'what buyers can pay' line; a frame under a tarp, 'stalled'.",
    "on_screen_text": [
     "construction materials +42%",
-    "2020 → 2025"
+    "2020 → 2025",
+    "higher costs → higher break-even price",
+    "projects can stall"
    ],
    "evidence": [
-    "Measured data"
+    "Measured data",
+    "Conceptual metaphor"
    ],
    "sources": [
     "BLS, Producer Price Index, residential construction inputs (materials)"
@@ -5836,153 +5264,41 @@
      "feels": "wince"
     }
    ],
-   "hold_reason": "loading, then the board's figure is rewritten"
-  },
-  {
-   "id": "s16b",
-   "scene": "S16",
-   "sequence": "q5",
-   "beat": {
-    "t": "786.50-796.58",
-    "narration": "Higher costs raise the price a builder needs to break even, and where buyers can't pay it, projects can stall.",
-    "cue": "break"
-   },
-   "understanding": "Higher costs raise the break-even price, and where buyers cannot pay it, projects can stall.",
-   "shot": "diagram",
-   "focal_point": "Inset on the yard's clipboard: a cost stack rises past a 'what buyers can pay' line; a frame under a tarp, 'stalled'",
-   "camera": "push into the clipboard",
-   "lighting": "Yard: hard sun under the canopy edge (bright stripe). Office: daylight plus overhead panels, even and bureaucratic.",
-   "technique": [
-    "diagram",
-    "motion.js",
-    "diegetic"
-   ],
-   "components": [
-    "kit/motion.py diagram_node/edge + mDiagram",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)",
-    "kit/diegetic.py objects + finstate.Ledger figures"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "higher costs → higher break-even price"
-    },
-    {
-     "kind": "diegetic",
-     "what": "projects can stall"
-    },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Concept · not to scale",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "A stack crossing a line is the break-even idea in one picture, with no numbers.",
-   "meaning": {
-    "what": "Higher costs raise the break-even price, and where buyers cannot pay it, projects can stall.",
-    "why": "A stack crossing a line is the break-even idea in one picture, with no numbers.",
-    "consequence": "Cost becomes fewer homes."
-   },
-   "world": "w14: Lumber yard and planning counter",
-   "transition_in": {
-    "motive": "cut on the cue word 'break' inside Lumber yard and planning counter (same world, next development)"
-   },
-   "pace": "mechanism",
-   "picture": "Inset on the yard's clipboard: a cost stack rises past a 'what buyers can pay' line; a frame under a tarp, 'stalled'.",
-   "on_screen_text": [
-    "higher costs → higher break-even price",
-    "projects can stall"
-   ],
-   "evidence": [
-    "Conceptual metaphor"
-   ],
-   "sources": [],
-   "hold_reason": "stack rises, then the stalled frame"
+   "hold_reason": "loading and the rewritten price board, then the push into the clipboard's cost stack"
   },
   {
    "id": "s16c",
    "scene": "S16",
    "sequence": "q5",
    "beat": {
-    "t": "796.58-805.75",
+    "t": "796.58-813.81",
     "narration": "Researchers and officials also point to land and zoning: where rules limit how many homes can go on a lot, or approvals take years, fewer homes can be built where people most want to live.",
     "cue": "zoning"
    },
-   "understanding": "Where rules limit homes per lot, fewer can be built.",
-   "shot": "insert",
-   "focal_point": "Planning counter: a survey plat; lot lines draw; a zoning overlay marks 'one home per lot' over a lot that could hold more",
-   "camera": "high angle on the plat",
+   "understanding": "Where rules limit homes per lot, or approvals take years, fewer homes can be built where people most want to live.",
+   "shot": "medium",
+   "focal_point": "Planning counter, one composition: a survey plat unrolls; lot lines draw and a zoning overlay marks 'one home per lot' over a lot that could hold more",
+   "camera": "high angle on the plat, then a tilt up to the clerk and the pile",
    "lighting": "Yard: hard sun under the canopy edge (bright stripe). Office: daylight plus overhead panels, even and bureaucratic.",
    "technique": [
     "diagram",
     "motion.js",
-    "diegetic"
+    "diegetic",
+    "peeps",
+    "scene3d"
    ],
    "components": [
     "kit/motion.py diagram_node/edge + mDiagram",
     "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)",
-    "kit/diegetic.py objects + finstate.Ledger figures"
+    "kit/diegetic.py objects + finstate.Ledger figures",
+    "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
+    "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers"
    ],
    "graphics": [
     {
      "kind": "diegetic",
      "what": "rules limit homes per lot"
     },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Concept · not to scale",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "A plat is where zoning lives.",
-   "meaning": {
-    "what": "Where rules limit homes per lot, fewer can be built.",
-    "why": "A plat is where zoning lives.",
-    "consequence": "Second unmeasured factor."
-   },
-   "world": "w14: Lumber yard and planning counter",
-   "transition_in": {
-    "motive": "cut on the stalled frame's tarp flap to a plat unrolling on the counter"
-   },
-   "pace": "mechanism",
-   "picture": "Planning counter: a survey plat; lot lines draw; a zoning overlay marks 'one home per lot' over a lot that could hold more.",
-   "on_screen_text": [
-    "rules limit homes per lot"
-   ],
-   "evidence": [
-    "Conceptual metaphor"
-   ],
-   "sources": [],
-   "hold_reason": "lot lines, then the overlay",
-   "insert_reason": "the plat is the factor's own document"
-  },
-  {
-   "id": "s16d",
-   "scene": "S16",
-   "sequence": "q5",
-   "beat": {
-    "t": "805.75-813.81",
-    "narration": "Researchers and officials also point to land and zoning: where rules limit how many homes can go on a lot, or approvals take years, fewer homes can be built where people most want to live.",
-    "cue": "approvals"
-   },
-   "understanding": "Long approvals can mean fewer homes where people most want to live.",
-   "shot": "medium",
-   "focal_point": "The planning clerk stamps a plat and adds it to a tall pending pile; a wall calendar flips years",
-   "camera": "medium on the counter",
-   "lighting": "Yard: hard sun under the canopy edge (bright stripe). Office: daylight plus overhead panels, even and bureaucratic.",
-   "technique": [
-    "peeps",
-    "scene3d",
-    "diegetic",
-    "2.5d"
-   ],
-   "components": [
-    "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
-    "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/depth.py layered plates"
-   ],
-   "graphics": [
     {
      "kind": "diegetic",
      "what": "approvals can take years"
@@ -5997,19 +5313,20 @@
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "The growing pile and the flipping calendar show time cost.",
+   "rationale": "The plat is where zoning lives; the growing pile and the flipping calendar are the time cost. One counter holds both ideas.",
    "meaning": {
-    "what": "Long approvals can mean fewer homes where people most want to live.",
-    "why": "The growing pile and the flipping calendar show time cost.",
-    "consequence": "Completes the land-and-zoning idea."
+    "what": "Where rules limit homes per lot, or approvals take years, fewer homes can be built where people most want to live.",
+    "why": "The plat is where zoning lives; the growing pile and the flipping calendar are the time cost. One counter holds both ideas.",
+    "consequence": "Second unmeasured factor."
    },
    "world": "w14: Lumber yard and planning counter",
    "transition_in": {
-    "motive": "cut on the cue word 'approvals' inside Lumber yard and planning counter (same world, next development)"
+    "motive": "cut on the stalled frame's tarp flap to a plat unrolling on the counter"
    },
    "pace": "mechanism",
-   "picture": "The planning clerk stamps a plat and adds it to a tall pending pile; a wall calendar flips years. 'approvals can take years'.",
+   "picture": "Planning counter, one composition: a survey plat unrolls; lot lines draw and a zoning overlay marks 'one home per lot' over a lot that could hold more. The planning clerk stamps it and lays it on a tall pending pile; the wall calendar behind flips years.",
    "on_screen_text": [
+    "rules limit homes per lot",
     "approvals can take years",
     "fewer homes where people want to live"
    ],
@@ -6021,11 +5338,11 @@
     {
      "who": "planning clerk",
      "wants": "to process permits",
-     "does": "stamps a plat and lays it on a tall pending pile",
+     "does": "stamps the plat and lays it on a tall pending pile",
      "feels": "bored, overloaded"
     }
    ],
-   "hold_reason": "stamp, pile, calendar flips"
+   "hold_reason": "lot lines, overlay, then the tilt to the stamp, pile and calendar on 'approvals'"
   },
   {
    "id": "s16e",
@@ -6056,7 +5373,7 @@
     },
     {
      "kind": "diegetic",
-     "what": "not sized"
+     "what": "effect not sized"
     },
     {
      "kind": "overlay",
@@ -6075,10 +5392,10 @@
     "motive": "cut on the cue word 'measure' inside Lumber yard and planning counter (same world, next development)"
    },
    "pace": "mechanism",
-   "picture": "A red stamp lands on the plat: 'NO NATIONAL MEASURE'. Cut to the S15 stakes: 'building costs' gets a 'measured' tag; 'land and zoning' gets 'not sized'.",
+   "picture": "A red stamp lands on the plat: 'NO NATIONAL MEASURE'. Cut to the S15 stakes: 'building costs' and 'land and zoning' each get the same tag, 'effect not sized' (the +42% is a measured input price; its effect on home prices is not measured).",
    "on_screen_text": [
     "no national measure",
-    "not sized"
+    "effect not sized"
    ],
    "evidence": [
     "Conceptual metaphor"
@@ -6092,29 +5409,37 @@
    "scene": "S17",
    "sequence": "q5b",
    "beat": {
-    "t": "822.46-828.73",
-    "narration": "Then there are the large investors that own thousands of rental houses.",
+    "t": "822.46-843.17",
+    "narration": "Then there are the large investors that own thousands of rental houses. According to the Government Accountability Office, none owned more than a thousand homes in late 2011. They grew out of the foreclosure crisis, buying distressed homes in bulk.",
     "cue": "investors"
    },
-   "understanding": "The film turns to large investors that own thousands of rental houses.",
+   "understanding": "The film turns to large investors that own thousands of rental houses. None owned more than 1,000 homes in late 2011; they grew by buying distressed homes.",
    "shot": "medium",
-   "focal_point": "A reader opens GAO-24-106643 on the table; a 'for rent' yard sign appears as a photo-style illustration at the page edge",
+   "focal_point": "A reader opens GAO-24-106643 at its Highlights page (text only) on the table; the same crafted 'for rent' yard sign from the lot stands at the table's edge as a small model",
    "camera": "top-down",
    "lighting": "Diffuse skylight from above, no desk lamps (avoids Episode 005's lamp-lit ledger desk).",
    "technique": [
     "peeps",
-    "photo-archive",
     "scene3d"
    ],
    "components": [
     "kit/peeps.py Cast + peeps.js (Open Peeps 2.5D)",
-    "document plate from the stored primary source (renders repo)",
     "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers"
    ],
    "graphics": [
     {
      "kind": "overlay",
      "what": "large investors in single-family rentals",
+     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
+    },
+    {
+     "kind": "overlay",
+     "what": "late 2011: none over 1,000 homes",
+     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
+    },
+    {
+     "kind": "overlay",
+     "what": "grew from the foreclosure crisis",
      "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
     },
     {
@@ -6130,25 +5455,27 @@
    ],
    "rationale": "A reader checking a report is the film's attitude.",
    "meaning": {
-    "what": "The film turns to large investors that own thousands of rental houses.",
+    "what": "The film turns to large investors that own thousands of rental houses. None owned more than 1,000 homes in late 2011; they grew by buying distressed homes.",
     "why": "A reader checking a report is the film's attitude.",
-    "consequence": "Sets the evidence base."
+    "consequence": "Context for the 2022 figure."
    },
    "world": "w15: The reading room",
    "transition_in": {
-    "motive": "follow the sign: a for-rent sign at the lot's edge cuts to the same sign illustrated in the report margin"
+    "motive": "follow the sign: a for-rent sign at the lot's edge cuts to the same sign, as a small model, at the table's edge"
    },
-   "pace": "character",
-   "picture": "A reader opens GAO-24-106643 on the table; a 'for rent' yard sign appears as a photo-style illustration at the page edge.",
+   "pace": "illustration",
+   "picture": "A reader opens GAO-24-106643 at its Highlights page (text only) on the table; the same crafted 'for rent' yard sign from the lot stands at the table's edge as a small model. Then, without a cut: A timeline strip on the table: 'late 2011: none owned more than 1,000 homes' → 'bought distressed homes in bulk after the foreclosure crisis'.",
    "on_screen_text": [
-    "large investors in single-family rentals"
+    "large investors in single-family rentals",
+    "late 2011: none over 1,000 homes",
+    "grew from the foreclosure crisis"
    ],
    "evidence": [
     "Primary document",
     "Historical illustration"
    ],
    "sources": [
-    "GAO-24-106643 (2024)"
+    "U.S. GAO, GAO-24-106643 (May 2024)"
    ],
    "acting": [
     {
@@ -6158,69 +5485,7 @@
      "feels": "skeptical"
     }
    ],
-   "hold_reason": "the reader opens the report and the margin illustration resolves"
-  },
-  {
-   "id": "s17b",
-   "scene": "S17",
-   "sequence": "q5b",
-   "beat": {
-    "t": "828.73-843.17",
-    "narration": "According to the Government Accountability Office, none owned more than a thousand homes in late 2011. They grew out of the foreclosure crisis, buying distressed homes in bulk.",
-    "cue": "thousand"
-   },
-   "understanding": "None owned more than 1,000 homes in late 2011; they grew by buying distressed homes.",
-   "shot": "insert",
-   "focal_point": "A timeline strip on the table: 'late 2011: none owned more than 1,000 homes' → 'bought distressed homes in bulk after the foreclosure crisis'",
-   "camera": "top-down slide along the strip",
-   "lighting": "Diffuse skylight from above, no desk lamps (avoids Episode 005's lamp-lit ledger desk).",
-   "technique": [
-    "diegetic",
-    "motion.js"
-   ],
-   "components": [
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "late 2011: none over 1,000 homes"
-    },
-    {
-     "kind": "diegetic",
-     "what": "grew from the foreclosure crisis"
-    },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Document",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "A dated strip keeps sequence clear.",
-   "meaning": {
-    "what": "None owned more than 1,000 homes in late 2011; they grew by buying distressed homes.",
-    "why": "A dated strip keeps sequence clear.",
-    "consequence": "Context for the 2022 figure."
-   },
-   "world": "w15: The reading room",
-   "transition_in": {
-    "motive": "cut on the cue word 'thousand' inside The reading room (same world, next development)"
-   },
-   "pace": "illustration",
-   "picture": "A timeline strip on the table: 'late 2011: none owned more than 1,000 homes' → 'bought distressed homes in bulk after the foreclosure crisis'.",
-   "on_screen_text": [
-    "late 2011: none over 1,000 homes",
-    "grew from the foreclosure crisis"
-   ],
-   "evidence": [
-    "Primary document"
-   ],
-   "sources": [
-    "GAO-24-106643 (2024)"
-   ],
-   "hold_reason": "two strip entries on their sentences",
-   "insert_reason": "two dated facts need a calm, readable strip"
+   "hold_reason": "the reader opens the report, then the camera settles on the strip; its two entries land on their sentences"
   },
   {
    "id": "s17c",
@@ -6286,7 +5551,7 @@
     "Primary document"
    ],
    "sources": [
-    "GAO-24-106643 (2024)"
+    "Urban Institute data, as reported by U.S. GAO, GAO-24-106643 (May 2024)"
    ],
    "hold_reason": "icon block fills, then labels"
   },
@@ -6315,11 +5580,11 @@
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "but they cluster"
+     "what": "owners of >1,000 homes · June 2022"
     },
     {
      "kind": "diegetic",
-     "what": "Atlanta ≈25% of SF rentals"
+     "what": "Atlanta ≈25% of single-family rentals"
     },
     {
      "kind": "diegetic",
@@ -6344,15 +5609,15 @@
    "pace": "diagram",
    "picture": "Oblique over the US map: Atlanta's pin grows a teal ring: 'about 25% of single-family rentals (2022) · GAO: may be overstated'.",
    "on_screen_text": [
-    "but they cluster",
-    "Atlanta ≈25% of SF rentals",
+    "owners of >1,000 homes · June 2022",
+    "Atlanta ≈25% of single-family rentals",
     "GAO: may be overstated"
    ],
    "evidence": [
     "Primary document"
    ],
    "sources": [
-    "GAO-24-106643 (2024)"
+    "Urban Institute data, as reported by U.S. GAO, GAO-24-106643 (May 2024)"
    ],
    "hold_reason": "ring then caution, each on its own words"
   },
@@ -6361,11 +5626,11 @@
    "scene": "S17",
    "sequence": "q5b",
    "beat": {
-    "t": "867.70-883.90",
+    "t": "867.70-887.31",
     "narration": "In six metro areas GAO examined in 2024, investors with five thousand homes or more owned four to twenty-two percent of single-family rentals, but no more than about three percent of all single-family homes, and their holdings fell that year.",
     "cue": "six"
    },
-   "understanding": "In six metros, the largest investors owned 4 to 22% of single-family rentals but no more than about 3% of all single-family homes.",
+   "understanding": "In six metros, the largest investors owned 4 to 22% of single-family rentals but no more than about 3% of all single-family homes. Their holdings fell that year.",
    "shot": "map",
    "focal_point": "Six metro pins grow two rings each: outer teal 'share of rentals' (4% to 22%), inner ochre 'share of all single-family homes' (no more than about 3%)",
    "camera": "oblique, slow pull back to six metros",
@@ -6383,15 +5648,19 @@
    "graphics": [
     {
      "kind": "diegetic",
-     "what": "six metros · 2024 · ≥5,000 homes"
+     "what": "owners of ≥5,000 homes, in ≥5 metros / six selected metros · 2024 · not national"
     },
     {
      "kind": "diegetic",
-     "what": "rentals: 4–22%"
+     "what": "share of single-family rentals: 4–22%"
     },
     {
      "kind": "diegetic",
-     "what": "all single-family homes: ≤ about 3%"
+     "what": "share of all single-family homes: ≤3%"
+    },
+    {
+     "kind": "diegetic",
+     "what": "holdings fell in all six · 2024"
     },
     {
      "kind": "overlay",
@@ -6401,95 +5670,40 @@
    ],
    "rationale": "Two rings per city make the two denominators impossible to confuse.",
    "meaning": {
-    "what": "In six metros, the largest investors owned 4 to 22% of single-family rentals but no more than about 3% of all single-family homes.",
+    "what": "In six metros, the largest investors owned 4 to 22% of single-family rentals but no more than about 3% of all single-family homes. Their holdings fell that year.",
     "why": "Two rings per city make the two denominators impossible to confuse.",
-    "consequence": "Puts local shares in proportion."
+    "consequence": "Completes the metro picture."
    },
    "world": "w15: The reading room",
    "transition_in": {
     "motive": "cut on the cue word 'six' inside The reading room (same world, next development)"
    },
    "pace": "diagram",
-   "picture": "Six metro pins grow two rings each: outer teal 'share of rentals' (4% to 22%), inner ochre 'share of all single-family homes' (no more than about 3%). Header: '≥5,000 homes · six metros · 2024'.",
+   "picture": "Six metro pins grow two rings each: outer teal 'share of rentals' (4% to 22%), inner ochre 'share of all single-family homes' (no more than about 3%). Header: 'owners of ≥5,000 homes, in ≥5 metros' over 'six selected metros · 2024 · not national'. Then, without a cut: Small arrows on each ring point down: 'holdings fell in 2024'.",
    "on_screen_text": [
-    "six metros · 2024 · ≥5,000 homes",
-    "rentals: 4–22%",
-    "all single-family homes: ≤ about 3%"
+    "owners of ≥5,000 homes, in ≥5 metros / six selected metros · 2024 · not national",
+    "share of single-family rentals: 4–22%",
+    "share of all single-family homes: ≤3%",
+    "holdings fell in all six · 2024"
    ],
    "evidence": [
     "Primary document"
    ],
    "sources": [
-    "GAO-26-108675 (2026)"
+    "U.S. GAO analysis of ICE property records, GAO-26-108675 (Mar 2026)"
    ],
-   "hold_reason": "outer rings then inner rings"
-  },
-  {
-   "id": "s17f",
-   "scene": "S17",
-   "sequence": "q5b",
-   "beat": {
-    "t": "883.90-887.31",
-    "narration": "In six metro areas GAO examined in 2024, investors with five thousand homes or more owned four to twenty-two percent of single-family rentals, but no more than about three percent of all single-family homes, and their holdings fell that year.",
-    "cue": "fell"
-   },
-   "understanding": "Their holdings fell that year.",
-   "shot": "insert",
-   "focal_point": "Small arrows on each ring point down: 'holdings fell in 2024'",
-   "camera": "insert on one ring",
-   "lighting": "Diffuse skylight from above, no desk lamps (avoids Episode 005's lamp-lit ledger desk).",
-   "technique": [
-    "map",
-    "motion.js"
-   ],
-   "components": [
-    "kit/motion.py world_map_svg / regions from kit/data",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
-     "what": "holdings fell in 2024"
-    },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Document",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "A down-arrow on each ring.",
-   "meaning": {
-    "what": "Their holdings fell that year.",
-    "why": "A down-arrow on each ring.",
-    "consequence": "Completes the metro picture."
-   },
-   "world": "w15: The reading room",
-   "transition_in": {
-    "motive": "cut on the cue word 'fell' inside The reading room (same world, next development)"
-   },
-   "pace": "illustration",
-   "picture": "Small arrows on each ring point down: 'holdings fell in 2024'.",
-   "on_screen_text": [
-    "holdings fell in 2024"
-   ],
-   "evidence": [
-    "Primary document"
-   ],
-   "sources": [
-    "GAO-26-108675 (2026)"
-   ],
-   "insert_reason": "the decline applies to every ring; one close ring makes the arrow legible"
+   "hold_reason": "definition and scope first; outer rings, inner rings, then the arrows: one map developing"
   },
   {
    "id": "s17g",
    "scene": "S17",
    "sequence": "q5b",
    "beat": {
-    "t": "887.31-901.20",
-    "narration": "The research GAO reviewed found they may have contributed to higher prices and rents after the crisis, mostly where they concentrated, while also helping stabilize some struggling neighborhoods.",
+    "t": "887.31-906.52",
+    "narration": "The research GAO reviewed found they may have contributed to higher prices and rents after the crisis, mostly where they concentrated, while also helping stabilize some struggling neighborhoods. It doesn't measure their effect on affordability in the 2020s.",
     "cue": "contributed"
    },
-   "understanding": "Research GAO reviewed found both effects, after the crisis and mostly where investors concentrated.",
+   "understanding": "Research GAO reviewed found both effects, after the crisis and mostly where investors concentrated. The review does not measure their effect on 2020s affordability.",
    "shot": "medium",
    "focal_point": "A two-column card on the table, one column per finding: 'may have contributed to higher prices and rents, mostly where concentrated' | 'helped stabilize some struggling neighborhoods'",
    "camera": "top-down",
@@ -6512,59 +5726,6 @@
      "what": "helped stabilize some neighborhoods"
     },
     {
-     "kind": "overlay",
-     "what": "evidence badge: Research review · GAO",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "Two columns give the two findings equal weight.",
-   "meaning": {
-    "what": "Research GAO reviewed found both effects, after the crisis and mostly where investors concentrated.",
-    "why": "Two columns give the two findings equal weight.",
-    "consequence": "Neutral, evidence-led."
-   },
-   "world": "w15: The reading room",
-   "transition_in": {
-    "motive": "cut on the cue word 'contributed' inside The reading room (same world, next development)"
-   },
-   "pace": "diagram",
-   "picture": "A two-column card on the table, one column per finding: 'may have contributed to higher prices and rents, mostly where concentrated' | 'helped stabilize some struggling neighborhoods'.",
-   "on_screen_text": [
-    "may have contributed to higher prices, rents",
-    "helped stabilize some neighborhoods"
-   ],
-   "evidence": [
-    "Research review"
-   ],
-   "sources": [
-    "GAO-24-106643 (2024)"
-   ],
-   "hold_reason": "two columns write in turn"
-  },
-  {
-   "id": "s17h",
-   "scene": "S17",
-   "sequence": "q5b",
-   "beat": {
-    "t": "901.20-906.52",
-    "narration": "It doesn't measure their effect on affordability in the 2020s.",
-    "cue": "measure"
-   },
-   "understanding": "The review does not measure their effect on 2020s affordability.",
-   "shot": "insert",
-   "focal_point": "A grey stamp beneath both columns: '2020s affordability effect: not measured'",
-   "camera": "locked insert",
-   "lighting": "Diffuse skylight from above, no desk lamps (avoids Episode 005's lamp-lit ledger desk).",
-   "technique": [
-    "diegetic",
-    "motion.js"
-   ],
-   "components": [
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
      "kind": "diegetic",
      "what": "2020s effect: not measured"
     },
@@ -6574,28 +5735,30 @@
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "The limit, stamped.",
+   "rationale": "Two columns give the two findings equal weight.",
    "meaning": {
-    "what": "The review does not measure their effect on 2020s affordability.",
-    "why": "The limit, stamped.",
+    "what": "Research GAO reviewed found both effects, after the crisis and mostly where investors concentrated. The review does not measure their effect on 2020s affordability.",
+    "why": "Two columns give the two findings equal weight.",
     "consequence": "Prevents over-reading."
    },
    "world": "w15: The reading room",
    "transition_in": {
-    "motive": "cut on the cue word 'measure' inside The reading room (same world, next development)"
+    "motive": "cut on the cue word 'contributed' inside The reading room (same world, next development)"
    },
    "pace": "diagram",
-   "picture": "A grey stamp beneath both columns: '2020s affordability effect: not measured'.",
+   "picture": "A two-column card on the table, one column per finding: 'may have contributed to higher prices and rents, mostly where concentrated' | 'helped stabilize some struggling neighborhoods'. Then, without a cut: A grey stamp beneath both columns: '2020s affordability effect: not measured'.",
    "on_screen_text": [
+    "may have contributed to higher prices, rents",
+    "helped stabilize some neighborhoods",
     "2020s effect: not measured"
    ],
    "evidence": [
     "Research review"
    ],
    "sources": [
-    "GAO-24-106643 (2024)"
+    "U.S. GAO, GAO-24-106643 (May 2024)"
    ],
-   "insert_reason": "the evidence limit gets its own beat"
+   "hold_reason": "two columns write in turn, then the stamp under both"
   },
   {
    "id": "s17i",
@@ -6622,11 +5785,11 @@
    "graphics": [
     {
      "kind": "standalone",
-     "what": "part of the local story"
+     "what": "2008: 4.6 years · before they appeared"
     },
     {
      "kind": "standalone",
-     "what": "2008: 4.6 years · before they appeared"
+     "what": "band: timing only, not an effect"
     },
     {
      "kind": "overlay",
@@ -6645,10 +5808,10 @@
     "motive": "cut on the cue word 'Nationally' inside The reading room (same world, next development)"
    },
    "pace": "diagram",
-   "picture": "Standalone chart: price-to-household-income, 1970–2025; 2008 marked at 4.6; a shaded band after 2011 labelled 'large investors grow'.",
+   "picture": "Standalone chart: price-to-household-income, 1970–2025; 2008 marked at 4.6; a shaded band after 2011 labelled 'large investors emerge (after 2011)' marks timing only, not an effect.",
    "on_screen_text": [
-    "part of the local story",
-    "2008: 4.6 years · before they appeared"
+    "2008: 4.6 years · before they appeared",
+    "band: timing only, not an effect"
    ],
    "evidence": [
     "Measured data"
@@ -6656,7 +5819,7 @@
    "sources": [
     "U.S. Census Bureau, New Residential Sales (median new home sold)",
     "U.S. Census Bureau, CPS ASEC Table H-5 (median household income)",
-    "GAO-24-106643 (2024)"
+    "U.S. GAO, GAO-24-106643 (May 2024)"
    ],
    "hold_reason": "line draws, then the 2008 marker and the shaded band"
   },
@@ -6837,11 +6000,11 @@
    "scene": "S18",
    "sequence": "q6",
    "beat": {
-    "t": "941.72-960.38",
-    "narration": "We estimate the 2025 monthly cost of the median new home, with twenty percent down, at about twenty-five hundred dollars for principal, interest, property tax and insurance, using 2023 tax and insurance ratios from the American Housing Survey.",
+    "t": "941.72-967.12",
+    "narration": "We estimate the 2025 monthly cost of the median new home, with twenty percent down, at about twenty-five hundred dollars for principal, interest, property tax and insurance, using 2023 tax and insurance ratios from the American Housing Survey. That's about thirty-five percent of median household income, before repairs, utilities or fees.",
     "cue": "estimate"
    },
-   "understanding": "We estimate the 2025 monthly cost at about $2,500, using 2023 tax and insurance ratios.",
+   "understanding": "We estimate the 2025 monthly cost at about $2,500, using 2023 tax and insurance ratios. That is about 35% of median household income, before other costs.",
    "shot": "medium-close",
    "focal_point": "Four envelopes fan on the counter: principal, interest, property tax, insurance",
    "camera": "high angle on the counter",
@@ -6867,65 +6030,6 @@
     },
     {
      "kind": "diegetic",
-     "what": "Estimate"
-    },
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Estimate",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "Four envelopes are PITI made countable.",
-   "meaning": {
-    "what": "We estimate the 2025 monthly cost at about $2,500, using 2023 tax and insurance ratios.",
-    "why": "Four envelopes are PITI made countable.",
-    "consequence": "The cost of staying in."
-   },
-   "world": "w16+w8: Resetting the clock",
-   "transition_in": {
-    "motive": "cut on the cue word 'estimate' inside Resetting the clock (same world, next development)"
-   },
-   "pace": "diagram",
-   "picture": "Four envelopes fan on the counter: principal, interest, property tax, insurance. A total writes above: 'about $2,500 a month'. Tag: ESTIMATE.",
-   "on_screen_text": [
-    "principal · interest · tax · insurance",
-    "≈ $2,500 a month",
-    "Estimate"
-   ],
-   "evidence": [
-    "Modeled estimate"
-   ],
-   "sources": [
-    "U.S. Census Bureau / HUD, American Housing Survey 2023 (tax and insurance ratios)",
-    "Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate"
-   ],
-   "hold_reason": "four envelopes, then the total, then the method line"
-  },
-  {
-   "id": "s18d",
-   "scene": "S18",
-   "sequence": "q6",
-   "beat": {
-    "t": "960.38-967.12",
-    "narration": "That's about thirty-five percent of median household income, before repairs, utilities or fees.",
-    "cue": "thirty-five"
-   },
-   "understanding": "That is about 35% of median household income, before other costs.",
-   "shot": "medium-close",
-   "focal_point": "Behind the envelopes, a household income bar fills to 35%; a muted line: 'before repairs, utilities, fees'",
-   "camera": "locked",
-   "lighting": "Low raking sun across the counter, then practical lamps; the hallway lit from a ceiling fixture that stays on as the door recedes.",
-   "technique": [
-    "diegetic",
-    "motion.js"
-   ],
-   "components": [
-    "kit/diegetic.py objects + finstate.Ledger figures",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)"
-   ],
-   "graphics": [
-    {
-     "kind": "diegetic",
      "what": "≈ 35% of median household income"
     },
     {
@@ -6938,19 +6042,21 @@
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "Same bar language as the payment illustrations.",
+   "rationale": "Four envelopes are PITI made countable.",
    "meaning": {
-    "what": "That is about 35% of median household income, before other costs.",
-    "why": "Same bar language as the payment illustrations.",
+    "what": "We estimate the 2025 monthly cost at about $2,500, using 2023 tax and insurance ratios. That is about 35% of median household income, before other costs.",
+    "why": "Four envelopes are PITI made countable.",
     "consequence": "Completes the monthly picture."
    },
    "world": "w16+w8: Resetting the clock",
    "transition_in": {
-    "motive": "cut on the cue word 'thirty-five' inside Resetting the clock (same world, next development)"
+    "motive": "cut on the cue word 'estimate' inside Resetting the clock (same world, next development)"
    },
    "pace": "diagram",
-   "picture": "Behind the envelopes, a household income bar fills to 35%; a muted line: 'before repairs, utilities, fees'.",
+   "picture": "Four envelopes fan on the counter: principal, interest, property tax, insurance. A total writes above: 'about $2,500 a month'. Tag: ESTIMATE. Then, without a cut: Behind the envelopes, a household income bar fills to 35%; a muted line: 'before repairs, utilities, fees'.",
    "on_screen_text": [
+    "principal · interest · tax · insurance",
+    "≈ $2,500 a month",
     "≈ 35% of median household income",
     "before repairs, utilities, fees"
    ],
@@ -6959,9 +6065,10 @@
    ],
    "sources": [
     "U.S. Census Bureau / HUD, American Housing Survey 2023 (tax and insurance ratios)",
+    "Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate",
     "U.S. Census Bureau, CPS ASEC Table H-5 (median household income)"
    ],
-   "hold_reason": "bar fills, then the exclusions line"
+   "hold_reason": "four envelopes, the total, then the income bar and its qualifier: one counter"
   },
   {
    "id": "s18e",
@@ -7067,11 +6174,6 @@
    "graphics": [
     {
      "kind": "overlay",
-     "what": "most of all on one income",
-     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
-    },
-    {
-     "kind": "overlay",
      "what": "rates ≈ 2× the 2021 low",
      "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
     },
@@ -7099,7 +6201,6 @@
    "pace": "character",
    "picture": "A single figure (one envelope in hand) stops at the tall gate wall; a small sticker on the gate: 'rates ≈ 2× the 2021 low'.",
    "on_screen_text": [
-    "most of all on one income",
     "rates ≈ 2× the 2021 low"
    ],
    "evidence": [
@@ -7150,7 +6251,7 @@
     },
     {
      "kind": "diegetic",
-     "what": "two incomes: 2.9 → 2.9 years"
+     "what": "two incomes: 2.9 → 2.9 years (1987→2025)"
     },
     {
      "kind": "overlay",
@@ -7168,11 +6269,11 @@
    "transition_in": {
     "motive": "cut on the cue word 'highest' inside Resetting the clock (same world, next development)"
    },
-   "pace": "emotional",
+   "pace": "diagram",
    "picture": "Back at the evening counter: one envelope alone at one end, a small tag 'one income · costly regions'; at the other end the pair's two envelopes with '2.9 → 2.9 years since 1987'.",
    "on_screen_text": [
     "highest: one income, costly regions",
-    "two incomes: 2.9 → 2.9 years"
+    "two incomes: 2.9 → 2.9 years (1987→2025)"
    ],
    "evidence": [
     "Measured data"
@@ -7189,14 +6290,14 @@
    "scene": "S18",
    "sequence": "q6",
    "beat": {
-    "t": "1003.16-1012.29",
-    "narration": "And the clock is generous in one way: it assumes that while you save, prices wait for you.",
+    "t": "1003.16-1033.98",
+    "narration": "And the clock is generous in one way: it assumes that while you save, prices wait for you. They didn't. Between 1970 and 2025, median household income rose about tenfold. The price of the median new home rose almost eighteen times over. That gap, eighteen against ten, is what turned five point four years into nine and a half.",
     "cue": "generous"
    },
-   "understanding": "The clock is generous: it assumes prices wait while you save.",
+   "understanding": "The clock is generous: it assumes prices wait while you save. Prices did not wait: income rose about tenfold and the median new home almost eighteenfold. That gap turned 5.4 years into 9.5.",
    "shot": "wide",
    "focal_point": "The hallway, symmetrical: the hourglass on a hall table in the foreground, the door at the end with a price tag on its knob",
-   "camera": "locked, symmetrical",
+   "camera": "locked and symmetrical while the door recedes; then a very slow push toward the door",
    "lighting": "Low raking sun across the counter, then practical lamps; the hallway lit from a ceiling fixture that stays on as the door recedes.",
    "technique": [
     "scene3d",
@@ -7205,58 +6306,6 @@
    "components": [
     "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
     "kit/lightfx.py (sky, haze, beams, grade)"
-   ],
-   "graphics": [
-    {
-     "kind": "overlay",
-     "what": "evidence badge: Concept · not to scale",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "Stillness is the assumption.",
-   "meaning": {
-    "what": "The clock is generous: it assumes prices wait while you save.",
-    "why": "Stillness is the assumption.",
-    "consequence": "Sets up the signature."
-   },
-   "world": "w16+w8: Resetting the clock",
-   "transition_in": {
-    "motive": "cut on the cue word 'generous' inside Resetting the clock (same world, next development)"
-   },
-   "pace": "emotional",
-   "picture": "The hallway, symmetrical: the hourglass on a hall table in the foreground, the door at the end with a price tag on its knob. Sand falls; nothing else moves.",
-   "on_screen_text": [],
-   "evidence": [
-    "Conceptual metaphor"
-   ],
-   "sources": [],
-   "hold_reason": "the stillness is the meaning: prices waiting"
-  },
-  {
-   "id": "s18j",
-   "scene": "S18",
-   "sequence": "q6",
-   "beat": {
-    "t": "1012.29-1025.38",
-    "narration": "They didn't. Between 1970 and 2025, median household income rose about tenfold. The price of the median new home rose almost eighteen times over.",
-    "cue": "didn't"
-   },
-   "understanding": "Prices did not wait: income rose about tenfold and the median new home almost eighteenfold.",
-   "shot": "medium",
-   "focal_point": "On 'didn't', the door slides back down a lengthening hallway while the sand keeps falling; the camera does not move",
-   "camera": "locked (only the set moves)",
-   "lighting": "Low raking sun across the counter, then practical lamps; the hallway lit from a ceiling fixture that stays on as the door recedes.",
-   "technique": [
-    "scene3d",
-    "lightfx",
-    "motion.js",
-    "kinetic-type"
-   ],
-   "components": [
-    "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
-    "kit/lightfx.py (sky, haze, beams, grade)",
-    "kit/motion.js (mCount, mBars, mLine, mDrawOn, mCamera)",
-    "kit/motion.py ktext + mReveal/mWordsAt"
    ],
    "graphics": [
     {
@@ -7271,70 +6320,13 @@
     },
     {
      "kind": "overlay",
-     "what": "evidence badge: Concept · not to scale",
-     "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
+     "what": "5.4 → 9.5 years",
+     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
     },
     {
      "kind": "overlay",
-     "what": "evidence badge: Data",
+     "what": "evidence badge: Concept · not to scale",
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
-    }
-   ],
-   "rationale": "One locked take: the signature metaphor, then the measured proof laid into the same hallway.",
-   "meaning": {
-    "what": "Prices did not wait: income rose about tenfold and the median new home almost eighteenfold.",
-    "why": "One locked take: the signature metaphor, then the measured proof laid into the same hallway.",
-    "consequence": "The film's emotional payoff and its arithmetic."
-   },
-   "world": "w16+w8: Resetting the clock",
-   "transition_in": {
-    "motive": "cut on the cue word 'didn't' inside Resetting the clock (same world, next development)"
-   },
-   "pace": "illustration",
-   "picture": "On 'didn't', the door slides back down a lengthening hallway while the sand keeps falling; the camera does not move. Then two ribbons unroll along the floor toward the door: 'median household income ×10' stops short; 'median new home ×18' runs all the way to the door.",
-   "on_screen_text": [
-    "income ×10 since 1970",
-    "median new home ×18"
-   ],
-   "evidence": [
-    "Conceptual metaphor",
-    "Measured data"
-   ],
-   "sources": [
-    "U.S. Census Bureau, CPS ASEC Table H-5 (median household income)",
-    "U.S. Census Bureau, New Residential Sales (median new home sold)"
-   ],
-   "hold_reason": "one uncut take on purpose: the door recedes on 'didn't', then the two ribbons unroll on their sentences"
-  },
-  {
-   "id": "s18l",
-   "scene": "S18",
-   "sequence": "q6",
-   "beat": {
-    "t": "1025.38-1033.98",
-    "narration": "That gap, eighteen against ten, is what turned five point four years into nine and a half.",
-    "cue": "gap"
-   },
-   "understanding": "That gap turned 5.4 years into 9.5.",
-   "shot": "medium-close",
-   "focal_point": "The gap between the ribbons' ends glows; the hourglass in the foreground: '5",
-   "camera": "very slow push toward the door",
-   "lighting": "Low raking sun across the counter, then practical lamps; the hallway lit from a ceiling fixture that stays on as the door recedes.",
-   "technique": [
-    "scene3d",
-    "lightfx",
-    "kinetic-type"
-   ],
-   "components": [
-    "kit/scene3d.js S3 sets, kit/plates.py cached plates, kit/depth.py layers",
-    "kit/lightfx.py (sky, haze, beams, grade)",
-    "kit/motion.py ktext + mReveal/mWordsAt"
-   ],
-   "graphics": [
-    {
-     "kind": "overlay",
-     "what": "5.4 → 9.5 years",
-     "why": "kinetic label on the narration's words; the figure or term must be readable on a phone without sound"
     },
     {
      "kind": "overlay",
@@ -7347,22 +6339,25 @@
      "why": "the evidence class must be visible so a model, estimate or metaphor is never read as an observation"
     }
    ],
-   "rationale": "The ending closes the loop from the first image.",
+   "rationale": "Stillness is the assumption.",
    "meaning": {
-    "what": "That gap turned 5.4 years into 9.5.",
-    "why": "The ending closes the loop from the first image.",
+    "what": "The clock is generous: it assumes prices wait while you save. Prices did not wait: income rose about tenfold and the median new home almost eighteenfold. That gap turned 5.4 years into 9.5.",
+    "why": "Stillness is the assumption.",
     "consequence": "Lands the thesis."
    },
    "world": "w16+w8: Resetting the clock",
    "transition_in": {
-    "motive": "cut on the cue word 'gap' inside Resetting the clock (same world, next development)"
+    "motive": "cut on the cue word 'generous' inside Resetting the clock (same world, next development)"
    },
    "pace": "emotional",
-   "picture": "The gap between the ribbons' ends glows; the hourglass in the foreground: '5.4 → 9.5 years'. The door stays open a crack, warm light beyond.",
+   "picture": "The hallway, symmetrical: the hourglass on a hall table in the foreground, the door at the end with a price tag on its knob. Sand falls; nothing else moves. Then, without a cut: On 'didn't', the door slides back down a lengthening hallway while the sand keeps falling; the camera does not move. Then two ribbons unroll along the floor toward the door: 'median household income ×10' stops short; 'median new home ×18' runs all the way to the door. Then, without a cut: The gap between the ribbons' ends glows; the hourglass in the foreground: '5.4 → 9.5 years'. The door stays open a crack, warm light beyond.",
    "on_screen_text": [
+    "income ×10 since 1970",
+    "median new home ×18",
     "5.4 → 9.5 years"
    ],
    "evidence": [
+    "Conceptual metaphor",
     "Measured data",
     "Modeled calculation"
    ],
@@ -7371,7 +6366,7 @@
     "U.S. Census Bureau, New Residential Sales (median new home sold)",
     "Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still"
    ],
-   "hold_reason": "final emotional hold on the closing line"
+   "hold_reason": "one unbroken image from 'prices wait for you' to 'nine and a half': recede, ribbons, slow push, 5.4 → 9.5 on the glass"
   },
   {
    "id": "s18m",
@@ -7444,29 +6439,40 @@
    "what": "9.5 years lands"
   },
   {
-   "id": "s01b-cut",
+   "id": "s01a-d2",
    "t": 2.93,
-   "medium": "cut",
-   "shot": "s01b"
+   "medium": "character-action",
+   "shot": "s01a",
+   "what": "the same hand pushes the folded mortgage statement off the counter edge"
   },
   {
-   "id": "s01b-d0",
+   "id": "s01a-d3",
    "t": 3.5,
    "medium": "character-action",
-   "shot": "s01b",
+   "shot": "s01a",
    "what": "statement pushed away"
   },
   {
-   "id": "s01c-cut",
+   "id": "s01a-d4",
    "t": 6.34,
-   "medium": "cut",
-   "shot": "s01c"
+   "medium": "camera",
+   "shot": "s01a",
+   "what": "pull back 15% to reveal the jar beside the hourglass",
+   "motivated": "locked close-up with a 2% push; then a 15% pull back, motivated: reveal the jar"
   },
   {
-   "id": "s01c-d1",
+   "id": "s01a-d5",
+   "t": 6.34,
+   "medium": "camera",
+   "shot": "s01a",
+   "what": "pull back to reveal the jar",
+   "motivated": "locked close-up with a 2% push; then a 15% pull back, motivated: reveal the jar"
+  },
+  {
+   "id": "s01a-d6",
    "t": 8.06,
    "medium": "graphic",
-   "shot": "s01c",
+   "shot": "s01a",
    "what": "jar band legible"
   },
   {
@@ -7480,14 +6486,14 @@
    "t": 10.37,
    "medium": "graphic",
    "shot": "s01d",
-   "what": "MODEL prints"
+   "what": "MODEL underlined"
   },
   {
    "id": "s01d-d1",
    "t": 13.47,
    "medium": "graphic",
    "shot": "s01d",
-   "what": "10% line prints"
+   "what": "10% line underlined"
   },
   {
    "id": "s01e-cut",
@@ -7507,7 +6513,7 @@
    "t": 19.66,
    "medium": "graphic",
    "shot": "s01e",
-   "what": "20% · median new home · 2025 line"
+   "what": "20% · median new home · 2025 line underlined"
   },
   {
    "id": "s02a-cut",
@@ -7717,23 +6723,25 @@
    "what": "slips merge into one bar"
   },
   {
-   "id": "s05d-cut",
+   "id": "s05c-d1",
    "t": 92.65,
-   "medium": "cut",
-   "shot": "s05d"
+   "medium": "camera",
+   "shot": "s05c",
+   "what": "lateral slide to the next two rule cards",
+   "motivated": "push to the first card, then a lateral slide along the board to the next two"
   },
   {
-   "id": "s05d-d0",
+   "id": "s05c-d2",
    "t": 93.32,
    "medium": "graphic",
-   "shot": "s05d",
+   "shot": "s05c",
    "what": "no interest"
   },
   {
-   "id": "s05d-d1",
+   "id": "s05c-d3",
    "t": 96.32,
    "medium": "graphic",
-   "shot": "s05d",
+   "shot": "s05c",
    "what": "held still"
   },
   {
@@ -7898,16 +6906,17 @@
    "motivated": "overhead to 30° tilt, motivated: show the stack's depth"
   },
   {
-   "id": "s06e-cut",
+   "id": "s06d-d4",
    "t": 173.37,
-   "medium": "cut",
-   "shot": "s06e"
+   "medium": "graphic",
+   "shot": "s06d",
+   "what": "each overlay gets its chapter tab"
   },
   {
-   "id": "s06e-d0",
+   "id": "s06d-d5",
    "t": 174.8,
    "medium": "graphic",
-   "shot": "s06e",
+   "shot": "s06d",
    "what": "tabs"
   },
   {
@@ -7944,23 +6953,24 @@
    "what": "envelope slides"
   },
   {
-   "id": "s07c-cut",
+   "id": "s07b-d1",
    "t": 197.9,
-   "medium": "cut",
-   "shot": "s07c"
+   "medium": "character-action",
+   "shot": "s07b",
+   "what": "the worker takes the envelope; push in as the glass fills"
   },
   {
-   "id": "s07c-d0",
+   "id": "s07b-d2",
    "t": 198.95,
    "medium": "character-action",
-   "shot": "s07c",
+   "shot": "s07b",
    "what": "turns envelope"
   },
   {
-   "id": "s07c-d1",
+   "id": "s07b-d3",
    "t": 203.14,
    "medium": "data",
-   "shot": "s07c",
+   "shot": "s07b",
    "what": "glass fills to 11.5"
   },
   {
@@ -8249,9 +7259,9 @@
   {
    "id": "s09d-d1",
    "t": 325.64,
-   "medium": "graphic",
+   "medium": "character-action",
    "shot": "s09d",
-   "what": "caption"
+   "what": "turns a page"
   },
   {
    "id": "s09e-cut",
@@ -8415,16 +7425,17 @@
    "what": "2019 seam"
   },
   {
-   "id": "s10e-cut",
+   "id": "s10d-d2",
    "t": 413.28,
-   "medium": "cut",
-   "shot": "s10e"
+   "medium": "graphic",
+   "shot": "s10d",
+   "what": "bracket compares the seam with the drop"
   },
   {
-   "id": "s10e-d0",
+   "id": "s10d-d3",
    "t": 414.04,
    "medium": "graphic",
-   "shot": "s10e",
+   "shot": "s10d",
    "what": "bracket"
   },
   {
@@ -8546,37 +7557,39 @@
    "what": "6.3% sheet"
   },
   {
-   "id": "s11h-cut",
+   "id": "s11g-d2",
    "t": 475.06,
-   "medium": "cut",
-   "shot": "s11h"
+   "medium": "camera",
+   "shot": "s11g",
+   "what": "tilt from the rate sheet down to the calculator tape",
+   "motivated": "locked on the rate sheet, then a tilt down onto the calculator tape"
   },
   {
-   "id": "s11h-d0",
+   "id": "s11g-d3",
    "t": 478.01,
    "medium": "graphic",
-   "shot": "s11h",
+   "shot": "s11g",
    "what": "tape line 1"
   },
   {
-   "id": "s11h-d1",
+   "id": "s11g-d4",
    "t": 482.44,
    "medium": "graphic",
-   "shot": "s11h",
+   "shot": "s11g",
    "what": "tape line 2"
   },
   {
-   "id": "s11h-d2",
+   "id": "s11g-d5",
    "t": 486.88,
    "medium": "data",
-   "shot": "s11h",
+   "shot": "s11g",
    "what": "+41%"
   },
   {
-   "id": "s11h-d3",
+   "id": "s11g-d6",
    "t": 488.35,
    "medium": "character-action",
-   "shot": "s11h",
+   "shot": "s11g",
    "what": "sheet pushed back"
   },
   {
@@ -8633,30 +7646,31 @@
    "what": "19 teal flags"
   },
   {
-   "id": "s12c-cut",
+   "id": "s12b-d2",
    "t": 518.79,
-   "medium": "cut",
-   "shot": "s12c"
+   "medium": "data",
+   "shot": "s12b",
+   "what": "flags flip from 19 teal to 15"
   },
   {
-   "id": "s12c-d0",
+   "id": "s12b-d3",
    "t": 520.7,
    "medium": "data",
-   "shot": "s12c",
+   "shot": "s12b",
    "what": "flags flip to 15"
   },
   {
-   "id": "s12c-d1",
+   "id": "s12b-d4",
    "t": 524.51,
    "medium": "graphic",
-   "shot": "s12c",
+   "shot": "s12b",
    "what": "6.1% board"
   },
   {
-   "id": "s12c-d2",
+   "id": "s12b-d5",
    "t": 526.89,
    "medium": "graphic",
-   "shot": "s12c",
+   "shot": "s12b",
    "what": "4.4%"
   },
   {
@@ -8840,16 +7854,17 @@
    "what": "2025 stack, equal"
   },
   {
-   "id": "s13c-cut",
+   "id": "s13b-d2",
    "t": 616.2,
-   "medium": "cut",
-   "shot": "s13c"
+   "medium": "prop",
+   "shot": "s13b",
+   "what": "two small hourglasses set on the printer"
   },
   {
-   "id": "s13c-d0",
+   "id": "s13b-d3",
    "t": 617.92,
    "medium": "data",
-   "shot": "s13c",
+   "shot": "s13b",
    "what": "two glasses"
   },
   {
@@ -8868,9 +7883,9 @@
   {
    "id": "s13d-d1",
    "t": 624.76,
-   "medium": "graphic",
+   "medium": "character-action",
    "shot": "s13d",
-   "what": "kept pace on price"
+   "what": "the other leans in"
   },
   {
    "id": "s13d2-cut",
@@ -9051,6 +8066,13 @@
    "shot": "s15b"
   },
   {
+   "id": "s15b-d0",
+   "t": 711.61,
+   "medium": "character-action",
+   "shot": "s15b",
+   "what": "crew raises the wall"
+  },
+  {
    "id": "s15b-d1",
    "t": 715.44,
    "medium": "data",
@@ -9058,43 +8080,45 @@
    "what": "board 1.72 M"
   },
   {
-   "id": "s15c-cut",
-   "t": 719.66,
-   "medium": "cut",
-   "shot": "s15c"
-  },
-  {
-   "id": "s15c-d0",
+   "id": "s15b-d2",
    "t": 719.66,
    "medium": "character-action",
-   "shot": "s15c",
+   "shot": "s15b",
    "what": "crew leaves"
   },
   {
-   "id": "s15c-d1",
+   "id": "s15b-d3",
    "t": 722.71,
    "medium": "reveal",
-   "shot": "s15c",
-   "what": "weeds grow"
+   "shot": "s15b",
+   "what": "frame down, weeds grow"
   },
   {
-   "id": "s15c-d2",
+   "id": "s15b-d4",
    "t": 725.38,
    "medium": "data",
-   "shot": "s15c",
+   "shot": "s15b",
    "what": "board −75%"
   },
   {
-   "id": "s15d-cut",
+   "id": "s15b-d5",
    "t": 727.84,
-   "medium": "cut",
-   "shot": "s15d"
+   "medium": "reveal",
+   "shot": "s15b",
+   "what": "2025 half-built frame"
   },
   {
-   "id": "s15d-d1",
+   "id": "s15b-d6",
+   "t": 730.13,
+   "medium": "character-action",
+   "shot": "s15b",
+   "what": "carpenter returns"
+  },
+  {
+   "id": "s15b-d7",
    "t": 732.42,
    "medium": "data",
-   "shot": "s15d",
+   "shot": "s15b",
    "what": "board −45%"
   },
   {
@@ -9192,30 +8216,32 @@
    "what": "board +42%"
   },
   {
-   "id": "s16b-cut",
+   "id": "s16a-d2",
    "t": 786.5,
-   "medium": "cut",
-   "shot": "s16b"
+   "medium": "camera",
+   "shot": "s16a",
+   "what": "push into the yard's clipboard",
+   "motivated": "medium, slight push"
   },
   {
-   "id": "s16b-d0",
+   "id": "s16a-d3",
    "t": 787.45,
    "medium": "diagram",
-   "shot": "s16b",
+   "shot": "s16a",
    "what": "cost stack rises"
   },
   {
-   "id": "s16b-d1",
+   "id": "s16a-d4",
    "t": 791.74,
    "medium": "diagram",
-   "shot": "s16b",
+   "shot": "s16a",
    "what": "crosses the line"
   },
   {
-   "id": "s16b-d2",
+   "id": "s16a-d5",
    "t": 794.6,
    "medium": "reveal",
-   "shot": "s16b",
+   "shot": "s16a",
    "what": "tarped frame"
   },
   {
@@ -9229,33 +8255,28 @@
    "t": 801.58,
    "medium": "diagram",
    "shot": "s16c",
-   "what": "lot lines"
+   "what": "lot lines and zoning overlay"
   },
   {
    "id": "s16c-d2",
-   "t": 804.09,
-   "medium": "diagram",
-   "shot": "s16c",
-   "what": "zoning overlay"
-  },
-  {
-   "id": "s16d-cut",
    "t": 805.75,
-   "medium": "cut",
-   "shot": "s16d"
+   "medium": "camera",
+   "shot": "s16c",
+   "what": "tilt up to the clerk",
+   "motivated": "high angle on the plat, then a tilt up to the clerk and the pile"
   },
   {
-   "id": "s16d-d0",
+   "id": "s16c-d3",
    "t": 806.59,
    "medium": "character-action",
-   "shot": "s16d",
+   "shot": "s16c",
    "what": "stamp and pile"
   },
   {
-   "id": "s16d-d1",
+   "id": "s16c-d4",
    "t": 810.76,
    "medium": "prop",
-   "shot": "s16d",
+   "shot": "s16c",
    "what": "calendar flips"
   },
   {
@@ -9292,31 +8313,33 @@
    "what": "opens report"
   },
   {
-   "id": "s17b-cut",
+   "id": "s17a-d1",
    "t": 828.73,
-   "medium": "cut",
-   "shot": "s17b"
+   "medium": "camera",
+   "shot": "s17a",
+   "what": "tilt down from the reader to the dated strip on the table",
+   "motivated": "top-down"
   },
   {
-   "id": "s17b-d0",
+   "id": "s17a-d2",
    "t": 831.02,
    "medium": "graphic",
-   "shot": "s17b",
+   "shot": "s17a",
    "what": "2011 entry"
   },
   {
-   "id": "s17b-d1",
+   "id": "s17a-d3",
    "t": 836.9,
    "medium": "camera",
-   "shot": "s17b",
+   "shot": "s17a",
    "what": "slide along the strip to the crisis entry",
-   "motivated": "top-down slide along the strip"
+   "motivated": "top-down"
   },
   {
-   "id": "s17b-d2",
+   "id": "s17a-d4",
    "t": 838.62,
    "medium": "graphic",
-   "shot": "s17b",
+   "shot": "s17a",
    "what": "crisis entry"
   },
   {
@@ -9387,16 +8410,17 @@
    "what": "inner rings"
   },
   {
-   "id": "s17f-cut",
+   "id": "s17e-d3",
    "t": 883.9,
-   "medium": "cut",
-   "shot": "s17f"
+   "medium": "graphic",
+   "shot": "s17e",
+   "what": "down arrows on every ring"
   },
   {
-   "id": "s17f-d0",
+   "id": "s17e-d4",
    "t": 884.85,
    "medium": "graphic",
-   "shot": "s17f",
+   "shot": "s17e",
    "what": "arrows"
   },
   {
@@ -9420,16 +8444,17 @@
    "what": "column 2"
   },
   {
-   "id": "s17h-cut",
+   "id": "s17g-d2",
    "t": 901.2,
-   "medium": "cut",
-   "shot": "s17h"
+   "medium": "prop",
+   "shot": "s17g",
+   "what": "grey stamp beneath both columns"
   },
   {
-   "id": "s17h-d0",
+   "id": "s17g-d3",
    "t": 902.63,
    "medium": "prop",
-   "shot": "s17h",
+   "shot": "s17g",
    "what": "stamp"
   },
   {
@@ -9441,16 +8466,16 @@
   {
    "id": "s17i-d0",
    "t": 907.81,
-   "medium": "graphic",
+   "medium": "data",
    "shot": "s17i",
-   "what": "local story line"
+   "what": "line draws from 1970"
   },
   {
    "id": "s17i-d1",
    "t": 911.36,
    "medium": "data",
    "shot": "s17i",
-   "what": "line draws"
+   "what": "line reaches 2008"
   },
   {
    "id": "s17i-d2",
@@ -9533,23 +8558,24 @@
    "what": "AHS 2023 ratios line"
   },
   {
-   "id": "s18d-cut",
+   "id": "s18c-d3",
    "t": 960.38,
-   "medium": "cut",
-   "shot": "s18d"
+   "medium": "data",
+   "shot": "s18c",
+   "what": "household income bar fills to 35% behind the envelopes"
   },
   {
-   "id": "s18d-d0",
+   "id": "s18c-d4",
    "t": 962.24,
    "medium": "data",
-   "shot": "s18d",
+   "shot": "s18c",
    "what": "bar 35%"
   },
   {
-   "id": "s18d-d1",
+   "id": "s18c-d5",
    "t": 964.71,
    "medium": "graphic",
-   "shot": "s18d",
+   "shot": "s18c",
    "what": "exclusions line"
   },
   {
@@ -9642,50 +8668,53 @@
    "what": "sand keeps falling; the price tag on the knob turns slightly"
   },
   {
-   "id": "s18j-cut",
+   "id": "s18i-d1",
    "t": 1012.29,
-   "medium": "cut",
-   "shot": "s18j"
+   "medium": "reveal",
+   "shot": "s18i",
+   "what": "on 'didn't' the door slides back down a lengthening hallway; the camera does not move"
   },
   {
-   "id": "s18j-d0",
+   "id": "s18i-d2",
    "t": 1012.29,
    "medium": "3d",
-   "shot": "s18j",
+   "shot": "s18i",
    "what": "door recedes"
   },
   {
-   "id": "s18j-d1",
+   "id": "s18i-d3",
    "t": 1015.22,
    "medium": "data",
-   "shot": "s18j",
+   "shot": "s18i",
    "what": "×10 ribbon"
   },
   {
-   "id": "s18j-d2",
+   "id": "s18i-d4",
    "t": 1020.83,
    "medium": "data",
-   "shot": "s18j",
+   "shot": "s18i",
    "what": "×18 ribbon"
   },
   {
-   "id": "s18l-cut",
+   "id": "s18i-d5",
    "t": 1025.38,
-   "medium": "cut",
-   "shot": "s18l"
+   "medium": "camera",
+   "shot": "s18i",
+   "what": "a very slow push toward the door begins on 'That gap'",
+   "motivated": "locked and symmetrical while the door recedes; then a very slow push toward the door"
   },
   {
-   "id": "s18l-d0",
+   "id": "s18i-d6",
    "t": 1027.0,
    "medium": "data",
-   "shot": "s18l",
+   "shot": "s18i",
    "what": "gap between the ribbons glows"
   },
   {
-   "id": "s18l-d1",
+   "id": "s18i-d7",
    "t": 1030.24,
    "medium": "graphic",
-   "shot": "s18l",
+   "shot": "s18i",
    "what": "5.4 → 9.5"
   },
   {
@@ -9719,38 +8748,20 @@
  "text": [
   {
    "text": "9.5 years",
-   "t0": 0.7,
-   "t1": 2.93,
+   "t0": 1.43,
+   "t1": 9.75,
    "role": "key"
+  },
+  {
+   "text": "Model · not real savings / 10% of median household income a year / toward 20% down · 2025 median new home / no interest · prices and pay held still",
+   "t0": 0.0,
+   "t1": 9.75,
+   "role": "support"
   },
   {
    "text": "the down payment",
    "t0": 7.04,
    "t1": 9.75,
-   "role": "key"
-  },
-  {
-   "text": "Model · not real savings",
-   "t0": 10.45,
-   "t1": 15.95,
-   "role": "key"
-  },
-  {
-   "text": "10% of household income a year",
-   "t0": 11.25,
-   "t1": 15.95,
-   "role": "support"
-  },
-  {
-   "text": "20% down · median new home",
-   "t0": 16.64,
-   "t1": 22.69,
-   "role": "key"
-  },
-  {
-   "text": "2025",
-   "t0": 17.45,
-   "t1": 22.69,
    "role": "support"
   },
   {
@@ -9815,7 +8826,7 @@
   },
   {
    "text": "Why Buying a House in America Got So Hard",
-   "t0": 69.96,
+   "t0": 69.81,
    "t1": 74.24,
    "role": "key"
   },
@@ -9846,20 +8857,20 @@
   {
    "text": "household income",
    "t0": 88.51,
-   "t1": 92.65,
+   "t1": 99.87,
    "role": "key"
   },
   {
    "text": "everyone in the household combined",
    "t0": 89.31,
-   "t1": 92.65,
+   "t1": 99.87,
    "role": "support"
   },
   {
    "text": "no interest",
    "t0": 93.35,
    "t1": 99.87,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "prices and pay held still",
@@ -9942,30 +8953,24 @@
   {
    "text": "cost to build",
    "t0": 160.18,
-   "t1": 173.37,
+   "t1": 181.07,
    "role": "key"
   },
   {
    "text": "land under it",
    "t0": 160.98,
-   "t1": 173.37,
+   "t1": 181.07,
    "role": "support"
   },
   {
    "text": "buyers competing for homes",
    "t0": 161.78,
-   "t1": 173.37,
+   "t1": 181.07,
    "role": "support"
   },
   {
-   "text": "can push the price up",
+   "text": "can push the price up / more in chapters 3 and 5",
    "t0": 174.07,
-   "t1": 181.07,
-   "role": "key"
-  },
-  {
-   "text": "returns in chapters 3 and 5",
-   "t0": 174.87,
    "t1": 181.07,
    "role": "support"
   },
@@ -9982,13 +8987,7 @@
    "role": "support"
   },
   {
-   "text": "one paycheck",
-   "t0": 194.23,
-   "t1": 197.9,
-   "role": "key"
-  },
-  {
-   "text": "one man's full-time pay",
+   "text": "men · median full-time, year-round pay",
    "t0": 198.6,
    "t1": 208.93,
    "role": "key"
@@ -10000,7 +8999,7 @@
    "role": "support"
   },
   {
-   "text": "one woman's full-time pay",
+   "text": "women · median full-time, year-round pay",
    "t0": 209.63,
    "t1": 219.97,
    "role": "key"
@@ -10025,7 +9024,7 @@
   },
   {
    "text": "2 · The Rate Wall",
-   "t0": 248.08,
+   "t0": 247.93,
    "t1": 250.88,
    "role": "key"
   },
@@ -10114,12 +9113,6 @@
    "role": "key"
   },
   {
-   "text": "1981 payment took more of income",
-   "t0": 318.0,
-   "t1": 329.77,
-   "role": "key"
-  },
-  {
    "text": "price: 2.7 yrs of income",
    "t0": 330.47,
    "t1": 340.92,
@@ -10194,24 +9187,24 @@
   {
    "text": "mortgage rates, 1979–2025",
    "t0": 401.99,
-   "t1": 413.28,
+   "t1": 417.14,
    "role": "key"
   },
   {
    "text": "2019: source changes",
    "t0": 402.79,
-   "t1": 413.28,
+   "t1": 417.14,
    "role": "support"
   },
   {
    "text": "a few tenths vs 14% → 6%",
    "t0": 413.98,
    "t1": 417.14,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "3 · The Window That Closed",
-   "t0": 417.34,
+   "t0": 417.19,
    "t1": 420.14,
    "role": "key"
   },
@@ -10260,14 +9253,14 @@
   {
    "text": "2025: 6.3%",
    "t0": 471.39,
-   "t1": 475.06,
+   "t1": 490.38,
    "role": "key"
   },
   {
    "text": "same loan, 2025 price",
    "t0": 475.76,
    "t1": 490.38,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "3.3% → 6.3%",
@@ -10302,30 +9295,24 @@
   {
    "text": "end of 2021: 64% under 4%",
    "t0": 511.32,
-   "t1": 518.79,
+   "t1": 528.87,
    "role": "key"
   },
   {
    "text": "each house ≈ 1/30 of mortgages",
    "t0": 512.12,
-   "t1": 518.79,
+   "t1": 528.87,
    "role": "support"
   },
   {
    "text": "mid-2026: about half under 4%",
    "t0": 519.49,
    "t1": 528.87,
-   "role": "key"
-  },
-  {
-   "text": "new loans: 6.1%",
-   "t0": 520.29,
-   "t1": 528.87,
    "role": "support"
   },
   {
-   "text": "average outstanding: 4.4%",
-   "t0": 521.09,
+   "text": "new purchase loans: 6.1% (Q4 2025) / average outstanding: 4.4% (mid-2026)",
+   "t0": 520.29,
    "t1": 528.87,
    "role": "support"
   },
@@ -10403,7 +9390,7 @@
   },
   {
    "text": "4 · One Paycheck, Two Paychecks",
-   "t0": 592.62,
+   "t0": 592.47,
    "t1": 595.42,
    "role": "key"
   },
@@ -10416,26 +9403,20 @@
   {
    "text": "two earners: 2.9 years (1987)",
    "t0": 604.37,
-   "t1": 616.2,
+   "t1": 622.47,
    "role": "key"
   },
   {
    "text": "2.9 years (2025)",
    "t0": 605.17,
-   "t1": 616.2,
+   "t1": 622.47,
    "role": "support"
   },
   {
    "text": "clock: 5.7 → 5.9 years",
    "t0": 616.9,
    "t1": 622.47,
-   "role": "key"
-  },
-  {
-   "text": "kept pace on price",
-   "t0": 623.17,
-   "t1": 626.84,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "payment: 14% → 17.5% (2021→2025)",
@@ -10511,7 +9492,7 @@
   },
   {
    "text": "5 · Why Prices Ran Ahead",
-   "t0": 696.56,
+   "t0": 696.41,
    "t1": 699.36,
    "role": "key"
   },
@@ -10523,21 +9504,21 @@
   },
   {
    "text": "2005: 1.72 million starts",
-   "t0": 712.12,
-   "t1": 719.66,
+   "t0": 715.44,
+   "t1": 736.02,
    "role": "key"
   },
   {
    "text": "2011: 431,000 · −75%",
-   "t0": 720.36,
-   "t1": 727.84,
-   "role": "key"
+   "t0": 725.38,
+   "t1": 736.02,
+   "role": "support"
   },
   {
    "text": "2025: 940,000 · still −45%",
-   "t0": 728.54,
+   "t0": 732.42,
    "t1": 736.02,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "homes completed per 100 new households",
@@ -10590,20 +9571,20 @@
   {
    "text": "construction materials +42%",
    "t0": 778.07,
-   "t1": 786.5,
+   "t1": 796.58,
    "role": "key"
   },
   {
    "text": "2020 → 2025",
    "t0": 778.87,
-   "t1": 786.5,
+   "t1": 796.58,
    "role": "support"
   },
   {
    "text": "higher costs → higher break-even price",
    "t0": 787.2,
    "t1": 796.58,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "projects can stall",
@@ -10613,19 +9594,19 @@
   },
   {
    "text": "rules limit homes per lot",
-   "t0": 797.28,
-   "t1": 805.75,
-   "role": "key"
-  },
-  {
-   "text": "approvals can take years",
-   "t0": 806.45,
+   "t0": 801.58,
    "t1": 813.81,
    "role": "key"
   },
   {
+   "text": "approvals can take years",
+   "t0": 806.59,
+   "t1": 813.81,
+   "role": "support"
+  },
+  {
    "text": "fewer homes where people want to live",
-   "t0": 807.25,
+   "t0": 809.92,
    "t1": 813.81,
    "role": "support"
   },
@@ -10636,7 +9617,7 @@
    "role": "key"
   },
   {
-   "text": "not sized",
+   "text": "effect not sized",
    "t0": 815.31,
    "t1": 822.46,
    "role": "support"
@@ -10644,14 +9625,14 @@
   {
    "text": "large investors in single-family rentals",
    "t0": 823.16,
-   "t1": 828.73,
+   "t1": 843.17,
    "role": "key"
   },
   {
    "text": "late 2011: none over 1,000 homes",
    "t0": 829.43,
    "t1": 843.17,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "grew from the foreclosure crisis",
@@ -10678,13 +9659,13 @@
    "role": "support"
   },
   {
-   "text": "but they cluster",
+   "text": "owners of >1,000 homes · June 2022",
    "t0": 856.81,
    "t1": 867.7,
    "role": "key"
   },
   {
-   "text": "Atlanta ≈25% of SF rentals",
+   "text": "Atlanta ≈25% of single-family rentals",
    "t0": 857.61,
    "t1": 867.7,
    "role": "support"
@@ -10696,62 +9677,62 @@
    "role": "support"
   },
   {
-   "text": "six metros · 2024 · ≥5,000 homes",
-   "t0": 868.4,
-   "t1": 883.9,
-   "role": "key"
-  },
-  {
-   "text": "rentals: 4–22%",
-   "t0": 869.2,
-   "t1": 883.9,
-   "role": "support"
-  },
-  {
-   "text": "all single-family homes: ≤ about 3%",
-   "t0": 870.0,
-   "t1": 883.9,
-   "role": "support"
-  },
-  {
-   "text": "holdings fell in 2024",
-   "t0": 884.6,
+   "text": "owners of ≥5,000 homes, in ≥5 metros / six selected metros · 2024 · not national",
+   "t0": 868.08,
    "t1": 887.31,
    "role": "key"
   },
   {
+   "text": "share of single-family rentals: 4–22%",
+   "t0": 875.32,
+   "t1": 887.31,
+   "role": "support"
+  },
+  {
+   "text": "share of all single-family homes: ≤3%",
+   "t0": 880.66,
+   "t1": 887.31,
+   "role": "support"
+  },
+  {
+   "text": "holdings fell in all six · 2024",
+   "t0": 884.6,
+   "t1": 887.31,
+   "role": "support"
+  },
+  {
    "text": "may have contributed to higher prices, rents",
    "t0": 888.01,
-   "t1": 901.2,
+   "t1": 906.52,
    "role": "key"
   },
   {
    "text": "helped stabilize some neighborhoods",
    "t0": 888.81,
-   "t1": 901.2,
+   "t1": 906.52,
    "role": "support"
   },
   {
    "text": "2020s effect: not measured",
    "t0": 901.9,
    "t1": 906.52,
-   "role": "key"
+   "role": "support"
   },
   {
-   "text": "part of the local story",
-   "t0": 907.22,
+   "text": "2008: 4.6 years · before they appeared",
+   "t0": 918.22,
    "t1": 922.85,
    "role": "key"
   },
   {
-   "text": "2008: 4.6 years · before they appeared",
-   "t0": 908.02,
+   "text": "band: timing only, not an effect",
+   "t0": 919.94,
    "t1": 922.85,
    "role": "support"
   },
   {
    "text": "6 · Resetting the Clock",
-   "t0": 923.05,
+   "t0": 922.9,
    "t1": 925.85,
    "role": "key"
   },
@@ -10776,26 +9757,20 @@
   {
    "text": "principal · interest · tax · insurance",
    "t0": 942.42,
-   "t1": 960.38,
+   "t1": 967.12,
    "role": "key"
   },
   {
    "text": "≈ $2,500 a month",
    "t0": 943.22,
-   "t1": 960.38,
-   "role": "support"
-  },
-  {
-   "text": "Estimate",
-   "t0": 944.02,
-   "t1": 960.38,
+   "t1": 967.12,
    "role": "support"
   },
   {
    "text": "≈ 35% of median household income",
    "t0": 961.08,
    "t1": 967.12,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "before repairs, utilities, fees",
@@ -10822,46 +9797,40 @@
    "role": "support"
   },
   {
-   "text": "most of all on one income",
+   "text": "rates ≈ 2× the 2021 low",
    "t0": 979.24,
    "t1": 990.62,
    "role": "key"
   },
   {
-   "text": "rates ≈ 2× the 2021 low",
-   "t0": 980.04,
-   "t1": 990.62,
-   "role": "support"
-  },
-  {
    "text": "highest: one income, costly regions",
-   "t0": 991.32,
+   "t0": 992.2,
    "t1": 1003.16,
    "role": "key"
   },
   {
-   "text": "two incomes: 2.9 → 2.9 years",
-   "t0": 992.12,
+   "text": "two incomes: 2.9 → 2.9 years (1987→2025)",
+   "t0": 998.9,
    "t1": 1003.16,
    "role": "support"
   },
   {
    "text": "income ×10 since 1970",
    "t0": 1012.99,
-   "t1": 1025.38,
+   "t1": 1033.98,
    "role": "key"
   },
   {
    "text": "median new home ×18",
    "t0": 1013.79,
-   "t1": 1025.38,
+   "t1": 1033.98,
    "role": "support"
   },
   {
    "text": "5.4 → 9.5 years",
    "t0": 1026.08,
    "t1": 1033.98,
-   "role": "key"
+   "role": "support"
   },
   {
    "text": "Sources: Census, FHFA, BLS, GAO, Federal Reserve Board",

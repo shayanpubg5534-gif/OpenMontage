@@ -6,7 +6,7 @@
 |---|---|
 | `../phase4_final/NARRATION_CLEAN.md` | Final narration (Revision 5), 1,994 words, estimate 17:05–17:14 |
 | `../treatment.md` (from `../treatment.json`) | Thesis, arc, worlds, motifs, signature, 13 sequences with concepts considered |
-| `STORYBOARD.md` | 18 scenes and 118 shots aligned to the narration, each scene with its six §3F choices |
+| `STORYBOARD.md` | 18 scenes and 99 shots aligned to the narration, each scene with its six §3F choices |
 | `scene_plan.json` | The same plan in kit form (`"direction": 2`), with 343 timed events and 192 on-screen text items |
 | `checks.json`, `pacing_report.json` | Builder checks and the `kit.pacing` report |
 | `build_treatment.py`, `build_storyboard.py`, `sb_*.py`, `timing.py` | Sources; rerun to regenerate everything above |
@@ -247,11 +247,12 @@ Chosen because each exercises something new or risky, so problems show up before
 
 | Test | Clip | What it proves | Pass criteria |
 |---|---|---|---|
-| T1 Cold open | 0:00–0:32 | Hourglass component; deterministic sand; tag printing on Whisper words; counter time-slip; hook pacing | Sand identical across renders (qc.mjs determinism); tag lines within 0.15 s of their words; 1970 slip reads as the same place |
+| T1 Cold open | 0:00–0:53 (through the 1981 paradox and the rate revelation, s01a to s03e) | Hourglass component; deterministic sand; the complete model tag legible from the first frame; counter time-slip to 1970; the 1981 loan desk, split-flap rate board and the 1981 glass against the 2025 ghost; hook pacing | Sand identical across renders (qc.mjs determinism); the full tag readable at frame 1 on a phone; labels within 0.15 s of their words; the 1970 slip reads as the same place; '14%+' and 'more than 2 years sooner' land on their words |
 | T2 The two walls | 6:20–6:41 | scene3d walls; Open Peeps mason holding bricks (contact_check); course-level time-lapse; crane | No detached or popping props; chalk lines never move; corner tag always visible |
 | T3 Lock-in street | 8:25–9:19 | 30-lot iso array driven by the Ledger; dusk lighting with practicals; the translucent inferred layer; porch acting | Flag counts equal the Ledger at every frame (figure_check); colour-blind check of the three bands; readable at 540p |
 | T4 Construction time-lapse | 11:51–12:16 | Locked camera across three cached year plates; weeds growth; crew entering and leaving; permit counters | No camera drift between plates; counters match NRC values; each year identifiable without its label |
 | T5 Ending | 16:43–17:13 | Receding-door set extension with a locked camera; ribbons; final hold | The door move reads on a phone; ribbons proportional (×10 vs ×18); no layout collisions (layout_check) |
+| T7 One paycheck, then two | about 3:13–3:53 (c1_08.1 to c1_09.2; s07b to s07e) | The payroll window from inside the booth; Open Peeps worker acting at the grille; each glass filling 5.2 → 11.5 and 8.8 → 13.7; the follow-the-envelope cut back to the 2025 apartment for "It has two." | Glass levels match the model at every frame (figure_check); grille never reads as bars of a cell; worker keeps contact with the ledge; the reveal lands on "two" |
 | T6 Mobile check | stills at 0:23, 4:20, 6:42, 11:20, 14:20 | Split-flap board, a standalone chart, the relief table, the metro rings | Every label legible on a 6-inch phone at 540p; caption band clear |
 
 Each test would be a short `render.py range` preview at 1080p, checked with `layout_check.mjs`, `figure_check.mjs`, `contact_check.mjs`, `qc.mjs` and a frame review, before the hero stills batch is presented for the storyboard gate (`kit.treatment --gate motion`).
@@ -275,14 +276,11 @@ Each test would be a short `render.py range` preview at 1080p, checked with `lay
 |---|---|
 | `python -m kit.treatment …/treatment.json` | 13 sequences, 0 errors, 0 warnings |
 | `python -m kit.treatment … --gate motion` | Blocks animation, as intended, until the 5 hero storyboards (q0, q2c, q3b, q5, q6) have approved key frames |
-| `python -m kit.scene_plan …/phase5/scene_plan.json` | 118 shots, 0 errors, 0 warnings |
-| `python -m kit.pacing plan …/phase5/scene_plan.json` | 0 high, 58 medium (see below) |
+| `python -m kit.scene_plan …/phase5/scene_plan.json` | 99 shots, 0 errors, 0 warnings (Phase 6A; 118 in Phase 5) |
+| `python -m kit.pacing plan …/phase5/scene_plan.json` | 0 high, 34 medium in Phase 6A (58 in Phase 5; see `../phase6a/PACING_REVIEW.md`) |
 | Builder checks (`checks.json`) | worlds, order, evidence badges, sources, label length, text lines, reading time, acting: 0 issues each |
 
-The 58 medium pacing notes are accepted for now with reasons, and are re-measured on the render (`kit.pacing film`):
-- 36 windows run at 1.0–1.5× the cognitive-load budget, in passages where a figure, its label and captions arrive together. The fix, if the render confirms it, is to delay a support label rather than cut a figure.
-- 21 windows have 1.1–1.3× the new-composition budget at chapter turns and in the hook.
-- One chapter card has exactly its minimum reading time.
+Phase 6A review: 19 cuts became development inside one composition (118 to 99 shots; `sb_merges.py` and three folds in the scene files), and supporting text is staggered on its own words. The remaining 34 medium notes (25 cognitive load at 1.0 to 1.2×, 9 new compositions at chapter turns) are re-measured on the rendered test scenes with `kit.pacing film`. No figure, disclosure, badge or credit was removed. Details: `../phase6a/PACING_REVIEW.md`.
 
 Two highs found on the first pass were fixed in the plan, not waived. "It has two" became part of one continuous move. The wall reversal was merged into the 1981 walls shot, instead of a 2.9 s composition.
 

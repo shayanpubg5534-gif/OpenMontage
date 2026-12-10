@@ -60,6 +60,8 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q1: the hourglass sand settles into a calendar grid of years: grain-to-grid match
 
+**Storyboard:** `phase6a/frames/k01.png` (s01a at 0:01: Frame 1: the hourglass wears its full model tag) · `phase6a/frames/k02.png` (s01a at 0:08: Pull back: the down-payment jar) · `phase6a/frames/k03.png` (s02a at 0:25: Time-slip: the same counter in 1970) · `phase6a/frames/k04.png` (s03c at 0:39: 1981 loan desk: the rate board) · `phase6a/frames/k05.png` (s03e at 0:51: 1981 glass against the 2025 ghost)
+
 ## q1: c1_01.1 to c1_04.2 (see phase4_final/SCRIPT_ANNOTATED.md)
 
 - **Understand:** The down-payment clock is a what-if: household income means the whole household, savings earn nothing and prices hold still. 1970: $23k home, under $9k income, 5.4 years. 2025: $417k, $87k, 9.5 years.
@@ -186,6 +188,8 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q3: spring light floods the path as the mason takes the porch wall down: 2020
 
+**Storyboard:** `phase6a/frames/k09.png` (s10a at 6:25: The two walls) · `phase6a/frames/k10.png` (s10b at 6:33: 1981: stopped at the payment wall)
+
 ## q3: c3_01.1 to c3_05.2 (see phase4_final/SCRIPT_ANNOTATED.md)
 
 - **Understand:** Around 2020 the payment wall dropped (20.5%, lowest since 1972; 2021 rate 3.1%). The entry wall stayed (4.9 years of income). Then prices rose 52% (repeat-sales index, 2020–25) and rates doubled to 6.3%: +41% P&I. The clock peaked in 2022 (11.65 years) and the payment share in 2023.
@@ -227,6 +231,8 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 **Accuracy:** Icon array: each house = 1/30 of outstanding mortgages; shares from FHFA NMDB; rounding stated. Listings effect: inferred, never counted; the for-sale signs are not tied to any number. The three levers are 'what it would take', not forecasts; each on its own dial.
 
 **Transitions:** → q4: a porch light clicks off; its glow becomes the lamp over a 1987 Census desk
+
+**Storyboard:** `phase6a/frames/k11.png` (s12a at 8:27: Dusk porch: the cheap loan stays) · `phase6a/frames/k12.png` (s12b at 8:34: The street as a count: 19 of 30)
 
 ## q4: c4_01.1 to c4_05.3 (see phase4_final/SCRIPT_ANNOTATED.md)
 
@@ -270,6 +276,8 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q5b: the camera follows a 'sold' rental sign from the lot to a map pin in a reading room
 
+**Storyboard:** `phase6a/frames/k13.png` (s15b at 11:56: One lot, 2005: the framing crew) · `phase6a/frames/k14.png` (s15b at 12:04: Same lot, 2011: weeds) · `phase6a/frames/k15.png` (s15b at 12:12: Same lot, 2025: the carpenter returns)
+
 ## q5b: c5_06.1 to c5_09.2 (see phase4_final/SCRIPT_ANNOTATED.md)
 
 - **Understand:** Large investors: none owned over 1,000 homes in late 2011; by June 2022 the 32 largest held about 450,000 homes, about 3% of single-family rentals nationally. They cluster: Atlanta about a quarter of rentals (may be overstated). In six metros (2024), owners of 5,000+ held 4–22% of rentals but at most about 3% of all single-family homes; holdings fell in 2024. Effects: may have raised prices and rents where concentrated, also stabilized some neighborhoods; 2020s affordability not measured. The national gap was already 4.6 years by 2008.
@@ -311,3 +319,5 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 **Accuracy:** The receding door is a metaphor for prices moving during saving; no measurement implied. The x10 and x18 are nominal medians (Census H-5, NRS). PITI is an estimate using AHS 2023 ratios; tagged ESTIMATE.
 
 **Transitions:** → end: the door closes softly; the end screen plays over the warm hallway wall
+
+**Storyboard:** `phase6a/frames/k16.png` (s18a at 15:30: Evening counter: three clocks) · `phase6a/frames/k17.png` (s18i at 17:08: The receding door)

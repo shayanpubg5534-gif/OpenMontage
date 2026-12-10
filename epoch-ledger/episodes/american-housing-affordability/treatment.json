@@ -200,7 +200,28 @@
      "motive": "the hourglass sand settles into a calendar grid of years: grain-to-grid match"
     }
    ],
-   "storyboard": [],
+   "storyboard": [
+    {
+     "frame": "phase6a/frames/k01.png",
+     "shows": "s01a at 0:01: Frame 1: the hourglass wears its full model tag"
+    },
+    {
+     "frame": "phase6a/frames/k02.png",
+     "shows": "s01a at 0:08: Pull back: the down-payment jar"
+    },
+    {
+     "frame": "phase6a/frames/k03.png",
+     "shows": "s02a at 0:25: Time-slip: the same counter in 1970"
+    },
+    {
+     "frame": "phase6a/frames/k04.png",
+     "shows": "s03c at 0:39: 1981 loan desk: the rate board"
+    },
+    {
+     "frame": "phase6a/frames/k05.png",
+     "shows": "s03e at 0:51: 1981 glass against the 2025 ghost"
+    }
+   ],
    "approved": false,
    "pace": "hook",
    "steps": [
@@ -668,7 +689,16 @@
      "motive": "spring light floods the path as the mason takes the porch wall down: 2020"
     }
    ],
-   "storyboard": [],
+   "storyboard": [
+    {
+     "frame": "phase6a/frames/k09.png",
+     "shows": "s10a at 6:25: The two walls"
+    },
+    {
+     "frame": "phase6a/frames/k10.png",
+     "shows": "s10b at 6:33: 1981: stopped at the payment wall"
+    }
+   ],
    "approved": false,
    "pace": "diagram",
    "steps": [
@@ -812,7 +842,16 @@
      "motive": "a porch light clicks off; its glow becomes the lamp over a 1987 Census desk"
     }
    ],
-   "storyboard": [],
+   "storyboard": [
+    {
+     "frame": "phase6a/frames/k11.png",
+     "shows": "s12a at 8:27: Dusk porch: the cheap loan stays"
+    },
+    {
+     "frame": "phase6a/frames/k12.png",
+     "shows": "s12b at 8:34: The street as a count: 19 of 30"
+    }
+   ],
    "approved": false,
    "pace": "mechanism",
    "steps": [
@@ -966,7 +1005,20 @@
      "motive": "the camera follows a 'sold' rental sign from the lot to a map pin in a reading room"
     }
    ],
-   "storyboard": [],
+   "storyboard": [
+    {
+     "frame": "phase6a/frames/k13.png",
+     "shows": "s15b at 11:56: One lot, 2005: the framing crew"
+    },
+    {
+     "frame": "phase6a/frames/k14.png",
+     "shows": "s15b at 12:04: Same lot, 2011: weeds"
+    },
+    {
+     "frame": "phase6a/frames/k15.png",
+     "shows": "s15b at 12:12: Same lot, 2025: the carpenter returns"
+    }
+   ],
    "approved": false,
    "pace": "mechanism",
    "steps": [
@@ -1115,7 +1167,16 @@
      "motive": "the door closes softly; the end screen plays over the warm hallway wall"
     }
    ],
-   "storyboard": [],
+   "storyboard": [
+    {
+     "frame": "phase6a/frames/k16.png",
+     "shows": "s18a at 15:30: Evening counter: three clocks"
+    },
+    {
+     "frame": "phase6a/frames/k17.png",
+     "shows": "s18i at 17:08: The receding door"
+    }
+   ],
    "approved": false,
    "pace": "emotional",
    "steps": [

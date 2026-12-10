@@ -3,7 +3,7 @@
 Phase 5 planning for approval. Nothing here is animated, voiced or rendered.
 
 - Narration: final script, Revision 5 (`../phase4_final/`), 125 sentences, estimated 17:13.5 plus a 12 s end screen.
-- 18 scenes, 118 shots, 16 worlds (all new to the series). Treatment: `../treatment.md`. Production plan, execution plans, transitions, retention and test scenes: `PRODUCTION_PLAN.md`.
+- 18 scenes, 99 shots, 17 worlds (all new to the series). Treatment: `../treatment.md`. Production plan, execution plans, transitions, retention and test scenes: `PRODUCTION_PLAN.md`.
 - Times are estimates from the narration calibration. After narration is generated, each shot is re-keyed to its cue word (Whisper word times), so a shot's length can move by a second or two.
 
 ## Evidence labels used on screen
@@ -55,56 +55,36 @@ Every element that carries a number or a claim shows one of these. Its wording o
 5. Depth and spatial relationships: Foreground mug rim (defocused), mid-ground hourglass and jar, background door and window. Three plates from one scene3d set (depth.layered).
 6. Animation and transition language: Hand flips the hourglass on the word 'years'; sand is a deterministic particle stream; slow 3% push over the scene. The paper tag on the glass prints its lines on the words that name them. Exit by the counter time-slip.
 
-**s01a** · 0:00.0–0:02.9 (2.9 s) · close-up · pace: hook · cue: “years”
+**s01a** · 0:00.0–0:09.8 (9.8 s) · close-up · pace: hook · cue: “years”
 
-- Narration: Nine and a half years.
-- Picture: A hand turns the hourglass over on 'years'. Sand starts to fall. The figure lands on the counter edge in Fraunces, gold.
-- Camera: locked close-up, 2% push
-- On screen: 9.5 years
-- Evidence: Modeled calculation, Conceptual metaphor
-- Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still
+- Narration: Nine and a half years. Not to pay off a house. Just to save the down payment.
+- Picture: Frame 1: the hourglass on the counter already wears its paper tag, printed in full and readable at phone size: MODEL · not real savings / 10% of median household income a year / toward 20% down · 2025 median new home / no interest · prices and pay held still. A hand turns the glass over on 'years'; sand starts to fall; '9.5 years' lands on the counter edge in Fraunces, deep amber. Then, without a cut: The hand slides a folded mortgage statement off the counter edge, out of frame: not that. Then, without a cut: Pull back: a glass jar beside the hourglass, a few bills inside, a paper band reading DOWN PAYMENT.
+- Camera: locked close-up with a 2% push; then a 15% pull back, motivated: reveal the jar
+- On screen: 9.5 years / Model · not real savings / 10% of median household income a year / toward 20% down · 2025 median new home / no interest · prices and pay held still / the down payment
+- Evidence: Modeled calculation, Conceptual metaphor, Historical illustration
+- Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still; U.S. Census Bureau, CPS ASEC Table H-5 (median household income); U.S. Census Bureau, New Residential Sales (median new home sold)
 - Acting: 2025 renter (hand only) wants to start the count; grips the hourglass and turns it over in one motion; feels resolve.
-- Transition in: Hand flips the hourglass on the word 'years'; sand is a deterministic particle stream; slow 3% push over the scene
-- Why: An object that measures time is the fastest honest picture of 'years'.
-
-**s01b** · 0:02.9–0:06.3 (3.4 s) · insert · pace: hook · cue: “pay”
-
-- Narration: Not to pay off a house.
-- Picture: The hand slides a folded mortgage statement off the counter edge, out of frame: not that.
-- Camera: locked insert
-- On screen: captions only
-- Evidence: Historical illustration
 - Acting: 2025 renter (hand only) wants to set the mortgage question aside; pushes the statement off the counter with two fingers; feels dismissive.
-- Transition in: cut on the cue word 'pay' inside The hourglass on the counter (same world, next development)
-- Why: A gesture of rejection reads faster than a crossed-out word.
-
-**s01c** · 0:06.3–0:09.8 (3.4 s) · medium · pace: hook · cue: “down”
-
-- Narration: Just to save the down payment.
-- Picture: Pull back: a glass jar beside the hourglass, a few bills inside, a paper band reading DOWN PAYMENT.
-- Camera: pull back 15%, motivated: reveal the jar
-- On screen: the down payment
-- Evidence: Conceptual metaphor
-- Transition in: cut on the cue word 'down' inside The hourglass on the counter (same world, next development)
-- Why: The jar names the goal in the world, not in a caption.
+- Transition in: Hand flips the hourglass on the word 'years'; sand is a deterministic particle stream; slow 3% push over the scene
+- Why: An object that measures time is the fastest honest picture of 'years'; the tag tied to it means the disclosure is on screen before the number, from the first frame.
 
 **s01d** · 0:09.8–0:15.9 (6.2 s) · close-up · pace: hook · cue: “model”
 
 - Narration: That's a model, not real savings: a tenth of median household income a year, put toward twenty percent down on the median new home, in 2025.
-- Picture: Macro on the hourglass's paper tag. Lines print on their words: MODEL, not real savings / saves 10% of household income a year.
+- Picture: Macro on the hourglass's paper tag (already complete since frame 1). As each assumption is spoken its line is underlined in pencil: 'Model · not real savings', then '10% of median household income a year'.
 - Camera: macro, locked
-- On screen: Model · not real savings / 10% of household income a year
+- On screen: captions only
 - Evidence: Modeled calculation
 - Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still; U.S. Census Bureau, CPS ASEC Table H-5 (median household income)
 - Transition in: cut on the cue word 'model' inside The hourglass on the counter (same world, next development)
-- Why: The disclosure lives on the object, so the film never stops for a caveat card.
+- Why: The disclosure lives on the object, so the film never stops for a caveat card; the spoken line and the printed line meet.
 
 **s01e** · 0:15.9–0:22.7 (6.7 s) · medium-close · pace: hook · cue: “twenty”
 
 - Narration: That's a model, not real savings: a tenth of median household income a year, put toward twenty percent down on the median new home, in 2025.
-- Picture: A pay slip on the counter is scored into ten strips; one strip folds into the jar. The tag completes: 20% down · median new home · 2025.
+- Picture: A pay slip on the counter is scored into ten strips; one strip folds into the jar. On the tag, 'toward 20% down · 2025 median new home' and 'no interest · prices and pay held still' are underlined on their words.
 - Camera: slight tilt down to the slip
-- On screen: 20% down · median new home / 2025
+- On screen: captions only
 - Evidence: Modeled calculation
 - Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still; U.S. Census Bureau, New Residential Sales (median new home sold)
 - Acting: 2025 renter (hands) wants to put aside a tenth; tears one strip off the pay slip and drops it in the jar; feels practical.
@@ -286,27 +266,16 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'measure' inside The calendar of years (same world, next development)
 - Why: The stamp is an action the viewer remembers.
 
-**s05c** · 1:27.8–1:32.7 (4.8 s) · medium-close · pace: illustration · cue: “household”
+**s05c** · 1:27.8–1:39.9 (12.1 s) · medium-close · pace: illustration · cue: “household”
 
-- Narration: Household income here means everyone in the household combined.
-- Picture: A rule card pins in: three generic pay slips of different sizes slide together into one bar labelled 'household income = all earners combined'.
-- Camera: push to the card
-- On screen: household income / everyone in the household combined
-- Evidence: Measured data
-- Source credit: U.S. Census Bureau, CPS ASEC Table H-5 (median household income)
+- Narration: Household income here means everyone in the household combined. The savings earn no interest, and prices and pay hold still while you save.
+- Picture: A rule card pins in: three generic pay slips of different sizes slide together into one bar labelled 'household income = all earners combined'. Then, without a cut: Two more rule cards pin in: a coin with a slash ('no interest') and a price tag and pay slip held by one pushpin ('prices and pay held still').
+- Camera: push to the first card, then a lateral slide along the board to the next two
+- On screen: household income / everyone in the household combined / no interest / prices and pay held still
+- Evidence: Measured data, Modeled calculation
+- Source credit: U.S. Census Bureau, CPS ASEC Table H-5 (median household income); Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still
 - Transition in: cut on the cue word 'household' inside The calendar of years (same world, next development)
 - Why: Shows 'combined' as slips merging, with no count of earners (the two-earner reveal waits).
-
-**s05d** · 1:32.7–1:39.9 (7.2 s) · medium-close · pace: illustration · cue: “interest”
-
-- Narration: The savings earn no interest, and prices and pay hold still while you save.
-- Picture: Two more rule cards pin in: a coin with a slash ('no interest') and a price tag and pay slip held by one pushpin ('prices and pay held still').
-- Camera: lateral slide card to card
-- On screen: no interest / prices and pay held still
-- Evidence: Modeled calculation
-- Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still
-- Transition in: cut on the cue word 'interest' inside The calendar of years (same world, next development)
-- Why: Pins are a literal 'held still'.
 
 **s05e** · 1:39.9–1:50.9 (11.0 s) · medium · pace: illustration · cue: “1970”
 
@@ -400,26 +369,16 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'shrinking' inside The drafting room (same world, next development)
 - Why: Shrink then rise is the twist; one red mark carries it.
 
-**s06d** · 2:39.5–2:53.4 (13.9 s) · medium-close · pace: diagram · cue: “build”
+**s06d** · 2:39.5–3:01.1 (21.6 s) · medium-close · pace: diagram · cue: “build”
 
-- Narration: Beyond size, a new home's price reflects what it costs to build, what the land under it costs, and how many buyers are competing for the homes available.
-- Picture: Three acetate overlays slide over the plan, each glowing on the light table: 'cost to build', 'land under it', 'buyers per home'. Tag: 'a way to read a price · not measured shares'.
+- Narration: Beyond size, a new home's price reflects what it costs to build, what the land under it costs, and how many buyers are competing for the homes available. Any of those can push the price up, and the film comes back to each.
+- Picture: Three acetate overlays slide over the plan, each glowing on the light table: 'cost to build', 'land under it', 'buyers per home'. Tag: 'a way to read a price · not measured shares'. Then, without a cut: Each overlay gets a small tab: 'chapter 3' (buyers: lock-in), 'chapter 5' (cost; land; building pace).
 - Camera: overhead to 30° tilt, motivated: show the stack's depth
-- On screen: cost to build / land under it / buyers competing for homes
+- On screen: cost to build / land under it / buyers competing for homes / can push the price up / more in chapters 3 and 5
 - Evidence: Conceptual metaphor
 - Acting: architect wants to explain a price; lays three acetate sheets one by one onto the plan; feels neutral.
 - Transition in: cut on the cue word 'build' inside The drafting room (same world, next development)
 - Why: Overlays are equal-sized and carry no numbers, so nothing is ranked or sized.
-
-**s06e** · 2:53.4–3:01.1 (7.7 s) · medium · pace: diagram · cue: “push”
-
-- Narration: Any of those can push the price up, and the film comes back to each.
-- Picture: Each overlay gets a small tab: 'chapter 3' (buyers: lock-in), 'chapter 5' (cost; land; building pace).
-- Camera: locked
-- On screen: can push the price up / returns in chapters 3 and 5
-- Evidence: Conceptual metaphor
-- Transition in: cut on the cue word 'push' inside The drafting room (same world, next development)
-- Why: Tabs promise payoffs and keep the viewer.
 
 
 ## S07 · The payroll window (3:01.1)
@@ -446,35 +405,25 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: paper-to-envelope: an acetate overlay slides off the table and becomes an envelope's window
 - Why: A stack of years is a ruler anyone can read.
 
-**s07b** · 3:13.5–3:17.9 (4.4 s) · medium · pace: character · cue: “single”
+**s07b** · 3:13.5–3:28.9 (15.4 s) · medium · pace: illustration · cue: “single”
 
-- Narration: On a single paycheck, the clock looks harsher.
-- Picture: The clerk slides a single envelope under the grille.
-- Camera: through the grille
-- On screen: one paycheck
-- Evidence: Historical illustration
+- Narration: On a single paycheck, the clock looks harsher. For a man earning the median full-time pay, it more than doubled, from five point two years to eleven and a half.
+- Picture: The clerk slides a single envelope under the grille. Then, without a cut: A man's envelope; beside it an hourglass fills from 5.2 (1970) to 11.5 (2025).
+- Camera: through the grille, then a push in on the envelope and its glass
+- On screen: men · median full-time, year-round pay / 5.2 → 11.5 years
+- Evidence: Historical illustration, Modeled calculation
+- Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still; U.S. Census Bureau, CPS ASEC Table P-38 (full-time, year-round earnings)
 - Acting: payroll clerk wants to hand out pay; slides one envelope under the grille with two fingers; feels routine.
+- Acting: worker (man) wants to see what his pay buys; turns the envelope over and reads the stub; feels sobered.
 - Transition in: cut on the cue word 'single' inside The payroll window (same world, next development)
 - Why: One envelope is one income.
-
-**s07c** · 3:17.9–3:28.9 (11.0 s) · medium-close · pace: illustration · cue: “man”
-
-- Narration: For a man earning the median full-time pay, it more than doubled, from five point two years to eleven and a half.
-- Picture: A man's envelope; beside it an hourglass fills from 5.2 (1970) to 11.5 (2025).
-- Camera: push in
-- On screen: one man's full-time pay / 5.2 → 11.5 years
-- Evidence: Modeled calculation
-- Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still; U.S. Census Bureau, CPS ASEC Table P-38 (full-time, year-round earnings)
-- Acting: worker (man) wants to see what his pay buys; turns the envelope over and reads the stub; feels sobered.
-- Transition in: cut on the cue word 'man' inside The payroll window (same world, next development)
-- Why: Each definition gets its own glass, never a shared axis.
 
 **s07d** · 3:28.9–3:40.0 (11.0 s) · medium-close · pace: illustration · cue: “woman”
 
 - Narration: For a woman on her own full-time pay, it was already eight point eight years in 1970, and nearly fourteen by 2025.
 - Picture: A woman's envelope at the next window; her own hourglass: 8.8 (1970) to 13.7 (2025).
 - Camera: lateral slide to the next window
-- On screen: one woman's full-time pay / 8.8 → 13.7 years
+- On screen: women · median full-time, year-round pay / 8.8 → 13.7 years
 - Evidence: Modeled calculation
 - Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still; U.S. Census Bureau, CPS ASEC Table P-38 (full-time, year-round earnings)
 - Acting: worker (woman) wants to plan on her own pay; tucks the envelope into a coat pocket and squares her shoulders; feels determined.
@@ -638,8 +587,8 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Narration: So if your parents bought in 1981, the illustration suggests a typical payment then took more of a median income than a 2025 payment does.
 - Picture: The adult child holds the 1981 book up to the skylight; the two bars stay on the boards below.
 - Camera: low angle into the beam
-- On screen: 1981 payment took more of income
-- Evidence: Modeled calculation
+- On screen: captions only
+- Evidence: Modeled calculation, Historical illustration
 - Source credit: Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate
 - Acting: 2025 renter (adult child) wants to imagine the parents' year; raises the book into the light and turns a page; feels tenderness.
 - Transition in: cut on the cue word 'parents' inside The box in the attic (same world, next development)
@@ -734,27 +683,16 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'higher' inside The two walls (same world, next development)
 - Why: Acting shows which barrier blocked them; the mason moving bricks is the reversal in one action.
 
-**s10d** · 6:41.3–6:53.3 (12.0 s) · chart · pace: diagram · cue: “caution”
+**s10d** · 6:41.3–6:57.1 (15.8 s) · chart · pace: diagram · cue: “caution”
 
-- Narration: One caution: rates before and after 2019 come from two federal series, and the newer one runs a few tenths of a point higher.
-- Picture: A clean standalone chart (mobile layout): mortgage rate 1979–2025, one line; a dotted seam at 2019 marked 'source changes: MIRS → NMDB'.
+- Narration: One caution: rates before and after 2019 come from two federal series, and the newer one runs a few tenths of a point higher. Next to fourteen percent against six, that's small.
+- Picture: A clean standalone chart (mobile layout): mortgage rate 1979–2025, one line; a dotted seam at 2019 marked 'source changes: MIRS → NMDB'. Then, without a cut: A small bracket compares the seam (a few tenths) with the 14 → 6 drop on the same axis.
 - Camera: locked
-- On screen: mortgage rates, 1979–2025 / 2019: source changes
+- On screen: mortgage rates, 1979–2025 / 2019: source changes / a few tenths vs 14% → 6%
 - Evidence: Measured data
 - Source credit: FHFA, Monthly Interest Rate Survey, Table 10 (to 2018); FHFA, National Mortgage Database (2019 on; outstanding loans)
 - Transition in: cut on the cue word 'caution' inside The two walls (same world, next development)
 - Why: A visible seam is the honest way to show a series break.
-
-**s10e** · 6:53.3–6:57.1 (3.9 s) · chart · pace: illustration · cue: “small”
-
-- Narration: Next to fourteen percent against six, that's small.
-- Picture: A small bracket compares the seam (a few tenths) with the 14 → 6 drop on the same axis.
-- Camera: locked
-- On screen: a few tenths vs 14% → 6%
-- Evidence: Measured data
-- Source credit: FHFA, Monthly Interest Rate Survey, Table 10 (to 2018); FHFA, National Mortgage Database (2019 on; outstanding loans)
-- Transition in: cut on the cue word 'small' inside The two walls (same world, next development)
-- Why: Same axis makes 'small' visible.
 
 **s10f** · 6:57.1–7:00.1 (3.0 s) · establishing · pace: transition · cue: “(breath)”
 
@@ -848,28 +786,17 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'index' inside The window: 2020–2025 (same world, next development)
 - Why: Drawn on the room's own whiteboard; it is an index, kept apart from the median price.
 
-**s11g** · 7:50.7–7:55.1 (4.4 s) · medium-close · pace: illustration · cue: “doubled”
+**s11g** · 7:50.7–8:10.4 (19.7 s) · medium · pace: mechanism · cue: “doubled”
 
-- Narration: And rates doubled, to six point three percent.
-- Picture: The same table in 2023's flat light: the rate sheet now reads 6.3%.
-- Camera: locked (matches s11c)
-- On screen: 2025: 6.3%
-- Evidence: Measured data
-- Source credit: FHFA, National Mortgage Database (2019 on; outstanding loans)
+- Narration: And rates doubled, to six point three percent. On the same loan at 2025 prices, going from the 2020 average of three point three percent to six point three raises the monthly principal and interest by about forty-one percent.
+- Picture: The same table in 2023's flat light: the rate sheet now reads 6.3%. Then, without a cut: A desk calculator prints a tape: same loan at 2025 prices, 3.3% → 6.3%: principal and interest +41%. Two bars on the tape.
+- Camera: locked on the rate sheet, then a tilt down onto the calculator tape
+- On screen: 2025: 6.3% / same loan, 2025 price / 3.3% → 6.3% / monthly P&I +41%
+- Evidence: Measured data, Modeled calculation
+- Source credit: FHFA, National Mortgage Database (2019 on; outstanding loans); Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate
+- Acting: 2023 buyer wants to make the numbers work; tears the tape off and pushes the rate sheet back across the table; feels deflation.
 - Transition in: light change on the same frame: spring sun drains to flat overcast
 - Why: Same room, colder light: the window has closed.
-
-**s11h** · 7:55.1–8:10.4 (15.3 s) · medium · pace: mechanism · cue: “forty-one”
-
-- Narration: On the same loan at 2025 prices, going from the 2020 average of three point three percent to six point three raises the monthly principal and interest by about forty-one percent.
-- Picture: A desk calculator prints a tape: same loan at 2025 prices, 3.3% → 6.3%: principal and interest +41%. Two bars on the tape.
-- Camera: high angle onto the tape
-- On screen: same loan, 2025 price / 3.3% → 6.3% / monthly P&I +41%
-- Evidence: Modeled calculation
-- Source credit: Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate; FHFA, National Mortgage Database (2019 on; outstanding loans)
-- Acting: 2023 buyer wants to make the numbers work; tears the tape off and pushes the rate sheet back across the table; feels deflation.
-- Transition in: cut on the cue word 'forty-one' inside The window: 2020–2025 (same world, next development)
-- Why: A printed tape is arithmetic, plainly.
 
 **s11i** · 8:10.4–8:25.3 (14.9 s) · chart · pace: diagram · cue: “peaked”
 
@@ -907,27 +834,16 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: through the window: the closing room's window becomes the dusk street outside
 - Why: Starts with one house before the count.
 
-**s12b** · 8:30.6–8:38.8 (8.2 s) · map · pace: mechanism · cue: “two-thirds”
+**s12b** · 8:30.6–8:48.9 (18.2 s) · map · pace: mechanism · cue: “two-thirds”
 
-- Narration: At the end of 2021, almost two-thirds of outstanding mortgages carried a rate under four percent.
-- Picture: Crane up to iso: 30 houses; 19 teal flags. Legend: 'each house ≈ 1/30 of outstanding mortgages'.
+- Narration: At the end of 2021, almost two-thirds of outstanding mortgages carried a rate under four percent. By mid-2026, about half still did, while new purchase loans at the end of 2025 averaged about six point one.
+- Picture: Crane up to iso: 30 houses; 19 teal flags. Legend: 'each house ≈ 1/30 of outstanding mortgages'. Then, without a cut: Flags flip: 15 teal remain (mid-2026). A corner board: 'new purchase loans: 6.1% (Q4 2025)' and 'average outstanding: 4.4%'.
 - Camera: crane up to isometric, motivated: count the street
-- On screen: end of 2021: 64% under 4% / each house ≈ 1/30 of mortgages
+- On screen: end of 2021: 64% under 4% / each house ≈ 1/30 of mortgages / mid-2026: about half under 4% / new purchase loans: 6.1% (Q4 2025) / average outstanding: 4.4% (mid-2026)
 - Evidence: Measured data
 - Source credit: FHFA, National Mortgage Database (2019 on; outstanding loans)
 - Transition in: cut on the cue word 'two-thirds' inside The cul-de-sac of rate flags (same world, next development)
 - Why: A street is an icon array the viewer can count.
-
-**s12c** · 8:38.8–8:48.9 (10.1 s) · map · pace: mechanism · cue: “half”
-
-- Narration: By mid-2026, about half still did, while new purchase loans at the end of 2025 averaged about six point one.
-- Picture: Flags flip: 15 teal remain (mid-2026). A corner board: 'new purchase loans: 6.1% (Q4 2025)' and 'average outstanding: 4.4%'.
-- Camera: locked iso
-- On screen: mid-2026: about half under 4% / new loans: 6.1% / average outstanding: 4.4%
-- Evidence: Measured data
-- Source credit: FHFA, National Mortgage Database (2019 on; outstanding loans)
-- Transition in: cut on the cue word 'half' inside The cul-de-sac of rate flags (same world, next development)
-- Why: The gap between the street's flags and the board is the lock-in gap.
 
 **s12d** · 8:48.9–9:00.9 (12.0 s) · medium · pace: character · cue: “trade”
 
@@ -1030,36 +946,24 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: Printer feeds; perforations tear; stacks grow
 - Why: The first printout is the first year of the series.
 
-**s13b** · 10:03.7–10:16.2 (12.5 s) · medium-close · pace: diagram · cue: “two”
+**s13b** · 10:03.7–10:22.5 (18.8 s) · medium-close · pace: diagram · cue: “two”
 
-- Narration: That year, for households with two earners, the median new home cost about two point nine years of income. In 2025, it still did.
-- Picture: Two printout stacks labelled 'two earners': 1987 and 2025, both 2.9 years of income high.
+- Narration: That year, for households with two earners, the median new home cost about two point nine years of income. In 2025, it still did. Their clock moved from five point seven years to five point nine.
+- Picture: Two printout stacks labelled 'two earners': 1987 and 2025, both 2.9 years of income high. Then, without a cut: Two small hourglasses on the printer: 5.7 and 5.9 years.
 - Camera: profile, locked
-- On screen: two earners: 2.9 years (1987) / 2.9 years (2025)
-- Evidence: Measured data
-- Source credit: U.S. Census Bureau, New Residential Sales (median new home sold); U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners)
+- On screen: two earners: 2.9 years (1987) / 2.9 years (2025) / clock: 5.7 → 5.9 years
+- Evidence: Measured data, Modeled calculation
+- Source credit: U.S. Census Bureau, New Residential Sales (median new home sold); U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners); Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still
 - Transition in: cut on the cue word 'two' inside The 1987 tabulation office (same world, next development)
 - Why: Equal stacks show 'still did' instantly.
-
-**s13c** · 10:16.2–10:22.5 (6.3 s) · medium-close · pace: illustration · cue: “five”
-
-- Narration: Their clock moved from five point seven years to five point nine.
-- Picture: Two small hourglasses on the printer: 5.7 and 5.9 years.
-- Camera: locked
-- On screen: clock: 5.7 → 5.9 years
-- Evidence: Modeled calculation
-- Source credit: Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still; U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners)
-- Transition in: cut on the cue word 'five' inside The 1987 tabulation office (same world, next development)
-- Why: The through-line object, same design.
 
 **s13d** · 10:22.5–10:26.8 (4.4 s) · medium · pace: character · cue: “pace”
 
 - Narration: In that one sense, two incomes kept pace.
 - Picture: Cut-away: the 2025 pair at their counter, midday; one holds a phone showing a payment share bar 14% → 17.5%.
 - Camera: medium two-shot
-- On screen: kept pace on price
-- Evidence: Measured data
-- Source credit: U.S. Census Bureau, New Residential Sales (median new home sold); U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners)
+- On screen: captions only
+- Evidence: Historical illustration
 - Acting: the 2025 pair wants to check the cost of a loan; one tilts the phone toward the other, who leans in and frowns; feels concern.
 - Transition in: match on paper: printout perforation to a receipt edge on the pair's counter
 - Why: Returns to the human anchor for the qualifier.
@@ -1199,41 +1103,17 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: Time-lapse dissolves season to season (cached plates per year, live foreground for workers and weeds)
 - Why: Several stakes in one lot are 'many causes' without ranking them.
 
-**s15b** · 11:51.4–11:59.7 (8.2 s) · wide · pace: mechanism · cue: “2005”
+**s15b** · 11:51.4–12:16.0 (24.6 s) · wide · pace: mechanism · cue: “2005”
 
-- Narration: Start with the bust. In 2005, builders started about one point seven million single-family homes.
-- Picture: 2005, summer: a framing crew raises a wall. Board: '2005: 1.72 million single-family starts'.
-- Camera: locked-off
-- On screen: 2005: 1.72 million starts
+- Narration: Start with the bust. In 2005, builders started about one point seven million single-family homes. By 2011, after the housing crash, starts were down three-quarters, to about four hundred thirty thousand. In 2025, at about nine hundred forty thousand, they were still forty-five percent below that peak.
+- Picture: One locked-off tripod, one continuous time-lapse take. 2005, summer: a framing crew raises a wall (board '2005: 1.72 million starts'). The crew walks off, the frame comes down, weeds rise to 2011 (board '2011: 431,000 · −75%'). Spring 2025: a half-built frame in house wrap, the carpenter back (board '2025: 940,000 · still −45%'). The board is a contractor's chalk sign on the site fence; each figure is rewritten by hand.
+- Camera: locked-off (tripod), no camera move: the world moves
+- On screen: 2005: 1.72 million starts / 2011: 431,000 · −75% / 2025: 940,000 · still −45%
 - Evidence: Measured data
 - Source credit: U.S. Census Bureau, New Residential Construction
-- Acting: framing carpenter wants to finish the frame; nails a top plate while two others raise a wall; feels busy.
+- Acting: framing carpenter wants to finish the frame, then to keep working, then to build again; nails a top plate while two others raise a wall; later picks up his toolbox and walks off; in 2025 returns with a nail gun; feels busy, then loss, then cautious return.
 - Transition in: cut on the cue word '2005' inside One lot, one tripod, twenty years (same world, next development)
-- Why: The boom as a working site.
-
-**s15c** · 11:59.7–12:07.8 (8.2 s) · wide · pace: mechanism · cue: “2011”
-
-- Narration: By 2011, after the housing crash, starts were down three-quarters, to about four hundred thirty thousand.
-- Picture: Time-lapse to 2011: the crew walks off, the frame is gone, weeds rise, a faded sign. Board: '2011: 431,000 · −75%'.
-- Camera: locked-off
-- On screen: 2011: 431,000 · −75%
-- Evidence: Measured data
-- Source credit: U.S. Census Bureau, New Residential Construction
-- Acting: framing carpenter wants to keep working; picks up a toolbox and walks off the lot; feels loss.
-- Transition in: cut on the cue word '2011' inside One lot, one tripod, twenty years (same world, next development)
-- Why: Disappearance is the bust.
-
-**s15d** · 12:07.8–12:16.0 (8.2 s) · wide · pace: mechanism · cue: “2025”
-
-- Narration: In 2025, at about nine hundred forty thousand, they were still forty-five percent below that peak.
-- Picture: 2025, spring: a half-built frame in house wrap; the carpenter is back. Board: '2025: 940,000 · still −45%'.
-- Camera: locked-off
-- On screen: 2025: 940,000 · still −45%
-- Evidence: Measured data
-- Source credit: U.S. Census Bureau, New Residential Construction
-- Acting: framing carpenter wants to build again; returns with a nail gun to the half-built frame; feels cautious return.
-- Transition in: cut on the cue word '2025' inside One lot, one tripod, twenty years (same world, next development)
-- Why: A half-built frame is a partial recovery.
+- Why: One frame that never cuts makes twenty years of building one place the viewer watches change: the bust is felt as absence, the recovery as a half-built frame.
 
 **s15e** · 12:16.0–12:32.8 (16.8 s) · chart · pace: mechanism · cue: “ratio”
 
@@ -1281,55 +1161,35 @@ Every element that carries a number or a claim shows one of these. Its wording o
 5. Depth and spatial relationships: Lumber stacks in deep rows; the counter is shallow and flat.
 6. Animation and transition language: A cart loads; the board's figure is rewritten. On the plat, lot lines draw; a zoning overlay limits units; the pending pile grows. The NOT MEASURED stamp lands; the S15 stakes are updated.
 
-**s16a** · 12:57.4–13:06.5 (9.1 s) · medium · pace: mechanism · cue: “expensive”
+**s16a** · 12:57.4–13:16.6 (19.2 s) · medium · pace: mechanism · cue: “expensive”
 
-- Narration: Building also got more expensive: prices for residential construction materials rose about forty-two percent from 2020 to 2025.
-- Picture: Lumber yard: a carpenter loads a cart; the price board is rewritten: 'materials +42% (2020→2025)'.
+- Narration: Building also got more expensive: prices for residential construction materials rose about forty-two percent from 2020 to 2025. Higher costs raise the price a builder needs to break even, and where buyers can't pay it, projects can stall.
+- Picture: Lumber yard: a carpenter loads a cart; the price board is rewritten: 'materials +42% (2020→2025)'. Then, without a cut: Inset on the yard's clipboard: a cost stack rises past a 'what buyers can pay' line; a frame under a tarp, 'stalled'.
 - Camera: medium, slight push
-- On screen: construction materials +42% / 2020 → 2025
-- Evidence: Measured data
+- On screen: construction materials +42% / 2020 → 2025 / higher costs → higher break-even price / projects can stall
+- Evidence: Measured data, Conceptual metaphor
 - Source credit: BLS, Producer Price Index, residential construction inputs (materials)
 - Acting: framing carpenter wants to buy lumber for the frame; loads boards onto a cart and stops at the board's new figure; feels wince.
 - Transition in: follow the carpenter: from the 2025 frame to the yard that supplies it
 - Why: A yard price board is where the cost appears.
 
-**s16b** · 13:06.5–13:16.6 (10.1 s) · diagram · pace: mechanism · cue: “break”
-
-- Narration: Higher costs raise the price a builder needs to break even, and where buyers can't pay it, projects can stall.
-- Picture: Inset on the yard's clipboard: a cost stack rises past a 'what buyers can pay' line; a frame under a tarp, 'stalled'.
-- Camera: push into the clipboard
-- On screen: higher costs → higher break-even price / projects can stall
-- Evidence: Conceptual metaphor
-- Transition in: cut on the cue word 'break' inside Lumber yard and planning counter (same world, next development)
-- Why: A stack crossing a line is the break-even idea in one picture, with no numbers.
-
-**s16c** · 13:16.6–13:25.8 (9.2 s) · insert · pace: mechanism · cue: “zoning”
+**s16c** · 13:16.6–13:33.8 (17.2 s) · medium · pace: mechanism · cue: “zoning”
 
 - Narration: Researchers and officials also point to land and zoning: where rules limit how many homes can go on a lot, or approvals take years, fewer homes can be built where people most want to live.
-- Picture: Planning counter: a survey plat; lot lines draw; a zoning overlay marks 'one home per lot' over a lot that could hold more.
-- Camera: high angle on the plat
-- On screen: rules limit homes per lot
+- Picture: Planning counter, one composition: a survey plat unrolls; lot lines draw and a zoning overlay marks 'one home per lot' over a lot that could hold more. The planning clerk stamps it and lays it on a tall pending pile; the wall calendar behind flips years.
+- Camera: high angle on the plat, then a tilt up to the clerk and the pile
+- On screen: rules limit homes per lot / approvals can take years / fewer homes where people want to live
 - Evidence: Conceptual metaphor
+- Acting: planning clerk wants to process permits; stamps the plat and lays it on a tall pending pile; feels bored, overloaded.
 - Transition in: cut on the stalled frame's tarp flap to a plat unrolling on the counter
-- Why: A plat is where zoning lives.
-
-**s16d** · 13:25.8–13:33.8 (8.1 s) · medium · pace: mechanism · cue: “approvals”
-
-- Narration: Researchers and officials also point to land and zoning: where rules limit how many homes can go on a lot, or approvals take years, fewer homes can be built where people most want to live.
-- Picture: The planning clerk stamps a plat and adds it to a tall pending pile; a wall calendar flips years. 'approvals can take years'.
-- Camera: medium on the counter
-- On screen: approvals can take years / fewer homes where people want to live
-- Evidence: Conceptual metaphor
-- Acting: planning clerk wants to process permits; stamps a plat and lays it on a tall pending pile; feels bored, overloaded.
-- Transition in: cut on the cue word 'approvals' inside Lumber yard and planning counter (same world, next development)
-- Why: The growing pile and the flipping calendar show time cost.
+- Why: The plat is where zoning lives; the growing pile and the flipping calendar are the time cost. One counter holds both ideas.
 
 **s16e** · 13:33.8–13:42.5 (8.7 s) · insert · pace: mechanism · cue: “measure”
 
 - Narration: Neither has a national measure we can rely on, so we won't put a size on them.
-- Picture: A red stamp lands on the plat: 'NO NATIONAL MEASURE'. Cut to the S15 stakes: 'building costs' gets a 'measured' tag; 'land and zoning' gets 'not sized'.
+- Picture: A red stamp lands on the plat: 'NO NATIONAL MEASURE'. Cut to the S15 stakes: 'building costs' and 'land and zoning' each get the same tag, 'effect not sized' (the +42% is a measured input price; its effect on home prices is not measured).
 - Camera: locked insert
-- On screen: no national measure / not sized
+- On screen: no national measure / effect not sized
 - Evidence: Conceptual metaphor
 - Transition in: cut on the cue word 'measure' inside Lumber yard and planning counter (same world, next development)
 - Why: The stamp is the qualifier; the stakes keep score.
@@ -1346,30 +1206,19 @@ Every element that carries a number or a claim shows one of these. Its wording o
 3. Lighting and atmosphere: Diffuse skylight from above, no desk lamps (avoids Episode 005's lamp-lit ledger desk).
 4. Composition and camera perspective: Top-down on pages; oblique over the map; the reader's hands enter from the bottom edge.
 5. Depth and spatial relationships: Table surface with soft skylight falloff; shelves soft in the background of oblique shots.
-6. Animation and transition language: Follow-the-sign: a 'for rent' sign from the lot cuts to a pin on the map. Rings draw per metro on their words. GAO report pages turn; page numbers visible.
+6. Animation and transition language: Follow-the-sign: a 'for rent' sign from the lot cuts to a pin on the map. Rings draw per metro on their words. GAO report pages turn; page numbers visible. Only GAO's own text pages are shown (cover, Highlights, pp. 13 and 17); no GAO figure, map or chart image is reproduced (GAO-24 Fig. 6 and GAO-26 Figs. 1-9 carry Urban Institute or ICE data). The map is our own base map, the rings are re-charted from GAO's stated numbers.
 
-**s17a** · 13:42.5–13:48.7 (6.3 s) · medium · pace: character · cue: “investors”
+**s17a** · 13:42.5–14:03.2 (20.7 s) · medium · pace: illustration · cue: “investors”
 
-- Narration: Then there are the large investors that own thousands of rental houses.
-- Picture: A reader opens GAO-24-106643 on the table; a 'for rent' yard sign appears as a photo-style illustration at the page edge.
+- Narration: Then there are the large investors that own thousands of rental houses. According to the Government Accountability Office, none owned more than a thousand homes in late 2011. They grew out of the foreclosure crisis, buying distressed homes in bulk.
+- Picture: A reader opens GAO-24-106643 at its Highlights page (text only) on the table; the same crafted 'for rent' yard sign from the lot stands at the table's edge as a small model. Then, without a cut: A timeline strip on the table: 'late 2011: none owned more than 1,000 homes' → 'bought distressed homes in bulk after the foreclosure crisis'.
 - Camera: top-down
-- On screen: large investors in single-family rentals
+- On screen: large investors in single-family rentals / late 2011: none over 1,000 homes / grew from the foreclosure crisis
 - Evidence: Primary document, Historical illustration
-- Source credit: GAO-24-106643 (2024)
+- Source credit: U.S. GAO, GAO-24-106643 (May 2024)
 - Acting: library reader wants to check the claim; opens the report and flattens the spine with both hands; feels skeptical.
-- Transition in: follow the sign: a for-rent sign at the lot's edge cuts to the same sign illustrated in the report margin
+- Transition in: follow the sign: a for-rent sign at the lot's edge cuts to the same sign, as a small model, at the table's edge
 - Why: A reader checking a report is the film's attitude.
-
-**s17b** · 13:48.7–14:03.2 (14.4 s) · insert · pace: illustration · cue: “thousand”
-
-- Narration: According to the Government Accountability Office, none owned more than a thousand homes in late 2011. They grew out of the foreclosure crisis, buying distressed homes in bulk.
-- Picture: A timeline strip on the table: 'late 2011: none owned more than 1,000 homes' → 'bought distressed homes in bulk after the foreclosure crisis'.
-- Camera: top-down slide along the strip
-- On screen: late 2011: none over 1,000 homes / grew from the foreclosure crisis
-- Evidence: Primary document
-- Source credit: GAO-24-106643 (2024)
-- Transition in: cut on the cue word 'thousand' inside The reading room (same world, next development)
-- Why: A dated strip keeps sequence clear.
 
 **s17c** · 14:03.2–14:16.1 (12.9 s) · medium-close · pace: diagram · cue: “thirty-two”
 
@@ -1378,7 +1227,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Camera: locked
 - On screen: 32 owners · ≈450,000 homes / ≈3% of single-family rentals / >1,000 homes each · June 2022
 - Evidence: Primary document
-- Source credit: GAO-24-106643 (2024)
+- Source credit: Urban Institute data, as reported by U.S. GAO, GAO-24-106643 (May 2024)
 - Transition in: cut on the cue word 'thirty-two' inside The reading room (same world, next development)
 - Why: The denominator (rentals) is in the label.
 
@@ -1387,64 +1236,42 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Narration: But they cluster. In Atlanta, they held about a quarter of single-family rentals in 2022, a figure GAO cautions may be overstated.
 - Picture: Oblique over the US map: Atlanta's pin grows a teal ring: 'about 25% of single-family rentals (2022) · GAO: may be overstated'.
 - Camera: oblique, slow push to Atlanta
-- On screen: but they cluster / Atlanta ≈25% of SF rentals / GAO: may be overstated
+- On screen: owners of >1,000 homes · June 2022 / Atlanta ≈25% of single-family rentals / GAO: may be overstated
 - Evidence: Primary document
-- Source credit: GAO-24-106643 (2024)
+- Source credit: Urban Institute data, as reported by U.S. GAO, GAO-24-106643 (May 2024)
 - Transition in: cut on the cue word 'cluster' inside The reading room (same world, next development)
 - Why: The caution sits on the ring.
 
-**s17e** · 14:27.7–14:43.9 (16.2 s) · map · pace: diagram · cue: “six”
+**s17e** · 14:27.7–14:47.3 (19.6 s) · map · pace: diagram · cue: “six”
 
 - Narration: In six metro areas GAO examined in 2024, investors with five thousand homes or more owned four to twenty-two percent of single-family rentals, but no more than about three percent of all single-family homes, and their holdings fell that year.
-- Picture: Six metro pins grow two rings each: outer teal 'share of rentals' (4% to 22%), inner ochre 'share of all single-family homes' (no more than about 3%). Header: '≥5,000 homes · six metros · 2024'.
+- Picture: Six metro pins grow two rings each: outer teal 'share of rentals' (4% to 22%), inner ochre 'share of all single-family homes' (no more than about 3%). Header: 'owners of ≥5,000 homes, in ≥5 metros' over 'six selected metros · 2024 · not national'. Then, without a cut: Small arrows on each ring point down: 'holdings fell in 2024'.
 - Camera: oblique, slow pull back to six metros
-- On screen: six metros · 2024 · ≥5,000 homes / rentals: 4–22% / all single-family homes: ≤ about 3%
+- On screen: owners of ≥5,000 homes, in ≥5 metros / six selected metros · 2024 · not national / share of single-family rentals: 4–22% / share of all single-family homes: ≤3% / holdings fell in all six · 2024
 - Evidence: Primary document
-- Source credit: GAO-26-108675 (2026)
+- Source credit: U.S. GAO analysis of ICE property records, GAO-26-108675 (Mar 2026)
 - Transition in: cut on the cue word 'six' inside The reading room (same world, next development)
 - Why: Two rings per city make the two denominators impossible to confuse.
 
-**s17f** · 14:43.9–14:47.3 (3.4 s) · insert · pace: illustration · cue: “fell”
+**s17g** · 14:47.3–15:06.5 (19.2 s) · medium · pace: diagram · cue: “contributed”
 
-- Narration: In six metro areas GAO examined in 2024, investors with five thousand homes or more owned four to twenty-two percent of single-family rentals, but no more than about three percent of all single-family homes, and their holdings fell that year.
-- Picture: Small arrows on each ring point down: 'holdings fell in 2024'.
-- Camera: insert on one ring
-- On screen: holdings fell in 2024
-- Evidence: Primary document
-- Source credit: GAO-26-108675 (2026)
-- Transition in: cut on the cue word 'fell' inside The reading room (same world, next development)
-- Why: A down-arrow on each ring.
-
-**s17g** · 14:47.3–15:01.2 (13.9 s) · medium · pace: diagram · cue: “contributed”
-
-- Narration: The research GAO reviewed found they may have contributed to higher prices and rents after the crisis, mostly where they concentrated, while also helping stabilize some struggling neighborhoods.
-- Picture: A two-column card on the table, one column per finding: 'may have contributed to higher prices and rents, mostly where concentrated' | 'helped stabilize some struggling neighborhoods'.
+- Narration: The research GAO reviewed found they may have contributed to higher prices and rents after the crisis, mostly where they concentrated, while also helping stabilize some struggling neighborhoods. It doesn't measure their effect on affordability in the 2020s.
+- Picture: A two-column card on the table, one column per finding: 'may have contributed to higher prices and rents, mostly where concentrated' | 'helped stabilize some struggling neighborhoods'. Then, without a cut: A grey stamp beneath both columns: '2020s affordability effect: not measured'.
 - Camera: top-down
-- On screen: may have contributed to higher prices, rents / helped stabilize some neighborhoods
+- On screen: may have contributed to higher prices, rents / helped stabilize some neighborhoods / 2020s effect: not measured
 - Evidence: Research review
-- Source credit: GAO-24-106643 (2024)
+- Source credit: U.S. GAO, GAO-24-106643 (May 2024)
 - Transition in: cut on the cue word 'contributed' inside The reading room (same world, next development)
 - Why: Two columns give the two findings equal weight.
-
-**s17h** · 15:01.2–15:06.5 (5.3 s) · insert · pace: diagram · cue: “measure”
-
-- Narration: It doesn't measure their effect on affordability in the 2020s.
-- Picture: A grey stamp beneath both columns: '2020s affordability effect: not measured'.
-- Camera: locked insert
-- On screen: 2020s effect: not measured
-- Evidence: Research review
-- Source credit: GAO-24-106643 (2024)
-- Transition in: cut on the cue word 'measure' inside The reading room (same world, next development)
-- Why: The limit, stamped.
 
 **s17i** · 15:06.5–15:22.9 (16.3 s) · chart · pace: diagram · cue: “Nationally”
 
 - Narration: Where they concentrate, they're part of the local story. Nationally, the gap was already wide before they appeared: by 2008, the median new home cost about four point six years of household income.
-- Picture: Standalone chart: price-to-household-income, 1970–2025; 2008 marked at 4.6; a shaded band after 2011 labelled 'large investors grow'.
+- Picture: Standalone chart: price-to-household-income, 1970–2025; 2008 marked at 4.6; a shaded band after 2011 labelled 'large investors emerge (after 2011)' marks timing only, not an effect.
 - Camera: locked
-- On screen: part of the local story / 2008: 4.6 years · before they appeared
+- On screen: 2008: 4.6 years · before they appeared / band: timing only, not an effect
 - Evidence: Measured data
-- Source credit: U.S. Census Bureau, New Residential Sales (median new home sold); U.S. Census Bureau, CPS ASEC Table H-5 (median household income); GAO-24-106643 (2024)
+- Source credit: U.S. Census Bureau, New Residential Sales (median new home sold); U.S. Census Bureau, CPS ASEC Table H-5 (median household income); U.S. GAO, GAO-24-106643 (May 2024)
 - Transition in: cut on the cue word 'Nationally' inside The reading room (same world, next development)
 - Why: Timing on one axis answers the 'cause' question.
 
@@ -1494,27 +1321,16 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'door' inside Resetting the clock (same world, next development)
 - Why: The door motif returns as an action.
 
-**s18c** · 15:41.7–16:00.4 (18.7 s) · medium-close · pace: diagram · cue: “estimate”
+**s18c** · 15:41.7–16:07.1 (25.4 s) · medium-close · pace: diagram · cue: “estimate”
 
-- Narration: We estimate the 2025 monthly cost of the median new home, with twenty percent down, at about twenty-five hundred dollars for principal, interest, property tax and insurance, using 2023 tax and insurance ratios from the American Housing Survey.
-- Picture: Four envelopes fan on the counter: principal, interest, property tax, insurance. A total writes above: 'about $2,500 a month'. Tag: ESTIMATE.
+- Narration: We estimate the 2025 monthly cost of the median new home, with twenty percent down, at about twenty-five hundred dollars for principal, interest, property tax and insurance, using 2023 tax and insurance ratios from the American Housing Survey. That's about thirty-five percent of median household income, before repairs, utilities or fees.
+- Picture: Four envelopes fan on the counter: principal, interest, property tax, insurance. A total writes above: 'about $2,500 a month'. Tag: ESTIMATE. Then, without a cut: Behind the envelopes, a household income bar fills to 35%; a muted line: 'before repairs, utilities, fees'.
 - Camera: high angle on the counter
-- On screen: principal · interest · tax · insurance / ≈ $2,500 a month / Estimate
+- On screen: principal · interest · tax · insurance / ≈ $2,500 a month / ≈ 35% of median household income / before repairs, utilities, fees
 - Evidence: Modeled estimate
-- Source credit: U.S. Census Bureau / HUD, American Housing Survey 2023 (tax and insurance ratios); Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate
+- Source credit: U.S. Census Bureau / HUD, American Housing Survey 2023 (tax and insurance ratios); Illustration: principal and interest, 20% down, 30-year fixed at the year's average rate; U.S. Census Bureau, CPS ASEC Table H-5 (median household income)
 - Transition in: cut on the cue word 'estimate' inside Resetting the clock (same world, next development)
 - Why: Four envelopes are PITI made countable.
-
-**s18d** · 16:00.4–16:07.1 (6.7 s) · medium-close · pace: diagram · cue: “thirty-five”
-
-- Narration: That's about thirty-five percent of median household income, before repairs, utilities or fees.
-- Picture: Behind the envelopes, a household income bar fills to 35%; a muted line: 'before repairs, utilities, fees'.
-- Camera: locked
-- On screen: ≈ 35% of median household income / before repairs, utilities, fees
-- Evidence: Modeled estimate
-- Source credit: U.S. Census Bureau / HUD, American Housing Survey 2023 (tax and insurance ratios); U.S. Census Bureau, CPS ASEC Table H-5 (median household income)
-- Transition in: cut on the cue word 'thirty-five' inside Resetting the clock (same world, next development)
-- Why: Same bar language as the payment illustrations.
 
 **s18e** · 16:07.1–16:18.5 (11.4 s) · wide · pace: mechanism · cue: “moved”
 
@@ -1532,55 +1348,34 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Narration: Compared with 1981, the monthly bill takes less of a median income in 2025, and getting in takes longer, against a price that has pulled away from income, most of all from a single income, with rates about double their 2021 low on top.
 - Picture: A single figure (one envelope in hand) stops at the tall gate wall; a small sticker on the gate: 'rates ≈ 2× the 2021 low'.
 - Camera: medium on the gate
-- On screen: most of all on one income / rates ≈ 2× the 2021 low
+- On screen: rates ≈ 2× the 2021 low
 - Evidence: Measured data, Conceptual metaphor
 - Source credit: FHFA, National Mortgage Database (2019 on; outstanding loans)
 - Acting: one-income buyer wants to get in; stops at the gate wall with one envelope in hand and looks up at it; feels deflated.
 - Transition in: cut on the cue word 'single' inside Resetting the clock (same world, next development)
 - Why: One figure, one envelope: the single-income squeeze.
 
-**s18h** · 16:30.6–16:43.2 (12.5 s) · medium · pace: emotional · cue: “highest”
+**s18h** · 16:30.6–16:43.2 (12.5 s) · medium · pace: diagram · cue: “highest”
 
 - Narration: It's highest for one-income households and in the most expensive regions. For two-income households, the price-to-income ratio has barely changed in nearly forty years.
 - Picture: Back at the evening counter: one envelope alone at one end, a small tag 'one income · costly regions'; at the other end the pair's two envelopes with '2.9 → 2.9 years since 1987'.
 - Camera: slow slide end to end
-- On screen: highest: one income, costly regions / two incomes: 2.9 → 2.9 years
+- On screen: highest: one income, costly regions / two incomes: 2.9 → 2.9 years (1987→2025)
 - Evidence: Measured data
 - Source credit: U.S. Census Bureau, New Residential Sales (median new home sold); U.S. Census Bureau, CPS ASEC Table H-12 (households by number of earners); U.S. Census Bureau, CPS ASEC Table H-6 (household income by region)
 - Transition in: cut on the cue word 'highest' inside Resetting the clock (same world, next development)
 - Why: One envelope against two, on the same counter.
 
-**s18i** · 16:43.2–16:52.3 (9.1 s) · wide · pace: emotional · cue: “generous”
+**s18i** · 16:43.2–17:14.0 (30.8 s) · wide · pace: emotional · cue: “generous”
 
-- Narration: And the clock is generous in one way: it assumes that while you save, prices wait for you.
-- Picture: The hallway, symmetrical: the hourglass on a hall table in the foreground, the door at the end with a price tag on its knob. Sand falls; nothing else moves.
-- Camera: locked, symmetrical
-- On screen: captions only
-- Evidence: Conceptual metaphor
+- Narration: And the clock is generous in one way: it assumes that while you save, prices wait for you. They didn't. Between 1970 and 2025, median household income rose about tenfold. The price of the median new home rose almost eighteen times over. That gap, eighteen against ten, is what turned five point four years into nine and a half.
+- Picture: The hallway, symmetrical: the hourglass on a hall table in the foreground, the door at the end with a price tag on its knob. Sand falls; nothing else moves. Then, without a cut: On 'didn't', the door slides back down a lengthening hallway while the sand keeps falling; the camera does not move. Then two ribbons unroll along the floor toward the door: 'median household income ×10' stops short; 'median new home ×18' runs all the way to the door. Then, without a cut: The gap between the ribbons' ends glows; the hourglass in the foreground: '5.4 → 9.5 years'. The door stays open a crack, warm light beyond.
+- Camera: locked and symmetrical while the door recedes; then a very slow push toward the door
+- On screen: income ×10 since 1970 / median new home ×18 / 5.4 → 9.5 years
+- Evidence: Conceptual metaphor, Measured data, Modeled calculation
+- Source credit: U.S. Census Bureau, CPS ASEC Table H-5 (median household income); U.S. Census Bureau, New Residential Sales (median new home sold); Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still
 - Transition in: cut on the cue word 'generous' inside Resetting the clock (same world, next development)
 - Why: Stillness is the assumption.
-
-**s18j** · 16:52.3–17:05.4 (13.1 s) · medium · pace: illustration · cue: “didn't”
-
-- Narration: They didn't. Between 1970 and 2025, median household income rose about tenfold. The price of the median new home rose almost eighteen times over.
-- Picture: On 'didn't', the door slides back down a lengthening hallway while the sand keeps falling; the camera does not move. Then two ribbons unroll along the floor toward the door: 'median household income ×10' stops short; 'median new home ×18' runs all the way to the door.
-- Camera: locked (only the set moves)
-- On screen: income ×10 since 1970 / median new home ×18
-- Evidence: Conceptual metaphor, Measured data
-- Source credit: U.S. Census Bureau, CPS ASEC Table H-5 (median household income); U.S. Census Bureau, New Residential Sales (median new home sold)
-- Transition in: cut on the cue word 'didn't' inside Resetting the clock (same world, next development)
-- Why: One locked take: the signature metaphor, then the measured proof laid into the same hallway.
-
-**s18l** · 17:05.4–17:14.0 (8.6 s) · medium-close · pace: emotional · cue: “gap”
-
-- Narration: That gap, eighteen against ten, is what turned five point four years into nine and a half.
-- Picture: The gap between the ribbons' ends glows; the hourglass in the foreground: '5.4 → 9.5 years'. The door stays open a crack, warm light beyond.
-- Camera: very slow push toward the door
-- On screen: 5.4 → 9.5 years
-- Evidence: Measured data, Modeled calculation
-- Source credit: U.S. Census Bureau, CPS ASEC Table H-5 (median household income); U.S. Census Bureau, New Residential Sales (median new home sold); Model: 20% down on the median new home ÷ 10% of median household income a year; no interest; prices and pay held still
-- Transition in: cut on the cue word 'gap' inside Resetting the clock (same world, next development)
-- Why: The ending closes the loop from the first image.
 
 **s18m** · 17:14.0–17:25.5 (11.5 s) · establishing · pace: transition · cue: “(end)”
 
