@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/.runtime/charlab/three/r0.186.1/package/build/three.module.js",
+"three/addons/":"/.runtime/charlab/three/r0.186.1/package/examples/jsm/"}}</script>
+<style>
+@font-face{font-family:'ID';font-weight:900;src:url(../fonts/InterDisplay-Black.otf)}
+@font-face{font-family:'ID';font-weight:800;src:url(../fonts/InterDisplay-ExtraBold.otf)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#ov{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.h{font-family:'ID';font-weight:900;letter-spacing:-.02em;line-height:.86;margin:0}
+</style></head><body><canvas id="c"></canvas><div id="ov"></div>
+<script type="module">
+const s = new URLSearchParams(location.search).get('s');
+import(`./${s}.js`).catch(e => { document.title = 'ERR ' + e; window.__err = String(e); });
+</script></body></html>

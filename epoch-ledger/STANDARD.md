@@ -334,6 +334,37 @@ an illustration cannot.
 4. **Storage.** Downloaded third-party files go only to the private renders repository. The public repository keeps the
    register and the verification report.
 
+## 3F. Environmental art direction (permanent; approved 2026-12-10)
+
+The series' identity comes from cinematic quality, sophisticated typography, intelligent visual storytelling,
+historical accuracy and purposeful art direction. It does not come from a recurring background.
+
+1. **Chosen per scene.**
+   - Every scene, still and thumbnail chooses its own environment, background, lighting scheme, colour palette,
+     composition and camera direction.
+   - Each choice follows from the scene's narrative purpose and is written down in the treatment or shot plan.
+2. **Purpose decides the world.**
+   - Historical scenes feel historically grounded in their period's places, materials and light.
+   - Financial explanations sit in environments suited to their subject: a kitchen table, a bank floor, a street, a
+     port or a ledger.
+   - Emotional scenes use intentional atmosphere.
+3. **No automatic default.**
+   - Dark backgrounds, navy gradients and golden lighting are not part of the brand.
+   - They remain allowed when they genuinely serve a scene, with the reason stated. They are never the starting
+     point.
+   - Daylight, bright interiors, pale stone, natural colour and neutral palettes are as much "Epoch Ledger" as night.
+4. **Continuity without monotony.**
+   - Continuity comes from craft, type, the ledger line, colour meaning and the through-line.
+   - It does not come from the same backdrop. Do not confuse consistency with repetition.
+   - Within an episode, vary environment, palette and light from sequence to sequence. A contact sheet of the film
+     should show visibly different worlds.
+5. **Type follows the environment.**
+   - Headline and caption colours are chosen for contrast against the actual image.
+   - White and gold are not mandatory.
+   - Use dark ink, deep colour, panels or outlines wherever a bright environment calls for them.
+
+Applied first in Episode 006 packaging, Phase 3D (`episodes/american-housing-affordability/packaging/PHASE3D_PACKAGING.md`).
+
 ## 4. Capabilities
 
 `epoch-ledger/COMPONENTS.md` indexes the kit:

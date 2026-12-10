@@ -117,6 +117,15 @@ light left on.
 
   A cut alone is never progression.
 
+- **Environment by purpose (STANDARD §3F):**
+  - For each scene, choose the environment, background, light, palette, composition and camera from what the scene
+    must do, and write the choice down.
+  - Historical scenes are grounded in their period; financial explanations sit where their subject lives; emotional
+    scenes get intentional atmosphere.
+  - Dark backgrounds, navy gradients and golden light are never the default, but are allowed with a reason.
+  - Vary the worlds across an episode: continuity, not monotony.
+  - Type colour follows the image.
+
 ## 5. Choosing the medium (a reference, not a rule)
 
 | The idea is about… | Strong options |

@@ -89,6 +89,11 @@ each question in the report. A "no" needs a fix or a stated reason.
       distribution and loss allocation are not confused)? Are the data genuine and sourced?
 - [ ] **Craft:** is there one focal point, motivated light, depth, readable figures and captions, and continuity?
 - [ ] **Distinctness:** could this frame belong to last week's episode? Does it reuse a logged signature device?
+- [ ] **Environment (STANDARD §3F):**
+      - Was each scene's environment, light and palette chosen for its purpose?
+      - Does the contact sheet show visibly different worlds, rather than one dark or navy-and-gold backdrop
+        repeated?
+      - Is each dark background there for a stated reason?
 - [ ] **Economy:** does every element serve the story? Is anything spectacle or filler?
 
 ## Asset policy (unchanged)

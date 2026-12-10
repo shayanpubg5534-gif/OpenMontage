@@ -11,6 +11,13 @@ subject is better served, and say why in the treatment.
 - **The ledger line.** A ruled line (an ink rule or a column divider) is our connective motif. It can draw a document,
   become a chart's axis, carry a timeline, or split a balance sheet into two sides.
 
+## Environment is chosen, not inherited (STANDARD §3F)
+- No backdrop is a series signature. Dark rooms, navy gradients and golden light are tools, used when the scene's
+  purpose calls for them.
+- A daylit street, an ivory gallery or a sunlit kitchen is just as much ours.
+- Pick each scene's environment, light and palette for its narrative purpose.
+- Keep continuity through craft, type and meaning, not through repeating the same background.
+
 ## Colour meaning (from `config/production.json`; consistent within an episode)
 
 | Colour | Means |
