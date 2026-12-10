@@ -7,7 +7,7 @@ Full detail, including every income definition and all three down payments, is i
 - **The house.** Prices are the median new single-family house sold (Census NRS). That is a different house in every year: size, lot, location mix and quality all change. It is never "the same house".
 - **Income.** Each income definition is shown on its own line. None is spliced into another.
 - **Payments.** 30-year fixed, 20% down unless stated. P&I = principal and interest.
-- **Full cost.** P&I plus property tax plus insurance. Tax and insurance use the measured 2023 American Housing Survey (AHS) median ratios (0.88% and 0.40% of value per year), applied to other years **as an assumption**.
+- **PITI.** P&I plus property tax plus homeowners insurance. This is **not** every cost of owning: it excludes maintenance, repairs, HOA fees, utilities, closing costs and, at 20% down, mortgage insurance. Tax and insurance use the measured 2023 American Housing Survey (AHS) median ratios (0.88% and 0.40% of value per year), applied to other years **as an assumption**.
 - **Savings yardstick.** Years to save a 20% deposit at 10% of gross income, with no interest earned and no price change. This is an **assumption** used as a yardstick, not a forecast.
 - **Labels.** M = measured. C = calculated. I = illustrative (depends on an assumption).
 
@@ -25,7 +25,7 @@ Full detail, including every income definition and all three down payments, is i
   - 20% down: $4,680 deposit; $141/mo
   - 10% down: $2,340 deposit; $159/mo plus mortgage insurance $5–14 (I)
   - 5% down: $1,170 deposit; $167/mo plus mortgage insurance $7–19 (I)
-- **Full monthly cost at 20% down (I):** $166
+- **PITI at 20% down (I):** $166
 - **Price ÷ income (C):**
   - Median household (Census H-5): 2.68
   - Men, full-time year-round, median earnings (Census P-38): 2.61
@@ -164,7 +164,7 @@ Full detail, including every income definition and all three down payments, is i
 - **Tax and insurance (I; measured 2023 ratios applied):**
   - Tax: about $306/mo
   - Insurance: about $141/mo
-  - Full cost at 20% down: $2,514/mo
+  - PITI at 20% down: $2,514/mo
 - **Price ÷ income (C):**
   - Household: 4.77
   - One earner: 5.77
@@ -177,7 +177,7 @@ Full detail, including every income definition and all three down payments, is i
   - One earner: 34%
   - Two earners: 17.5%
   - BLS median full-time: 40%
-- **Full-cost share, 20% down (I):**
+- **PITI share, 20% down (I):**
   - Household: 34%
   - One earner: 42%
 - **Years to save a 20% deposit (I):**

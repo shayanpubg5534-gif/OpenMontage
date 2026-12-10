@@ -25,3 +25,9 @@ Each hook needs one number, legible without audio, with its payoff before 0:30.
 - Open on **H1, the down-payment clock**.
 - Pivot with **H3's paradox** before 0:30, so the episode is fair to the parents' generation from the start.
 - Hold the two-earner finding as the Act 1 complication.
+
+---
+
+**Final closeout decision (user):** H1, the **modelled** down-payment clock, is approved as the leading opening concept: 5.4 years (1970) vs 9.5 years (2025).
+- The on-screen label must state the model: 20% deposit; saving 10% of gross median household income each year; constant prices and income.
+- It must never be called a measured saving time or "the same house".

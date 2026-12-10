@@ -59,3 +59,11 @@ Retrieval date for every row: **2026-12-10**, unless noted.
 **Blocked in Phase 2B**
 - **www.gao.gov** (GAO-24-106643, GAO-26-108675). The environment's network allows the domain, but GAO's own content-delivery network returns 403 "Access Denied" to automated requests. This affects the product pages and the PDF. The web-fetch tool also cannot reach the host. GAO reports are generally U.S. government works, but this could not be confirmed on the page. **The reports were not reviewed and none of their figures are used.**
 - **www.hud.gov** (the FHA mortgage-insurance premium letter). The network does not allow it, so mortgage insurance is an assumption range.
+
+## Final closeout additions
+
+| # | Source | Licence status | Content status |
+|---|---|---|---|
+| 20 | GAO-24-106643 (May 2024); GAO-26-108675 (March 2026). U.S. Government Accountability Office, https://www.gao.gov/products/gao-24-106643 and https://www.gao.gov/products/gao-26-108675 | **VERIFIED.** The user's reviewer checked GAO's copyright policy (https://www.gao.gov/copyright): GAO-produced reports may be reproduced and distributed with attribution. Third-party copyrighted material inside a report keeps its own rights. GAO endorsement must not be implied. | **NOT RECEIVED.** The attachments did not reach this session, and gao.gov refuses automated access. Nothing has been extracted, and no GAO content is archived or used. |
+
+**Attribution, when used:** "Source: U.S. Government Accountability Office, GAO-xx-xxxxxx (date)". Third-party figures inside the reports (for example, commercial property-records data) must be checked individually before any reuse on screen.

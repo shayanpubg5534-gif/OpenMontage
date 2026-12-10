@@ -11,11 +11,11 @@ Median **new** single-family house sold (Census). This is NOT the same house acr
 - 5% down: deposit $1,170; P&I $167/mo; plus mortgage insurance $7–$19/mo (assumption)
 - 10% down: deposit $2,340; P&I $159/mo; plus mortgage insurance $5–$14/mo (assumption)
 - 20% down: deposit $4,680; P&I $141/mo
-- Full cost at 20% down (P&I + tax + insurance): $166/mo
-  - household median all: income $8,734; price/income **2.68**; P&I share 19%; full-cost share 23%; years to save 20% at 10%: 5.4
-  - ftyr median earnings men: income $8,966; price/income **2.61**; P&I share 19%; full-cost share 22%; years to save 20% at 10%: 5.2
-  - ftyr median earnings women: income $5,323; price/income **4.40**; P&I share 32%; full-cost share 37%; years to save 20% at 10%: 8.8
-  - prod nonsup avg hourly x2080: income $7,081; price/income **3.30**; P&I share 24%; full-cost share 28%; years to save 20% at 10%: 6.6
+- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): $166/mo
+  - household median all: income $8,734; price/income **2.68**; P&I share 19%; PITI share 23%; years to save 20% at 10%: 5.4
+  - ftyr median earnings men: income $8,966; price/income **2.61**; P&I share 19%; PITI share 22%; years to save 20% at 10%: 5.2
+  - ftyr median earnings women: income $5,323; price/income **4.40**; P&I share 32%; PITI share 37%; years to save 20% at 10%: 8.8
+  - prod nonsup avg hourly x2080: income $7,081; price/income **3.30**; P&I share 24%; PITI share 28%; years to save 20% at 10%: 6.6
 
 ## 1981
 
@@ -25,12 +25,12 @@ Median **new** single-family house sold (Census). This is NOT the same house acr
 - 5% down: deposit $3,445; P&I $782/mo; plus mortgage insurance $22–$55/mo (assumption)
 - 10% down: deposit $6,890; P&I $741/mo; plus mortgage insurance $16–$41/mo (assumption)
 - 20% down: deposit $13,780; P&I $659/mo
-- Full cost at 20% down (P&I + tax + insurance): $733/mo
-  - household median all: income $19,070; price/income **3.61**; P&I share 41%; full-cost share 46%; years to save 20% at 10%: 7.2
-  - ftyr median earnings men: income $20,260; price/income **3.40**; P&I share 39%; full-cost share 43%; years to save 20% at 10%: 6.8
-  - ftyr median earnings women: income $12,000; price/income **5.74**; P&I share 66%; full-cost share 73%; years to save 20% at 10%: 11.5
-  - ft median weekly x52: income $14,768; price/income **4.67**; P&I share 54%; full-cost share 60%; years to save 20% at 10%: 9.3
-  - prod nonsup avg hourly x2080: income $15,461; price/income **4.46**; P&I share 51%; full-cost share 57%; years to save 20% at 10%: 8.9
+- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): $733/mo
+  - household median all: income $19,070; price/income **3.61**; P&I share 41%; PITI share 46%; years to save 20% at 10%: 7.2
+  - ftyr median earnings men: income $20,260; price/income **3.40**; P&I share 39%; PITI share 43%; years to save 20% at 10%: 6.8
+  - ftyr median earnings women: income $12,000; price/income **5.74**; P&I share 66%; PITI share 73%; years to save 20% at 10%: 11.5
+  - ft median weekly x52: income $14,768; price/income **4.67**; P&I share 54%; PITI share 60%; years to save 20% at 10%: 9.3
+  - prod nonsup avg hourly x2080: income $15,461; price/income **4.46**; P&I share 51%; PITI share 57%; years to save 20% at 10%: 8.9
 
 ## 1982
 
@@ -40,12 +40,12 @@ Median **new** single-family house sold (Census). This is NOT the same house acr
 - 5% down: deposit $3,465; P&I $806/mo; plus mortgage insurance $22–$55/mo (assumption)
 - 10% down: deposit $6,930; P&I $763/mo; plus mortgage insurance $16–$42/mo (assumption)
 - 20% down: deposit $13,860; P&I $678/mo
-- Full cost at 20% down (P&I + tax + insurance): $753/mo
-  - household median all: income $20,170; price/income **3.44**; P&I share 40%; full-cost share 45%; years to save 20% at 10%: 6.9
-  - ftyr median earnings men: income $21,080; price/income **3.29**; P&I share 39%; full-cost share 43%; years to save 20% at 10%: 6.6
-  - ftyr median earnings women: income $13,010; price/income **5.33**; P&I share 63%; full-cost share 69%; years to save 20% at 10%: 10.7
-  - ft median weekly x52: income $15,704; price/income **4.41**; P&I share 52%; full-cost share 58%; years to save 20% at 10%: 8.8
-  - prod nonsup avg hourly x2080: income $16,359; price/income **4.24**; P&I share 50%; full-cost share 55%; years to save 20% at 10%: 8.5
+- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): $753/mo
+  - household median all: income $20,170; price/income **3.44**; P&I share 40%; PITI share 45%; years to save 20% at 10%: 6.9
+  - ftyr median earnings men: income $21,080; price/income **3.29**; P&I share 39%; PITI share 43%; years to save 20% at 10%: 6.6
+  - ftyr median earnings women: income $13,010; price/income **5.33**; P&I share 63%; PITI share 69%; years to save 20% at 10%: 10.7
+  - ft median weekly x52: income $15,704; price/income **4.41**; P&I share 52%; PITI share 58%; years to save 20% at 10%: 8.8
+  - prod nonsup avg hourly x2080: income $16,359; price/income **4.24**; P&I share 50%; PITI share 55%; years to save 20% at 10%: 8.5
 - Under-35 homeownership: computed 41.2%; published quarterly mean n/a (Table 19 starts 1994)
 
 ## 1987
@@ -56,14 +56,14 @@ Median **new** single-family house sold (Census). This is NOT the same house acr
 - 5% down: deposit $5,225; P&I $795/mo; plus mortgage insurance $33–$83/mo (assumption)
 - 10% down: deposit $10,450; P&I $753/mo; plus mortgage insurance $24–$63/mo (assumption)
 - 20% down: deposit $20,900; P&I $669/mo
-- Full cost at 20% down (P&I + tax + insurance): $781/mo
-  - household median all: income $26,060; price/income **4.01**; P&I share 31%; full-cost share 36%; years to save 20% at 10%: 8.0
-  - one earner household median: income $21,580; price/income **4.84**; P&I share 37%; full-cost share 43%; years to save 20% at 10%: 9.7
-  - two earner household median: income $36,480; price/income **2.86**; P&I share 22%; full-cost share 26%; years to save 20% at 10%: 5.7
-  - ftyr median earnings men: income $25,950; price/income **4.03**; P&I share 31%; full-cost share 36%; years to save 20% at 10%: 8.1
-  - ftyr median earnings women: income $16,910; price/income **6.18**; P&I share 47%; full-cost share 55%; years to save 20% at 10%: 12.4
-  - ft median weekly x52: income $19,448; price/income **5.37**; P&I share 41%; full-cost share 48%; years to save 20% at 10%: 10.7
-  - prod nonsup avg hourly x2080: income $19,015; price/income **5.50**; P&I share 42%; full-cost share 49%; years to save 20% at 10%: 11.0
+- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): $781/mo
+  - household median all: income $26,060; price/income **4.01**; P&I share 31%; PITI share 36%; years to save 20% at 10%: 8.0
+  - one earner household median: income $21,580; price/income **4.84**; P&I share 37%; PITI share 43%; years to save 20% at 10%: 9.7
+  - two earner household median: income $36,480; price/income **2.86**; P&I share 22%; PITI share 26%; years to save 20% at 10%: 5.7
+  - ftyr median earnings men: income $25,950; price/income **4.03**; P&I share 31%; PITI share 36%; years to save 20% at 10%: 8.1
+  - ftyr median earnings women: income $16,910; price/income **6.18**; P&I share 47%; PITI share 55%; years to save 20% at 10%: 12.4
+  - ft median weekly x52: income $19,448; price/income **5.37**; P&I share 41%; PITI share 48%; years to save 20% at 10%: 10.7
+  - prod nonsup avg hourly x2080: income $19,015; price/income **5.50**; P&I share 42%; PITI share 49%; years to save 20% at 10%: 11.0
 - Under-35 homeownership: computed 39.5%; published quarterly mean n/a (Table 19 starts 1994)
 
 ## 2008
@@ -74,14 +74,14 @@ Median **new** single-family house sold (Census). This is NOT the same house acr
 - 5% down: deposit $11,605; P&I $1,312/mo; plus mortgage insurance $73–$184/mo (assumption)
 - 10% down: deposit $23,210; P&I $1,243/mo; plus mortgage insurance $52–$139/mo (assumption)
 - 20% down: deposit $46,420; P&I $1,105/mo
-- Full cost at 20% down (P&I + tax + insurance): $1,354/mo
-  - household median all: income $50,300; price/income **4.61**; P&I share 26%; full-cost share 32%; years to save 20% at 10%: 9.2
-  - one earner household median: income $40,770; price/income **5.69**; P&I share 33%; full-cost share 40%; years to save 20% at 10%: 11.4
-  - two earner household median: income $78,450; price/income **2.96**; P&I share 17%; full-cost share 21%; years to save 20% at 10%: 5.9
-  - ftyr median earnings men: income $46,370; price/income **5.01**; P&I share 29%; full-cost share 35%; years to save 20% at 10%: 10.0
-  - ftyr median earnings women: income $35,750; price/income **6.49**; P&I share 37%; full-cost share 45%; years to save 20% at 10%: 13.0
-  - ft median weekly x52: income $37,544; price/income **6.18**; P&I share 35%; full-cost share 43%; years to save 20% at 10%: 12.4
-  - prod nonsup avg hourly x2080: income $37,575; price/income **6.18**; P&I share 35%; full-cost share 43%; years to save 20% at 10%: 12.4
+- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): $1,354/mo
+  - household median all: income $50,300; price/income **4.61**; P&I share 26%; PITI share 32%; years to save 20% at 10%: 9.2
+  - one earner household median: income $40,770; price/income **5.69**; P&I share 33%; PITI share 40%; years to save 20% at 10%: 11.4
+  - two earner household median: income $78,450; price/income **2.96**; P&I share 17%; PITI share 21%; years to save 20% at 10%: 5.9
+  - ftyr median earnings men: income $46,370; price/income **5.01**; P&I share 29%; PITI share 35%; years to save 20% at 10%: 10.0
+  - ftyr median earnings women: income $35,750; price/income **6.49**; P&I share 37%; PITI share 45%; years to save 20% at 10%: 13.0
+  - ft median weekly x52: income $37,544; price/income **6.18**; P&I share 35%; PITI share 43%; years to save 20% at 10%: 12.4
+  - prod nonsup avg hourly x2080: income $37,575; price/income **6.18**; P&I share 35%; PITI share 43%; years to save 20% at 10%: 12.4
 - Under-35 homeownership: computed 41.0%; published quarterly mean 41.0%
 
 ## 2020
@@ -92,14 +92,14 @@ Median **new** single-family house sold (Census). This is NOT the same house acr
 - 5% down: deposit $16,545; P&I $1,377/mo; plus mortgage insurance $105–$262/mo (assumption)
 - 10% down: deposit $33,090; P&I $1,304/mo; plus mortgage insurance $74–$199/mo (assumption)
 - 20% down: deposit $66,180; P&I $1,159/mo
-- Full cost at 20% down (P&I + tax + insurance): $1,514/mo
-  - household median all: income $68,010; price/income **4.87**; P&I share 20%; full-cost share 27%; years to save 20% at 10%: 9.7
-  - one earner household median: income $56,190; price/income **5.89**; P&I share 25%; full-cost share 32%; years to save 20% at 10%: 11.8
-  - two earner household median: income $109,900; price/income **3.01**; P&I share 13%; full-cost share 17%; years to save 20% at 10%: 6.0
-  - ftyr median earnings men: income $61,350; price/income **5.39**; P&I share 23%; full-cost share 30%; years to save 20% at 10%: 10.8
-  - ftyr median earnings women: income $51,000; price/income **6.49**; P&I share 27%; full-cost share 36%; years to save 20% at 10%: 13.0
-  - ft median weekly x52: income $51,168; price/income **6.47**; P&I share 27%; full-cost share 36%; years to save 20% at 10%: 12.9
-  - prod nonsup avg hourly x2080: income $51,343; price/income **6.44**; P&I share 27%; full-cost share 35%; years to save 20% at 10%: 12.9
+- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): $1,514/mo
+  - household median all: income $68,010; price/income **4.87**; P&I share 20%; PITI share 27%; years to save 20% at 10%: 9.7
+  - one earner household median: income $56,190; price/income **5.89**; P&I share 25%; PITI share 32%; years to save 20% at 10%: 11.8
+  - two earner household median: income $109,900; price/income **3.01**; P&I share 13%; PITI share 17%; years to save 20% at 10%: 6.0
+  - ftyr median earnings men: income $61,350; price/income **5.39**; P&I share 23%; PITI share 30%; years to save 20% at 10%: 10.8
+  - ftyr median earnings women: income $51,000; price/income **6.49**; P&I share 27%; PITI share 36%; years to save 20% at 10%: 13.0
+  - ft median weekly x52: income $51,168; price/income **6.47**; P&I share 27%; PITI share 36%; years to save 20% at 10%: 12.9
+  - prod nonsup avg hourly x2080: income $51,343; price/income **6.44**; P&I share 27%; PITI share 35%; years to save 20% at 10%: 12.9
 - Under-35 homeownership: computed 39.1%; published quarterly mean 39.1%
 
 ## 2021
@@ -110,14 +110,14 @@ Median **new** single-family house sold (Census). This is NOT the same house acr
 - 5% down: deposit $19,175; P&I $1,556/mo; plus mortgage insurance $121–$304/mo (assumption)
 - 10% down: deposit $38,350; P&I $1,474/mo; plus mortgage insurance $86–$230/mo (assumption)
 - 20% down: deposit $76,700; P&I $1,310/mo
-- Full cost at 20% down (P&I + tax + insurance): $1,721/mo
-  - household median all: income $70,780; price/income **5.42**; P&I share 22%; full-cost share 29%; years to save 20% at 10%: 10.8
-  - one earner household median: income $58,980; price/income **6.50**; P&I share 27%; full-cost share 35%; years to save 20% at 10%: 13.0
-  - two earner household median: income $115,800; price/income **3.31**; P&I share 14%; full-cost share 18%; years to save 20% at 10%: 6.6
-  - ftyr median earnings men: income $61,180; price/income **6.27**; P&I share 26%; full-cost share 34%; years to save 20% at 10%: 12.5
-  - ftyr median earnings women: income $51,230; price/income **7.49**; P&I share 31%; full-cost share 40%; years to save 20% at 10%: 15.0
-  - ft median weekly x52: income $51,896; price/income **7.39**; P&I share 30%; full-cost share 40%; years to save 20% at 10%: 14.8
-  - prod nonsup avg hourly x2080: income $53,893; price/income **7.12**; P&I share 29%; full-cost share 38%; years to save 20% at 10%: 14.2
+- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): $1,721/mo
+  - household median all: income $70,780; price/income **5.42**; P&I share 22%; PITI share 29%; years to save 20% at 10%: 10.8
+  - one earner household median: income $58,980; price/income **6.50**; P&I share 27%; PITI share 35%; years to save 20% at 10%: 13.0
+  - two earner household median: income $115,800; price/income **3.31**; P&I share 14%; PITI share 18%; years to save 20% at 10%: 6.6
+  - ftyr median earnings men: income $61,180; price/income **6.27**; P&I share 26%; PITI share 34%; years to save 20% at 10%: 12.5
+  - ftyr median earnings women: income $51,230; price/income **7.49**; P&I share 31%; PITI share 40%; years to save 20% at 10%: 15.0
+  - ft median weekly x52: income $51,896; price/income **7.39**; P&I share 30%; PITI share 40%; years to save 20% at 10%: 14.8
+  - prod nonsup avg hourly x2080: income $53,893; price/income **7.12**; P&I share 29%; PITI share 38%; years to save 20% at 10%: 14.2
 - Under-35 homeownership: computed 38.2%; published quarterly mean 38.2%
 
 ## 2025
@@ -128,12 +128,12 @@ Median **new** single-family house sold (Census). This is NOT the same house acr
 - 5% down: deposit $20,870; P&I $2,454/mo; plus mortgage insurance $132–$330/mo (assumption)
 - 10% down: deposit $41,740; P&I $2,325/mo; plus mortgage insurance $94–$250/mo (assumption)
 - 20% down: deposit $83,480; P&I $2,067/mo
-- Full cost at 20% down (P&I + tax + insurance): $2,514/mo
-  - household median all: income $87,460; price/income **4.77**; P&I share 28%; full-cost share 34%; years to save 20% at 10%: 9.5
-  - one earner household median: income $72,360; price/income **5.77**; P&I share 34%; full-cost share 42%; years to save 20% at 10%: 11.5
-  - two earner household median: income $142,000; price/income **2.94**; P&I share 17%; full-cost share 21%; years to save 20% at 10%: 5.9
-  - ftyr median earnings men: income $72,380; price/income **5.77**; P&I share 34%; full-cost share 42%; years to save 20% at 10%: 11.5
-  - ftyr median earnings women: income $60,760; price/income **6.87**; P&I share 41%; full-cost share 50%; years to save 20% at 10%: 13.7
-  - ft median weekly x52: income $62,608; price/income **6.67**; P&I share 40%; full-cost share 48%; years to save 20% at 10%: 13.3
-  - prod nonsup avg hourly x2080: income $65,184; price/income **6.40**; P&I share 38%; full-cost share 46%; years to save 20% at 10%: 12.8
+- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): $2,514/mo
+  - household median all: income $87,460; price/income **4.77**; P&I share 28%; PITI share 34%; years to save 20% at 10%: 9.5
+  - one earner household median: income $72,360; price/income **5.77**; P&I share 34%; PITI share 42%; years to save 20% at 10%: 11.5
+  - two earner household median: income $142,000; price/income **2.94**; P&I share 17%; PITI share 21%; years to save 20% at 10%: 5.9
+  - ftyr median earnings men: income $72,380; price/income **5.77**; P&I share 34%; PITI share 42%; years to save 20% at 10%: 11.5
+  - ftyr median earnings women: income $60,760; price/income **6.87**; P&I share 41%; PITI share 50%; years to save 20% at 10%: 13.7
+  - ft median weekly x52: income $62,608; price/income **6.67**; P&I share 40%; PITI share 48%; years to save 20% at 10%: 13.3
+  - prod nonsup avg hourly x2080: income $65,184; price/income **6.40**; P&I share 38%; PITI share 46%; years to save 20% at 10%: 12.8
 - Under-35 homeownership: computed 37.0%; published quarterly mean 37.1%

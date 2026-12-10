@@ -35,7 +35,7 @@ The evidence supports the episode's emerging conclusion, with qualifiers. Earlie
 
 ## Qualifiers that change the story
 
-- **Two-earner households have kept pace since 1987.** Their price-to-income ratio was 2.86 in 1987, 2.96 in 2008, 3.01 in 2020 and 2.94 in 2025. The squeeze is concentrated on single-income buyers: one-earner households went from 4.84 to 5.77.
+- **For two-earner households, the price-to-income ratio has stayed roughly flat since 1987** (this refers only to that ratio; their payment burden still rose after 2021). Their price-to-income ratio was 2.86 in 1987, 2.96 in 2008, 3.01 in 2020 and 2.94 in 2025. The squeeze is concentrated on single-income buyers: one-earner households went from 4.84 to 5.77.
 - **2025 is not the worst year.** On household income, 2022–23 were worse on price ratio (peak 5.83), payment and deposit-years. 2025 sits near the top of the range since 1967.
 - **1970 buyers had both advantages.** Prices were low relative to income and rates moderate (household P&I share 19%, among the lowest on record). The rate barrier belongs to the late 1970s and the 1980s.
 
@@ -68,3 +68,32 @@ The evidence supports the episode's emerging conclusion, with qualifiers. Earlie
 
 - **GAO reports:** GAO's site refuses automated access, even though the network allows it. Investor findings stay unresolved until the PDFs are supplied.
 - **hud.gov:** not allowed by the network. FHA premiums are not modelled; private mortgage insurance is an assumption range.
+
+---
+
+## Final research closeout
+
+**Approved opening concept:** the **modelled** down-payment clock: 5.4 years (1970) vs 9.5 years (2025).
+- The model: a 20% deposit on the median new home sold, saving 10% of gross median household income each year, with price and income held constant.
+- It is not a measured saving time.
+- The 2025 inputs ($417,400 and $87,460) were independently re-confirmed.
+
+**Editorial rules now binding for Phase 3** (full list in 04, "Final closeout"):
+- "Kept pace" applies only to two-earner households' price-to-income ratio.
+- PITI is not every ownership cost.
+- The rate-measure qualifier (MIRS vs NMDB) stays.
+- The literal same-house comparison is withdrawn.
+- 2025 is the latest complete year.
+- Land, zoning and supply effects stay unquantified.
+
+**Title flag:** the leading title is flagged for final editorial review. Affordability differs by generation (1981–82 payments were heavier than 2025's), by household type (two-earner ratio flat since 1987) and by region (Midwest 4.51 vs Northeast 7.89).
+
+**Unresolved:**
+1. **GAO reports not reviewed.** The attachments did not reach this session, and gao.gov blocks automated access. The GAO licence is verified, but no GAO finding is recorded. Investor ownership stays unresolved.
+2. **Not available as measured data:**
+   - land costs;
+   - zoning effects;
+   - the size of any shortage;
+   - historical property tax and insurance;
+   - mortgage-insurance premiums (assumption ranges used);
+   - any 2026 mortgage rate.

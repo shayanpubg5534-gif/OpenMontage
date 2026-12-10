@@ -7,7 +7,7 @@ The model:
 - tests every headline comparison against SEVEN income definitions, each kept separate (none is
   spliced to another);
 - tests down payments of 5%, 10% and 20%, with mortgage insurance as a labelled assumption;
-- separates gross income, P&I, and full ownership cost;
+- separates gross income, P&I, and PITI (P&I + tax + insurance; not every ownership cost);
 - verifies the payment formula independently, and the inflation adjustment against the
   Census Bureau's own deflator;
 - validates homeownership rates against published HVS Table 19;
@@ -229,12 +229,12 @@ for y in YEARS:
         d = r[f"dp{dp}"]
         L.append(f"- {dp}% down: deposit {f0(d['down_payment'])}; P&I {f0(d['pi'])}/mo"
                  + (f"; plus mortgage insurance {f0(d['pmi_low_base_high'][0])}–{f0(d['pmi_low_base_high'][2])}/mo (assumption)" if dp < 20 else ""))
-    L.append(f"- Full cost at 20% down (P&I + tax + insurance): {f0(r['full_cost_dp20'])}/mo")
+    L.append(f"- PITI at 20% down (P&I + tax + insurance; excludes maintenance, HOA, utilities, closing costs): {f0(r['full_cost_dp20'])}/mo")
     for name, v in r["by_income"].items():
         if v:
             L.append(f"  - {name.split(' (')[0][2:].replace('_', ' ')}: income {f0(v['income'])}; "
                      f"price/income **{v['price_to_income']:.2f}**; P&I share {v['pi_share_dp20_pct']:.0f}%; "
-                     f"full-cost share {v['full_cost_share_dp20_pct']:.0f}%; years to save 20% at 10%: {v['years_to_save_dp20'][10]:.1f}")
+                     f"PITI share {v['full_cost_share_dp20_pct']:.0f}%; years to save 20% at 10%: {v['years_to_save_dp20'][10]:.1f}")
     if r["u35_rate_computed_t15"] or r["u35_rate_published_t19_mean_of_quarters"]:
         p = r["u35_rate_published_t19_mean_of_quarters"]
         L.append(f"- Under-35 homeownership: computed {r['u35_rate_computed_t15']}%; "

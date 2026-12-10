@@ -37,7 +37,7 @@
 | 1 | GAO-24-106643 and GAO-26-108675 (institutional vs small investors; ownership stock vs purchase flows; regional concentration) | **Blocked.** GAO's site returns 403 to automated requests although the network allows the domain. **Proposal:** the user uploads the two PDFs (or their Highlights pages) to the session or repository, and they are reviewed in Phase 2C. No GAO figure is used until then. |
 | 2 | Investor purchases, including cash buyers | Depends on the GAO reports. CFPB HMDA covers mortgage-financed purchases only. |
 | 3 | Land costs | No cleared national series. Candidate: FHFA land-price working-paper dataset (terms to check). |
-| 4 | Zoning | No official national measure. Academic indices need a licence check. Qualitative treatment only, unless the GAO reports cover it. |
+| 4 | Zoning | **Unquantified: no effect size may be stated on screen.** No official national measure. Academic indices need a licence check. Qualitative treatment only, unless the GAO reports cover it. |
 | 5 | Housing shortage size | Not estimated. The completions-per-household ratio is a pointer only (demolitions and manufactured homes are not counted). |
 | 6 | Historical property taxes and insurance | No comparable measured history was cleared. Measured 2023 ratios are applied as an assumption to all years. |
 | 7 | Mortgage-insurance premiums | hud.gov is blocked, and industry rate cards are not licensed. Assumption ranges are used, and labelled. |

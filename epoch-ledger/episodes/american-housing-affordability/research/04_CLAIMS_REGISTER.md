@@ -47,7 +47,7 @@
 | 13 | Years to save a 20% deposit at 10% of income: household 5.4 (1970) → 9.5 (2025); men full-time 5.2 → 11.5; women full-time 8.8 → 13.7. Two-earner households: 5.7 (1987) → 5.9 (2025). | Model | I, **R** for 1970 vs 2025 | The savings assumption must be on screen. The two-earner nuance is required. |
 | 13b | Deposit for the median new home: 20% = $83,480; 10% = $41,740; 5% = $20,870 (2025) | Model | C | |
 | 13c | Low-deposit costs, 2025: 5% down means $2,454 P&I plus about $132–330 mortgage insurance a month; 10% down means $2,325 plus about $94–250 | Model | I | Mortgage insurance is an assumption range |
-| 13d | Full monthly cost (P&I, tax and insurance) at 20% down was $2,514 in 2025: about 34.5% of median household income, or 42% of a one-earner household's | AHS ratios applied | I | The tax and insurance ratios are measured for 2023; applying them to other years is an assumption |
+| 13d | Monthly PITI (P&I, property tax and homeowners insurance; not every ownership cost) at 20% down was $2,514 in 2025: about 34.5% of median household income, or 42% of a one-earner household's | AHS ratios applied | I | The tax and insurance ratios are measured for 2023; applying them to other years is an assumption |
 
 ## Ownership, lock-in and supply
 
@@ -75,3 +75,32 @@
 | # | Claim | Evidence | Status | Wording constraint |
 |---|---|---|---|---|
 | 31 | The NMDB "average payment" field is not principal and interest | Gap vs computed P&I is 1.2–1.35% of value a year in 2021–25, matching the AHS tax-plus-insurance ratio (1.32%). It varies with product mix in 1998–2007. | C (resolved for use: **do not use**) | FHFA documentation does not define the field's contents |
+
+---
+
+## Final closeout (research phase)
+
+### Approved opening concept: the modelled down-payment clock
+
+| # | Claim | Evidence | Status | Wording constraint |
+|---|---|---|---|---|
+| 32 | **Approved by the user as the leading opening concept.** Saving for a 20% deposit on the median new home sold takes **5.4 years (1970)** vs **9.5 years (2025)**. | 20% × Census NRS median price ÷ (10% × Census H-5 median household income). 1970: $4,680 ÷ $873.40. 2025: $83,480 ÷ $8,746. Inputs: $417,400 and $87,460, independently re-confirmed by the user's reviewer. | I (modelled) | Must be labelled as a **model**: 20% deposit; saving 10% of gross median household income each year; income and price held constant at that year's values; no interest earned. **Never** present it as how long people actually saved. Do not say "the same house". |
+
+### Editorial constraints that apply to every claim
+
+1. "Two-earner households kept pace" refers **only** to the price-to-income ratio (claim 4c). Their P&I share still rose: 13.6% (2021) → 17.5% (2025).
+2. PITI (P&I, property tax, homeowners insurance) is **not** every cost of homeownership. It excludes maintenance and repairs, HOA fees, utilities, closing costs and, where applicable, mortgage insurance.
+3. Rate comparisons across eras must keep the measurement qualifier:
+   - MIRS (1963–2018): conventional purchase loans only; a mix of fixed and adjustable rates.
+   - NMDB (2019–2025): all purchase loans.
+   - NMDB runs about 0.3–0.4 points higher where both exist.
+4. The literal same-house comparison is **withdrawn** everywhere (claims 1 and 2; hooks; visuals).
+5. **2025 remains the latest complete comparison year.** 2026 observations are labelled partial.
+6. Land, zoning and the size of any supply shortage are **unquantified** (claims 21b and 22). The film may name them as factors that researchers and officials discuss, but may not state their size or a causal share.
+7. **Title flag for final editorial review:** "Why Your Parents Could Afford a House and You Can't" generalises across generations, households and regions. The evidence varies by income type (two-earner households' ratio is flat since 1987), by region (Midwest 4.51 vs Northeast 7.89) and by era (1981–82 payments heavier than 2025). It needs final review before packaging.
+
+### GAO reports (investor ownership)
+
+| # | Item | Status |
+|---|---|---|
+| 33 | GAO-24-106643 (May 2024) and GAO-26-108675 (March 2026) | **PENDING: content not reviewed.** The user described the two reports as attached to the closeout request, but no file reached this session (the upload folders and repository were checked). GAO's website also refuses automated access. **No GAO finding, figure, definition, page or figure number is recorded or used.** Claims 23 (investors) and 28 (first-time buyers) stay unresolved or narrow, as before. |

@@ -154,7 +154,7 @@ All tests pass for A, D, E, F and G. For B and C there are no data before 1987; 
 
 1. Gross income (as defined above).
 2. Principal and interest (P&I).
-3. Full ownership cost: P&I, plus property tax and insurance (AHS 2023 measured median ratios: 0.88% and 0.40% of value), plus mortgage insurance where the deposit is below 20%. HOA fees are excluded (the AHS owner median is $0).
+3. PITI (not total ownership cost): P&I, plus property tax and insurance (AHS 2023 measured median ratios: 0.88% and 0.40% of value), plus mortgage insurance where the deposit is below 20%. HOA fees are excluded (the AHS owner median is $0).
 
 ## Savings assumptions (labelled everywhere)
 

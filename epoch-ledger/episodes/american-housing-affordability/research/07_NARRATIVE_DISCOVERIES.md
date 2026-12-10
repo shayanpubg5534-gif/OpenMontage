@@ -63,7 +63,7 @@ Each item lists its claim-register numbers from 04.
   - Women full-time: 66% vs 41%
 
 **Qualifiers that must stay in the film:**
-1. **Two-earner households have kept pace since 1987.** Price ÷ income is about 2.9–3.0 throughout, and deposit-years about 5.7–5.9. The barrier is sharpest for single-income buyers. Two-earner households are the main reason the overall picture is not worse.
+1. **Two-earner households' price-to-income ratio has stayed roughly flat since 1987** (that ratio only; their P&I share rose from 13% in 2020 to 17.5% in 2025). Price ÷ income is about 2.9–3.0 throughout, and deposit-years about 5.7–5.9. The barrier is sharpest for single-income buyers. Two-earner households are the main reason the overall picture is not worse.
 2. **2025 is not the peak.** 2022–23 were worse on every measure. Today combines both barriers: a price near its record **and** rates roughly double 2021's.
 3. **"Your parents" covers several generations.**
    - 1970 buyers had both low prices relative to income **and** moderate rates. Their burden (household basis, 19%) was the lowest in the record.
