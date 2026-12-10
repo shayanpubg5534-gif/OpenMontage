@@ -94,6 +94,8 @@ each question in the report. A "no" needs a fix or a stated reason.
       - Does the contact sheet show visibly different worlds, rather than one dark or navy-and-gold backdrop
         repeated?
       - Is each dark background there for a stated reason?
+      - Is the variety meaningful, not cosmetic: real places, not swapped gradients?
+      - Do camera movements and transitions vary with purpose?
 - [ ] **Economy:** does every element serve the story? Is anything spectacle or filler?
 
 ## Asset policy (unchanged)

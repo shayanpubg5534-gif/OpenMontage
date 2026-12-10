@@ -334,7 +334,7 @@ an illustration cannot.
 4. **Storage.** Downloaded third-party files go only to the private renders repository. The public repository keeps the
    register and the verification report.
 
-## 3F. Environmental art direction (permanent; approved 2026-12-10)
+## 3F. Environmental art direction (permanent; approved and mandatory 2026-12-10)
 
 The series' identity comes from cinematic quality, sophisticated typography, intelligent visual storytelling,
 historical accuracy and purposeful art direction. It does not come from a recurring background.
@@ -362,6 +362,27 @@ historical accuracy and purposeful art direction. It does not come from a recurr
    - Headline and caption colours are chosen for contrast against the actual image.
    - White and gold are not mandatory.
    - Use dark ink, deep colour, panels or outlines wherever a bright environment calls for them.
+
+6. **Mandatory for every scene.** In every storyboard and production phase, each scene makes a purposeful,
+   written choice of:
+   - environment and historical setting;
+   - colour palette;
+   - lighting and atmosphere;
+   - composition and camera perspective;
+   - visual depth and spatial relationships;
+   - animation and transition language.
+7. **Variety must be meaningful, not cosmetic.**
+   - **Avoid:**
+     - repetitive backgrounds;
+     - interchangeable environments;
+     - repetitive camera movements;
+     - over-reliance on navy, black and gold.
+   - **Build worlds, not gradients:**
+     - Do not merely replace dark gradients with light ones.
+     - Build actual visual worlds appropriate to the narration.
+   - **Continuity without monotony:**
+     - Related scenes keep continuity.
+     - Nothing becomes monotonous.
 
 Applied first in Episode 006 packaging, Phase 3D (`episodes/american-housing-affordability/packaging/PHASE3D_PACKAGING.md`).
 

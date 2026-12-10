@@ -1,0 +1,65 @@
+{
+ "title": "Why Buying a House in America Got So Hard",
+ "words": 1941,
+ "lines": 130,
+ "estimate_s": 1011.5,
+ "estimate_overall_s": 997.9,
+ "chapters": [
+  {
+   "id": "c0",
+   "name": "Cold open",
+   "words": 130,
+   "lines": 6,
+   "start_s": 0.0,
+   "dur_s": 65.3
+  },
+  {
+   "id": "c1",
+   "name": "The Clock",
+   "words": 313,
+   "lines": 20,
+   "start_s": 65.3,
+   "dur_s": 162.7
+  },
+  {
+   "id": "c2",
+   "name": "The Rate Wall",
+   "words": 264,
+   "lines": 21,
+   "start_s": 227.9,
+   "dur_s": 139.9
+  },
+  {
+   "id": "c3",
+   "name": "The Window That Closed",
+   "words": 363,
+   "lines": 25,
+   "start_s": 367.8,
+   "dur_s": 189.2
+  },
+  {
+   "id": "c4",
+   "name": "One Paycheck, Two Paychecks",
+   "words": 245,
+   "lines": 13,
+   "start_s": 557.0,
+   "dur_s": 126.4
+  },
+  {
+   "id": "c5",
+   "name": "Why Prices Ran Ahead",
+   "words": 422,
+   "lines": 28,
+   "start_s": 683.4,
+   "dur_s": 219.0
+  },
+  {
+   "id": "c6",
+   "name": "Resetting the Clock",
+   "words": 204,
+   "lines": 17,
+   "start_s": 902.4,
+   "dur_s": 109.1
+  }
+ ]
+}
