@@ -32,9 +32,9 @@ def small():
     return f"<html><head><style>{CSS}</style></head><body>{rows}</body></html>"
 
 def shot(html, name, w, h, scale):
-    page = HERE / "previews" / f"_{name}.html"
+    page = HERE / "previews" / "v1" / f"_{name}.html"
     page.write_text(html)
-    subprocess.run(["node", str(STILL), str(page), str(HERE / "previews" / f"{name}.png"), "--w", str(w), "--h", str(h),
+    subprocess.run(["node", str(STILL), str(page), str(HERE / "previews" / "v1" / f"{name}.png"), "--w", str(w), "--h", str(h),
                     "--scale", str(scale), "--wait", "500"], check=True)
     page.unlink()
 

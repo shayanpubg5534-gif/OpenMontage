@@ -1,5 +1,7 @@
 # Episode 006, Phase 3: titles and thumbnails (for review; nothing locked)
 
+> **V1 (preserved).** Superseded for review by Phase 3B (`PHASE3B_PACKAGING.md`, V2 renders).
+
 Status: **at the Phase 3 approval gate.**
 - No title is locked.
 - No vidIQ credits were used. Title C is unscored.
@@ -8,12 +10,12 @@ Status: **at the Phase 3 approval gate.**
 ## Files
 
 **In this folder (committed):**
-- `build_thumbs.py`: the three thumbnails.
-- `build_mobile.py`: the mobile comparison sheets.
+- `build_thumbs_v1.py`: the three thumbnails.
+- `build_mobile_v1.py`: the mobile comparison sheets.
 - `peeps_thumb.py`: the people.
 - `fonts/`: font files.
 
-**Rendered previews** are in `previews/`, which is not committed: media goes only to the private renders repository. The backup is in `openmontage-renders/ep006-housing/packaging/phase3/`.
+**Rendered previews** are in `previews/v1/`, which is not committed: media goes only to the private renders repository. The backup is in `openmontage-renders/ep006-housing/packaging/phase3/`.
 
 | File | What |
 |---|---|
@@ -27,10 +29,10 @@ Status: **at the Phase 3 approval gate.**
 python3 peeps_thumb.py work/peeps
 ```
 ```bash
-python3 build_thumbs.py
+python3 build_thumbs_v1.py
 ```
 ```bash
-python3 build_mobile.py
+python3 build_mobile_v1.py
 ```
 
 ## Asset licensing
@@ -38,7 +40,7 @@ python3 build_mobile.py
 | Element | Source | Licence |
 |---|---|---|
 | People | Open Peeps (Pablo Stanley), through the production character layer (`kit/peeps.py`) | CC0 |
-| Houses, cash bundles, ladder, hourglass, coins, signs, skies | Original vector art drawn in `build_thumbs.py` | Ours |
+| Houses, cash bundles, ladder, hourglass, coins, signs, skies | Original vector art drawn in `build_thumbs_v1.py` | Ours |
 | Type | Inter Display Black and ExtraBold; Fraunces 800 | SIL OFL |
 
 - No stock imagery, no AI-generated images and no third-party photos were used.

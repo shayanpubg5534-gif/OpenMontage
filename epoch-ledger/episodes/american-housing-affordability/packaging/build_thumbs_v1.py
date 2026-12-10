@@ -15,7 +15,7 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WORK, OUT = HERE / "work", HERE / "previews"
+WORK, OUT = HERE / "work", HERE / "previews" / "v1"
 STILL = HERE.parents[2] / "scripts" / "still.mjs"
 W, H = 1920, 1080
 
