@@ -1,0 +1,16 @@
+# Phase 4B evidence addendum (2026-12-10)
+
+These claims support new or reworded narration in Revision 4. The approved research register (`research/04_CLAIMS_REGISTER.md`) is not changed. Status codes follow the register: V = verified against the primary source, C = calculated from verified inputs.
+
+| ID | Claim (as narrated) | Source | Status | Qualifier |
+|---|---|---|---|---|
+| 4B-1 | Consumer prices rose more than 10% a year in 1979, 1980 and 1981, and about 3% in 1983 | BLS CPI-U, U.S. city average, all items, NSA, annual averages (CUUR0000SA0), already stored at `research/data/derived/bls_annual_values.csv`: 1978 65.2; 1979 72.6; 1980 82.4; 1981 90.9; 1982 96.5; 1983 99.6. Changes: +11.3%, +13.5%, +10.3%, +6.2%, +3.2% | C | Annual averages |
+| 4B-2 | In October 1979, the Federal Reserve, chaired by Paul Volcker, changed how it conducted monetary policy, with bringing down inflation as the aim | Board of Governors of the Federal Reserve System, transcript of the FOMC meeting of October 6, 1979. https://www.federalreserve.gov/monetarypolicy/files/FOMC19791006meeting.pdf (SHA-256 `ba1efc97fea292dd290a0b40053d6388b150935fce299231df708efc8ce3a6e4`; retrieved 2026-12-10). Attendance list names "Mr. Volcker, Chairman". p. 8: the new approach puts the emphasis on a reserve path to hit a money-supply target, with a wider range for the federal funds rate. pp. 5–6: Volcker on worsening inflation expectations. p. 12: objectives "centered around dampening [inflation] expectations". The Committee voted unanimously | V | Narrated as context, not as a measured cause. The film does not say how much of the mortgage-rate rise the policy change explains. Board terms: "information on Board's website is in the public domain… Please cite to the Board" (`research/03_DATASETS_AND_LICENSING.md`) |
+| 4B-3 | The average contract mortgage rate was about 10.5% in 1979, 14.1% in 1981, 12.1% in 1983 and under 10% (9.7%) in 1986 | FHFA MIRS Table 10, already stored at `research/data/derived/fhfa_mirs_table10_annual.csv`: 1979 10.49; 1981 14.13; 1983 12.11; 1986 9.74 | V | The same MIRS series and caveats as register claim 6 (fixed and adjustable loans mixed) |
+| 4B-4 | Under-35 homeownership refers to households whose **householder** is under 35 | Census HVS Tables 15 and 19 ("by age of householder"); register claim 18 | V (definition) | Narrated as "households headed by someone under thirty-five" |
+| 4B-5 | One-paycheck clocks, 1970 to 2025: men full-time 5.2 to 11.5 years; women full-time 8.8 to 13.7 years | Register claim 13 (P-38 individual earnings) | I (model) | One person's full-time earnings, not household income. Same model label |
+| 4B-6 | Monthly PITI of about $2,514 (34.5% of median household income) in 2025 is an estimate that applies 2023 American Housing Survey tax and insurance ratios | Register claim 13d | I | Narrated as an estimate using 2023 AHS ratios |
+
+**Considered and not used:**
+- A federal funds rate series, because none was retrieved in this phase. The narration names no policy-rate level.
+- Any statement that the post-2008 construction decline *caused* a shortage. The narration ties the two only through the completions-per-household pointer (register 21, 21b), with its qualifiers.
