@@ -1,9 +1,9 @@
-"""Sentence-level timing for the final narration (same calibration as phase4_final/build_final.py:
+"""Sentence-level timing for the narration, Revision 5.1 (same calibration as phase4_final/build_final.py:
 125.9 wpm of speech, 0.55 s after each sentence, 2.5 s breath at each chapter change). Estimates, not measured audio;
 re-anchor every shot to words.json after Kokoro narration is generated."""
 import re, importlib.util
 from pathlib import Path
-SRC = Path(__file__).resolve().parents[1] / "phase4_final" / "script_source.py"
+SRC = Path(__file__).resolve().parents[1] / "phase6b" / "script" / "script_source.py"  # Revision 5.1; Revision 5 is preserved in phase4_final/
 spec = importlib.util.spec_from_file_location("final_script", SRC); S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 WPM, GAP, BREATH = 125.9, 0.55, 2.5
 def words(t): return len(re.findall(r"[A-Za-z0-9'’-]+", t))

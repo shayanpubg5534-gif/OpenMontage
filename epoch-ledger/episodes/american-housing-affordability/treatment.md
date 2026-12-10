@@ -38,7 +38,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 | w16 | The same apartment, evening, and its front door | the ending: the bill stack and the door that moved | 2.5d | new |
 | w17 | Present-day attic under a skylight, a box of the parents' payment records | the payment illustration made personal; the view of a street of front doors | 2.5d | new |
 
-## q0 (hero): c0_01.1 to c0_07.1 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q0 (hero): c0_01.1 to c0_07.1 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** A model says saving a 20% down payment takes 9.5 years in 2025 against 5.4 in 1970; 1981 had a heavier payment but a sooner door. The barrier moved from the payment to the door.
 - **Feel:** Recognition, then a jolt of surprise at 1981, then curiosity.
@@ -60,9 +60,9 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q1: the hourglass sand settles into a calendar grid of years: grain-to-grid match
 
-**Storyboard:** `phase6a/frames/k01.png` (s01a at 0:01: Frame 1: the hourglass wears its full model tag) · `phase6a/frames/k02.png` (s01a at 0:08: Pull back: the down-payment jar) · `phase6a/frames/k03.png` (s02a at 0:25: Time-slip: the same counter in 1970) · `phase6a/frames/k04.png` (s03c at 0:39: 1981 loan desk: the rate board) · `phase6a/frames/k05.png` (s03e at 0:51: 1981 glass against the 2025 ghost)
+**Storyboard:** `phase6b/frames/k01.png` (s01a at 0:01: Frame 1: the hourglass wears its full model tag) · `phase6b/frames/k02.png` (s01a at 0:08: Pull back: the down-payment jar) · `phase6b/frames/k03.png` (s02a at 0:25: Time-slip: the same counter in 1970) · `phase6b/frames/k04.png` (s03c at 0:39: 1981 loan desk: the rate board) · `phase6b/frames/k05.png` (s03e at 0:51: 1981 glass against the 2025 ghost)
 
-## q1: c1_01.1 to c1_04.2 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q1: c1_01.1 to c1_04.2 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** The down-payment clock is a what-if: household income means the whole household, savings earn nothing and prices hold still. 1970: $23k home, under $9k income, 5.4 years. 2025: $417k, $87k, 9.5 years.
 - **Feel:** Clarity: the viewer trusts the instrument because its limits are shown.
@@ -83,7 +83,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q1b: the 2025 calendar page tears off and becomes a floor-plan sheet: paper-to-plan match
 
-## q1b: c1_05.1 to c1_06b.2 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q1b: c1_05.1 to c1_06b.2 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** It is not the same house: new homes grew to 2014 and shrank since, yet price per square foot rose 38% from 2020 to 2025. Price also reflects building cost, land, and how many buyers compete.
 - **Feel:** Fairness: the film checks its own comparison.
@@ -104,7 +104,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q1c: an acetate sheet slides off the table and becomes a pay envelope's window
 
-## q1c: c1_07.1 to c1_10.2 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q1c: c1_07.1 to c1_10.2 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** In years of pay, 2.7 to 4.8 household incomes. On one full-time paycheck the clock is harsher: men 5.2 to 11.5, women 8.8 to nearly 14. The opening household has two paychecks. On price alone 1981 looked easier (3.6 years).
 - **Feel:** Unease turning to curiosity: who gets squeezed depends on paychecks.
@@ -125,7 +125,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q2: the 1981 price tag on the counter flips over to show a 14% sticker: the expensive part was the money
 
-## q2: c2_01.1 to c2_04.1 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q2: c2_01.1 to c2_04.1 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** 1981–82 mortgage rates averaged 14.1 and 14.5%, mixing fixed and adjustable loans. Inflation over 10% a year 1979–81; October 1979 the Fed under Volcker changed how it ran policy to bring inflation down; inflation about 3% by 1983; mortgage rates under 10% by 1986.
 - **Feel:** The weight of expensive money; then release.
@@ -146,7 +146,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q2b: the split-flap digits stop at the 1981 average and the camera tilts down to the loan desk
 
-## q2b: c2_05.1 to c2_08.1 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q2b: c2_05.1 to c2_08.1 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** An illustration: 20% down, 30-year loan: P&I took about 41% of median household income in 1981 and about 28% in 2025; 1970 about 19%. Your parents' luck depends on the year and on who they were: access was not equal. The clock: 7.2 years in 1981, 9.5 in 2025.
 - **Feel:** Recognition of family stories, held honestly.
@@ -167,7 +167,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q2c: the coupon book closes like a gate; the camera rises over a brick wall
 
-## q2c (hero): c2_09.1 to c2_10.2 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q2c (hero): c2_09.1 to c2_10.2 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** Two barriers: getting in (down payment) and staying in (monthly payment). In 1981 the payment wall was higher and the entry wall lower compared with 2025; by 2025 it reversed. Rates change source in 2019: a small break.
 - **Feel:** The 'aha' of the film: the barrier moved.
@@ -188,9 +188,9 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q3: spring light floods the path as the mason takes the porch wall down: 2020
 
-**Storyboard:** `phase6a/frames/k09.png` (s10a at 6:25: The two walls) · `phase6a/frames/k10.png` (s10b at 6:33: 1981: stopped at the payment wall)
+**Storyboard:** `phase6b/frames/k09.png` (s10a at 6:25: The two walls) · `phase6b/frames/k10.png` (s10b at 6:33: 1981: stopped at the payment wall)
 
-## q3: c3_01.1 to c3_05.2 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q3: c3_01.1 to c3_05.2 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** Around 2020 the payment wall dropped (20.5%, lowest since 1972; 2021 rate 3.1%). The entry wall stayed (4.9 years of income). Then prices rose 52% (repeat-sales index, 2020–25) and rates doubled to 6.3%: +41% P&I. The clock peaked in 2022 (11.65 years) and the payment share in 2023.
 - **Feel:** Hope, then the door closing.
@@ -211,7 +211,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q3b: the closing-room window shows the street outside at dusk: we walk out into the cul-de-sac
 
-## q3b (hero): c3_06.1 to c3_09.3 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q3b (hero): c3_06.1 to c3_09.3 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** Cheap loans are still out there: 64% of outstanding mortgages under 4% at end-2021, about half by mid-2026, vs new purchase loans at 6.1%. Trading 3% for 6% raises the bill, so some owners stay: lock-in. Fewer listings is inferred. It is loosening: 6%+ loans now over one in five. What it would take to return to 2020: three levers, none a forecast.
 - **Feel:** Understanding of a stuck market, without blame.
@@ -232,9 +232,9 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q4: a porch light clicks off; its glow becomes the lamp over a 1987 Census desk
 
-**Storyboard:** `phase6a/frames/k11.png` (s12a at 8:27: Dusk porch: the cheap loan stays) · `phase6a/frames/k12.png` (s12b at 8:34: The street as a count: 19 of 30)
+**Storyboard:** `phase6b/frames/k11.png` (s12a at 8:27: Dusk porch: the cheap loan stays) · `phase6b/frames/k12.png` (s12b at 8:34: The street as a count: 19 of 30)
 
-## q4: c4_01.1 to c4_05.3 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q4: c4_01.1 to c4_05.3 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** Two-earner households: price about 2.9 years of income in 1987 and still in 2025; clock 5.7 to 5.9. Their payment rose from 14 to 17.5% (2021–25). One-earner households: 4.8 to 5.8 years, clock 11.5. Under-35 homeownership 41% (1982) to 37% (2025). Regions: 3 to 3.5 in 1975; 4.5 to nearly 8 in 2025, Northeast less precise.
 - **Feel:** Fairness and specificity: the squeeze falls on some more than others.
@@ -255,7 +255,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q5: the relief map's regions tip down into one suburban lot: from the map to the ground
 
-## q5 (hero): c5_01.1 to c5_05.4 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q5 (hero): c5_01.1 to c5_05.4 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** No single cause. Starts fell 75% from 2005 to 2011 and remain 45% below. The 2010s completed 84 homes per 100 new households; when fewer homes are finished than households form, competition can push prices and rents up. A pointer, not a shortage count. Materials +42% (2020–25) raise break-even prices. Land and zoning can limit building where people want to live; no national measure, so no size.
 - **Feel:** Comprehension of causes, with honest uncertainty.
@@ -276,9 +276,9 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q5b: the camera follows a 'sold' rental sign from the lot to a map pin in a reading room
 
-**Storyboard:** `phase6a/frames/k13.png` (s15b at 11:56: One lot, 2005: the framing crew) · `phase6a/frames/k14.png` (s15b at 12:04: Same lot, 2011: weeds) · `phase6a/frames/k15.png` (s15b at 12:12: Same lot, 2025: the carpenter returns)
+**Storyboard:** `phase6b/frames/k13.png` (s15b at 11:56: One lot, 2005: the framing crew) · `phase6b/frames/k14.png` (s15b at 12:04: Same lot, 2011: weeds) · `phase6b/frames/k15.png` (s15b at 12:12: Same lot, 2025: the carpenter returns)
 
-## q5b: c5_06.1 to c5_09.2 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q5b: c5_06.1 to c5_09.2 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** Large investors: none owned over 1,000 homes in late 2011; by June 2022 the 32 largest held about 450,000 homes, about 3% of single-family rentals nationally. They cluster: Atlanta about a quarter of rentals (may be overstated). In six metros (2024), owners of 5,000+ held 4–22% of rentals but at most about 3% of all single-family homes; holdings fell in 2024. Effects: may have raised prices and rents where concentrated, also stabilized some neighborhoods; 2020s affordability not measured. The national gap was already 4.6 years by 2008.
 - **Feel:** Proportion: a real local story, not the national cause.
@@ -299,7 +299,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → q6: the reading-room skylight dims to evening; the camera finds the apartment window
 
-## q6 (hero): c6_01.1 to c6_06.4 (see phase4_final/SCRIPT_ANNOTATED.md)
+## q6 (hero): c6_01.1 to c6_06.4 (see phase6b/script/SCRIPT_ANNOTATED.md)
 
 - **Understand:** Back to the clock: 5.4, 7.2, 9.5. Getting in is only the door: estimated 2025 PITI about $2,500, about 35% of median household income, before repairs. The barrier moved; hardest for one income and costly regions; two incomes flat. The clock is generous: it assumes prices wait. They didn't: income about x10, the median new home about x18, and that gap turned 5.4 years into 9.5.
 - **Feel:** A clear, sober recognition.
@@ -320,4 +320,4 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → end: the door closes softly; the end screen plays over the warm hallway wall
 
-**Storyboard:** `phase6a/frames/k16.png` (s18a at 15:30: Evening counter: three clocks) · `phase6a/frames/k17.png` (s18i at 17:08: The receding door)
+**Storyboard:** `phase6b/frames/k16.png` (s18a at 15:32: Evening counter: three clocks) · `phase6b/frames/k17.png` (s18i at 17:10: The receding door)

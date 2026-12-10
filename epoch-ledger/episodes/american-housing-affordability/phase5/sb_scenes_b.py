@@ -327,8 +327,8 @@ SCENES_B = [
     "In six metros, the largest investors owned 4 to 22% of single-family rentals but no more than about 3% of all single-family homes.",
     "Two rings per city make the two denominators impossible to confuse.", "Puts local shares in proportion.",
     ["map", "motion.js", "kinetic-type"], "oblique, slow pull back to six metros", cue="six", hold="outer rings then inner rings",
-    dev=[("c5_07.3", "camera", "pull back"), ("c5_07.3+0.3", "data", "outer rings"), ("c5_07.3+0.6", "data", "inner rings")],
-    tat=["c5_07.3+0.02", "c5_07.3+0.12", "c5_07.3+0.4", "c5_07.3+0.68"]),   # definition and scope first (they stay); rentals on 'twenty-two'; all homes on 'three percent'
+    dev=[("c5_07.3", "camera", "pull back"), ("c5_07.3+0.33", "graphic", "'in ≥5 metros' lights on 'across'"), ("c5_07.3+0.42", "data", "outer rings"), ("c5_07.3+0.66", "data", "inner rings")],
+    tat=["c5_07.3+0.02", "c5_07.3+0.12", "c5_07.3+0.47", "c5_07.3+0.71"]),   # definition and scope first (they stay); rentals on 'twenty-two'; all homes on 'three percent' (Rev 5.1 word positions: 'twenty-two' at 0.52, 'three' at 0.74)
   S("s17f", "c5_07.3+0.85", "insert", "illustration", "Small arrows on each ring point down: 'holdings fell in 2024'.",
     ["holdings fell in all six · 2024"], ["D"], ["GAO26"], "Their holdings fell that year.", "A down-arrow on each ring.",
     "Completes the metro picture.", ["map", "motion.js"], "insert on one ring", cue="fell", ins="the decline applies to every ring; one close ring makes the arrow legible", dev=[("c5_07.3+0.9", "graphic", "arrows")]),

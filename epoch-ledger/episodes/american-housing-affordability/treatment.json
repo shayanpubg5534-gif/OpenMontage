@@ -138,7 +138,7 @@
  "sequences": [
   {
    "id": "q0",
-   "narration": "c0_01.1 to c0_07.1 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c0_01.1 to c0_07.1 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     0.0,
     71.19
@@ -202,23 +202,23 @@
    ],
    "storyboard": [
     {
-     "frame": "phase6a/frames/k01.png",
+     "frame": "phase6b/frames/k01.png",
      "shows": "s01a at 0:01: Frame 1: the hourglass wears its full model tag"
     },
     {
-     "frame": "phase6a/frames/k02.png",
+     "frame": "phase6b/frames/k02.png",
      "shows": "s01a at 0:08: Pull back: the down-payment jar"
     },
     {
-     "frame": "phase6a/frames/k03.png",
+     "frame": "phase6b/frames/k03.png",
      "shows": "s02a at 0:25: Time-slip: the same counter in 1970"
     },
     {
-     "frame": "phase6a/frames/k04.png",
+     "frame": "phase6b/frames/k04.png",
      "shows": "s03c at 0:39: 1981 loan desk: the rate board"
     },
     {
-     "frame": "phase6a/frames/k05.png",
+     "frame": "phase6b/frames/k05.png",
      "shows": "s03e at 0:51: 1981 glass against the 2025 ghost"
     }
    ],
@@ -266,7 +266,7 @@
   },
   {
    "id": "q1",
-   "narration": "c1_01.1 to c1_04.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c1_01.1 to c1_04.2 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     74.24,
     133.45
@@ -342,7 +342,7 @@
   },
   {
    "id": "q1b",
-   "narration": "c1_05.1 to c1_06b.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c1_05.1 to c1_06b.2 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     134.0,
     180.52
@@ -416,7 +416,7 @@
   },
   {
    "id": "q1c",
-   "narration": "c1_07.1 to c1_10.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c1_07.1 to c1_10.2 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     181.07,
     247.83
@@ -492,7 +492,7 @@
   },
   {
    "id": "q2",
-   "narration": "c2_01.1 to c2_04.1 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c2_01.1 to c2_04.1 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     250.88,
     297.95
@@ -569,7 +569,7 @@
   },
   {
    "id": "q2b",
-   "narration": "c2_05.1 to c2_08.1 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c2_05.1 to c2_08.1 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     298.5,
     379.07
@@ -637,7 +637,7 @@
   },
   {
    "id": "q2c",
-   "narration": "c2_09.1 to c2_10.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c2_09.1 to c2_10.2 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     379.62,
     417.09
@@ -691,11 +691,11 @@
    ],
    "storyboard": [
     {
-     "frame": "phase6a/frames/k09.png",
+     "frame": "phase6b/frames/k09.png",
      "shows": "s10a at 6:25: The two walls"
     },
     {
-     "frame": "phase6a/frames/k10.png",
+     "frame": "phase6b/frames/k10.png",
      "shows": "s10b at 6:33: 1981: stopped at the payment wall"
     }
    ],
@@ -719,7 +719,7 @@
   },
   {
    "id": "q3",
-   "narration": "c3_01.1 to c3_05.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c3_01.1 to c3_05.2 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     420.14,
     504.75
@@ -795,7 +795,7 @@
   },
   {
    "id": "q3b",
-   "narration": "c3_06.1 to c3_09.3 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c3_06.1 to c3_09.3 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     505.3,
     592.37
@@ -844,11 +844,11 @@
    ],
    "storyboard": [
     {
-     "frame": "phase6a/frames/k11.png",
+     "frame": "phase6b/frames/k11.png",
      "shows": "s12a at 8:27: Dusk porch: the cheap loan stays"
     },
     {
-     "frame": "phase6a/frames/k12.png",
+     "frame": "phase6b/frames/k12.png",
      "shows": "s12b at 8:34: The street as a count: 19 of 30"
     }
    ],
@@ -880,7 +880,7 @@
   },
   {
    "id": "q4",
-   "narration": "c4_01.1 to c4_05.3 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c4_01.1 to c4_05.3 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     595.42,
     696.31
@@ -951,7 +951,7 @@
   },
   {
    "id": "q5",
-   "narration": "c5_01.1 to c5_05.4 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c5_01.1 to c5_05.4 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     699.36,
     821.91
@@ -1007,15 +1007,15 @@
    ],
    "storyboard": [
     {
-     "frame": "phase6a/frames/k13.png",
+     "frame": "phase6b/frames/k13.png",
      "shows": "s15b at 11:56: One lot, 2005: the framing crew"
     },
     {
-     "frame": "phase6a/frames/k14.png",
+     "frame": "phase6b/frames/k14.png",
      "shows": "s15b at 12:04: Same lot, 2011: weeds"
     },
     {
-     "frame": "phase6a/frames/k15.png",
+     "frame": "phase6b/frames/k15.png",
      "shows": "s15b at 12:12: Same lot, 2025: the carpenter returns"
     }
    ],
@@ -1050,10 +1050,10 @@
   },
   {
    "id": "q5b",
-   "narration": "c5_06.1 to c5_09.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c5_06.1 to c5_09.2 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
     822.46,
-    922.8
+    925.65
    ],
    "hero": false,
    "understand": "Large investors: none owned over 1,000 homes in late 2011; by June 2022 the 32 largest held about 450,000 homes, about 3% of single-family rentals nationally. They cluster: Atlanta about a quarter of rentals (may be overstated). In six metros (2024), owners of 5,000+ held 4–22% of rentals but at most about 3% of all single-family homes; holdings fell in 2024. Effects: may have raised prices and rents where concentrated, also stabilized some neighborhoods; 2020s affordability not measured. The national gap was already 4.6 years by 2008.",
@@ -1120,10 +1120,10 @@
   },
   {
    "id": "q6",
-   "narration": "c6_01.1 to c6_06.4 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "narration": "c6_01.1 to c6_06.4 (see phase6b/script/SCRIPT_ANNOTATED.md)",
    "t": [
-    925.85,
-    1033.48
+    928.7,
+    1036.34
    ],
    "hero": true,
    "understand": "Back to the clock: 5.4, 7.2, 9.5. Getting in is only the door: estimated 2025 PITI about $2,500, about 35% of median household income, before repairs. The barrier moved; hardest for one income and costly regions; two incomes flat. The clock is generous: it assumes prices wait. They didn't: income about x10, the median new home about x18, and that gap turned 5.4 years into 9.5.",
@@ -1169,12 +1169,12 @@
    ],
    "storyboard": [
     {
-     "frame": "phase6a/frames/k16.png",
-     "shows": "s18a at 15:30: Evening counter: three clocks"
+     "frame": "phase6b/frames/k16.png",
+     "shows": "s18a at 15:32: Evening counter: three clocks"
     },
     {
-     "frame": "phase6a/frames/k17.png",
-     "shows": "s18i at 17:08: The receding door"
+     "frame": "phase6b/frames/k17.png",
+     "shows": "s18i at 17:10: The receding door"
     }
    ],
    "approved": false,

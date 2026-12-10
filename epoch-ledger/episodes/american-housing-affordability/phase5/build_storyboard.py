@@ -170,7 +170,7 @@ plan = {"episode": "american-housing-affordability", "direction": 2,
 # ---------- STORYBOARD.md ----------
 L = ["# Episode 006 storyboard: Why Buying a House in America Got So Hard", "",
      "Phase 5 planning for approval. Nothing here is animated, voiced or rendered.", "",
-     f"- Narration: final script, Revision 5 (`../phase4_final/`), {len(SENT)} sentences, estimated {fmt(SENT[-1][4])} plus a {END_SCREEN_S:.0f} s end screen.",
+     f"- Narration: Revision 5.1 (`../phase6b/script/`: Revision 5 in `../phase4_final/` plus the authorized c5_07 accuracy correction), {len(SENT)} sentences, estimated {fmt(SENT[-1][4])} plus a {END_SCREEN_S:.0f} s end screen.",
      f"- {len(SCENES)} scenes, {len(plan_shots)} shots, {len(USED_WORLDS)} worlds (all new to the series). Treatment: `../treatment.md`. Production plan, execution plans, transitions, retention and test scenes: `PRODUCTION_PLAN.md`.",
      "- Times are estimates from the narration calibration. After narration is generated, each shot is re-keyed to its cue word (Whisper word times), so a shot's length can move by a second or two.",
      "", "## Evidence labels used on screen", "", "Every element that carries a number or a claim shows one of these. Its wording on screen is in brackets.", ""]

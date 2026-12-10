@@ -1,6 +1,6 @@
 """Episode 006 treatment (STANDARD §3A–§3D, §3F). Writes ../treatment.json; then run from epoch-ledger/:
     python -m kit.treatment episodes/american-housing-affordability/treatment.json
-Narration source: ../phase4_final/script_source.py (final narration, Revision 5). Timings: timing.py (estimates)."""
+Narration source: ../phase6b/script/script_source.py (Revision 5.1 = Revision 5 plus the authorized c5_07 correction; Revision 5 preserved in ../phase4_final/). Timings: timing.py (estimates)."""
 import json
 from pathlib import Path
 
@@ -31,7 +31,7 @@ worlds = [
 
 def seq(i, keys, hero, understand, feel, concepts, accuracy, anchor, ws, acting, trans, pace, steps, beats, narr=None):
     a, b = keys
-    return {"id": i, "narration": narr or f"{a} to {b} (see phase4_final/SCRIPT_ANNOTATED.md)", "t": span(a, b),
+    return {"id": i, "narration": narr or f"{a} to {b} (see phase6b/script/SCRIPT_ANNOTATED.md)", "t": span(a, b),
             "hero": hero, "understand": understand, "feel": feel,
             "concepts": [dict(zip(("name", "kind", "idea", "verdict", "why"), c)) for c in concepts],
             "accuracy": accuracy, "human_anchor": anchor, "worlds": ws,

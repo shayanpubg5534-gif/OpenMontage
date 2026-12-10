@@ -2,7 +2,7 @@
 
 Phase 5 planning for approval. Nothing here is animated, voiced or rendered.
 
-- Narration: final script, Revision 5 (`../phase4_final/`), 125 sentences, estimated 17:13.5 plus a 12 s end screen.
+- Narration: Revision 5.1 (`../phase6b/script/`: Revision 5 in `../phase4_final/` plus the authorized c5_07 accuracy correction), 125 sentences, estimated 17:16.3 plus a 12 s end screen.
 - 18 scenes, 99 shots, 17 worlds (all new to the series). Treatment: `../treatment.md`. Production plan, execution plans, transitions, retention and test scenes: `PRODUCTION_PLAN.md`.
 - Times are estimates from the narration calibration. After narration is generated, each shot is re-keyed to its cue word (Whisper word times), so a shot's length can move by a second or two.
 
@@ -40,7 +40,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 | S15 One lot, one tripod, twenty years | 11:39.4 | w13 | 2005: saturated summer, yellow lumber, blue sky | 2005 hard noon sun; 2011 low overcast; 2025 clear morning |
 | S16 Lumber yard and planning counter | 12:57.4 | w14 | Lumber yard: raw pine yellow, galvanised grey, safety orange | Yard: hard sun under the canopy edge (bright stripe) |
 | S17 The reading room | 13:42.5 | w15 | Pale stone, oak, white daylight; GAO pages off-white; map in light greys with two ring colours… | Diffuse skylight from above, no desk lamps (avoids Episode 005's lamp-lit… |
-| S18 Resetting the clock | 15:25.9 | w16+w8 | Warm amber interior against blue dusk in the window: the complement of the cool morning… | Low raking sun across the counter, then practical lamps; the hallway lit from a… |
+| S18 Resetting the clock | 15:28.7 | w16+w8 | Warm amber interior against blue dusk in the window: the complement of the cool morning… | Low raking sun across the counter, then practical lamps; the hallway lit from a… |
 
 ## S01 · The hourglass on the counter (0:00.0)
 
@@ -1242,9 +1242,9 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'cluster' inside The reading room (same world, next development)
 - Why: The caution sits on the ring.
 
-**s17e** · 14:27.7–14:47.3 (19.6 s) · map · pace: diagram · cue: “six”
+**s17e** · 14:27.7–14:50.2 (22.5 s) · map · pace: diagram · cue: “six”
 
-- Narration: In six metro areas GAO examined in 2024, investors with five thousand homes or more owned four to twenty-two percent of single-family rentals, but no more than about three percent of all single-family homes, and their holdings fell that year.
+- Narration: In six metro areas GAO examined in 2024, investors with five thousand homes or more across at least five metro areas owned four to twenty-two percent of single-family rentals, but no more than about three percent of all single-family homes, and their holdings fell that year.
 - Picture: Six metro pins grow two rings each: outer teal 'share of rentals' (4% to 22%), inner ochre 'share of all single-family homes' (no more than about 3%). Header: 'owners of ≥5,000 homes, in ≥5 metros' over 'six selected metros · 2024 · not national'. Then, without a cut: Small arrows on each ring point down: 'holdings fell in 2024'.
 - Camera: oblique, slow pull back to six metros
 - On screen: owners of ≥5,000 homes, in ≥5 metros / six selected metros · 2024 · not national / share of single-family rentals: 4–22% / share of all single-family homes: ≤3% / holdings fell in all six · 2024
@@ -1253,7 +1253,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'six' inside The reading room (same world, next development)
 - Why: Two rings per city make the two denominators impossible to confuse.
 
-**s17g** · 14:47.3–15:06.5 (19.2 s) · medium · pace: diagram · cue: “contributed”
+**s17g** · 14:50.2–15:09.4 (19.2 s) · medium · pace: diagram · cue: “contributed”
 
 - Narration: The research GAO reviewed found they may have contributed to higher prices and rents after the crisis, mostly where they concentrated, while also helping stabilize some struggling neighborhoods. It doesn't measure their effect on affordability in the 2020s.
 - Picture: A two-column card on the table, one column per finding: 'may have contributed to higher prices and rents, mostly where concentrated' | 'helped stabilize some struggling neighborhoods'. Then, without a cut: A grey stamp beneath both columns: '2020s affordability effect: not measured'.
@@ -1264,7 +1264,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'contributed' inside The reading room (same world, next development)
 - Why: Two columns give the two findings equal weight.
 
-**s17i** · 15:06.5–15:22.9 (16.3 s) · chart · pace: diagram · cue: “Nationally”
+**s17i** · 15:09.4–15:25.7 (16.3 s) · chart · pace: diagram · cue: “Nationally”
 
 - Narration: Where they concentrate, they're part of the local story. Nationally, the gap was already wide before they appeared: by 2008, the median new home cost about four point six years of household income.
 - Picture: Standalone chart: price-to-household-income, 1970–2025; 2008 marked at 4.6; a shaded band after 2011 labelled 'large investors emerge (after 2011)' marks timing only, not an effect.
@@ -1275,7 +1275,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'Nationally' inside The reading room (same world, next development)
 - Why: Timing on one axis answers the 'cause' question.
 
-**s17j** · 15:22.9–15:25.9 (3.0 s) · establishing · pace: transition · cue: “(breath)”
+**s17j** · 15:25.7–15:28.7 (3.0 s) · establishing · pace: transition · cue: “(breath)”
 
 - Narration: (no narration: breath or end screen)
 - Picture: The skylight dims to evening; chapter door: '6 · Resetting the Clock' on the apartment's front door number plate.
@@ -1286,7 +1286,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Why: Skylight to window: day ends, back home.
 
 
-## S18 · Resetting the clock (15:25.9)
+## S18 · Resetting the clock (15:28.7)
 
 **Purpose.** Return home, add the monthly cost, restate the moved barrier, and land 'They didn't.' with the signature image.
 
@@ -1299,7 +1299,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 5. Depth and spatial relationships: Hallway depth is the effect: the door's distance grows while foreground objects stay put.
 6. Animation and transition language: Receding door (original signature): as the sand falls, the hallway lengthens and the door slides back; the camera does not move. Growth ribbons ×10 and ×18 unroll along the hallway floor toward the door.
 
-**s18a** · 15:25.9–15:36.4 (10.5 s) · medium · pace: emotional · cue: “clock”
+**s18a** · 15:28.7–15:39.3 (10.6 s) · medium · pace: emotional · cue: “clock”
 
 - Narration: Back to the clock: five point four years in 1970, seven point two in 1981, nine and a half in 2025.
 - Picture: Three hourglasses on the evening counter: 5.4 (1970), 7.2 (1981), 9.5 (2025).
@@ -1310,7 +1310,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: the evening light lands on the apartment door; open into the kitchen
 - Why: The through-line object, now in a row.
 
-**s18b** · 15:36.4–15:41.7 (5.3 s) · medium · pace: character · cue: “door”
+**s18b** · 15:39.3–15:44.6 (5.3 s) · medium · pace: character · cue: “door”
 
 - Narration: And the down payment only gets you through the door.
 - Picture: The renter opens the front door a crack: through it, only the hallway light.
@@ -1321,7 +1321,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'door' inside Resetting the clock (same world, next development)
 - Why: The door motif returns as an action.
 
-**s18c** · 15:41.7–16:07.1 (25.4 s) · medium-close · pace: diagram · cue: “estimate”
+**s18c** · 15:44.6–16:10.0 (25.4 s) · medium-close · pace: diagram · cue: “estimate”
 
 - Narration: We estimate the 2025 monthly cost of the median new home, with twenty percent down, at about twenty-five hundred dollars for principal, interest, property tax and insurance, using 2023 tax and insurance ratios from the American Housing Survey. That's about thirty-five percent of median household income, before repairs, utilities or fees.
 - Picture: Four envelopes fan on the counter: principal, interest, property tax, insurance. A total writes above: 'about $2,500 a month'. Tag: ESTIMATE. Then, without a cut: Behind the envelopes, a household income bar fills to 35%; a muted line: 'before repairs, utilities, fees'.
@@ -1332,7 +1332,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'estimate' inside Resetting the clock (same world, next development)
 - Why: Four envelopes are PITI made countable.
 
-**s18e** · 16:07.1–16:18.5 (11.4 s) · wide · pace: mechanism · cue: “moved”
+**s18e** · 16:10.0–16:21.4 (11.4 s) · wide · pace: mechanism · cue: “moved”
 
 - Narration: The barrier moved. Compared with 1981, the monthly bill takes less of a median income in 2025, and getting in takes longer, against a price that has pulled away from income, most of all from a single income, with rates about double their 2021 low on top.
 - Picture: The front walk at golden hour, both walls with their 1981 chalk lines. A slow crane from the porch wall, now below its 1981 line ('monthly bill: less of income than 1981'), to the gate wall, now above its line ('getting in: takes longer').
@@ -1343,7 +1343,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the envelope's flap to the gate's latch
 - Why: Each wall against its own chalk line: the comparison the film promised.
 
-**s18g** · 16:18.5–16:30.6 (12.1 s) · medium · pace: character · cue: “single”
+**s18g** · 16:21.4–16:33.5 (12.1 s) · medium · pace: character · cue: “single”
 
 - Narration: Compared with 1981, the monthly bill takes less of a median income in 2025, and getting in takes longer, against a price that has pulled away from income, most of all from a single income, with rates about double their 2021 low on top.
 - Picture: A single figure (one envelope in hand) stops at the tall gate wall; a small sticker on the gate: 'rates ≈ 2× the 2021 low'.
@@ -1355,7 +1355,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'single' inside Resetting the clock (same world, next development)
 - Why: One figure, one envelope: the single-income squeeze.
 
-**s18h** · 16:30.6–16:43.2 (12.5 s) · medium · pace: diagram · cue: “highest”
+**s18h** · 16:33.5–16:46.0 (12.5 s) · medium · pace: diagram · cue: “highest”
 
 - Narration: It's highest for one-income households and in the most expensive regions. For two-income households, the price-to-income ratio has barely changed in nearly forty years.
 - Picture: Back at the evening counter: one envelope alone at one end, a small tag 'one income · costly regions'; at the other end the pair's two envelopes with '2.9 → 2.9 years since 1987'.
@@ -1366,7 +1366,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'highest' inside Resetting the clock (same world, next development)
 - Why: One envelope against two, on the same counter.
 
-**s18i** · 16:43.2–17:14.0 (30.8 s) · wide · pace: emotional · cue: “generous”
+**s18i** · 16:46.0–17:16.8 (30.8 s) · wide · pace: emotional · cue: “generous”
 
 - Narration: And the clock is generous in one way: it assumes that while you save, prices wait for you. They didn't. Between 1970 and 2025, median household income rose about tenfold. The price of the median new home rose almost eighteen times over. That gap, eighteen against ten, is what turned five point four years into nine and a half.
 - Picture: The hallway, symmetrical: the hourglass on a hall table in the foreground, the door at the end with a price tag on its knob. Sand falls; nothing else moves. Then, without a cut: On 'didn't', the door slides back down a lengthening hallway while the sand keeps falling; the camera does not move. Then two ribbons unroll along the floor toward the door: 'median household income ×10' stops short; 'median new home ×18' runs all the way to the door. Then, without a cut: The gap between the ribbons' ends glows; the hourglass in the foreground: '5.4 → 9.5 years'. The door stays open a crack, warm light beyond.
@@ -1377,7 +1377,7 @@ Every element that carries a number or a claim shows one of these. Its wording o
 - Transition in: cut on the cue word 'generous' inside Resetting the clock (same world, next development)
 - Why: Stillness is the assumption.
 
-**s18m** · 17:14.0–17:25.5 (11.5 s) · establishing · pace: transition · cue: “(end)”
+**s18m** · 17:16.8–17:28.3 (11.5 s) · establishing · pace: transition · cue: “(end)”
 
 - Narration: (no narration: breath or end screen)
 - Picture: End screen over the warm hallway wall (kit endscreen, no logo): two video slots and subscribe; a sources line: 'Sources: Census Bureau, FHFA, BLS, GAO, Federal Reserve Board · full list in the description'.
