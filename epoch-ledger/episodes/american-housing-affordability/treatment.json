@@ -1,0 +1,1190 @@
+{
+ "episode": "american-housing-affordability",
+ "thesis": {
+  "understand": "In the median-household model, saving a 20% down payment on the median new home went from 5.4 years (1970) to 9.5 (2025). Monthly payments were worse in 1981, so the barrier moved from the payment to the door; it hits one-income households and expensive regions hardest; there is no single cause.",
+  "feel": "Clear-eyed recognition: the viewer's frustration is real, measured, and explainable without villains."
+ },
+ "arc": "recognition → surprise (1981) → the barrier moved (two walls) → hope and loss (2020–23) → fairness (who is squeezed) → causes without scapegoats → sober clarity",
+ "through_line": "the down-payment clock (an hourglass of saved pay) and the front door it stands before",
+ "worlds": [
+  {
+   "id": "w1",
+   "place": "2025 rental apartment kitchen, second floor, early morning",
+   "role": "the household that has to save; where the clock starts and ends",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w2",
+   "place": "1970 suburban kitchen, Formica counter, afternoon sun",
+   "role": "the 1970 household on the same model (historical illustration)",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w3",
+   "place": "1981 savings-and-loan branch, rate board and loan desk",
+   "role": "where 1981's expensive money is met (historical illustration)",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w4",
+   "place": "Architect's drafting room, north light, floor plans on a light table",
+   "role": "the house changed: size, price per square foot",
+   "build": "plate",
+   "status": "new"
+  },
+  {
+   "id": "w5",
+   "place": "Payroll window and break room, 1970 and 2025 versions",
+   "role": "one paycheck against the clock",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w6",
+   "place": "1979 to 1981 supermarket aisle with a price gun",
+   "role": "inflation felt at the shelf (illustration)",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w7",
+   "place": "Federal Reserve Board meeting record on a pale reading table",
+   "role": "the October 1979 change, shown through the public-domain transcript",
+   "build": "document",
+   "status": "new"
+  },
+  {
+   "id": "w8",
+   "place": "A front walk with two brick walls, overcast daylight",
+   "role": "the two walls (conceptual metaphor, never to scale)",
+   "build": "3d",
+   "status": "new"
+  },
+  {
+   "id": "w9",
+   "place": "2021 title-company closing room, spring sun",
+   "role": "the window: cheapest payments in decades",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w10",
+   "place": "Cul-de-sac at dusk, thirty houses with rate flags on mailboxes",
+   "role": "lock-in: measured rate shares, inferred listings",
+   "build": "diagram",
+   "status": "new"
+  },
+  {
+   "id": "w11",
+   "place": "Late-1980s Census Bureau office, tabulation printouts and terminals",
+   "role": "where earner counts begin (1987)",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w12",
+   "place": "Raised relief map table of the four Census regions, studio daylight",
+   "role": "where you live widens the split",
+   "build": "map",
+   "status": "new"
+  },
+  {
+   "id": "w13",
+   "place": "One suburban lot seen from one tripod, 2005 to 2025",
+   "role": "the construction time-lapse: boom, bust, slow return",
+   "build": "3d",
+   "status": "new"
+  },
+  {
+   "id": "w14",
+   "place": "Lumber yard counter and a town planning counter with a survey plat",
+   "role": "building costs (measured) and land and zoning (not measured)",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w15",
+   "place": "Public library reading room with the two GAO reports, skylight",
+   "role": "investors, read with their denominators",
+   "build": "mixed",
+   "status": "new"
+  },
+  {
+   "id": "w16",
+   "place": "The same apartment, evening, and its front door",
+   "role": "the ending: the bill stack and the door that moved",
+   "build": "2.5d",
+   "status": "new"
+  },
+  {
+   "id": "w17",
+   "place": "Present-day attic under a skylight, a box of the parents' payment records",
+   "role": "the payment illustration made personal; the view of a street of front doors",
+   "build": "2.5d",
+   "status": "new"
+  }
+ ],
+ "motifs": [
+  "the hourglass of saved pay (model only, always tagged)",
+  "the front door (getting in)",
+  "two of everything (the two-earner household)",
+  "the two walls (getting in, staying in)",
+  "the counter that keeps its place while the era changes"
+ ],
+ "signature": "the hourglass in the doorway",
+ "sequences": [
+  {
+   "id": "q0",
+   "narration": "c0_01.1 to c0_07.1 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    0.0,
+    71.19
+   ],
+   "hero": true,
+   "understand": "A model says saving a 20% down payment takes 9.5 years in 2025 against 5.4 in 1970; 1981 had a heavier payment but a sooner door. The barrier moved from the payment to the door.",
+   "feel": "Recognition, then a jolt of surprise at 1981, then curiosity.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "a stock photo of a couple looking at a house with a for-sale sign and the number 9.5 over it",
+     "verdict": "rejected",
+     "why": "says nothing about saving, time or eras, and reads as real-estate advertising"
+    },
+    {
+     "name": "bar chart cold open",
+     "kind": "data",
+     "idea": "open on a price-to-income chart",
+     "verdict": "rejected",
+     "why": "accurate but cold in the first seconds; the chart is earned later"
+    },
+    {
+     "name": "the hourglass in the doorway",
+     "kind": "metaphor",
+     "idea": "an hourglass on the 2025 kitchen counter whose sand is saved pay; behind it the apartment door. The counter keeps its place while the era changes around it (1970, 1981). The 1981 counter gets a heavy bill instead of a long hourglass.",
+     "verdict": "chosen",
+     "why": "one object carries time, saving and the door, and lets three eras share one frame position without a chart"
+    }
+   ],
+   "accuracy": [
+    "The hourglass shows a model, never observed saving: a MODEL tag is on the glass from its first frame and the disclosure sentence prints the assumptions.",
+    "1970 and 1981 kitchens are historical illustrations, labeled; no real family or brand is depicted.",
+    "Sources: Census NRS (median new home sold), Census CPS ASEC H-5 (median household income), FHFA MIRS (1981 rate)."
+   ],
+   "human_anchor": "A two-earner renter household in 2025 (seen first only through two of everything: two mugs, two work badges); the 1970 and 1981 buyers as illustrated stand-ins.",
+   "worlds": [
+    "w1",
+    "w2",
+    "w3"
+   ],
+   "acting": [
+    {
+     "who": "2025 renter (Open Peeps)",
+     "wants": "to know how long the door is away",
+     "does": "slides a phone across the counter, then turns the hourglass over with one hand",
+     "feels": "resolve with a little dread"
+    },
+    {
+     "who": "1981 buyer at a loan desk",
+     "wants": "to afford the monthly bill",
+     "does": "pulls a heavy coupon book toward himself and leans back from it",
+     "feels": "strain"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q1",
+     "motive": "the hourglass sand settles into a calendar grid of years: grain-to-grid match"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "hook",
+   "steps": [
+    "9.5 years to save",
+    "it is a model",
+    "1970 is 5.4",
+    "1981 paradox: heavier payment, sooner door",
+    "the barrier moved to the door"
+   ],
+   "beats": [
+    {
+     "beat": "9.5 years lands in the first 3 seconds",
+     "method": "object: the hourglass flips on the word 'years'",
+     "alternatives": [
+      "a counter ticking to 9.5 (no object, no world)",
+      "a calendar wall (slower to read)"
+     ]
+    },
+    {
+     "beat": "the model disclosure without losing the viewer",
+     "method": "the assumptions print onto the hourglass's paper tag one by one while sand falls",
+     "alternatives": [
+      "a full-screen caveat card (stops the film)",
+      "a voice-only caveat (not readable on mute)"
+     ]
+    },
+    {
+     "beat": "1981 paradox",
+     "method": "composition: same counter position, the hourglass is shorter but a thick bill lands beside it",
+     "alternatives": [
+      "split screen 1981 vs 2025 charts (too early for charts)"
+     ]
+    },
+    {
+     "beat": "the door",
+     "method": "camera: rack focus from the hourglass to the door behind it",
+     "alternatives": [
+      "a literal wall graphic (saved for chapter 2)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "narration": "c1_01.1 to c1_04.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    74.24,
+    133.45
+   ],
+   "hero": false,
+   "understand": "The down-payment clock is a what-if: household income means the whole household, savings earn nothing and prices hold still. 1970: $23k home, under $9k income, 5.4 years. 2025: $417k, $87k, 9.5 years.",
+   "feel": "Clarity: the viewer trusts the instrument because its limits are shown.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "an alarm clock with numbers",
+     "verdict": "rejected",
+     "why": "a clock face cannot show the arithmetic (price, income, share)"
+    },
+    {
+     "name": "the calendar grid",
+     "kind": "mechanism",
+     "idea": "a wall calendar of years fills one year-cell per tenth of income saved; 1970 grid and 2025 grid hang side by side in the two kitchens",
+     "verdict": "chosen",
+     "why": "shows the arithmetic: income bar sliced in ten, one slice per year, until the 20% block is full"
+    }
+   ],
+   "accuracy": [
+    "Each cell is one year of saving 10% of median household income: modeled, labeled MODEL.",
+    "Prices are nominal medians of different homes; never 'the same house'."
+   ],
+   "human_anchor": "The 2025 renter and the 1970 homemaker, each at their own counter.",
+   "worlds": [
+    "w1",
+    "w2"
+   ],
+   "acting": [
+    {
+     "who": "1970 homemaker (Open Peeps)",
+     "wants": "to fill the jar",
+     "does": "drops a folded bill into a glass jar and marks a calendar square",
+     "feels": "patient confidence"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q1b",
+     "motive": "the 2025 calendar page tears off and becomes a floor-plan sheet: paper-to-plan match"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "diagram",
+   "steps": [
+    "define the clock",
+    "household income",
+    "no interest, frozen prices",
+    "1970 numbers",
+    "2025 numbers"
+   ],
+   "beats": [
+    {
+     "beat": "the what-if nature",
+     "method": "a stamped MODEL tag and three small rule cards pinned beside the calendar",
+     "alternatives": [
+      "a long disclaimer card"
+     ]
+    },
+    {
+     "beat": "5.4 vs 9.5",
+     "method": "two calendars filling in parallel, the 2025 one running longer",
+     "alternatives": [
+      "two numbers side by side (no sense of time)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1b",
+   "narration": "c1_05.1 to c1_06b.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    134.0,
+    180.52
+   ],
+   "hero": false,
+   "understand": "It is not the same house: new homes grew to 2014 and shrank since, yet price per square foot rose 38% from 2020 to 2025. Price also reflects building cost, land, and how many buyers compete.",
+   "feel": "Fairness: the film checks its own comparison.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "photos of a 1981 house and a 2014 house",
+     "verdict": "rejected",
+     "why": "real photos imply specific houses and invite 'the same house' reading"
+    },
+    {
+     "name": "plans on a light table",
+     "kind": "data",
+     "idea": "floor plans drawn to scale at 1,560 and 2,526 sq ft overlap on a light table; then a price-per-square-foot strip; then three transparent overlays (build cost, land, competing buyers) slide over the plan",
+     "verdict": "chosen",
+     "why": "scale drawings make size literal; overlays preview the mechanisms without sizing them"
+    }
+   ],
+   "accuracy": [
+    "Plan outlines are generic rectangles drawn to the medians' areas, not real designs.",
+    "The three overlays are a way to read a price (F-1), conceptual and unquantified; they carry no numbers."
+   ],
+   "human_anchor": "An architect at the drafting table.",
+   "worlds": [
+    "w4"
+   ],
+   "acting": [
+    {
+     "who": "architect (Open Peeps)",
+     "wants": "to show what changed",
+     "does": "slides the 2014 plan over the 1981 plan and pins it, then lays three acetate sheets on top",
+     "feels": "careful, neutral"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q1c",
+     "motive": "an acetate sheet slides off the table and becomes a pay envelope's window"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "illustration",
+   "steps": [
+    "bigger houses",
+    "shrinking since 2014",
+    "price per square foot still up",
+    "three forces on price"
+   ],
+   "beats": [
+    {
+     "beat": "size is part of the story",
+     "method": "the plans grow and shrink on the table",
+     "alternatives": [
+      "a bar chart of square feet"
+     ]
+    },
+    {
+     "beat": "mechanism preview without numbers",
+     "method": "three unlabeled-by-number overlays: 'cost to build', 'land under it', 'buyers per home'",
+     "alternatives": [
+      "a pie chart (would imply a measured split)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1c",
+   "narration": "c1_07.1 to c1_10.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    181.07,
+    247.83
+   ],
+   "hero": false,
+   "understand": "In years of pay, 2.7 to 4.8 household incomes. On one full-time paycheck the clock is harsher: men 5.2 to 11.5, women 8.8 to nearly 14. The opening household has two paychecks. On price alone 1981 looked easier (3.6 years).",
+   "feel": "Unease turning to curiosity: who gets squeezed depends on paychecks.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "a table of numbers by sex and year",
+     "verdict": "rejected",
+     "why": "unreadable on a phone"
+    },
+    {
+     "name": "pay envelopes on a payroll counter",
+     "kind": "human",
+     "idea": "one pay envelope per definition; each envelope feeds its own hourglass; the two-envelope reveal pays off the cold open's two mugs",
+     "verdict": "chosen",
+     "why": "keeps each income definition visually separate (one envelope, one glass) and lands 'It has two' as a reveal"
+    }
+   ],
+   "accuracy": [
+    "Household income, individual full-time earnings (Census P-38) and households by number of earners (H-12) are separate series; never on one axis.",
+    "Women's 1970 figure is shown to keep the earlier generation's picture fair."
+   ],
+   "human_anchor": "A man and a woman each collecting one pay envelope; the 2025 renter pair.",
+   "worlds": [
+    "w5",
+    "w1"
+   ],
+   "acting": [
+    {
+     "who": "payroll clerk",
+     "wants": "to hand out pay",
+     "does": "slides one envelope under the window glass",
+     "feels": "routine"
+    },
+    {
+     "who": "the 2025 pair",
+     "wants": "to see their own clock",
+     "does": "two hands lay two envelopes side by side on the counter",
+     "feels": "a small relief"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q2",
+     "motive": "the 1981 price tag on the counter flips over to show a 14% sticker: the expensive part was the money"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "illustration",
+   "steps": [
+    "years of pay",
+    "one paycheck harsher",
+    "men",
+    "women",
+    "it has two",
+    "1981 cheap on price"
+   ],
+   "beats": [
+    {
+     "beat": "It has two",
+     "method": "the two mugs and two badges from the cold open return; two envelopes land",
+     "alternatives": [
+      "a text card '2 earners'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "narration": "c2_01.1 to c2_04.1 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    250.88,
+    297.95
+   ],
+   "hero": false,
+   "understand": "1981–82 mortgage rates averaged 14.1 and 14.5%, mixing fixed and adjustable loans. Inflation over 10% a year 1979–81; October 1979 the Fed under Volcker changed how it ran policy to bring inflation down; inflation about 3% by 1983; mortgage rates under 10% by 1986.",
+   "feel": "The weight of expensive money; then release.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "a photograph of Paul Volcker",
+     "verdict": "rejected",
+     "why": "a portrait tells nothing about the mechanism and raises licensing questions"
+    },
+    {
+     "name": "shelf, transcript, rate board",
+     "kind": "reconstruction",
+     "idea": "a 1979 shelf re-priced with a price gun; the public-domain FOMC transcript pages turn; the S&L split-flap board flips down from 14 to under 10 across years",
+     "verdict": "chosen",
+     "why": "three concrete places for inflation, policy and rates, each in its period"
+    }
+   ],
+   "accuracy": [
+    "Context, not attribution: the film does not say how much of the rate rise or fall the policy explains (4B-1, 4B-2).",
+    "Rates are annual averages from FHFA MIRS mixing fixed and adjustable loans; on screen: '4 in 10 loans adjustable (1982)'.",
+    "The FOMC transcript is cited to the Board of Governors; no Fed logo or seal is reproduced."
+   ],
+   "human_anchor": "A shopper and a loan officer in 1979–81.",
+   "worlds": [
+    "w6",
+    "w7",
+    "w3"
+   ],
+   "acting": [
+    {
+     "who": "shopper",
+     "wants": "to afford the week's groceries",
+     "does": "lifts a can, sees a second sticker over the first, and puts it back",
+     "feels": "irritation"
+    },
+    {
+     "who": "loan officer",
+     "wants": "to quote a rate",
+     "does": "flips the rate card on the desk and taps it with a pen",
+     "feels": "apologetic"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q2b",
+     "motive": "the split-flap digits stop at the 1981 average and the camera tilts down to the loan desk"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "mechanism",
+   "steps": [
+    "rates 14%",
+    "inflation >10%",
+    "Oct 1979 policy change",
+    "inflation 3% by 1983",
+    "rates <10% by 1986"
+   ],
+   "beats": [
+    {
+     "beat": "the October 1979 change",
+     "method": "document: the transcript page with the date, cited, no editorial overlay",
+     "alternatives": [
+      "an actor reading the statement (would invent a scene)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2b",
+   "narration": "c2_05.1 to c2_08.1 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    298.5,
+    379.07
+   ],
+   "hero": false,
+   "understand": "An illustration: 20% down, 30-year loan: P&I took about 41% of median household income in 1981 and about 28% in 2025; 1970 about 19%. Your parents' luck depends on the year and on who they were: access was not equal. The clock: 7.2 years in 1981, 9.5 in 2025.",
+   "feel": "Recognition of family stories, held honestly.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "old family snapshots",
+     "verdict": "rejected",
+     "why": "implies a real family and observed behavior"
+    },
+    {
+     "name": "the parents' coupon books",
+     "kind": "human",
+     "idea": "in an attic, a box holds three payment records (1970 and 1981 coupon books, a 2025 statement); each opens to a payment stub with an ILLUSTRATION stamp; a bar of household income behind each stub fills to 19, 41 and 28%",
+     "verdict": "chosen",
+     "why": "the stub is the payment; the income bar shows the share; the stamp keeps the model honest"
+    }
+   ],
+   "accuracy": [
+    "'Illustration' on screen whenever a payment share appears (claim 8, status I).",
+    "The access line (F-2) is general: no statistic, no dated law on screen until verified."
+   ],
+   "human_anchor": "The viewer's parents, as anonymous illustrated buyers; their adult child opens the box.",
+   "worlds": [
+    "w17"
+   ],
+   "acting": [
+    {
+     "who": "adult child (the 2025 renter)",
+     "wants": "to understand the parents' deal",
+     "does": "opens the 1981 coupon book, flattens it with a palm and raises it into the skylight",
+     "feels": "tenderness"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q2c",
+     "motive": "the coupon book closes like a gate; the camera rises over a brick wall"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "diagram",
+   "steps": [
+    "payment share illustration 41 vs 28",
+    "1970 both advantages",
+    "year matters",
+    "access unequal",
+    "clock 7.2 vs 9.5"
+   ],
+   "beats": [
+    {
+     "beat": "access not equal",
+     "method": "a held, quiet shot: a row of front doors, some closed, with no figures or labels added",
+     "alternatives": [
+      "a chart of homeownership by race (needs verified data; not in this script)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2c",
+   "narration": "c2_09.1 to c2_10.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    379.62,
+    417.09
+   ],
+   "hero": true,
+   "understand": "Two barriers: getting in (down payment) and staying in (monthly payment). In 1981 the payment wall was higher and the entry wall lower compared with 2025; by 2025 it reversed. Rates change source in 2019: a small break.",
+   "feel": "The 'aha' of the film: the barrier moved.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "two bar charts labeled 'down payment' and 'payment'",
+     "verdict": "rejected",
+     "why": "would invite reading the two bars on one scale, which the data cannot support"
+    },
+    {
+     "name": "the two walls on one front walk",
+     "kind": "metaphor",
+     "idea": "a front walk with a low garden wall at the gate (getting in) and a second wall at the porch with a mail slot (staying in). A mason re-lays courses between eras; each wall keeps a chalk line of its own 1981 height.",
+     "verdict": "chosen",
+     "why": "physical, memorable, and each wall compares only with itself"
+    }
+   ],
+   "accuracy": [
+    "Conceptual metaphor: heights never derived from data, no axis, no numbers on the bricks; tag 'Concept, not to scale. Each wall compared only with itself.'",
+    "The two walls are never compared with each other in height."
+   ],
+   "human_anchor": "A buyer couple walking up the path; the mason.",
+   "worlds": [
+    "w8"
+   ],
+   "acting": [
+    {
+     "who": "mason (Open Peeps, hard hat)",
+     "wants": "to rebuild the walls to the era",
+     "does": "lifts bricks off the porch wall and stacks them onto the gate wall",
+     "feels": "workmanlike"
+    },
+    {
+     "who": "buyer couple",
+     "wants": "to reach the door",
+     "does": "steps over the low 1981 gate wall, then stops at the tall porch wall",
+     "feels": "frustration"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q3",
+     "motive": "spring light floods the path as the mason takes the porch wall down: 2020"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "diagram",
+   "steps": [
+    "two walls",
+    "1981: high payment, low entry",
+    "2025 reversed",
+    "series break caution"
+   ],
+   "beats": [
+    {
+     "beat": "the reversal",
+     "method": "the mason moves the bricks from one wall to the other in a single time-lapse",
+     "alternatives": [
+      "a seesaw (implies one quantity balancing another)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "narration": "c3_01.1 to c3_05.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    420.14,
+    504.75
+   ],
+   "hero": false,
+   "understand": "Around 2020 the payment wall dropped (20.5%, lowest since 1972; 2021 rate 3.1%). The entry wall stayed (4.9 years of income). Then prices rose 52% (repeat-sales index, 2020–25) and rates doubled to 6.3%: +41% P&I. The clock peaked in 2022 (11.65 years) and the payment share in 2023.",
+   "feel": "Hope, then the door closing.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "a line chart of mortgage rates 2019 to 2025",
+     "verdict": "rejected",
+     "why": "accurate, but the window needs a human moment first"
+    },
+    {
+     "name": "the closing room in spring",
+     "kind": "human",
+     "idea": "a 2021 closing table in sunlight: a 3.1% rate sheet, keys handed over; then the same room in 2023 with a 6.3% sheet and a smaller crowd; a chart on the title office whiteboard draws the index",
+     "verdict": "chosen",
+     "why": "the same room at two moments makes the window felt, the whiteboard keeps the data honest"
+    }
+   ],
+   "accuracy": [
+    "The FHFA HPI is an index (same homes), never mixed with the median price level (claim 17).",
+    "Payment shares are illustrations."
+   ],
+   "human_anchor": "A 2021 buyer at closing; a 2023 buyer at the same table.",
+   "worlds": [
+    "w9",
+    "w8"
+   ],
+   "acting": [
+    {
+     "who": "2021 buyer",
+     "wants": "to lock the rate",
+     "does": "signs fast and holds up a key",
+     "feels": "elation"
+    },
+    {
+     "who": "2023 buyer",
+     "wants": "to make the numbers work",
+     "does": "pushes the rate sheet back across the table",
+     "feels": "deflation"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q3b",
+     "motive": "the closing-room window shows the street outside at dusk: we walk out into the cul-de-sac"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "mechanism",
+   "steps": [
+    "2020 payment low",
+    "entry wall unchanged",
+    "prices +52%",
+    "rates doubled",
+    "+41% P&I",
+    "peaks 2022 and 2023"
+   ],
+   "beats": [
+    {
+     "beat": "then the payment wall came back",
+     "method": "the mason relays the porch wall course by course on the beat",
+     "alternatives": [
+      "a number counting up"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3b",
+   "narration": "c3_06.1 to c3_09.3 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    505.3,
+    592.37
+   ],
+   "hero": true,
+   "understand": "Cheap loans are still out there: 64% of outstanding mortgages under 4% at end-2021, about half by mid-2026, vs new purchase loans at 6.1%. Trading 3% for 6% raises the bill, so some owners stay: lock-in. Fewer listings is inferred. It is loosening: 6%+ loans now over one in five. What it would take to return to 2020: three levers, none a forecast.",
+   "feel": "Understanding of a stuck market, without blame.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "a percentage donut chart",
+     "verdict": "rejected",
+     "why": "no sense of a neighborhood or of the choice owners make"
+    },
+    {
+     "name": "the cul-de-sac of rate flags",
+     "kind": "data",
+     "idea": "an isometric street of 30 houses; each mailbox flag shows its loan's rate band (measured shares as an icon array); for-sale signs leaned against porches, not planted; dimmed in a separate INFERRED layer",
+     "verdict": "chosen",
+     "why": "a measured proportion becomes a street, and the inferred part is visibly a different layer"
+    }
+   ],
+   "accuracy": [
+    "Icon array: each house = 1/30 of outstanding mortgages; shares from FHFA NMDB; rounding stated.",
+    "Listings effect: inferred, never counted; the for-sale signs are not tied to any number.",
+    "The three levers are 'what it would take', not forecasts; each on its own dial."
+   ],
+   "human_anchor": "A homeowner on a porch with a 3% loan.",
+   "worlds": [
+    "w10"
+   ],
+   "acting": [
+    {
+     "who": "homeowner",
+     "wants": "to move for a new job",
+     "does": "lifts a for-sale sign, looks at the rate flag, and leans the sign back against the wall",
+     "feels": "torn"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q4",
+     "motive": "a porch light clicks off; its glow becomes the lamp over a 1987 Census desk"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "mechanism",
+   "steps": [
+    "rate stock vs new rate",
+    "why owners stay",
+    "fewer listings inferred",
+    "loosening",
+    "three levers"
+   ],
+   "beats": [
+    {
+     "beat": "lock-in",
+     "method": "acting: the sign lifted and leaned back",
+     "alternatives": [
+      "an animated arrow from rate to 'stay'"
+     ]
+    },
+    {
+     "beat": "measured vs inferred",
+     "method": "two visual layers: solid flags (measured), translucent signs (inferred)",
+     "alternatives": [
+      "a footnote only"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "narration": "c4_01.1 to c4_05.3 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    595.42,
+    696.31
+   ],
+   "hero": false,
+   "understand": "Two-earner households: price about 2.9 years of income in 1987 and still in 2025; clock 5.7 to 5.9. Their payment rose from 14 to 17.5% (2021–25). One-earner households: 4.8 to 5.8 years, clock 11.5. Under-35 homeownership 41% (1982) to 37% (2025). Regions: 3 to 3.5 in 1975; 4.5 to nearly 8 in 2025, Northeast less precise.",
+   "feel": "Fairness and specificity: the squeeze falls on some more than others.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "one combined chart of all income definitions",
+     "verdict": "rejected",
+     "why": "mixes series the film promised to keep apart"
+    },
+    {
+     "name": "tabulation room and the relief table",
+     "kind": "data",
+     "idea": "a 1987 Census office with two printout stacks (two earners, one earner) growing to 2025; then a relief map table where each region's price block rises from a common 1975 plinth",
+     "verdict": "chosen",
+     "why": "keeps definitions separate and makes geography physical"
+    }
+   ],
+   "accuracy": [
+    "H-12 starts in 1987: say it on screen.",
+    "Northeast hatched 'small sample, less precise'.",
+    "Homeownership is HVS Table 15, under-35 householders."
+   ],
+   "human_anchor": "A Census clerk; the two-earner pair from the cold open.",
+   "worlds": [
+    "w11",
+    "w12",
+    "w1"
+   ],
+   "acting": [
+    {
+     "who": "Census clerk",
+     "wants": "to file the new table",
+     "does": "tears a printout along its perforation and sets it on a tray",
+     "feels": "matter-of-fact"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q5",
+     "motive": "the relief map's regions tip down into one suburban lot: from the map to the ground"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "diagram",
+   "steps": [
+    "two-earner ratio flat",
+    "payment rose",
+    "one-earner worse",
+    "under-35 ownership",
+    "regions"
+   ],
+   "beats": [
+    {
+     "beat": "two incomes kept pace",
+     "method": "two printout stacks: one flat, one growing",
+     "alternatives": [
+      "a line chart (fine, used later as a still)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "narration": "c5_01.1 to c5_05.4 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    699.36,
+    821.91
+   ],
+   "hero": true,
+   "understand": "No single cause. Starts fell 75% from 2005 to 2011 and remain 45% below. The 2010s completed 84 homes per 100 new households; when fewer homes are finished than households form, competition can push prices and rents up. A pointer, not a shortage count. Materials +42% (2020–25) raise break-even prices. Land and zoning can limit building where people want to live; no national measure, so no size.",
+   "feel": "Comprehension of causes, with honest uncertainty.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "stock footage of construction cranes",
+     "verdict": "rejected",
+     "why": "no time structure; looks like a news package"
+    },
+    {
+     "name": "one lot, one tripod, twenty years",
+     "kind": "journey",
+     "idea": "a locked camera on one lot: 2005 a busy framing crew; 2011 weeds and a faded sign; 2025 a half-built frame; a permit board in the corner counts starts",
+     "verdict": "chosen",
+     "why": "time-lapse of a single place makes the bust and slow return felt, and the counters keep it measured"
+    }
+   ],
+   "accuracy": [
+    "Starts: Census NRC (single-family). Completions per household: NRC ÷ CPS HH-1, a pointer, not a shortage estimate.",
+    "Materials: BLS PPI for residential construction inputs, materials only.",
+    "Land and zoning: no number anywhere on screen; a NOT MEASURED stamp."
+   ],
+   "human_anchor": "A framing carpenter across the years; a planning clerk.",
+   "worlds": [
+    "w13",
+    "w14"
+   ],
+   "acting": [
+    {
+     "who": "framing carpenter",
+     "wants": "to keep working",
+     "does": "nails a top plate in 2005; in 2011 picks up a toolbox and walks off; in 2025 returns to a half-built frame",
+     "feels": "loss, then cautious return"
+    },
+    {
+     "who": "planning clerk",
+     "wants": "to process a permit",
+     "does": "stamps a plat and adds it to a tall pending pile",
+     "feels": "bored, overloaded"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q5b",
+     "motive": "the camera follows a 'sold' rental sign from the lot to a map pin in a reading room"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "mechanism",
+   "steps": [
+    "no single cause",
+    "starts collapse",
+    "ratio 84/100",
+    "competition mechanism",
+    "pointer not count",
+    "materials +42%",
+    "break-even",
+    "land and zoning unmeasured"
+   ],
+   "beats": [
+    {
+     "beat": "the bust",
+     "method": "time-lapse: the crew disappears, weeds grow",
+     "alternatives": [
+      "a bar chart only (kept as a corner board)"
+     ]
+    },
+    {
+     "beat": "no size for land and zoning",
+     "method": "the stamp NOT MEASURED lands on the plat; no number",
+     "alternatives": [
+      "an estimate from a single study (did not clear checks)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q5b",
+   "narration": "c5_06.1 to c5_09.2 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    822.46,
+    922.8
+   ],
+   "hero": false,
+   "understand": "Large investors: none owned over 1,000 homes in late 2011; by June 2022 the 32 largest held about 450,000 homes, about 3% of single-family rentals nationally. They cluster: Atlanta about a quarter of rentals (may be overstated). In six metros (2024), owners of 5,000+ held 4–22% of rentals but at most about 3% of all single-family homes; holdings fell in 2024. Effects: may have raised prices and rents where concentrated, also stabilized some neighborhoods; 2020s affordability not measured. The national gap was already 4.6 years by 2008.",
+   "feel": "Proportion: a real local story, not the national cause.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "a villain-style investor in a suit",
+     "verdict": "rejected",
+     "why": "editorializes and breaks neutrality"
+    },
+    {
+     "name": "two denominators on a reading-room table",
+     "kind": "data",
+     "idea": "the GAO reports open on a library table; a map of six metros with two rings per city: share of rentals (outer) and share of all single-family homes (inner)",
+     "verdict": "chosen",
+     "why": "the denominators are the story; two rings keep them visibly different"
+    }
+   ],
+   "accuracy": [
+    "GAO definitions differ: >1,000 homes (GAO-24-106643) vs ≥5,000 (GAO-26-108675); say which on each figure.",
+    "Atlanta figure tagged 'GAO: may be overstated'.",
+    "No national share of all single-family homes exists (claim 33i): never implied."
+   ],
+   "human_anchor": "A reader in the library.",
+   "worlds": [
+    "w15"
+   ],
+   "acting": [
+    {
+     "who": "library reader",
+     "wants": "to check the claim",
+     "does": "flips from Highlights to a figure page and lays a ruler under one row",
+     "feels": "skeptical, then satisfied"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "q6",
+     "motive": "the reading-room skylight dims to evening; the camera finds the apartment window"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "diagram",
+   "steps": [
+    "none >1,000 in 2011",
+    "450k, 3% nationally",
+    "clustering",
+    "two denominators",
+    "mixed effects",
+    "gap predates them"
+   ],
+   "beats": [
+    {
+     "beat": "two denominators",
+     "method": "two rings per metro, labeled each time",
+     "alternatives": [
+      "one bar per metro (loses the denominator)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "narration": "c6_01.1 to c6_06.4 (see phase4_final/SCRIPT_ANNOTATED.md)",
+   "t": [
+    925.85,
+    1033.48
+   ],
+   "hero": true,
+   "understand": "Back to the clock: 5.4, 7.2, 9.5. Getting in is only the door: estimated 2025 PITI about $2,500, about 35% of median household income, before repairs. The barrier moved; hardest for one income and costly regions; two incomes flat. The clock is generous: it assumes prices wait. They didn't: income about x10, the median new home about x18, and that gap turned 5.4 years into 9.5.",
+   "feel": "A clear, sober recognition.",
+   "concepts": [
+    {
+     "name": "literal baseline",
+     "kind": "literal",
+     "idea": "a summary chart of all numbers",
+     "verdict": "rejected",
+     "why": "the ending should feel, then prove"
+    },
+    {
+     "name": "the door that moves away",
+     "kind": "metaphor",
+     "idea": "evening, the same kitchen; four bills stacked on the counter (PITI, estimate); the hourglass runs, and the front door slides back down a lengthening hallway as sand falls; then two growth ribbons, x10 and x18",
+     "verdict": "chosen",
+     "why": "pays off the hourglass and the door; the final numbers turn the image into proof"
+    }
+   ],
+   "accuracy": [
+    "The receding door is a metaphor for prices moving during saving; no measurement implied. The x10 and x18 are nominal medians (Census H-5, NRS).",
+    "PITI is an estimate using AHS 2023 ratios; tagged ESTIMATE."
+   ],
+   "human_anchor": "The 2025 two-earner renters.",
+   "worlds": [
+    "w16",
+    "w8"
+   ],
+   "acting": [
+    {
+     "who": "renter",
+     "wants": "to reach the door",
+     "does": "stands, walks toward the door as it recedes, stops with a hand out",
+     "feels": "a quiet, clear-eyed acceptance"
+    }
+   ],
+   "transitions": [
+    {
+     "to": "end",
+     "motive": "the door closes softly; the end screen plays over the warm hallway wall"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "emotional",
+   "steps": [
+    "recap clock",
+    "PITI estimate",
+    "the barrier moved",
+    "who it hits",
+    "prices did not wait",
+    "x10 vs x18"
+   ],
+   "beats": [
+    {
+     "beat": "They didn't.",
+     "method": "the door slides back on the word 'didn't'",
+     "alternatives": [
+      "a price tag growing (used in the thumbnails; too literal here)"
+     ]
+    }
+   ]
+  }
+ ],
+ "storytelling": 1,
+ "explanation": {
+  "core_ideas": [
+   {
+    "idea": "the barrier moved",
+    "mechanism": "high rates in 1981 made the monthly payment heavy while prices were low relative to income; by 2025 prices had risen far faster than income, so the down payment takes longer while the payment share is lower than 1981",
+    "misconception": "it was simply easier for every earlier generation",
+    "approaches": [
+     "two walls (getting in, staying in)",
+     "a payment share chart over 1979–2025",
+     "parents' coupon books"
+    ],
+    "chosen": "two walls, each compared only with itself",
+    "kind": "metaphor",
+    "why": "one image holds both barriers and the reversal",
+    "breaks": "the walls have no common scale; their heights are not comparable to each other"
+   },
+   {
+    "idea": "the down-payment clock is a model",
+    "mechanism": "years = 20% of median price ÷ (10% of median household income); no interest, prices and pay frozen",
+    "misconception": "people actually saved for 9.5 years",
+    "approaches": [
+     "an hourglass",
+     "a calendar grid",
+     "a savings jar"
+    ],
+    "chosen": "hourglass for feeling, calendar grid for arithmetic",
+    "kind": "case",
+    "why": "time is the unit; the tag keeps it honest"
+   },
+   {
+    "idea": "why prices ran ahead",
+    "mechanism": "fewer completions than household formation in the 2010s raises competition; higher materials costs raise break-even prices; land and zoning can limit supply where demand is; lock-in reduces existing listings; each contributes, none is the whole",
+    "misconception": "one villain (investors, or one policy) explains it",
+    "approaches": [
+     "one lot over time",
+     "a cause pie chart",
+     "a list of factors"
+    ],
+    "chosen": "one lot over time plus a planning counter, with measured and unmeasured factors visibly different",
+    "kind": "case",
+    "why": "a place across time, and stamps that say what is not measured"
+   }
+  ],
+  "payoffs": [
+   "'It has two' pays off the two mugs and badges of the cold open (c1_09)",
+   "the walls return in 2020 and 2022 as the mason works (c3)",
+   "the door slides back on 'They didn't.' (c6_06)"
+  ]
+ }
+}
