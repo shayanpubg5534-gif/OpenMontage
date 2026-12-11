@@ -14,13 +14,13 @@
    "id": "street",
    "t0": 3.798,
    "t1": 22.949,
-   "pace": "diagram"
+   "pace": "mechanism"
   },
   {
    "id": "porch_payment",
    "t0": 22.949,
    "t1": 31.5,
-   "pace": "illustration"
+   "pace": "character"
   },
   {
    "id": "deadbolt",
@@ -32,7 +32,7 @@
    "id": "street_2",
    "t0": 33.884,
    "t1": 56.333,
-   "pace": "diagram"
+   "pace": "mechanism"
   }
  ],
  "events": [

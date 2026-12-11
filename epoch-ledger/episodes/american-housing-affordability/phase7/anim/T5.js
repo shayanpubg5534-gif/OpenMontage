@@ -56,12 +56,12 @@ export default async function () {
       const focus = lerp(c.p.distanceTo(V(0, 2.4, -1.6)), c.p.distanceTo(V(g25.x, 2.4, g25.z)), ease(ramp(t, tAssume, tPrices)));
       return { cam: c, dof: { focus, aperture: lerp(.0006, .0011, ramp(t, tPrices, CUT)), maxblur: .008 }, shadow: t < t0 + .05 }; },
     ov(t) {
-      let h = badges(['MD'], vis(t, t0 + .2), true) + credit('Model: 20% down ÷ 10% of median household income a year', vis(t, t0 + 1.3), true);   // the source line follows the card
-      const a = vis(t, t0 + .2, tPrices - .4);
-      if (a > .001) h += `<div class="lbl" style="left:72px;top:124px;opacity:${a};font:700 42px/1.2 Inter;color:#f6efe2;background:rgba(24,22,30,.6);backdrop-filter:blur(8px);padding:12px 20px;border-radius:10px">modeled years to save<br>a 20% down payment<div style="font:600 30px/1.3 Inter;color:#d9cdb8">same model each year · not observed savings</div></div>`;
+      let h = badges(['MD'], vis(t, t0 + .2), true) + credit('Model: 20% down ÷ 10% of median household income a year<br>same model each year · not observed savings', vis(t, t0 + 1.3), true);   // the source line (with the card's qualifiers) follows the card
+      const a = vis(t, t0 + .05, tAssume - .32);   // one card at a time: gone before "the model assumes" takes its slot (no crossfade of two texts)
+      if (a > .001) h += `<div class="lbl" style="left:72px;top:124px;opacity:${a};font:700 42px/1.2 Inter;color:#f6efe2;background:rgba(24,22,30,.6);backdrop-filter:blur(8px);padding:12px 20px;border-radius:10px">modeled years to save<br>a 20% down payment</div>`;
       // the model's assumption, stated on its words
       const b = vis(t, tAssume + .1);
-      if (b > .001) h += `<div class="lbl" style="left:72px;top:300px;opacity:${b};font:700 40px/1.2 Inter;color:#f6efe2;background:rgba(24,22,30,.66);padding:12px 20px;border-radius:10px;transition:none">the model assumes<div style="font:700 40px/1.2 Inter;color:#f2c66d;opacity:${vis(t, tPrices)}">prices wait while you save</div></div>`;
+      if (b > .001) h += `<div class="lbl" style="left:72px;top:124px;opacity:${b};font:700 42px/1.2 Inter;color:#f6efe2;background:rgba(24,22,30,.66);padding:12px 20px;border-radius:10px;transition:none">the model assumes<div style="font:700 40px/1.2 Inter;color:#f2c66d;opacity:${vis(t, tPrices)}">prices wait while you save</div></div>`;
       return h; },
   };
   const hall = {

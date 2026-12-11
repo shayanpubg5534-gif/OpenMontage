@@ -20,25 +20,25 @@
    "id": "tag_macro",
    "t0": 7.203,
    "t1": 16.993,
-   "pace": "illustration"
+   "pace": "hook"
   },
   {
    "id": "room_1970",
    "t0": 16.993,
    "t1": 25.534,
-   "pace": "illustration"
+   "pace": "hook"
   },
   {
    "id": "desk_1981",
    "t0": 25.534,
    "t1": 38.684,
-   "pace": "illustration"
+   "pace": "hook"
   },
   {
    "id": "house_model",
    "t0": 38.684,
    "t1": 47.6,
-   "pace": "diagram"
+   "pace": "hook"
   }
  ],
  "events": [
@@ -123,34 +123,39 @@
   },
   {
    "id": "T1e15",
-   "t": 36.204,
+   "t": 32.814,
+   "medium": "character-action"
+  },
+  {
+   "id": "T1e16",
+   "t": 34.614,
    "medium": "camera",
    "motivated": "up to the rate board"
   },
   {
-   "id": "T1e16",
+   "id": "T1e17",
    "t": 37.494,
    "medium": "data"
   },
   {
-   "id": "T1e17",
+   "id": "T1e18",
    "t": 38.684,
    "medium": "camera",
    "motivated": "to the house: price against income"
   },
   {
-   "id": "T1e18",
+   "id": "T1e19",
    "t": 41.272,
    "medium": "data"
   },
   {
-   "id": "T1e19",
+   "id": "T1e20",
    "t": 43.472,
    "medium": "data"
   },
   {
-   "id": "T1e20",
-   "t": 45.572,
+   "id": "T1e21",
+   "t": 45.372,
    "medium": "reveal"
   }
  ],
@@ -199,7 +204,7 @@
   },
   {
    "text": "more than 2 years sooner",
-   "t0": 45.672,
+   "t0": 45.422,
    "t1": 47.6,
    "role": "key"
   }

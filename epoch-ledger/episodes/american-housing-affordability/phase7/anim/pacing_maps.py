@@ -1,4 +1,4 @@
-"""Pacing maps for the Phase 7 animated tests, in the kit.pacing plan format, written from the test modules themselves
+"""Pacing maps for the Phase 7 animated tests (each shot keeps the pace the approved Phase 5 scene plan declares for it), in the kit.pacing plan format, written from the test modules themselves
 (the same cue words, cuts, camera moves, developments and overlay reveals as T*.js). Times are relative to the start of
 each rendered clip, so `python -m kit.pacing film MAP VIDEO` reads the clip directly.
 
@@ -45,18 +45,18 @@ CUT = (tFor + t1981) / 2
 tHeavy, t2025, tE04, tRates, t14, tE042 = W('c0_04.1', 'heavier'), W('c0_04.1', '2025'), E('c0_04.1'), W('c0_04.2', 'rates'), W('c0_04.2', '14%'), E('c0_04.2')
 tHouse, tLess, tInModel, tMore, tEnd = W('c0_05.1', 'house'), W('c0_05.1', 'less'), W('c0_05.1', 'model'), W('c0_05.1', 'more'), E('c0_05.1')
 build('T1',
-      [('k01_glass', 0, tNot - .1, 'hook'), ('k02_jar', tNot - .1, tModel - .35, 'hook'), ('tag_macro', tModel - .35, tE02 - .9, 'illustration'),
-       ('room_1970', tE02 - .9, CUT, 'illustration'), ('desk_1981', CUT, tE042 + .25, 'illustration'), ('house_model', tE042 + .25, 47.6, 'diagram')],
+      [('k01_glass', 0, tNot - .1, 'hook'), ('k02_jar', tNot - .1, tModel - .35, 'hook'), ('tag_macro', tModel - .35, tE02 - .9, 'hook'),
+       ('room_1970', tE02 - .9, CUT, 'hook'), ('desk_1981', CUT, tE042 + .25, 'hook'), ('house_model', tE042 + .25, 47.6, 'hook')],
       [(0, 'cut', ''), (tNot - .1, 'camera', 'from the glass to the jar it is filling'), (tDown + .2, 'prop', ''), (tModel - .35, 'camera', 'into the model tag as the rules are read'),
        (tModel + .05, 'graphic', ''), (tTenth, 'graphic', ''), (tToward, 'graphic', ''), (tE02 - .9, 'camera', 'out to the room for the year change'),
        (t1970 - .1, '3d', ''), (t54, 'data', ''), (tYet - .1, 'camera', 'down to the counter edge that carries the cut'), (CUT, 'cut', ''),
-       (tHeavy, 'prop', ''), (tHeavy + .25, 'data', ''), (t2025, 'data', ''), (tRates + .55, 'camera', 'up to the rate board'), (t14, 'data', ''),
-       (tE042 + .25, 'camera', 'to the house: price against income'), (tLess, 'data', ''), (tInModel + .1, 'data', ''), (tMore, 'reveal', '')],
+       (tHeavy, 'prop', ''), (tHeavy + .25, 'data', ''), (t2025, 'data', ''), (W('c0_04.1', 'share'), 'character-action', ''), (tE04 + .1, 'camera', 'up to the rate board'), (t14, 'data', ''),
+       (tE042 + .25, 'camera', 'to the house: price against income'), (tLess, 'data', ''), (tInModel + .1, 'data', ''), (tMore - .2, 'reveal', '')],
       [('9.5 years · modeled time to save a 20% down payment', 0, tNot + .75, 'key'), ('9.5 years · modeled · to save a 20% down payment', tNot + .9, tModel - .5, 'key'),
        ('5.4 years · same model · 1970 prices and pay', tE02 - .2, CUT - .6, 'key'), ('Census Bureau: CPS ASEC H-5; New Residential Sales', 0, CUT, 'support'),
        ('Monthly payment, share of median household income · Illustration, not observed payments', tHeavy + .05, tE04 + .2, 'key'),
        ('14%+ · 1981 average', t14, tE042 + .75, 'key'), ('price in years of income · 1981 3.6 · 2025 4.8', tLess - .1, tMore - .05, 'key'),
-       ('more than 2 years sooner', tMore + .1, 47.6, 'key')])
+       ('more than 2 years sooner', tMore - .15, 47.6, 'key')])
 
 # ── T7 · one paycheck, then two ──
 tSingle, tClock, tE2 = W('c1_08.1', 'single'), W('c1_08.1', 'clock'), E('c1_08.2')
@@ -65,8 +65,8 @@ tWoman, tOwn, tFT, t88, t14b, t2025b, tE3 = W('c1_08.3', 'woman'), W('c1_08.3', 
 tRoof, tAnswer, tHH, tTwo = W('c1_09.1', 'roof'), W('c1_09.1', 'answer'), W('c1_09.1', 'household'), W('c1_09.2', 'two')
 INS, CUTK = tAnswer + .55, tHH - .02
 build('T7',
-      [('man_window', 170.0, tE2 + .15, 'character'), ('woman_window', tE2 + .15, tE3 + .4, 'character'), ('both_windows', tE3 + .4, INS, 'illustration'),
-       ('insert', INS, CUTK, 'transition'), ('kitchen', CUTK, 203.067, 'illustration')],
+      [('man_window', 170.0, tE2 + .15, 'illustration'), ('woman_window', tE2 + .15, tE3 + .4, 'illustration'), ('both_windows', tE3 + .4, INS, 'illustration'),
+       ('insert', INS, CUTK, 'transition'), ('kitchen', CUTK, 203.067, 'character')],
       [(170.0, 'cut', ''), (tSingle - .05, 'prop', ''), (tClock + 1.3, 'camera', 'to his clocks as they are named'), (tMed, 'data', ''), (t52, 'data', ''),
        (t11 - .55, '3d', ''), (t11, 'data', ''), (tE2 + .15, 'camera', 'slide to the next window: her pay'), (tOwn - .1, 'prop', ''), (t88, 'data', ''), (t14b - .55, '3d', ''),
        (t14b, 'data', ''), (tE3 + .4, 'camera', 'pull back: two single-paycheck clocks'), (INS, 'insert', ''), (CUTK, 'cut', ''), (tTwo - 1.05, 'prop', '')],
@@ -81,7 +81,7 @@ tComp, t1981b, tHigher, tLower = S('c2_09.2'), W('c2_09.2', '1981'), W('c2_09.2'
 tBy, tRev = S('c2_09.3'), W('c2_09.3', 'reversed')
 TL0, TL1 = tBy + .12, tRev - .35
 build('T2',
-      [('walls_crane', 349.833, t1981b + 1.6, 'illustration'), ('walls_lock', t1981b + 1.6, 370.367, 'mechanism')],
+      [('walls_crane', 349.833, t1981b + 1.6, 'diagram'), ('walls_lock', t1981b + 1.6, 370.367, 'diagram')],
       [(349.833, 'cut', ''), (tGet - .1, 'camera', 'crane over the gate wall: getting in'), (tGet - .15, 'graphic', ''), (tStay - .15, 'graphic', ''),
        (tE1 + .1, 'camera', 'reveal the porch wall behind it'), (t1981b + 1.6, 'camera', 'boom up to the locked comparison frame'), (tHigher + .05, 'graphic', ''),
        (tLower + .05, 'graphic', ''), (TL0, 'prop', ''), (TL0 + (TL1 - TL0) / 3, 'prop', ''), (TL0 + 2 * (TL1 - TL0) / 3, 'prop', ''), (TL1 + .12, 'graphic', '')],
@@ -99,8 +99,8 @@ CUT2, CUT3, CUT4 = tTrade - .25, S('c3_07.2') - .1, tWhen - .15
 tFewer = W('c3_07.3', 'fewer'); tGap = S('c3_07.4') if 'c3_07.4' in TM else tFewer + 5
 tShare = S('c3_08.1'); tE82 = E('c3_08.2')
 build('T3',
-      [('porch', 471.1, CUT1, 'character'), ('street', CUT1, CUT2, 'diagram'), ('porch_payment', CUT2, CUT3, 'illustration'), ('deadbolt', CUT3, CUT4, 'transition'),
-       ('street_2', CUT4, 527.433, 'diagram')],
+      [('porch', 471.1, CUT1, 'character'), ('street', CUT1, CUT2, 'mechanism'), ('porch_payment', CUT2, CUT3, 'character'), ('deadbolt', CUT3, CUT4, 'transition'),
+       ('street_2', CUT4, 527.433, 'mechanism')],
       [(471.1, 'cut', ''), (CUT1, 'cut', ''), (CUT1 + 1.2, 'data', ''), (CUT1 + 1.6, 'camera', 'crane up to see the whole street'), (t23, 'data', ''), (tHalf3, 'data', ''),
        (tHalf3 + .4, 'graphic', ''), (W('c3_06.3', 'end') - .1, 'data', ''), (CUT2, 'cut', ''), (W('c3_07.1', '3%'), 'data', ''), (W('c3_07.1', '6%'), 'data', ''), (W('c3_07.1', 'month,'), 'data', ''),
        (CUT3, 'cut', ''), (tLock, 'prop', ''), (CUT4, 'cut', ''), (tFewer, 'graphic', ''), (tGap, 'data', ''), (tShare, 'data', ''), (tShare + 1.5, 'camera', 'a slow orbit as the coral flags spread')],
@@ -118,7 +118,7 @@ build('T3',
 t05, tB, t17, tBy4, tAft, t430, tIn4, t940, t45, tPk = W('c5_02.2', '2005'), W('c5_02.2', 'builders'), W('c5_02.2', '1.7'), S('c5_02.3'), W('c5_02.3', 'after'), W('c5_02.3', '430,000'), S('c5_02.4'), W('c5_02.4', '940,000'), W('c5_02.4', '45%'), W('c5_02.4', 'peak')
 TL1a, TL1b, TL2a, TL2b = tBy4 + .05, tAft + 1.15, tIn4 + .05, t940 - .15
 build('T4',
-      [('lot_2005', 657.5, TL1a, 'illustration'), ('lot_tl1', TL1a, TL1b, 'transition'), ('lot_2011', TL1b, TL2a, 'illustration'), ('lot_tl2', TL2a, TL2b, 'transition'), ('lot_2025', TL2b, 683.8, 'illustration')],
+      [('lot_locked', 657.5, 683.8, 'mechanism')],   # one locked camera: 2005 → time-lapse → 2011 → time-lapse → 2025 are developments of one composition,
       [(657.5, 'cut', ''), (t05, 'data', ''), (tB - .15, 'character-action', ''), (t17, 'data', ''), (W('c5_02.2', 'single-family') + .2, 'data', ''),
        (TL1a, 'prop', ''), (TL1a + 1.0, 'prop', ''), (TL1a + 2.0, 'prop', ''), (TL1b - .25, 'data', ''), (W('c5_02.3', 'three-quarters'), 'data', ''), (t430, 'data', ''),
        (TL2a, 'prop', ''), (TL2a + .9, 'prop', ''), (TL2a + 1.8, 'prop', ''), (TL2b - .1, 'data', ''), (t940, 'data', ''), (t45, 'data', ''), (tPk - .45, 'graphic', '')],
@@ -134,12 +134,12 @@ t70, t25, tMed5, tRose, tTen = W('c6_06.2', '1970'), W('c6_06.2', '2025'), W('c6
 tRose2, t18, tOver = W('c6_06.3', 'rose'), W('c6_06.3', '18'), W('c6_06.3', 'over')
 tGap5, t54e, tNine, tEnd5 = W('c6_06.4', 'gap'), W('c6_06.4', '5.4'), W('c6_06.4', 'nine'), E('c6_06.4')
 build('T5',
-      [('counter', 939.2, CUT5, 'illustration'), ('hall', CUT5, tEnd5, 'emotional'), ('hold', tEnd5, 970.267, 'emotional')],
+      [('counter', 939.2, CUT5, 'emotional'), ('hall', CUT5, 970.267, 'emotional')],
       [(939.2, 'cut', ''), (tAs, 'camera', 'settle on the 2025 glass as the assumption is stated'), (tAs + .1, 'graphic', ''), (tPr, 'graphic', ''),
        (tPr + .2, 'camera', 'push to the still price tag and into the glass'), (CUT5, 'cut', ''), (R0, '3d', ''), (R1 + .3, 'camera', 'pull back down the hall'),
        (t70 - .1, 'graphic', ''), (tRose - .05, 'prop', ''), (tTen, 'data', ''), (tRose2 - .05, 'prop', ''), (t18, 'data', ''), (tGap5 - .1, 'graphic', ''), (t54e, 'data', ''), (tNine, 'data', '')],
-      [('modeled years to save a 20% down payment · same model each year · not observed savings', 939.4, tPr - .4, 'support'),
-       ('Model: 20% down ÷ 10% of median household income a year', 940.5, CUT5, 'support'), ('the model assumes · prices wait while you save', tAs + .1, CUT5, 'key'),
+      [('modeled years to save a 20% down payment', 939.25, tAs - .15, 'key'),
+       ('Model: 20% down ÷ 10% of median household income a year · same model each year · not observed savings', 940.5, CUT5, 'support'), ('the model assumes · prices wait while you save', tAs + .1, CUT5, 'key'),
        ('1970 → 2025 · medians · nominal dollars', t70 - .1, 970.267, 'support'), ('Census Bureau: CPS ASEC H-5; New Residential Sales', tMed5 - .2, 970.267, 'support'),
        ('household income ×10 · median · 1970–2025', tTen - .05, 970.267, 'key'), ('ribbons: ratio of the two changes only · not to scale', tTen + .3, 970.267, 'support'),
        ('new home price ×18 · median · 1970–2025', t18 - .05, 970.267, 'key'), ('the gap · 18 against 10', tGap5 - .05, 970.267, 'key'),

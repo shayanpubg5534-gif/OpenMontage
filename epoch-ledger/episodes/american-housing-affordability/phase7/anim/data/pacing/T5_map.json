@@ -8,17 +8,11 @@
    "id": "counter",
    "t0": 0.0,
    "t1": 6.761,
-   "pace": "illustration"
+   "pace": "emotional"
   },
   {
    "id": "hall",
    "t0": 6.761,
-   "t1": 28.064,
-   "pace": "emotional"
-  },
-  {
-   "id": "hold",
-   "t0": 28.064,
    "t1": 31.067,
    "pace": "emotional"
   }
@@ -110,14 +104,14 @@
  ],
  "text": [
   {
-   "text": "modeled years to save a 20% down payment, same model each year, not observed savings",
-   "t0": 0.2,
-   "t1": 4.732,
-   "role": "support"
+   "text": "modeled years to save a 20% down payment",
+   "t0": 0.05,
+   "t1": 3.022,
+   "role": "key"
   },
   {
-   "text": "Model: 20% down ÷ 10% of median household income a year",
-   "t0": 0.2,
+   "text": "Model: 20% down ÷ 10% of median household income a year, same model each year, not observed savings",
+   "t0": 1.3,
    "t1": 6.761,
    "role": "support"
   },

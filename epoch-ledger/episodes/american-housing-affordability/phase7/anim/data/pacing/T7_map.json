@@ -8,13 +8,13 @@
    "id": "man_window",
    "t0": 0.0,
    "t1": 11.431,
-   "pace": "character"
+   "pace": "illustration"
   },
   {
    "id": "woman_window",
    "t0": 11.431,
    "t1": 22.445,
-   "pace": "character"
+   "pace": "illustration"
   },
   {
    "id": "both_windows",
@@ -32,7 +32,7 @@
    "id": "kitchen",
    "t0": 28.717,
    "t1": 33.067,
-   "pace": "illustration"
+   "pace": "character"
   }
  ],
  "events": [

@@ -121,7 +121,7 @@ export default async function () {
       const ins = t >= INS;
       const a = vis(t, 170.3, CUTK - .4) * (ins ? .0 : 1);
       h += badges(['MD', 'IL'], vis(t, 170.3, INS - .3)) + credit('Census Bureau: CPS ASEC Table P-38 · model as in the opening', vis(t, 170.3, INS - .3));
-      // figure card: the same block for both workers, each line revealed on its words
+      // figure card: the same block for both workers, each line revealed on its words; the card grows with its lines (no empty box while waiting for a number)
       const man1 = t < tE2 + .5;
       const tw = man1 ? [tMed, t52, t11, tHalf + .2] : [tFT, t88, t14, t2025 + .2];
       const vals = man1 ? ['5.2', '11.5', 'men'] : ['8.8', '13.7', 'women'];
@@ -131,9 +131,9 @@ export default async function () {
         const col = (n, y, o) => `<span style="display:inline-flex;flex-direction:column;align-items:center;opacity:${o};transform:translateY(${12 * (1 - o)}px)">${n}<span style="font:600 34px/1 Inter;color:#d9c9a8;letter-spacing:.04em;margin-top:6px">${y}</span></span>`;
         h += `<div style="position:absolute;right:96px;top:150px;width:720px;box-sizing:border-box;opacity:${cardA * a};background:rgba(24,20,18,.84);backdrop-filter:blur(10px);border-radius:16px;padding:20px 30px 24px">
           <div style="opacity:${lA}"><div class="lbl" style="position:static;color:#f6efe2;font:800 40px Inter">${vals[2][0].toUpperCase() + vals[2].slice(1)}</div><div class="lbl" style="position:static;color:#e6dccb;font-size:32px;margin-top:4px">median full-time, year-round pay</div></div>
-          <div class="fig" style="position:static;font-size:104px;color:#f6e7c8;display:flex;align-items:flex-start;gap:22px;margin-top:14px;height:150px">${col(vals[0], '1970', aA)}
+          <div class="fig" style="position:static;font-size:104px;color:#f6e7c8;display:flex;align-items:flex-start;gap:22px;margin-top:${14 * aA}px;height:${150 * aA}px;overflow:hidden">${col(vals[0], '1970', aA)}
             <span style="font-family:Inter;font-weight:700;font-size:66px;margin-top:20px;opacity:${bA}">→</span>${col(vals[1], '2025', bA)}<span style="font-size:56px;font-weight:600;margin-top:38px;opacity:${aA}">years</span></div>
-          <div class="lbl" style="position:static;color:#f2c66d;font-size:34px;margin-top:8px;opacity:${qA}">one earner · not household income</div></div>`;
+          <div class="lbl" style="position:static;color:#f2c66d;font-size:34px;margin-top:${8 * qA}px;max-height:${50 * qA}px;overflow:hidden;opacity:${qA}">one earner · not household income</div></div>`;
       }
       // the wide: both 2025 glasses labelled, so "two clocks, one paycheck each" reads before the cut
       const wA = vis(t, tE3 + 1.3, INS - .25);

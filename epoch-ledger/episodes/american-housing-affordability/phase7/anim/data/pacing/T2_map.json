@@ -8,13 +8,13 @@
    "id": "walls_crane",
    "t0": 0.0,
    "t1": 11.634,
-   "pace": "illustration"
+   "pace": "diagram"
   },
   {
    "id": "walls_lock",
    "t0": 11.634,
    "t1": 20.534,
-   "pace": "mechanism"
+   "pace": "diagram"
   }
  ],
  "events": [

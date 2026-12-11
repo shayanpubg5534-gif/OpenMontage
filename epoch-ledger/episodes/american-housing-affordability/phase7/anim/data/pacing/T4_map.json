@@ -5,34 +5,10 @@
  "words": "/home/user/OpenMontage/epoch-ledger/episodes/american-housing-affordability/phase7/anim/data/pacing/T4_words.json",
  "shots": [
   {
-   "id": "lot_2005",
+   "id": "lot_locked",
    "t0": 0.0,
-   "t1": 9.459,
-   "pace": "illustration"
-  },
-  {
-   "id": "lot_tl1",
-   "t0": 9.459,
-   "t1": 12.319,
-   "pace": "transition"
-  },
-  {
-   "id": "lot_2011",
-   "t0": 12.319,
-   "t1": 17.995,
-   "pace": "illustration"
-  },
-  {
-   "id": "lot_tl2",
-   "t0": 17.995,
-   "t1": 20.495,
-   "pace": "transition"
-  },
-  {
-   "id": "lot_2025",
-   "t0": 20.495,
    "t1": 26.3,
-   "pace": "illustration"
+   "pace": "mechanism"
   }
  ],
  "events": [
@@ -130,13 +106,13 @@
  "text": [
   {
    "text": "U.S. single-family housing starts, per year, 2005 is the comparison point",
-   "t0": 0.2,
+   "t0": 0.9,
    "t1": 26.3,
    "role": "support"
   },
   {
    "text": "Census Bureau, New Residential Construction",
-   "t0": 0.2,
+   "t0": 1.8,
    "t1": 26.3,
    "role": "support"
   },

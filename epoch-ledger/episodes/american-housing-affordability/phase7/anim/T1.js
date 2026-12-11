@@ -248,7 +248,7 @@ export default async function () {
         const tagc = (q, a, txt, col, bg, al) => `<div class="lbl" style="left:${q.x}px;top:${q.y + 10 * (1 - a)}px;transform:translate(${al},-50%);opacity:${a};font:700 40px Inter;color:${col};background:${bg};padding:8px 18px;border-radius:8px;white-space:nowrap">${txt}</div>`;
         h += tagc(q1, gA, '1981 · 7.2 yrs', '#3a2414', 'rgba(243,234,214,.92)', '0') + tagc(q2, gB, '2025 · 9.5 yrs', '#4c5866', 'rgba(243,240,232,.80)', '-100%'); }
       // the bracket: draws between the two glass tops from "more", label complete by "sooner"
-      const bk = ease(ramp(t, tMore - .05, tSooner + .1)), bl = vis(t, tMore + .1);
+      const bk = ease(ramp(t, tMore - .2, tSooner + .1)), bl = vis(t, tMore - .15);   // label on "more": ~2.2 s to read before the cut
       if (bk > .001) { const A = proj(wd, [X25 - H25 * .42, top + H25, Z]), Bp = proj(wd, [X25 - H25 * .42, top + H81, Z]), C81 = proj(wd, [X81 + H81 * .3, top + H81, Z]);
         const bx = A.x - 40, L1 = Math.abs(Bp.y - A.y) + 52;
         h += `<svg width="1920" height="1080" style="position:absolute;left:0;top:0"><g stroke="#2b1e12" stroke-width="5" fill="none" stroke-linecap="round">
