@@ -80,11 +80,14 @@ export default async function () {
       const focus = lerp(dGlass, dDoor, ease(ramp(t, CUT + .15, R0 + .5)));
       return { cam: c, dof: { focus, aperture: lerp(.0011, .0004, ramp(t, CUT, R1 + .4)), maxblur: .008 }, shadow: t < CUT + .05 || (t > R0 - .05 && t < R1 + 2) || (t > I0 - .05 && t < P1 + .1) }; },
     ov(t) {
-      let h = badges(['C', 'M', 'MD'].filter((b, i) => i < 1 || t > tMed - .3).filter(b => b !== 'MD' || t > t54 - .3), vis(t, CUT + .3), true);
+      // the Data and Model chips fade in on their words and the heading glides down ahead of each (QC: both used to snap)
+      const aM = vis(t, tMed - .3), aMD = vis(t, t54 - .3);
+      let h = badges(['C', 'M', 'MD'].filter(b => (b !== 'M' || aM > .001) && (b !== 'MD' || aMD > .001)), vis(t, CUT + .3), true);
+      { let n = 0; h = h.replace(/<div class="bdg dark">/g, m => { const op = [1, aM, aMD][n++]; return op < .999 ? `<div class="bdg dark" style="opacity:${op.toFixed(3)}">` : m; }); }
       h += credit(t < t54 - .3 ? 'Census Bureau: CPS ASEC H-5; New Residential Sales' : 'Census Bureau: CPS ASEC H-5; New Residential Sales<br>Model: 20% down ÷ 10% of median household income a year', vis(t, tMed - .2), true);
       // heading for the comparison
       const hA = vis(t, t1970 - .1);
-      if (hA > .001) h += `<div class="lbl" style="left:72px;top:${(t > tMed - .3 ? 176 : 124) + 52 * sm(t, t54 - .65, t54 - .35)}px;transform:scale(${1 - .15 * sm(t, t54 - .65, t54 - .35)});transform-origin:0 0;opacity:${hA};font:800 46px/1.1 Fraunces;color:#f6f1e7;background:rgba(20,22,30,.62);padding:10px 18px;border-radius:10px">1970 <span style="opacity:${vis(t, t2025 - .1)}">→ 2025</span><div style="font:600 28px/1.3 Inter;color:#d9cdb8">medians · nominal dollars</div></div>`;
+      if (hA > .001) h += `<div class="lbl" style="left:72px;top:${124 + 52 * sm(t, tMed - .6, tMed - .3) + 52 * sm(t, t54 - .65, t54 - .35)}px;transform:scale(${1 - .15 * sm(t, t54 - .65, t54 - .35)});transform-origin:0 0;opacity:${hA};font:800 46px/1.1 Fraunces;color:#f6f1e7;background:rgba(20,22,30,.62);padding:10px 18px;border-radius:10px">1970 <span style="opacity:${vis(t, t2025 - .1)}">→ 2025</span><div style="font:600 28px/1.3 Inter;color:#d9cdb8">medians · nominal dollars</div></div>`;
       // labels at the ribbon tips (as K17), revealed on their words
       const ix = proj(wh, [2.6, 0, START - L10]), px = proj(wh, [-2.6, 0, START - FULL + .3]);
       const lab = (q, dx, dy, txt, sub, col, al, a2) => a2 > .001 ? `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;opacity:${a2}"><path d="M${q.x + dx} ${q.y + dy} L${q.x} ${q.y - 6}" stroke="${col}" stroke-width="4"/></svg>
