@@ -84,7 +84,7 @@ export default async function () {
       h += credit(t < t54 - .3 ? 'Census Bureau: CPS ASEC H-5; New Residential Sales' : 'Census Bureau: CPS ASEC H-5; New Residential Sales<br>Model: 20% down ÷ 10% of median household income a year', vis(t, tMed - .2), true);
       // heading for the comparison
       const hA = vis(t, t1970 - .1);
-      if (hA > .001) h += `<div class="lbl" style="left:72px;top:${t > tMed - .3 ? 176 : 124}px;opacity:${hA};font:800 46px/1.1 Fraunces;color:#f6f1e7;background:rgba(20,22,30,.62);padding:10px 18px;border-radius:10px">1970 <span style="opacity:${vis(t, t2025 - .1)}">→ 2025</span><div style="font:600 28px/1.3 Inter;color:#d9cdb8">medians · nominal dollars</div></div>`;
+      if (hA > .001) h += `<div class="lbl" style="left:72px;top:${(t > tMed - .3 ? 176 : 124) + 52 * sm(t, t54 - .65, t54 - .35)}px;transform:scale(${1 - .15 * sm(t, t54 - .65, t54 - .35)});transform-origin:0 0;opacity:${hA};font:800 46px/1.1 Fraunces;color:#f6f1e7;background:rgba(20,22,30,.62);padding:10px 18px;border-radius:10px">1970 <span style="opacity:${vis(t, t2025 - .1)}">→ 2025</span><div style="font:600 28px/1.3 Inter;color:#d9cdb8">medians · nominal dollars</div></div>`;
       // labels at the ribbon tips (as K17), revealed on their words
       const ix = proj(wh, [2.6, 0, START - L10]), px = proj(wh, [-2.6, 0, START - FULL + .3]);
       const lab = (q, dx, dy, txt, sub, col, al, a2) => a2 > .001 ? `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;opacity:${a2}"><path d="M${q.x + dx} ${q.y + dy} L${q.x} ${q.y - 6}" stroke="${col}" stroke-width="4"/></svg>
@@ -96,7 +96,7 @@ export default async function () {
       if (gA > .001) h += `<div class="lbl" style="left:${gq.x}px;top:${gq.y + 18}px;transform:translate(-50%,0);opacity:${gA};font:800 36px Inter;color:#2b1e12;background:rgba(242,198,109,.94);padding:6px 16px;border-radius:8px;white-space:nowrap">the gap · <span style="opacity:${vis(t, t18b - .05)}">18</span> <span style="opacity:${vis(t, t10 - .1)}">against 10</span></div>`;
       // the outcome: 5.4 → 9.5 modeled years
       const fA = vis(t, t54 - .05);
-      if (fA > .001) h += `<div class="fig" style="left:1250px;top:330px;opacity:${fA};font-size:96px;color:#f2c66d;background:rgba(20,22,30,.72);padding:14px 22px 12px;border-radius:10px">5.4<span style="opacity:${vis(t, tNine - .05)}"> → 9.5</span><span style="font:600 44px Inter;color:#f6f1e7;margin-left:16px">years</span><div style="font:600 30px/1.2 Inter;color:#d9cdb8;margin-top:8px">modeled · 1970 → 2025</div></div>`;
+      if (fA > .001) h += `<div class="fig" style="left:1250px;top:330px;opacity:${fA};font-size:96px;color:#f2c66d;background:rgba(20,22,30,.72);padding:14px 22px 12px;border-radius:10px">5.4<span style="display:inline-block;vertical-align:bottom;white-space:nowrap;overflow:hidden;max-width:${330 * ease(ramp(t, tNine - .1, tNine + .4))}px;opacity:${vis(t, tNine - .05)}">&nbsp;→ 9.5</span><span style="font:600 44px Inter;color:#f6f1e7;margin-left:16px">years</span><div style="font:600 30px/1.2 Inter;color:#d9cdb8;margin-top:8px">modeled · 1970 → 2025</div></div>`;
       const nA = vis(t, tTen + .3);
       if (nA > .001) h += `<div style="position:absolute;left:72px;bottom:180px;opacity:${nA};font:600 30px Inter;color:#e9e2d4;background:rgba(20,22,30,.6);padding:8px 14px;border-radius:8px">ribbons: ratio of the two changes only · not to scale</div>`;
       return h; },
