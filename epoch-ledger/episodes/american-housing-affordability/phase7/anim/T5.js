@@ -31,7 +31,7 @@ export default async function () {
   const CUT = tThey - .1;                                         // the match cut on the 2025 glass
   const R0 = tThey + .2, R1 = tThey + 1.75;                       // the door recedes
   const zDoor0 = START - L10 - 1.2, zDoor = t => lerp(zDoor0, ZD, ease3(ramp(t, R0, R1)));
-  const I0 = tRose - .05, I1 = tTen + .1, P0 = tRose2 - .05, P1 = tOver + .05;   // ribbons unroll on "rose … tenfold" / "rose … over"
+  const I0 = Wd('c6_06.2', 'household') - .05, I1 = tTen + .1, P0 = tRose2 - .05, P1 = tOver + .05;   // ribbons unroll on "household income rose … tenfold" (QC: a 2 s hold before "rose") / "rose … over"
 
   SFX.push({ t: t0, kind: 'room', world: 'kitchen_evening', until: CUT }, { t: CUT, kind: 'cut_soft' }, { t: CUT, kind: 'room', world: 'hall', until: 1e9 },
     { t: R0, kind: 'slide_far', dur: R1 - R0 }, { t: R1 - .05, kind: 'thud_far', gain: .5 }, { t: R1, kind: 'tag_swing', dur: 1.4, gain: .4 },
