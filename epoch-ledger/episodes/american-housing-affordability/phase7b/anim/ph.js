@@ -58,4 +58,4 @@ const KC = { PH: '#6e5a3c', DOC: '#2f5f8a', M: '#1f7a78', MD: '#7b5ea7', IL: '#8
 export function srcBadge(kind, text, a = 1, extra = '') { if (a <= .001) return '';
   return `<div class="badges" style="opacity:${a.toFixed(3)}"><div class="bdg"><i style="background:${KC[kind]}"></i>${text}</div>${extra}</div>`; }
 export const tagBadge = (kind, text) => `<div class="bdg"><i style="background:${KC[kind]}"></i>${text}</div>`;
-export function srcCredit(text, a = 1) { return a > .001 ? `<div class="credit" style="opacity:${a.toFixed(3)}">${text}</div>` : ''; }
+export function srcCredit(text, a = 1, cls = '') { return a > .001 ? `<div class="credit${cls ? ' ' + cls : ''}" style="opacity:${a.toFixed(3)}">${text}</div>` : ''; }

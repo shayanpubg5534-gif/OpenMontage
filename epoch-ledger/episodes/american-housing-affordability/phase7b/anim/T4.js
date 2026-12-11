@@ -172,7 +172,10 @@ export default async function () {
     return v; };
   const docOv = (key, t, a) => { if (a <= .001) return ''; const D = DOCS[key], [x, y] = DV[key], v = docView(D, x, y, t), q = PH.toScreen(D.n, v, D.box[2], D.box[1]);
     const na = vis(t, D.noteAt);
-    let h = PH.srcBadge('DOC', D.badge, a * vis(t, S05[0] + .15)) + PH.srcCredit(D.credit, a * vis(t, S05[0] + 1.0));
+    // labels sit on a soft dark band so they stay clean over printed table text on a phone
+    const la = a * vis(t, S05[0] + .15);
+    let h = la > .001 ? `<div style="position:absolute;left:0;top:0;width:1920px;height:190px;opacity:${la.toFixed(3)};background:linear-gradient(rgba(14,16,22,.62),rgba(14,16,22,.34) 60%,rgba(14,16,22,0))"></div>` : '';
+    h += PH.srcBadge('DOC', D.badge, la) + PH.srcCredit(D.credit, a * vis(t, S05[0] + 1.0), 'dark');
     if (na > .001) h += `<div style="position:absolute;left:${q.x + 40}px;top:${q.y - 30 + 10 * (1 - na)}px;opacity:${(na * a).toFixed(3)};max-width:760px;background:rgba(250,246,238,.94);border-left:6px solid #c8902e;padding:10px 18px 12px;border-radius:6px;box-shadow:0 4px 18px rgba(40,30,10,.18)">
       <div style="font:700 36px/1.2 Inter;color:#1d2430">${D.note}</div><div style="font:600 26px/1.3 Inter;color:#5a4a36;margin-top:4px">${D.sub}</div></div>`;
     return h; };

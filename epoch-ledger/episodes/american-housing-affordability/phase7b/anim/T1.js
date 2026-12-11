@@ -224,8 +224,8 @@ export default async function () {
   const HL = k => `display:inline-block;padding:0 4px;margin:0 -4px;border-radius:3px;background:linear-gradient(#f2c66d8c,#f2c66d8c) no-repeat 0 0/${(100 * k).toFixed(1)}% 100%,linear-gradient(#c8902e,#c8902e) no-repeat 0 100%/${(100 * k).toFixed(1)}% 4px`;
   const camD = [
     camPath([{ t: CUT, p: [9.0, 14.6, 28.5], l: [.6, 9.6, -3], fov: 36 }, { t: tHeavy + .3, ...WIDE }]),
-    camPath([{ t: tHeavy + .3, ...WIDE }, { t: tE04 + .1, p: [7.3, 13.4, 24.2], l: [.6, 9.3, -3], fov: 36 }], { out: false }),
-    camPath([{ t: tE04 + .1, p: [7.3, 13.4, 24.2], l: [.6, 9.3, -3], fov: 36 }, { t: tRates + .55, ...K04 }]),
+    camPath([{ t: tHeavy + .3, ...WIDE }, { t: tE04 + .1, p: [6.7, 12.95, 22.3], l: [.6, 9.25, -3], fov: 36 }], { out: false }),
+    camPath([{ t: tE04 + .1, p: [6.7, 12.95, 22.3], l: [.6, 9.25, -3], fov: 36 }, { t: tRates + .55, ...K04 }]),
     camPath([{ t: tRates + .55, ...K04 }, { t: tGo, p: [11.6, 16.6, 33], l: [.4, 13.9, -10], fov: 37 }], { out: false }),
     camPath([{ t: tGo, p: [11.6, 16.6, 33], l: [.4, 13.9, -10], fov: 37 }, { t: tHouse + .45, ...HOUSE }]),
     camPath([{ t: tHouse + .45, ...HOUSE }, { t: tInModel - .35, p: [10.8, 11.3, 14.2], l: [6.2, 8.4, 2.4], fov: 30 }], { out: false }),

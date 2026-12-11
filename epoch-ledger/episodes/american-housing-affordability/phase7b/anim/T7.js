@@ -45,7 +45,7 @@ export default async function () {
       const a1 = 1 - ease(ramp(t, X1, X1 + .6)), a2 = ease(ramp(t, X1, X1 + .6)) * (1 - ease(ramp(t, P3, P3 + .8)));
       if (a1 > .001) L.push({ n: 'p_sanitation_1971', v: view1(t), a: a1, filter: FILT1, frame: frameAmt(t, tMed) });
       if (a2 > .001) L.push({ n: 'p_secretary_1974', v: view2(t), a: a2, filter: FILT2, frame: frameAmt(t, tFT) });
-      PH.draw(L, { f, grain: t < X1 + .3 ? .26 : .18, vig: .42, weave: .6, flicker: t < X1, bg: BG });
+      PH.draw(L, { f, grain: t < X1 + .3 ? .26 : .18, vig: .42, weave: .6, bg: BG });
       return {};
     },
     ov(t) {
@@ -64,9 +64,12 @@ export default async function () {
       } else {
         // under one roof: both cards on the table, side by side; the roof line is drawn over the cards on "roof"
         const m = ease(ramp(t, P3, P3 + 1.0)), aOut = 1 - ease(ramp(t, CUTK - .55, CUTK));
-        h += card(C1, 1e9, lerp(-700, 300, m), 250, aOut, -1.2, .82) + card(C2, 1e9, lerp(880, 1000, m), 250, aOut, 1.0, .82);
+        // a slow push towards the roof line keeps the composition alive through "under one roof... household"
+        const push = 1 + .075 * ease(ramp(t, P3 + .4, CUTK + .2));
+        let g = card(C1, 1e9, lerp(-700, 300, m), 250, aOut, -1.2, .82) + card(C2, 1e9, lerp(880, 1000, m), 250, aOut, 1.0, .82);
         const r = ease(ramp(t, tRoof - .25, tRoof + .75)), L = 2 * Math.hypot(650, 146);
-        if (r > .001) h += `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;opacity:${aOut}"><path d="M262 238 L912 92 L1562 238" fill="none" stroke="#efe2c4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - r)}"/></svg>`;
+        if (r > .001) g += `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;opacity:${aOut}"><path d="M262 238 L912 92 L1562 238" fill="none" stroke="#efe2c4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - r)}"/></svg>`;
+        h += `<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(${push.toFixed(4)});transform-origin:912px 330px">${g}</div>`;
         h += PH.srcBadge('MD', 'Model · one earner per card', vis(t, P3 + .3) * aOut);
       }
       return h;
