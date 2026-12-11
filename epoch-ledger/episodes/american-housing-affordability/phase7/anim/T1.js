@@ -172,6 +172,9 @@ export default async function () {
   const K04 = { p: [12, 16.5, 34], l: [.6, 13.6, -10], fov: 38 };
   const HOUSE = { p: [11.4, 11.5, 14.6], l: [6.4, 8.4, 2.4], fov: 30 };
   const K05 = { p: [-5.8, 11.9, 22.5], l: [-6.2, 10.4, 0], fov: 30 };
+  // the card's key words are marked on the narration, a highlighter sweeping behind them with a gold rule under it
+  // (QC: the desk held still from the 2025 bar to 'household income')
+  const HL = k => `display:inline-block;padding:0 4px;margin:0 -4px;border-radius:3px;background:linear-gradient(#f2c66d8c,#f2c66d8c) no-repeat 0 0/${(100 * k).toFixed(1)}% 100%,linear-gradient(#c8902e,#c8902e) no-repeat 0 100%/${(100 * k).toFixed(1)}% 4px`;
   const camD = [
     camPath([{ t: CUT, ...DEDGE }, { t: CUT + .9, p: [4.5, 9.6, 16], l: [2.2, 8.0, 0], fov: 34 }, { t: tHeavy - .5, ...WIDE }], { in: false }),
     camPath([{ t: tHeavy - .5, ...WIDE }, { t: tE04 + .1, p: [7.3, 13.4, 24.2], l: [.6, 9.3, -3], fov: 36 }], { out: false }),
@@ -241,7 +244,7 @@ export default async function () {
           <span style="font:800 44px Fraunces;color:#2b1e12;width:110px;text-align:right">${txt}</span></div>`;
         h += `<div class="card" style="right:96px;top:150px;width:560px;padding:18px 26px 20px;opacity:${chipA};background:rgba(246,236,214,.86)">
           <div style="font:800 64px/1 Fraunces;color:#7a3f12">1981</div>
-          ${cA < .001 ? '' : `<div style="overflow:hidden;max-height:${cA * 400}px;opacity:${cA}"><div style="font:600 30px/1.25 Inter;color:#2b1e12;margin-top:10px">Monthly payment, <span style="position:relative;display:inline-block">share of<span style="position:absolute;left:0;bottom:-3px;height:4px;width:${100 * ease(ramp(t, tShare - .05, tShare + .45))}%;background:#c8902e;border-radius:2px"></span></span><br><span style="position:relative;display:inline-block">median household income<span style="position:absolute;left:0;bottom:-3px;height:4px;width:${100 * ease(ramp(t, tShare + .4, W1('c0_04.1', 'income') + .45))}%;background:#c8902e;border-radius:2px"></span></span></div>
+          ${cA < .001 ? '' : `<div style="overflow:hidden;max-height:${cA * 400}px;opacity:${cA}"><div style="font:600 30px/1.25 Inter;color:#2b1e12;margin-top:10px">Monthly payment, <span style="${HL(ease(ramp(t, W1('c0_04.1', 'as') + .05, tShare + .4)))}">share of</span><br><span style="${HL(ease(ramp(t, tShare + .35, W1('c0_04.1', 'income') + .45)))}">median household income</span></div>
           ${row('1981', 41, r81, '#b0573c', '41%')}${row('2025', 28, r25, '#6b7684', '28%')}
           <div style="font:600 26px/1.2 Inter;color:#6a4a2a;margin-top:14px">Illustration, not observed payments</div></div>`}</div>`;
       }
