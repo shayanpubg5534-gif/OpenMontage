@@ -141,6 +141,7 @@ export default async function () {
   wd.scene.background = new THREE.Color('#cbb894'); wd.scene.fog = new THREE.Fog('#cdbd9a', 40, 90);
   const top = 7.7, kk = 1.6, H81 = 3.4 * 7.2 / 9.5 * kk, H25 = 3.4 * kk, X81 = -3.6, X25 = -8.0, Z = .9;
   const g81 = placeGlass(hourglass({ level: .62, style: 'brass1981', seed: 9, sand: '#d0944a' }), H81, X81, top, Z, .2); gd.add(g81); contact(3.4, 3.4, .5, gd, X81, top + .01, Z);
+  const g81Mats = []; g81.traverse(o => { if (o.material && o.material.isMeshPhysicalMaterial) { o.material.userData.ccr0 = o.material.clearcoatRoughness; o.material.userData.si0 = o.material.specularIntensity; o.material.userData.env0 = o.material.envMapIntensity; g81Mats.push(o.material); } });
   liveSand(g81, { seed: 9 });
   const ghost = placeGlass(hourglass({ level: .62, style: 'ash2025', seed: 3, ghost: 1 }), H25, X25, top, Z, .3); wd.scene.add(ghost); liveSand(ghost, { seed: 4 });
   const ghostMats = []; ghost.traverse(o => { if (o.material) { o.material.userData.op0 = o.material.opacity * .8; ghostMats.push(o.material); o.material.transparent = true; } });
@@ -209,6 +210,13 @@ export default async function () {
       s03.buyer.rotation.x = rBuyer - lean; s03.buyer.position.set(pBuyer.x, pBuyer.y, pBuyer.z + 1.2 * lean + .03 * Math.sin(t * 1.6));
       FL.forEach((f, i) => { const s = flapAt(i, t); f.userData.setChar(s.c, s.kk, s.prev); });
       const a = sm(t, tInModel - .1, tInModel + .9); ghostMats.forEach(m => m.opacity = m.userData.op0 * a); ghost.visible = a > .01;
+      // the 1981 glass sits out of focus at the frame edge on the house: a sharp clearcoat sparkled under the lamp (QC pop at 40.4 s);
+      // soften it from 40.0 s (the chunk boundary, so earlier frames are unchanged) until the camera turns to the glasses
+      const soft = sm(t, 40.0, 40.3) * (1 - sm(t, tInModel - .9, tInModel - .4));
+      g81Mats.forEach(m => { m.clearcoatRoughness = lerp(m.userData.ccr0, .35, soft); m.specularIntensity = lerp(m.userData.si0, .35, soft); m.envMapIntensity = lerp(m.userData.env0, m.userData.env0 * .5, soft); });
+      // the sparkle was a highlight on the out-of-focus glass that bloom smeared into a haze over the upper bulb on some
+      // frames (QC: it went away with bloom off), so bloom fades out from 40.0 s
+      wd.post.bloom.strength = .2 * (1 - sm(t, 40.0, 40.3));
       const ek = Math.sin(Math.PI * ramp(t, CUT - .75, CUT + .45)) * 1.2; slipD.U.uD.value = lerp(-2, 12, ramp(t, CUT - .75, CUT + .45)) - 2.0; slipD.U.uK.value = t < CUT + .45 ? ek : 0;
       const d = (x, y, z) => cam.p.distanceTo(V(x, y, z));
       let focus; if (t < tHeavy - .6) focus = lerp(d(2.6, 7.3, 4.4), d(1.6, 7.9, 1.2), ease(ramp(t, CUT, tHeavy - .6))); else if (t < tE04) focus = d(1.6, 7.9, 1.2);
@@ -233,7 +241,7 @@ export default async function () {
           <span style="font:800 44px Fraunces;color:#2b1e12;width:110px;text-align:right">${txt}</span></div>`;
         h += `<div class="card" style="right:96px;top:150px;width:560px;padding:18px 26px 20px;opacity:${chipA};background:rgba(246,236,214,.86)">
           <div style="font:800 64px/1 Fraunces;color:#7a3f12">1981</div>
-          ${cA < .001 ? '' : `<div style="overflow:hidden;max-height:${cA * 400}px;opacity:${cA}"><div style="font:600 30px/1.25 Inter;color:#2b1e12;margin-top:10px">Monthly payment, share of<br>median household income</div>
+          ${cA < .001 ? '' : `<div style="overflow:hidden;max-height:${cA * 400}px;opacity:${cA}"><div style="font:600 30px/1.25 Inter;color:#2b1e12;margin-top:10px">Monthly payment, <span style="position:relative;display:inline-block">share of<span style="position:absolute;left:0;bottom:-3px;height:4px;width:${100 * ease(ramp(t, tShare - .05, tShare + .45))}%;background:#c8902e;border-radius:2px"></span></span><br><span style="position:relative;display:inline-block">median household income<span style="position:absolute;left:0;bottom:-3px;height:4px;width:${100 * ease(ramp(t, tShare + .4, W1('c0_04.1', 'income') + .45))}%;background:#c8902e;border-radius:2px"></span></span></div>
           ${row('1981', 41, r81, '#b0573c', '41%')}${row('2025', 28, r25, '#6b7684', '28%')}
           <div style="font:600 26px/1.2 Inter;color:#6a4a2a;margin-top:14px">Illustration, not observed payments</div></div>`}</div>`;
       }

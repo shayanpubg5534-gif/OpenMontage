@@ -89,10 +89,11 @@ export function postChain(w, { bloom = 0, radius = .4, threshold = .95, ao = 0, 
   }
   // half-float scene buffers can hold an overflowed or NaN pixel (a specular spike); bloom would smear it into a full-frame
   // haze, so every value is made finite and capped before anything blurs it
-  comp.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
+  const clampP = new ShaderPass({ uniforms: { tDiffuse: { value: null }, cap: { value: 24 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
-      void main(){ vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0., 0., 0., 1.); gl_FragColor = vec4(min(c.rgb, vec3(24.)), c.a); }` }));
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float cap; varying vec2 vUv;
+      void main(){ vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0., 0., 0., 1.); gl_FragColor = vec4(min(c.rgb, vec3(cap)), c.a); }` });
+  comp.addPass(clampP);
   let bl = null; if (bloom > 0) { bl = new UnrealBloomPass(new THREE.Vector2(W, H), bloom, radius, threshold); comp.addPass(bl); }
   let bk = null; if (dof) { bk = new BokehPass(w.scene, w.camera, { focus: dof.focus, aperture: dof.aperture || .0012, maxblur: dof.maxblur || .006 }); comp.addPass(bk); }
   comp.addPass(new OutputPass());
@@ -106,7 +107,7 @@ export function postChain(w, { bloom = 0, radius = .4, threshold = .95, ao = 0, 
         vec2 d = vUv - .5; d.x *= 1.25; c.rgb *= 1. - vig * smoothstep(.35, .95, length(d) * 1.35);
         c.rgb += gr * (h(vUv * 1931.7 + seed) - .5); c.rgb = mix(c.rgb, fadeCol, fade); gl_FragColor = c; }` });
   comp.addPass(fin);
-  w.post = { comp, gtao, bloom: bl, bokeh: bk, fin };
+  w.post = { comp, gtao, bloom: bl, bokeh: bk, fin, clamp: clampP };
   return w.post;
 }
 // pose the camera, then render the world through its chain. grade = {sh, hi, sp, vig, fade, fadeCol}; dof = {focus, aperture, maxblur}
