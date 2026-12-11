@@ -43,7 +43,7 @@ Scores are my judgement from 1 to 5 after watching both versions side by side at
 
 **Mobile readability.** Labels and figures pass on the portrait and landscape phone sheets. For T4 the labels now sit on a dark band at the top of the frame so they stay clean over printed table text. The document text itself is small on a phone, which is why each narrated figure gets a highlighter and a large note beside it.
 
-**Pacing.** The motion audit found no flagged holds in T4 or T7 (Phase 7 had one and two). T1 RESULT_T1. Still share falls in T1 (0.27 to RESULT_T1S) and rises in T4 (0.18 to 0.25) and T7 (0.30 to 0.34) because slow camera moves on photographs change less per frame than animation; on viewing they read as continuous motion.
+**Pacing.** The motion audit found no flagged holds in T4 or T7 (Phase 7 had one and two). T1 goes from four holds (1.0 to 3.8 s) to one of exactly 1.0 s on the price-tag macro, the threshold itself. Still share falls in T1 (0.27 to 0.09) and rises in T4 (0.18 to 0.25) and T7 (0.30 to 0.34) because slow camera moves on photographs change less per frame than animation; on viewing they read as continuous motion.
 
 **Narration alignment.** Every figure still lands on its word: the stamps on "5.2", "11", "8.8" and "14"; the highlighter on "1.7", "430,000" and "940,000"; the roof on "roof"; the cut to the kitchen on "household". The narration is the locked file and no qualifier was removed. Model badges, "illustrative" tags and "not household income" remain, and T4 gains "first estimate".
 
@@ -51,11 +51,11 @@ Scores are my judgement from 1 to 5 after watching both versions side by side at
 
 | Test | Phase 7 holds | Phase 7B holds | Notes |
 |---|---|---|---|
-| T1 | 4 (1.0 to 3.8 s) | RESULT_T1H | The 1981 desk now has a continuous dolly through "as a share of household income". |
+| T1 | 4 (1.0 to 3.8 s) | 1 (1.0 s, the price-tag macro) | The 1981 desk now has a continuous dolly through "as a share of household income". |
 | T7 | 2 (1.6, 1.7 s) | none | The roof composition has a slow push. |
 | T4 | 1 (1.4 s) | none | |
 
-The audit also lists "pop-ins" on the photograph shots of T7 and T4. I checked them frame by frame: the per-frame change is even (about 1.8 grey levels on every frame), and the flags come from film grain and sub-pixel steps at the print edges during slow moves. Nothing appears abruptly on screen. Two review fixes were made: the 1971 photograph had a projector-style flicker, removed because it would suggest film footage rather than a still photograph, and the T4 labels were moved onto a dark band for phone readability.
+The audit also lists "pop-ins" on the photograph shots of T7 and T4. I checked them frame by frame: the per-frame change is even (about 1.8 grey levels on every frame), and the flags come from film grain and sub-pixel steps at the print edges during slow moves. Nothing appears abruptly on screen. Review fixes made after the first render: the 1981 desk got a continuous dolly; the T7 roof composition got a slow push; the Heritage Savings and Loan photograph now pulls back from the sign instead of drifting past it (the sign had slipped behind the caption and a sliver of the previous photograph showed at the left edge); the 2011 release note now also reads "−75% vs 2005" as Phase 7's board did. Two further fixes: the 1971 photograph had a projector-style flicker, removed because it would suggest film footage rather than a still photograph, and the T4 labels were moved onto a dark band for phone readability.
 
 ## Limits and open questions
 
@@ -68,3 +68,7 @@ The audit also lists "pop-ins" on the photograph shots of T7 and T4. I checked t
 ## Recommendation
 
 The hybrid direction works and should be the production direction for Episode 006. T7 and T1 show what it can do. T4 shows its limit: where no cleared period imagery exists, the documents give proof but not cinema, and that passage needs a stronger original animation (a better-built lot, or a different metaphor) rather than more tables. For full production I would also ask for two network changes so the archive selection can widen: archive.org file hosts for period film, and either Wikimedia access or a NARA API key for DOCUMERICA masters.
+
+## Files and backup
+
+Private renders repo, `ep006-housing/phase7b/` (commits e80b8a6, bf0a43f, fd28bde): split masters with `MASTERS_SHA256` (all three reassemble to their checksums), phone review copies, the side-by-side comparisons and paired stills, the effects mixes, QC, these documents, and every downloaded original with its rights records (`SHA256SUMS` covers 90 files). The Phase 7 backup still verifies against its own `SHA256SUMS`, and nothing under `phase7/` has changed.
