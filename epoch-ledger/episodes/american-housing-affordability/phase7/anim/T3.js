@@ -136,16 +136,28 @@ export default async function () {
   const S0 = { p: [10, 24, 262], l: [0, 14, 120], fov: 40 }, S1 = { p: [180, 260, 520], l: tgt.toArray(), fov: 22 };
   const camB = camPath([{ t: CUT1, ...S0 }, { t: CUT1 + 1.6, ...S1 }, { t: t23 - .15, ...ISO }], { in: false });
   const camF = camPath([{ t: tLoos - .3, ...ISO }, { t: tE82 + .8, ...orbit(-.17) }]);
-  const scam = t => (t < t23 - .15 ? camB(t) : t < tLoos - .3 ? camPath([{ t: 0, ...ISO }])(t) : camF(t));
+  // the count is held in one framing but not frozen: a slow 12% push across both sentences (flags stay comparable)
+  const camH = camPath([{ t: t23 - .15, ...ISO }, { t: CUT2, ...ISO, fov: FOV * .88 }], { in: false, out: false });
+  // "When owners stay put": push in to the stem so the signs and buyers read; drift; pull back for "the rate gap is measured"
+  const near = (x, y, z, D, fov) => ({ p: V(x, y, z).add(dir.clone().multiplyScalar(D)).toArray(), l: [x, y, z], fov });
+  const CL = near(-6, 4, 152, 600, 14), CL2 = near(-4, 4, 138, 560, 14);
+  const tSale = Wd('c3_07.3', 'sale');
+  const camW1 = camPath([{ t: CUT4, ...ISO }, { t: tFewer + .25, ...CL }]);
+  const camW2 = camPath([{ t: tFewer + .25, ...CL }, { t: tGap - .6, ...CL2 }], { in: false, out: false });
+  const camW3 = camPath([{ t: tGap - .6, ...CL2 }, { t: tGap + .7, ...ISO }]);
+  const ISOc = camPath([{ t: 0, ...ISO }]);
+  const scam = t => (t < t23 - .15 ? camB(t) : t <= CUT2 ? camH(t) : t < CUT4 ? ISOc(t) : t < tFewer + .25 ? camW1(t) : t < tGap - .6 ? camW2(t) : t < tLoos - .3 ? camW3(t) : camF(t));
   // flags: rise in a wave from the near end of the street as the crane tops out; flip to mid-2026 on "about half"
   const order = lots.map((L, i) => i).sort((a, b) => lots[b].z - lots[a].z);
   const tRise = i => CUT1 + 1.2 + order.indexOf(i) * .045;
   const tFlip = flips.map((_, j) => tHalf - .25 + j * .16);
   const NB = new THREE.Color('#8a8f9c');
+  const DBG = new URLSearchParams(location.search).get('camdbg');
+  const DBGC = DBG ? (() => { const v = DBG.split(',').map(Number); return { p: V(v[0], v[1], v[2]), l: V(v[3], v[4], v[5]), fov: v[6] || 30, roll: 0 }; })() : null;
   const shotS = (id, t0, t1) => ({
     id, t0, t1, world: ws,
     frame(t) {
-      const c = scam(t), dist = c.p.distanceTo(c.l); ws.scene.fog.near = dist * .92 + 60; ws.scene.fog.far = dist * 2.1 + 380;
+      const c = DBGC || scam(t), dist = c.p.distanceTo(c.l); ws.scene.fog.near = dist * .92 + 60; ws.scene.fog.far = dist * 2.1 + 380;
       lots.forEach((L, i) => {
         const ru = out3(ramp(t, tRise(i), tRise(i) + .4)); L.sw.scale.set(.35 + .65 * ru, Math.max(.001, ru), 1); L.sw.visible = ru > .001;
         const j = flips.indexOf(i); let band = b21[i], sp = 0;
@@ -159,8 +171,14 @@ export default async function () {
         const dim = (hiT > .01 && cur !== 'teal') ? 1 - .55 * hiT : (hiC > .01 && cur !== 'coral') ? 1 - .6 * hiC : 1;
         L.mat.emissiveIntensity = .25 * on * dim + (on > 1 ? .35 * (on - 1) : 0); L.mat.color.setScalar(dim); L.mat.needsUpdate = true;
         // the ghosted for-sale signs, in front of every teal house (inferred layer: no count is implied)
-        if (L.ghost) L.ghost.material.opacity = cur === 'teal' ? .38 * sm(t, tFewer + (i % 7) * .08, tFewer + .5 + (i % 7) * .08) * (1 - sm(t, tLoos - .3, tLoos + .2)) : 0;
+        if (L.ghost) { const g0 = tFewer + (i % 7) * .08, gu = cur === 'teal' ? out3(ramp(t, g0, g0 + .5)) * (1 - sm(t, tLoos - .3, tLoos + .2)) : 0;
+          L.ghost.material.opacity = .42 * gu; L.ghost.scale.set(1, Math.max(.001, gu), 1); L.ghost.visible = gu > .001; }
       });
+      const gone = 1 - sm(t, tLoos - .3, tLoos + .2);
+      LIST.forEach((S, k) => { const u = out3(ramp(t, tSale - .3 + k * .25, tSale + .15 + k * .25)) * gone; S.g.scale.set(1.25, 1.25 * Math.max(.001, u), 1.25); S.g.visible = u > .001; });
+      TOK.forEach((T, k) => { const a0 = Wd('c3_07.3', 'buyers') - .2 + k * .07, pop = out3(ramp(t, a0, a0 + .3)) * gone, w = ease(ramp(t, a0 + .1, a0 + 1.9));
+        const x = lerp(T.s.x, T.e.x, w), z = lerp(T.s.z, T.e.z, w), bob = .45 * Math.abs(Math.sin(w * Math.PI * 5)) * (w > 0 && w < 1 ? 1 : 0);
+        T.g.position.set(x, bob, z); T.g.scale.setScalar(1.45 * Math.max(.001, pop)); T.g.visible = pop > .001; T.blob.position.set(x, .12, z); T.blob.material.opacity = .4 * pop; T.blob.visible = pop > .001; });
       return { cam: c, shadow: (t > CUT1 + 1.1 && t < CUT1 + 3.2) || Math.abs(t - t0) < .05 || (t > tFlip[0] - .05 && t < tFlip[4] + .5) };
     },
     ov(t) { return streetOv(t); },
@@ -169,8 +187,28 @@ export default async function () {
   const gT = tex(512, 360, (c, w, h) => { c.fillStyle = 'rgba(244,241,234,.9)'; c.fillRect(0, 0, w, h); c.setLineDash([24, 16]); c.strokeStyle = '#b23a2e'; c.lineWidth = 16; c.strokeRect(14, 14, w - 28, h - 28);
     c.fillStyle = '#b23a2e'; c.font = '800 96px Inter'; c.textAlign = 'center'; c.fillText('FOR', w / 2, 150); c.fillText('SALE', w / 2, 260); });
   lots.forEach(L => { const f = V(0, 0, 22).applyAxisAngle(V(0, 1, 0), L.ry), sd = V(-6, 0, 0).applyAxisAngle(V(0, 1, 0), L.ry);
-    const g = mesh(new THREE.PlaneGeometry(9, 6.3), new THREE.MeshBasicMaterial({ map: gT, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }), L.x + f.x + sd.x, 9, L.z + f.z + sd.z, ws.scene);
-    g.rotation.y = 1.02; g.castShadow = false; g.renderOrder = 6; L.ghost = g; });
+    const g = mesh(new THREE.PlaneGeometry(15, 10.5).translate(0, 5.25 + 3, 0), new THREE.MeshBasicMaterial({ map: gT, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }), L.x + f.x + sd.x, 0, L.z + f.z + sd.z, ws.scene);
+    g.rotation.y = 1.02; g.castShadow = false; g.renderOrder = 6; L.ghost = g; L.sgn = V(L.x + f.x + sd.x, 0, L.z + f.z + sd.z); L.f = f; });
+  // the homes that do come up for sale: two solid yard signs (an illustration of "fewer listings", no count implied),
+  // on houses that are not teal in mid-2026, on opposite sides of the stem in the close framing
+  const lT = tex(512, 360, (c, w, h) => { c.fillStyle = '#f6f1e6'; c.fillRect(0, 0, w, h); c.strokeStyle = '#b23a2e'; c.lineWidth = 20; c.strokeRect(10, 10, w - 20, h - 20);
+    c.fillStyle = '#b23a2e'; c.font = '800 104px Inter'; c.textAlign = 'center'; c.fillText('FOR', w / 2, 160); c.fillText('SALE', w / 2, 278); });
+  const pick = side => lots.map((L, i) => i).filter(i => b26[i] !== 'teal' && Math.sign(lots[i].x) === side && lots[i].z > 110 && lots[i].z < 200).sort((a, b) => Math.abs(lots[a].z - 150) - Math.abs(lots[b].z - 150))[0];
+  const LIST = [pick(-1), pick(1)].filter(i => i !== undefined).map(i => { const L = lots[i], g = new THREE.Group(); g.position.copy(L.sgn); ws.scene.add(g);
+    mesh(new THREE.PlaneGeometry(15, 10.5).translate(0, 5.25 + 3.4, 0), new THREE.MeshStandardMaterial({ map: lT, emissiveMap: lT, emissive: '#ffffff', emissiveIntensity: .6, roughness: .8, side: THREE.DoubleSide }), 0, 0, 0, g).rotation.y = 1.02;
+    box(.6, 3.6, .6, std({ color: '#3a2e26' }), 0, 1.8, 0, g); g.visible = false; return { g, L }; });
+  // buyers: small game-board tokens walking in from the street and crowding the two signs
+  const tokM = [new THREE.MeshStandardMaterial({ color: '#efe6d2', emissive: '#efe6d2', emissiveIntensity: .25, roughness: .6 }), new THREE.MeshStandardMaterial({ color: '#d8c7a6', emissive: '#d8c7a6', emissiveIntensity: .22, roughness: .6 })];
+  const blobT = tex(64, 64, (c, w, h) => { const gr = c.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  const TOK = []; const R = rng(41);
+  LIST.forEach((S, k) => { for (let j = 0; j < 6; j++) { const g = new THREE.Group(), m = tokM[(j + k) % 2];
+      mesh(new THREE.CylinderGeometry(1.0, 1.5, 4.2, 18), m, 0, 2.1, 0, g); mesh(new THREE.SphereGeometry(1.2, 18, 12), m, 0, 5.3, 0, g); ws.scene.add(g); g.visible = false;
+      const toward = S.L.f.clone().normalize(), side = new THREE.Vector3(-toward.z, 0, toward.x);
+      const e = S.L.sgn.clone().add(toward.clone().multiplyScalar(5 + 3.2 * (j % 2) + R() * 1.2)).add(side.clone().multiplyScalar((j - 2.5) * 3.1 + (R() - .5)));
+      const s0 = V((R() - .5) * 14, 0, S.L.z + (j < 3 ? 1 : -1) * (40 + R() * 40));
+      const blob = mesh(new THREE.PlaneGeometry(4.4, 4.4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobT, transparent: true, opacity: 0, depthWrite: false }), 0, .12, 0, ws.scene);
+      TOK.push({ g, s: s0, e, blob }); } });
+  LIST.forEach((S, k) => SFX.push({ t: tSale - .3 + k * .25 + .12, kind: 'thud_far', gain: .8 }));
 
   const chip = (k, txt) => `<div style="display:flex;align-items:center;gap:12px;margin-top:8px"><span style="display:inline-block;width:40px;height:26px;border-radius:4px;background:${BAND[k]};${k === 'sand' ? 'background-image:repeating-linear-gradient(135deg,rgba(60,40,10,.7) 0 6px,transparent 6px 13px)' : k === 'coral' ? 'background-image:radial-gradient(circle,#fff 3px,transparent 3.5px);background-size:12px 12px' : ''}"></span><span>${txt}</span></div>`;
   function streetOv(t) {
