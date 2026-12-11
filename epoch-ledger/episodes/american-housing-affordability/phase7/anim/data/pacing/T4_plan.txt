@@ -1,5 +1,2 @@
-MEDIUM plan        0–10s  cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)
-MEDIUM plan        2–12s  cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)
-MEDIUM plan        4–14s  cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)
-MEDIUM plan        8–26s  cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)
-{"pacing": {"high": 0, "medium": 4, "info": 0}}
+MEDIUM plan        0–26s  cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)
+{"pacing": {"high": 0, "medium": 1, "info": 0}}

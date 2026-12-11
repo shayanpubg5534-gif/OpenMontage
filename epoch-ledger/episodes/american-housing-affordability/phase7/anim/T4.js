@@ -75,15 +75,15 @@ export default async function () {
   // the locked tripod; before the first figure the camera settles into it ("Start with the bust. In 2005,")
   const LOCK = { p: [30, 30, 178], l: [-25, 15, 14], fov: 30 };
   const cam = camPath([{ t: t0, p: [48, 42, 226], l: [-25, 15, 14], fov: 30 }, { t: TILT0 - .25, ...LOCK }]);
-  // motivated detail: the chalkboard in a medium shot with that year's lot behind it, a slow push while the year's
-  // figures are chalked (QC: the locked wide held still for 4 to 5 s at each year while the narration read the numbers)
-  const BP = [[-30, 27, 140], [-28.5, 26.4, 133]], BL = [[-14, 20, 60], [-14, 20.2, 60]];
+  // motivated move: while each year's figures are chalked the camera pushes in from the tripod to the chalkboard, that
+  // year's lot still in view behind it, drifts, and eases back to the exact tripod position before the next time-lapse
+  // (QC: the locked wide held still for 4 to 5 s at each year while the narration read the numbers)
+  const BD = { p: [6, 38, 168], l: [-10, 14, 40], fov: 30 }, BD2 = { p: [4.6, 37.3, 162.5], l: [-10, 14.3, 40], fov: 30 };
   const DBG = new URLSearchParams(location.search).get('camdbg');
-  const boardCam = (a, b) => camPath([{ t: a, p: BP[0], l: BL[0], fov: 30 }, { t: b, p: BP[1], l: BL[1], fov: 30 }]);
-  const CUTS = [['lot_settle', t0, TILT1 + .1, cam], ['board_2005', TILT1 + .1, TL1a - .1, boardCam(TILT1 + .1, TL1a - .1)],
-    ['lot_2011', TL1a - .1, tThree - .2, cam], ['board_2011', tThree - .2, TL2a - .1, boardCam(tThree - .2, TL2a - .1)],
-    ['lot_2025', TL2a - .1, t45 - .5, cam], ['board_2025', t45 - .5, Wd('c5_02.4', 'below') - .05, boardCam(t45 - .5, Wd('c5_02.4', 'below') - .05)],
-    ['lot_end', Wd('c5_02.4', 'below') - .05, 1e9, cam]];
+  const tBelow = Wd('c5_02.4', 'below');
+  const SEG = [[TILT1 + .15, TL1a - .05], [tThree - .35, TL2a - .05], [Wd('c5_02.4', '940,000') + .9, tBelow + .25]].map(([a, b]) =>
+    ({ a, b, cp: camPath([{ t: a, ...LOCK }, { t: a + 1.0, ...BD }, { t: b - .95, ...BD2 }, { t: b, ...LOCK }]) }));
+  const camAt = t => { const sg = SEG.find(s => t > s.a && t < s.b); return sg ? sg.cp(t) : cam(t); };
   const content = {
     frame(t) {
       const inTL = light(t), a = u1(t), b = u2(t), y11 = t >= TL1a, y25 = t >= TL2a;
@@ -140,8 +140,7 @@ export default async function () {
     },
   };
   const dbgCam = DBG ? (() => { const v = DBG.split(',').map(Number); return { p: V(v[0], v[1], v[2]), l: V(v[3], v[4], v[5]), fov: v[6] || 30, roll: 0 }; })() : null;
-  const shots = CUTS.map(([id, a, b, cp], i) => ({ id, t0: i ? a : 0, t1: b, world: w, ov: content.ov,
-    frame(t) { const r = content.frame(t); return { ...r, cam: dbgCam || cp(t) }; } }));
+  const shot = { id: 'lot', t0: 0, t1: 1e9, world: w, ov: content.ov, frame(t) { return { ...content.frame(t), cam: dbgCam || camAt(t) }; } };
   window.SFX = SFX;
-  return { shots };
+  return { shots: [shot] };
 }

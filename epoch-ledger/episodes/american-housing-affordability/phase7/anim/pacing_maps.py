@@ -119,7 +119,9 @@ t05, tB, t17, tBy4, tAft, t430, tIn4, t940, t45, tPk = W('c5_02.2', '2005'), W('
 TL1a, TL1b, TL2a, TL2b = tBy4 + .05, tAft + 1.15, tIn4 + .05, t940 - .15
 build('T4',
       [('lot_locked', 657.5, 683.8, 'mechanism')],   # one locked camera: 2005 → time-lapse → 2011 → time-lapse → 2025 are developments of one composition,
-      [(657.5, 'cut', ''), (t05, 'data', ''), (tB - .15, 'character-action', ''), (t17, 'data', ''), (W('c5_02.2', 'single-family') + .2, 'data', ''),
+      [(657.5, 'cut', ''), (657.5, 'camera', 'settles into the tripod'), (t05, 'data', ''), (tB - .15, 'character-action', ''),
+       (tB + 1.6, 'camera', 'in to the board'), (TL1a - 1.0, 'camera', 'back to the tripod'), (W('c5_02.3', 'three-quarters') - .35, 'camera', 'in to the board'), (TL2a - 1.0, 'camera', 'back to the tripod'),
+       (t940 + .9, 'camera', 'in to the board'), (W('c5_02.4', 'below') - .7, 'camera', 'back to the tripod'), (t17, 'data', ''), (W('c5_02.2', 'single-family') + .2, 'data', ''),
        (TL1a, 'prop', ''), (TL1a + 1.0, 'prop', ''), (TL1a + 2.0, 'prop', ''), (TL1b - .25, 'data', ''), (W('c5_02.3', 'three-quarters'), 'data', ''), (t430, 'data', ''),
        (TL2a, 'prop', ''), (TL2a + .9, 'prop', ''), (TL2a + 1.8, 'prop', ''), (TL2b - .1, 'data', ''), (t940, 'data', ''), (t45, 'data', ''), (tPk - .45, 'graphic', '')],
       [('U.S. single-family housing starts · per year · 2005 is the comparison point', 658.4, 683.8, 'support'), ('Census Bureau, New Residential Construction', 659.3, 683.8, 'support'),

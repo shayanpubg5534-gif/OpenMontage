@@ -3,141 +3,126 @@
   "findings": [
    {
     "severity": "medium",
-    "where": "0–10s",
-    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
-   },
-   {
-    "severity": "medium",
-    "where": "2–12s",
-    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
-   },
-   {
-    "severity": "medium",
-    "where": "4–14s",
-    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
-   },
-   {
-    "severity": "medium",
-    "where": "8–26s",
-    "msg": "cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)"
+    "where": "0–26s",
+    "msg": "cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)"
    }
   ],
   "series": [
    {
     "a": 0,
-    "load": 11.3,
+    "load": 12.8,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
     "a": 1,
-    "load": 9.9,
+    "load": 10.9,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
     "a": 2,
-    "load": 10.1,
-    "budget": 10.0,
-    "compositions": 0,
-    "comp_budget": 1.5
-   },
-   {
-    "a": 3,
-    "load": 9.7,
-    "budget": 10.0,
-    "compositions": 0,
-    "comp_budget": 1.5
-   },
-   {
-    "a": 4,
     "load": 11.1,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
-    "a": 5,
-    "load": 10.0,
-    "budget": 10.0,
-    "compositions": 0,
-    "comp_budget": 1.5
-   },
-   {
-    "a": 6,
-    "load": 10.0,
-    "budget": 10.0,
-    "compositions": 0,
-    "comp_budget": 1.5
-   },
-   {
-    "a": 7,
-    "load": 9.9,
-    "budget": 10.0,
-    "compositions": 0,
-    "comp_budget": 1.5
-   },
-   {
-    "a": 8,
-    "load": 10.3,
-    "budget": 10.0,
-    "compositions": 0,
-    "comp_budget": 1.5
-   },
-   {
-    "a": 9,
-    "load": 11.3,
-    "budget": 10.0,
-    "compositions": 0,
-    "comp_budget": 1.5
-   },
-   {
-    "a": 10,
+    "a": 3,
     "load": 10.7,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
+    "a": 4,
+    "load": 12.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 5,
+    "load": 11.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 6,
+    "load": 11.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 7,
+    "load": 11.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 8,
+    "load": 11.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 9,
+    "load": 12.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 10,
+    "load": 11.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
     "a": 11,
-    "load": 13.6,
+    "load": 14.6,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
     "a": 12,
-    "load": 12.2,
+    "load": 13.7,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
     "a": 13,
-    "load": 10.4,
+    "load": 11.9,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
     "a": 14,
-    "load": 10.2,
+    "load": 11.7,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
     "a": 15,
-    "load": 11.2,
+    "load": 12.7,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
    },
    {
     "a": 16,
-    "load": 10.2,
+    "load": 11.7,
     "budget": 10.0,
     "compositions": 0,
     "comp_budget": 1.5
@@ -147,14 +132,14 @@
    {
     "shot": "lot_locked",
     "pace": "mechanism",
-    "developments": 18,
-    "longest_gap_s": 2.72,
-    "at": 20.64
+    "developments": 24,
+    "longest_gap_s": 2.62,
+    "at": 0.0
    }
   ],
   "summary": {
    "high": 0,
-   "medium": 4,
+   "medium": 1,
    "info": 0
   }
  }
