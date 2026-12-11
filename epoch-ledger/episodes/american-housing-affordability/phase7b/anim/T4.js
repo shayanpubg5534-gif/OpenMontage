@@ -158,7 +158,7 @@ export default async function () {
       note: '1,714.3 thousand single-family starts in 2005', sub: 'first estimate · revised series: 1,715.8 thousand', noteAt: t17 + .6 },
     d11: { n: 'doc_2011', box: [1612, 3000, 1707, 3038], col: .391, head: .125, v0: .19, row: .5490, hlAt: t430 - .05,
       badge: 'Document · Census Bureau · released Jan. 19, 2012', credit: 'U.S. Census Bureau, New Residential Construction, December 2011, Table 3',
-      note: '428.6 thousand in 2011', sub: 'first estimate · revised series: 430.6 thousand', noteAt: t430 + .5 },
+      note: '428.6 thousand in 2011 · −75% vs 2005', sub: 'first estimate · revised series: 430.6 thousand', noteAt: t430 + .5 },
     d25: { n: 'doc_2025', box: [1407, 2882, 1527, 2933], col: .345, head: .158, v0: .24, row: .5285, hlAt: t940 - .05,
       badge: 'Document · Census Bureau · released Feb. 18, 2026', credit: 'U.S. Census Bureau, New Residential Construction, December 2025, starts table',
       note: '943.0 thousand in 2025', sub: 'first estimate · revised series: 939.7 thousand', noteAt: t940 + .55 } };

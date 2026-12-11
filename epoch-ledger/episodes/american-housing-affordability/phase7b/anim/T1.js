@@ -222,10 +222,16 @@ export default async function () {
   // the card's key words are marked on the narration, a highlighter sweeping behind them with a gold rule under it
   // (QC: the desk held still from the 2025 bar to 'household income')
   const HL = k => `display:inline-block;padding:0 4px;margin:0 -4px;border-radius:3px;background:linear-gradient(#f2c66d8c,#f2c66d8c) no-repeat 0 0/${(100 * k).toFixed(1)}% 100%,linear-gradient(#c8902e,#c8902e) no-repeat 0 100%/${(100 * k).toFixed(1)}% 4px`;
+  // a steady dolly across the 1981 explanation: accelerate for 0.5 s, glide at constant speed, settle for 0.4 s,
+  // so the push reads as continuous motion through "as a share of household income" (no static hold)
+  const glide = (A, B, P, Q, da = .5, dd = .4) => { const T = B - A, v = 1 / (T - (da + dd) / 2), pa = V(...P.p), pb = V(...Q.p), la = V(...P.l), lb = V(...Q.l);
+    return t => { const s = clamp(t - A, 0, T); let k;
+      if (s < da) k = v * s * s / (2 * da); else if (s < T - dd) k = v * (da / 2 + (s - da)); else { const r = T - s; k = 1 - v * r * r / (2 * dd); }
+      return { p: pa.clone().lerp(pb, k), l: la.clone().lerp(lb, k), fov: lerp(P.fov, Q.fov, k), roll: 0 }; }; };
   const camD = [
     camPath([{ t: CUT, p: [9.0, 14.6, 28.5], l: [.6, 9.6, -3], fov: 36 }, { t: tHeavy + .3, ...WIDE }]),
-    camPath([{ t: tHeavy + .3, ...WIDE }, { t: tE04 + .1, p: [6.7, 12.95, 22.3], l: [.6, 9.25, -3], fov: 36 }], { out: false }),
-    camPath([{ t: tE04 + .1, p: [6.7, 12.95, 22.3], l: [.6, 9.25, -3], fov: 36 }, { t: tRates + .55, ...K04 }]),
+    glide(tHeavy + .3, tE04 + .1, WIDE, { p: [5.9, 12.45, 19.6], l: [.6, 9.1, -3], fov: 36 }),
+    camPath([{ t: tE04 + .1, p: [5.9, 12.45, 19.6], l: [.6, 9.1, -3], fov: 36 }, { t: tRates + .55, ...K04 }]),
     camPath([{ t: tRates + .55, ...K04 }, { t: tGo, p: [11.6, 16.6, 33], l: [.4, 13.9, -10], fov: 37 }], { out: false }),
     camPath([{ t: tGo, p: [11.6, 16.6, 33], l: [.4, 13.9, -10], fov: 37 }, { t: tHouse + .45, ...HOUSE }]),
     camPath([{ t: tHouse + .45, ...HOUSE }, { t: tInModel - .35, p: [10.8, 11.3, 14.2], l: [6.2, 8.4, 2.4], fov: 30 }], { out: false }),
