@@ -1,0 +1,379 @@
+{
+ "plan": {
+  "findings": [
+   {
+    "severity": "medium",
+    "where": "0.0s",
+    "msg": "\"9.5 years · modeled time to save a 20% down payment\" readable for 2.8 s; minimum ≈ 4.2 s"
+   },
+   {
+    "severity": "medium",
+    "where": "3.2s",
+    "msg": "\"9.5 years · modeled · to save a 20% down payment\" readable for 3.5 s; minimum ≈ 4.2 s"
+   },
+   {
+    "severity": "high",
+    "where": "37.5s",
+    "msg": "\"14%+ · 1981 average\" readable for 0.6 s; minimum ≈ 1.8 s with captions running"
+   },
+   {
+    "severity": "high",
+    "where": "41.2s",
+    "msg": "\"price in years of income · 1981 3.6 · 2025 4.8\" readable for 2.1 s; minimum ≈ 4.2 s with captions running"
+   },
+   {
+    "severity": "medium",
+    "where": "45.7s",
+    "msg": "\"more than 2 years sooner\" readable for 1.6 s; minimum ≈ 2.2 s"
+   },
+   {
+    "severity": "medium",
+    "where": "0–12s",
+    "msg": "cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "7–26s",
+    "msg": "cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "19–35s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "28–38s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "32–47s",
+    "msg": "cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)"
+   }
+  ],
+  "series": [
+   {
+    "a": 0,
+    "load": 18.5,
+    "budget": 12.5,
+    "compositions": 2,
+    "comp_budget": 3.4
+   },
+   {
+    "a": 1,
+    "load": 14.6,
+    "budget": 12.0,
+    "compositions": 2,
+    "comp_budget": 3.2
+   },
+   {
+    "a": 2,
+    "load": 14.7,
+    "budget": 11.5,
+    "compositions": 2,
+    "comp_budget": 3.0
+   },
+   {
+    "a": 3,
+    "load": 11.0,
+    "budget": 11.0,
+    "compositions": 1,
+    "comp_budget": 2.8
+   },
+   {
+    "a": 4,
+    "load": 9.8,
+    "budget": 10.5,
+    "compositions": 1,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 5,
+    "load": 9.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 6,
+    "load": 8.9,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.2
+   },
+   {
+    "a": 7,
+    "load": 12.5,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 8,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 9,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 10,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 11,
+    "load": 9.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 12,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 13,
+    "load": 10.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 14,
+    "load": 9.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 15,
+    "load": 9.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 16,
+    "load": 12.5,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 17,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 18,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 19,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 20,
+    "load": 10.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 21,
+    "load": 11.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 22,
+    "load": 11.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 23,
+    "load": 10.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 24,
+    "load": 10.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 25,
+    "load": 10.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 26,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 27,
+    "load": 7.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 28,
+    "load": 9.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 29,
+    "load": 8.4,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 30,
+    "load": 8.6,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 31,
+    "load": 7.7,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 32,
+    "load": 11.2,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 33,
+    "load": 11.1,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 34,
+    "load": 12.1,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 35,
+    "load": 12.4,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 36,
+    "load": 14.5,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 37,
+    "load": 14.1,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   }
+  ],
+  "cadence": [
+   {
+    "shot": "k01_glass",
+    "pace": "hook",
+    "developments": 1,
+    "longest_gap_s": 2.24,
+    "at": 0.0
+   },
+   {
+    "shot": "k02_jar",
+    "pace": "hook",
+    "developments": 2,
+    "longest_gap_s": 3.67,
+    "at": 2.24
+   },
+   {
+    "shot": "tag_macro",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 3.98,
+    "at": 13.01
+   },
+   {
+    "shot": "room_1970",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 3.24,
+    "at": 19.21
+   },
+   {
+    "shot": "desk_1981",
+    "pace": "illustration",
+    "developments": 6,
+    "longest_gap_s": 5.91,
+    "at": 30.29
+   },
+   {
+    "shot": "house_model",
+    "pace": "diagram",
+    "developments": 4,
+    "longest_gap_s": 2.89,
+    "at": 38.38
+   },
+   {
+    "shot": "hook",
+    "pace": "hook",
+    "developments": 3,
+    "mean_interval_s": 2.4
+   }
+  ],
+  "summary": {
+   "high": 2,
+   "medium": 8,
+   "info": 0
+  }
+ }
+}

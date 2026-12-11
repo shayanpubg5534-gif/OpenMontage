@@ -1,0 +1,135 @@
+{
+ "episode": "american-housing-affordability",
+ "test": "T2",
+ "duration": 20.534,
+ "words": "/home/user/OpenMontage/epoch-ledger/episodes/american-housing-affordability/phase7/anim/data/pacing/T2_words.json",
+ "shots": [
+  {
+   "id": "walls_crane",
+   "t0": 0.0,
+   "t1": 11.634,
+   "pace": "illustration"
+  },
+  {
+   "id": "walls_lock",
+   "t0": 11.634,
+   "t1": 20.534,
+   "pace": "mechanism"
+  }
+ ],
+ "events": [
+  {
+   "id": "T2e0",
+   "t": 0.0,
+   "medium": "cut"
+  },
+  {
+   "id": "T2e1",
+   "t": 3.904,
+   "medium": "camera",
+   "motivated": "crane over the gate wall: getting in"
+  },
+  {
+   "id": "T2e2",
+   "t": 3.854,
+   "medium": "graphic"
+  },
+  {
+   "id": "T2e3",
+   "t": 5.294,
+   "medium": "graphic"
+  },
+  {
+   "id": "T2e4",
+   "t": 6.624,
+   "medium": "camera",
+   "motivated": "reveal the porch wall behind it"
+  },
+  {
+   "id": "T2e5",
+   "t": 11.634,
+   "medium": "camera",
+   "motivated": "boom up to the locked comparison frame"
+  },
+  {
+   "id": "T2e6",
+   "t": 12.964,
+   "medium": "graphic"
+  },
+  {
+   "id": "T2e7",
+   "t": 14.764,
+   "medium": "graphic"
+  },
+  {
+   "id": "T2e8",
+   "t": 16.639,
+   "medium": "prop"
+  },
+  {
+   "id": "T2e9",
+   "t": 17.429,
+   "medium": "prop"
+  },
+  {
+   "id": "T2e10",
+   "t": 18.219,
+   "medium": "prop"
+  },
+  {
+   "id": "T2e11",
+   "t": 19.129,
+   "medium": "graphic"
+  }
+ ],
+ "text": [
+  {
+   "text": "getting in, the down payment",
+   "t0": 3.854,
+   "t1": 7.634,
+   "role": "key"
+  },
+  {
+   "text": "staying in, the monthly payment",
+   "t0": 5.294,
+   "t1": 7.634,
+   "role": "key"
+  },
+  {
+   "text": "each wall compared only with itself, heights not comparable between walls",
+   "t0": 7.134,
+   "t1": 20.534,
+   "role": "support"
+  },
+  {
+   "text": "1981, 2025",
+   "t0": 9.934,
+   "t1": 20.534,
+   "role": "key"
+  },
+  {
+   "text": "1981",
+   "t0": 13.164,
+   "t1": 20.534,
+   "role": "support"
+  },
+  {
+   "text": "1981",
+   "t0": 14.964,
+   "t1": 20.534,
+   "role": "support"
+  },
+  {
+   "text": "2025",
+   "t0": 19.229,
+   "t1": 20.534,
+   "role": "support"
+  },
+  {
+   "text": "2025",
+   "t0": 19.479,
+   "t1": 20.534,
+   "role": "support"
+  }
+ ]
+}

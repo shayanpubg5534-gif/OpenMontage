@@ -1,0 +1,173 @@
+{
+ "episode": "american-housing-affordability",
+ "test": "T7",
+ "duration": 33.067,
+ "words": "/home/user/OpenMontage/epoch-ledger/episodes/american-housing-affordability/phase7/anim/data/pacing/T7_words.json",
+ "shots": [
+  {
+   "id": "man_window",
+   "t0": 0.0,
+   "t1": 11.431,
+   "pace": "character"
+  },
+  {
+   "id": "woman_window",
+   "t0": 11.431,
+   "t1": 22.445,
+   "pace": "character"
+  },
+  {
+   "id": "both_windows",
+   "t0": 22.445,
+   "t1": 27.287,
+   "pace": "illustration"
+  },
+  {
+   "id": "insert",
+   "t0": 27.287,
+   "t1": 28.717,
+   "pace": "transition"
+  },
+  {
+   "id": "kitchen",
+   "t0": 28.717,
+   "t1": 33.067,
+   "pace": "illustration"
+  }
+ ],
+ "events": [
+  {
+   "id": "T7e0",
+   "t": 0.0,
+   "medium": "cut"
+  },
+  {
+   "id": "T7e1",
+   "t": 0.857,
+   "medium": "prop"
+  },
+  {
+   "id": "T7e2",
+   "t": 3.607,
+   "medium": "camera",
+   "motivated": "to his clocks as they are named"
+  },
+  {
+   "id": "T7e3",
+   "t": 5.261,
+   "medium": "data"
+  },
+  {
+   "id": "T7e4",
+   "t": 8.561,
+   "medium": "data"
+  },
+  {
+   "id": "T7e5",
+   "t": 9.751,
+   "medium": "3d"
+  },
+  {
+   "id": "T7e6",
+   "t": 10.301,
+   "medium": "data"
+  },
+  {
+   "id": "T7e7",
+   "t": 11.431,
+   "medium": "camera",
+   "motivated": "slide to the next window: her pay"
+  },
+  {
+   "id": "T7e8",
+   "t": 12.865,
+   "medium": "prop"
+  },
+  {
+   "id": "T7e9",
+   "t": 15.325,
+   "medium": "data"
+  },
+  {
+   "id": "T7e10",
+   "t": 19.315,
+   "medium": "3d"
+  },
+  {
+   "id": "T7e11",
+   "t": 19.865,
+   "medium": "data"
+  },
+  {
+   "id": "T7e12",
+   "t": 22.445,
+   "medium": "camera",
+   "motivated": "pull back: two single-paycheck clocks"
+  },
+  {
+   "id": "T7e13",
+   "t": 27.287,
+   "medium": "insert"
+  },
+  {
+   "id": "T7e14",
+   "t": 28.717,
+   "medium": "cut"
+  },
+  {
+   "id": "T7e15",
+   "t": 30.854,
+   "medium": "prop"
+  }
+ ],
+ "text": [
+  {
+   "text": "Men, median full-time, year-round pay",
+   "t0": 5.261,
+   "t1": 11.381,
+   "role": "key"
+  },
+  {
+   "text": "5.2, 11.5 years, 1970, 2025",
+   "t0": 8.561,
+   "t1": 11.381,
+   "role": "key"
+  },
+  {
+   "text": "Women, median full-time, year-round pay",
+   "t0": 13.265,
+   "t1": 22.145,
+   "role": "key"
+  },
+  {
+   "text": "8.8, 13.7 years, 1970, 2025",
+   "t0": 15.325,
+   "t1": 22.145,
+   "role": "key"
+  },
+  {
+   "text": "one earner, not household income",
+   "t0": 10.601,
+   "t1": 22.145,
+   "role": "support"
+  },
+  {
+   "text": "Census Bureau: CPS ASEC Table P-38, model as in the opening",
+   "t0": 0.3,
+   "t1": 28.717,
+   "role": "support"
+  },
+  {
+   "text": "one paycheck, 11.5 yrs",
+   "t0": 22.645,
+   "t1": 27.287,
+   "role": "key"
+  },
+  {
+   "text": "one paycheck, 13.7 yrs",
+   "t0": 22.845,
+   "t1": 27.287,
+   "role": "key"
+  }
+ ]
+}

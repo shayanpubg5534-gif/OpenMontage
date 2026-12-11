@@ -1,0 +1,131 @@
+{
+ "plan": {
+  "findings": [
+   {
+    "severity": "medium",
+    "where": "5.3s",
+    "msg": "\"staying in · the monthly payment\" readable for 2.0 s; minimum ≈ 2.5 s"
+   },
+   {
+    "severity": "medium",
+    "where": "19.8s",
+    "msg": "\"2025\" readable for 0.5 s; minimum ≈ 0.6 s"
+   },
+   {
+    "severity": "high",
+    "where": "20.1s",
+    "msg": "\"2025\" readable for 0.2 s; minimum ≈ 0.6 s with captions running"
+   },
+   {
+    "severity": "medium",
+    "where": "19.6s",
+    "msg": "3 things introduced within 0.6 s (T2e11, 2025, 2025): one focal point at a time"
+   },
+   {
+    "severity": "high",
+    "where": "0–20s",
+    "msg": "cognitive load 1.6× the budget for its pace (compositions, elements, motion, text and captions together)"
+   }
+  ],
+  "series": [
+   {
+    "a": 0,
+    "load": 10.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 1,
+    "load": 10.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 2,
+    "load": 14.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 3,
+    "load": 14.9,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 4,
+    "load": 12.5,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 5,
+    "load": 13.6,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 6,
+    "load": 11.1,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 7,
+    "load": 11.7,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 8,
+    "load": 10.0,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 9,
+    "load": 11.1,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 10,
+    "load": 11.8,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 1.6
+   }
+  ],
+  "cadence": [
+   {
+    "shot": "walls_crane",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 5.01,
+    "at": 6.62
+   },
+   {
+    "shot": "walls_lock",
+    "pace": "mechanism",
+    "developments": 7,
+    "longest_gap_s": 1.88,
+    "at": 14.76
+   }
+  ],
+  "summary": {
+   "high": 2,
+   "medium": 3,
+   "info": 0
+  }
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "plan": {
+  "findings": [
+   {
+    "severity": "medium",
+    "where": "0.0s",
+    "msg": "3 things introduced within 0.6 s (T4e0, Census Bureau, New Resid, U.S. single-family housi): one focal point at a time"
+   },
+   {
+    "severity": "high",
+    "where": "0–26s",
+    "msg": "cognitive load 2.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "8–19s",
+    "msg": "new compositions 1.2× the budget for its pace: develop within a composition instead of replacing it"
+   },
+   {
+    "severity": "medium",
+    "where": "11–22s",
+    "msg": "new compositions 1.2× the budget for its pace: develop within a composition instead of replacing it"
+   }
+  ],
+  "series": [
+   {
+    "a": 0,
+    "load": 13.8,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.2
+   },
+   {
+    "a": 1,
+    "load": 11.0,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 2,
+    "load": 12.2,
+    "budget": 10.5,
+    "compositions": 1,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 3,
+    "load": 14.8,
+    "budget": 10.5,
+    "compositions": 2,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 4,
+    "load": 16.2,
+    "budget": 10.5,
+    "compositions": 2,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 5,
+    "load": 15.1,
+    "budget": 10.5,
+    "compositions": 2,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 6,
+    "load": 15.1,
+    "budget": 10.5,
+    "compositions": 2,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 7,
+    "load": 15.0,
+    "budget": 10.5,
+    "compositions": 2,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 8,
+    "load": 17.1,
+    "budget": 10.5,
+    "compositions": 3,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 9,
+    "load": 18.1,
+    "budget": 11.0,
+    "compositions": 3,
+    "comp_budget": 2.8
+   },
+   {
+    "a": 10,
+    "load": 15.8,
+    "budget": 11.0,
+    "compositions": 2,
+    "comp_budget": 2.8
+   },
+   {
+    "a": 11,
+    "load": 22.3,
+    "budget": 10.5,
+    "compositions": 3,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 12,
+    "load": 20.9,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 13,
+    "load": 15.7,
+    "budget": 10.0,
+    "compositions": 2,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 14,
+    "load": 15.5,
+    "budget": 10.0,
+    "compositions": 2,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 15,
+    "load": 16.5,
+    "budget": 10.0,
+    "compositions": 2,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 16,
+    "load": 15.5,
+    "budget": 10.0,
+    "compositions": 2,
+    "comp_budget": 2.4
+   }
+  ],
+  "cadence": [
+   {
+    "shot": "lot_2005",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 2.62,
+    "at": 0.0
+   },
+   {
+    "shot": "lot_tl1",
+    "pace": "transition",
+    "developments": 4,
+    "longest_gap_s": 1.0,
+    "at": 10.46
+   },
+   {
+    "shot": "lot_2011",
+    "pace": "illustration",
+    "developments": 3,
+    "longest_gap_s": 2.47,
+    "at": 15.53
+   },
+   {
+    "shot": "lot_tl2",
+    "pace": "transition",
+    "developments": 4,
+    "longest_gap_s": 0.9,
+    "at": 18.89
+   },
+   {
+    "shot": "lot_2025",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 2.72,
+    "at": 20.64
+   }
+  ],
+  "summary": {
+   "high": 1,
+   "medium": 3,
+   "info": 0
+  }
+ }
+}

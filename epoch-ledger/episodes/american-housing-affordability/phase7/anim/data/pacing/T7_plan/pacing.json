@@ -1,0 +1,238 @@
+{
+ "plan": {
+  "findings": [
+   {
+    "severity": "medium",
+    "where": "8.6s",
+    "msg": "\"5.2 → 11.5 years · 1970 / 2025\" readable for 2.5 s; minimum ≈ 3.2 s"
+   },
+   {
+    "severity": "high",
+    "where": "0–21s",
+    "msg": "cognitive load 1.9× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "high",
+    "where": "13–32s",
+    "msg": "cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "19–32s",
+    "msg": "new compositions 1.2× the budget for its pace: develop within a composition instead of replacing it"
+   }
+  ],
+  "series": [
+   {
+    "a": 0,
+    "load": 12.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 1,
+    "load": 10.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 2,
+    "load": 14.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 3,
+    "load": 15.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 4,
+    "load": 16.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 5,
+    "load": 16.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 6,
+    "load": 16.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 7,
+    "load": 16.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 8,
+    "load": 16.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 9,
+    "load": 13.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 10,
+    "load": 14.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 11,
+    "load": 12.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 12,
+    "load": 8.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 13,
+    "load": 12.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 14,
+    "load": 11.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 15,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 16,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 17,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 18,
+    "load": 11.8,
+    "budget": 9.5,
+    "compositions": 2,
+    "comp_budget": 2.2
+   },
+   {
+    "a": 19,
+    "load": 15.2,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 20,
+    "load": 13.2,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 21,
+    "load": 14.2,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 22,
+    "load": 14.5,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 23,
+    "load": 9.0,
+    "budget": 10.0,
+    "compositions": 2,
+    "comp_budget": 2.4
+   }
+  ],
+  "cadence": [
+   {
+    "shot": "man_window",
+    "pace": "character",
+    "developments": 7,
+    "longest_gap_s": 3.3,
+    "at": 5.26
+   },
+   {
+    "shot": "woman_window",
+    "pace": "character",
+    "developments": 5,
+    "longest_gap_s": 3.99,
+    "at": 15.32
+   },
+   {
+    "shot": "both_windows",
+    "pace": "illustration",
+    "developments": 1,
+    "longest_gap_s": 4.84,
+    "at": 22.45
+   },
+   {
+    "shot": "insert",
+    "pace": "transition",
+    "developments": 1,
+    "longest_gap_s": 1.43,
+    "at": 27.29
+   },
+   {
+    "shot": "kitchen",
+    "pace": "illustration",
+    "developments": 2,
+    "longest_gap_s": 2.21,
+    "at": 30.85
+   }
+  ],
+  "summary": {
+   "high": 2,
+   "medium": 2,
+   "info": 0
+  }
+ }
+}
