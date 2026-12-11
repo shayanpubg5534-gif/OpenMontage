@@ -85,11 +85,11 @@ export default async function () {
       if (nA > .001) h += `<div class="lbl" style="left:72px;top:118px;opacity:${nA};font:600 32px/1.25 Inter;color:#26303c;background:rgba(250,246,238,.9);padding:8px 16px;border-radius:8px">each wall compared only with itself<br><span style="color:#5f6b7a">heights not comparable between walls</span></div>`;
       // year chip: 1981, then 1981 → 2025 filling through the time-lapse, then 2025
       const yA = vis(t, t1981 - .1);
-      if (yA > .001) { const u = ramp(t, TL0, TL1);
-        h += `<div class="card" style="left:72px;top:236px;width:420px;padding:16px 24px 18px;opacity:${yA};background:rgba(250,246,238,.9)">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;font:800 60px/1 Fraunces;color:#2b1e12"><span style="color:${u >= 1 ? '#9a9286' : '#2b1e12'}">1981</span>
+      if (yA > .001) { const u = ramp(t, TL0, TL1), wE = ease(ramp(t, TL0 - .1, TL0 + .45));   // the card opens to make room for "→ 2025" only when the time-lapse starts
+        h += `<div class="card" style="left:72px;top:236px;width:${(170 + 250 * wE).toFixed(1)}px;overflow:hidden;padding:16px 24px 18px;opacity:${yA};background:rgba(250,246,238,.9)">
+          <div style="width:420px;display:flex;align-items:baseline;justify-content:space-between;font:800 60px/1 Fraunces;color:#2b1e12"><span style="color:${u >= 1 ? '#9a9286' : '#2b1e12'}">1981</span>
           <span style="font:700 40px Inter;color:#9a9286;opacity:${t >= TL0 ? 1 : 0}">→</span><span style="color:#a8741a;opacity:${t >= TL0 ? .25 + .75 * (u >= 1) : 0}">2025</span></div>
-          <div style="height:8px;background:rgba(60,45,30,.12);border-radius:4px;margin-top:12px;opacity:${t >= TL0 ? 1 : 0}"><div style="height:8px;width:${100 * u}%;background:#a8741a;border-radius:4px"></div></div></div>`; }
+          <div style="width:420px;height:8px;background:rgba(60,45,30,.12);border-radius:4px;margin-top:12px;opacity:${t >= TL0 ? 1 : 0}"><div style="height:8px;width:${100 * u}%;background:#a8741a;border-radius:4px"></div></div></div>`; }
       // the marks named beside the poles
       const ml = (pole, y, txt, col, a2) => { if (a2 <= .001) return ''; const q = proj(w, [pole.position.x + .6, y, pole.position.z]);
         return `<div class="lbl" style="left:${q.x + 14}px;top:${q.y}px;transform:translateY(-50%);opacity:${a2};font:800 34px Inter;color:${col};background:rgba(30,34,40,.72);padding:4px 12px;border-radius:6px">${txt}</div>`; };
