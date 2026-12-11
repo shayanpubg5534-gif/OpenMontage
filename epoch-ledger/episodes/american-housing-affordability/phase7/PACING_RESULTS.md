@@ -74,4 +74,33 @@ These are staging changes for the full build. None of them changes narration, nu
 
 ## Test sequences
 
-(Filled in from the final renders below.)
+Three checks per test. "Plan" is `kit.pacing plan` on a map built from the test's own code and the real word times (`anim/data/pacing/`). "Film" is the cut list measured on the render: a picture change is a cut or a change of composition, so a long film hold inside one locked shot can still be full of movement. "Audit" is the frame-difference motion audit: seconds of narration with no visible change outside the caption band.
+
+| Test | Plan | Film | Audit holds of 1 s or more |
+|---|---|---|---|
+| T1 cold open | 0 high, 4 medium | 6 changes, longest 14.2 s | 4, longest 3.8 s (false alarms, see below) |
+| T7 paychecks | 1 high, 3 medium; film 1 medium | 6 changes, longest 11.3 s | 2, 1.6 and 1.7 s |
+| T2 two walls | 0 high, 4 medium | 1 change, longest 18.9 s (one locked shot with a time-lapse) | none |
+| T3 rate flags | 1 high, 2 medium | 5 changes, longest 19.2 s | 5; the long ones are 4.4 s and 3.2 s reading holds |
+| T4 construction | 0 high, 1 medium | 3 changes, longest 10.0 s | 1, 1.4 s on the final image |
+| T5 ending | 1 high, 1 medium; film 1 medium | 3 changes, longest 24.3 s (the hall is one continuous shot) | 1, 1.6 s |
+
+### The six notes the tests cover
+
+**Note 1, T1, 0 to 12 s.** Re-timed plan 1.4×, the test plan 1.3×. The two readability notes at 0.0 s are an artefact of how the map splits the card: "9.5 years" stays on screen from 0 to 7 s while only its label changes from "modeled time to save" to "modeled, to save". The opening never stops developing; the motion audit finds nothing in the first 16 s. Resolved.
+
+**Note 11, T2.** The real narration gives the walls 20.5 s. The plan still flags 1.4× over 2 to 17 s because it counts both wall labels, both painted signs and the honesty note together. On the render they arrive on their words, the audit finds no hold at all, and the phone sheet reads. Resolved on the render; for the build, the floating labels could drop once the painted signs are legible, which would also clear the 5.3 s readability note.
+
+**Notes 14 and 32, T3.** The test was restaged after QC (see the review). The plan still reports 1.8× over 0 to 33 s, the densest passage in the episode: two dates, two shares, a 30-house key, a three-band legend and two rates inside 30 s of narration. Each line now arrives on its word, the legend folds before the rates arrive, and the camera moves throughout. Two holds remain on the render, both while a new card is being read: 4.4 s on the 6.1% / 4.4% board and 3.2 s on the inferred-layer card. Partly resolved; for the build, consider splitting the s12b card so the 2021 and 2026 figures never share a box.
+
+**Notes 24 and 25, T5.** The plan reports 3.1× over the whole ending because the qualifiers stay on screen until the final image: Concept, Data, "1970 → 2025, medians, nominal dollars", the source credit and "ribbons: ratio of the two changes only, not to scale" are all persistent. On the render they come in one at a time, the motion audit finds a single 1.6 s hold, and the final image holds by design. Accepted for the test; for the build, the ribbon qualifier can merge into the income label and the badges can share one row, which removes three persistent elements.
+
+### The other tests
+
+**T7.** The plan flags 1.7× over 0 to 21 s and 1.2× new compositions over 19 to 32 s: two windows, two clocks and the both-windows pull-back inside 20 s, then a graphic match to the kitchen. On the render each window is one composition that develops (drawer, clock, time front), the audit holds are 1.7 s at most, and the paycheck sequence reads on a phone. The film note asks for slightly fewer changes over 20 to 32 s; dropping the pull-back to both windows would do it, at the cost of the "two single-paycheck clocks" image.
+
+**T4.** One medium note, load 1.5× over the clip, from the board, the three years and two time-lapses in 26 s. The push-ins to the board carry each year's figures, the audit finds one 1.4 s hold on the final image, and the old 17 s of static tripod is gone.
+
+## How the opening and the early number-heavy sections now stand
+
+The opening (T1) has no plan note above 1.3× and no real hold. The early number-heavy sections are the model rules (s04c to s05g, notes 2 to 5) and the price-to-income passages (notes 6 and 10); none of them is in a test, and the recommendations above are the changes to make when they are built. The rate chapter (T3) is the densest passage the tests reached, and its restaging is the pattern to use there.

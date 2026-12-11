@@ -11,12 +11,12 @@ Each test was checked on the rendered MP4: a frame-difference motion audit, pop-
 | T1 Cold open, 2025 kitchen to 1970 to the 1981 desk | 0:00 to 0:47.6 | 47.6 s | −16.3 LUFS |
 | T7 One paycheck, then two | 2:50.0 to 3:23.1 | 33.1 s | −16.1 LUFS |
 | T2 The two walls | 5:49.8 to 6:10.4 | 20.5 s | −16.1 LUFS |
-| T3 The rate-flag neighbourhood and lock-in | 7:51.1 to 8:47.4 | 56.3 s | T3_LUFS |
+| T3 The rate-flag neighbourhood and lock-in | 7:51.1 to 8:47.4 | 56.3 s | −15.9 LUFS |
 | T4 Construction, 2005 / 2011 / 2025 | 10:57.5 to 11:23.8 | 26.3 s | −16.1 LUFS |
 | T5 The ending, the receding doorway | 15:39.2 to 16:10.3 | 31.1 s | −16.0 LUFS |
 | T6 Phone readability | sheets for every test | | |
 
-Total running time is T_TOTAL. True peak is −4.3 dBFS on every clip. The narration sits more than 20 LU above the effects throughout.
+Total running time is 214.9 s (3 min 35 s). True peak is −4.3 dBFS on every clip. The narration sits more than 20 LU above the effects throughout.
 
 The planned "0:00 to 0:53" cold open is T1. The real read is shorter than the Phase 6A estimate, so the same passage (to the end of c0_05, before the title) now ends at 47.6 s.
 
@@ -52,7 +52,7 @@ The audit flags any second or more of narration with no frame-to-frame change ab
 | T1 | 4 holds, 1.0 to 3.8 s | The price-tag macro, the 1970 room settling, and the 1981 desk while the highlighter sweeps and the sand runs. Both developments are too low in contrast for the audit to see; on a viewing the picture is never frozen. |
 | T7 | 2 holds, 1.6 and 1.7 s | The camera settling at each window before the figures arrive. |
 | T2 | none | |
-| T3 | T3_HOLDS | |
+| T3 | 5 holds, 1.0 to 4.4 s | Three short ones while the flags settle under the slow push-in, then two reading holds: 4.4 s on the new rate board (6.1% against 4.4%) and 3.2 s on the inferred card. Both are left long on purpose so the numbers and the qualifier can be read on a phone. |
 | T4 | 1 hold, 1.4 s | The final image on "that peak". |
 | T5 | 1 hold, 1.6 s | The income ribbon unrolls under the caption band, where the audit does not look. |
 
@@ -79,4 +79,24 @@ See `PACING_RESULTS.md` for the 34 notes and the per-test plan and film results.
 
 ## Backups
 
-TO_FILL
+Private renders repository, branch `claude/pensive-darwin-9kc9yq`, folder `ep006-housing/phase7_tests/`:
+
+- `masters/`: the six 1440p masters, split into 95 MB parts. Rebuild one with `cat <name>.part?? > <name>` and check it with `sha256sum -c MASTERS_SHA256`.
+- `review/`: the six review copies (H.264 High, 12 Mbps, AAC 192k, fast start), each under 95 MB.
+- `audio/`: the narration and effects mix for each test.
+- `qc/`: probe, motion audit, strips, phone sheets, cut list and loudness for each test.
+- `docs/`: this review, `PACING_RESULTS.md` and the pacing maps and plans.
+- `SHA256SUMS` covers every file in the folder.
+
+Master checksums (SHA-256 of the whole file):
+
+| Master | SHA-256 |
+|---|---|
+| T1 | `5dc7f9d5ef9d7d5b7876384d9895a4d44ca3274fafe6fca5df774939f800b302` |
+| T7 | `0029ffa40f18adc28263933b4b4d316403f994bd4c075b592b8100d740ffba70` |
+| T2 | `edece432fd619d41e65fdccb97981fc9b2034ced99a1460b058e9fc444b39f0d` |
+| T3 | `58ed3dac217bfb6513ffca1af80d5417a4856294ade9185cbee1fb0cfc269ecf` |
+| T4 | `fb1a0c93737954ec4e1d890bd490a49d1d93276acc1c205200bcb95bed89b138` |
+| T5 | `a9103f15cfe33ee743099ba9a53b1d1bcd52c34d13ca015b8c03f81801c2763b` |
+
+The animation source (test modules, page, recorder, QC and sound scripts) is in OpenMontage on the same branch under `epoch-ledger/episodes/american-housing-affordability/phase7/anim/`. Phase 6A, Phase 6B and all earlier material are untouched.
