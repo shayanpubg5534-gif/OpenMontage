@@ -128,33 +128,39 @@
   },
   {
    "id": "T1e16",
+   "t": 33.214,
+   "medium": "graphic",
+   "motivated": "income underline"
+  },
+  {
+   "id": "T1e17",
    "t": 34.614,
    "medium": "camera",
    "motivated": "up to the rate board"
   },
   {
-   "id": "T1e17",
+   "id": "T1e18",
    "t": 37.494,
    "medium": "data"
   },
   {
-   "id": "T1e18",
+   "id": "T1e19",
    "t": 38.684,
    "medium": "camera",
    "motivated": "to the house: price against income"
   },
   {
-   "id": "T1e19",
+   "id": "T1e20",
    "t": 41.272,
    "medium": "data"
   },
   {
-   "id": "T1e20",
+   "id": "T1e21",
    "t": 43.472,
    "medium": "data"
   },
   {
-   "id": "T1e21",
+   "id": "T1e22",
    "t": 45.372,
    "medium": "reveal"
   }

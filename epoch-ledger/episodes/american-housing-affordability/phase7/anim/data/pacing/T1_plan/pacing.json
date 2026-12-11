@@ -193,70 +193,70 @@
    },
    {
     "a": 24,
-    "load": 11.6,
+    "load": 12.6,
     "budget": 14.0,
     "compositions": 1,
     "comp_budget": 4.0
    },
    {
     "a": 25,
-    "load": 11.4,
+    "load": 12.4,
     "budget": 14.0,
     "compositions": 1,
     "comp_budget": 4.0
    },
    {
     "a": 26,
-    "load": 8.3,
+    "load": 9.3,
     "budget": 14.0,
     "compositions": 0,
     "comp_budget": 4.0
    },
    {
     "a": 27,
-    "load": 8.4,
+    "load": 9.4,
     "budget": 14.0,
     "compositions": 0,
     "comp_budget": 4.0
    },
    {
     "a": 28,
-    "load": 10.2,
+    "load": 11.2,
     "budget": 14.0,
     "compositions": 0,
     "comp_budget": 4.0
    },
    {
     "a": 29,
-    "load": 9.2,
+    "load": 10.2,
     "budget": 14.0,
     "compositions": 1,
     "comp_budget": 4.0
    },
    {
     "a": 30,
-    "load": 9.4,
+    "load": 10.4,
     "budget": 14.0,
     "compositions": 1,
     "comp_budget": 4.0
    },
    {
     "a": 31,
-    "load": 8.5,
+    "load": 9.5,
     "budget": 14.0,
     "compositions": 1,
     "comp_budget": 4.0
    },
    {
     "a": 32,
-    "load": 11.6,
+    "load": 12.6,
     "budget": 14.0,
     "compositions": 1,
     "comp_budget": 4.0
    },
    {
     "a": 33,
-    "load": 10.5,
+    "load": 11.5,
     "budget": 14.0,
     "compositions": 1,
     "comp_budget": 4.0
@@ -322,7 +322,7 @@
    {
     "shot": "desk_1981",
     "pace": "hook",
-    "developments": 7,
+    "developments": 8,
     "longest_gap_s": 2.88,
     "at": 34.61
    },
@@ -336,8 +336,8 @@
    {
     "shot": "hook",
     "pace": "hook",
-    "developments": 22,
-    "mean_interval_s": 2.16
+    "developments": 23,
+    "mean_interval_s": 2.07
    }
   ],
   "summary": {
