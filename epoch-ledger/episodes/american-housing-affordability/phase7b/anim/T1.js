@@ -122,7 +122,7 @@ export default async function () {
   const FS = 'saturate(.95) contrast(1.03)', FC = 'contrast(1.04)', FH = 'saturate(.9) contrast(1.04)';
   const vSpring = t => PH.move({ u: .52, v: .60, span: .58 }, { u: .5, v: .5, span: 1.0 }, ease(ramp(t, 0, KS)));
   const vClear = t => PH.move({ u: .5, v: .5, span: 1.0 }, { u: .5, v: .64, span: .86 }, ease(ramp(t, KE - .4, 25.4)));
-  const vHer = t => PH.move({ u: .34, v: .70, span: .66 }, { u: .44, v: .50, span: .98 }, ease(ramp(t, 24.7, CUT + .5)));   // from the sign up to the lighthouse
+  const vHer = t => PH.move({ u: .34, v: .70, span: .66 }, { u: .50, v: .70, span: .98 }, ease(ramp(t, 24.7, CUT + .5)));   // pull back from the sign to the sign and the office
   const srcSpring = a => PH.srcBadge('PH', 'Photograph · Springville, Utah · 2022', a) + PH.srcCredit('Carol M. Highsmith · Library of Congress', a);
   const srcClear = a => PH.srcBadge('PH', 'Photograph · near the Potomac River · April 1973', a) + PH.srcCredit('John Neubauer · DOCUMERICA (EPA) · National Archives', a);
   const srcHer = a => PH.srcBadge('PH', 'Photograph · Winchester, Va. · 1982', a) + PH.srcCredit('Heritage Savings and Loan · John Margolies · Library of Congress', a);
