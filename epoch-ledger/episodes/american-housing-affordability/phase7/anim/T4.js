@@ -72,9 +72,19 @@ export default async function () {
   const carpAt = [[12, 4, 18], [-22, 4, -8], [30, 4, 8], [-6, 4, 22], [-4, 0, 44]];
   const crownRot = B.crown.rotation.clone();
 
-  const cam = camPath([{ t: 0, p: [30, 30, 178], l: [-25, 15, 14], fov: 30 }]);           // the locked tripod
-  const shot = {
-    id: 'lot', t0: 0, t1: 1e9, world: w,
+  // the locked tripod; before the first figure the camera settles into it ("Start with the bust. In 2005,")
+  const LOCK = { p: [30, 30, 178], l: [-25, 15, 14], fov: 30 };
+  const cam = camPath([{ t: t0, p: [48, 42, 226], l: [-25, 15, 14], fov: 30 }, { t: TILT0 - .25, ...LOCK }]);
+  // motivated detail: the chalkboard in a medium shot with that year's lot behind it, a slow push while the year's
+  // figures are chalked (QC: the locked wide held still for 4 to 5 s at each year while the narration read the numbers)
+  const BP = [[-30, 27, 140], [-28.5, 26.4, 133]], BL = [[-14, 20, 60], [-14, 20.2, 60]];
+  const DBG = new URLSearchParams(location.search).get('camdbg');
+  const boardCam = (a, b) => camPath([{ t: a, p: BP[0], l: BL[0], fov: 30 }, { t: b, p: BP[1], l: BL[1], fov: 30 }]);
+  const CUTS = [['lot_settle', t0, TILT1 + .1, cam], ['board_2005', TILT1 + .1, TL1a - .1, boardCam(TILT1 + .1, TL1a - .1)],
+    ['lot_2011', TL1a - .1, tThree - .2, cam], ['board_2011', tThree - .2, TL2a - .1, boardCam(tThree - .2, TL2a - .1)],
+    ['lot_2025', TL2a - .1, t45 - .5, cam], ['board_2025', t45 - .5, Wd('c5_02.4', 'below') - .05, boardCam(t45 - .5, Wd('c5_02.4', 'below') - .05)],
+    ['lot_end', Wd('c5_02.4', 'below') - .05, 1e9, cam]];
+  const content = {
     frame(t) {
       const inTL = light(t), a = u1(t), b = u2(t), y11 = t >= TL1a, y25 = t >= TL2a;
       // 2005: the front wall tilts up from the deck and settles; two crew lean into it
@@ -113,7 +123,7 @@ export default async function () {
       B.crown.rotation.z = crownRot.z + Math.sin(t * .9) * .012; B.crown.rotation.x = crownRot.x + Math.sin(t * .7 + 1) * .01;
       B.board.userData.draw(boardState(t));
       const still = (t < TILT0 - .05) || (t > TILT1 + .6 && t < TL1a - .02) || (t > TL2b + .05);
-      return { cam: cam(t), dof: null, shadow: !still || t < t0 + .05 };
+      return { dof: null, shadow: !still || t < t0 + .05 };
     },
     ov(t) {
       // one introduction at a time before the narration starts: badges, then the header, then the source line
@@ -129,6 +139,9 @@ export default async function () {
       return h;
     },
   };
+  const dbgCam = DBG ? (() => { const v = DBG.split(',').map(Number); return { p: V(v[0], v[1], v[2]), l: V(v[3], v[4], v[5]), fov: v[6] || 30, roll: 0 }; })() : null;
+  const shots = CUTS.map(([id, a, b, cp], i) => ({ id, t0: i ? a : 0, t1: b, world: w, ov: content.ov,
+    frame(t) { const r = content.frame(t); return { ...r, cam: dbgCam || cp(t) }; } }));
   window.SFX = SFX;
-  return { shots: [shot] };
+  return { shots };
 }
