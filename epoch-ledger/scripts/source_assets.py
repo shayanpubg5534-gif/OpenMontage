@@ -14,6 +14,10 @@
           - the historical record is filled in: what it depicts, its date, and the independent source that confirms both;
           - the download is real: HTTP success, non-empty, the expected media type, decodes (PIL / ffprobe), at least the
             minimum resolution, and its SHA-256 is recorded (and matches, when the register already holds one).
+          - STANDARD §3G: the source is not a stock library (Pexels, Pixabay, Unsplash, Mixkit, Coverr, Videvo, Dareful,
+            ...), and the entry carries item-level provenance (archive, item id, creator, date, place), the verbatim
+            rights statement, the permissions checked (commercial use, modification, attribution, AI processing) and
+            the narration line it serves. A file already downloaded can be checked in place with "local_file".
         An entry that fails is reported with its reason and the alternatives listed in the register (`alternatives`),
         so the producer switches source instead of retrying or inserting a placeholder. Writes <register>.verified.json.
 
@@ -21,7 +25,12 @@ Register entry (EP/assets.json, a list):
   {"id": "nyse-floor-2000", "use": "s01a backdrop", "url": "<direct file url>", "page": "<landing page>",
    "source": "wikimedia", "licence": "CC BY-SA 4.0", "attribution": "Photo: J. Doe / Wikimedia Commons, CC BY-SA 4.0",
    "historical": {"depicts": "...", "date": "2000-03", "verified_against": "<independent source>"},
-   "min_width": 1920, "sha256": "", "alternatives": [{"source": "loc", "page": "..."}]}
+   "provenance": {"archive": "Library of Congress", "item_id": "2017706125", "creator": "...", "date": "1982",
+                  "place": "Winchester, Virginia"},
+   "rights_statement": "<verbatim from the item record>",
+   "permissions": {"commercial_use": "...", "modification": "...", "attribution": "...", "ai_processing": "..."},
+   "connection": "<narration line and why this asset belongs there>",
+   "min_width": 1920, "sha256": "", "local_file": "", "alternatives": [{"source": "loc", "page": "..."}]}
 
 Only the private renders repository stores downloaded third-party files; the public repository keeps the register.
 """
@@ -52,13 +61,17 @@ _RULES = [
     (r"public domain|\bpd\b|pdm|cc0|no known copyright|no known restrictions|us-gov|nasa|work of the (us|united states)", "ok"),
     (r"cc[ -]?by[ -]?sa|by-sa", "attrib+sa"),
     (r"cc[ -]?by\b|attribution", "attrib"),
-    (r"pexels license|pixabay (content )?license|unsplash license|mixkit|coverr", "ok"),
+    # STANDARD §3G: stock libraries are never eligible, whatever their licence says. Checked before anything else.
 ]
+_STOCK = r"pexels|pixabay|unsplash|mixkit|coverr|videvo|dareful|storyblocks|shutterstock|istock|getty ?images|adobe ?stock|pond5|envato|artgrid|motion ?array"
+PROVENANCE = ("archive", "item_id", "creator", "date", "place")
+PERMISSIONS = ("commercial_use", "modification", "attribution", "ai_processing")
 
 
 def licence_class(s: str) -> str:
     t = (s or "").lower().replace("_", " ")
     if not t.strip(): return "refused: no licence"
+    if re.search(_STOCK, t): return "refused: stock library (STANDARD §3G)"
     for pat, cls in _RULES:
         if re.search(pat, t): return cls
     return "refused: unrecognised licence"
@@ -66,7 +79,7 @@ def licence_class(s: str) -> str:
 
 def search(query: str, kind: str, names: list[str] | None, per: int) -> list[dict]:
     from tools.video.stock_sources import all_sources, SearchFilters
-    srcs = [s for s in all_sources() if (not names or s.name in names)]
+    srcs = [s for s in all_sources() if (not names or s.name in names) and not re.search(_STOCK, s.name)]
     out, f = [], SearchFilters(kind=kind, per_page=per)
     with ThreadPoolExecutor(max_workers=6) as ex:
         futs = {}
@@ -98,6 +111,11 @@ def _fetch(url: str, dest: Path) -> tuple[int, str]:
 
 
 def _decode(p: Path) -> tuple[str, int, int]:
+    if p.read_bytes()[:5] == b"%PDF-":                 # official documents
+        r = subprocess.run(["pdfinfo", str(p)], capture_output=True, text=True)
+        m = re.search(r"Page size:\s+([\d.]+) x ([\d.]+)", r.stdout)
+        if r.returncode == 0 and m: return "pdf", int(float(m.group(1)) * 300 / 72), int(float(m.group(2)) * 300 / 72)
+        raise ValueError("PDF does not open")
     try:
         from PIL import Image
         with Image.open(p) as im: im.verify()
@@ -119,6 +137,13 @@ def verify(reg_path: Path, dest: Path) -> int:
         cls = licence_class(e.get("licence", ""))
         if not cls.startswith(("ok", "attrib")): why.append(f"licence {e.get('licence')!r}: {cls}")
         if "attrib" in cls and not e.get("attribution", "").strip(): why.append("licence requires attribution; none given")
+        if re.search(_STOCK, " ".join(str(e.get(k, "")) for k in ("source", "url", "page")).lower()):
+            why.append("stock library source: never eligible (STANDARD §3G)")
+        pv, pm = e.get("provenance") or {}, e.get("permissions") or {}
+        why += [f"provenance.{k} missing" for k in PROVENANCE if not str(pv.get(k, "")).strip()]
+        why += [f"permissions.{k} missing" for k in PERMISSIONS if not str(pm.get(k, "")).strip()]
+        for k in ("rights_statement", "connection"):
+            if not str(e.get(k, "")).strip(): why.append(f"{k} missing")
         h = e.get("historical") or {}
         for k in ("depicts", "date", "verified_against"):
             if not str(h.get(k, "")).strip(): why.append(f"historical.{k} missing")
@@ -127,7 +152,12 @@ def verify(reg_path: Path, dest: Path) -> int:
             ext = Path(e["url"].split("?")[0]).suffix[:6] or ".bin"
             p = dest / f"{e['id']}{ext}"
             try:
-                st, ctype = _fetch(e["url"], p)
+                if e.get("local_file"):                  # already downloaded once: check that file, do not re-download
+                    p = (reg_path.parent / e["local_file"]).resolve() if not Path(e["local_file"]).is_absolute() else Path(e["local_file"])
+                    if not p.exists(): raise ValueError(f"local_file {p} not found")
+                    st, ctype = 200, ""
+                else:
+                    st, ctype = _fetch(e["url"], p)
                 if st >= 400: raise ValueError(f"HTTP {st}")
                 if p.stat().st_size < 1024: raise ValueError(f"only {p.stat().st_size} bytes")
                 if "html" in ctype: raise ValueError(f"served {ctype}, not media (a landing page, not the file)")

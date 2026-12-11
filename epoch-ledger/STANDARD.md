@@ -316,14 +316,15 @@ researcher and visual storyteller at once, not as a system that converts narrati
 ## 3E. External assets (permanent; approved 2026-12-03)
 
 Archival photographs, footage, documents and other third-party media are used only when they add truth or context that
-an illustration cannot.
+an illustration cannot. §3G (authentic imagery and provenance) governs which material is eligible; generic stock is
+never eligible.
 
 1. **Several legitimate sources.** Search more than one source through their public APIs, for example Wikimedia
    Commons, the Library of Congress, NARA, Openverse, the Internet Archive and NASA. Keyed services are used only when
    their free key is configured. Use `python3 epoch-ledger/scripts/source_assets.py search "…"`.
 2. **Verify before use**, with `source_assets.py verify EP/assets.json`. Each entry must pass all of these:
    - **commercial use is permitted:** public domain, CC0, PDM, CC BY or CC BY-SA, or a named free licence. NC, ND,
-     rights reserved and unknown licences are refused;
+     rights reserved and unknown licences are refused, and so are stock-library licences (§3G);
    - **attribution** is recorded when the licence requires it, and is shown in the credits;
    - **historical accuracy:** what the asset depicts and its date are confirmed against an independent source;
    - **download integrity:** an HTTP success, a real media file rather than a landing page, a file that decodes, the
@@ -385,6 +386,52 @@ historical accuracy and purposeful art direction. It does not come from a recurr
      - Nothing becomes monotonous.
 
 Applied first in Episode 006 packaging, Phase 3D (`episodes/american-housing-affordability/packaging/PHASE3D_PACKAGING.md`).
+
+## 3G. Authentic imagery and archival provenance (permanent; approved 2026-12-11)
+
+The Epoch Ledger combines historical authenticity, original cinematic animation, financial visualization and documentary
+storytelling. This section applies to Episode 006 and every later episode, and it overrides anything older that
+allows stock media.
+
+1. **No generic stock, ever.**
+   - Stock libraries (Pexels, Pixabay, Unsplash, Mixkit, Coverr, Videvo, Dareful, Storyblocks, Shutterstock, Getty
+     creative and similar) are never a source, whatever their licence says.
+   - Footage or photographs chosen because they look generally suitable ("a family", "a city", "money") are stock in
+     practice even when they come from an archive. They are refused.
+2. **Only authentic, documented material.** Allowed: archival photographs, original historical film, genuine
+   newspaper pages, official documents and records, and documented real-world photographs of named places. Each one
+   needs:
+   - a **clear connection** to the narration it plays under, to its historical period and to its subject;
+   - **verified provenance:** archive, item identifier, creator, date and place, recorded from the item's own catalogue
+     record;
+   - **verified permissions** for commercial use, modification (crop, grade, grain, motion, overlays), attribution and
+     any AI-processing restriction, quoted from the item record. A government or archive website is not proof of
+     public domain: check the individual item.
+   - no copyrighted news photography or footage without written permission.
+3. **No disguised AI history.** AI-generated or AI-altered imagery is never presented as archival. AI upscaling,
+   inpainting, colourization and face restoration are not applied to archival assets. Original animation and labelled
+   recreations stay allowed and always look and read as ours.
+4. **Honest labels.** Every archival asset on screen carries a source label: what it is, place, real date and archive
+   (for example "Archival photograph · Lincoln, Nebraska · May 1973 · NARA"). A photograph from a nearby year is labelled
+   with its own year and never passed off as the narrated year. Model, data and illustration labels stay as before.
+5. **Real people are not misrepresented.** A named or identifiable person in a photograph is never presented as the
+   model's earner, buyer or household, or as holding views or finances they did not have. Use a factual caption and,
+   where the photograph illustrates a general point, the tag "illustrative".
+6. **Original animation is the fallback.** When suitable material cannot be found or cleared, build an original
+   cinematic animation (or a clearly labelled recreation). Never fall back to stock, and never insert a placeholder.
+7. **Animation where it explains better.** Custom 2D and 3D animation stays wherever it shows an economic mechanism
+   more clearly than an archival image. Archival and animated material are joined with motivated transitions (the
+   photograph becomes an object in the animated world, a match cut on shape or light, a push through a doorway), so the
+   film reads as one directed documentary rather than photographs inserted between animations.
+8. **Rough balance per episode, decided by the narration.** As a flexible guide only: about 45% authentic imagery,
+   35% original cinematic animation, 15% animated charts and models, 5% typography and titles. The narration decides
+   each shot's treatment, never the availability of a template or an asset.
+9. **Asset-level register.** Each episode keeps `assets_register.json` and a readable `ASSETS_REGISTER.md`: source URL,
+   archive identifier, creator, date, place, the verbatim rights statement, commercial use, modification, attribution
+   or credit line, AI-processing restrictions, what was verified and against what, resolution, SHA-256 and where the
+   asset is used. `scripts/source_assets.py verify` refuses stock sources and entries without provenance fields.
+10. **Storage and access** follow §3E: files go only to the private renders repository, blocked or rate-limited sources
+    are switched rather than retried in loops, and nothing is purchased or subscribed without approval.
 
 ## 4. Capabilities
 

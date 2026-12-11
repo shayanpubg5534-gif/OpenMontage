@@ -96,6 +96,14 @@ each question in the report. A "no" needs a fix or a stated reason.
       - Is each dark background there for a stated reason?
       - Is the variety meaningful, not cosmetic: real places, not swapped gradients?
       - Do camera movements and transitions vary with purpose?
+- [ ] **Authentic imagery (STANDARD §3G):**
+      - Is there no stock media of any kind, and no archival image chosen only because it looks generally suitable?
+      - Is every archival asset tied to its narration, period and subject, and present in the episode's asset
+        register with its verbatim rights statement and a passing `source_assets.py verify`?
+      - Does each one carry an honest on-screen label (type, place, real date, archive)?
+      - Is no identifiable person presented as the model's earner, buyer or household?
+      - Is no AI-generated or AI-altered image presented as archival?
+      - Do archival and animated material join through motivated transitions, so the film reads as one documentary?
 - [ ] **Economy:** does every element serve the story? Is anything spectacle or filler?
 
 ## Asset policy (unchanged)
