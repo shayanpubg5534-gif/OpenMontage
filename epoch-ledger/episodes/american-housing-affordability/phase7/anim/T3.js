@@ -213,14 +213,14 @@ export default async function () {
   const chip = (k, txt) => `<div style="display:flex;align-items:center;gap:12px;margin-top:8px"><span style="display:inline-block;width:40px;height:26px;border-radius:4px;background:${BAND[k]};${k === 'sand' ? 'background-image:repeating-linear-gradient(135deg,rgba(60,40,10,.7) 0 6px,transparent 6px 13px)' : k === 'coral' ? 'background-image:radial-gradient(circle,#fff 3px,transparent 3.5px);background-size:12px 12px' : ''}"></span><span>${txt}</span></div>`;
   function streetOv(t) {
     let h = '';
-    const inf = t >= tInf - .1 && t < tLoos - .2;
+    const inf = t >= tHow - .1 && t < tLoos + .45;   // the inferred layer is named from "how many", so the qualifier reads for ~3.5 s
     h += badges(inf ? ['M', 'I', 'IL'] : ['M', 'IL'], vis(t, CUT1 + .3), true) + credit('FHFA, National Mortgage Database (outstanding loans)', vis(t, CUT1 + .3), true);
     const box2 = (inner, a, top = 150) => a > .001 ? `<div style="position:absolute;left:1240px;top:${top}px;width:584px;box-sizing:border-box;opacity:${a};background:rgba(16,18,34,.74);backdrop-filter:blur(8px);border-radius:16px;padding:20px 26px;color:#f4f1ea">${inner}</div>` : '';
     // 2021 → mid-2026 card (s12b), each line on its words
     const cA = vis(t, t23 - .1, tE63 + .4);
     if (cA > .001) { const m = t >= tHalf - .45; const v = m ? NMDB['2026Q2'].lt4 : NMDB['2021Q4'].lt4, n = m ? c26.teal : c21.teal;
       // 2021 lines spread over the sentence (7.0 / 7.9 / 9.2 / 11.5 s) so the houses line reads for ~5 s; the card turns to mid-2026 with the flags
-      const l1 = vis(t, m ? tHalf - .05 : t23 - .1), l2 = vis(t, m ? tHalf + .3 : Wd('c3_06.2', 'outstanding') - .1), l3 = vis(t, m ? tHalf + .8 : Wd('c3_06.2', 'carried') - .1), lg = vis(t, tE62 - .2);
+      const l1 = vis(t, m ? tHalf - .05 : t23 - .1), l2 = vis(t, m ? tHalf + .3 : Wd('c3_06.2', 'outstanding') - .1), l3 = vis(t, m ? tHalf + .8 : Wd('c3_06.2', 'carried') - .1), lg = vis(t, tE62 - .2) * (1 - sm(t, Wd('c3_06.3', 'end') - .35, Wd('c3_06.3', 'end') + .05));   // the legend folds away as the rate board arrives (6.6 s on screen), so the phone sees one block of figures at a time
       const sw = m ? sm(t, tHalf - .45, tHalf - .15) : 1 - sm(t, tHalf - .75, tHalf - .45);
       h += box2(`<div style="opacity:${sw}"><div style="font:600 30px Inter;color:#cfc9e6;letter-spacing:.04em">${m ? 'MID-2026' : 'END OF 2021'}</div>
         <div class="fig" style="position:static;font-size:100px;margin-top:6px;opacity:${l1};max-height:${l1 * 110}px;overflow:hidden">${m ? 'about half' : Math.round(v) + '%'}</div>
@@ -237,7 +237,7 @@ export default async function () {
     if (rA > .001) h += box2(rate('', 1) + '', rA * vis(t, Wd('c3_06.3', 'end') - .1), 668);   // on "at the end of 2025": 4.7 s to read before the cut (was 2.5 s from "6.1")
     if (gA > .001) h += box2(rate('MEASURED · THE RATE GAP', 1), gA, 150);
     // the inferred layer label: translucent card, dashed border
-    const iA = vis(t, tInf - .1, tLoos - .3);
+    const iA = vis(t, tHow - .1, tLoos + .45);
     if (iA > .001) h += `<div style="position:absolute;left:1240px;top:540px;width:584px;box-sizing:border-box;opacity:${iA};border:4px dashed rgba(240,160,144,.9);background:rgba(16,18,34,.42);border-radius:16px;padding:18px 26px;color:#f4f1ea">
       <div style="font:700 30px/1.2 Inter;color:#f0a090">INFERRED · FEWER LISTINGS</div><div style="font:600 30px/1.25 Inter;margin-top:8px">ghost signs: homes kept<br>off the market<br>how many is not measured</div></div>`;
     // loosening (s12g): 6%+ share 7.8% → 22.5%; houses 2 → 7

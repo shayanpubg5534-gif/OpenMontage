@@ -1,7 +1,4 @@
 MEDIUM plan        32.9s  "lock-in" readable for 0.7 s; minimum ≈ 0.8 s
-MEDIUM plan        42.5s  "INFERRED, FEWER LISTINGS, ghost signs: homes kept off the market, how many is not measured" readable for 3.3 s; minimum ≈ 3.8 s
-MEDIUM plan        0–13s  cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)
-HIGH   plan        5–33s  cognitive load 1.8× the budget for its pace (compositions, elements, motion, text and captions together)
-MEDIUM plan       33–43s  cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)
-MEDIUM plan       37–52s  cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)
-{"pacing": {"high": 1, "medium": 5, "info": 0}}
+HIGH   plan        0–33s  cognitive load 1.8× the budget for its pace (compositions, elements, motion, text and captions together)
+MEDIUM plan       28–52s  cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)
+{"pacing": {"high": 1, "medium": 2, "info": 0}}

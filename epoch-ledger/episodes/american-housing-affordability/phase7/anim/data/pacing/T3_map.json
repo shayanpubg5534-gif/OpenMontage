@@ -64,71 +64,99 @@
   },
   {
    "id": "T3e5",
+   "t": 7.318,
+   "medium": "camera",
+   "motivated": "slow push across the count"
+  },
+  {
+   "id": "T3e6",
    "t": 14.984,
    "medium": "data"
   },
   {
-   "id": "T3e6",
+   "id": "T3e7",
    "t": 15.384,
    "medium": "graphic"
   },
   {
-   "id": "T3e7",
+   "id": "T3e8",
    "t": 18.064,
    "medium": "data"
   },
   {
-   "id": "T3e8",
+   "id": "T3e9",
    "t": 22.949,
    "medium": "cut"
   },
   {
-   "id": "T3e9",
+   "id": "T3e10",
    "t": 23.559,
    "medium": "data"
   },
   {
-   "id": "T3e10",
+   "id": "T3e11",
    "t": 24.939,
    "medium": "data"
   },
   {
-   "id": "T3e11",
+   "id": "T3e12",
    "t": 28.719,
    "medium": "data"
   },
   {
-   "id": "T3e12",
+   "id": "T3e13",
    "t": 31.5,
    "medium": "cut"
   },
   {
-   "id": "T3e13",
+   "id": "T3e14",
    "t": 32.74,
    "medium": "prop"
   },
   {
-   "id": "T3e14",
+   "id": "T3e15",
    "t": 33.884,
    "medium": "cut"
   },
   {
-   "id": "T3e15",
+   "id": "T3e16",
+   "t": 33.984,
+   "medium": "camera",
+   "motivated": "push in to the stem as owners stay put"
+  },
+  {
+   "id": "T3e17",
    "t": 35.714,
    "medium": "graphic"
   },
   {
-   "id": "T3e16",
+   "id": "T3e18",
+   "t": 37.214,
+   "medium": "prop"
+  },
+  {
+   "id": "T3e19",
+   "t": 38.194,
+   "medium": "character-action"
+  },
+  {
+   "id": "T3e20",
+   "t": 40.353,
+   "medium": "camera",
+   "motivated": "pull back for the rate gap"
+  },
+  {
+   "id": "T3e21",
    "t": 40.953,
    "medium": "data"
   },
   {
-   "id": "T3e17",
+   "id": "T3e22",
    "t": 46.347,
    "medium": "data"
   },
   {
-   "id": "T3e18",
+   "id": "T3e23",
    "t": 47.847,
    "medium": "camera",
    "motivated": "a slow orbit as the coral flags spread"
@@ -197,8 +225,8 @@
   },
   {
    "text": "INFERRED, FEWER LISTINGS, ghost signs: homes kept off the market, how many is not measured",
-   "t0": 42.453,
-   "t1": 46.047,
+   "t0": 42.693,
+   "t1": 47.387,
    "role": "support"
   },
   {
