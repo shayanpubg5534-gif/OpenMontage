@@ -87,7 +87,20 @@ The other fifteen sequences have not been re-timed. Their storyboard depends on 
 
 ## Motion audit and phone legibility on the final renders
 
-{{QC}}
+I audited both final renders with the caption band excluded. Dead time is a still of 1 s or more while the narrator speaks. A pop-in flag is a frame in which more than 0.15% of the picture changes while the frames on either side are still.
+
+| | T1 cold open | T4 construction |
+|---|---|---|
+| Length | 47.6 s, 1,428 frames | 62.5 s, 1,875 frames |
+| Picture and sound | 2560×1440, 30 fps, H.264, AAC 48 kHz | the same |
+| Loudness | -16.3 LUFS, range 1.3 LU, peak -4.3 dBFS | -16.1 LUFS, range 1.2 LU, peak -4.4 dBFS |
+| Still frames | 6% | 26% |
+| Dead time under speech | none | none |
+| Pop-in flags | 5 | 70 |
+
+None of the flags is an element appearing from nothing. In T1, three fall in the 1970 shot, where the rule's leaves click shut and the card text shifts by a pixel as it follows the slow camera, and two fall on the desk as the 41% bar finishes growing. In T4 each flag is a drawing step the narrator has just cued: 40 are the title-block notes lettering on a few characters at a time, 19 are Detail A (rows meeting the diagonal front, the households' dots landing, the 16 lots being ringed), 6 are the wash crossing the 84 built lots, 3 are the schedule's lettering, and 2 are the first camera move and the last street line of the survey. Phase 7B's T4 had 11 flags because far less was drawn in it. T4's still share is the same as 7B's (25%) and higher than T1's because a top-down drawing has no light or depth changing between actions; no still stretch in it lasts a second while the narrator speaks.
+
+For phone legibility, `qc/` holds three sheets per clip made from frames at a real phone's pixel size: the phone held upright (the video 1080 px wide), the phone held sideways, and the upright video band at 1:1. On the upright band every key label reads in both clips: the rule's readings and the model's labels in T1, and in T4 the phase figures, the Detail A legend and counts, the illustration card and the title-block notes. Held upright, the source credits, the Data and Model badges, the Census release captions and the drawing's small print (scale line, sheet subtitle) do not read; held sideways, the credits do.
 
 ## Risks for full production
 
