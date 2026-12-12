@@ -175,7 +175,7 @@ export default async function () {
     daSegs.push([x0, z0, x1, z0, .07], [x0, z1, x1, z1, .07], [x0, z0, x0, z1, .07], [x1, z0, x1, z1, .07], [x0 + DA.LW, z0, x0 + DA.LW, z1, .045]);
     for (let r = 1; r < 10; r++) daSegs.push([x0, z0 + r * DA.LH, x1, z0 + r * DA.LH, .035]); }
   const DBOX = { x0: 1, x1: 31.5, z0: 6.2, z1: 21.8 };
-  const DALOT = segMesh(daSegs.splice(0), DIAZO), daRowP = new THREE.Plane(V(0, 0, -1), 0); DALOT.material.clippingPlanes = [daRowP];
+  const DALOT = segMesh(daSegs.splice(0), DIAZO), daRowP = new THREE.Plane(V(-.5, 0, -1).normalize(), -50); DALOT.material.clippingPlanes = [daRowP];   // a diagonal front: every row is ruled left to right
   daSegs.push([DBOX.x0, DBOX.z0, DBOX.x1, DBOX.z0, .1], [DBOX.x1, DBOX.z0, DBOX.x1, DBOX.z1, .1], [DBOX.x1, DBOX.z1, DBOX.x0, DBOX.z1, .1], [DBOX.x0, DBOX.z1, DBOX.x0, DBOX.z0, .1]);
   const DAL = segMesh(daSegs, DIAZO, .999); DAL.material.opacity = 0;
   const daHead = at(label([{ t: 'DETAIL A · THE 2010s', size: .72, weight: 800, color: '#7a241c', ls: .06 }, { t: 'HOMES COMPLETED AGAINST HOUSEHOLDS ADDED, PER 100', size: .34, weight: 700, color: PENCIL, gap: .1, ls: .03 }], 12.8, 1.6), 18.3, 7.75);
@@ -306,7 +306,7 @@ export default async function () {
       setInst(MK, k => pop(t, sk(k), .12) * (k < 43 ? 1 - ramp(t, st11(k) - .02, st11(k) + .06) : 1));
       // Detail A
       DAL.material.opacity = ease(ramp(t, tSlow + .4, tSlow + 1.6)); DAL.visible = DAL.material.opacity > .002;
-      { const k = ease(ramp(t, tRatio - .05, t2010s + .05)); daRowP.constant = lerp(DA.Z0 - .15, DA.Z0 + 10 * DA.LH + .15, k); DALOT.visible = k > .001; }
+      { const k = ease(ramp(t, tRatio - .05, t2010s + .05)); daRowP.constant = lerp(9.7, 24.8, k); DALOT.visible = k > .001; }
       setInst(WASHA, k => bare.has(k) ? 0 : grow(t, washDA(k), .14));
       STM.forEach((m, i) => { const k = ease(ramp(t, tStart - .05 + .35 * i, tStart + .95 + .35 * i)); m.userData.clip.constant = lerp(-.3, LS + 1.2, k); m.visible = k > .001; });
       setWrite(daHead, 18.3, 31.1, ramp(t, tSlow + 1.2, tRatio + .3));
