@@ -275,8 +275,10 @@ export default async function () {
   const HOUSE = { p: [12.6, 11.6, 12.9], l: [7.6, 8.4, .7], fov: 30 };
   // the rule's reading is seen from above, as a clerk reads a desk: the coupon book's printed face, the rule's numerals
   const CUTR = (W1e('c0_05.1', 'income,') + W1('c0_05.1', 'and')) / 2;   // a cut in the pause before "and in the model"
-  const RUL0 = { p: [-5.6, 14.6, 9.8], l: [-5.4, 7.7, 2.9], fov: 30 }, RUL0b = { p: [-5.3, 14.5, 9.7], l: [-5.1, 7.7, 2.9], fov: 30 };
-  const DIFF = { p: [3.0, 14, 10.5], l: [3.2, 7.7, 2.4], fov: 30 }, DIFF2 = { p: [3.1, 13.7, 10.1], l: [3.3, 7.7, 2.4], fov: 30 };
+  // 7C review fix: an oblique close view of the folded rule's hinged edge (the wide top view read as a plain white block)
+  const RUL0 = { p: [-4.2, 10.4, 8.4], l: [-7.2, 7.75, 3.4], fov: 26 }, RUL0b = { p: [-4.0, 10.35, 8.3], l: [-7.0, 7.75, 3.4], fov: 26 };
+  // 7C review fix: a little wider and to the right, so the price tag is whole in the final hold (it was cut at the frame edge)
+  const DIFF = { p: [3.5, 14.5, 11.3], l: [3.8, 7.7, 2.4], fov: 31 }, DIFF2 = { p: [3.6, 14.2, 10.9], l: [3.9, 7.7, 2.4], fov: 31 };
   const HL = k => `display:inline-block;padding:0 4px;margin:0 -4px;border-radius:3px;background:linear-gradient(#f2c66d8c,#f2c66d8c) no-repeat 0 0/${(100 * k).toFixed(1)}% 100%,linear-gradient(#c8902e,#c8902e) no-repeat 0 100%/${(100 * k).toFixed(1)}% 4px`;
   const glide = (A, B, P, Q2, da = .5, dd = .4) => { const T = B - A, v = 1 / (T - (da + dd) / 2), pa = V(...P.p), pb = V(...Q2.p), la = V(...P.l), lb = V(...Q2.l);
     return t => { const s = clamp(t - A, 0, T); let k;

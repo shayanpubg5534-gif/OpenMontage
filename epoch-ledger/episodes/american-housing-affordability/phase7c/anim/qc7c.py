@@ -19,6 +19,9 @@ def main():
     M = json.loads((HERE / 'data' / 'pacing' / f'{A.test}_map.json').read_text())
     TM = json.loads((P7 / 'data' / 'timing.json').read_text()); t0, t1 = M['t0'], M['t1']
     words = [{'word': x[2], 'start': round(x[0] - t0, 3), 'end': round(x[1] - t0, 3)} for k in sorted(TM) for x in TM[k]['w'] if t0 <= x[0] < t1]
+    # the maps hold narration time; the clip starts at 0, so shift shots and texts to clip time (T1 starts at 0 already)
+    M['shots'] = [{**x, 't0': round(x['t0'] - t0, 3), 't1': round(x['t1'] - t0, 3)} for x in M['shots']]
+    M['text'] = [{**x, 't0': round(x['t0'] - t0, 3), 't1': round(x['t1'] - t0, 3)} for x in M['text']]
     r = Q.audit(A.mp4, M['shots'], words); r['test'] = A.test; r['map'] = '7C'
     print(json.dumps(r, indent=1))
     if A.strips: Q.strips(A.mp4, M['shots'], A.strips)

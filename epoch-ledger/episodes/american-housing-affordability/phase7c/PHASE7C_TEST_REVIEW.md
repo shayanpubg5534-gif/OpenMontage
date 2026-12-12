@@ -32,7 +32,13 @@ I did not build the walls test. The two-walls passage (J1) would be a third pape
 
 ## Archival material, re-judged under §3H
 
-{{ARCHIVAL}}
+T1 keeps the three photographs it had in 7B. I tested each by asking what its line loses without it.
+
+- Springville, Utah, 2022 (Carol M. Highsmith, Library of Congress), 1.9 s under "Not to pay off a house." Without it the cold open never shows a real house, and the line names one. It does not stay a slide: the next shot finds it standing as a print at the far end of the counter and travels back from it along the rule.
+- A new subdivision near the Potomac River, April 1973 (John Neubauer, DOCUMERICA, EPA, National Archives), as a print standing in the 1970 kitchen with its real date on screen. It is the weakest of the three: small in frame, it mostly dates the room. I kept it because it is the only dated evidence of the period in that shot, but the passage survives without it, and it is the first I would cut if the kitchen reads as period on its own.
+- Heritage Savings and Loan, Winchester, Va., 1982 (John Margolies, Library of Congress), 2.6 s on "Yet the math for 1981". It shows the kind of lender that wrote those loans, labelled with its real year, before the desk does the arithmetic, and its hard cut on "Yet" marks the turn in the argument.
+
+T4 has no photographs. The Library of Congress searches recorded in `ASSETS_RIGHTS_ADDENDUM.md` found nothing that is at once from 2005 or 2011, cleared, and stronger than the plat; the Highsmith subdivision aerials date from 2016 to 2018 and would put the wrong years under the bust. The only records in T4 are the three Census New Residential Construction releases, each held 1.6 s as its figure is spoken, with the release date, the first estimate it printed and the revised figure. Nothing in either test is stock footage, and nothing archival is there only because it was available.
 
 ## Self-critique against your conditions
 

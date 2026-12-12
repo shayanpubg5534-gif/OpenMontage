@@ -89,9 +89,9 @@ export default async function () {
     segs.forEach(([x0, z0, x1, z1, wd], i) => { const L = Math.hypot(x1 - x0, z1 - z0) + wd * .5; q.setFromAxisAngle(up, -Math.atan2(z1 - z0, x1 - x0));
       m4.compose(V((x0 + x1) / 2, .002, (z0 + z1) / 2), q, V(L, 1, wd)); im.setMatrixAt(i, m4); });
     im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false; S.add(im); return im; }
-  const segs = [];
+  const segs = [], stSegs = [];
   for (const st of STREETS) {
-    const half = SWD / 2;
+    const half = SWD / 2, segs = []; stSegs.push(segs);   // each phase's linework is its own mesh, surveyed in on its own
     for (const sd of [-1, 1]) for (let s = 0; s < LS - 1e-6; s += .4) { const s2 = Math.min(LS, s + .4);
       const a = pt(st, s, sd * half), b = pt(st, s2, sd * half); segs.push([...a, ...b, .07]);
       if (s >= .6 - 1e-6) { const c = pt(st, s, sd * (half + LD)), d = pt(st, s2, sd * (half + LD)); segs.push([...c, ...d, .06]); } }
@@ -104,6 +104,8 @@ export default async function () {
   const TB = { x0: 40, x1: 73, z0: 6.2, z1: 21.8 };
   frameSegs.push([TB.x0, TB.z0, TB.x1, TB.z0, .1], [TB.x0, TB.z0, TB.x0, TB.z1, .1], [TB.x1, TB.z0, TB.x1, TB.z1, .1], [TB.x0, TB.z1, TB.x1, TB.z1, .1], [TB.x0, TB.z0 + 3.8, TB.x1, TB.z0 + 3.8, .07], [TB.x0, TB.z0 + 5.2, TB.x1, TB.z0 + 5.2, .07]);
   segMesh(segs, DIAZO); segMesh(frameSegs, PENCIL);
+  // 7C review fix: the three phases are surveyed in, entrance outward, on "Start with the bust" (the opening was a held empty sheet)
+  const STM = stSegs.map(a => { const m = segMesh(a, DIAZO), P = new THREE.Plane(V(-1, 0, 0), -9); m.material.clippingPlanes = [P]; m.userData.clip = P; return m; });
 
   // ── per-lot instances: wash, stamped homes, survey stakes ──
   const flatG = (w2, h2) => new THREE.PlaneGeometry(w2, h2).rotateX(-Math.PI / 2);
@@ -173,12 +175,14 @@ export default async function () {
     daSegs.push([x0, z0, x1, z0, .07], [x0, z1, x1, z1, .07], [x0, z0, x0, z1, .07], [x1, z0, x1, z1, .07], [x0 + DA.LW, z0, x0 + DA.LW, z1, .045]);
     for (let r = 1; r < 10; r++) daSegs.push([x0, z0 + r * DA.LH, x1, z0 + r * DA.LH, .035]); }
   const DBOX = { x0: 1, x1: 31.5, z0: 6.2, z1: 21.8 };
+  const DALOT = segMesh(daSegs.splice(0), DIAZO), daRowP = new THREE.Plane(V(0, 0, -1), 0); DALOT.material.clippingPlanes = [daRowP];
   daSegs.push([DBOX.x0, DBOX.z0, DBOX.x1, DBOX.z0, .1], [DBOX.x1, DBOX.z0, DBOX.x1, DBOX.z1, .1], [DBOX.x1, DBOX.z1, DBOX.x0, DBOX.z1, .1], [DBOX.x0, DBOX.z1, DBOX.x0, DBOX.z0, .1]);
   const DAL = segMesh(daSegs, DIAZO, .999); DAL.material.opacity = 0;
   const daHead = at(label([{ t: 'DETAIL A · THE 2010s', size: .72, weight: 800, color: '#7a241c', ls: .06 }, { t: 'HOMES COMPLETED AGAINST HOUSEHOLDS ADDED, PER 100', size: .34, weight: 700, color: PENCIL, gap: .1, ls: .03 }], 12.8, 1.6), 18.3, 7.75);
   writeOn(daHead);
   const PA = [], PD = []; for (let k = 0; k < 100; k++) { const L = daLot(k); PA.push({ x: L.x + (L.side ? .1 : -.1), z: L.z - .06, ang: L.side ? -Math.PI / 2 : Math.PI / 2 }); PD.push({ x: L.x + (L.side ? -.3 : .3), z: L.z, ang: 0 }); }
   const FPA = inst(PA, flatG(.5, .76), fpM, .006);
+  const WASHA = inst(Array.from({ length: 100 }, (_, k) => ({ x: daLot(k).x, z: daLot(k).z, ang: 0 })), flatG(DA.LW * .88, DA.LH * .84), washMat, .003); WASHA.renderOrder = -1;   // under the stamped footprints, as on the plat
   const dotT = canvasTex(128, 128, (g, W) => { g.fillStyle = '#fbf3e4'; g.beginPath(); g.arc(W / 2, W / 2, W * .46, 0, 7); g.fill(); g.fillStyle = RED; g.beginPath(); g.arc(W / 2, W / 2, W * .36, 0, 7); g.fill(); });
   const DOT = inst(PD, flatG(.34, .34), std({ map: dotT, transparent: true, alphaTest: .05, roughness: .7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 }), .012);
   const RING = inst(PD, flatG(.78, .78), std({ map: ringTex('#8a2a20', true, false), transparent: true, alphaTest: .05, roughness: .8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5 }), .011);
@@ -226,8 +230,10 @@ export default async function () {
   const tg = k => t2010s + .45 + 1.8 * (k / 99);
   const stR = i => tCompl + .05 + 1.5 * (i / 83);
   const ringAt = k => tHundred + .1 + .03 * bareList.indexOf(k);
-  const moveAt = k => tCompete - .15 + .025 * bareList.indexOf(k);
-  const upAt = k => tPush + .05 + .03 * destSet.indexOf(k);
+  const moveAt = k => tCompete - .15 + .07 * bareList.indexOf(k);   // one household after another (was .025: done in a blink, then a held frame)
+  const upAt = k => tPush + .05 + .085 * destSet.indexOf(k);       // the arrows rise across "push prices and rents up"
+  const tFin = W1('c5_03.3', 'finished');
+  const washDA = k => tFin - .05 + .2 * Math.floor((k % 10) / 2) + 1.0 * (Math.floor(k / 10) / 9);
   const washAt = (i, k) => tStill - .05 + .22 * i + .85 * (lotOf(k).s1 / LS);
   const pop = (t, tk, d = .09) => t < tk ? 0 : t < tk + d ? 1.18 - .18 * ((t - tk) / d) : 1;
   const grow = (t, tk, d = .16) => ease(ramp(t, tk, tk + d));
@@ -246,17 +252,17 @@ export default async function () {
     e05: C([-5.5, 10, -8.2], [6.5, 0, -14.2]), r05: C([2, 21, -1.5], [32, 0, -12]),
     e11: C([-5.5, 10, -1.2], [6.5, 0, -7.2]), e11b: C([-4.8, 9.6, -1.5], [7.6, 0, -7.2]), d11: C([22, 9, -.6], [36, 0, -7.4]),
     e25: C([-5.5, 10, 5.8], [6.5, 0, -.2]), r25: C([-2, 20, 9.5], [24, 0, -.3]), r25b: C([-1.4, 19.6, 9.3], [24.4, 0, -.3]),
-    ov1: C([34.5, 76, 23.7], [34.5, 0, -1.0]), ov1b: C([34.2, 75.2, 23.4], [34.4, 0, -1.0]),
+    ov1: C([34.5, 76, 23.7], [34.5, 0, -1.0]), ov1b: C([47.0, 60.0, 18.0], [47.0, 0, -1.5]),
     da0: C([16.5, 33.2, 23.9], [16.5, 0, 13.1]), da1: C([15.9, 31.0, 23.2], [16.0, 0, 13.2]),
     ds: C([24.7, 19.5, 23.4], [24.7, 0, 17.0]), dsb: C([24.9, 19.0, 23.1], [24.8, 0, 17.0]),
-    dl: C([15.3, 31.8, 23.6], [15.4, 0, 13.3]), dlb: C([15.0, 31.0, 23.3], [15.1, 0, 13.3]),
+    dl: C([15.3, 31.8, 23.6], [15.4, 0, 13.3]), dl2: C([15.1, 31.3, 23.4], [15.2, 0, 13.3]), dlb: C([13.6, 24.4, 22.3], [13.6, 0, 14.4]),
     tb0: C([56.5, 33, 27.3], [56.5, 0, 14.0]), tb1: C([56.5, 31.8, 26.8], [56.5, 0, 14.1]) };
   const SEG = [
     [T0 - 1, 'ov0', t05 - .1, 'ov0b'], [t05 - .1, 'ov0b', tBuild, 'e05'], [tBuild, 'e05', tHomes05 - .1, 'r05'], [tHomes05 - .1, 'r05', t11 + .1, 'e11'],
     [t11 + .1, 'e11', tCrash + 1.6, 'e11b'], [tCrash + 1.6, 'e11b', tE11 + .2, 'd11'], [tE11 + .2, 'd11', t25 + .6, 'e25'], [t25 + .6, 'e25', t940 + .2, 'r25'],
     [t940 + .2, 'r25', tStill - .05, 'r25b'], [tStill - .05, 'r25b', t45 + .8, 'ov1'], [t45 + .8, 'ov1', tSlow + .2, 'ov1b'], [tSlow + .2, 'ov1b', tRatio - .1, 'da0'],
     [tRatio - .1, 'da0', tLowest - .3, 'da1'], [tLowest - .3, 'da1', tLowest + 1.0, 'ds'], [tLowest + 1.0, 'ds', tWhen - .3, 'dsb'],
-    [tWhen - .3, 'dsb', tWhen + 1.3, 'dl'], [tWhen + 1.3, 'dl', tE033 - .12, 'dlb'], [tE033 - .12, 'dlb', tPointer + .45, 'tb0'], [tPointer + .45, 'tb0', T1 + .5, 'tb1'] ];
+    [tWhen - .3, 'dsb', tWhen + 1.3, 'dl'], [tWhen + 1.3, 'dl', tCompete + .5, 'dl2'], [tCompete + .5, 'dl2', tE033, 'dlb'], [tE033, 'dlb', tPointer + .45, 'tb0'], [tPointer + .45, 'tb0', T1 + .5, 'tb1'] ];
   const toKey = (t, c) => ({ t, p: V(...c.p), l: V(...c.l), fov: c.fov });
   const cams = SEG.map(([a, A0, b, B0]) => ({ a, b, f: camPath([toKey(a, CM[A0]), toKey(b, CM[B0])]) }));
   const camAt = t => { let c = cams[0]; for (const k of cams) if (t >= k.a) c = k; return dbgCam(c.f(clamp(t, c.a, c.b))); };
@@ -300,12 +306,16 @@ export default async function () {
       setInst(MK, k => pop(t, sk(k), .12) * (k < 43 ? 1 - ramp(t, st11(k) - .02, st11(k) + .06) : 1));
       // Detail A
       DAL.material.opacity = ease(ramp(t, tSlow + .4, tSlow + 1.6)); DAL.visible = DAL.material.opacity > .002;
+      { const k = ease(ramp(t, tRatio - .05, t2010s + .05)); daRowP.constant = lerp(DA.Z0 - .15, DA.Z0 + 10 * DA.LH + .15, k); DALOT.visible = k > .001; }
+      setInst(WASHA, k => bare.has(k) ? 0 : grow(t, washDA(k), .14));
+      STM.forEach((m, i) => { const k = ease(ramp(t, tStart - .05 + .35 * i, tStart + .95 + .35 * i)); m.userData.clip.constant = lerp(-.3, LS + 1.2, k); m.visible = k > .001; });
       setWrite(daHead, 18.3, 31.1, ramp(t, tSlow + 1.2, tRatio + .3));
       setInst(FPA, k => bare.has(k) ? 0 : pop(t, stR(bi[k])));
       setInst(DOT, k => pop(t, tg(k), .1), k => { if (!bare.has(k) || t < moveAt(k)) return PD[k]; const u = ease3(ramp(t, moveAt(k), moveAt(k) + .85)), D = PV(dest[k]);
         return { x: lerp(PD[k].x, D.x, u), z: lerp(PD[k].z, D.z, u) }; });
       setInst(RING, k => bare.has(k) ? pop(t, ringAt(k), .14) * (1 - .999 * ramp(t, moveAt(k) + .55, moveAt(k) + .95)) : 0, k => { if (!bare.has(k) || t < moveAt(k)) return PD[k]; const u = ease3(ramp(t, moveAt(k), moveAt(k) + .85)), D = PV(dest[k]); return { x: lerp(PD[k].x, D.x, u), z: lerp(PD[k].z, D.z, u) }; });
-      setInst(UP, k => destSet.includes(k) ? pop(t, upAt(k), .12) : 0);
+      { const P = UP.userData.P; for (let k = 0; k < 100; k++) { const g = destSet.includes(k) ? ease(ramp(t, upAt(k), upAt(k) + .6)) : 0;   // grows from its base
+        _m4.compose(V(P[k].x, UP.userData.y, P[k].z + .27 * (1 - g)), _q.set(0, 0, 0, 1), V(g ? 1 : 1e-4, 1, Math.max(1e-4, g))); UP.setMatrixAt(k, _m4); } UP.instanceMatrix.needsUpdate = true; }
       setWrite(SCHM, SCH.x, SCH.x + SCH.w, ramp(t, tLowest - .05, tLowest + 1.3));
       setWrite(schRing, RX - 1.25, RX + 1.25, ramp(t, tLowest + 1.35, tLowest + 1.85));
       // red pencil on the phases
@@ -321,13 +331,13 @@ export default async function () {
       return { cam, dof: { focus: cam.p.distanceTo(cam.l), aperture: .00025 }, exposure: 1.0, shadow: false };
     },
     ov(t) {
-      const ratioPart = t >= tSlow + .3, ilA = vis(t, tCompete - .2, tPointer - .3);
+      const ratioPart = t >= tSlow + .3, ilA = vis(t, tCompete - .2, tE033 - .1);
       let h = badges(ilA > .5 ? ['M', 'IL'] : ['M'], vis(t, T0 + .3))
         + credit(ratioPart ? 'Census Bureau: New Residential Construction (completions); CPS Table HH-1 (households)' : 'Census Bureau: New Residential Construction, single-family starts (first estimates)', t < tSlow + .3 ? vis(t, T0 + .6, tSlow) : vis(t, tSlow + .5));
       // the plat's key, top left
       const k1 = vis(t, tStart + .2, tSlow - .2);
       if (k1 > .001) h += `<div style="${CARD};left:72px;top:${122 + 8 * (1 - k1)}px;opacity:${k1.toFixed(3)};display:flex;align-items:center;gap:14px;padding:10px 20px 10px 16px;font:700 28px/1.2 Inter">${FOOT_SVG(INK, 34)}<span>1 lot = 10,000 single-family homes started</span></div>`;
-      const k2 = vis(t, t2010s + .2, tPointer - .3), k2r = vis(t, tHundred);
+      const k2 = vis(t, t2010s + .2, tE033 - .1), k2r = vis(t, tHundred);
       if (k2 > .001) h += `<div style="${CARD};left:72px;top:${122 + 56 * ilA + 8 * (1 - k2)}px;opacity:${k2.toFixed(3)};padding:10px 20px 12px 16px;font:700 27px/1.5 Inter">
         <div style="font:800 24px Inter;color:#7a241c;letter-spacing:.06em">DETAIL A · THE 2010s, PER 100 HOUSEHOLDS</div>
         <div>${DOT_SVG(28)} households added: 100</div><div style="opacity:${vis(t, tCompl).toFixed(3)}">${FOOT_SVG(INK, 30)}&nbsp; homes completed: 84</div>
@@ -338,7 +348,7 @@ export default async function () {
       h += fig(96, 690, vis(t, t430 - .1, t25 - .4), 'about 430,000', '', `2011 · <span style="color:${RED}">down three-quarters</span> · 43 lots`);
       h += fig(96, 690, vis(t, t940 - .1, tSlow - .2), 'about 940,000', '', `2025 · 94 lots<span style="opacity:${vis(t, t45).toFixed(3)}"> · <span style="color:${RED}">still 45% below the peak</span></span>`);
       // the 2010s figure, pinned to the paper beside the lots
-      const P84 = proj(w, V(SCH.x + .2, 0, 9.9)), r84 = vis(t, t84 - .05, tLowest - .55), ill = vis(t, tMore - .1, tPointer - .4);
+      const P84 = proj(w, V(SCH.x + .2, 0, 9.9)), r84 = vis(t, t84 - .05, tLowest - .55), ill = vis(t, tMore - .1, tE033 - .25);
       if (r84 > .001) h += `<div style="position:absolute;left:${P84.x.toFixed(1)}px;top:${(P84.y + 8 * (1 - r84)).toFixed(1)}px;opacity:${r84.toFixed(3)}">
         <div class="fig" style="position:static;font-size:116px;color:#8a2a20;text-shadow:0 2px 18px rgba(250,246,238,1)">84<span style="font:600 42px Fraunces;color:#1d2430;margin-left:14px">homes completed</span></div>
         <div style="${CARD};position:static;display:inline-block;margin-top:6px;font:700 32px/1.25 Inter">per 100 households added · 2010s</div></div>`;
@@ -350,12 +360,14 @@ export default async function () {
   };
   window.SFX = SFX;
   SFX.push({ t: T0, kind: 'room', world: 'desk81', until: T1, gain: .45 });
-  for (const [a, b] of [[t05 - .1, tBuild], [tHomes05 - .1, t11 + .1], [tE11 + .2, t25 + .6], [tStill - .05, t45 + .8], [tSlow + .2, tRatio - .1], [tE033 - .12, tPointer + .45]])
+  for (const [a, b] of [[t05 - .1, tBuild], [tHomes05 - .1, t11 + .1], [tE11 + .2, t25 + .6], [tStill - .05, t45 + .8], [tSlow + .2, tRatio - .1], [tE033, tPointer + .45]])
     SFX.push({ t: a, kind: 'whoosh', dur: b - a, gain: .22 });
   SFX.push({ t: tStill + .1, kind: 'pen', dur: 1.2, gain: .7 }, { t: t45 - .1, kind: 'pen', dur: .7, gain: 1 }, { t: tPeak - .2, kind: 'pen', dur: .5, gain: .9 });
   SFX.push({ t: tSlow + 1.2, kind: 'pen', dur: 1.1, gain: .8 }, { t: tLowest - .05, kind: 'pen', dur: 1.3, gain: .8 }, { t: tLowest + 1.35, kind: 'pen', dur: .5, gain: .9 });
   for (const k of bareList) SFX.push({ t: ringAt(k), kind: 'pen', dur: .08, gain: .45 });
-  SFX.push({ t: tCompete - .15, kind: 'paper', dur: .9, gain: .35 });
+  SFX.push({ t: tCompete - .15, kind: 'paper', dur: 1.9, gain: .35 });
+  [0, 1, 2].forEach(i => SFX.push({ t: tStart - .05 + .35 * i, kind: 'pen', dur: 1.0, gain: .45 }));
+  SFX.push({ t: tRatio - .05, kind: 'pen', dur: 1.9, gain: .6 }, { t: tFin - .05, kind: 'pen', dur: 1.8, gain: .4 }, { t: t45 + .8, kind: 'whoosh', dur: tSlow - t45 - .6, gain: .14 });
   for (let j = 0; j < destSet.length; j += 3) SFX.push({ t: upAt(destSet[j]), kind: 'pen', dur: .08, gain: .5 });
   [[tPointer + .25, 1.05], [tDemol - .15, .7], [tManu - .15, .85], [tNone - .1, 1.5]].forEach(([a, d]) => SFX.push({ t: a, kind: 'pen', dur: d, gain: .9 }));
   DOCS.forEach(D => SFX.push({ t: D.a, kind: 'paper', dur: .35, gain: .6 }, { t: D.a + .25, kind: 'marker', dur: .45, gain: .7 }));
