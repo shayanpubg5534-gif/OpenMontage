@@ -290,7 +290,7 @@ export default async function () {
     camPath([{ t: tE04 + .1, p: [5.9, 12.45, 19.6], l: [.6, 9.1, -3], fov: 36 }, { t: tRates + .55, ...K04 }]),
     camPath([{ t: tRates + .55, ...K04 }, { t: tGo, p: [11.6, 16.6, 33], l: [.4, 13.9, -10], fov: 37 }], { out: false }),
     camPath([{ t: tGo, p: [11.6, 16.6, 33], l: [.4, 13.9, -10], fov: 37 }, { t: tHouse + .45, ...HOUSE }]),
-    camPath([{ t: tHouse + .45, ...HOUSE }, { t: CUTR, p: [12.0, 11.4, 12.5], l: [7.4, 8.4, .7], fov: 30 }], { out: false }),
+    camPath([{ t: tHouse + .45, ...HOUSE }, { t: CUTR, p: [11.0, 10.6, 10.6], l: [7.5, 8.3, .8], fov: 30 }], { out: false }),   // 7C review: a push onto the tag (the old drift read as a 1.3 s hold)
     camPath([{ t: CUTR, ...RUL0 }, { t: U0 + .2, ...RUL0b }], { in: false, out: false }),
     camPath([{ t: U0 + .2, ...RUL0b }, { t: U1 + .1, ...DIFF }]),
     camPath([{ t: U1 + .1, ...DIFF }, { t: tEnd + 1.0, ...DIFF2 }], { in: false }),
