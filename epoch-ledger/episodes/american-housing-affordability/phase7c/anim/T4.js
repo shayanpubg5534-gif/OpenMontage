@@ -329,9 +329,9 @@ export default async function () {
       if (k1 > .001) h += `<div style="${CARD};left:72px;top:${122 + 8 * (1 - k1)}px;opacity:${k1.toFixed(3)};display:flex;align-items:center;gap:14px;padding:10px 20px 10px 16px;font:700 28px/1.2 Inter">${FOOT_SVG(INK, 34)}<span>1 lot = 10,000 single-family homes started</span></div>`;
       const k2 = vis(t, t2010s + .2, tPointer - .3), k2r = vis(t, tHundred);
       if (k2 > .001) h += `<div style="${CARD};left:72px;top:${122 + 56 * ilA + 8 * (1 - k2)}px;opacity:${k2.toFixed(3)};padding:10px 20px 12px 16px;font:700 27px/1.5 Inter">
-        <div style="font:800 24px Inter;color:#7a241c;letter-spacing:.06em">DETAIL A · THE 2010s</div>
-        <div>${DOT_SVG(28)} 1 of every 100 households added</div><div style="opacity:${vis(t, tCompl).toFixed(3)}">${FOOT_SVG(INK, 30)}&nbsp; home completed</div>
-        <div style="opacity:${k2r.toFixed(3)}">${RING_SVG(30)} no new home to match</div></div>`;
+        <div style="font:800 24px Inter;color:#7a241c;letter-spacing:.06em">DETAIL A · THE 2010s, PER 100 HOUSEHOLDS</div>
+        <div>${DOT_SVG(28)} households added: 100</div><div style="opacity:${vis(t, tCompl).toFixed(3)}">${FOOT_SVG(INK, 30)}&nbsp; homes completed: 84</div>
+        <div style="opacity:${k2r.toFixed(3)}">${RING_SVG(30)} no new home to match: 16</div></div>`;
       const D = docAt(t); if (D) h += docOv(D, t);
       // the year's figure, low left, as its stamps run
       h += fig(96, 690, vis(t, t17 - .05, t11 - .4), 'about 1.7', 'million', '2005 single-family starts · 171 lots');
