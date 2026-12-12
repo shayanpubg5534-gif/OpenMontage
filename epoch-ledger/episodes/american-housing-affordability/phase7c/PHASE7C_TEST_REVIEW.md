@@ -42,7 +42,20 @@ T4 has no photographs. The Library of Congress searches recorded in `ASSETS_RIGH
 
 ## Self-critique against your conditions
 
-{{CRITIQUE}}
+I reviewed the rendered frames, the contact strips and the phone sheets of both clips and fixed what failed before sending anything. Two failures came out of that review.
+
+- T1, the last shot. Before it unfolded, the folded 1981 rule read as a plain white block for about a second, and the price tag "3.6 yrs of income" was cut off by the frame edge through the clip's final hold. The rule is now seen on its hinged edge, where the stacked leaves and brass rivets make it a folding rule, and the final framing is wider so the coupon book, both readings, the bracket and the whole tag are in frame. Frames 1200 to 1428 were re-rendered.
+- T4, held frames. The first render had six stretches of 1.1 to 2.2 s where nothing changed while the narrator spoke, and 36% of its frames measured as still. A top-down drawing lacks the small light changes that keep a 3D room alive, so a slow camera drift reads as a still. Each hold now has an action tied to its words. The three phases are surveyed in, entrance outward, on "Start with the bust", so the viewer sees three equal streets before any is built. The camera pushes into the gap on "still 45% below that peak". Detail A's 100 lots are drafted row by row on "a simple ratio". On "fewer homes are finished than households form", the 84 built lots take the same wash that marks built lots on the plat, and the 16 bare ones stand out. The 16 households double up with neighbors one after another, and the arrows rise on "push prices and rents up". Seven of thirteen chunks were re-rendered.
+
+Condition 4 (archival only where it earns its place): covered above. T4 has none, and the 1973 print in T1 is marginal.
+
+Condition 5 (drafting must not become a formula): in these tests the drafting register appears only in T4, while T1 puts an instrument in lived-in rooms. T4 avoids the clichés of the register: no blue sheets, no hand with a pencil, no unrolling paper, no ruler laid on the drawing. The danger lies in the film as planned, where it reaches six sequences; see the risks below.
+
+Condition 6 (discovery rather than displayed numbers): the plat lets the viewer find two things alone. The 2011 phase is surveyed and staked to the end but built only partway, so the bust reads as land that was ready and left empty. When the camera rises, the three phases, shaded in one sweep, make the shape of the bust without a chart. In Detail A, the 16 households with no new home are ringed before "84" is explained, and they are the ones who double up on "compete". In T1 the same rule is shorter in 1970 and longer again in 1981, so "more than two years sooner" is a length you can see. The weak spot is T4's decade schedule (98, 118, 117, 122, 84): it is a printed table, on screen 4.4 s, and the one moment in T4 where numbers are displayed rather than found.
+
+Condition 7 (Episode 005's ambition without its techniques; nothing childish): T4 has no characters, toy houses or rooms. T1 keeps two 3D sets from 7B, the 1970 kitchen and the 1981 desk. They are dressed to their years and lit as places, but they are the closest these tests come to "a 3D room", and I would not add more rooms of that kind. Episode 005's signatures are absent (the ink line linking entries, a visible pen, the ledger book, flying pages). The nearest echo is that the title-block notes letter themselves on from left to right. No pen is shown, but I would keep that reveal rare.
+
+Condition 8 (the folding rule): it reads at once as a measuring rule, and "1 leaf = 1 year of saving 10% of median household income" is printed on leaf 1 as it is spoken. On a phone the leaf numerals and the readings 9.5, 5.4 and 7.2 read in every close shot. Two weaknesses remain. The wide shot that shows all of the model's fine print lasts about a second, and the grey fine print ("no interest, prices and pay held still") is too small and faint to read on a phone in that time. The hook's click-open is the most decorative use of the rule; it lasts 2.2 s and lands on the spoken number, so I kept it. I do not find the concept gimmicky, because every fold or unfold is a year gained or lost and the rule never moves without a number attached. If it strikes you otherwise, the fallback keeps the rule but drops the folding: it simply lies open at each reading.
 
 ## Storyboard and pacing revalidation
 
@@ -54,7 +67,12 @@ T4 has no photographs. The Library of Congress searches recorded in `ASSETS_RIGH
 
 ## Risks for full production
 
-{{RISKS}}
+- The drafting register is planned for six sequences: C1 (door elevation), E1 (floor plan), J1 (two walls), K1 (dated drawing set), N1 (this plat) and O1 (one lot's sheet), and the door elevation returns in M and Q. That is the repetition condition 5 warns against. I recommend keeping it where it does something no other medium can (E, the house at true area; N and O, the plat and one lot) and taking J and K off the table. For J, the two walls can be carried by the two instruments the film has already taught, the rule for the entry wall and the month calendar for the payment wall, set in the 1981 and 2025 places so that "reversed" is the two instruments trading heights. For K, keep K2 (one loan's statement) and K3 (the peaks chart) and drop the dated drawing set. Both changes need your approval, and I would storyboard them before production.
+- The folding rule is planned for A, B, D, H, M and Q. Rulers are on condition 5's list too. I recommend the rule only in the open (A, B), in D where the clock is defined, and in Q as the bookend; in H and M the clock reading can sit in each scene's own device.
+- T4's Detail A is a block of 100 lots, and P1 (investors, 40 s later) is a 100-home grid. That is the same device twice. P1's real job is the switch of base (3 of 100 rentals against no more than about 3 of 100 homes), which a single strip whose length changes would show without echoing Detail A.
+- Phone legibility. T1's fine print needs to be larger, at full contrast and held longer, or given its own beat. T4's lots read as texture on a phone, so the counts are carried by the large figures and labels, which do read.
+- Render cost. T4 took about 4.4 s per frame per worker at 1440p and T1's desk about 6.5. The full film will need several hours of rendering per act on this container, so it should be rendered act by act with the same chunked, resumable queue.
+- Archival access is unchanged: the National Archives file host will be requested once the first keyed catalogue response names it, and Internet Archive file hosts one item at a time after verification.
 
 ## Files and backup
 
