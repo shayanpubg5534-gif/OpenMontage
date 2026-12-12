@@ -318,6 +318,7 @@ export default async function () {
         _m4.compose(V(P[k].x, UP.userData.y, P[k].z + .27 * (1 - g)), _q.set(0, 0, 0, 1), V(g ? 1 : 1e-4, 1, Math.max(1e-4, g))); UP.setMatrixAt(k, _m4); } UP.instanceMatrix.needsUpdate = true; }
       setWrite(SCHM, SCH.x, SCH.x + SCH.w, ramp(t, tLowest - .05, tLowest + 1.3));
       setWrite(schRing, RX - 1.25, RX + 1.25, ramp(t, tLowest + 1.35, tLowest + 1.85));
+      { const f = 1 - ease(ramp(t, tWhen + .9, tWhen + 1.7)); SCHM.material.opacity = f; schRing.material.opacity = f; if (f < .001) SCHM.visible = schRing.visible = false; }   // 7C review: the schedule fades before the push onto the lots crops it at the frame edge
       // red pencil on the phases
       dimP.constant = lerp(s25 - .2, LS + .2, ease(ramp(t, t45 - .1, t45 + .6))); DIM.visible = t > t45 - .1;
       setWrite(dimTxt, DTX[0] - 1, DTX[1] + 1, ramp(t, t45 + .25, t45 + 1.0));
