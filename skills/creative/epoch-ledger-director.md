@@ -126,6 +126,14 @@ light left on.
   - Vary the worlds across an episode: continuity, not monotony.
   - Type colour follows the image.
 
+- **The narration chooses the medium (STANDARD §3H):**
+  - Pick each passage's medium for what it must communicate and write the reason down; there are no quotas.
+  - Archival film, photographs and documents appear only where they strengthen the narration, authenticity, emotion
+    or credibility. Never a slideshow of stills, never a document as the main visual of a sequence.
+  - No repeated mechanisms, toy sets, rigid cartoon characters or generic 3D rooms. Develop at least three concepts
+    per explanatory sequence, critique them, and record the rejected ones. Existing concepts compete; they are not
+    the default.
+
 ## 5. Choosing the medium (a reference, not a rule)
 
 | The idea is about… | Strong options |

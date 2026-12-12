@@ -423,15 +423,52 @@ allows stock media.
    more clearly than an archival image. Archival and animated material are joined with motivated transitions (the
    photograph becomes an object in the animated world, a match cut on shape or light, a push through a doorway), so the
    film reads as one directed documentary rather than photographs inserted between animations.
-8. **Rough balance per episode, decided by the narration.** As a flexible guide only: about 45% authentic imagery,
-   35% original cinematic animation, 15% animated charts and models, 5% typography and titles. The narration decides
-   each shot's treatment, never the availability of a template or an asset.
+8. **No quotas.** The medium of every passage is chosen by the narration under §3H. The percentage guide that stood
+   here (approved 2026-12-11) was withdrawn on 2026-12-12: there is no target share for archival, animation, charts
+   or type.
 9. **Asset-level register.** Each episode keeps `assets_register.json` and a readable `ASSETS_REGISTER.md`: source URL,
    archive identifier, creator, date, place, the verbatim rights statement, commercial use, modification, attribution
    or credit line, AI-processing restrictions, what was verified and against what, resolution, SHA-256 and where the
    asset is used. `scripts/source_assets.py verify` refuses stock sources and entries without provenance fields.
 10. **Storage and access** follow §3E: files go only to the private renders repository, blocked or rate-limited sources
     are switched rather than retried in loops, and nothing is purchased or subscribed without approval.
+
+## 3H. The narration chooses the medium (permanent; approved 2026-12-12)
+
+Applies to Episode 006 and every later episode, with §3F (environment) and §3G (authenticity). Each passage gets the
+treatment that best communicates that specific narration; nothing is used because it exists, is available or was used
+before.
+
+1. **Decide per passage, in writing.** For every passage the shot plan states what the viewer must understand or feel,
+   then picks among authentic moving footage, authentic photography, historical documents, original cinematic
+   animation (2D or 3D), editorial data visualization, typography and visual metaphor, with the reason. There are no
+   visual-type quotas.
+2. **Archival material is selective.** Use authentic footage, photographs and documents only where they strengthen the
+   narration, historical authenticity, emotional impact or credibility.
+   - Never insert archival material because it is available. A picture of the right period that adds nothing is filler.
+   - The film is never a photographic slideshow: no run of photographs with slow pans standing in for direction. A still
+     earns its time with a reason to look at it and a motivated move, or it cuts.
+   - Prefer real moving footage where the point is real life in motion; prefer a photograph where one frozen moment
+     carries the point.
+   - Documents are evidence moments: brief, legible, and never the dominant visual experience of a sequence.
+3. **No repeated mechanisms.** A visual device (an hourglass, a miniature house, a highlighter on a page, a
+   photograph-becomes-print move, a time front, a slow pan on a still) appears where it earns its place. It recurs within
+   an episode only as a deliberate motif with a stated reason, never as filler. Each shot plan carries a repetition
+   check, and the contact sheet of a finished sequence must not show the same mechanism doing the same job twice.
+4. **Rejected looks.** Rigid cartoon characters where real people (or no people) would serve better; toy or miniature
+   environments; generic 3D rooms; classroom slides; repetitive infographics; generic explainer staging; decorative
+   animation used as filler.
+5. **First principles for every explanatory sequence.** Before building, develop at least three genuinely different
+   visual storytelling concepts (original metaphors, archival integration, physical objects, architectural
+   visualization, editorial composition, camera choreography, transitions). Challenge each one: does it reveal the
+   mechanism, is it original, does it avoid §3H.4, does it connect emotionally, does it read on a phone, does it keep
+   every figure and qualifier? Record the chosen concept and the rejected ones with reasons. An existing concept is
+   never the default; it competes like any other.
+6. **Benchmark.** Creative ambition meets or exceeds Episode 005 without copying its environments or repeating its
+   signature transitions and metaphors (`direction/used_devices.json`).
+7. **Disclosures survive redesign.** Replacing a visual never shortens, hides or weakens a figure, qualifier or model
+   assumption. Sophistication does not mean dark backgrounds, gold light or complexity; every artistic decision serves
+   the story.
 
 ## 4. Capabilities
 
