@@ -191,45 +191,44 @@ export default async function () {
         if (a > .001 && onScreen(Pm)) { const gA = vis(t, t20 - .05), hA = vis(t, tMed - .05), yA = vis(t, t2025 - .05), bx = Pm.x - 620, by = Pm.y - 330;
           h += lead(Pm.x, Pm.y, bx + 600, by + 230, a * gA);
           h += `<div class="fig" style="left:${bx}px;top:${by + 10 * (1 - a)}px;opacity:${a};font-size:110px;color:#9a5a0c;text-shadow:0 2px 14px rgba(250,246,238,.9)">9.5<span style="font-size:50px;font-weight:600;color:#1d2430;margin-left:14px">years</span></div>`;
-          if (gA > .001) h += `<div style="${CARD};left:${bx}px;top:${by + 128 + 8 * (1 - gA)}px;opacity:${Math.min(a, gA)};width:560px">
-            <div style="font:800 32px/1.2 Inter;color:#9a5a0c;letter-spacing:2px;opacity:${yA}">2025</div>
-            <div style="font:700 40px/1.2 Inter">goal: 20% down<span style="opacity:${hA}"> on the median new home</span></div></div>`; } }
+          if (gA > .001) h += `<div style="${CARD};left:${bx}px;top:${by + 128 + 8 * (1 - gA)}px;opacity:${Math.min(a, gA)};width:600px">
+            <div style="font:800 40px/1.2 Inter;color:#9a5a0c;letter-spacing:2px;opacity:${yA}">2025</div>
+            <div style="font:700 44px/1.2 Inter">goal: 20% down<span style="opacity:${hA}"> on the median new home</span></div></div>`; } }
       // the model, on the end cap: "MODEL" on "model", "not real savings" on its words, the 7B tag's qualifiers kept
-      if (t >= KC && t < tTrack1 && t > tModel - .4 && onScreen(P0, 300)) { const mA = vis(t, tModel - .05), sA = vis(t, tReal - .05), oA = vis(t, tSav + .3);
+      if (t >= KC && t < tTrack1 && t > tModel - .4 && onScreen(P0, 300)) { const mA = vis(t, tModel - .05) * (1 - ease(ramp(t, tTrack0 - .1, tTrack0 + .3))), sA = vis(t, tReal - .05), oA = vis(t, tSav + .3);
         h += lead(P0.x, P0.y, P0.x, 330, mA);
         h += `<div style="${CARD};left:${P0.x - 60}px;top:${150 + 8 * (1 - mA)}px;opacity:${mA}"><div style="font:800 44px/1.1 Inter;color:#5a3f8c;letter-spacing:5px">MODEL</div>
-          <div style="font:600 36px/1.25 Inter;opacity:${sA}">not real savings<span style="opacity:${oA}"> · not an observed average</span></div></div>`; }
+          <div style="font:600 42px/1.25 Inter;opacity:${sA}">not real savings<span style="opacity:${oA}"> · not an observed average</span></div></div>`; }
       // one leaf = one year: a dimension string over leaf 1 on "a tenth of median household income a year"
-      if (t >= KC && t < tTrack1 && t > tTenth - .2) { const bA = vis(t, tTenth - .05), bk = ease(ramp(t, tTenth - .05, tTenth + .6)), off = .55;
+      if (t >= KC && t < tTrack1 && t > tTenth - .2) { const bA = vis(t, tTenth - .05) * (1 - ease(ramp(t, tTrack0 - .1, tTrack0 + .3))), bk = ease(ramp(t, tTenth - .05, tTenth + .6)), off = .55;
         const A = proj(wk, [X0, .05, ZR - off]), B = proj(wk, [X0 + L, .05, ZR - off]), A0 = proj(wk, [X0, .05, ZR - .14]), B0 = proj(wk, [X0 + L, .05, ZR - .14]);
         if (onScreen(A, 1400)) { const Bx = lerp(A.x, B.x, bk), By = lerp(A.y, B.y, bk), iA = vis(t, tInc - .4), yA = vis(t, tYear - .2);
           h += `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;opacity:${bA.toFixed(3)}"><g stroke="#1d2430" stroke-width="4" fill="none">
             <path d="M${A0.x} ${A0.y} L${A.x} ${A.y - 14}"/><path d="M${B0.x} ${B0.y} L${B.x} ${B.y - 14}" opacity="${bk}"/><path d="M${A.x} ${A.y} L${Bx} ${By}"/>
             <path d="M${A.x - 10} ${A.y + 10} L${A.x + 10} ${A.y - 10}"/><path d="M${B.x - 10} ${B.y + 10} L${B.x + 10} ${B.y - 10}" opacity="${bk}"/></g></svg>`;
-          h += `<div style="${CARD};left:${(A.x + B.x) / 2 - 40}px;top:${Math.min(A.y, B.y) - 150 + 8 * (1 - bA)}px;opacity:${bA}"><div style="font:800 40px/1.15 Inter">1 leaf = 1 year</div>
-            <div style="font:600 34px/1.25 Inter;opacity:${iA};max-height:${(ease(iA) * 46).toFixed(1)}px;overflow:hidden">saving 10% of median household income<span style="opacity:${yA}"> a year</span></div></div>`; } }
+          h += `<div style="${CARD};left:${(A.x + B.x) / 2 - 40}px;top:${Math.min(A.y, B.y) - 150 + 8 * (1 - bA)}px;opacity:${bA}"><div style="font:800 46px/1.15 Inter">1 leaf = 1 year</div>
+            <div style="font:600 40px/1.25 Inter;opacity:${iA};max-height:${(ease(iA) * 54).toFixed(1)}px;overflow:hidden">saving 10% of median household income<span style="opacity:${yA}"> a year</span></div></div>`; } }
       // the whole instrument: compact labels, rewritten as the time front passes each one
-      if (wide > .001) { const e0 = passed(X0), fA = vis(t, tEnd02 + .7);
+      if (wide > .001) { const e0 = passed(X0), fA = vis(t, tEnd02 + .3);   // 7C review: the fine print is never spoken, so it arrives in the pause after "2025." and stays through 1970
         h += lead(P0.x, P0.y, P0.x + 20, P0.y - 122, wide, e0 ? '#3a2414' : '#2a2f3a');
         h += `<div style="${CARD};left:${Math.max(70, P0.x - 40)}px;bottom:${1080 - P0.y + 120}px;white-space:nowrap;opacity:${wide};${e0 ? 'background:rgba(246,236,214,.94)' : ''}">
-          <div style="font:800 36px/1.1 Inter;color:${e0 ? '#7a3f12' : '#5a3f8c'};letter-spacing:4px">${e0 ? 'SAME MODEL' : 'MODEL'}</div>
-          <div style="font:600 28px/1.25 Inter">${e0 ? '1970 prices and pay' : 'not real savings'} · not an observed average</div>
-          <div style="font:600 25px/1.25 Inter;color:#4a5160;opacity:${fA}">no interest · prices and pay held still</div>
-          <div style="font:700 28px/1.25 Inter;margin-top:6px">1 leaf = 1 year of saving 10%<br>of median household income</div></div>`;
+          <div style="font:800 40px/1.1 Inter;color:${e0 ? '#7a3f12' : '#5a3f8c'};letter-spacing:4px">${e0 ? 'SAME MODEL' : 'MODEL'}</div>
+          <div style="font:600 40px/1.25 Inter">${e0 ? '1970 prices and pay' : 'not real savings · not an observed average'}</div>
+          <div style="font:600 40px/1.25 Inter;opacity:${fA}">no interest · prices and pay held still</div></div>`;   // 7C review: three lines at phone size (the unit was shown on leaf 1)
         // the 2025 reading below the mark; when the 1970 room reaches it, it shrinks to a grey ghost tag of itself
         const fx = x => x * .977 + ZR * .215, gk = t < SW0 ? 0 : clamp((dF - fx(at(9.5))) / 1.6), n25 = wide * (1 - gk), gh25 = wide * gk;
         h += lead(Pm.x, Pm.y + 4, Pm.x, Pm.y + 44, n25);
         if (n25 > .001) h += `<div style="position:absolute;right:${1920 - Pm.x - 20}px;top:${Pm.y + 44}px;opacity:${n25};display:flex;align-items:flex-start;gap:16px">
-          <div style="${CARD};position:static;width:340px;padding:10px 18px 12px"><div style="font:800 28px/1.2 Inter;color:#9a5a0c;letter-spacing:2px">2025</div><div style="font:700 29px/1.2 Inter">goal: 20% down on the median new home</div></div>
+          <div style="${CARD};position:static;padding:8px 18px 10px;font:800 40px/1.2 Inter;color:#9a5a0c;letter-spacing:2px">2025</div>
           <div class="fig" style="position:static;font-size:92px;color:#9a5a0c;text-shadow:0 2px 14px rgba(250,246,238,.95)">9.5<div style="font:600 40px Fraunces;color:#1d2430">years</div></div></div>`;
-        if (gh25 > .001) h += `<div style="position:absolute;right:${1920 - Pm.x - 20}px;top:${Pm.y - 36 - 60 * gk}px;opacity:${gh25};font:700 34px Inter;color:#3a2a1a;background:rgba(243,232,210,.88);padding:6px 16px;border-radius:8px">2025 · 9.5 years</div>`;
+        if (gh25 > .001) h += `<div style="position:absolute;right:${1920 - Pm.x - 20}px;top:${Pm.y - 36 - 60 * gk}px;opacity:${gh25};font:700 40px Inter;color:#3a2a1a;background:rgba(243,232,210,.88);padding:6px 16px;border-radius:8px">2025 · 9.5 years</div>`;
         const r70a = vis(t, t54 + .02);
         if (r70a > .001) { const Pk = proj(wk, [at(6.05), .03, ZR]);
           h += `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;opacity:${(r70a * .9).toFixed(3)}"><path d="M${Pk.x} ${Pk.y} L${Pm.x} ${Pm.y}" stroke="#5b4a3a" stroke-width="5" stroke-dasharray="16 12" fill="none"/>
             <path d="M${Pm.x} ${Pm.y - 22} L${Pm.x} ${Pm.y + 22}" stroke="#5b4a3a" stroke-width="5"/></svg>`;
           h += lead(P54.x, P54.y + 4, P54.x, P54.y + 44, r70a, '#3a2414') + `<div style="position:absolute;left:${P54.x - 46}px;top:${P54.y + 44 + 10 * (1 - r70a)}px;opacity:${r70a};display:flex;align-items:flex-start;gap:16px">
             <div class="fig" style="position:static;font-size:92px;color:#7a3f12;text-shadow:0 2px 14px rgba(250,240,220,.95)">5.4<div style="font:600 40px Fraunces;color:#2a1c10">years</div></div>
-            <div style="${CARD};position:static;width:340px;padding:10px 18px 12px;background:rgba(246,236,214,.94)"><div style="font:800 28px/1.2 Inter;color:#7a3f12;letter-spacing:2px">1970</div><div style="font:700 29px/1.2 Inter;color:#2a1c10">same goal: 20% down on the median new home</div></div></div>`; } }
+            <div style="${CARD};position:static;padding:8px 18px 10px;background:rgba(246,236,214,.94)"><div style="font:800 40px/1.2 Inter;color:#7a3f12;letter-spacing:2px">1970</div><div style="font:700 40px/1.2 Inter;color:#2a1c10">same goal</div></div></div>`; } }
       // the prints' own labels while they are in view (STANDARD §3G.4)
       const sp = vis(t, KS + .1, tDown); if (sp > .001) h += srcSpring(sp);
       const P73 = proj(wk, [pr70.m.position.x, pr70.Hh + .25, pr70.m.position.z]), c73 = vis(t, SW1 - .3) * (onScreen(P73) ? 1 : 0);
@@ -337,18 +336,18 @@ export default async function () {
       const chipA = vis(t, CUT + .25, tE04 + .2);
       if (chipA > .001) {
         const r81b = ease(ramp(t, tHeavy + .25, tHeavy + 1.05)), r25 = ease(ramp(t, t25b - .05, t25b + .75)), cA = vis(t, tHeavy + .05);
-        const row = (y, v, k, col, txt) => `<div style="display:flex;align-items:center;gap:18px;margin-top:14px;opacity:${clamp(k * 3)}"><span style="font:700 34px Inter;color:#2b1e12;width:92px">${y}</span>
-          <span style="position:relative;display:inline-block;width:380px;height:34px;background:rgba(60,45,30,.12);border-radius:4px"><span style="position:absolute;left:0;top:0;bottom:0;width:${380 * v / 50 * k}px;background:${col};border-radius:4px"></span></span>
+        const row = (y, v, k, col, txt) => `<div style="display:flex;align-items:center;gap:18px;margin-top:14px;opacity:${clamp(k * 3)}"><span style="font:700 40px Inter;color:#2b1e12;width:104px">${y}</span>
+          <span style="position:relative;display:inline-block;width:360px;height:34px;background:rgba(60,45,30,.12);border-radius:4px"><span style="position:absolute;left:0;top:0;bottom:0;width:${360 * v / 50 * k}px;background:${col};border-radius:4px"></span></span>
           <span style="font:800 44px Fraunces;color:#2b1e12;width:110px;text-align:right">${txt}</span></div>`;
-        h += `<div class="card" style="right:96px;top:150px;width:560px;padding:18px 26px 20px;opacity:${chipA};background:rgba(246,236,214,.86)">
+        h += `<div class="card" style="right:96px;top:150px;width:600px;padding:18px 26px 20px;opacity:${chipA};background:rgba(246,236,214,.86)">
           <div style="font:800 64px/1 Fraunces;color:#7a3f12">1981</div>
-          ${cA < .001 ? '' : `<div style="overflow:hidden;max-height:${cA * 400}px;opacity:${cA}"><div style="font:600 30px/1.25 Inter;color:#2b1e12;margin-top:10px">Monthly payment, <span style="${HL(ease(ramp(t, W1('c0_04.1', 'as') + .05, tShare + .4)))}">share of</span><br><span style="${HL(ease(ramp(t, tShare + .35, W1('c0_04.1', 'income') + .45)))}">median household income</span></div>
+          ${cA < .001 ? '' : `<div style="overflow:hidden;max-height:${cA * 400}px;opacity:${cA}"><div style="font:600 40px/1.25 Inter;color:#2b1e12;margin-top:10px">Monthly payment, <span style="${HL(ease(ramp(t, W1('c0_04.1', 'as') + .05, tShare + .4)))}">share of</span><br><span style="${HL(ease(ramp(t, tShare + .35, W1('c0_04.1', 'income') + .45)))}">median household income</span></div>
           ${row('1981', 41, r81b, '#b0573c', '41%')}${row('2025', 28, r25, '#6b7684', '28%')}
-          <div style="font:600 26px/1.2 Inter;color:#6a4a2a;margin-top:14px">Illustration, not observed payments</div></div>`}</div>`;
+          <div style="font:600 40px/1.2 Inter;color:#6a4a2a;margin-top:14px">Illustration,<br>not observed payments</div></div>`}</div>`;
       }
       const hA = vis(t, tLess - .1, tInModel + .5);
       if (hA > .001) h += `<div class="lbl" style="left:96px;top:${190 + 10 * (1 - hA)}px;opacity:${hA};background:rgba(246,236,214,.84);backdrop-filter:blur(8px);padding:10px 18px;border-radius:10px;color:#2b1e12">
-          <div style="font:600 30px Inter;color:#6a4a2a">price in years of income</div><div style="font:800 46px Fraunces">1981 · 3.6</div><div style="font:800 46px Fraunces;color:#5b6676">2025 · 4.8</div></div>`;
+          <div style="font:600 40px Inter;color:#6a4a2a">price in years of income</div><div style="font:800 46px Fraunces">1981 · 3.6</div><div style="font:800 46px Fraunces;color:#5b6676">2025 · 4.8</div></div>`;
       // the rule's reading: 7.2 for 1981 on "more"; the 2025 reading dashed beyond it on the same scale; the bracket
       const rA = vis(t, U1 - .05);
       if (rA > .001) { const P72 = proj(wd, [atD(7.2), top + .03, ZD]), P95 = proj(wd, [atD(9.5), top + .03, ZD]), Pe = proj(wd, [atD(8), top + .03, ZD]);
@@ -357,9 +356,9 @@ export default async function () {
           <path d="M${P72.x} ${P72.y - 26} L${P72.x} ${P72.y + 26}" stroke="#b3261e" stroke-width="6" opacity="${rA}"/>
           <path d="M${Pe.x} ${Pe.y} L${Gx} ${Gy}" stroke="#5b6676" stroke-width="5" stroke-dasharray="16 12" opacity="${.9 * vis(t, tMore - .05)}"/>
           <path d="M${P95.x} ${P95.y - 26} L${P95.x} ${P95.y + 26}" stroke="#5b6676" stroke-width="5" opacity="${dk}"/></g></svg>`;
-        h += `<div style="${CARD};left:${P72.x - 210}px;top:${P72.y + 48 + 10 * (1 - rA)}px;opacity:${rA};background:rgba(246,236,214,.95)"><div style="font:800 54px/1 Fraunces;color:#7a3f12">7.2<span style="font:600 32px Inter;margin-left:10px;color:#2b1e12">years</span></div><div style="font:800 30px/1.2 Inter;color:#7a3f12;letter-spacing:2px;margin-top:4px">1981</div></div>`;
+        h += `<div style="${CARD};left:${P72.x - 210}px;top:${P72.y + 48 + 10 * (1 - rA)}px;opacity:${rA};background:rgba(246,236,214,.95)"><div style="font:800 54px/1 Fraunces;color:#7a3f12">7.2<span style="font:600 40px Inter;margin-left:10px;color:#2b1e12">years</span></div><div style="font:800 40px/1.2 Inter;color:#7a3f12;letter-spacing:2px;margin-top:4px">1981</div></div>`;
         const g2 = vis(t, tMore + .35);
-        h += `<div style="${CARD};left:${P95.x - 40}px;top:${P95.y + 48 + 10 * (1 - g2)}px;opacity:${g2};background:rgba(240,238,232,.9)"><div style="font:800 50px/1 Fraunces;color:#4c5866">9.5<span style="font:600 30px Inter;margin-left:10px">years</span></div><div style="font:800 30px/1.2 Inter;color:#4c5866;letter-spacing:2px;margin-top:4px">2025</div></div>`;
+        h += `<div style="${CARD};left:${P95.x - 40}px;top:${P95.y + 48 + 10 * (1 - g2)}px;opacity:${g2};background:rgba(240,238,232,.9)"><div style="font:800 50px/1 Fraunces;color:#4c5866">9.5<span style="font:600 40px Inter;margin-left:10px">years</span></div><div style="font:800 40px/1.2 Inter;color:#4c5866;letter-spacing:2px;margin-top:4px">2025</div></div>`;
         const bk = ease(ramp(t, tMore + .1, tSooner + .1)), bl = vis(t, tMore + .2);
         if (bk > .001) { const yb = Math.min(P72.y, P95.y) - 60, Lb = Math.abs(P95.x - P72.x) + 50;
           h += `<svg width="1920" height="1080" style="position:absolute;left:0;top:0"><path d="M${P72.x} ${yb + 26} v-26 H${P95.x} v26" stroke="#f4ead2" stroke-width="11" fill="none" stroke-dasharray="${Lb}" stroke-dashoffset="${Lb * (1 - bk)}" opacity=".85"/><path d="M${P72.x} ${yb + 26} v-26 H${P95.x} v26" stroke="#2b1e12" stroke-width="5" fill="none" stroke-dasharray="${Lb}" stroke-dashoffset="${Lb * (1 - bk)}"/></svg>
