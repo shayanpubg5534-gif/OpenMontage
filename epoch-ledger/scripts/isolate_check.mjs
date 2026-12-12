@@ -16,15 +16,20 @@ const F = await openComposition(browser, await compositionURL(full));
 const fps = 30, snap = t => Math.round(t * fps) / fps;
 const out = {};
 for (const c of spec) {
-  const I = await openComposition(browser, await compositionURL(c.html));
   const ts = [...new Set([c.start, (c.start + c.end) / 2, c.end - 1 / fps].map(snap))].filter(t => t >= c.start && t < c.end);
-  const mismatch = [];
-  for (const t of ts) {
-    const state = async (p) => { await p.evaluate(`(${SEEK})(${t})`); return p.evaluate(STATE); };
-    if ((await state(F.page)) !== (await state(I.page))) mismatch.push(t);
+  let I = null;
+  try {   // a reduced document that cannot even be seeked (no timeline registered) is a failed chunk, not a failed check
+    I = await openComposition(browser, await compositionURL(c.html));
+    const mismatch = [];
+    for (const t of ts) {
+      const state = async (p) => { await p.evaluate(`(${SEEK})(${t})`); return p.evaluate(STATE); };
+      if ((await state(F.page)) !== (await state(I.page))) mismatch.push(t);
+    }
+    out[c.key] = { ok: !mismatch.length && !I.errors.length, frames: ts, mismatch, errors: I.errors.slice(0, 3) };
+  } catch (e) {
+    out[c.key] = { ok: false, frames: ts, mismatch: ts, errors: [String(e.message || e).split('\n')[0]] };
   }
-  out[c.key] = { ok: !mismatch.length && !I.errors.length, frames: ts, mismatch, errors: I.errors.slice(0, 3) };
-  await I.page.close();
+  if (I) await I.page.close();
 }
 await browser.close();
 console.log(JSON.stringify(out));

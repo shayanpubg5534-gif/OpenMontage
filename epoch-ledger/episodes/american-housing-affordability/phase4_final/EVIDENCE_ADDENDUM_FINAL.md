@@ -1,0 +1,8 @@
+# Final-script evidence addendum (2026-12-10)
+
+These entries support new wording in the final narration (Revision 5). The research register and the Phase 4B addendum (`../phase4b/EVIDENCE_ADDENDUM_4B.md`) are unchanged.
+
+| ID | Narration | Basis | Status | Rule |
+|---|---|---|---|---|
+| F-1 | Mechanisms, stated conditionally ("can"): a price reflects building cost, land and competition for homes (c1_06b); lock-in can mean fewer listings (c3_07); fewer completions than new households can push prices and rents up (c5_03); higher costs can stall projects (c5_05); zoning limits and long approvals can mean fewer homes where demand is highest (c5_05) | Explanatory economics, not measured effects. Context: GAO-24-106643 notes "a sharp decline in the construction of new homes beginning in 2006" (p. 6) and "low housing supply and elevated housing prices" (Highlights page). Register claims 19, 21, 21b and 24, and rule 6 | R (explanatory, unquantified) | Never sized. No factor is presented as the whole explanation (c5_01: "There's no single cause"). On screen: "how it can work", never a percentage or a share |
+| F-2 | "Access to homes and mortgage credit has not always been equal for every American, and a model of the median household can't show that." (c2_07) | A general acknowledgment, with no specific historical claim, date or statistic | R (general) | The dated version (Fair Housing Act 1968; Equal Credit Opportunity Act 1974, covering sex and marital status) is **not used**. Its primary-source host (justice.gov) is blocked in this session, and by instruction no other host was tried. It waits for your decision |

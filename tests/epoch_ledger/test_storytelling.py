@@ -11,6 +11,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / "epoch-ledger"), str(REPO / "epoch-ledger/charlab/p11")]
 from kit import treatment as TR  # noqa: E402
 import visual_map as VM  # noqa: E402
+from tests.epoch_ledger.pilot import needs_pilot_narration
 
 R2 = REPO / "epoch-ledger/charlab/p13r2"
 ACTIONS = ("k_sign", "k_sell", "k_flow", "k_issue", "k_pension", "k_stop", "k_bankrupt")
@@ -50,6 +51,7 @@ def test_beats_are_creative_choices_not_quotas():
         assert not any("beats" in w or "carry_forward" in e for w in TR.review(old)["warnings"] for e in TR.review(old)["errors"] or [""])
 
 
+@needs_pilot_narration("p13r")
 def test_regression_p13r_signing_is_flagged_and_p13r2_is_not():
     m = json.loads((REPO / "epoch-ledger/charlab/p13r/map_p13r.json").read_text())
     for k in m["concepts"]:

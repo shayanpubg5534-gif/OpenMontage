@@ -89,6 +89,36 @@ each question in the report. A "no" needs a fix or a stated reason.
       distribution and loss allocation are not confused)? Are the data genuine and sourced?
 - [ ] **Craft:** is there one focal point, motivated light, depth, readable figures and captions, and continuity?
 - [ ] **Distinctness:** could this frame belong to last week's episode? Does it reuse a logged signature device?
+- [ ] **Environment (STANDARD §3F):**
+      - Was each scene's environment, light and palette chosen for its purpose?
+      - Does the contact sheet show visibly different worlds, rather than one dark or navy-and-gold backdrop
+        repeated?
+      - Is each dark background there for a stated reason?
+      - Is the variety meaningful, not cosmetic: real places, not swapped gradients?
+      - Do camera movements and transitions vary with purpose?
+- [ ] **Authentic imagery (STANDARD §3G):**
+      - Is there no stock media of any kind, and no archival image chosen only because it looks generally suitable?
+      - Is every archival asset tied to its narration, period and subject, and present in the episode's asset
+        register with its verbatim rights statement and a passing `source_assets.py verify`?
+      - Does each one carry an honest on-screen label (type, place, real date, archive)?
+      - Is no identifiable person presented as the model's earner, buyer or household?
+      - Is no AI-generated or AI-altered image presented as archival?
+      - Do archival and animated material join through motivated transitions, so the film reads as one documentary?
+- [ ] **Medium chosen by the passage (STANDARD §3H):**
+      - Does the shot plan state, for every passage, what it must communicate and why its medium was chosen?
+      - Is each archival photograph, film clip or document there because it strengthens the narration, authenticity,
+        emotion or credibility, and not merely because it was available? Does any run of stills read as a slideshow?
+      - Does any mechanism (hourglass, miniature house, highlighter, print move, slow pan, time front) do the same job
+        twice without a stated motif reason? Check the contact sheet.
+      - Is anything a rigid cartoon character, toy set, generic 3D room, classroom slide or filler decoration?
+      - For each explanatory sequence, were at least three concepts considered and the rejected ones recorded?
+      - Is every figure, qualifier and model assumption still fully present after the redesign?
+      - Has any approved register (drafting, paper, instruments, archival prints, charts) hardened into a formula?
+        Would two neighbouring sequences look interchangeable on a contact sheet?
+      - Does each explanatory sequence have a moment where the picture shows something the words alone could not
+        (a mechanism, a proportion, a consequence), through a transformation, a motivated transition or a composition?
+      - Can a first-time viewer on a phone read each metaphor in about two seconds? Does any concept feel like a gimmick
+        once rendered? If so, it is replaced, not forced.
 - [ ] **Economy:** does every element serve the story? Is anything spectacle or filler?
 
 ## Asset policy (unchanged)

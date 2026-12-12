@@ -1,0 +1,274 @@
+{
+ "status": "proposed — awaiting user approval; script.json is unchanged",
+ "basis": "STANDARD §3D explanation design; sources in fact_check.md §B",
+ "changes": [
+  {
+   "id": "S1",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c02_02",
+    "c02_03",
+    "c02_04"
+   ],
+   "new": [
+    {
+     "id": "c02_02",
+     "text": "For the first time, a business could reach customers around the world without opening a single store, and entire industries suddenly looked vulnerable."
+    }
+   ],
+   "why": "Trim: three general lines become one, paying for the additions below."
+  },
+  {
+   "id": "S2",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c03_17"
+   ],
+   "new": [
+    {
+     "id": "c03_17",
+     "text": "In 2000, about four in ten Americans used the internet. By 2002, as the Nasdaq reached its lowest point, nearly six in ten did."
+    }
+   ],
+   "why": "Makes 'the internet was not the illusion' provable: two real lines moving in opposite directions (World Bank 43.1% → 58.8%; Nasdaq low Oct 2002)."
+  },
+  {
+   "id": "S3",
+   "tier": "core",
+   "op": "insert_after",
+   "after": "c05_15",
+   "new": [
+    {
+     "id": "c05_15a",
+     "text": "In other words, part of the chip maker's sales would be paid for with its own money."
+    }
+   ],
+   "why": "States the mechanism the loop exists to teach (ECB: reported demand is partly driven by the firm's own financing)."
+  },
+  {
+   "id": "S4",
+   "tier": "core",
+   "op": "insert_after",
+   "after": "c05_17",
+   "new": [
+    {
+     "id": "c05_17a",
+     "text": "And this is not just a thought experiment. In October 2026, the International Monetary Fund counted fourteen publicly disclosed deals since 2023: about three hundred billion dollars of investment and six hundred and fifty billion dollars of debt, in exchange for one point four trillion dollars of promised future revenue.",
+     "tts": "And this is not just a thought experiment. In October twenty twenty-six, the International Monetary Fund counted fourteen publicly disclosed deals since twenty twenty-three: about three hundred billion dollars of investment and six hundred and fifty billion dollars of debt, in exchange for one point four trillion dollars of promised future revenue."
+    }
+   ],
+   "why": "Turns the hypothetical into documented scale (IMF GFSR Oct 2026, ch. 1)."
+  },
+  {
+   "id": "S5",
+   "tier": "core",
+   "op": "insert_after",
+   "after": "c06_06",
+   "new": [
+    {
+     "id": "c06_06a",
+     "text": "By 2026, this was no longer hypothetical. The European Central Bank reported that free cash flow had turned negative for most large American cloud companies.",
+     "tts": "By twenty twenty-six, this was no longer hypothetical. The European Central Bank reported that free cash flow had turned negative for most large American cloud companies."
+    }
+   ],
+   "why": "Payoff of the 10/6/14 example: it happened (ECB FSR Nov 2026)."
+  },
+  {
+   "id": "S6",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c06_07"
+   ],
+   "new": [
+    {
+     "id": "c06_07",
+     "text": "In October 2026, the IMF reported that these companies' share of global investment-grade bond issuance had risen from less than one percent in 2024 to ten percent, and warned that weaker returns from AI could make that debt harder to repay.",
+     "tts": "In October twenty twenty-six, the I.M.F. reported that these companies' share of global investment-grade bond issuance had risen from less than one percent in twenty twenty-four to ten percent, and warned that weaker returns from AI could make that debt harder to repay."
+    }
+   ],
+   "why": "Same IMF claim, now with its measurable core (<1% → 10%)."
+  },
+  {
+   "id": "S7",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c06_16"
+   ],
+   "new": [
+    {
+     "id": "c06_16",
+     "text": "The European Central Bank notes that advanced AI chips may stay economically useful for only one to three years. Yet most large cloud companies now spread their cost over six years, and much of the debt behind them lasts even longer."
+    }
+   ],
+   "why": "Replaces an abstract summary ('a fundamental tension') with the actual mismatch (ECB: economic life 1–3 y; accounting life 3 → 6 y; debt maturity longer). On screen: 'Buildings and power last far longer · ECB'."
+  },
+  {
+   "id": "S8",
+   "tier": "core",
+   "op": "insert_after",
+   "after": "c07_15",
+   "new": [
+    {
+     "id": "c07_16",
+     "text": "There is another difference, and it may matter most."
+    },
+    {
+     "id": "c07_17",
+     "text": "The dot-com boom was paid for largely with shareholders' money. When it collapsed, shareholders absorbed most of the losses, and the European Central Bank describes the recession that followed as shallow."
+    },
+    {
+     "id": "c07_18",
+     "text": "Debt is different. Lenders expect to be repaid, and when they are not, the losses can spread far beyond the companies that borrowed."
+    }
+   ],
+   "why": "The decisive answer to 'bigger?': who is forced to absorb the loss (ECB: shallow recession thanks to equity finance; shift to debt recalls subprime)."
+  },
+  {
+   "id": "S9",
+   "tier": "optional",
+   "op": "insert_after",
+   "after": "c07_18",
+   "new": [
+    {
+     "id": "c07_19",
+     "text": "In 1873, the bank financing America's Northern Pacific Railway collapsed when it could not sell enough of the railway's bonds, helping to set off a nationwide financial panic."
+    }
+   ],
+   "why": "Real historical case that links the ECB's own railway benchmark (2.24% of GDP) to a debt-financed panic. Needs primary verification (loc.gov) before narration."
+  },
+  {
+   "id": "S10",
+   "tier": "optional",
+   "op": "insert_after",
+   "after": "c05_17a",
+   "new": [
+    {
+     "id": "c05_17b",
+     "text": "The internet boom had its own version. Telecom equipment makers lent billions of dollars to young network companies so they could buy that equipment, and when many of those customers failed, the lenders were left with the losses."
+    }
+   ],
+   "why": "The precise historical precedent of circular financing (Lucent/Nortel vendor financing). Needs sec.gov to verify the filings."
+  },
+  {
+   "id": "S11",
+   "tier": "core",
+   "op": "tts_overrides",
+   "lines": [
+    "c04_12",
+    "c06_07",
+    "c07_07",
+    "c07_08"
+   ],
+   "why": "Restore pronunciation fixes lost from script.json: '2026' → 'twenty twenty-six'; check '2003' (Whisper heard '2000 in three')."
+  },
+  {
+   "id": "T1",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c02_05",
+    "c02_06",
+    "c02_07",
+    "c02_08"
+   ],
+   "new": [
+    {
+     "id": "c02_05",
+     "text": "Entrepreneurs saw an enormous opportunity in online shopping, advertising, banking and communication, and investors poured money into internet companies at a remarkable pace."
+    }
+   ],
+   "why": "Trim: Four general lines become one; keeps the list of uses."
+  },
+  {
+   "id": "T2",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c04_02",
+    "c04_03",
+    "c04_04"
+   ],
+   "new": [
+    {
+     "id": "c04_02",
+     "text": "Suddenly, anyone could ask a machine to write, code or draw, and businesses began searching for ways to use it."
+    }
+   ],
+   "why": "Trim: Three general lines become one."
+  },
+  {
+   "id": "T3",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c05_07",
+    "c05_08",
+    "c05_09",
+    "c05_10",
+    "c05_11"
+   ],
+   "new": [
+    {
+     "id": "c05_07",
+     "text": "When customers spend more, chip makers sell more processors, cloud companies rent more capacity, AI developers win more customers, and investors expect higher profits."
+    }
+   ],
+   "why": "Trim: Five short lines become one sentence that still walks the chain."
+  },
+  {
+   "id": "T4",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c05_18",
+    "c05_19",
+    "c05_20"
+   ],
+   "new": [
+    {
+     "id": "c05_18",
+     "text": "Such partnerships are not necessarily fraud, and they can build useful technology. But they make it essential to ask where the revenue really comes from."
+    }
+   ],
+   "why": "Trim: Same caveat, fewer words."
+  },
+  {
+   "id": "T5",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c08_06",
+    "c08_07",
+    "c08_08"
+   ],
+   "new": [
+    {
+     "id": "c08_06",
+     "text": "And AI is already in use, helping with software development, customer support, research and administrative work, creating genuine economic benefits."
+    }
+   ],
+   "why": "Trim: Same balance point, one line."
+  },
+  {
+   "id": "T6",
+   "tier": "core",
+   "op": "replace",
+   "lines": [
+    "c10_04",
+    "c10_05",
+    "c10_06"
+   ],
+   "new": [
+    {
+     "id": "c10_04",
+     "text": "Artificial intelligence may also transform the global economy. Yet none of that rules out excessive speculation, overinvestment or disappointing returns."
+    }
+   ],
+   "why": "Trim: Same point, tighter."
+  }
+ ]
+}

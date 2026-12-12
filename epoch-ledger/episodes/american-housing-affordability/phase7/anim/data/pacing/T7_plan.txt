@@ -1,0 +1,5 @@
+HIGH   plan        0–21s  cognitive load 1.7× the budget for its pace (compositions, elements, motion, text and captions together)
+MEDIUM plan       13–25s  cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)
+MEDIUM plan       18–32s  cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)
+MEDIUM plan       19–32s  new compositions 1.2× the budget for its pace: develop within a composition instead of replacing it
+{"pacing": {"high": 1, "medium": 3, "info": 0}}

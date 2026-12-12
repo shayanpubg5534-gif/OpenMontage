@@ -1,0 +1,150 @@
+{
+ "episode": "american-housing-affordability",
+ "test": "T4",
+ "phase": "7C",
+ "t0": 657.5,
+ "t1": 720.0,
+ "duration": 62.5,
+ "shots": [
+  {
+   "id": "ov01_empty_plat",
+   "t0": 657.5,
+   "t1": 660.024,
+   "pace": "explain"
+  },
+  {
+   "id": "e01_2005_entrance_stamps",
+   "t0": 660.024,
+   "t1": 662.084,
+   "pace": "explain"
+  },
+  {
+   "id": "e02_2005_run_to_end",
+   "t0": 662.084,
+   "t1": 665.964,
+   "pace": "explain"
+  },
+  {
+   "id": "e03_2011_stakes",
+   "t0": 665.964,
+   "t1": 670.689,
+   "pace": "explain"
+  },
+  {
+   "id": "e04_2011_empty_staked_lots",
+   "t0": 670.689,
+   "t1": 674.929,
+   "pace": "explain"
+  },
+  {
+   "id": "e05_2025_stamps",
+   "t0": 674.929,
+   "t1": 680.515,
+   "pace": "explain"
+  },
+  {
+   "id": "ov02_shaded_bust_45pct",
+   "t0": 680.515,
+   "t1": 684.128,
+   "pace": "explain"
+  },
+  {
+   "id": "da01_detail_a_households",
+   "t0": 684.128,
+   "t1": 695.952,
+   "pace": "explain"
+  },
+  {
+   "id": "da02_decade_schedule",
+   "t0": 695.952,
+   "t1": 700.646,
+   "pace": "explain"
+  },
+  {
+   "id": "da03_doubling_up",
+   "t0": 700.646,
+   "t1": 709.246,
+   "pace": "explain"
+  },
+  {
+   "id": "tb01_title_block_notes",
+   "t0": 709.246,
+   "t1": 720.0,
+   "pace": "explain"
+  }
+ ],
+ "text": [
+  {
+   "text": "1 lot = 10,000 single-family homes started (plat key)",
+   "t0": 657.8,
+   "t1": 683.728,
+   "role": "key"
+  },
+  {
+   "text": "about 1.7 million, 2005 starts, 171 lots",
+   "t0": 663.054,
+   "t1": 666.649,
+   "role": "key"
+  },
+  {
+   "text": "Census release Jan. 19, 2006: 1,714.3 thousand",
+   "t0": 664.004,
+   "t1": 665.604,
+   "role": "key"
+  },
+  {
+   "text": "about 430,000, 2011, down three-quarters, 43 lots",
+   "t0": 672.929,
+   "t1": 675.185,
+   "role": "key"
+  },
+  {
+   "text": "Census release Jan. 19, 2012: 428.6 thousand",
+   "t0": 673.529,
+   "t1": 675.129,
+   "role": "key"
+  },
+  {
+   "text": "about 940,000, 2025, 94 lots, still 45% below the peak",
+   "t0": 678.045,
+   "t1": 683.728,
+   "role": "key"
+  },
+  {
+   "text": "Census release Feb. 18, 2026: 943.0 thousand",
+   "t0": 678.695,
+   "t1": 680.295,
+   "role": "key"
+  },
+  {
+   "text": "84 homes completed per 100 households added, 2010s",
+   "t0": 691.742,
+   "t1": 695.702,
+   "role": "key"
+  },
+  {
+   "text": "decade schedule 98/118/117/122/84, March to March",
+   "t0": 696.202,
+   "t1": 700.646,
+   "role": "key"
+  },
+  {
+   "text": "more buyers and renters for each home; can push prices and rents up (illustration)",
+   "t0": 704.186,
+   "t1": 709.19,
+   "role": "key"
+  },
+  {
+   "text": "A POINTER, NOT A SHORTAGE COUNT",
+   "t0": 710.296,
+   "t1": 720.0,
+   "role": "key"
+  },
+  {
+   "text": "1. leaves out demolitions; 2. manufactured homes; 3. no published shortage estimate cleared our checks",
+   "t0": 713.483,
+   "t1": 720.0,
+   "role": "key"
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "plan": {
+  "findings": [
+   {
+    "severity": "high",
+    "where": "0–21s",
+    "msg": "cognitive load 1.7× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "13–25s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "18–32s",
+    "msg": "cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "19–32s",
+    "msg": "new compositions 1.2× the budget for its pace: develop within a composition instead of replacing it"
+   }
+  ],
+  "series": [
+   {
+    "a": 0,
+    "load": 11.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 1,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 2,
+    "load": 13.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 3,
+    "load": 14.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 4,
+    "load": 15.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 5,
+    "load": 15.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 6,
+    "load": 15.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 7,
+    "load": 15.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 8,
+    "load": 14.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 9,
+    "load": 12.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 10,
+    "load": 13.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 11,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 12,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 13,
+    "load": 11.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 14,
+    "load": 10.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 15,
+    "load": 10.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 16,
+    "load": 8.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 17,
+    "load": 8.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 18,
+    "load": 11.4,
+    "budget": 9.5,
+    "compositions": 2,
+    "comp_budget": 2.2
+   },
+   {
+    "a": 19,
+    "load": 14.8,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 20,
+    "load": 12.8,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 21,
+    "load": 13.8,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 22,
+    "load": 14.1,
+    "budget": 10.0,
+    "compositions": 3,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 23,
+    "load": 9.0,
+    "budget": 10.0,
+    "compositions": 2,
+    "comp_budget": 2.4
+   }
+  ],
+  "cadence": [
+   {
+    "shot": "man_window",
+    "pace": "illustration",
+    "developments": 7,
+    "longest_gap_s": 3.3,
+    "at": 5.26
+   },
+   {
+    "shot": "woman_window",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 3.99,
+    "at": 15.32
+   },
+   {
+    "shot": "both_windows",
+    "pace": "illustration",
+    "developments": 1,
+    "longest_gap_s": 4.84,
+    "at": 22.45
+   },
+   {
+    "shot": "insert",
+    "pace": "transition",
+    "developments": 1,
+    "longest_gap_s": 1.43,
+    "at": 27.29
+   },
+   {
+    "shot": "kitchen",
+    "pace": "character",
+    "developments": 2,
+    "longest_gap_s": 2.21,
+    "at": 30.85
+   }
+  ],
+  "summary": {
+   "high": 1,
+   "medium": 3,
+   "info": 0
+  }
+ }
+}

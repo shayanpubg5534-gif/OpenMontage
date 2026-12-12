@@ -1,0 +1,3 @@
+# media stays in the private renders repo
+*.png
+__pycache__/

@@ -1,0 +1,167 @@
+{
+ "episode": "american-housing-affordability",
+ "test": "T5",
+ "duration": 31.067,
+ "words": "/home/user/OpenMontage/epoch-ledger/episodes/american-housing-affordability/phase7/anim/data/pacing/T5_words.json",
+ "shots": [
+  {
+   "id": "counter",
+   "t0": 0.0,
+   "t1": 6.761,
+   "pace": "emotional"
+  },
+  {
+   "id": "hall",
+   "t0": 6.761,
+   "t1": 31.067,
+   "pace": "emotional"
+  }
+ ],
+ "events": [
+  {
+   "id": "T5e0",
+   "t": 0.0,
+   "medium": "cut"
+  },
+  {
+   "id": "T5e1",
+   "t": 3.172,
+   "medium": "camera",
+   "motivated": "settle on the 2025 glass as the assumption is stated"
+  },
+  {
+   "id": "T5e2",
+   "t": 3.272,
+   "medium": "graphic"
+  },
+  {
+   "id": "T5e3",
+   "t": 5.132,
+   "medium": "graphic"
+  },
+  {
+   "id": "T5e4",
+   "t": 5.332,
+   "medium": "camera",
+   "motivated": "push to the still price tag and into the glass"
+  },
+  {
+   "id": "T5e5",
+   "t": 6.761,
+   "medium": "cut"
+  },
+  {
+   "id": "T5e6",
+   "t": 7.061,
+   "medium": "3d"
+  },
+  {
+   "id": "T5e7",
+   "t": 8.911,
+   "medium": "camera",
+   "motivated": "pull back down the hall"
+  },
+  {
+   "id": "T5e8",
+   "t": 8.504,
+   "medium": "graphic"
+  },
+  {
+   "id": "T5e9",
+   "t": 13.294,
+   "medium": "prop"
+  },
+  {
+   "id": "T5e10",
+   "t": 15.684,
+   "medium": "data"
+  },
+  {
+   "id": "T5e11",
+   "t": 19.061,
+   "medium": "prop"
+  },
+  {
+   "id": "T5e12",
+   "t": 20.251,
+   "medium": "data"
+  },
+  {
+   "id": "T5e13",
+   "t": 22.324,
+   "medium": "graphic"
+  },
+  {
+   "id": "T5e14",
+   "t": 25.104,
+   "medium": "data"
+  },
+  {
+   "id": "T5e15",
+   "t": 26.964,
+   "medium": "data"
+  }
+ ],
+ "text": [
+  {
+   "text": "modeled years to save a 20% down payment",
+   "t0": 0.05,
+   "t1": 3.022,
+   "role": "key"
+  },
+  {
+   "text": "Model: 20% down ÷ 10% of median household income a year, same model each year, not observed savings",
+   "t0": 1.3,
+   "t1": 6.761,
+   "role": "support"
+  },
+  {
+   "text": "the model assumes, prices wait while you save",
+   "t0": 3.272,
+   "t1": 6.761,
+   "role": "key"
+  },
+  {
+   "text": "1970, 2025, medians, nominal dollars",
+   "t0": 8.504,
+   "t1": 31.067,
+   "role": "support"
+  },
+  {
+   "text": "Census Bureau: CPS ASEC H-5; New Residential Sales",
+   "t0": 12.964,
+   "t1": 31.067,
+   "role": "support"
+  },
+  {
+   "text": "household income ×10, median, 1970–2025",
+   "t0": 15.634,
+   "t1": 31.067,
+   "role": "key"
+  },
+  {
+   "text": "ribbons: ratio of the two changes only, not to scale",
+   "t0": 15.984,
+   "t1": 31.067,
+   "role": "support"
+  },
+  {
+   "text": "new home price ×18, median, 1970–2025",
+   "t0": 20.201,
+   "t1": 31.067,
+   "role": "key"
+  },
+  {
+   "text": "the gap, 18 against 10",
+   "t0": 22.374,
+   "t1": 31.067,
+   "role": "key"
+  },
+  {
+   "text": "5.4, 9.5 years, modeled, 1970, 2025",
+   "t0": 25.054,
+   "t1": 31.067,
+   "role": "key"
+  }
+ ]
+}

@@ -1,0 +1,1130 @@
+{
+ "total": 968.24,
+ "segments": [
+  {
+   "id": "c0_01.1",
+   "text": "Nine and a half years.",
+   "spoken": "Nine and a half years.",
+   "key": "5239b9dd93d3",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_5239b9dd93d3.wav",
+   "start": 0.1,
+   "end": 1.79
+  },
+  {
+   "id": "c0_01.2",
+   "text": "Not to pay off a house.",
+   "spoken": "Not to pay off a house.",
+   "key": "4025383009f1",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_4025383009f1.wav",
+   "start": 2.34,
+   "end": 3.903
+  },
+  {
+   "id": "c0_01.3",
+   "text": "Just to save the down payment.",
+   "spoken": "Just to save the down payment.",
+   "key": "f4e6ec03ee02",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_f4e6ec03ee02.wav",
+   "start": 4.453,
+   "end": 6.723
+  },
+  {
+   "id": "c0_02.1",
+   "text": "That's a model, not real savings: a tenth of median household income a year, put toward twenty percent down on the median new home, in 2025.",
+   "spoken": "That's a model, not real savings: a tenth of median household income a year, put toward twenty percent down on the median new home, in 2025.",
+   "key": "9b22197a4d83",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_9b22197a4d83.wav",
+   "start": 7.273,
+   "end": 18.638
+  },
+  {
+   "id": "c0_03.1",
+   "text": "For 1970, the same model gives five point four years.",
+   "spoken": "For 1970, the same model gives five point four years.",
+   "key": "c96bc9aff956",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_c96bc9aff956.wav",
+   "start": 19.188,
+   "end": 24.244
+  },
+  {
+   "id": "c0_04.1",
+   "text": "Yet the math for 1981 gives a heavier monthly payment than in 2025, as a share of household income.",
+   "spoken": "Yet the math for 1981 gives a heavier monthly payment than in 2025, as a share of household income.",
+   "key": "8416d70b7fd0",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_8416d70b7fd0.wav",
+   "start": 24.794,
+   "end": 34.764
+  },
+  {
+   "id": "c0_04.2",
+   "text": "Mortgage rates averaged more than fourteen percent.",
+   "spoken": "Mortgage rates averaged more than fourteen percent.",
+   "key": "9f31289cf124",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_9f31289cf124.wav",
+   "start": 35.314,
+   "end": 38.682
+  },
+  {
+   "id": "c0_05.1",
+   "text": "But the house itself cost those buyers less of their income, and in the model, their down payment came more than two years sooner.",
+   "spoken": "But the house itself cost those buyers less of their income, and in the model, their down payment came more than two years sooner.",
+   "key": "c7f7f93e010e",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_c7f7f93e010e.wav",
+   "start": 39.232,
+   "end": 47.185
+  },
+  {
+   "id": "c0_06.1",
+   "text": "Since then, the barrier has shifted, from the monthly payment toward the door itself: the money it takes to get in.",
+   "spoken": "Since then, the barrier has shifted, from the monthly payment toward the door itself: the money it takes to get in.",
+   "key": "70953a07de52",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_70953a07de52.wav",
+   "start": 47.735,
+   "end": 54.695
+  },
+  {
+   "id": "c0_07.1",
+   "text": "And for one kind of household, that door has hardly moved in nearly forty years.",
+   "spoken": "And for one kind of household, that door has hardly moved in nearly forty years.",
+   "key": "0aeb57dc353d",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_0aeb57dc353d.wav",
+   "start": 55.245,
+   "end": 60.464
+  },
+  {
+   "id": "c1_01.1",
+   "text": "Call it the down-payment clock.",
+   "spoken": "Call it the down-payment clock.",
+   "key": "4e9063480f20",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_4e9063480f20.wav",
+   "start": 63.514,
+   "end": 65.362
+  },
+  {
+   "id": "c1_01.2",
+   "text": "It doesn't measure how long people actually saved.",
+   "spoken": "It doesn't measure how long people actually saved.",
+   "key": "0105b97212f1",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_0105b97212f1.wav",
+   "start": 65.912,
+   "end": 69.206
+  },
+  {
+   "id": "c1_01.3",
+   "text": "It asks how long the saving would take if nothing else changed.",
+   "spoken": "It asks how long the saving would take if nothing else changed.",
+   "key": "e5d6f7e11ccb",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_e5d6f7e11ccb.wav",
+   "start": 69.756,
+   "end": 73.776
+  },
+  {
+   "id": "c1_02.1",
+   "text": "Household income here means everyone in the household combined.",
+   "spoken": "Household income here means everyone in the household combined.",
+   "key": "cd535a8b2230",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_cd535a8b2230.wav",
+   "start": 74.326,
+   "end": 78.648
+  },
+  {
+   "id": "c1_02.2",
+   "text": "The savings earn no interest, and prices and pay hold still while you save.",
+   "spoken": "The savings earn no interest, and prices and pay hold still while you save.",
+   "key": "54728c5eb8d0",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_54728c5eb8d0.wav",
+   "start": 79.198,
+   "end": 84.324
+  },
+  {
+   "id": "c1_03.1",
+   "text": "In 1970, the median new home sold for about twenty-three thousand dollars, and the median household earned under nine thousand a year.",
+   "spoken": "In 1970, the median new home sold for about twenty-three thousand dollars, and the median household earned under nine thousand a year.",
+   "key": "6eb38e0caa69",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_6eb38e0caa69.wav",
+   "start": 84.874,
+   "end": 94.95
+  },
+  {
+   "id": "c1_03.2",
+   "text": "Save a tenth of that each year, and the clock reads five point four years.",
+   "spoken": "Save a tenth of that each year, and the clock reads five point four years.",
+   "key": "8df81ca7c358",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_8df81ca7c358.wav",
+   "start": 95.499,
+   "end": 100.402
+  },
+  {
+   "id": "c1_04.1",
+   "text": "In 2025, the median new home sold for about four hundred seventeen thousand dollars, against a household income of about eighty-seven thousand.",
+   "spoken": "In 2025, the median new home sold for about four hundred seventeen thousand dollars, against a household income of about eighty-seven thousand.",
+   "key": "bd38d41576dd",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_bd38d41576dd.wav",
+   "start": 100.952,
+   "end": 112.132
+  },
+  {
+   "id": "c1_04.2",
+   "text": "The clock reads nine and a half years.",
+   "spoken": "The clock reads nine and a half years.",
+   "key": "32b4db8af2f8",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_32b4db8af2f8.wav",
+   "start": 112.682,
+   "end": 115.356
+  },
+  {
+   "id": "c1_05.1",
+   "text": "It isn't the same house, or built in the same places.",
+   "spoken": "It isn't the same house, or built in the same places.",
+   "key": "ac37f9248eab",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_ac37f9248eab.wav",
+   "start": 115.906,
+   "end": 119.316
+  },
+  {
+   "id": "c1_05.2",
+   "text": "New homes grew from about fifteen hundred and sixty square feet in 1981 to over twenty-five hundred by 2014.",
+   "spoken": "New homes grew from about fifteen hundred and sixty square feet in 1981 to over twenty-five hundred by 2014.",
+   "key": "0dc0ccdc5d63",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_0dc0ccdc5d63.wav",
+   "start": 119.866,
+   "end": 130.533
+  },
+  {
+   "id": "c1_05.3",
+   "text": "They've been shrinking since, yet from 2020 to 2025 the median price per square foot still rose nearly thirty-eight percent.",
+   "spoken": "They've been shrinking since, yet from 2020 to 2025 the median price per square foot still rose nearly thirty-eight percent.",
+   "key": "da80e024574a",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_da80e024574a.wav",
+   "start": 131.083,
+   "end": 141.714
+  },
+  {
+   "id": "c1_06b.1",
+   "text": "Beyond size, a new home's price reflects what it costs to build, what the land under it costs, and how many buyers are competing for the homes available.",
+   "spoken": "Beyond size, a new home's price reflects what it costs to build, what the land under it costs, and how many buyers are competing for the homes available.",
+   "key": "84a071422c44",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_84a071422c44.wav",
+   "start": 142.264,
+   "end": 152.243
+  },
+  {
+   "id": "c1_06b.2",
+   "text": "Any of those can push the price up, and the film comes back to each.",
+   "spoken": "Any of those can push the price up, and the film comes back to each.",
+   "key": "cc95a4ae964c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_cc95a4ae964c.wav",
+   "start": 152.793,
+   "end": 157.03
+  },
+  {
+   "id": "c1_07.1",
+   "text": "In years of pay, the median new home cost about two point seven years of household income in 1970, and four point eight in 2025.",
+   "spoken": "In years of pay, the median new home cost about two point seven years of household income in 1970, and four point eight in 2025.",
+   "key": "99ebfca96a50",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_99ebfca96a50.wav",
+   "start": 157.58,
+   "end": 170.057
+  },
+  {
+   "id": "c1_08.1",
+   "text": "On a single paycheck, the clock looks harsher.",
+   "spoken": "On a single paycheck, the clock looks harsher.",
+   "key": "24e7d86ef62c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_24e7d86ef62c.wav",
+   "start": 170.607,
+   "end": 173.671
+  },
+  {
+   "id": "c1_08.2",
+   "text": "For a man earning the median full-time pay, it more than doubled, from five point two years to eleven and a half.",
+   "spoken": "For a man earning the median full-time pay, it more than doubled, from five point two years to eleven and a half.",
+   "key": "880b91d35764",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_880b91d35764.wav",
+   "start": 174.221,
+   "end": 181.495
+  },
+  {
+   "id": "c1_08.3",
+   "text": "For a woman on her own full-time pay, it was already eight point eight years in 1970, and nearly fourteen by 2025.",
+   "spoken": "For a woman on her own full-time pay, it was already eight point eight years in 1970, and nearly fourteen by 2025.",
+   "key": "0e91358c2c78",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_0e91358c2c78.wav",
+   "start": 182.045,
+   "end": 192.787
+  },
+  {
+   "id": "c1_09.1",
+   "text": "So the number of paychecks under one roof changes the answer, and that is where the household from the opening comes in.",
+   "spoken": "So the number of paychecks under one roof changes the answer, and that is where the household from the opening comes in.",
+   "key": "ef00d6abee5b",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_ef00d6abee5b.wav",
+   "start": 193.337,
+   "end": 201.014
+  },
+  {
+   "id": "c1_09.2",
+   "text": "It has two.",
+   "spoken": "It has two.",
+   "key": "789c3d6b0fce",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_789c3d6b0fce.wav",
+   "start": 201.564,
+   "end": 202.626
+  },
+  {
+   "id": "c1_10.1",
+   "text": "On price alone, the early eighties look like an easier time to buy than 2025.",
+   "spoken": "On price alone, the early eighties look like an easier time to buy than 2025.",
+   "key": "f26b165c2dad",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_f26b165c2dad.wav",
+   "start": 203.176,
+   "end": 209.819
+  },
+  {
+   "id": "c1_10.2",
+   "text": "In 1981, the median new home cost about three point six years of household income.",
+   "spoken": "In 1981, the median new home cost about three point six years of household income.",
+   "key": "00c1589e7458",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_00c1589e7458.wav",
+   "start": 210.369,
+   "end": 217.815
+  },
+  {
+   "id": "c2_01.1",
+   "text": "The expensive part was the money.",
+   "spoken": "The expensive part was the money.",
+   "key": "c8c33c25b894",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_c8c33c25b894.wav",
+   "start": 220.865,
+   "end": 223.154
+  },
+  {
+   "id": "c2_02.1",
+   "text": "In 1981, the average rate on conventional purchase mortgages was fourteen point one percent, and fourteen and a half in 1982: averages that mix fixed and adjustable loans.",
+   "spoken": "In 1981, the average rate on conventional purchase mortgages was fourteen point one percent, and fourteen and a half in 1982: averages that mix fixed and adjustable loans.",
+   "key": "c95608cfed27",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_c95608cfed27.wav",
+   "start": 223.704,
+   "end": 238.655
+  },
+  {
+   "id": "c2_03.1",
+   "text": "Behind those rates was inflation.",
+   "spoken": "Behind those rates was inflation.",
+   "key": "572fcfdac0b5",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_572fcfdac0b5.wav",
+   "start": 239.205,
+   "end": 241.69
+  },
+  {
+   "id": "c2_03.2",
+   "text": "Consumer prices rose more than ten percent a year from 1979 through 1981.",
+   "spoken": "Consumer prices rose more than ten percent a year from 1979 through 1981.",
+   "key": "6c40d93a8ef3",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_6c40d93a8ef3.wav",
+   "start": 242.24,
+   "end": 250.997
+  },
+  {
+   "id": "c2_03.3",
+   "text": "In October 1979, the Federal Reserve, chaired by Paul Volcker, changed how it ran monetary policy, with bringing inflation down as the aim.",
+   "spoken": "In October 1979, the Federal Reserve, chaired by Paul Volcker, changed how it ran monetary policy, with bringing inflation down as the aim.",
+   "key": "43928789d376",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_43928789d376.wav",
+   "start": 251.547,
+   "end": 262.89
+  },
+  {
+   "id": "c2_04.1",
+   "text": "When inflation fell, to about three percent by 1983, mortgage rates followed, slowly: under ten percent by 1986.",
+   "spoken": "When inflation fell, to about three percent by 1983, mortgage rates followed, slowly: under ten percent by 1986.",
+   "key": "9dd2f5c69ab3",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_9dd2f5c69ab3.wav",
+   "start": 263.44,
+   "end": 274.267
+  },
+  {
+   "id": "c2_05.1",
+   "text": "Now an illustration.",
+   "spoken": "Now an illustration.",
+   "key": "925f3a7dda1a",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_925f3a7dda1a.wav",
+   "start": 274.817,
+   "end": 276.559
+  },
+  {
+   "id": "c2_05.2",
+   "text": "With twenty percent down on a thirty-year loan at those early-eighties rates, principal and interest would have taken about forty-one percent of median household income.",
+   "spoken": "With twenty percent down on a thirty-year loan at those early-eighties rates, principal and interest would have taken about forty-one percent of median household income.",
+   "key": "75bf7295b337",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_75bf7295b337.wav",
+   "start": 277.109,
+   "end": 288.162
+  },
+  {
+   "id": "c2_05.3",
+   "text": "The same illustration for 2025 gives about twenty-eight.",
+   "spoken": "The same illustration for 2025 gives about twenty-eight.",
+   "key": "43dbb0d7096b",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_43dbb0d7096b.wav",
+   "start": 288.712,
+   "end": 293.909
+  },
+  {
+   "id": "c2_06.1",
+   "text": "So if your parents bought in 1981, the illustration suggests a typical payment then took more of a median income than a 2025 payment does.",
+   "spoken": "So if your parents bought in 1981, the illustration suggests a typical payment then took more of a median income than a 2025 payment does.",
+   "key": "ab25a728f04a",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_ab25a728f04a.wav",
+   "start": 294.459,
+   "end": 307.157
+  },
+  {
+   "id": "c2_06.2",
+   "text": "If they bought in 1970, the same math shows both advantages: a price under three years of income, rates a little over eight percent, and a payment of about nineteen percent of income, among the lowest in this data.",
+   "spoken": "If they bought in 1970, the same math shows both advantages: a price under three years of income, rates a little over eight percent, and a payment of about nineteen percent of income, among the lowest in this data.",
+   "key": "90ee40c9d77e",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_90ee40c9d77e.wav",
+   "start": 307.707,
+   "end": 323.426
+  },
+  {
+   "id": "c2_07.1",
+   "text": "Whether your parents had it easier depends on the year they signed.",
+   "spoken": "Whether your parents had it easier depends on the year they signed.",
+   "key": "bb856243d36f",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_bb856243d36f.wav",
+   "start": 323.976,
+   "end": 328.297
+  },
+  {
+   "id": "c2_07.2",
+   "text": "It also depended on who they were: access to homes and mortgage credit has not always been equal for every American, and a model of the median household can't show that.",
+   "spoken": "It also depended on who they were: access to homes and mortgage credit has not always been equal for every American, and a model of the median household can't show that.",
+   "key": "a1d955209537",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_a1d955209537.wav",
+   "start": 328.847,
+   "end": 340.046
+  },
+  {
+   "id": "c2_08.1",
+   "text": "The clock fills in the rest: seven point two years in 1981, nine and a half in 2025.",
+   "spoken": "The clock fills in the rest: seven point two years in 1981, nine and a half in 2025.",
+   "key": "b5c3b26434a6",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_b5c3b26434a6.wav",
+   "start": 340.596,
+   "end": 349.867
+  },
+  {
+   "id": "c2_09.1",
+   "text": "Think of two walls every buyer has to get past: the money to get in, and the payment to stay in.",
+   "spoken": "Think of two walls every buyer has to get past: the money to get in, and the payment to stay in.",
+   "key": "e1b092fa7134",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_e1b092fa7134.wav",
+   "start": 350.417,
+   "end": 356.517
+  },
+  {
+   "id": "c2_09.2",
+   "text": "Compared with 2025, the 1981 buyer faced a higher payment wall and a lower entry wall.",
+   "spoken": "Compared with 2025, the 1981 buyer faced a higher payment wall and a lower entry wall.",
+   "key": "84613759e599",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_84613759e599.wav",
+   "start": 357.067,
+   "end": 365.802
+  },
+  {
+   "id": "c2_09.3",
+   "text": "By 2025, that had reversed.",
+   "spoken": "By 2025, that had reversed.",
+   "key": "76cc7c9b525c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_76cc7c9b525c.wav",
+   "start": 366.352,
+   "end": 369.926
+  },
+  {
+   "id": "c2_10.1",
+   "text": "One caution: rates before and after 2019 come from two federal series, and the newer one runs a few tenths of a point higher.",
+   "spoken": "One caution: rates before and after 2019 come from two federal series, and the newer one runs a few tenths of a point higher.",
+   "key": "578b99c98162",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_578b99c98162.wav",
+   "start": 370.476,
+   "end": 380.251
+  },
+  {
+   "id": "c2_10.2",
+   "text": "Next to fourteen percent against six, that's small.",
+   "spoken": "Next to fourteen percent against six, that's small.",
+   "key": "43087f0e30b2",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_43087f0e30b2.wav",
+   "start": 380.801,
+   "end": 384.185
+  },
+  {
+   "id": "c3_01.1",
+   "text": "Around 2020, the payment wall dropped.",
+   "spoken": "Around 2020, the payment wall dropped.",
+   "key": "0789f3aea6d1",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_0789f3aea6d1.wav",
+   "start": 387.235,
+   "end": 390.863
+  },
+  {
+   "id": "c3_01.2",
+   "text": "In the same illustration, principal and interest took about twenty and a half percent of household income, the lowest share since 1972.",
+   "spoken": "In the same illustration, principal and interest took about twenty and a half percent of household income, the lowest share since 1972.",
+   "key": "d6bf56847a54",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_d6bf56847a54.wav",
+   "start": 391.413,
+   "end": 402.176
+  },
+  {
+   "id": "c3_01.3",
+   "text": "In 2021, the average purchase rate fell to about three point one percent.",
+   "spoken": "In 2021, the average purchase rate fell to about three point one percent.",
+   "key": "73db3b2c90a1",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_73db3b2c90a1.wav",
+   "start": 402.726,
+   "end": 408.88
+  },
+  {
+   "id": "c3_02.1",
+   "text": "The other wall stayed where it was.",
+   "spoken": "The other wall stayed where it was.",
+   "key": "8ce47e15dcf5",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_8ce47e15dcf5.wav",
+   "start": 409.43,
+   "end": 411.658
+  },
+  {
+   "id": "c3_02.2",
+   "text": "Even then, the median new home cost almost four point nine years of household income, about as much as in 2025.",
+   "spoken": "Even then, the median new home cost almost four point nine years of household income, about as much as in 2025.",
+   "key": "26955e83fccf",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_26955e83fccf.wav",
+   "start": 412.208,
+   "end": 421.372
+  },
+  {
+   "id": "c3_03.1",
+   "text": "Then the payment wall came back.",
+   "spoken": "Then the payment wall came back.",
+   "key": "beacf27903f2",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_beacf27903f2.wav",
+   "start": 421.922,
+   "end": 423.99
+  },
+  {
+   "id": "c3_03.2",
+   "text": "Home prices kept climbing: an index that follows the same homes each time they resell rose about fifty-two percent from 2020 to 2025.",
+   "spoken": "Home prices kept climbing: an index that follows the same homes each time they resell rose about fifty-two percent from 2020 to 2025.",
+   "key": "5e1e5aa093a2",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_5e1e5aa093a2.wav",
+   "start": 424.54,
+   "end": 437.212
+  },
+  {
+   "id": "c3_03.3",
+   "text": "And rates doubled, to six point three percent.",
+   "spoken": "And rates doubled, to six point three percent.",
+   "key": "7b8256621f6e",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_7b8256621f6e.wav",
+   "start": 437.762,
+   "end": 440.709
+  },
+  {
+   "id": "c3_04.1",
+   "text": "On the same loan at 2025 prices, going from the 2020 average of three point three percent to six point three raises the monthly principal and interest by about forty-one percent.",
+   "spoken": "On the same loan at 2025 prices, going from the 2020 average of three point three percent to six point three raises the monthly principal and interest by about forty-one percent.",
+   "key": "f67619b95928",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_f67619b95928.wav",
+   "start": 441.259,
+   "end": 455.831
+  },
+  {
+   "id": "c3_05.1",
+   "text": "Of these years, the clock peaked in 2022, briefly passing eleven and a half years, and the payment share in 2023.",
+   "spoken": "Of these years, the clock peaked in 2022, briefly passing eleven and a half years, and the payment share in 2023.",
+   "key": "250865daf753",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_250865daf753.wav",
+   "start": 456.381,
+   "end": 466.324
+  },
+  {
+   "id": "c3_05.2",
+   "text": "2025 was a little better, but no relief.",
+   "spoken": "2025 was a little better, but no relief.",
+   "key": "9d6051e6f01c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_9d6051e6f01c.wav",
+   "start": 466.874,
+   "end": 471.138
+  },
+  {
+   "id": "c3_06.1",
+   "text": "The cheap loans of that window are still out there.",
+   "spoken": "The cheap loans of that window are still out there.",
+   "key": "492eb82cf7c5",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_492eb82cf7c5.wav",
+   "start": 471.688,
+   "end": 474.728
+  },
+  {
+   "id": "c3_06.2",
+   "text": "At the end of 2021, almost two-thirds of outstanding mortgages carried a rate under four percent.",
+   "spoken": "At the end of 2021, almost two-thirds of outstanding mortgages carried a rate under four percent.",
+   "key": "7bba83587ee8",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_7bba83587ee8.wav",
+   "start": 475.278,
+   "end": 483.014
+  },
+  {
+   "id": "c3_06.3",
+   "text": "By mid-2026, about half still did, while new purchase loans at the end of 2025 averaged about six point one.",
+   "spoken": "By mid-2026, about half still did, while new purchase loans at the end of 2025 averaged about six point one.",
+   "key": "c5aff8a1e04c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_c5aff8a1e04c.wav",
+   "start": 483.564,
+   "end": 493.749
+  },
+  {
+   "id": "c3_07.1",
+   "text": "Trade a three percent loan for a six percent one, and the same balance costs far more each month, so some owners stay put.",
+   "spoken": "Trade a three percent loan for a six percent one, and the same balance costs far more each month, so some owners stay put.",
+   "key": "d470e88fdd4b",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_d470e88fdd4b.wav",
+   "start": 494.299,
+   "end": 502.15
+  },
+  {
+   "id": "c3_07.2",
+   "text": "Economists call it lock-in.",
+   "spoken": "Economists call it lock-in.",
+   "key": "506ad634358b",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_506ad634358b.wav",
+   "start": 502.7,
+   "end": 504.584
+  },
+  {
+   "id": "c3_07.3",
+   "text": "When owners stay put, fewer existing homes come up for sale, and buyers compete for fewer listings.",
+   "spoken": "When owners stay put, fewer existing homes come up for sale, and buyers compete for fewer listings.",
+   "key": "e7627e96776e",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_e7627e96776e.wav",
+   "start": 505.134,
+   "end": 511.503
+  },
+  {
+   "id": "c3_07.4",
+   "text": "The rate gap is measured; how many homes it keeps off the market is inferred.",
+   "spoken": "The rate gap is measured; how many homes it keeps off the market is inferred.",
+   "key": "7b97f59f929d",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_7b97f59f929d.wav",
+   "start": 512.053,
+   "end": 516.897
+  },
+  {
+   "id": "c3_08.1",
+   "text": "It's loosening.",
+   "spoken": "It's loosening.",
+   "key": "5513866e0f84",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_5513866e0f84.wav",
+   "start": 517.447,
+   "end": 518.497
+  },
+  {
+   "id": "c3_08.2",
+   "text": "The share of mortgages at six percent or more has nearly tripled since 2021, to more than one in five.",
+   "spoken": "The share of mortgages at six percent or more has nearly tripled since 2021, to more than one in five.",
+   "key": "c21c4cfc1eb6",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_c21c4cfc1eb6.wav",
+   "start": 519.047,
+   "end": 527.017
+  },
+  {
+   "id": "c3_09.1",
+   "text": "To get back to a median full-time worker's 2020 payment share would take rates near three percent, prices about thirty-one percent lower, or pay about forty-six percent higher.",
+   "spoken": "To get back to a median full-time worker's 2020 payment share would take rates near three percent, prices about thirty-one percent lower, or pay about forty-six percent higher.",
+   "key": "39035d7a2407",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_39035d7a2407.wav",
+   "start": 527.567,
+   "end": 540.316
+  },
+  {
+   "id": "c3_09.2",
+   "text": "None of those is a forecast.",
+   "spoken": "None of those is a forecast.",
+   "key": "faeadd1a6524",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_faeadd1a6524.wav",
+   "start": 540.866,
+   "end": 543.029
+  },
+  {
+   "id": "c3_09.3",
+   "text": "They measure how far away 2020 is now.",
+   "spoken": "They measure how far away 2020 is now.",
+   "key": "dbf97f4a2f2a",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_dbf97f4a2f2a.wav",
+   "start": 543.579,
+   "end": 547.641
+  },
+  {
+   "id": "c4_01.1",
+   "text": "Now, the household with two paychecks.",
+   "spoken": "Now, the household with two paychecks.",
+   "key": "1f3a898fa68a",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_1f3a898fa68a.wav",
+   "start": 550.691,
+   "end": 553.17
+  },
+  {
+   "id": "c4_01.2",
+   "text": "Census figures by number of earners begin in 1987.",
+   "spoken": "Census figures by number of earners begin in 1987.",
+   "key": "761f6e21976b",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_761f6e21976b.wav",
+   "start": 553.72,
+   "end": 559.216
+  },
+  {
+   "id": "c4_01.3",
+   "text": "That year, for households with two earners, the median new home cost about two point nine years of income.",
+   "spoken": "That year, for households with two earners, the median new home cost about two point nine years of income.",
+   "key": "446aa510c45a",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_446aa510c45a.wav",
+   "start": 559.766,
+   "end": 566.886
+  },
+  {
+   "id": "c4_01.4",
+   "text": "In 2025, it still did.",
+   "spoken": "In 2025, it still did.",
+   "key": "7890ff47eb6b",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_7890ff47eb6b.wav",
+   "start": 567.436,
+   "end": 570.667
+  },
+  {
+   "id": "c4_01.5",
+   "text": "Their clock moved from five point seven years to five point nine.",
+   "spoken": "Their clock moved from five point seven years to five point nine.",
+   "key": "732461af6c0c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_732461af6c0c.wav",
+   "start": 571.217,
+   "end": 575.673
+  },
+  {
+   "id": "c4_02.1",
+   "text": "In that one sense, two incomes kept pace.",
+   "spoken": "In that one sense, two incomes kept pace.",
+   "key": "61fc6ee93a8e",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_61fc6ee93a8e.wav",
+   "start": 576.223,
+   "end": 579.104
+  },
+  {
+   "id": "c4_02.2",
+   "text": "Their monthly payment still rose with rates, from about fourteen percent of income in 2021 to seventeen and a half in 2025.",
+   "spoken": "Their monthly payment still rose with rates, from about fourteen percent of income in 2021 to seventeen and a half in 2025.",
+   "key": "4855f1a84ee3",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_4855f1a84ee3.wav",
+   "start": 579.654,
+   "end": 590.758
+  },
+  {
+   "id": "c4_03.1",
+   "text": "Households with one earner went the other way: from about four point eight years of income in 1987 to five point eight in 2025, with a clock of eleven and a half years.",
+   "spoken": "Households with one earner went the other way: from about four point eight years of income in 1987 to five point eight in 2025, with a clock of eleven and a half years.",
+   "key": "1d56f914236c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_1d56f914236c.wav",
+   "start": 591.308,
+   "end": 605.808
+  },
+  {
+   "id": "c4_04.1",
+   "text": "Among households headed by someone under thirty-five, the homeownership rate was about forty-one percent in 1982, and about thirty-seven percent in 2025.",
+   "spoken": "Among households headed by someone under thirty-five, the homeownership rate was about forty-one percent in 1982, and about thirty-seven percent in 2025.",
+   "key": "50c58d9ac58e",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_50c58d9ac58e.wav",
+   "start": 606.358,
+   "end": 619.897
+  },
+  {
+   "id": "c4_05.1",
+   "text": "Where you live widens the split.",
+   "spoken": "Where you live widens the split.",
+   "key": "abc4422c1a77",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_abc4422c1a77.wav",
+   "start": 620.447,
+   "end": 622.706
+  },
+  {
+   "id": "c4_05.2",
+   "text": "In 1975, every region sat between about three and three and a half years of local household income.",
+   "spoken": "In 1975, every region sat between about three and three and a half years of local household income.",
+   "key": "e4822ce447a1",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_e4822ce447a1.wav",
+   "start": 623.256,
+   "end": 631.581
+  },
+  {
+   "id": "c4_05.3",
+   "text": "By 2025, it was about four and a half in the Midwest and the South, five and a half in the West, and nearly eight in the Northeast, where few new homes sell and the figure is less precise.",
+   "spoken": "By 2025, it was about four and a half in the Midwest and the South, five and a half in the West, and nearly eight in the Northeast, where few new homes sell and the figure is less precise.",
+   "key": "2babad6fda17",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_2babad6fda17.wav",
+   "start": 632.131,
+   "end": 645.139
+  },
+  {
+   "id": "c5_01.1",
+   "text": "Why did prices pull away from pay?",
+   "spoken": "Why did prices pull away from pay?",
+   "key": "75d927600281",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_75d927600281.wav",
+   "start": 648.189,
+   "end": 650.645
+  },
+  {
+   "id": "c5_01.2",
+   "text": "There's no single cause, and some popular answers rest on thinner evidence than you might expect.",
+   "spoken": "There's no single cause, and some popular answers rest on thinner evidence than you might expect.",
+   "key": "2ccc574e2da2",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_2ccc574e2da2.wav",
+   "start": 651.195,
+   "end": 657.546
+  },
+  {
+   "id": "c5_02.1",
+   "text": "Start with the bust.",
+   "spoken": "Start with the bust.",
+   "key": "36e04e27bae8",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_36e04e27bae8.wav",
+   "start": 658.096,
+   "end": 659.434
+  },
+  {
+   "id": "c5_02.2",
+   "text": "In 2005, builders started about one point seven million single-family homes.",
+   "spoken": "In 2005, builders started about one point seven million single-family homes.",
+   "key": "f184bdd6aef6",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_f184bdd6aef6.wav",
+   "start": 659.984,
+   "end": 666.359
+  },
+  {
+   "id": "c5_02.3",
+   "text": "By 2011, after the housing crash, starts were down three-quarters, to about four hundred thirty thousand.",
+   "spoken": "By 2011, after the housing crash, starts were down three-quarters, to about four hundred thirty thousand.",
+   "key": "025cfdd84831",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_025cfdd84831.wav",
+   "start": 666.909,
+   "end": 674.895
+  },
+  {
+   "id": "c5_02.4",
+   "text": "In 2025, at about nine hundred forty thousand, they were still forty-five percent below that peak.",
+   "spoken": "In 2025, at about nine hundred forty thousand, they were still forty-five percent below that peak.",
+   "key": "01019276a796",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_01019276a796.wav",
+   "start": 675.445,
+   "end": 683.378
+  },
+  {
+   "id": "c5_03.1",
+   "text": "Those slow years show up in a simple ratio.",
+   "spoken": "Those slow years show up in a simple ratio.",
+   "key": "87dd32f2ecf1",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_87dd32f2ecf1.wav",
+   "start": 683.928,
+   "end": 687.202
+  },
+  {
+   "id": "c5_03.2",
+   "text": "Across the 2010s, the country completed about eighty-four new homes for every hundred households it added, the lowest of any decade since the 1970s.",
+   "spoken": "Across the 2010s, the country completed about eighty-four new homes for every hundred households it added, the lowest of any decade since the 1970s.",
+   "key": "453ab8b4b2ca",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_453ab8b4b2ca.wav",
+   "start": 687.752,
+   "end": 700.396
+  },
+  {
+   "id": "c5_03.3",
+   "text": "When fewer homes are finished than households form, more buyers and renters compete for each one, and that can push prices and rents up.",
+   "spoken": "When fewer homes are finished than households form, more buyers and renters compete for each one, and that can push prices and rents up.",
+   "key": "5262ae9886a5",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_5262ae9886a5.wav",
+   "start": 700.946,
+   "end": 709.496
+  },
+  {
+   "id": "c5_04.1",
+   "text": "It's a pointer, not a shortage count.",
+   "spoken": "It's a pointer, not a shortage count.",
+   "key": "9ea8f7d4485f",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_9ea8f7d4485f.wav",
+   "start": 710.046,
+   "end": 712.503
+  },
+  {
+   "id": "c5_04.2",
+   "text": "It leaves out demolitions and manufactured homes, and none of the published shortage estimates cleared our checks.",
+   "spoken": "It leaves out demolitions and manufactured homes, and none of the published shortage estimates cleared our checks.",
+   "key": "f870e854b66c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_f870e854b66c.wav",
+   "start": 713.053,
+   "end": 719.976
+  },
+  {
+   "id": "c5_05.1",
+   "text": "Building also got more expensive: prices for residential construction materials rose about forty-two percent from 2020 to 2025.",
+   "spoken": "Building also got more expensive: prices for residential construction materials rose about forty-two percent from 2020 to 2025.",
+   "key": "40c1efd09d8b",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_40c1efd09d8b.wav",
+   "start": 720.526,
+   "end": 732.307
+  },
+  {
+   "id": "c5_05.2",
+   "text": "Higher costs raise the price a builder needs to break even, and where buyers can't pay it, projects can stall.",
+   "spoken": "Higher costs raise the price a builder needs to break even, and where buyers can't pay it, projects can stall.",
+   "key": "ca4141d49bb9",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_ca4141d49bb9.wav",
+   "start": 732.857,
+   "end": 740.093
+  },
+  {
+   "id": "c5_05.3",
+   "text": "Researchers and officials also point to land and zoning: where rules limit how many homes can go on a lot, or approvals take years, fewer homes can be built where people most want to live.",
+   "spoken": "Researchers and officials also point to land and zoning: where rules limit how many homes can go on a lot, or approvals take years, fewer homes can be built where people most want to live.",
+   "key": "47c8691f3e3e",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_47c8691f3e3e.wav",
+   "start": 740.643,
+   "end": 753.25
+  },
+  {
+   "id": "c5_05.4",
+   "text": "Neither has a national measure we can rely on, so we won't put a size on them.",
+   "spoken": "Neither has a national measure we can rely on, so we won't put a size on them.",
+   "key": "477427b72ead",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_477427b72ead.wav",
+   "start": 753.8,
+   "end": 758.881
+  },
+  {
+   "id": "c5_06.1",
+   "text": "Then there are the large investors that own thousands of rental houses.",
+   "spoken": "Then there are the large investors that own thousands of rental houses.",
+   "key": "be4c1ffd6a15",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_be4c1ffd6a15.wav",
+   "start": 759.431,
+   "end": 764.295
+  },
+  {
+   "id": "c5_06.2",
+   "text": "According to the Government Accountability Office, none owned more than a thousand homes in late 2011.",
+   "spoken": "According to the Government Accountability Office, none owned more than a thousand homes in late 2011.",
+   "key": "04b075976500",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_04b075976500.wav",
+   "start": 764.845,
+   "end": 772.766
+  },
+  {
+   "id": "c5_06.3",
+   "text": "They grew out of the foreclosure crisis, buying distressed homes in bulk.",
+   "spoken": "They grew out of the foreclosure crisis, buying distressed homes in bulk.",
+   "key": "ed8dd7b61751",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_ed8dd7b61751.wav",
+   "start": 773.316,
+   "end": 777.864
+  },
+  {
+   "id": "c5_06.4",
+   "text": "By June 2022, the thirty-two with more than a thousand homes each held nearly four hundred fifty thousand homes: about three percent of single-family rentals nationally.",
+   "spoken": "By June 2022, the thirty-two with more than a thousand homes each held nearly four hundred fifty thousand homes: about three percent of single-family rentals nationally.",
+   "key": "86c348f3b2e4",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_86c348f3b2e4.wav",
+   "start": 778.414,
+   "end": 791.297
+  },
+  {
+   "id": "c5_07.1",
+   "text": "But they cluster.",
+   "spoken": "But they cluster.",
+   "key": "b8a5ac705b05",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_b8a5ac705b05.wav",
+   "start": 791.847,
+   "end": 793.061
+  },
+  {
+   "id": "c5_07.2",
+   "text": "In Atlanta, they held about a quarter of single-family rentals in 2022, a figure GAO cautions may be overstated.",
+   "spoken": "In Atlanta, they held about a quarter of single-family rentals in 2022, a figure GAO cautions may be overstated.",
+   "key": "9b71e538fbb4",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_9b71e538fbb4.wav",
+   "start": 793.611,
+   "end": 803.095
+  },
+  {
+   "id": "c5_07.3",
+   "text": "In six metro areas GAO examined in 2024, investors with five thousand homes or more across at least five metro areas owned four to twenty-two percent of single-family rentals, but no more than about three percent of all single-family homes, and their holdings fell that year.",
+   "spoken": "In six metro areas GAO examined in 2024, investors with five thousand homes or more across at least five metro areas owned four to twenty-two percent of single-family rentals, but no more than about three percent of all single-family homes, and their holdings fell that year.",
+   "key": "a0b7b453fb96",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_a0b7b453fb96.wav",
+   "start": 803.645,
+   "end": 824.208
+  },
+  {
+   "id": "c5_08.1",
+   "text": "The research GAO reviewed found they may have contributed to higher prices and rents after the crisis, mostly where they concentrated, while also helping stabilize some struggling neighborhoods.",
+   "spoken": "The research GAO reviewed found they may have contributed to higher prices and rents after the crisis, mostly where they concentrated, while also helping stabilize some struggling neighborhoods.",
+   "key": "b5e6d763775a",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_b5e6d763775a.wav",
+   "start": 824.758,
+   "end": 837.717
+  },
+  {
+   "id": "c5_08.2",
+   "text": "It doesn't measure their effect on affordability in the 2020s.",
+   "spoken": "It doesn't measure their effect on affordability in the 2020s.",
+   "key": "daef91f4794a",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_daef91f4794a.wav",
+   "start": 838.267,
+   "end": 843.632
+  },
+  {
+   "id": "c5_09.1",
+   "text": "Where they concentrate, they're part of the local story.",
+   "spoken": "Where they concentrate, they're part of the local story.",
+   "key": "d5b1ddc05342",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_d5b1ddc05342.wav",
+   "start": 844.182,
+   "end": 847.56
+  },
+  {
+   "id": "c5_09.2",
+   "text": "Nationally, the gap was already wide before they appeared: by 2008, the median new home cost about four point six years of household income.",
+   "spoken": "Nationally, the gap was already wide before they appeared: by 2008, the median new home cost about four point six years of household income.",
+   "key": "ed567ae01385",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_ed567ae01385.wav",
+   "start": 848.11,
+   "end": 858.682
+  },
+  {
+   "id": "c6_01.1",
+   "text": "Back to the clock: five point four years in 1970, seven point two in 1981, nine and a half in 2025.",
+   "spoken": "Back to the clock: five point four years in 1970, seven point two in 1981, nine and a half in 2025.",
+   "key": "b89d6ac3b6d9",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_b89d6ac3b6d9.wav",
+   "start": 861.732,
+   "end": 873.652
+  },
+  {
+   "id": "c6_02.1",
+   "text": "And the down payment only gets you through the door.",
+   "spoken": "And the down payment only gets you through the door.",
+   "key": "ce2a9438fb64",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_ce2a9438fb64.wav",
+   "start": 874.202,
+   "end": 877.252
+  },
+  {
+   "id": "c6_02.2",
+   "text": "We estimate the 2025 monthly cost of the median new home, with twenty percent down, at about twenty-five hundred dollars for principal, interest, property tax and insurance, using 2023 tax and insurance ratios from the American Housing Survey.",
+   "spoken": "We estimate the 2025 monthly cost of the median new home, with twenty percent down, at about twenty-five hundred dollars for principal, interest, property tax and insurance, using 2023 tax and insurance ratios from the American Housing Survey.",
+   "key": "1087e4915f4c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_1087e4915f4c.wav",
+   "start": 877.802,
+   "end": 897.149
+  },
+  {
+   "id": "c6_02.3",
+   "text": "That's about thirty-five percent of median household income, before repairs, utilities or fees.",
+   "spoken": "That's about thirty-five percent of median household income, before repairs, utilities or fees.",
+   "key": "be6af54c1c8c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_be6af54c1c8c.wav",
+   "start": 897.699,
+   "end": 904.544
+  },
+  {
+   "id": "c6_03.1",
+   "text": "The barrier moved.",
+   "spoken": "The barrier moved.",
+   "key": "866f168baf48",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_866f168baf48.wav",
+   "start": 905.094,
+   "end": 906.338
+  },
+  {
+   "id": "c6_03.2",
+   "text": "Compared with 1981, the monthly bill takes less of a median income in 2025, and getting in takes longer, against a price that has pulled away from income, most of all from a single income, with rates about double their 2021 low on top.",
+   "spoken": "Compared with 1981, the monthly bill takes less of a median income in 2025, and getting in takes longer, against a price that has pulled away from income, most of all from a single income, with rates about double their 2021 low on top.",
+   "key": "f095c0cc66b7",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_f095c0cc66b7.wav",
+   "start": 906.888,
+   "end": 926.988
+  },
+  {
+   "id": "c6_04.1",
+   "text": "It's highest for one-income households and in the most expensive regions.",
+   "spoken": "It's highest for one-income households and in the most expensive regions.",
+   "key": "b70e26d976b9",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_b70e26d976b9.wav",
+   "start": 927.538,
+   "end": 932.275
+  },
+  {
+   "id": "c6_04.2",
+   "text": "For two-income households, the price-to-income ratio has barely changed in nearly forty years.",
+   "spoken": "For two-income households, the price-to-income ratio has barely changed in nearly forty years.",
+   "key": "0d81e3443c9c",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_0d81e3443c9c.wav",
+   "start": 932.825,
+   "end": 939.242
+  },
+  {
+   "id": "c6_05.1",
+   "text": "And the clock is generous in one way: it assumes that while you save, prices wait for you.",
+   "spoken": "And the clock is generous in one way: it assumes that while you save, prices wait for you.",
+   "key": "6f8dc9b14bfe",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_6f8dc9b14bfe.wav",
+   "start": 939.792,
+   "end": 945.511
+  },
+  {
+   "id": "c6_06.1",
+   "text": "They didn't.",
+   "spoken": "They didn't.",
+   "key": "b0f0f8f77dea",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_b0f0f8f77dea.wav",
+   "start": 946.061,
+   "end": 946.994
+  },
+  {
+   "id": "c6_06.2",
+   "text": "Between 1970 and 2025, median household income rose about tenfold.",
+   "spoken": "Between 1970 and 2025, median household income rose about tenfold.",
+   "key": "334d6cbf545e",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_334d6cbf545e.wav",
+   "start": 947.544,
+   "end": 955.661
+  },
+  {
+   "id": "c6_06.3",
+   "text": "The price of the median new home rose almost eighteen times over.",
+   "spoken": "The price of the median new home rose almost eighteen times over.",
+   "key": "48318b1df454",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_48318b1df454.wav",
+   "start": 956.211,
+   "end": 960.934
+  },
+  {
+   "id": "c6_06.4",
+   "text": "That gap, eighteen against ten, is what turned five point four years into nine and a half.",
+   "spoken": "That gap, eighteen against ten, is what turned five point four years into nine and a half.",
+   "key": "6d86c4a0fe9b",
+   "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7/assets/audio/vt_6d86c4a0fe9b.wav",
+   "start": 961.484,
+   "end": 967.537
+  }
+ ]
+}

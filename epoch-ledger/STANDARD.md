@@ -218,6 +218,21 @@ numbers below are guidelines adapted to each sequence, and checks of them are di
     - Comprehension is judged by watching the film at 1×, start to finish, without pausing. The director does this
       first, then the user (QUALITY.md, "First viewing").
 
+12. **Adaptive, narration-driven pacing (approved 2026-12-03).** There is no rigid cut interval: the narration drives
+    the picture.
+    - **Every new narration idea gets a visual response:** a new composition, purposeful animation, a data reveal, an
+      archival image, a UI interaction or a motivated camera move. It lands on its words.
+    - **Opening hook:** a meaningful visual development about every 2–4 seconds.
+    - **Longer scenes** are allowed when comprehension needs them, provided the visual information keeps developing.
+    - **Not developments:** repeated zooms, idle characters, decorative motion, blinking lights and arbitrary camera
+      moves. A camera move counts only when it carries a stated motivation (`"motivated"` in the visual map).
+    - **Checked by** `python -m kit.pacing plan MAP.json`:
+      - the longest gap without a development, per pace (hook and transition ≈ 4 s, illustration ≈ 6 s, character
+        and diagram ≈ 8 s, emotional and mechanism ≈ 10 s);
+      - the hook's mean interval (2–4 s);
+      - a timely response to every narration idea (`concepts` with `depicts`).
+      These are diagnostics, judged with a first viewing at 1×.
+
 ## 3C. Storytelling through action and meaning (permanent; approved 2026-11-28)
 
 The aim is visual storytelling that works: each important beat communicated as intelligently, naturally and
@@ -297,6 +312,173 @@ researcher and visual storyteller at once, not as a system that converts narrati
    - Aim for a few genuinely insightful moments per episode, placed where the understanding turns, with clear,
      well-paced storytelling between them (§3B, §3C).
    - These principles shape thinking. They add no approval stage.
+
+## 3E. External assets (permanent; approved 2026-12-03)
+
+Archival photographs, footage, documents and other third-party media are used only when they add truth or context that
+an illustration cannot. §3G (authentic imagery and provenance) governs which material is eligible; generic stock is
+never eligible.
+
+1. **Several legitimate sources.** Search more than one source through their public APIs, for example Wikimedia
+   Commons, the Library of Congress, NARA, Openverse, the Internet Archive and NASA. Keyed services are used only when
+   their free key is configured. Use `python3 epoch-ledger/scripts/source_assets.py search "…"`.
+2. **Verify before use**, with `source_assets.py verify EP/assets.json`. Each entry must pass all of these:
+   - **commercial use is permitted:** public domain, CC0, PDM, CC BY or CC BY-SA, or a named free licence. NC, ND,
+     rights reserved and unknown licences are refused, and so are stock-library licences (§3G);
+   - **attribution** is recorded when the licence requires it, and is shown in the credits;
+   - **historical accuracy:** what the asset depicts and its date are confirmed against an independent source;
+   - **download integrity:** an HTTP success, a real media file rather than a landing page, a file that decodes, the
+     minimum resolution, and a recorded SHA-256.
+3. **Switch, don't stall.** When a source is inaccessible (blocked, rate-limited, failing), move to an appropriate
+   alternative source or to an original illustration. Never retry it in a loop, and never silently insert a
+   low-quality placeholder.
+4. **Storage.** Downloaded third-party files go only to the private renders repository. The public repository keeps the
+   register and the verification report.
+
+## 3F. Environmental art direction (permanent; approved and mandatory 2026-12-10)
+
+The series' identity comes from cinematic quality, sophisticated typography, intelligent visual storytelling,
+historical accuracy and purposeful art direction. It does not come from a recurring background.
+
+1. **Chosen per scene.**
+   - Every scene, still and thumbnail chooses its own environment, background, lighting scheme, colour palette,
+     composition and camera direction.
+   - Each choice follows from the scene's narrative purpose and is written down in the treatment or shot plan.
+2. **Purpose decides the world.**
+   - Historical scenes feel historically grounded in their period's places, materials and light.
+   - Financial explanations sit in environments suited to their subject: a kitchen table, a bank floor, a street, a
+     port or a ledger.
+   - Emotional scenes use intentional atmosphere.
+3. **No automatic default.**
+   - Dark backgrounds, navy gradients and golden lighting are not part of the brand.
+   - They remain allowed when they genuinely serve a scene, with the reason stated. They are never the starting
+     point.
+   - Daylight, bright interiors, pale stone, natural colour and neutral palettes are as much "Epoch Ledger" as night.
+4. **Continuity without monotony.**
+   - Continuity comes from craft, type, the ledger line, colour meaning and the through-line.
+   - It does not come from the same backdrop. Do not confuse consistency with repetition.
+   - Within an episode, vary environment, palette and light from sequence to sequence. A contact sheet of the film
+     should show visibly different worlds.
+5. **Type follows the environment.**
+   - Headline and caption colours are chosen for contrast against the actual image.
+   - White and gold are not mandatory.
+   - Use dark ink, deep colour, panels or outlines wherever a bright environment calls for them.
+
+6. **Mandatory for every scene.** In every storyboard and production phase, each scene makes a purposeful,
+   written choice of:
+   - environment and historical setting;
+   - colour palette;
+   - lighting and atmosphere;
+   - composition and camera perspective;
+   - visual depth and spatial relationships;
+   - animation and transition language.
+7. **Variety must be meaningful, not cosmetic.**
+   - **Avoid:**
+     - repetitive backgrounds;
+     - interchangeable environments;
+     - repetitive camera movements;
+     - over-reliance on navy, black and gold.
+   - **Build worlds, not gradients:**
+     - Do not merely replace dark gradients with light ones.
+     - Build actual visual worlds appropriate to the narration.
+   - **Continuity without monotony:**
+     - Related scenes keep continuity.
+     - Nothing becomes monotonous.
+
+Applied first in Episode 006 packaging, Phase 3D (`episodes/american-housing-affordability/packaging/PHASE3D_PACKAGING.md`).
+
+## 3G. Authentic imagery and archival provenance (permanent; approved 2026-12-11)
+
+The Epoch Ledger combines historical authenticity, original cinematic animation, financial visualization and documentary
+storytelling. This section applies to Episode 006 and every later episode, and it overrides anything older that
+allows stock media.
+
+1. **No generic stock, ever.**
+   - Stock libraries (Pexels, Pixabay, Unsplash, Mixkit, Coverr, Videvo, Dareful, Storyblocks, Shutterstock, Getty
+     creative and similar) are never a source, whatever their licence says.
+   - Footage or photographs chosen because they look generally suitable ("a family", "a city", "money") are stock in
+     practice even when they come from an archive. They are refused.
+2. **Only authentic, documented material.** Allowed: archival photographs, original historical film, genuine
+   newspaper pages, official documents and records, and documented real-world photographs of named places. Each one
+   needs:
+   - a **clear connection** to the narration it plays under, to its historical period and to its subject;
+   - **verified provenance:** archive, item identifier, creator, date and place, recorded from the item's own catalogue
+     record;
+   - **verified permissions** for commercial use, modification (crop, grade, grain, motion, overlays), attribution and
+     any AI-processing restriction, quoted from the item record. A government or archive website is not proof of
+     public domain: check the individual item.
+   - no copyrighted news photography or footage without written permission.
+3. **No disguised AI history.** AI-generated or AI-altered imagery is never presented as archival. AI upscaling,
+   inpainting, colourization and face restoration are not applied to archival assets. Original animation and labelled
+   recreations stay allowed and always look and read as ours.
+4. **Honest labels.** Every archival asset on screen carries a source label: what it is, place, real date and archive
+   (for example "Archival photograph · Lincoln, Nebraska · May 1973 · NARA"). A photograph from a nearby year is labelled
+   with its own year and never passed off as the narrated year. Model, data and illustration labels stay as before.
+5. **Real people are not misrepresented.** A named or identifiable person in a photograph is never presented as the
+   model's earner, buyer or household, or as holding views or finances they did not have. Use a factual caption and,
+   where the photograph illustrates a general point, the tag "illustrative".
+6. **Original animation is the fallback.** When suitable material cannot be found or cleared, build an original
+   cinematic animation (or a clearly labelled recreation). Never fall back to stock, and never insert a placeholder.
+7. **Animation where it explains better.** Custom 2D and 3D animation stays wherever it shows an economic mechanism
+   more clearly than an archival image. Archival and animated material are joined with motivated transitions (the
+   photograph becomes an object in the animated world, a match cut on shape or light, a push through a doorway), so the
+   film reads as one directed documentary rather than photographs inserted between animations.
+8. **No quotas.** The medium of every passage is chosen by the narration under §3H. The percentage guide that stood
+   here (approved 2026-12-11) was withdrawn on 2026-12-12: there is no target share for archival, animation, charts
+   or type.
+9. **Asset-level register.** Each episode keeps `assets_register.json` and a readable `ASSETS_REGISTER.md`: source URL,
+   archive identifier, creator, date, place, the verbatim rights statement, commercial use, modification, attribution
+   or credit line, AI-processing restrictions, what was verified and against what, resolution, SHA-256 and where the
+   asset is used. `scripts/source_assets.py verify` refuses stock sources and entries without provenance fields.
+10. **Storage and access** follow §3E: files go only to the private renders repository, blocked or rate-limited sources
+    are switched rather than retried in loops, and nothing is purchased or subscribed without approval.
+
+## 3H. The narration chooses the medium (permanent; approved 2026-12-12)
+
+Applies to Episode 006 and every later episode, with §3F (environment) and §3G (authenticity). Each passage gets the
+treatment that best communicates that specific narration; nothing is used because it exists, is available or was used
+before.
+
+1. **Decide per passage, in writing.** For every passage the shot plan states what the viewer must understand or feel,
+   then picks among authentic moving footage, authentic photography, historical documents, original cinematic
+   animation (2D or 3D), editorial data visualization, typography and visual metaphor, with the reason. There are no
+   visual-type quotas.
+2. **Archival material is selective.** Use authentic footage, photographs and documents only where they strengthen the
+   narration, historical authenticity, emotional impact or credibility.
+   - Never insert archival material because it is available. A picture of the right period that adds nothing is filler.
+   - The film is never a photographic slideshow: no run of photographs with slow pans standing in for direction. A still
+     earns its time with a reason to look at it and a motivated move, or it cuts.
+   - Prefer real moving footage where the point is real life in motion; prefer a photograph where one frozen moment
+     carries the point.
+   - Documents are evidence moments: brief, legible, and never the dominant visual experience of a sequence.
+3. **No repeated mechanisms.** A visual device (an hourglass, a miniature house, a highlighter on a page, a
+   photograph-becomes-print move, a time front, a slow pan on a still) appears where it earns its place. It recurs within
+   an episode only as a deliberate motif with a stated reason, never as filler. Each shot plan carries a repetition
+   check, and the contact sheet of a finished sequence must not show the same mechanism doing the same job twice.
+4. **Rejected looks.** Rigid cartoon characters where real people (or no people) would serve better; toy or miniature
+   environments; generic 3D rooms; classroom slides; repetitive infographics; generic explainer staging; decorative
+   animation used as filler.
+5. **First principles for every explanatory sequence.** Before building, develop at least three genuinely different
+   visual storytelling concepts (original metaphors, archival integration, physical objects, architectural
+   visualization, editorial composition, camera choreography, transitions). Challenge each one: does it reveal the
+   mechanism, is it original, does it avoid §3H.4, does it connect emotionally, does it read on a phone, does it keep
+   every figure and qualifier? Record the chosen concept and the rejected ones with reasons. An existing concept is
+   never the default; it competes like any other.
+6. **Benchmark.** Creative ambition meets or exceeds Episode 005 without copying its environments or repeating its
+   signature transitions and metaphors (`direction/used_devices.json`).
+7. **Disclosures survive redesign.** Replacing a visual never shortens, hides or weakens a figure, qualifier or model
+   assumption. Sophistication does not mean dark backgrounds, gold light or complexity; every artistic decision serves
+   the story.
+8. **No register becomes a formula.** An approved approach (drafting, paper, instruments, archival prints, charts) is a
+   vocabulary, not a template. Each sequence still needs its own creative identity: its own place, light, camera
+   language and central transformation, chosen for its narrative purpose. If two neighbouring sequences would look
+   interchangeable on a contact sheet, redesign one.
+9. **The viewer discovers something.** Visuals go beyond illustrating the narrator's words. Each explanatory sequence
+   has at least one moment where the picture reveals the mechanism, a proportion or a consequence the viewer could not
+   have pictured from the words alone, through a meaningful transformation, a motivated transition or a composition
+   that changes meaning. Numbers on screen are never the whole idea.
+10. **Concepts that need explaining are reconsidered.** A metaphor that a first-time viewer on a phone cannot read in
+    about two seconds, or that feels like a gimmick once rendered, is replaced rather than forced (approved 2026-12-12).
 
 ## 4. Capabilities
 

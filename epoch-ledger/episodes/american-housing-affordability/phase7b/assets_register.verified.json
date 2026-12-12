@@ -1,0 +1,306 @@
+[
+ {
+  "id": "loc-highsm-70710",
+  "use": "T1 0.0-5.1 s full frame, then the print on the 2025 kitchen counter (3.6-23 s)",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/highsm/70700/70710u.tif",
+  "page": "https://www.loc.gov/item/2023697343/",
+  "source": "Library of Congress, Prints and Photographs Division",
+  "licence": "No known restrictions on publication.",
+  "attribution": "Carol M. Highsmith \u00b7 Library of Congress",
+  "provenance": {
+   "archive": "Library of Congress, Carol M. Highsmith Archive (America Project)",
+   "item_id": "2023697343 \u00b7 LC-DIG-highsm-70710",
+   "creator": "Carol M. Highsmith",
+   "date": "2022",
+   "place": "Springville, Utah"
+  },
+  "rights_statement": "rights_advisory: \"No known restrictions on publication.\" Notes: \"Purchase; Carol M. Highsmith Photography, Inc.; 2021; (DLC/PP-2021:107).\" \"Credit line: Photographs in Carol M. Highsmith's America Project in the Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.\" rights: The Library of Congress does not own rights to material in its collections... it is the researcher's obligation to assess copyright or other use restrictions (item 'rights' field, verbatim excerpt). Collection rights page (482_high) could not be read: it redirects to hdl.loc.gov, which this environment does not allow.",
+  "permissions": {
+   "commercial_use": "yes: no known restrictions on publication (item-level LoC rights advisory)",
+   "modification": "yes: no restriction stated; we crop, reframe, grade, add grain and motion, and overlay labels; pixels are not retouched",
+   "attribution": "not required by the item record; we credit the photographer and archive on screen and in the credits",
+   "ai_processing": "no restriction stated; none applied (no upscaling, inpainting, colourisation or generative processing; STANDARD \u00a73G.3)"
+  },
+  "connection": "c0_01 'Nine and a half years... just to save the down payment': a street of newly built homes; labelled 2022, a contemporary photograph, not the model year 2025.",
+  "historical": {
+   "depicts": "a street in one of the new subdivisions of Springville, Utah, below the Wasatch Range",
+   "date": "2022",
+   "verified_against": "LoC catalogue record (title, date and place from the photographer); landscape matches the Wasatch Range and the title's description"
+  },
+  "min_width": 1920,
+  "local_file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/loc_highsm_70710u.tif",
+  "licence_class": "ok",
+  "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/loc_highsm_70710u.tif",
+  "bytes": 145591016,
+  "sha256": "b97a3eb12348612d652a657c60026cee20a10c50f4a5af7991cc35ff509a5576",
+  "media": "image",
+  "width": 8530,
+  "height": 5687
+ },
+ {
+  "id": "nara-547211",
+  "use": "T1 20.6-25.3 s: the print on the 1970 counter, then full frame",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/ (1920 px standard thumbnail of the NARA upload)",
+  "page": "https://commons.wikimedia.org/wiki/File:THE_CLEARING_IS_A_NEW_SUBURBAN_DEVELOPMENT_NEAR_THE_POTOMAC_RIVER_-_NARA_-_547211.jpg",
+  "source": "U.S. National Archives (NARA), via Wikimedia Commons NARA-cooperation upload",
+  "licence": "Public domain (PD-USGov-EPA): U.S. federal government work",
+  "attribution": "John Neubauer \u00b7 DOCUMERICA (EPA) \u00b7 National Archives",
+  "provenance": {
+   "archive": "National Archives at College Park, RG 412 (EPA), DOCUMERICA series (ARC 542493)",
+   "item_id": "ARC 547211 \u00b7 412-DA-4724",
+   "creator": "John Neubauer, photographer, for the EPA DOCUMERICA project",
+   "date": "1973-04",
+   "place": "near the Potomac River (NARA place: Washington, D.C.)"
+  },
+  "rights_statement": "Commons licence section: {{NARA-cooperation}} {{PD-USGov-EPA}}. NARA title: \"THE CLEARING IS A NEW SUBURBAN DEVELOPMENT NEAR THE POTOMAC RIVER\". The NARA catalogue's own use-restriction field was not read: its API needs a key that is not configured in this environment.",
+  "permissions": {
+   "commercial_use": "yes: public domain, U.S. federal government work (EPA DOCUMERICA), per the Commons PD-USGov-EPA classification of the NARA upload",
+   "modification": "yes: public domain; crop, grade, grain, motion and overlays only",
+   "attribution": "not legally required; credited on screen as photographer \u00b7 DOCUMERICA (EPA) \u00b7 National Archives",
+   "ai_processing": "no restriction stated; none applied"
+  },
+  "connection": "c0_03 'For 1970, the same model gives 5.4 years': a new suburban street of the early 1970s; labelled April 1973, its real date.",
+  "historical": {
+   "depicts": "aerial view of a new suburban development, a street of two-storey houses in woodland",
+   "date": "1973-04",
+   "verified_against": "NARA catalogue fields mirrored in the Commons NARA-image-full template (ARC, local identifier, author, date, place)"
+  },
+  "min_width": 1900,
+  "local_file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/nara_547211.jpg",
+  "licence_class": "ok",
+  "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/nara_547211.jpg",
+  "bytes": 792819,
+  "sha256": "fe445ff7796695f65f6c57435396f53265ead3a0ec42a5b514e2deb761400627",
+  "media": "image",
+  "width": 1920,
+  "height": 2879
+ },
+ {
+  "id": "loc-marg-04018",
+  "use": "T1 24.7-27.9 s: full frame from the sign up to the lighthouse, dissolving into the 1981 desk",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/mrg/04000/04018u.tif",
+  "page": "https://www.loc.gov/item/2017706125/",
+  "source": "Library of Congress, Prints and Photographs Division",
+  "licence": "No known restrictions on publication.",
+  "attribution": "John Margolies \u00b7 Library of Congress",
+  "provenance": {
+   "archive": "Library of Congress, John Margolies Roadside America photograph archive (1972-2008)",
+   "item_id": "2017706125 \u00b7 LC-MA05-4018",
+   "creator": "John Margolies",
+   "date": "1982",
+   "place": "Weems Lane, Winchester, Virginia"
+  },
+  "rights_statement": "rights_advisory: \"No known restrictions on publication. For more information, see 'John Margolies Roadside America Photograph Archive - Rights and Restrictions Information' https://www.loc.gov/rr/print/res/723_marg.html\" Notes: \"Purchase; John Margolies 2015 (DLC/PP-2015:142).\" \"Credit line: John Margolies Roadside America photograph archive (1972-2008), Library of Congress, Prints and Photographs Division.\" The linked rights page returned 403 to this environment.",
+  "permissions": {
+   "commercial_use": "yes: no known restrictions on publication (item-level LoC rights advisory)",
+   "modification": "yes: no restriction stated; we crop, reframe, grade, add grain and motion, and overlay labels; pixels are not retouched",
+   "attribution": "not required by the item record; we credit the photographer and archive on screen and in the credits",
+   "ai_processing": "no restriction stated; none applied (no upscaling, inpainting, colourisation or generative processing; STANDARD \u00a73G.3)"
+  },
+  "connection": "c0_04 'Yet the math for 1981 gives a heavier monthly payment': a savings and loan office of the period, the kind of lender that wrote those mortgages; labelled 1982, its real date.",
+  "historical": {
+   "depicts": "Heritage Savings and Loan office (lighthouse-shaped building and sign)",
+   "date": "1982",
+   "verified_against": "LoC catalogue record (title, date and place from the photographer); the sign reads 'Heritage Savings & Loan'"
+  },
+  "min_width": 1920,
+  "local_file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/loc_marg_04018u.tif",
+  "licence_class": "ok",
+  "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/loc_marg_04018u.tif",
+  "bytes": 56113742,
+  "sha256": "d429042a0515745a44cfd6f90f256e67daddbcbd3f4fcb4f2ec056151f713901",
+  "media": "image",
+  "width": 3593,
+  "height": 5196
+ },
+ {
+  "id": "loc-usnwr-50433",
+  "use": "T7 170.0-182.2 s: full frame, then a print beside the men's time card",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/50400/50433u.tif",
+  "page": "https://www.loc.gov/item/2017646309/",
+  "source": "Library of Congress, Prints and Photographs Division",
+  "licence": "No known restrictions on publication.",
+  "attribution": "Marion S. Trikosko \u00b7 U.S. News & World Report Collection, Library of Congress",
+  "provenance": {
+   "archive": "Library of Congress, U.S. News & World Report Magazine Photograph Collection",
+   "item_id": "2017646309 \u00b7 LC-U9-24414-8A",
+   "creator": "Marion S. Trikosko (U.S. News & World Report staff photographer)",
+   "date": "1971",
+   "place": "not stated in the record (not labelled with a place on screen)"
+  },
+  "rights_statement": "rights_advisory: \"No known restrictions on publication.\" Notes: \"Title and date from log book.\" \"Contact sheet available for reference purposes: USN&WR COLL - Job no. 24414, frame 8A.\" \"Forms part of: U.S. News & World Report Magazine Photograph Collection.\"",
+  "permissions": {
+   "commercial_use": "yes: no known restrictions on publication (item-level LoC rights advisory)",
+   "modification": "yes: no restriction stated; we crop, reframe, grade, add grain and motion, and overlay labels; pixels are not retouched",
+   "attribution": "not required by the item record; we credit the photographer and archive on screen and in the credits",
+   "ai_processing": "no restriction stated; none applied (no upscaling, inpainting, colourisation or generative processing; STANDARD \u00a73G.3)"
+  },
+  "connection": "c1_08 'On a single paycheck... for a man earning the median full-time pay': men at full-time work in the early 1970s; tagged 'Illustrative \u00b7 not the earner in the model'.",
+  "historical": {
+   "depicts": "two sanitation workers emptying cans into a garbage truck",
+   "date": "1971",
+   "verified_against": "LoC catalogue record (title and date from the U.S. News log book)"
+  },
+  "min_width": 1920,
+  "local_file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/loc_usnwr_50433u.tif",
+  "licence_class": "ok",
+  "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/loc_usnwr_50433u.tif",
+  "bytes": 19650670,
+  "sha256": "aedd2a7d4af8dbbba7554c2a08c402657870e10c9d4ad87173b8713b01465543",
+  "media": "image",
+  "width": 5335,
+  "height": 3667
+ },
+ {
+  "id": "nara-556470",
+  "use": "T7 181.6-193.3 s: full frame on the face, then a print beside the women's time card",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/ (1920 px standard thumbnail of the NARA upload)",
+  "page": "https://commons.wikimedia.org/wiki/File:Clarice_Brown,_19,_is_a_secretary_in_the_United_Mine_Workers_Field_Service_office_in_Charleston,_West_Virginia_-_NARA_-_556470.jpg",
+  "source": "U.S. National Archives (NARA), via Wikimedia Commons NARA-cooperation upload",
+  "licence": "Public domain (PD-USGov-EPA): U.S. federal government work",
+  "attribution": "Jack Corn \u00b7 DOCUMERICA (EPA) \u00b7 National Archives",
+  "provenance": {
+   "archive": "National Archives at College Park, RG 412 (EPA), DOCUMERICA series (ARC 542493)",
+   "item_id": "ARC 556470 \u00b7 412-DA-14018",
+   "creator": "Jack Corn, photographer, for the EPA DOCUMERICA project",
+   "date": "1974-04",
+   "place": "Charleston, West Virginia"
+  },
+  "rights_statement": "Commons licence section: {{NARA-cooperation}} {{PD-USGov-EPA}}. NARA title names the sitter (a 19-year-old secretary in the United Mine Workers field office). The NARA catalogue's own use-restriction field was not read (API key not configured).",
+  "permissions": {
+   "commercial_use": "yes: public domain, U.S. federal government work (EPA DOCUMERICA), per the Commons PD-USGov-EPA classification of the NARA upload",
+   "modification": "yes: public domain; crop, grade, grain, motion and overlays only",
+   "attribution": "not legally required; credited on screen as photographer \u00b7 DOCUMERICA (EPA) \u00b7 National Archives",
+   "ai_processing": "no restriction stated; none applied"
+  },
+  "connection": "c1_08.3 'For a woman on her own full-time pay': a woman at full-time office work in the 1970s; tagged 'Illustrative \u00b7 not the earner in the model'. Her name is not shown and no figure is attached to her (STANDARD \u00a73G.5).",
+  "historical": {
+   "depicts": "portrait of a young woman, a secretary in the UMW field office",
+   "date": "1974-04",
+   "verified_against": "NARA catalogue fields mirrored in the Commons NARA-image-full template"
+  },
+  "min_width": 1900,
+  "local_file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/nara_556470.jpg",
+  "licence_class": "ok",
+  "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/raw/nara_556470.jpg",
+  "bytes": 304765,
+  "sha256": "5a846febdb948ac62eece86f9df743829a7a18c00c00f05ae20db3580e26a3d7",
+  "media": "image",
+  "width": 1920,
+  "height": 2866
+ },
+ {
+  "id": "census-nrc-200512",
+  "use": "T4 document shot, page 4, figure 1,714.3 (2005 p, 1 unit) highlighted",
+  "url": "https://www.census.gov/construction/nrc/pdf/newresconst_200512.pdf (as downloaded)",
+  "page": "https://www.census.gov/construction/nrc/",
+  "source": "U.S. Census Bureau",
+  "licence": "Public domain: work of the United States government (17 U.S.C. \u00a7105)",
+  "attribution": "U.S. Census Bureau, New Residential Construction",
+  "provenance": {
+   "archive": "U.S. Census Bureau, New Residential Construction releases",
+   "item_id": "New Residential Construction, 2005-12 release",
+   "creator": "U.S. Census Bureau and U.S. Department of Housing and Urban Development (joint release)",
+   "date": "released Thursday, January 19, 2006",
+   "place": "Washington, D.C. (federal statistical release)"
+  },
+  "rights_statement": "Federal government work; no copyright notice in the release.",
+  "permissions": {
+   "commercial_use": "yes: work of the U.S. Government, not subject to copyright (17 U.S.C. \u00a7105)",
+   "modification": "yes: rendered to images, cropped, graded; a highlighter layer is drawn over one figure; the document text is not changed",
+   "attribution": "not required; credited on screen as U.S. Census Bureau, New Residential Construction",
+   "ai_processing": "no restriction stated; none applied"
+  },
+  "connection": "c5_02 single-family starts for 2005: the release that first published the narrated figure; on screen with 'first estimate' and the current revised value.",
+  "historical": {
+   "depicts": "New Residential Construction release for December 2005, table of housing units started",
+   "date": "released Thursday, January 19, 2006",
+   "verified_against": "research/data/derived/census_nrc_starts_completions_annual.csv (current revised series: 2005 1,715.8; 2011 430.6; 2025 939.7 thousand)"
+  },
+  "min_width": 1500,
+  "local_file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/census_nrc_200512.pdf",
+  "licence_class": "ok",
+  "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/census_nrc_200512.pdf",
+  "bytes": 45610,
+  "sha256": "a5f0fd9d7dad5828fdcb5421ba1b58e57345b8381ecc6438fd4fd52d01c08ab0",
+  "media": "pdf",
+  "width": 2550,
+  "height": 3300
+ },
+ {
+  "id": "census-nrc-201112",
+  "use": "T4 document shot, page 4, figure 428.6 (2011 (p), 1 unit) highlighted",
+  "url": "https://www.census.gov/construction/nrc/pdf/newresconst_201112.pdf (as downloaded)",
+  "page": "https://www.census.gov/construction/nrc/",
+  "source": "U.S. Census Bureau",
+  "licence": "Public domain: work of the United States government (17 U.S.C. \u00a7105)",
+  "attribution": "U.S. Census Bureau, New Residential Construction",
+  "provenance": {
+   "archive": "U.S. Census Bureau, New Residential Construction releases",
+   "item_id": "New Residential Construction, 2011-12 release",
+   "creator": "U.S. Census Bureau and U.S. Department of Housing and Urban Development (joint release)",
+   "date": "released Thursday, January 19, 2012",
+   "place": "Washington, D.C. (federal statistical release)"
+  },
+  "rights_statement": "Federal government work; no copyright notice in the release.",
+  "permissions": {
+   "commercial_use": "yes: work of the U.S. Government, not subject to copyright (17 U.S.C. \u00a7105)",
+   "modification": "yes: rendered to images, cropped, graded; a highlighter layer is drawn over one figure; the document text is not changed",
+   "attribution": "not required; credited on screen as U.S. Census Bureau, New Residential Construction",
+   "ai_processing": "no restriction stated; none applied"
+  },
+  "connection": "c5_02 single-family starts for 2011: the release that first published the narrated figure; on screen with 'first estimate' and the current revised value.",
+  "historical": {
+   "depicts": "New Residential Construction release for December 2011, table of housing units started",
+   "date": "released Thursday, January 19, 2012",
+   "verified_against": "research/data/derived/census_nrc_starts_completions_annual.csv (current revised series: 2005 1,715.8; 2011 430.6; 2025 939.7 thousand)"
+  },
+  "min_width": 1500,
+  "local_file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/census_nrc_201112.pdf",
+  "licence_class": "ok",
+  "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/census_nrc_201112.pdf",
+  "bytes": 38391,
+  "sha256": "38a8b223243e2e74066ede25c403e78f36372aecedfc33a249140ee02f95d88d",
+  "media": "pdf",
+  "width": 2550,
+  "height": 3300
+ },
+ {
+  "id": "census-nrc-202512",
+  "use": "T4 document shot, page 5, figure 943.0 (2025 Annual (p), 1 unit) highlighted",
+  "url": "https://www.census.gov/construction/nrc/pdf/newresconst_202512.pdf (as downloaded)",
+  "page": "https://www.census.gov/construction/nrc/",
+  "source": "U.S. Census Bureau",
+  "licence": "Public domain: work of the United States government (17 U.S.C. \u00a7105)",
+  "attribution": "U.S. Census Bureau, New Residential Construction",
+  "provenance": {
+   "archive": "U.S. Census Bureau, New Residential Construction releases",
+   "item_id": "New Residential Construction, 2025-12 release",
+   "creator": "U.S. Census Bureau and U.S. Department of Housing and Urban Development (joint release)",
+   "date": "released Wednesday, February 18, 2026",
+   "place": "Washington, D.C. (federal statistical release)"
+  },
+  "rights_statement": "Federal government work; no copyright notice in the release.",
+  "permissions": {
+   "commercial_use": "yes: work of the U.S. Government, not subject to copyright (17 U.S.C. \u00a7105)",
+   "modification": "yes: rendered to images, cropped, graded; a highlighter layer is drawn over one figure; the document text is not changed",
+   "attribution": "not required; credited on screen as U.S. Census Bureau, New Residential Construction",
+   "ai_processing": "no restriction stated; none applied"
+  },
+  "connection": "c5_02 single-family starts for 2025: the release that first published the narrated figure; on screen with 'first estimate' and the current revised value.",
+  "historical": {
+   "depicts": "New Residential Construction release for December 2025, table of housing units started",
+   "date": "released Wednesday, February 18, 2026",
+   "verified_against": "research/data/derived/census_nrc_starts_completions_annual.csv (current revised series: 2005 1,715.8; 2011 430.6; 2025 939.7 thousand)"
+  },
+  "min_width": 1500,
+  "local_file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/census_nrc_202512.pdf",
+  "licence_class": "ok",
+  "file": "/home/user/OpenMontage/projects/american-housing-affordability/phase7b/assets/census_nrc_202512.pdf",
+  "bytes": 281841,
+  "sha256": "c9c050bd6a334c879811409c7bd43205087ce9d7dd599bd251008e7284370586",
+  "media": "pdf",
+  "width": 2550,
+  "height": 3300
+ }
+]

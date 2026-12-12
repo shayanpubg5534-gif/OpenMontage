@@ -1,0 +1,5 @@
+MEDIUM plan         0.0s  "9.5 years, modeled time to save a 20% down payment" readable for 2.8 s; minimum ≈ 3.8 s
+MEDIUM plan        37.5s  "14%+, 1981 average" readable for 1.4 s; minimum ≈ 1.5 s
+MEDIUM plan        45.4s  "more than 2 years sooner" readable for 1.9 s; minimum ≈ 2.2 s
+MEDIUM plan        0–12s  cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)
+{"pacing": {"high": 0, "medium": 4, "info": 0}}
