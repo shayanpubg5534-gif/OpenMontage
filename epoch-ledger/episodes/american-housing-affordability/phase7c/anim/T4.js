@@ -295,7 +295,7 @@ export default async function () {
   // ── figures in the series' type ──
   const fig = (x, y, a, bigT, unit, line2, col = INK) => a <= .001 ? '' : `<div style="position:absolute;left:${x}px;top:${y + 10 * (1 - a)}px;opacity:${a.toFixed(3)}">
     <div class="fig" style="position:static;font-size:104px;color:${col};text-shadow:0 2px 18px rgba(250,246,238,1),0 0 6px rgba(250,246,238,.9)">${bigT}${unit ? `<span style="font:600 44px Fraunces;color:#1d2430;margin-left:14px">${unit}</span>` : ''}</div>
-    <div style="${CARD};position:static;display:inline-block;margin-top:8px;font:700 32px/1.25 Inter">${line2}</div></div>`;
+    <div style="${CARD};position:static;display:inline-block;margin-top:8px;font:700 40px/1.25 Inter">${line2}</div></div>`;
 
   const shot = {
     id: 'plat', t0: T0 - 1, t1: 1e9, world: w,
@@ -337,12 +337,11 @@ export default async function () {
         + credit(ratioPart ? 'Census Bureau: New Residential Construction (completions); CPS Table HH-1 (households)' : 'Census Bureau: New Residential Construction, single-family starts (first estimates)', t < tSlow + .3 ? vis(t, T0 + .6, tSlow) : vis(t, tSlow + .5));
       // the plat's key, top left
       const k1 = vis(t, tStart + .2, tSlow - .2);
-      if (k1 > .001) h += `<div style="${CARD};left:72px;top:${122 + 8 * (1 - k1)}px;opacity:${k1.toFixed(3)};display:flex;align-items:center;gap:14px;padding:10px 20px 10px 16px;font:700 28px/1.2 Inter">${FOOT_SVG(INK, 34)}<span>1 lot = 10,000 single-family homes started</span></div>`;
-      const k2 = vis(t, t2010s + .2, tE033 - .1), k2r = vis(t, tHundred);
-      if (k2 > .001) h += `<div style="${CARD};left:72px;top:${122 + 56 * ilA + 8 * (1 - k2)}px;opacity:${k2.toFixed(3)};padding:10px 20px 12px 16px;font:700 27px/1.5 Inter">
-        <div style="font:800 24px Inter;color:#7a241c;letter-spacing:.06em">DETAIL A · THE 2010s, PER 100 HOUSEHOLDS</div>
-        <div>${DOT_SVG(28)} households added: 100</div><div style="opacity:${vis(t, tCompl).toFixed(3)}">${FOOT_SVG(INK, 30)}&nbsp; homes completed: 84</div>
-        <div style="opacity:${k2r.toFixed(3)}">${RING_SVG(30)} no new home to match: 16</div></div>`;
+      if (k1 > .001) h += `<div style="${CARD};left:72px;top:${122 + 8 * (1 - k1)}px;opacity:${k1.toFixed(3)};display:flex;align-items:center;gap:14px;padding:10px 20px 10px 16px;font:700 40px/1.2 Inter">${FOOT_SVG(INK, 46)}<span>1 lot = 10,000 single-family homes started</span></div>`;
+      const k2 = vis(t, t2010s + .2, tPush - .7), k2r = vis(t, tHundred);   // 7C review: leaves before the close push, where it would cover the top rows
+      if (k2 > .001) h += `<div style="${CARD};left:72px;top:${122 + 56 * ilA + 8 * (1 - k2)}px;opacity:${k2.toFixed(3)};padding:8px 22px 10px 16px;font:700 40px/1.4 Inter">
+        <div>${DOT_SVG(40)} households added: 100</div><div style="opacity:${vis(t, tCompl).toFixed(3)}">${FOOT_SVG(INK, 42)}&nbsp; homes completed: 84</div>
+        <div style="opacity:${k2r.toFixed(3)}">${RING_SVG(42)} no new home to match: 16</div></div>`;   // 7C review: phone size; the title is on the sheet and the 84 card
       const D = docAt(t); if (D) h += docOv(D, t);
       // the year's figure, low left, as its stamps run
       h += fig(96, 690, vis(t, t17 - .05, t11 - .4), 'about 1.7', 'million', '2005 single-family starts · 171 lots');
@@ -352,10 +351,10 @@ export default async function () {
       const P84 = proj(w, V(SCH.x + .2, 0, 9.9)), r84 = vis(t, t84 - .05, tLowest - .55), ill = vis(t, tMore - .1, tE033 - .25);
       if (r84 > .001) h += `<div style="position:absolute;left:${P84.x.toFixed(1)}px;top:${(P84.y + 8 * (1 - r84)).toFixed(1)}px;opacity:${r84.toFixed(3)}">
         <div class="fig" style="position:static;font-size:116px;color:#8a2a20;text-shadow:0 2px 18px rgba(250,246,238,1)">84<span style="font:600 42px Fraunces;color:#1d2430;margin-left:14px">homes completed</span></div>
-        <div style="${CARD};position:static;display:inline-block;margin-top:6px;font:700 32px/1.25 Inter">per 100 households added · 2010s</div></div>`;
-      if (ill > .001) h += `<div style="${CARD};right:72px;top:${(300 + 8 * (1 - ill)).toFixed(1)}px;opacity:${ill.toFixed(3)};width:600px;box-sizing:border-box">
-        <div style="font:800 36px/1.25 Inter;color:#7a241c">more buyers and renters for each home</div>
-        <div style="font:600 29px/1.3 Inter;margin-top:4px;opacity:${vis(t, tPush - .1).toFixed(3)}">which can push prices and rents up · illustration</div></div>`;
+        <div style="${CARD};position:static;display:inline-block;margin-top:6px;font:700 40px/1.25 Inter">per 100 households added · 2010s</div></div>`;
+      if (ill > .001) h += `<div style="${CARD};right:72px;top:${(300 + 8 * (1 - ill)).toFixed(1)}px;opacity:${ill.toFixed(3)};width:640px;box-sizing:border-box">
+        <div style="font:800 42px/1.2 Inter;color:#7a241c">more buyers and renters for each home</div>
+        <div style="font:600 40px/1.25 Inter;margin-top:4px;opacity:${vis(t, tPush - .1).toFixed(3)}">which can push prices and rents up · illustration</div></div>`;
       return h;
     },
   };
