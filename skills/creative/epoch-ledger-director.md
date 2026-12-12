@@ -133,6 +133,12 @@ light left on.
   - No repeated mechanisms, toy sets, rigid cartoon characters or generic 3D rooms. Develop at least three concepts
     per explanatory sequence, critique them, and record the rejected ones. Existing concepts compete; they are not
     the default.
+  - An approved register is a vocabulary, not a template. Give every sequence its own place, light, camera language
+    and central transformation; if two neighbours look interchangeable on a contact sheet, redesign one.
+  - The viewer should discover something: at least one moment per explanatory sequence where the picture reveals the
+    mechanism, a proportion or a consequence the words alone could not. Numbers on screen are never the whole idea.
+  - Test every metaphor at phone size on a first-time viewer's terms (about two seconds to read). If it needs
+    explaining or feels like a gimmick once rendered, replace it.
 
 ## 5. Choosing the medium (a reference, not a rule)
 

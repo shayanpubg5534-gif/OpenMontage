@@ -113,6 +113,12 @@ each question in the report. A "no" needs a fix or a stated reason.
       - Is anything a rigid cartoon character, toy set, generic 3D room, classroom slide or filler decoration?
       - For each explanatory sequence, were at least three concepts considered and the rejected ones recorded?
       - Is every figure, qualifier and model assumption still fully present after the redesign?
+      - Has any approved register (drafting, paper, instruments, archival prints, charts) hardened into a formula?
+        Would two neighbouring sequences look interchangeable on a contact sheet?
+      - Does each explanatory sequence have a moment where the picture shows something the words alone could not
+        (a mechanism, a proportion, a consequence), through a transformation, a motivated transition or a composition?
+      - Can a first-time viewer on a phone read each metaphor in about two seconds? Does any concept feel like a gimmick
+        once rendered? If so, it is replaced, not forced.
 - [ ] **Economy:** does every element serve the story? Is anything spectacle or filler?
 
 ## Asset policy (unchanged)

@@ -469,6 +469,16 @@ before.
 7. **Disclosures survive redesign.** Replacing a visual never shortens, hides or weakens a figure, qualifier or model
    assumption. Sophistication does not mean dark backgrounds, gold light or complexity; every artistic decision serves
    the story.
+8. **No register becomes a formula.** An approved approach (drafting, paper, instruments, archival prints, charts) is a
+   vocabulary, not a template. Each sequence still needs its own creative identity: its own place, light, camera
+   language and central transformation, chosen for its narrative purpose. If two neighbouring sequences would look
+   interchangeable on a contact sheet, redesign one.
+9. **The viewer discovers something.** Visuals go beyond illustrating the narrator's words. Each explanatory sequence
+   has at least one moment where the picture reveals the mechanism, a proportion or a consequence the viewer could not
+   have pictured from the words alone, through a meaningful transformation, a motivated transition or a composition
+   that changes meaning. Numbers on screen are never the whole idea.
+10. **Concepts that need explaining are reconsidered.** A metaphor that a first-time viewer on a phone cannot read in
+    about two seconds, or that feels like a gimmick once rendered, is replaced rather than forced (approved 2026-12-12).
 
 ## 4. Capabilities
 
