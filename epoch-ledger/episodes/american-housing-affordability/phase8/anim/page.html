@@ -27,7 +27,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
 <div id="fade" style="position:absolute;inset:0;background:#000;opacity:0;pointer-events:none"></div>
 <script type="module">
 const id = new URLSearchParams(location.search).get('t');
-const D = '../../phase7/anim/data/';
+const D = '../narration_r52/data/';   // Revision 5.2 timing and captions (identical to 5.1 before c5_03.2)
 window.TIMING = await (await fetch(D + 'timing.json')).json();
 window.CAPS = await (await fetch(D + 'caps.json')).json();
 await import('../../phase7/anim/rt.js');

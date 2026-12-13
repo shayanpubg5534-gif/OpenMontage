@@ -1,9 +1,9 @@
 {
  "episode": "american-housing-affordability",
  "direction": 2,
- "_note": "Phase 7D revised plan for approval. Every time is anchored to the locked Revision 5.1 narration (phase7/anim/data/timing.json); status says what is kept from tests (built), kept with listed fixes (revise) or still to build (new).",
+ "_note": "Phase 7D revised plan for approval. Every time is anchored to the Revision 5.2 narration (phase8/narration_r52/data/timing.json: Revision 5.1 with the one authorized c5_03.2 correction); status says what is kept from tests (built), kept with listed fixes (revise) or still to build (new).",
  "duration": 970.26,
- "words": "epoch-ledger/episodes/american-housing-affordability/phase7/artifacts/words.json",
+ "words": "epoch-ledger/episodes/american-housing-affordability/phase8/narration_r52/artifacts/words.json",
  "shots": [
   {
    "id": "a1",
@@ -3265,7 +3265,7 @@
    "sequence": "N",
    "status": "revise",
    "beat": {
-    "t": "683.83-696.05",
+    "t": "683.83-696.03",
     "narration": "Those slow years show up in a simple ratio. Across the 2010s, the country completed about 84 new homes for every hundred households it added,"
    },
    "understanding": "Across the 2010s, about 84 new homes completed for every 100 households added.",
@@ -3343,8 +3343,8 @@
    "sequence": "N",
    "status": "new",
    "beat": {
-    "t": "696.05-700.85",
-    "narration": "the lowest of any decade since the 1970s."
+    "t": "696.03-699.10",
+    "narration": "the lowest among the five decades shown."
    },
    "understanding": "The 2010s had the lowest ratio of the five decades shown (84); the 1970s were also slightly below 100 (98).",
    "shot": "diagram",
@@ -3398,7 +3398,7 @@
    "sequence": "N",
    "status": "revise",
    "beat": {
-    "t": "700.85-709.95",
+    "t": "699.10-708.20",
     "narration": "When fewer homes are finished than households form, more buyers and renters compete for each one, and that can push prices and rents up."
    },
    "understanding": "When fewer homes are finished than households form, more buyers and renters compete; that can push prices and rents up.",
@@ -3467,7 +3467,7 @@
    "sequence": "N",
    "status": "built",
    "beat": {
-    "t": "709.95-720.33",
+    "t": "708.20-718.58",
     "narration": "It's a pointer, not a shortage count. It leaves out demolitions and manufactured homes, and none of the published shortage estimates cleared our checks."
    },
    "understanding": "A pointer, not a shortage count; it leaves out demolitions and manufactured homes; no published shortage estimate cleared our checks.",
@@ -3529,7 +3529,7 @@
    "sequence": "O",
    "status": "new",
    "beat": {
-    "t": "720.33-732.76",
+    "t": "718.58-731.01",
     "narration": "Building also got more expensive: prices for residential construction materials rose about 42% from 2020 to 2025."
    },
    "understanding": "Residential construction materials prices rose about 42%, 2020 to 2025.",
@@ -3585,7 +3585,7 @@
    "sequence": "O",
    "status": "new",
    "beat": {
-    "t": "732.76-740.54",
+    "t": "731.01-738.80",
     "narration": "Higher costs raise the price a builder needs to break even, and where buyers can't pay it, projects can stall."
    },
    "understanding": "Higher costs raise the break-even price; where buyers can't pay it, projects can stall.",
@@ -3651,7 +3651,7 @@
    "sequence": "O",
    "status": "new",
    "beat": {
-    "t": "740.54-753.70",
+    "t": "738.80-751.96",
     "narration": "Researchers and officials also point to land and zoning: where rules limit how many homes can go on a lot, or approvals take years, fewer homes can be built where people most want to live."
    },
    "understanding": "Land and zoning matter where rules limit homes per lot or approvals take years.",
@@ -3726,7 +3726,7 @@
    "sequence": "O",
    "status": "new",
    "beat": {
-    "t": "753.70-759.23",
+    "t": "751.96-757.49",
     "narration": "Neither has a national measure we can rely on, so we won't put a size on them."
    },
    "understanding": "Neither land nor zoning has a reliable national measure, so no size is given.",
@@ -3775,7 +3775,7 @@
    "sequence": "P",
    "status": "new",
    "beat": {
-    "t": "759.23-773.22",
+    "t": "757.49-771.47",
     "narration": "Then there are the large investors that own thousands of rental houses. According to the Government Accountability Office, none owned more than a thousand homes in late 2011."
    },
    "understanding": "Per GAO, none owned more than 1,000 homes in late 2011.",
@@ -3828,7 +3828,7 @@
    "sequence": "P",
    "status": "new",
    "beat": {
-    "t": "773.22-778.31",
+    "t": "771.47-776.57",
     "narration": "They grew out of the foreclosure crisis, buying distressed homes in bulk."
    },
    "understanding": "They grew out of the foreclosure crisis.",
@@ -3877,7 +3877,7 @@
    "sequence": "P",
    "status": "new",
    "beat": {
-    "t": "778.31-791.75",
+    "t": "776.57-790.00",
     "narration": "By June 2022, the 32 with more than a thousand homes each held nearly 450,000 homes: about 3% of single-family rentals nationally."
    },
    "understanding": "June 2022: 32 investors, ~450,000 homes, about 3% of single-family rentals.",
@@ -3941,7 +3941,7 @@
    "sequence": "P",
    "status": "new",
    "beat": {
-    "t": "791.75-803.54",
+    "t": "790.00-801.80",
     "narration": "But they cluster. In Atlanta, they held about a quarter of single-family rentals in 2022, a figure GAO cautions may be overstated."
    },
    "understanding": "Atlanta: about a quarter of single-family rentals in 2022, which GAO cautions may be overstated.",
@@ -4005,7 +4005,7 @@
    "sequence": "P",
    "status": "new",
    "beat": {
-    "t": "803.54-824.66",
+    "t": "801.80-822.92",
     "narration": "In six metro areas GAO examined in 2024, investors with 5,000 homes or more across at least five metro areas owned four to 22% of single-family rentals, but no more than about 3% of all single-family homes, and their holdings fell that year."
    },
    "understanding": "In six metros GAO examined (2024): 4 to 22% of single-family rentals, but no more than about 3% of all single-family homes; holdings fell that year.",
@@ -4075,7 +4075,7 @@
    "sequence": "P",
    "status": "new",
    "beat": {
-    "t": "824.66-844.08",
+    "t": "822.92-842.34",
     "narration": "The research GAO reviewed found they may have contributed to higher prices and rents after the crisis, mostly where they concentrated, while also helping stabilize some struggling neighborhoods. It doesn't measure their effect on affordability in the 2020s."
    },
    "understanding": "The research points both ways and does not measure 2020s effects.",
@@ -4139,7 +4139,7 @@
    "sequence": "P",
    "status": "new",
    "beat": {
-    "t": "844.08-861.43",
+    "t": "842.34-859.69",
     "narration": "Where they concentrate, they're part of the local story. Nationally, the gap was already wide before they appeared: by 2008, the median new home cost about 4.6 years of household income."
    },
    "understanding": "Nationally the gap was already wide before investors appeared: 4.6 years of income by 2008.",
@@ -4203,7 +4203,7 @@
    "sequence": "Q",
    "status": "new",
    "beat": {
-    "t": "861.43-874.10",
+    "t": "859.69-872.36",
     "narration": "Back to the clock: 5.4 years in 1970, 7.2 in 1981, nine and a half in 2025."
    },
    "understanding": "Back to the clock: 5.4, 7.2, 9.5.",
@@ -4277,7 +4277,7 @@
    "sequence": "Q",
    "status": "new",
    "beat": {
-    "t": "874.10-904.99",
+    "t": "872.36-903.25",
     "narration": "And the down payment only gets you through the door. We estimate the 2025 monthly cost of the median new home, with 20% down, at about $2,500 for principal, interest, property tax and insurance, using 2023 tax and insurance ratios from the American Housing Survey. That's about 35% of median household income, before repairs, utilities or fees."
    },
    "understanding": "The down payment only gets you in; the monthly cost is about $2,500, about 35% of median household income, before repairs, utilities or fees.",
@@ -4348,7 +4348,7 @@
    "sequence": "Q",
    "status": "new",
    "beat": {
-    "t": "904.99-927.44",
+    "t": "903.25-925.70",
     "narration": "The barrier moved. Compared with 1981, the monthly bill takes less of a median income in 2025, and getting in takes longer, against a price that has pulled away from income, most of all from a single income, with rates about double their 2021 low on top."
    },
    "understanding": "Compared with 1981, the monthly bill takes less of a median income and getting in takes longer, with rates about double their 2021 low.",
@@ -4409,7 +4409,7 @@
    "sequence": "Q",
    "status": "new",
    "beat": {
-    "t": "927.44-939.69",
+    "t": "925.70-937.95",
     "narration": "It's highest for one-income households and in the most expensive regions. For two-income households, the price-to-income ratio has barely changed in nearly 40 years."
    },
    "understanding": "Highest for one-income households and expensive regions; for two-income households the price-to-income ratio has barely changed in nearly 40 years.",
@@ -4463,7 +4463,7 @@
    "sequence": "Q",
    "status": "new",
    "beat": {
-    "t": "939.69-947.44",
+    "t": "937.95-945.70",
     "narration": "And the clock is generous in one way: it assumes that while you save, prices wait for you. They didn't."
    },
    "understanding": "The clock is generous: it assumes prices wait. They didn't.",
@@ -4525,7 +4525,7 @@
    "sequence": "Q",
    "status": "new",
    "beat": {
-    "t": "947.44-970.26",
+    "t": "945.70-968.52",
     "narration": "Between 1970 and 2025, median household income rose about tenfold. The price of the median new home rose almost 18 times over. That gap, 18 against 10, is what turned 5.4 years into nine and a half."
    },
    "understanding": "Income rose about tenfold, the price almost 18 times: that gap turned 5.4 years into 9.5.",
@@ -5982,35 +5982,35 @@
   },
   {
    "id": "n4-2",
-   "t": 694.132,
+   "t": 694.152,
    "medium": "diagram",
    "shot": "n4",
    "what": "100 dots"
   },
   {
    "id": "n4-3",
-   "t": 695.012,
+   "t": 695.032,
    "medium": "graphic",
    "shot": "n4",
    "what": "bracket: 16 fewer completions"
   },
   {
    "id": "n5-0",
-   "t": 696.252,
+   "t": 696.232,
    "medium": "diagram",
    "shot": "n5",
    "what": "decade rows draw in"
   },
   {
    "id": "n5-1",
-   "t": 698.472,
+   "t": 697.532,
    "medium": "graphic",
    "shot": "n5",
    "what": "rows labeled"
   },
   {
    "id": "n6-0",
-   "t": 700.946,
+   "t": 699.204,
    "medium": "diagram",
    "shot": "n6",
    "what": "the decades fade; the 2010s row holds",
@@ -6018,21 +6018,21 @@
   },
   {
    "id": "n6-1",
-   "t": 705.406,
+   "t": 703.664,
    "medium": "graphic",
    "shot": "n6",
    "what": "card"
   },
   {
    "id": "n6-2",
-   "t": 707.446,
+   "t": 705.704,
    "medium": "graphic",
    "shot": "n6",
    "what": "dashed arrow"
   },
   {
    "id": "n7-0",
-   "t": 710.046,
+   "t": 708.304,
    "medium": "camera",
    "shot": "n7",
    "what": "push to the title block",
@@ -6040,42 +6040,42 @@
   },
   {
    "id": "n7-1",
-   "t": 713.633,
+   "t": 711.891,
    "medium": "graphic",
    "shot": "n7",
    "what": "note 1, lettered on as spoken"
   },
   {
    "id": "n7-2",
-   "t": 716.833,
+   "t": 715.091,
    "medium": "graphic",
    "shot": "n7",
    "what": "note 3"
   },
   {
    "id": "o1-0",
-   "t": 720.526,
+   "t": 718.784,
    "medium": "cut",
    "shot": "o1",
    "what": "lumber"
   },
   {
    "id": "o1-1",
-   "t": 723.246,
+   "t": 721.504,
    "medium": "data",
    "shot": "o1",
    "what": "index line"
   },
   {
    "id": "o1-2",
-   "t": 726.706,
+   "t": 724.964,
    "medium": "graphic",
    "shot": "o1",
    "what": "+42%"
   },
   {
    "id": "o2-0",
-   "t": 732.857,
+   "t": 731.114,
    "medium": "camera",
    "shot": "o2",
    "what": "pull back over the pad",
@@ -6083,21 +6083,21 @@
   },
   {
    "id": "o2-1",
-   "t": 734.257,
+   "t": 732.514,
    "medium": "graphic",
    "shot": "o2",
    "what": "line rises"
   },
   {
    "id": "o2-2",
-   "t": 739.477,
+   "t": 737.734,
    "medium": "prop",
    "shot": "o2",
    "what": "strings slack, board"
   },
   {
    "id": "o3-0",
-   "t": 740.643,
+   "t": 738.901,
    "medium": "camera",
    "shot": "o3",
    "what": "move to plate 2",
@@ -6105,35 +6105,35 @@
   },
   {
    "id": "o3-1",
-   "t": 744.963,
+   "t": 743.221,
    "medium": "prop",
    "shot": "o3",
    "what": "setback strings"
   },
   {
    "id": "o3-2",
-   "t": 745.963,
+   "t": 744.221,
    "medium": "diagram",
    "shot": "o3",
    "what": "four-townhouse ghost"
   },
   {
    "id": "o3-3",
-   "t": 748.103,
+   "t": 746.361,
    "medium": "prop",
    "shot": "o3",
    "what": "permit stamps"
   },
   {
    "id": "o4-0",
-   "t": 753.8,
+   "t": 752.058,
    "medium": "graphic",
    "shot": "o4",
    "what": "empty dimension strings"
   },
   {
    "id": "o4-1",
-   "t": 757.88,
+   "t": 756.138,
    "medium": "camera",
    "shot": "o4",
    "what": "pull away",
@@ -6141,336 +6141,336 @@
   },
   {
    "id": "p1-0",
-   "t": 759.431,
+   "t": 757.689,
    "medium": "archival",
    "shot": "p1",
    "what": "GAO cover"
   },
   {
    "id": "p1-1",
-   "t": 760.711,
+   "t": 758.969,
    "medium": "graphic",
    "shot": "p1",
    "what": "heading: large investors, thousands of rental houses"
   },
   {
    "id": "p1-2",
-   "t": 768.185,
+   "t": 766.443,
    "medium": "graphic",
    "shot": "p1",
    "what": "finding"
   },
   {
    "id": "p2-0",
-   "t": 773.316,
+   "t": 771.574,
    "medium": "archival",
    "shot": "p2",
    "what": "photograph if it clears"
   },
   {
    "id": "p3-0",
-   "t": 778.414,
+   "t": 776.672,
    "medium": "data",
    "shot": "p3",
    "what": "rentals square"
   },
   {
    "id": "p3-1",
-   "t": 784.874,
+   "t": 783.132,
    "medium": "data",
    "shot": "p3",
    "what": "holdings block"
   },
   {
    "id": "p3-2",
-   "t": 787.934,
+   "t": 786.192,
    "medium": "graphic",
    "shot": "p3",
    "what": "3%"
   },
   {
    "id": "p4-0",
-   "t": 791.847,
+   "t": 790.105,
    "medium": "data",
    "shot": "p4",
    "what": "Atlanta square"
   },
   {
    "id": "p4-1",
-   "t": 795.391,
+   "t": 793.649,
    "medium": "data",
    "shot": "p4",
    "what": "block"
   },
   {
    "id": "p4-2",
-   "t": 802.191,
+   "t": 800.449,
    "medium": "graphic",
    "shot": "p4",
    "what": "hatching"
   },
   {
    "id": "p5-0",
-   "t": 803.645,
+   "t": 801.902,
    "medium": "data",
    "shot": "p5",
    "what": "six squares"
   },
   {
    "id": "p5-1",
-   "t": 809.505,
+   "t": 807.762,
    "medium": "graphic",
    "shot": "p5",
    "what": "definition tag: 5,000+ homes across 5+ metros"
   },
   {
    "id": "p5-2",
-   "t": 818.085,
+   "t": 816.342,
    "medium": "reveal",
    "shot": "p5",
    "what": "squares grow to all homes"
   },
   {
    "id": "p5-3",
-   "t": 823.065,
+   "t": 821.322,
    "medium": "data",
    "shot": "p5",
    "what": "blocks shrink"
   },
   {
    "id": "p6-0",
-   "t": 824.758,
+   "t": 823.016,
    "medium": "graphic",
    "shot": "p6",
    "what": "left column"
   },
   {
    "id": "p6-1",
-   "t": 830.918,
+   "t": 829.176,
    "medium": "graphic",
    "shot": "p6",
    "what": "\"after the crisis\" tag on the left column"
   },
   {
    "id": "p6-2",
-   "t": 832.918,
+   "t": 831.176,
    "medium": "graphic",
    "shot": "p6",
    "what": "left column: \"mostly where concentrated\""
   },
   {
    "id": "p6-3",
-   "t": 835.278,
+   "t": 833.536,
    "medium": "graphic",
    "shot": "p6",
    "what": "right column"
   },
   {
    "id": "p6-4",
-   "t": 838.267,
+   "t": 836.525,
    "medium": "graphic",
    "shot": "p6",
    "what": "dashed line"
   },
   {
    "id": "p7-0",
-   "t": 844.182,
+   "t": 842.44,
    "medium": "prop",
    "shot": "p7",
    "what": "tags"
   },
   {
    "id": "p7-1",
-   "t": 852.07,
+   "t": 850.327,
    "medium": "prop",
    "shot": "p7",
    "what": "tag 2008"
   },
   {
    "id": "p7-2",
-   "t": 855.77,
+   "t": 854.027,
    "medium": "graphic",
    "shot": "p7",
    "what": "4.6"
   },
   {
    "id": "q1-0",
-   "t": 861.732,
+   "t": 859.99,
    "medium": "cut",
    "shot": "q1",
    "what": "three rules"
   },
   {
    "id": "q1-1",
-   "t": 863.152,
+   "t": 861.41,
    "medium": "prop",
    "shot": "q1",
    "what": "5.4"
   },
   {
    "id": "q1-2",
-   "t": 866.792,
+   "t": 865.05,
    "medium": "prop",
    "shot": "q1",
    "what": "7.2"
   },
   {
    "id": "q1-3",
-   "t": 870.452,
+   "t": 868.71,
    "medium": "prop",
    "shot": "q1",
    "what": "9.5"
   },
   {
    "id": "q2-0",
-   "t": 874.202,
+   "t": 872.46,
    "medium": "reveal",
    "shot": "q2",
    "what": "door opens"
   },
   {
    "id": "q2-1",
-   "t": 877.922,
+   "t": 876.179,
    "medium": "graphic",
    "shot": "q2",
    "what": "\"our estimate\" stamp"
   },
   {
    "id": "q2-2",
-   "t": 884.962,
+   "t": 883.219,
    "medium": "graphic",
    "shot": "q2",
    "what": "$2,500"
   },
   {
    "id": "q2-3",
-   "t": 888.902,
+   "t": 887.159,
    "medium": "graphic",
    "shot": "q2",
    "what": "the total splits into principal and interest, tax, insurance"
   },
   {
    "id": "q2-4",
-   "t": 895.602,
+   "t": 893.859,
    "medium": "insert",
    "shot": "q2",
    "what": "American Housing Survey 2023 source stamp"
   },
   {
    "id": "q2-5",
-   "t": 898.119,
+   "t": 896.376,
    "medium": "graphic",
    "shot": "q2",
    "what": "35% shaded"
   },
   {
    "id": "q2-6",
-   "t": 901.299,
+   "t": 899.556,
    "medium": "graphic",
    "shot": "q2",
    "what": "remainder label"
   },
   {
    "id": "q3-0",
-   "t": 905.094,
+   "t": 903.352,
    "medium": "cut",
    "shot": "q3",
    "what": "two prints"
   },
   {
    "id": "q3-1",
-   "t": 910.948,
+   "t": 909.205,
    "medium": "graphic",
    "shot": "q3",
    "what": "2025 payment band thinner than 1981"
   },
   {
    "id": "q3-2",
-   "t": 915.688,
+   "t": 913.945,
    "medium": "graphic",
    "shot": "q3",
    "what": "steps"
   },
   {
    "id": "q3-3",
-   "t": 918.088,
+   "t": 916.345,
    "medium": "prop",
    "shot": "q3",
    "what": "the 4.8 price tag hung on the flyer"
   },
   {
    "id": "q3-4",
-   "t": 920.988,
+   "t": 919.245,
    "medium": "graphic",
    "shot": "q3",
    "what": "the one-income door's steps rise further"
   },
   {
    "id": "q3-5",
-   "t": 923.128,
+   "t": 921.385,
    "medium": "graphic",
    "shot": "q3",
    "what": "note"
   },
   {
    "id": "q4-0",
-   "t": 927.538,
+   "t": 925.796,
    "medium": "graphic",
    "shot": "q4",
    "what": "one-income door"
   },
   {
    "id": "q4-1",
-   "t": 932.945,
+   "t": 931.203,
    "medium": "graphic",
    "shot": "q4",
    "what": "two-income door"
   },
   {
    "id": "q5-0",
-   "t": 939.792,
+   "t": 938.05,
    "medium": "prop",
    "shot": "q5",
    "what": "rule unfolds"
   },
   {
    "id": "q5-1",
-   "t": 944.532,
+   "t": 942.79,
    "medium": "prop",
    "shot": "q5",
    "what": "mark slides away"
   },
   {
    "id": "q5-2",
-   "t": 946.061,
+   "t": 944.319,
    "medium": "prop",
    "shot": "q5",
    "what": "rule stops short"
   },
   {
    "id": "q6-0",
-   "t": 947.544,
+   "t": 945.802,
    "medium": "prop",
    "shot": "q6",
    "what": "ten stubs"
   },
   {
    "id": "q6-1",
-   "t": 956.211,
+   "t": 954.468,
    "medium": "prop",
    "shot": "q6",
    "what": "eighteen tags"
   },
   {
    "id": "q6-2",
-   "t": 964.304,
+   "t": 962.562,
    "medium": "prop",
    "shot": "q6",
    "what": "rules 5.4 → 9.5"
   },
   {
    "id": "q6-3",
-   "t": 967.264,
+   "t": 965.522,
    "medium": "archival",
    "shot": "q6",
    "what": "1973 and 2022 photographs"
@@ -7312,337 +7312,337 @@
   },
   {
    "text": "100 households added",
-   "t0": 694.132,
-   "t1": 700.946,
+   "t0": 694.152,
+   "t1": 699.204,
    "role": "key",
    "shot": "n4"
   },
   {
    "text": "84 new homes completed",
    "t0": 691.792,
-   "t1": 700.946,
+   "t1": 699.204,
    "role": "key",
    "shot": "n4"
   },
   {
    "text": "16 fewer completions per 100 households added",
-   "t0": 695.012,
-   "t1": 701.946,
+   "t0": 695.032,
+   "t1": 700.204,
    "role": "key",
    "shot": "n4"
   },
   {
    "text": "the ratio shows no household's outcome",
-   "t0": 696.252,
-   "t1": 701.946,
+   "t0": 696.232,
+   "t1": 700.204,
    "role": "support",
    "shot": "n4"
   },
   {
    "text": "2010s: 84, lowest of five decades · 1970s: 98",
-   "t0": 696.252,
-   "t1": 701.446,
+   "t0": 696.232,
+   "t1": 699.704,
    "role": "key",
    "shot": "n5"
   },
   {
    "text": "more buyers and renters for each home",
-   "t0": 705.406,
-   "t1": 710.046,
+   "t0": 703.664,
+   "t1": 708.304,
    "role": "key",
    "shot": "n6"
   },
   {
    "text": "can push prices and rents up",
-   "t0": 707.446,
-   "t1": 710.846,
+   "t0": 705.704,
+   "t1": 709.104,
    "role": "key",
    "shot": "n6"
   },
   {
    "text": "possible effect · not measured here",
-   "t0": 707.846,
-   "t1": 710.846,
+   "t0": 706.104,
+   "t1": 709.104,
    "role": "support",
    "shot": "n6"
   },
   {
    "text": "A pointer, not a shortage count",
-   "t0": 710.046,
-   "t1": 720.526,
+   "t0": 708.304,
+   "t1": 718.784,
    "role": "key",
    "shot": "n7"
   },
   {
    "text": "leaves out demolitions, manufactured homes",
-   "t0": 713.633,
-   "t1": 720.526,
+   "t0": 711.891,
+   "t1": 718.784,
    "role": "key",
    "shot": "n7"
   },
   {
    "text": "3. no published shortage estimate cleared our checks",
-   "t0": 716.833,
-   "t1": 721.126,
+   "t0": 715.091,
+   "t1": 719.384,
    "role": "key",
    "shot": "n7"
   },
   {
    "text": "materials prices +42% · 2020 to 2025",
-   "t0": 726.706,
-   "t1": 733.357,
+   "t0": 724.964,
+   "t1": 731.614,
    "role": "key",
    "shot": "o1"
   },
   {
    "text": "price needed to break even",
-   "t0": 734.257,
-   "t1": 740.643,
+   "t0": 732.514,
+   "t1": 738.901,
    "role": "key",
    "shot": "o2"
   },
   {
    "text": "what buyers can pay",
-   "t0": 737.257,
-   "t1": 740.643,
+   "t0": 735.514,
+   "t1": 738.901,
    "role": "key",
    "shot": "o2"
   },
   {
    "text": "illustration · on hold",
-   "t0": 739.477,
-   "t1": 741.643,
+   "t0": 737.734,
+   "t1": 739.901,
    "role": "key",
    "shot": "o2"
   },
   {
    "text": "rules limit homes per lot",
-   "t0": 744.963,
-   "t1": 753.8,
+   "t0": 743.221,
+   "t1": 752.058,
    "role": "key",
    "shot": "o3"
   },
   {
    "text": "approvals take years",
-   "t0": 748.103,
-   "t1": 754.3,
+   "t0": 746.361,
+   "t1": 752.558,
    "role": "key",
    "shot": "o3"
   },
   {
    "text": "illustration",
-   "t0": 744.963,
-   "t1": 753.8,
+   "t0": 743.221,
+   "t1": 752.058,
    "role": "support",
    "shot": "o3"
   },
   {
    "text": "no national measure",
-   "t0": 754.54,
-   "t1": 759.431,
+   "t0": 752.798,
+   "t1": 757.689,
    "role": "key",
    "shot": "o4"
   },
   {
    "text": "GAO · late 2011: none above 1,000 homes",
-   "t0": 768.185,
-   "t1": 773.816,
+   "t0": 766.443,
+   "t1": 772.074,
    "role": "key",
    "shot": "p1"
   },
   {
    "text": "foreclosure crisis · bought in bulk",
-   "t0": 774.216,
-   "t1": 778.414,
+   "t0": 772.474,
+   "t1": 776.672,
    "role": "key",
    "shot": "p2"
   },
   {
    "text": "32 investors · ~450,000 homes",
-   "t0": 780.994,
-   "t1": 791.847,
+   "t0": 779.252,
+   "t1": 790.105,
    "role": "key",
    "shot": "p3"
   },
   {
    "text": "≈ 3% of single-family rentals",
-   "t0": 787.934,
-   "t1": 792.347,
+   "t0": 786.192,
+   "t1": 790.605,
    "role": "key",
    "shot": "p3"
   },
   {
    "text": "Atlanta · ≈ 1/4 of single-family rentals · 2022",
-   "t0": 795.391,
-   "t1": 803.645,
+   "t0": 793.649,
+   "t1": 801.902,
    "role": "key",
    "shot": "p4"
   },
   {
    "text": "GAO: may be overstated",
-   "t0": 802.191,
-   "t1": 804.645,
+   "t0": 800.449,
+   "t1": 802.902,
    "role": "key",
    "shot": "p4"
   },
   {
    "text": "six metros · 4 to 22% of rentals",
-   "t0": 814.465,
-   "t1": 818.085,
+   "t0": 812.722,
+   "t1": 816.342,
    "role": "key",
    "shot": "p5"
   },
   {
    "text": "≤ 3% of all single-family homes",
-   "t0": 818.225,
-   "t1": 824.758,
+   "t0": 816.482,
+   "t1": 823.016,
    "role": "key",
    "shot": "p5"
   },
   {
    "text": "holdings fell in 2024",
-   "t0": 823.065,
-   "t1": 825.758,
+   "t0": 821.322,
+   "t1": 824.016,
    "role": "key",
    "shot": "p5"
   },
   {
    "text": "may have contributed to higher prices and rents",
-   "t0": 827.518,
-   "t1": 838.267,
+   "t0": 825.776,
+   "t1": 836.525,
    "role": "key",
    "shot": "p6"
   },
   {
    "text": "also helped stabilize some neighborhoods",
-   "t0": 835.278,
-   "t1": 843.527,
+   "t0": 833.536,
+   "t1": 841.785,
    "role": "key",
    "shot": "p6"
   },
   {
    "text": "2020s effect: not measured",
-   "t0": 838.387,
-   "t1": 844.682,
+   "t0": 836.645,
+   "t1": 842.94,
    "role": "key",
    "shot": "p6"
   },
   {
    "text": "2008 · 4.6 yrs of income",
-   "t0": 855.77,
-   "t1": 861.732,
+   "t0": 854.027,
+   "t1": 859.99,
    "role": "key",
    "shot": "p7"
   },
   {
    "text": "1970 · 2.7 · 2025 · 4.8",
-   "t0": 852.07,
-   "t1": 861.732,
+   "t0": 850.327,
+   "t1": 859.99,
    "role": "support",
    "shot": "p7"
   },
   {
    "text": "1970 · 5.4",
-   "t0": 863.152,
-   "t1": 874.202,
+   "t0": 861.41,
+   "t1": 872.46,
    "role": "key",
    "shot": "q1"
   },
   {
    "text": "1981 · 7.2",
-   "t0": 866.792,
-   "t1": 874.202,
+   "t0": 865.05,
+   "t1": 872.46,
    "role": "key",
    "shot": "q1"
   },
   {
    "text": "2025 · 9.5",
-   "t0": 870.452,
-   "t1": 874.702,
+   "t0": 868.71,
+   "t1": 872.96,
    "role": "key",
    "shot": "q1"
   },
   {
    "text": "≈ $2,500 a month · estimate",
-   "t0": 884.962,
-   "t1": 897.699,
+   "t0": 883.219,
+   "t1": 895.956,
    "role": "key",
    "shot": "q2"
   },
   {
    "text": "principal, interest, tax, insurance · 2023 AHS ratios",
-   "t0": 886.802,
-   "t1": 898.699,
+   "t0": 885.059,
+   "t1": 896.956,
    "role": "support",
    "shot": "q2"
   },
   {
    "text": "≈ 35% of median household income",
-   "t0": 898.119,
-   "t1": 905.094,
+   "t0": 896.376,
+   "t1": 903.352,
    "role": "key",
    "shot": "q2"
   },
   {
    "text": "before repairs, utilities or fees",
-   "t0": 901.299,
-   "t1": 905.594,
+   "t0": 899.556,
+   "t1": 903.852,
    "role": "key",
    "shot": "q2"
   },
   {
    "text": "1981 → 2025: payment lighter, entry longer",
-   "t0": 906.888,
-   "t1": 927.538,
+   "t0": 905.145,
+   "t1": 925.796,
    "role": "key",
    "shot": "q3"
   },
   {
    "text": "rates ≈ 2× the 2021 low",
-   "t0": 923.128,
-   "t1": 928.038,
+   "t0": 921.385,
+   "t1": 926.296,
    "role": "key",
    "shot": "q3"
   },
   {
    "text": "one income · highest",
-   "t0": 928.478,
-   "t1": 932.825,
+   "t0": 926.736,
+   "t1": 931.083,
    "role": "key",
    "shot": "q4"
   },
   {
    "text": "two incomes · barely changed",
-   "t0": 932.945,
-   "t1": 939.792,
+   "t0": 931.203,
+   "t1": 938.05,
    "role": "key",
    "shot": "q4"
   },
   {
    "text": "the clock assumes prices wait",
-   "t0": 942.372,
-   "t1": 946.821,
+   "t0": 940.63,
+   "t1": 945.079,
    "role": "key",
    "shot": "q5"
   },
   {
    "text": "income × 10",
-   "t0": 954.884,
-   "t1": 961.484,
+   "t0": 953.142,
+   "t1": 959.742,
    "role": "key",
    "shot": "q6"
   },
   {
    "text": "price × 18",
-   "t0": 959.451,
-   "t1": 967.264,
+   "t0": 957.708,
+   "t1": 965.522,
    "role": "key",
    "shot": "q6"
   },
   {
    "text": "18 against 10 · 5.4 → 9.5",
-   "t0": 962.184,
-   "t1": 970.264,
+   "t0": 960.442,
+   "t1": 968.522,
    "role": "key",
    "shot": "q6"
   }

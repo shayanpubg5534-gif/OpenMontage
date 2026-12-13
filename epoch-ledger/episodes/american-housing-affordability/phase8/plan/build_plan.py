@@ -1,4 +1,4 @@
-"""Phase 7D: build scene_plan.json (direction 2) from shots.py, anchored to the locked Revision 5.1 timing.
+"""Phase 7D: build scene_plan.json (direction 2) from shots.py, anchored to the Revision 5.2 timing (Revision 5.1 plus the authorized c5_03.2 correction).
 
     python3 build_plan.py            → scene_plan.json, pacing_map.json, shot_table.md (this folder)
 Then, from epoch-ledger/:
@@ -11,8 +11,8 @@ sys.path.insert(0, str(HERE))
 from shots import SHOTS
 
 EP = HERE.parent.parent
-TM = json.load(open(EP / 'phase7' / 'anim' / 'data' / 'timing.json'))
-WORDS = 'epoch-ledger/episodes/american-housing-affordability/phase7/artifacts/words.json'
+TM = json.load(open(EP / 'phase8' / 'narration_r52' / 'data' / 'timing.json'))   # Revision 5.2 (5.1 + the c5_03.2 correction)
+WORDS = 'epoch-ledger/episodes/american-housing-affordability/phase8/narration_r52/artifacts/words.json'
 norm = lambda w: re.sub(r'[^a-z0-9.]', '', w.lower()).strip('.')
 MEDIUM = {'lightfx': '3d'}          # the pacing tool's vocabulary: a light or season change is a 3D development
 
@@ -89,7 +89,7 @@ for a, b in zip(shots, shots[1:]):
     assert abs(ea - sb) < 1e-6, (a['id'], b['id'], ea, sb)
 
 plan = {'episode': 'american-housing-affordability', 'direction': 2,
-        '_note': 'Phase 7D revised plan for approval. Every time is anchored to the locked Revision 5.1 narration (phase7/anim/data/timing.json); status says what is kept from tests (built), kept with listed fixes (revise) or still to build (new).',
+        '_note': 'Phase 7D revised plan for approval. Every time is anchored to the Revision 5.2 narration (phase8/narration_r52/data/timing.json: Revision 5.1 with the one authorized c5_03.2 correction); status says what is kept from tests (built), kept with listed fixes (revise) or still to build (new).',
         'duration': 967.26 + 3, 'words': WORDS, 'shots': shots, 'events': events, 'text': texts}
 json.dump(plan, open(HERE / 'scene_plan.json', 'w'), indent=1, ensure_ascii=False)
 json.dump({'shots': [{'id': s['id'], 't0': float(s['beat']['t'].split('-')[0]), 't1': float(s['beat']['t'].split('-')[1]), 'pace': s['pace']} for s in shots],

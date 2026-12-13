@@ -1,5 +1,6 @@
-"""Phase 8 act-level sound: the Phase 7C synthesiser (../../phase7c/anim/sfx7c.py, imported read-only) over the locked
-Revision 5.1 narration. Each module contributes the events of its own window.SFX (data/sfx/<module>.json) that fall in
+"""Phase 8 act-level sound: the Phase 7C synthesiser (../../phase7c/anim/sfx7c.py, imported read-only) over the
+Revision 5.2 narration (Revision 5.1 with the one authorized c5_03.2 correction; identical to 5.1 before 687.5 s, see
+../narration_r52/CHANGE.md). Each module contributes the events of its own window.SFX (data/sfx/<module>.json) that fall in
 its segment of the act; T7 contributes the Phase 7B events (../../phase7b/anim/data/sfx/T7.json) inside its kept span.
 Room beds are clipped to their segment so every cut changes the room. No samples, no music.
 
@@ -9,6 +10,7 @@ import importlib.util, json, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('sfx7c', HERE.parent.parent / 'phase7c' / 'anim' / 'sfx7c.py')
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
+C.NARR = pathlib.Path('/home/user/OpenMontage/projects/american-housing-affordability/phase7/hyperframes_r52/narration.wav')
 F = 30
 ACTS = {'ACT1': [('KD', 0, 1488), ('BRO', 1488, 1897), ('WIN', 1897, 3472), ('LAY', 3472, 5113), ('T7', 5113, 5962), ('KD', 5962, 6617)]}
 SRC = {'T7': HERE.parent.parent / 'phase7b' / 'anim' / 'data' / 'sfx' / 'T7.json'}

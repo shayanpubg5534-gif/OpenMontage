@@ -50,24 +50,24 @@
 | N | n1 | 657.5 | 666.8 | illustration | revise | the subdivision plat | wide | three_kit, diagram |
 | N | n2 | 666.8 | 675.3 | illustration | revise | the plat, macro | close-up | three_kit, diagram |
 | N | n3 | 675.3 | 683.8 | diagram | revise | the plat, overhead | diagram | three_kit, diagram |
-| N | n4 | 683.8 | 696.1 | diagram | revise | Detail A on the plat: completions against households added | diagram | three_kit, diagram |
-| N | n5 | 696.1 | 700.8 | diagram | new | Detail A: decades | diagram | three_kit, diagram |
-| N | n6 | 700.8 | 709.9 | illustration | revise | Detail A | diagram | three_kit, diagram, kinetic-type |
-| N | n7 | 709.9 | 720.3 | illustration | built | the plat title block | wide | three_kit, kinetic-type |
-| O | o1 | 720.3 | 732.8 | illustration | new | the full-size layout: plate 1 | medium | scene3d, standalone-chart |
-| O | o2 | 732.8 | 740.5 | illustration | new | the full-size layout | wide | scene3d, standalone-chart |
-| O | o3 | 740.5 | 753.7 | illustration | new | the lot at full size: plate 2 | wide | scene3d, diagram |
-| O | o4 | 753.7 | 759.2 | illustration | new | the lot | medium | scene3d, diagram |
-| P | p1 | 759.2 | 773.2 | illustration | new | record: GAO report | insert | photo-archive, kinetic-type |
-| P | p2 | 773.2 | 778.3 | illustration | new | record: foreclosure era | establishing | photo-archive |
-| P | p3 | 778.3 | 791.7 | diagram | new | editorial: the denominator square | chart | standalone-chart |
-| P | p4 | 791.7 | 803.5 | diagram | new | the square, Atlanta | chart | standalone-chart |
-| P | p5 | 803.5 | 824.7 | mechanism | new | the square changes base | chart | standalone-chart |
-| P | p6 | 824.7 | 844.1 | illustration | new | two-sided page | insert | kinetic-type |
-| P | p7 | 844.1 | 861.4 | illustration | new | price tags | medium | diegetic |
-| Q | q1 | 861.4 | 874.1 | illustration | new | the 2025 kitchen counter | wide | scene3d, diegetic |
-| Q | q2 | 874.1 | 905.0 | illustration | new | the 2025 flyer door, then the phone calendar | medium | diegetic, diagram |
-| Q | q3 | 905.0 | 927.4 | illustration | new | the brochure and the flyer | medium | diegetic, kinetic-type |
-| Q | q4 | 927.4 | 939.7 | illustration | new | the duplex | medium | diegetic |
-| Q | q5 | 939.7 | 947.4 | emotional | new | the 2025 kitchen | close-up | scene3d, diegetic |
-| Q | q6 | 947.4 | 970.3 | illustration | new | the counter, then the two photographs | wide | diegetic, photo-archive |
+| N | n4 | 683.8 | 696.0 | diagram | revise | Detail A on the plat: completions against households added | diagram | three_kit, diagram |
+| N | n5 | 696.0 | 699.1 | diagram | new | Detail A: decades | diagram | three_kit, diagram |
+| N | n6 | 699.1 | 708.2 | illustration | revise | Detail A | diagram | three_kit, diagram, kinetic-type |
+| N | n7 | 708.2 | 718.6 | illustration | built | the plat title block | wide | three_kit, kinetic-type |
+| O | o1 | 718.6 | 731.0 | illustration | new | the full-size layout: plate 1 | medium | scene3d, standalone-chart |
+| O | o2 | 731.0 | 738.8 | illustration | new | the full-size layout | wide | scene3d, standalone-chart |
+| O | o3 | 738.8 | 752.0 | illustration | new | the lot at full size: plate 2 | wide | scene3d, diagram |
+| O | o4 | 752.0 | 757.5 | illustration | new | the lot | medium | scene3d, diagram |
+| P | p1 | 757.5 | 771.5 | illustration | new | record: GAO report | insert | photo-archive, kinetic-type |
+| P | p2 | 771.5 | 776.6 | illustration | new | record: foreclosure era | establishing | photo-archive |
+| P | p3 | 776.6 | 790.0 | diagram | new | editorial: the denominator square | chart | standalone-chart |
+| P | p4 | 790.0 | 801.8 | diagram | new | the square, Atlanta | chart | standalone-chart |
+| P | p5 | 801.8 | 822.9 | mechanism | new | the square changes base | chart | standalone-chart |
+| P | p6 | 822.9 | 842.3 | illustration | new | two-sided page | insert | kinetic-type |
+| P | p7 | 842.3 | 859.7 | illustration | new | price tags | medium | diegetic |
+| Q | q1 | 859.7 | 872.4 | illustration | new | the 2025 kitchen counter | wide | scene3d, diegetic |
+| Q | q2 | 872.4 | 903.3 | illustration | new | the 2025 flyer door, then the phone calendar | medium | diegetic, diagram |
+| Q | q3 | 903.3 | 925.7 | illustration | new | the brochure and the flyer | medium | diegetic, kinetic-type |
+| Q | q4 | 925.7 | 938.0 | illustration | new | the duplex | medium | diegetic |
+| Q | q5 | 938.0 | 945.7 | emotional | new | the 2025 kitchen | close-up | scene3d, diegetic |
+| Q | q6 | 945.7 | 968.5 | illustration | new | the counter, then the two photographs | wide | diegetic, photo-archive |
