@@ -454,7 +454,7 @@ export default async function () {
       const a = vis(t, tPrice - .1, tIncG + .4);
       let h = badges(['M'], a) + credit('Census Bureau: New Residential Sales; CPS ASEC H-5 · median new home price ÷ median household income', a);
       const pA = vis(t, tPrice - .05, t1981 - .4);
-      if (pA > .001) h += `<div style="${CARD};left:96px;top:${180 + 10 * (1 - pA)}px;opacity:${pA}"><div style="font:800 44px/1.15 Inter">on price alone</div><div style="font:600 40px/1.25 Inter;color:#6a4a2a">price in years of household income</div></div>`;
+      if (pA > .001) h += `<div style="${CARD};left:96px;top:${180 + 10 * (1 - pA)}px;opacity:${pA}"><div style="font:800 44px/1.15 Inter">on price alone</div><div style="font:600 40px/1.25 Inter;color:#6a4a2a">price in years of household income</div><div style="overflow:hidden;max-height:${80 * ease(ramp(t, t25g - .05, t25g + .4))}px;opacity:${ease(ramp(t, t25g - .05, t25g + .4))}"><div style="font:800 44px/1.3 Inter;color:#26303c;margin-top:8px">2025 · 4.8 years</div></div></div>`;
       // the underline under "3.6", in the tag's own plane (local units: 2.7 × 1.07, the figure's baseline at y −0.17)
       const hA = ease(ramp(t, t36 - .05, t36 + .5)), cA = vis(t, t36 + .15, tIncG + .5), wl = (x, y) => { const w = pTag.localToWorld(V(x, y, .02)); return proj(wd, [w.x, w.y, w.z]); };
       if (hA > .001) { const A = wl(-1.2, -.2), B = wl(-1.2 + .62 * hA, -.2), o = .9 * (1 - ease(ramp(t, tIncG + .45, tIncG + .9)));
