@@ -1,0 +1,3481 @@
+{
+ "shots": [
+  {
+   "id": "a1",
+   "t0": 0.0,
+   "t1": 4.4,
+   "pace": "hook"
+  },
+  {
+   "id": "a2",
+   "t0": 4.4,
+   "t1": 7.15,
+   "pace": "hook"
+  },
+  {
+   "id": "a3",
+   "t0": 7.15,
+   "t1": 19.09,
+   "pace": "illustration"
+  },
+  {
+   "id": "b1",
+   "t0": 19.09,
+   "t1": 24.77,
+   "pace": "illustration"
+  },
+  {
+   "id": "b2",
+   "t0": 24.77,
+   "t1": 27.35,
+   "pace": "illustration"
+  },
+  {
+   "id": "b3",
+   "t0": 27.35,
+   "t1": 48.63,
+   "pace": "illustration"
+  },
+  {
+   "id": "c1",
+   "t0": 48.63,
+   "t1": 55.15,
+   "pace": "illustration"
+  },
+  {
+   "id": "c2",
+   "t0": 55.15,
+   "t1": 63.21,
+   "pace": "emotional"
+  },
+  {
+   "id": "d1",
+   "t0": 63.21,
+   "t1": 74.23,
+   "pace": "illustration"
+  },
+  {
+   "id": "d2",
+   "t0": 74.23,
+   "t1": 84.77,
+   "pace": "illustration"
+  },
+  {
+   "id": "d3",
+   "t0": 84.77,
+   "t1": 100.85,
+   "pace": "illustration"
+  },
+  {
+   "id": "d4",
+   "t0": 100.85,
+   "t1": 115.71,
+   "pace": "illustration"
+  },
+  {
+   "id": "e1",
+   "t0": 115.71,
+   "t1": 130.98,
+   "pace": "illustration"
+  },
+  {
+   "id": "e2",
+   "t0": 130.98,
+   "t1": 142.16,
+   "pace": "illustration"
+  },
+  {
+   "id": "e3",
+   "t0": 142.16,
+   "t1": 157.48,
+   "pace": "illustration"
+  },
+  {
+   "id": "e4",
+   "t0": 157.48,
+   "t1": 170.41,
+   "pace": "illustration"
+  },
+  {
+   "id": "f1",
+   "t0": 170.41,
+   "t1": 181.94,
+   "pace": "character"
+  },
+  {
+   "id": "f2",
+   "t0": 181.94,
+   "t1": 193.24,
+   "pace": "character"
+  },
+  {
+   "id": "f3",
+   "t0": 193.24,
+   "t1": 202.98,
+   "pace": "illustration"
+  },
+  {
+   "id": "g1",
+   "t0": 202.98,
+   "t1": 220.56,
+   "pace": "illustration"
+  },
+  {
+   "id": "g2",
+   "t0": 220.56,
+   "t1": 239.1,
+   "pace": "diagram"
+  },
+  {
+   "id": "g3",
+   "t0": 239.1,
+   "t1": 251.45,
+   "pace": "diagram"
+  },
+  {
+   "id": "g4",
+   "t0": 251.45,
+   "t1": 263.34,
+   "pace": "diagram"
+  },
+  {
+   "id": "g5",
+   "t0": 263.34,
+   "t1": 274.62,
+   "pace": "diagram"
+  },
+  {
+   "id": "h1",
+   "t0": 274.62,
+   "t1": 288.61,
+   "pace": "illustration"
+  },
+  {
+   "id": "h2",
+   "t0": 288.61,
+   "t1": 307.61,
+   "pace": "illustration"
+  },
+  {
+   "id": "h3",
+   "t0": 307.61,
+   "t1": 328.75,
+   "pace": "illustration"
+  },
+  {
+   "id": "i1",
+   "t0": 328.75,
+   "t1": 340.4,
+   "pace": "illustration"
+  },
+  {
+   "id": "j1",
+   "t0": 340.4,
+   "t1": 350.32,
+   "pace": "illustration"
+  },
+  {
+   "id": "j2",
+   "t0": 350.32,
+   "t1": 370.38,
+   "pace": "illustration"
+  },
+  {
+   "id": "j3",
+   "t0": 370.38,
+   "t1": 386.94,
+   "pace": "illustration"
+  },
+  {
+   "id": "k1",
+   "t0": 386.94,
+   "t1": 409.33,
+   "pace": "diagram"
+  },
+  {
+   "id": "k2",
+   "t0": 409.33,
+   "t1": 421.82,
+   "pace": "diagram"
+  },
+  {
+   "id": "k3",
+   "t0": 421.82,
+   "t1": 441.16,
+   "pace": "diagram"
+  },
+  {
+   "id": "k4",
+   "t0": 441.16,
+   "t1": 456.28,
+   "pace": "illustration"
+  },
+  {
+   "id": "k5",
+   "t0": 456.28,
+   "t1": 471.59,
+   "pace": "diagram"
+  },
+  {
+   "id": "l1",
+   "t0": 471.59,
+   "t1": 494.2,
+   "pace": "diagram"
+  },
+  {
+   "id": "l2",
+   "t0": 494.2,
+   "t1": 505.03,
+   "pace": "illustration"
+  },
+  {
+   "id": "l3",
+   "t0": 505.03,
+   "t1": 517.35,
+   "pace": "diagram"
+  },
+  {
+   "id": "l4",
+   "t0": 517.35,
+   "t1": 527.47,
+   "pace": "diagram"
+  },
+  {
+   "id": "l5",
+   "t0": 527.47,
+   "t1": 550.39,
+   "pace": "diagram"
+  },
+  {
+   "id": "m1",
+   "t0": 550.39,
+   "t1": 576.12,
+   "pace": "illustration"
+  },
+  {
+   "id": "m2",
+   "t0": 576.12,
+   "t1": 591.21,
+   "pace": "illustration"
+  },
+  {
+   "id": "m3",
+   "t0": 591.21,
+   "t1": 606.26,
+   "pace": "illustration"
+  },
+  {
+   "id": "m4",
+   "t0": 606.26,
+   "t1": 620.35,
+   "pace": "illustration"
+  },
+  {
+   "id": "m5",
+   "t0": 620.35,
+   "t1": 647.89,
+   "pace": "diagram"
+  },
+  {
+   "id": "n0",
+   "t0": 647.89,
+   "t1": 657.5,
+   "pace": "illustration"
+  },
+  {
+   "id": "n1",
+   "t0": 657.5,
+   "t1": 666.81,
+   "pace": "illustration"
+  },
+  {
+   "id": "n2",
+   "t0": 666.81,
+   "t1": 675.35,
+   "pace": "illustration"
+  },
+  {
+   "id": "n3",
+   "t0": 675.35,
+   "t1": 683.83,
+   "pace": "diagram"
+  },
+  {
+   "id": "n4",
+   "t0": 683.83,
+   "t1": 696.05,
+   "pace": "diagram"
+  },
+  {
+   "id": "n5",
+   "t0": 696.05,
+   "t1": 700.85,
+   "pace": "diagram"
+  },
+  {
+   "id": "n6",
+   "t0": 700.85,
+   "t1": 709.95,
+   "pace": "illustration"
+  },
+  {
+   "id": "n7",
+   "t0": 709.95,
+   "t1": 720.33,
+   "pace": "illustration"
+  },
+  {
+   "id": "o1",
+   "t0": 720.33,
+   "t1": 732.76,
+   "pace": "illustration"
+  },
+  {
+   "id": "o2",
+   "t0": 732.76,
+   "t1": 740.54,
+   "pace": "illustration"
+  },
+  {
+   "id": "o3",
+   "t0": 740.54,
+   "t1": 753.7,
+   "pace": "illustration"
+  },
+  {
+   "id": "o4",
+   "t0": 753.7,
+   "t1": 759.23,
+   "pace": "illustration"
+  },
+  {
+   "id": "p1",
+   "t0": 759.23,
+   "t1": 773.22,
+   "pace": "illustration"
+  },
+  {
+   "id": "p2",
+   "t0": 773.22,
+   "t1": 778.31,
+   "pace": "illustration"
+  },
+  {
+   "id": "p3",
+   "t0": 778.31,
+   "t1": 791.75,
+   "pace": "diagram"
+  },
+  {
+   "id": "p4",
+   "t0": 791.75,
+   "t1": 803.54,
+   "pace": "diagram"
+  },
+  {
+   "id": "p5",
+   "t0": 803.54,
+   "t1": 824.66,
+   "pace": "mechanism"
+  },
+  {
+   "id": "p6",
+   "t0": 824.66,
+   "t1": 844.08,
+   "pace": "illustration"
+  },
+  {
+   "id": "p7",
+   "t0": 844.08,
+   "t1": 861.43,
+   "pace": "illustration"
+  },
+  {
+   "id": "q1",
+   "t0": 861.43,
+   "t1": 874.1,
+   "pace": "illustration"
+  },
+  {
+   "id": "q2",
+   "t0": 874.1,
+   "t1": 904.99,
+   "pace": "illustration"
+  },
+  {
+   "id": "q3",
+   "t0": 904.99,
+   "t1": 927.44,
+   "pace": "illustration"
+  },
+  {
+   "id": "q4",
+   "t0": 927.44,
+   "t1": 939.69,
+   "pace": "illustration"
+  },
+  {
+   "id": "q5",
+   "t0": 939.69,
+   "t1": 947.44,
+   "pace": "emotional"
+  },
+  {
+   "id": "q6",
+   "t0": 947.44,
+   "t1": 970.26,
+   "pace": "illustration"
+  }
+ ],
+ "events": [
+  {
+   "id": "a1-0",
+   "t": 0.0,
+   "medium": "cut",
+   "shot": "a1",
+   "what": "the porch"
+  },
+  {
+   "id": "a1-1",
+   "t": 2.34,
+   "medium": "camera",
+   "shot": "a1",
+   "what": "the pull back reaches the street",
+   "held": true
+  },
+  {
+   "id": "a2-0",
+   "t": 4.753,
+   "medium": "camera",
+   "shot": "a2",
+   "what": "crane back and down to the rule",
+   "motivated": "from the house to the saving that has to reach it"
+  },
+  {
+   "id": "a2-1",
+   "t": 5.233,
+   "medium": "prop",
+   "shot": "a2",
+   "what": "leaf 9 clicks open",
+   "held": true
+  },
+  {
+   "id": "a2-2",
+   "t": 5.813,
+   "medium": "prop",
+   "shot": "a2",
+   "what": "leaf 10 clicks onto the mark"
+  },
+  {
+   "id": "a3-0",
+   "t": 7.553,
+   "medium": "graphic",
+   "shot": "a3",
+   "what": "MODEL on the end cap"
+  },
+  {
+   "id": "a3-1",
+   "t": 9.953,
+   "medium": "graphic",
+   "shot": "a3",
+   "what": "dimension over leaf 1"
+  },
+  {
+   "id": "a3-2",
+   "t": 12.913,
+   "medium": "camera",
+   "shot": "a3",
+   "what": "track along the leaves to the mark",
+   "motivated": "put toward: the saving travels to the goal"
+  },
+  {
+   "id": "a3-3",
+   "t": 13.313,
+   "medium": "graphic",
+   "shot": "a3",
+   "what": "goal card at the mark"
+  },
+  {
+   "id": "a3-4",
+   "t": 16.713,
+   "medium": "graphic",
+   "shot": "a3",
+   "what": "2025 on the goal"
+  },
+  {
+   "id": "a3-5",
+   "t": 16.893,
+   "medium": "camera",
+   "shot": "a3",
+   "what": "rise to the whole rule",
+   "motivated": "every assumption at once before the comparison"
+  },
+  {
+   "id": "a3-6",
+   "t": 18.193,
+   "medium": "graphic",
+   "shot": "a3",
+   "what": "fine print"
+  },
+  {
+   "id": "b1-0",
+   "t": 19.088,
+   "medium": "graphic",
+   "shot": "b1",
+   "what": "time front"
+  },
+  {
+   "id": "b1-1",
+   "t": 21.308,
+   "medium": "prop",
+   "shot": "b1",
+   "what": "first leaf folds"
+  },
+  {
+   "id": "b1-2",
+   "t": 22.448,
+   "medium": "prop",
+   "shot": "b1",
+   "what": "rule stops at 5.4"
+  },
+  {
+   "id": "b1-3",
+   "t": 22.548,
+   "medium": "graphic",
+   "shot": "b1",
+   "what": "5.4 years"
+  },
+  {
+   "id": "b2-0",
+   "t": 24.794,
+   "medium": "cut",
+   "shot": "b2",
+   "what": "Heritage 1982"
+  },
+  {
+   "id": "b2-1",
+   "t": 25.114,
+   "medium": "camera",
+   "shot": "b2",
+   "what": "drift toward the sign",
+   "motivated": "the lender is the subject of the sentence"
+  },
+  {
+   "id": "b3-0",
+   "t": 28.214,
+   "medium": "graphic",
+   "shot": "b3",
+   "what": "payment card"
+  },
+  {
+   "id": "b3-1",
+   "t": 30.294,
+   "medium": "prop",
+   "shot": "b3",
+   "what": "the 2025 payment card slides in beside it, a thinner stack"
+  },
+  {
+   "id": "b3-2",
+   "t": 32.814,
+   "medium": "graphic",
+   "shot": "b3",
+   "what": "both cards labeled as a share of household income"
+  },
+  {
+   "id": "b3-3",
+   "t": 35.314,
+   "medium": "camera",
+   "shot": "b3",
+   "what": "tilt to the rate board",
+   "motivated": "mortgage rates: the cause of the heavier payment"
+  },
+  {
+   "id": "b3-4",
+   "t": 37.494,
+   "medium": "prop",
+   "shot": "b3",
+   "what": "rate board flips to 14%"
+  },
+  {
+   "id": "b3-5",
+   "t": 39.412,
+   "medium": "prop",
+   "shot": "b3",
+   "what": "price tag"
+  },
+  {
+   "id": "b3-6",
+   "t": 43.372,
+   "medium": "prop",
+   "shot": "b3",
+   "what": "rule unfolds to 7.2"
+  },
+  {
+   "id": "b3-7",
+   "t": 45.572,
+   "medium": "graphic",
+   "shot": "b3",
+   "what": "bracket"
+  },
+  {
+   "id": "c1-0",
+   "t": 48.635,
+   "medium": "camera",
+   "shot": "c1",
+   "what": "push into the brochure",
+   "motivated": "the barrier is the subject: go into the picture of a house"
+  },
+  {
+   "id": "c1-1",
+   "t": 50.455,
+   "medium": "graphic",
+   "shot": "c1",
+   "what": "payment band thins"
+  },
+  {
+   "id": "c1-2",
+   "t": 51.895,
+   "medium": "graphic",
+   "shot": "c1",
+   "what": "steps print in"
+  },
+  {
+   "id": "c1-3",
+   "t": 53.275,
+   "medium": "graphic",
+   "shot": "c1",
+   "what": "label at the steps"
+  },
+  {
+   "id": "c2-0",
+   "t": 55.245,
+   "medium": "camera",
+   "shot": "c2",
+   "what": "slide to the twin door",
+   "motivated": "one kind of household"
+  },
+  {
+   "id": "c2-1",
+   "t": 57.685,
+   "medium": "graphic",
+   "shot": "c2",
+   "what": "its steps stay low"
+  },
+  {
+   "id": "c2-2",
+   "t": 60.205,
+   "medium": "graphic",
+   "shot": "c2",
+   "what": "title"
+  },
+  {
+   "id": "d1-0",
+   "t": 63.214,
+   "medium": "cut",
+   "shot": "d1",
+   "what": "the window"
+  },
+  {
+   "id": "d1-1",
+   "t": 64.754,
+   "medium": "prop",
+   "shot": "d1",
+   "what": "the rule on the sill opens one leaf"
+  },
+  {
+   "id": "d1-2",
+   "t": 66.012,
+   "medium": "graphic",
+   "shot": "d1",
+   "what": "a note on the envelope: not how long anyone saved"
+  },
+  {
+   "id": "d1-3",
+   "t": 72.396,
+   "medium": "3d",
+   "shot": "d1",
+   "what": "the light outside starts to move"
+  },
+  {
+   "id": "d2-0",
+   "t": 74.326,
+   "medium": "camera",
+   "shot": "d2",
+   "what": "push in to the sill",
+   "motivated": "the assumptions are on the sill"
+  },
+  {
+   "id": "d2-1",
+   "t": 76.406,
+   "medium": "prop",
+   "shot": "d2",
+   "what": "two stubs slide together"
+  },
+  {
+   "id": "d2-2",
+   "t": 80.218,
+   "medium": "prop",
+   "shot": "d2",
+   "what": "interest line 0.00"
+  },
+  {
+   "id": "d2-3",
+   "t": 81.618,
+   "medium": "3d",
+   "shot": "d2",
+   "what": "seasons turn outside"
+  },
+  {
+   "id": "d3-0",
+   "t": 84.874,
+   "medium": "3d",
+   "shot": "d3",
+   "what": "window runs back to 1970"
+  },
+  {
+   "id": "d3-1",
+   "t": 89.254,
+   "medium": "insert",
+   "shot": "d3",
+   "what": "Census stamp"
+  },
+  {
+   "id": "d3-2",
+   "t": 93.454,
+   "medium": "insert",
+   "shot": "d3",
+   "what": "Census stamp"
+  },
+  {
+   "id": "d3-3",
+   "t": 98.619,
+   "medium": "prop",
+   "shot": "d3",
+   "what": "rule opens to 5.4"
+  },
+  {
+   "id": "d4-0",
+   "t": 100.952,
+   "medium": "3d",
+   "shot": "d4",
+   "what": "window runs to 2025"
+  },
+  {
+   "id": "d4-1",
+   "t": 105.452,
+   "medium": "insert",
+   "shot": "d4",
+   "what": "Census stamp"
+  },
+  {
+   "id": "d4-2",
+   "t": 110.652,
+   "medium": "insert",
+   "shot": "d4",
+   "what": "Census stamp"
+  },
+  {
+   "id": "d4-3",
+   "t": 113.502,
+   "medium": "prop",
+   "shot": "d4",
+   "what": "rule unfolds past the sill"
+  },
+  {
+   "id": "e1-0",
+   "t": 115.706,
+   "medium": "cut",
+   "shot": "e1",
+   "what": "the pad"
+  },
+  {
+   "id": "e1-1",
+   "t": 121.326,
+   "medium": "prop",
+   "shot": "e1",
+   "what": "strings lay out 1,560 sq ft"
+  },
+  {
+   "id": "e1-2",
+   "t": 127.106,
+   "medium": "prop",
+   "shot": "e1",
+   "what": "strings pulled outward"
+  },
+  {
+   "id": "e1-3",
+   "t": 130.106,
+   "medium": "camera",
+   "shot": "e1",
+   "what": "down to eye height",
+   "motivated": "feel the size from inside"
+  },
+  {
+   "id": "e2-0",
+   "t": 131.423,
+   "medium": "prop",
+   "shot": "e2",
+   "what": "strings ease inward"
+  },
+  {
+   "id": "e2-1",
+   "t": 138.303,
+   "medium": "prop",
+   "shot": "e2",
+   "what": "one square foot staked"
+  },
+  {
+   "id": "e2-2",
+   "t": 140.423,
+   "medium": "graphic",
+   "shot": "e2",
+   "what": "stake tag"
+  },
+  {
+   "id": "e3-0",
+   "t": 142.264,
+   "medium": "camera",
+   "shot": "e3",
+   "what": "crane up over the lot",
+   "motivated": "three causes, three places"
+  },
+  {
+   "id": "e3-1",
+   "t": 146.164,
+   "medium": "prop",
+   "shot": "e3",
+   "what": "plate 1"
+  },
+  {
+   "id": "e3-2",
+   "t": 147.344,
+   "medium": "prop",
+   "shot": "e3",
+   "what": "plate 2"
+  },
+  {
+   "id": "e3-3",
+   "t": 150.324,
+   "medium": "prop",
+   "shot": "e3",
+   "what": "plate 3"
+  },
+  {
+   "id": "e4-0",
+   "t": 157.58,
+   "medium": "camera",
+   "shot": "e4",
+   "what": "push to the stake",
+   "motivated": "the price"
+  },
+  {
+   "id": "e4-1",
+   "t": 161.04,
+   "medium": "prop",
+   "shot": "e4",
+   "what": "tag 2.7"
+  },
+  {
+   "id": "e4-2",
+   "t": 166.52,
+   "medium": "prop",
+   "shot": "e4",
+   "what": "tag turns to 4.8"
+  },
+  {
+   "id": "f1-0",
+   "t": 170.607,
+   "medium": "cut",
+   "shot": "f1",
+   "what": "photograph"
+  },
+  {
+   "id": "f1-1",
+   "t": 178.561,
+   "medium": "prop",
+   "shot": "f1",
+   "what": "time card 5.2"
+  },
+  {
+   "id": "f1-2",
+   "t": 180.301,
+   "medium": "prop",
+   "shot": "f1",
+   "what": "time card 11.5"
+  },
+  {
+   "id": "f2-0",
+   "t": 182.045,
+   "medium": "cut",
+   "shot": "f2",
+   "what": "photograph"
+  },
+  {
+   "id": "f2-1",
+   "t": 185.325,
+   "medium": "prop",
+   "shot": "f2",
+   "what": "card 8.8"
+  },
+  {
+   "id": "f2-2",
+   "t": 189.865,
+   "medium": "prop",
+   "shot": "f2",
+   "what": "card 14"
+  },
+  {
+   "id": "f3-0",
+   "t": 193.337,
+   "medium": "camera",
+   "shot": "f3",
+   "what": "scale push",
+   "motivated": "the household comes in"
+  },
+  {
+   "id": "f3-1",
+   "t": 201.904,
+   "medium": "prop",
+   "shot": "f3",
+   "what": "two cards together"
+  },
+  {
+   "id": "g1-0",
+   "t": 203.176,
+   "medium": "cut",
+   "shot": "g1",
+   "what": "desk"
+  },
+  {
+   "id": "g1-1",
+   "t": 208.076,
+   "medium": "prop",
+   "shot": "g1",
+   "what": "2025 tag laid beside"
+  },
+  {
+   "id": "g1-2",
+   "t": 214.849,
+   "medium": "graphic",
+   "shot": "g1",
+   "what": "3.6 highlighted"
+  },
+  {
+   "id": "g2-0",
+   "t": 220.865,
+   "medium": "graphic",
+   "shot": "g2",
+   "what": "14% drops to the timeline"
+  },
+  {
+   "id": "g2-1",
+   "t": 223.704,
+   "medium": "camera",
+   "shot": "g2",
+   "what": "travel along the rate line",
+   "motivated": "to the 1981 and 1982 points"
+  },
+  {
+   "id": "g2-2",
+   "t": 229.044,
+   "medium": "data",
+   "shot": "g2",
+   "what": "point 14.1"
+  },
+  {
+   "id": "g2-3",
+   "t": 231.284,
+   "medium": "data",
+   "shot": "g2",
+   "what": "point 14.5"
+  },
+  {
+   "id": "g2-4",
+   "t": 235.444,
+   "medium": "graphic",
+   "shot": "g2",
+   "what": "note"
+  },
+  {
+   "id": "g3-0",
+   "t": 239.205,
+   "medium": "data",
+   "shot": "g3",
+   "what": "inflation line draws"
+  },
+  {
+   "id": "g3-1",
+   "t": 244.48,
+   "medium": "data",
+   "shot": "g3",
+   "what": "shading over 10%"
+  },
+  {
+   "id": "g3-2",
+   "t": 246.32,
+   "medium": "archival",
+   "shot": "g3",
+   "what": "pinned photograph, if it clears"
+  },
+  {
+   "id": "g4-0",
+   "t": 251.547,
+   "medium": "camera",
+   "shot": "g4",
+   "what": "travel to October 1979",
+   "motivated": "the date named"
+  },
+  {
+   "id": "g4-1",
+   "t": 251.647,
+   "medium": "archival",
+   "shot": "g4",
+   "what": "pin"
+  },
+  {
+   "id": "g4-2",
+   "t": 257.467,
+   "medium": "graphic",
+   "shot": "g4",
+   "what": "note: changed how it ran monetary policy"
+  },
+  {
+   "id": "g4-3",
+   "t": 260.507,
+   "medium": "data",
+   "shot": "g4",
+   "what": "an arrow from the pin down to the inflation line"
+  },
+  {
+   "id": "g5-0",
+   "t": 263.44,
+   "medium": "camera",
+   "shot": "g5",
+   "what": "pull back",
+   "motivated": "both descents"
+  },
+  {
+   "id": "g5-1",
+   "t": 265.24,
+   "medium": "data",
+   "shot": "g5",
+   "what": "inflation low"
+  },
+  {
+   "id": "g5-2",
+   "t": 271.38,
+   "medium": "data",
+   "shot": "g5",
+   "what": "rates under 10"
+  },
+  {
+   "id": "g5-3",
+   "t": 269.7,
+   "medium": "graphic",
+   "shot": "g5",
+   "what": "lag bracket"
+  },
+  {
+   "id": "h1-0",
+   "t": 274.817,
+   "medium": "cut",
+   "shot": "h1",
+   "what": "calendar"
+  },
+  {
+   "id": "h1-1",
+   "t": 275.477,
+   "medium": "graphic",
+   "shot": "h1",
+   "what": "stamp"
+  },
+  {
+   "id": "h1-2",
+   "t": 282.089,
+   "medium": "prop",
+   "shot": "h1",
+   "what": "shading runs across the days"
+  },
+  {
+   "id": "h1-3",
+   "t": 284.749,
+   "medium": "graphic",
+   "shot": "h1",
+   "what": "41%"
+  },
+  {
+   "id": "h2-0",
+   "t": 288.712,
+   "medium": "prop",
+   "shot": "h2",
+   "what": "phone slides in"
+  },
+  {
+   "id": "h2-1",
+   "t": 293.032,
+   "medium": "graphic",
+   "shot": "h2",
+   "what": "28%"
+  },
+  {
+   "id": "h2-2",
+   "t": 294.459,
+   "medium": "camera",
+   "shot": "h2",
+   "what": "frame both",
+   "motivated": "the comparison"
+  },
+  {
+   "id": "h2-3",
+   "t": 294.979,
+   "medium": "prop",
+   "shot": "h2",
+   "what": "a 1981 coupon book is set under the wall calendar"
+  },
+  {
+   "id": "h2-4",
+   "t": 301.899,
+   "medium": "graphic",
+   "shot": "h2",
+   "what": "a bracket: 41 against 28"
+  },
+  {
+   "id": "h3-0",
+   "t": 307.707,
+   "medium": "camera",
+   "shot": "h3",
+   "what": "pan left to 1970",
+   "motivated": "the third year"
+  },
+  {
+   "id": "h3-1",
+   "t": 313.687,
+   "medium": "graphic",
+   "shot": "h3",
+   "what": "tag"
+  },
+  {
+   "id": "h3-2",
+   "t": 315.607,
+   "medium": "graphic",
+   "shot": "h3",
+   "what": "tag"
+  },
+  {
+   "id": "h3-3",
+   "t": 319.367,
+   "medium": "graphic",
+   "shot": "h3",
+   "what": "19%"
+  },
+  {
+   "id": "h3-4",
+   "t": 323.976,
+   "medium": "camera",
+   "shot": "h3",
+   "what": "pull back to three calendars",
+   "motivated": "the year they signed"
+  },
+  {
+   "id": "i1-0",
+   "t": 328.847,
+   "medium": "archival",
+   "shot": "i1",
+   "what": "Statutes page 1968"
+  },
+  {
+   "id": "i1-1",
+   "t": 334.847,
+   "medium": "archival",
+   "shot": "i1",
+   "what": "Statutes page 1974"
+  },
+  {
+   "id": "i1-2",
+   "t": 337.147,
+   "medium": "graphic",
+   "shot": "i1",
+   "what": "median line passes over"
+  },
+  {
+   "id": "j1-0",
+   "t": 340.596,
+   "medium": "cut",
+   "shot": "j1",
+   "what": "two prints"
+  },
+  {
+   "id": "j1-1",
+   "t": 342.676,
+   "medium": "graphic",
+   "shot": "j1",
+   "what": "steps 7.2"
+  },
+  {
+   "id": "j1-2",
+   "t": 346.676,
+   "medium": "graphic",
+   "shot": "j1",
+   "what": "steps 9.5"
+  },
+  {
+   "id": "j2-0",
+   "t": 350.417,
+   "medium": "camera",
+   "shot": "j2",
+   "what": "push into the 1981 print",
+   "motivated": "the two walls"
+  },
+  {
+   "id": "j2-1",
+   "t": 353.837,
+   "medium": "graphic",
+   "shot": "j2",
+   "what": "steps label"
+  },
+  {
+   "id": "j2-2",
+   "t": 355.277,
+   "medium": "graphic",
+   "shot": "j2",
+   "what": "band label"
+  },
+  {
+   "id": "j2-3",
+   "t": 362.747,
+   "medium": "graphic",
+   "shot": "j2",
+   "what": "1981 band thickens: payment 41%"
+  },
+  {
+   "id": "j2-4",
+   "t": 364.547,
+   "medium": "graphic",
+   "shot": "j2",
+   "what": "1981 steps: entry 7.2 years"
+  },
+  {
+   "id": "j2-5",
+   "t": 369.192,
+   "medium": "reveal",
+   "shot": "j2",
+   "what": "brochure turns into the 2025 flyer"
+  },
+  {
+   "id": "j3-0",
+   "t": 370.476,
+   "medium": "camera",
+   "shot": "j3",
+   "what": "follow the asterisk",
+   "motivated": "the caution"
+  },
+  {
+   "id": "j3-1",
+   "t": 375.276,
+   "medium": "graphic",
+   "shot": "j3",
+   "what": "fine print"
+  },
+  {
+   "id": "j3-2",
+   "t": 380.801,
+   "medium": "data",
+   "shot": "j3",
+   "what": "true-scale comparison"
+  },
+  {
+   "id": "k1-0",
+   "t": 387.235,
+   "medium": "camera",
+   "shot": "k1",
+   "what": "push into the phone",
+   "motivated": "the 2020s"
+  },
+  {
+   "id": "k1-1",
+   "t": 390.255,
+   "medium": "data",
+   "shot": "k1",
+   "what": "share line falls"
+  },
+  {
+   "id": "k1-2",
+   "t": 395.313,
+   "medium": "graphic",
+   "shot": "k1",
+   "what": "20.5%"
+  },
+  {
+   "id": "k1-3",
+   "t": 398.833,
+   "medium": "graphic",
+   "shot": "k1",
+   "what": "lowest since 1972 marker"
+  },
+  {
+   "id": "k1-4",
+   "t": 407.206,
+   "medium": "data",
+   "shot": "k1",
+   "what": "rate 3.1%"
+  },
+  {
+   "id": "k2-0",
+   "t": 409.43,
+   "medium": "graphic",
+   "shot": "k2",
+   "what": "second panel"
+  },
+  {
+   "id": "k2-1",
+   "t": 415.308,
+   "medium": "graphic",
+   "shot": "k2",
+   "what": "tag pinned"
+  },
+  {
+   "id": "k3-0",
+   "t": 421.922,
+   "medium": "data",
+   "shot": "k3",
+   "what": "share line rises"
+  },
+  {
+   "id": "k3-1",
+   "t": 426.66,
+   "medium": "data",
+   "shot": "k3",
+   "what": "index line"
+  },
+  {
+   "id": "k3-2",
+   "t": 431.58,
+   "medium": "graphic",
+   "shot": "k3",
+   "what": "+52%"
+  },
+  {
+   "id": "k3-3",
+   "t": 438.182,
+   "medium": "data",
+   "shot": "k3",
+   "what": "rate doubles"
+  },
+  {
+   "id": "k4-0",
+   "t": 441.259,
+   "medium": "ui",
+   "shot": "k4",
+   "what": "calculator"
+  },
+  {
+   "id": "k4-1",
+   "t": 447.779,
+   "medium": "ui",
+   "shot": "k4",
+   "what": "slider moves"
+  },
+  {
+   "id": "k4-2",
+   "t": 454.539,
+   "medium": "graphic",
+   "shot": "k4",
+   "what": "+41%"
+  },
+  {
+   "id": "k5-0",
+   "t": 456.381,
+   "medium": "data",
+   "shot": "k5",
+   "what": "clock line"
+  },
+  {
+   "id": "k5-1",
+   "t": 458.481,
+   "medium": "graphic",
+   "shot": "k5",
+   "what": "peak 2022"
+  },
+  {
+   "id": "k5-2",
+   "t": 464.481,
+   "medium": "graphic",
+   "shot": "k5",
+   "what": "peak 2023"
+  },
+  {
+   "id": "k5-3",
+   "t": 466.874,
+   "medium": "camera",
+   "shot": "k5",
+   "what": "pull back from the phone",
+   "motivated": "no relief: the room again"
+  },
+  {
+   "id": "l1-0",
+   "t": 471.688,
+   "medium": "cut",
+   "shot": "l1",
+   "what": "distribution"
+  },
+  {
+   "id": "l1-1",
+   "t": 478.218,
+   "medium": "data",
+   "shot": "l1",
+   "what": "under-4% mass"
+  },
+  {
+   "id": "l1-2",
+   "t": 486.084,
+   "medium": "data",
+   "shot": "l1",
+   "what": "quarters advance"
+  },
+  {
+   "id": "l1-3",
+   "t": 492.424,
+   "medium": "data",
+   "shot": "l1",
+   "what": "new-loan line"
+  },
+  {
+   "id": "l2-0",
+   "t": 494.299,
+   "medium": "cut",
+   "shot": "l2",
+   "what": "notes"
+  },
+  {
+   "id": "l2-1",
+   "t": 498.879,
+   "medium": "prop",
+   "shot": "l2",
+   "what": "monthly lines"
+  },
+  {
+   "id": "l2-2",
+   "t": 503.84,
+   "medium": "graphic",
+   "shot": "l2",
+   "what": "lock-in"
+  },
+  {
+   "id": "l3-0",
+   "t": 505.134,
+   "medium": "cut",
+   "shot": "l3",
+   "what": "chart"
+  },
+  {
+   "id": "l3-1",
+   "t": 506.814,
+   "medium": "graphic",
+   "shot": "l3",
+   "what": "dashed arrow"
+  },
+  {
+   "id": "l3-2",
+   "t": 513.033,
+   "medium": "graphic",
+   "shot": "l3",
+   "what": "solid label"
+  },
+  {
+   "id": "l3-3",
+   "t": 516.193,
+   "medium": "graphic",
+   "shot": "l3",
+   "what": "dashed label"
+  },
+  {
+   "id": "l4-0",
+   "t": 517.447,
+   "medium": "data",
+   "shot": "l4",
+   "what": "band grows"
+  },
+  {
+   "id": "l4-1",
+   "t": 522.527,
+   "medium": "graphic",
+   "shot": "l4",
+   "what": "label"
+  },
+  {
+   "id": "l5-0",
+   "t": 527.567,
+   "medium": "cut",
+   "shot": "l5",
+   "what": "scale"
+  },
+  {
+   "id": "l5-1",
+   "t": 532.987,
+   "medium": "graphic",
+   "shot": "l5",
+   "what": "position 1"
+  },
+  {
+   "id": "l5-2",
+   "t": 534.887,
+   "medium": "graphic",
+   "shot": "l5",
+   "what": "position 2"
+  },
+  {
+   "id": "l5-3",
+   "t": 538.067,
+   "medium": "graphic",
+   "shot": "l5",
+   "what": "position 3"
+  },
+  {
+   "id": "l5-4",
+   "t": 540.866,
+   "medium": "graphic",
+   "shot": "l5",
+   "what": "not a forecast"
+  },
+  {
+   "id": "l5-5",
+   "t": 543.579,
+   "medium": "graphic",
+   "shot": "l5",
+   "what": "the three distances measured back to the 2020 mark"
+  },
+  {
+   "id": "m1-0",
+   "t": 550.691,
+   "medium": "cut",
+   "shot": "m1",
+   "what": "two cards"
+  },
+  {
+   "id": "m1-1",
+   "t": 557.1,
+   "medium": "insert",
+   "shot": "m1",
+   "what": "Census stamp"
+  },
+  {
+   "id": "m1-2",
+   "t": 561.366,
+   "medium": "prop",
+   "shot": "m1",
+   "what": "the second card joins"
+  },
+  {
+   "id": "m1-3",
+   "t": 564.746,
+   "medium": "prop",
+   "shot": "m1",
+   "what": "tag 2.9"
+  },
+  {
+   "id": "m1-4",
+   "t": 569.796,
+   "medium": "prop",
+   "shot": "m1",
+   "what": "tag turns: 2025"
+  },
+  {
+   "id": "m1-5",
+   "t": 572.417,
+   "medium": "prop",
+   "shot": "m1",
+   "what": "cards punched"
+  },
+  {
+   "id": "m2-0",
+   "t": 576.223,
+   "medium": "graphic",
+   "shot": "m2",
+   "what": "tag written"
+  },
+  {
+   "id": "m2-1",
+   "t": 579.654,
+   "medium": "cut",
+   "shot": "m2",
+   "what": "calendars"
+  },
+  {
+   "id": "m2-2",
+   "t": 583.174,
+   "medium": "graphic",
+   "shot": "m2",
+   "what": "14%"
+  },
+  {
+   "id": "m2-3",
+   "t": 586.814,
+   "medium": "graphic",
+   "shot": "m2",
+   "what": "17.5%"
+  },
+  {
+   "id": "m3-0",
+   "t": 591.308,
+   "medium": "prop",
+   "shot": "m3",
+   "what": "one card"
+  },
+  {
+   "id": "m3-1",
+   "t": 594.688,
+   "medium": "prop",
+   "shot": "m3",
+   "what": "tag"
+  },
+  {
+   "id": "m3-2",
+   "t": 599.388,
+   "medium": "prop",
+   "shot": "m3",
+   "what": "tag turns to 5.8"
+  },
+  {
+   "id": "m3-3",
+   "t": 603.628,
+   "medium": "prop",
+   "shot": "m3",
+   "what": "punch 11.5"
+  },
+  {
+   "id": "m4-0",
+   "t": 606.358,
+   "medium": "cut",
+   "shot": "m4",
+   "what": "type"
+  },
+  {
+   "id": "m4-1",
+   "t": 611.798,
+   "medium": "graphic",
+   "shot": "m4",
+   "what": "41%"
+  },
+  {
+   "id": "m4-2",
+   "t": 616.038,
+   "medium": "graphic",
+   "shot": "m4",
+   "what": "37%"
+  },
+  {
+   "id": "m5-0",
+   "t": 620.447,
+   "medium": "archival",
+   "shot": "m5",
+   "what": "1970s map"
+  },
+  {
+   "id": "m5-1",
+   "t": 623.396,
+   "medium": "data",
+   "shot": "m5",
+   "what": "even tint"
+  },
+  {
+   "id": "m5-2",
+   "t": 632.131,
+   "medium": "reveal",
+   "shot": "m5",
+   "what": "dissolve to the modern map"
+  },
+  {
+   "id": "m5-3",
+   "t": 636.531,
+   "medium": "data",
+   "shot": "m5",
+   "what": "Midwest and South fill"
+  },
+  {
+   "id": "m5-4",
+   "t": 640.471,
+   "medium": "graphic",
+   "shot": "m5",
+   "what": "hatching"
+  },
+  {
+   "id": "n0-0",
+   "t": 648.189,
+   "medium": "cut",
+   "shot": "n0",
+   "what": "pad"
+  },
+  {
+   "id": "n0-1",
+   "t": 651.415,
+   "medium": "graphic",
+   "shot": "n0",
+   "what": "plates"
+  },
+  {
+   "id": "n0-2",
+   "t": 655.035,
+   "medium": "camera",
+   "shot": "n0",
+   "what": "rise from one lot to the plat",
+   "motivated": "from one house to the national scale"
+  },
+  {
+   "id": "n1-0",
+   "t": 658.096,
+   "medium": "diagram",
+   "shot": "n1",
+   "what": "survey sweep",
+   "held": true
+  },
+  {
+   "id": "n1-1",
+   "t": 660.124,
+   "medium": "camera",
+   "shot": "n1",
+   "what": "low run along the 2005 street",
+   "motivated": "the count becomes a street"
+  },
+  {
+   "id": "n1-2",
+   "t": 662.084,
+   "medium": "diagram",
+   "shot": "n1",
+   "what": "stamps march"
+  },
+  {
+   "id": "n2-0",
+   "t": 666.909,
+   "medium": "cut",
+   "shot": "n2",
+   "what": "macro on 2011"
+  },
+  {
+   "id": "n2-1",
+   "t": 670.689,
+   "medium": "diagram",
+   "shot": "n2",
+   "what": "stamps slow and stop at 43"
+  },
+  {
+   "id": "n2-2",
+   "t": 670.989,
+   "medium": "camera",
+   "shot": "n2",
+   "what": "track past the stakes",
+   "motivated": "what was not built"
+  },
+  {
+   "id": "n3-0",
+   "t": 675.445,
+   "medium": "camera",
+   "shot": "n3",
+   "what": "rise to overhead",
+   "motivated": "the three years at once"
+  },
+  {
+   "id": "n3-1",
+   "t": 678.145,
+   "medium": "diagram",
+   "shot": "n3",
+   "what": "2025 stamps"
+  },
+  {
+   "id": "n3-2",
+   "t": 680.865,
+   "medium": "graphic",
+   "shot": "n3",
+   "what": "red dimension"
+  },
+  {
+   "id": "n3-3",
+   "t": 683.165,
+   "medium": "diagram",
+   "shot": "n3",
+   "what": "one sweep of shading",
+   "held": true
+  },
+  {
+   "id": "n4-0",
+   "t": 683.928,
+   "medium": "camera",
+   "shot": "n4",
+   "what": "descend into Detail A",
+   "motivated": "a simple ratio"
+  },
+  {
+   "id": "n4-1",
+   "t": 691.792,
+   "medium": "diagram",
+   "shot": "n4",
+   "what": "the completions row draws to 84"
+  },
+  {
+   "id": "n4-2",
+   "t": 694.132,
+   "medium": "diagram",
+   "shot": "n4",
+   "what": "100 dots"
+  },
+  {
+   "id": "n4-3",
+   "t": 695.012,
+   "medium": "graphic",
+   "shot": "n4",
+   "what": "bracket: 16 fewer completions"
+  },
+  {
+   "id": "n5-0",
+   "t": 696.252,
+   "medium": "diagram",
+   "shot": "n5",
+   "what": "decade rows draw in"
+  },
+  {
+   "id": "n5-1",
+   "t": 698.472,
+   "medium": "graphic",
+   "shot": "n5",
+   "what": "rows labeled"
+  },
+  {
+   "id": "n6-0",
+   "t": 700.946,
+   "medium": "diagram",
+   "shot": "n6",
+   "what": "the decades fade; the 2010s row holds",
+   "held": true
+  },
+  {
+   "id": "n6-1",
+   "t": 705.406,
+   "medium": "graphic",
+   "shot": "n6",
+   "what": "card"
+  },
+  {
+   "id": "n6-2",
+   "t": 707.446,
+   "medium": "graphic",
+   "shot": "n6",
+   "what": "dashed arrow"
+  },
+  {
+   "id": "n7-0",
+   "t": 710.046,
+   "medium": "camera",
+   "shot": "n7",
+   "what": "push to the title block",
+   "motivated": "the caveats"
+  },
+  {
+   "id": "n7-1",
+   "t": 713.633,
+   "medium": "graphic",
+   "shot": "n7",
+   "what": "note 1, lettered on as spoken"
+  },
+  {
+   "id": "n7-2",
+   "t": 716.833,
+   "medium": "graphic",
+   "shot": "n7",
+   "what": "note 3"
+  },
+  {
+   "id": "o1-0",
+   "t": 720.526,
+   "medium": "cut",
+   "shot": "o1",
+   "what": "lumber"
+  },
+  {
+   "id": "o1-1",
+   "t": 723.246,
+   "medium": "data",
+   "shot": "o1",
+   "what": "index line"
+  },
+  {
+   "id": "o1-2",
+   "t": 726.706,
+   "medium": "graphic",
+   "shot": "o1",
+   "what": "+42%"
+  },
+  {
+   "id": "o2-0",
+   "t": 732.857,
+   "medium": "camera",
+   "shot": "o2",
+   "what": "pull back over the pad",
+   "motivated": "the whole project"
+  },
+  {
+   "id": "o2-1",
+   "t": 734.257,
+   "medium": "graphic",
+   "shot": "o2",
+   "what": "line rises"
+  },
+  {
+   "id": "o2-2",
+   "t": 739.477,
+   "medium": "prop",
+   "shot": "o2",
+   "what": "strings slack, board"
+  },
+  {
+   "id": "o3-0",
+   "t": 740.643,
+   "medium": "camera",
+   "shot": "o3",
+   "what": "move to plate 2",
+   "motivated": "the land"
+  },
+  {
+   "id": "o3-1",
+   "t": 744.963,
+   "medium": "prop",
+   "shot": "o3",
+   "what": "setback strings"
+  },
+  {
+   "id": "o3-2",
+   "t": 745.963,
+   "medium": "diagram",
+   "shot": "o3",
+   "what": "four-townhouse ghost"
+  },
+  {
+   "id": "o3-3",
+   "t": 748.103,
+   "medium": "prop",
+   "shot": "o3",
+   "what": "permit stamps"
+  },
+  {
+   "id": "o4-0",
+   "t": 753.8,
+   "medium": "graphic",
+   "shot": "o4",
+   "what": "empty dimension strings"
+  },
+  {
+   "id": "o4-1",
+   "t": 757.88,
+   "medium": "camera",
+   "shot": "o4",
+   "what": "pull away",
+   "motivated": "no size"
+  },
+  {
+   "id": "p1-0",
+   "t": 759.431,
+   "medium": "archival",
+   "shot": "p1",
+   "what": "GAO cover"
+  },
+  {
+   "id": "p1-1",
+   "t": 760.711,
+   "medium": "graphic",
+   "shot": "p1",
+   "what": "heading: large investors, thousands of rental houses"
+  },
+  {
+   "id": "p1-2",
+   "t": 768.185,
+   "medium": "graphic",
+   "shot": "p1",
+   "what": "finding"
+  },
+  {
+   "id": "p2-0",
+   "t": 773.316,
+   "medium": "archival",
+   "shot": "p2",
+   "what": "photograph if it clears"
+  },
+  {
+   "id": "p3-0",
+   "t": 778.414,
+   "medium": "data",
+   "shot": "p3",
+   "what": "rentals square"
+  },
+  {
+   "id": "p3-1",
+   "t": 784.874,
+   "medium": "data",
+   "shot": "p3",
+   "what": "holdings block"
+  },
+  {
+   "id": "p3-2",
+   "t": 787.934,
+   "medium": "graphic",
+   "shot": "p3",
+   "what": "3%"
+  },
+  {
+   "id": "p4-0",
+   "t": 791.847,
+   "medium": "data",
+   "shot": "p4",
+   "what": "Atlanta square"
+  },
+  {
+   "id": "p4-1",
+   "t": 795.391,
+   "medium": "data",
+   "shot": "p4",
+   "what": "block"
+  },
+  {
+   "id": "p4-2",
+   "t": 802.191,
+   "medium": "graphic",
+   "shot": "p4",
+   "what": "hatching"
+  },
+  {
+   "id": "p5-0",
+   "t": 803.645,
+   "medium": "data",
+   "shot": "p5",
+   "what": "six squares"
+  },
+  {
+   "id": "p5-1",
+   "t": 809.505,
+   "medium": "graphic",
+   "shot": "p5",
+   "what": "definition tag: 5,000+ homes across 5+ metros"
+  },
+  {
+   "id": "p5-2",
+   "t": 818.085,
+   "medium": "reveal",
+   "shot": "p5",
+   "what": "squares grow to all homes"
+  },
+  {
+   "id": "p5-3",
+   "t": 823.065,
+   "medium": "data",
+   "shot": "p5",
+   "what": "blocks shrink"
+  },
+  {
+   "id": "p6-0",
+   "t": 824.758,
+   "medium": "graphic",
+   "shot": "p6",
+   "what": "left column"
+  },
+  {
+   "id": "p6-1",
+   "t": 830.918,
+   "medium": "graphic",
+   "shot": "p6",
+   "what": "\"after the crisis\" tag on the left column"
+  },
+  {
+   "id": "p6-2",
+   "t": 832.918,
+   "medium": "graphic",
+   "shot": "p6",
+   "what": "left column: \"mostly where concentrated\""
+  },
+  {
+   "id": "p6-3",
+   "t": 835.278,
+   "medium": "graphic",
+   "shot": "p6",
+   "what": "right column"
+  },
+  {
+   "id": "p6-4",
+   "t": 838.267,
+   "medium": "graphic",
+   "shot": "p6",
+   "what": "dashed line"
+  },
+  {
+   "id": "p7-0",
+   "t": 844.182,
+   "medium": "prop",
+   "shot": "p7",
+   "what": "tags"
+  },
+  {
+   "id": "p7-1",
+   "t": 852.07,
+   "medium": "prop",
+   "shot": "p7",
+   "what": "tag 2008"
+  },
+  {
+   "id": "p7-2",
+   "t": 855.77,
+   "medium": "graphic",
+   "shot": "p7",
+   "what": "4.6"
+  },
+  {
+   "id": "q1-0",
+   "t": 861.732,
+   "medium": "cut",
+   "shot": "q1",
+   "what": "three rules"
+  },
+  {
+   "id": "q1-1",
+   "t": 863.152,
+   "medium": "prop",
+   "shot": "q1",
+   "what": "5.4"
+  },
+  {
+   "id": "q1-2",
+   "t": 866.792,
+   "medium": "prop",
+   "shot": "q1",
+   "what": "7.2"
+  },
+  {
+   "id": "q1-3",
+   "t": 870.452,
+   "medium": "prop",
+   "shot": "q1",
+   "what": "9.5"
+  },
+  {
+   "id": "q2-0",
+   "t": 874.202,
+   "medium": "reveal",
+   "shot": "q2",
+   "what": "door opens"
+  },
+  {
+   "id": "q2-1",
+   "t": 877.922,
+   "medium": "graphic",
+   "shot": "q2",
+   "what": "\"our estimate\" stamp"
+  },
+  {
+   "id": "q2-2",
+   "t": 884.962,
+   "medium": "graphic",
+   "shot": "q2",
+   "what": "$2,500"
+  },
+  {
+   "id": "q2-3",
+   "t": 888.902,
+   "medium": "graphic",
+   "shot": "q2",
+   "what": "the total splits into principal and interest, tax, insurance"
+  },
+  {
+   "id": "q2-4",
+   "t": 895.602,
+   "medium": "insert",
+   "shot": "q2",
+   "what": "American Housing Survey 2023 source stamp"
+  },
+  {
+   "id": "q2-5",
+   "t": 898.119,
+   "medium": "graphic",
+   "shot": "q2",
+   "what": "35% shaded"
+  },
+  {
+   "id": "q2-6",
+   "t": 901.299,
+   "medium": "graphic",
+   "shot": "q2",
+   "what": "remainder label"
+  },
+  {
+   "id": "q3-0",
+   "t": 905.094,
+   "medium": "cut",
+   "shot": "q3",
+   "what": "two prints"
+  },
+  {
+   "id": "q3-1",
+   "t": 910.948,
+   "medium": "graphic",
+   "shot": "q3",
+   "what": "2025 payment band thinner than 1981"
+  },
+  {
+   "id": "q3-2",
+   "t": 915.688,
+   "medium": "graphic",
+   "shot": "q3",
+   "what": "steps"
+  },
+  {
+   "id": "q3-3",
+   "t": 918.088,
+   "medium": "prop",
+   "shot": "q3",
+   "what": "the 4.8 price tag hung on the flyer"
+  },
+  {
+   "id": "q3-4",
+   "t": 920.988,
+   "medium": "graphic",
+   "shot": "q3",
+   "what": "the one-income door's steps rise further"
+  },
+  {
+   "id": "q3-5",
+   "t": 923.128,
+   "medium": "graphic",
+   "shot": "q3",
+   "what": "note"
+  },
+  {
+   "id": "q4-0",
+   "t": 927.538,
+   "medium": "graphic",
+   "shot": "q4",
+   "what": "one-income door"
+  },
+  {
+   "id": "q4-1",
+   "t": 932.945,
+   "medium": "graphic",
+   "shot": "q4",
+   "what": "two-income door"
+  },
+  {
+   "id": "q5-0",
+   "t": 939.792,
+   "medium": "prop",
+   "shot": "q5",
+   "what": "rule unfolds"
+  },
+  {
+   "id": "q5-1",
+   "t": 944.532,
+   "medium": "prop",
+   "shot": "q5",
+   "what": "mark slides away"
+  },
+  {
+   "id": "q5-2",
+   "t": 946.061,
+   "medium": "prop",
+   "shot": "q5",
+   "what": "rule stops short"
+  },
+  {
+   "id": "q6-0",
+   "t": 947.544,
+   "medium": "prop",
+   "shot": "q6",
+   "what": "ten stubs"
+  },
+  {
+   "id": "q6-1",
+   "t": 956.211,
+   "medium": "prop",
+   "shot": "q6",
+   "what": "eighteen tags"
+  },
+  {
+   "id": "q6-2",
+   "t": 964.304,
+   "medium": "prop",
+   "shot": "q6",
+   "what": "rules 5.4 → 9.5"
+  },
+  {
+   "id": "q6-3",
+   "t": 967.264,
+   "medium": "archival",
+   "shot": "q6",
+   "what": "1973 and 2022 photographs"
+  }
+ ],
+ "text": [
+  {
+   "text": "Carol M. Highsmith · 2022 · Library of Congress",
+   "t0": 0.4,
+   "t1": 4.453,
+   "role": "support",
+   "shot": "a1"
+  },
+  {
+   "text": "9.5 years",
+   "t0": 5.863,
+   "t1": 7.153,
+   "role": "key",
+   "shot": "a2"
+  },
+  {
+   "text": "MODEL · not real savings",
+   "t0": 7.553,
+   "t1": 19.088,
+   "role": "key",
+   "shot": "a3"
+  },
+  {
+   "text": "1 leaf = 1 year",
+   "t0": 9.953,
+   "t1": 12.913,
+   "role": "key",
+   "shot": "a3"
+  },
+  {
+   "text": "saving 10% of median household income a year",
+   "t0": 10.933,
+   "t1": 16.713,
+   "role": "key",
+   "shot": "a3"
+  },
+  {
+   "text": "2025 · goal: 20% down on the median new home",
+   "t0": 13.313,
+   "t1": 17.743,
+   "role": "key",
+   "shot": "a3"
+  },
+  {
+   "text": "not an observed average · no interest · prices and pay held still",
+   "t0": 18.193,
+   "t1": 24.794,
+   "role": "support",
+   "shot": "a3"
+  },
+  {
+   "text": "1970 · same goal",
+   "t0": 21.308,
+   "t1": 24.794,
+   "role": "key",
+   "shot": "b1"
+  },
+  {
+   "text": "5.4 years",
+   "t0": 22.448,
+   "t1": 24.794,
+   "role": "key",
+   "shot": "b1"
+  },
+  {
+   "text": "2025: 9.5",
+   "t0": 22.448,
+   "t1": 24.794,
+   "role": "support",
+   "shot": "b1"
+  },
+  {
+   "text": "DOCUMERICA · 1973 · National Archives",
+   "t0": 20.808,
+   "t1": 24.794,
+   "role": "support",
+   "shot": "b1"
+  },
+  {
+   "text": "John Margolies · 1982 · Library of Congress",
+   "t0": 24.794,
+   "t1": 27.35,
+   "role": "support",
+   "shot": "b2"
+  },
+  {
+   "text": "41% of household income · illustration",
+   "t0": 28.214,
+   "t1": 35.314,
+   "role": "key",
+   "shot": "b3"
+  },
+  {
+   "text": "14%",
+   "t0": 37.494,
+   "t1": 39.232,
+   "role": "key",
+   "shot": "b3"
+  },
+  {
+   "text": "price · 3.6 yrs of income",
+   "t0": 39.412,
+   "t1": 47.735,
+   "role": "key",
+   "shot": "b3"
+  },
+  {
+   "text": "7.2 years · 1981",
+   "t0": 43.372,
+   "t1": 48.635,
+   "role": "key",
+   "shot": "b3"
+  },
+  {
+   "text": "more than 2 years sooner",
+   "t0": 45.572,
+   "t1": 48.635,
+   "role": "key",
+   "shot": "b3"
+  },
+  {
+   "text": "the monthly payment",
+   "t0": 50.455,
+   "t1": 55.245,
+   "role": "key",
+   "shot": "c1"
+  },
+  {
+   "text": "the money to get in",
+   "t0": 53.275,
+   "t1": 62.705,
+   "role": "key",
+   "shot": "c1"
+  },
+  {
+   "text": "illustration",
+   "t0": 50.455,
+   "t1": 63.514,
+   "role": "support",
+   "shot": "c1"
+  },
+  {
+   "text": "hardly moved · nearly 40 years",
+   "t0": 57.685,
+   "t1": 61.405,
+   "role": "key",
+   "shot": "c2"
+  },
+  {
+   "text": "Why Buying a House in America Got So Hard",
+   "t0": 60.205,
+   "t1": 64.114,
+   "role": "key",
+   "shot": "c2"
+  },
+  {
+   "text": "the down-payment clock",
+   "t0": 64.134,
+   "t1": 69.756,
+   "role": "key",
+   "shot": "d1"
+  },
+  {
+   "text": "how long saving would take · a model",
+   "t0": 69.836,
+   "t1": 75.326,
+   "role": "key",
+   "shot": "d1"
+  },
+  {
+   "text": "household income = everyone combined",
+   "t0": 76.406,
+   "t1": 79.598,
+   "role": "key",
+   "shot": "d2"
+  },
+  {
+   "text": "interest: 0.00",
+   "t0": 80.218,
+   "t1": 84.874,
+   "role": "key",
+   "shot": "d2"
+  },
+  {
+   "text": "prices and pay held still",
+   "t0": 81.618,
+   "t1": 85.374,
+   "role": "key",
+   "shot": "d2"
+  },
+  {
+   "text": "1970 · median new home ≈ $23,000",
+   "t0": 89.254,
+   "t1": 96.499,
+   "role": "key",
+   "shot": "d3"
+  },
+  {
+   "text": "household income < $9,000",
+   "t0": 93.454,
+   "t1": 100.139,
+   "role": "key",
+   "shot": "d3"
+  },
+  {
+   "text": "5.4 years",
+   "t0": 98.619,
+   "t1": 100.952,
+   "role": "key",
+   "shot": "d3"
+  },
+  {
+   "text": "2025 · median new home ≈ $417,000",
+   "t0": 105.452,
+   "t1": 112.682,
+   "role": "key",
+   "shot": "d4"
+  },
+  {
+   "text": "household income ≈ $87,000",
+   "t0": 110.652,
+   "t1": 115.082,
+   "role": "key",
+   "shot": "d4"
+  },
+  {
+   "text": "9.5 years",
+   "t0": 113.502,
+   "t1": 115.906,
+   "role": "key",
+   "shot": "d4"
+  },
+  {
+   "text": "1981 · about 1,560 sq ft",
+   "t0": 121.326,
+   "t1": 127.106,
+   "role": "key",
+   "shot": "e1"
+  },
+  {
+   "text": "2014 · over 2,500 sq ft",
+   "t0": 127.106,
+   "t1": 131.583,
+   "role": "key",
+   "shot": "e1"
+  },
+  {
+   "text": "1 foot of string = 1 foot",
+   "t0": 116.386,
+   "t1": 124.466,
+   "role": "support",
+   "shot": "e1"
+  },
+  {
+   "text": "price per sq ft +38% · 2020 to 2025",
+   "t0": 140.423,
+   "t1": 144.504,
+   "role": "key",
+   "shot": "e2"
+  },
+  {
+   "text": "1 · cost to build",
+   "t0": 146.164,
+   "t1": 156.793,
+   "role": "key",
+   "shot": "e3"
+  },
+  {
+   "text": "2 · land",
+   "t0": 147.344,
+   "t1": 156.793,
+   "role": "key",
+   "shot": "e3"
+  },
+  {
+   "text": "3 · competition",
+   "t0": 150.324,
+   "t1": 156.793,
+   "role": "key",
+   "shot": "e3"
+  },
+  {
+   "text": "price · 2.7 yrs of income · 1970",
+   "t0": 161.04,
+   "t1": 166.52,
+   "role": "key",
+   "shot": "e4"
+  },
+  {
+   "text": "4.8 · 2025",
+   "t0": 166.52,
+   "t1": 170.607,
+   "role": "key",
+   "shot": "e4"
+  },
+  {
+   "text": "one paycheck · 5.2 → 11.5 years",
+   "t0": 178.561,
+   "t1": 182.045,
+   "role": "key",
+   "shot": "f1"
+  },
+  {
+   "text": "8.8 → nearly 14 years",
+   "t0": 185.325,
+   "t1": 193.337,
+   "role": "key",
+   "shot": "f2"
+  },
+  {
+   "text": "two paychecks",
+   "t0": 201.704,
+   "t1": 203.176,
+   "role": "key",
+   "shot": "f3"
+  },
+  {
+   "text": "1981 · 3.6 yrs of income",
+   "t0": 214.849,
+   "t1": 220.865,
+   "role": "key",
+   "shot": "g1"
+  },
+  {
+   "text": "2025 · 4.8",
+   "t0": 208.076,
+   "t1": 220.865,
+   "role": "support",
+   "shot": "g1"
+  },
+  {
+   "text": "14.1% · 1981",
+   "t0": 229.044,
+   "t1": 239.205,
+   "role": "key",
+   "shot": "g2"
+  },
+  {
+   "text": "14.5% · 1982",
+   "t0": 231.284,
+   "t1": 239.205,
+   "role": "key",
+   "shot": "g2"
+  },
+  {
+   "text": "averages mix fixed and adjustable loans",
+   "t0": 235.444,
+   "t1": 241.225,
+   "role": "support",
+   "shot": "g2"
+  },
+  {
+   "text": "consumer prices +10% a year · 1979 to 1981",
+   "t0": 242.24,
+   "t1": 252.047,
+   "role": "key",
+   "shot": "g3"
+  },
+  {
+   "text": "October 1979 · Federal Reserve · Paul Volcker",
+   "t0": 251.647,
+   "t1": 263.44,
+   "role": "key",
+   "shot": "g4"
+  },
+  {
+   "text": "inflation ≈ 3% · 1983",
+   "t0": 265.24,
+   "t1": 274.817,
+   "role": "key",
+   "shot": "g5"
+  },
+  {
+   "text": "rates under 10% · 1986",
+   "t0": 271.38,
+   "t1": 274.817,
+   "role": "key",
+   "shot": "g5"
+  },
+  {
+   "text": "the lag",
+   "t0": 269.7,
+   "t1": 274.817,
+   "role": "key",
+   "shot": "g5"
+  },
+  {
+   "text": "illustration · 20% down · 30-year loan",
+   "t0": 275.477,
+   "t1": 284.749,
+   "role": "key",
+   "shot": "h1"
+  },
+  {
+   "text": "41% of median household income",
+   "t0": 284.749,
+   "t1": 293.552,
+   "role": "key",
+   "shot": "h1"
+  },
+  {
+   "text": "2025 · 28%",
+   "t0": 293.032,
+   "t1": 307.707,
+   "role": "key",
+   "shot": "h2"
+  },
+  {
+   "text": "1981 · 41%",
+   "t0": 296.099,
+   "t1": 307.707,
+   "role": "key",
+   "shot": "h2"
+  },
+  {
+   "text": "1970 · 19%",
+   "t0": 319.367,
+   "t1": 328.847,
+   "role": "key",
+   "shot": "h3"
+  },
+  {
+   "text": "price < 3 years of income",
+   "t0": 313.687,
+   "t1": 323.976,
+   "role": "key",
+   "shot": "h3"
+  },
+  {
+   "text": "rates a little over 8%",
+   "t0": 315.607,
+   "t1": 324.476,
+   "role": "key",
+   "shot": "h3"
+  },
+  {
+   "text": "Fair Housing Act · 1968",
+   "t0": 331.467,
+   "t1": 340.596,
+   "role": "key",
+   "shot": "i1"
+  },
+  {
+   "text": "Equal Credit Opportunity Act · 1974",
+   "t0": 334.847,
+   "t1": 340.596,
+   "role": "key",
+   "shot": "i1"
+  },
+  {
+   "text": "1981 · 7.2 years",
+   "t0": 342.676,
+   "t1": 350.417,
+   "role": "key",
+   "shot": "j1"
+  },
+  {
+   "text": "2025 · 9.5 years",
+   "t0": 346.676,
+   "t1": 351.417,
+   "role": "key",
+   "shot": "j1"
+  },
+  {
+   "text": "the money to get in",
+   "t0": 353.837,
+   "t1": 366.352,
+   "role": "key",
+   "shot": "j2"
+  },
+  {
+   "text": "the payment to stay in",
+   "t0": 355.277,
+   "t1": 366.352,
+   "role": "key",
+   "shot": "j2"
+  },
+  {
+   "text": "1981 · payment 41% · entry 7.2 yrs",
+   "t0": 359.867,
+   "t1": 366.952,
+   "role": "key",
+   "shot": "j2"
+  },
+  {
+   "text": "2025 · payment 28% · entry 9.5 yrs",
+   "t0": 366.492,
+   "t1": 371.976,
+   "role": "key",
+   "shot": "j2"
+  },
+  {
+   "text": "* two federal rate series · the newer runs a few tenths higher",
+   "t0": 370.696,
+   "t1": 381.301,
+   "role": "key",
+   "shot": "j3"
+  },
+  {
+   "text": "a few tenths vs 14% and 6%",
+   "t0": 380.801,
+   "t1": 387.235,
+   "role": "key",
+   "shot": "j3"
+  },
+  {
+   "text": "payment share ≈ 20.5% · lowest since 1972",
+   "t0": 395.313,
+   "t1": 409.43,
+   "role": "key",
+   "shot": "k1"
+  },
+  {
+   "text": "2021 · rate ≈ 3.1%",
+   "t0": 407.206,
+   "t1": 410.43,
+   "role": "key",
+   "shot": "k1"
+  },
+  {
+   "text": "illustration",
+   "t0": 391.613,
+   "t1": 409.43,
+   "role": "support",
+   "shot": "k1"
+  },
+  {
+   "text": "2020 · price 4.9 yrs of income",
+   "t0": 415.308,
+   "t1": 421.922,
+   "role": "key",
+   "shot": "k2"
+  },
+  {
+   "text": "repeat-sales price index +52% · 2020 to 2025",
+   "t0": 426.66,
+   "t1": 440.342,
+   "role": "key",
+   "shot": "k3"
+  },
+  {
+   "text": "rates 6.3%",
+   "t0": 439.142,
+   "t1": 442.259,
+   "role": "key",
+   "shot": "k3"
+  },
+  {
+   "text": "same loan · 2025 prices · illustration",
+   "t0": 441.459,
+   "t1": 456.381,
+   "role": "key",
+   "shot": "k4"
+  },
+  {
+   "text": "3.3% → 6.3%",
+   "t0": 447.779,
+   "t1": 456.381,
+   "role": "key",
+   "shot": "k4"
+  },
+  {
+   "text": "principal and interest +41%",
+   "t0": 454.539,
+   "t1": 456.881,
+   "role": "key",
+   "shot": "k4"
+  },
+  {
+   "text": "clock peak · 2022 · > 11.5 years",
+   "t0": 458.481,
+   "t1": 470.854,
+   "role": "key",
+   "shot": "k5"
+  },
+  {
+   "text": "payment share peak · 2023",
+   "t0": 464.481,
+   "t1": 471.688,
+   "role": "key",
+   "shot": "k5"
+  },
+  {
+   "text": "under 4% · end-2021: almost two-thirds",
+   "t0": 478.218,
+   "t1": 484.564,
+   "role": "key",
+   "shot": "l1"
+  },
+  {
+   "text": "mid-2026: about half",
+   "t0": 486.084,
+   "t1": 494.299,
+   "role": "key",
+   "shot": "l1"
+  },
+  {
+   "text": "new purchase loans ≈ 6.1%",
+   "t0": 492.424,
+   "t1": 495.299,
+   "role": "key",
+   "shot": "l1"
+  },
+  {
+   "text": "same balance · 3% vs 6%",
+   "t0": 494.299,
+   "t1": 502.7,
+   "role": "key",
+   "shot": "l2"
+  },
+  {
+   "text": "lock-in",
+   "t0": 503.84,
+   "t1": 505.634,
+   "role": "key",
+   "shot": "l2"
+  },
+  {
+   "text": "rate gap · measured",
+   "t0": 513.033,
+   "t1": 517.447,
+   "role": "key",
+   "shot": "l3"
+  },
+  {
+   "text": "homes kept off the market · inferred",
+   "t0": 516.193,
+   "t1": 519.587,
+   "role": "key",
+   "shot": "l3"
+  },
+  {
+   "text": "6% or more: nearly tripled · > 1 in 5",
+   "t0": 522.527,
+   "t1": 528.067,
+   "role": "key",
+   "shot": "l4"
+  },
+  {
+   "text": "rates near 3%",
+   "t0": 532.987,
+   "t1": 547.499,
+   "role": "key",
+   "shot": "l5"
+  },
+  {
+   "text": "prices ~31% lower",
+   "t0": 534.887,
+   "t1": 547.499,
+   "role": "key",
+   "shot": "l5"
+  },
+  {
+   "text": "pay ~46% higher",
+   "t0": 538.067,
+   "t1": 547.499,
+   "role": "key",
+   "shot": "l5"
+  },
+  {
+   "text": "none is a forecast",
+   "t0": 540.866,
+   "t1": 550.691,
+   "role": "key",
+   "shot": "l5"
+  },
+  {
+   "text": "by number of earners · from 1987",
+   "t0": 557.1,
+   "t1": 560.266,
+   "role": "support",
+   "shot": "m1"
+  },
+  {
+   "text": "two earners · 2.9 yrs of income · 1987",
+   "t0": 564.746,
+   "t1": 569.796,
+   "role": "key",
+   "shot": "m1"
+  },
+  {
+   "text": "2025 · still 2.9",
+   "t0": 569.796,
+   "t1": 572.417,
+   "role": "key",
+   "shot": "m1"
+  },
+  {
+   "text": "clock 5.7 → 5.9 years",
+   "t0": 572.417,
+   "t1": 576.723,
+   "role": "key",
+   "shot": "m1"
+  },
+  {
+   "text": "two-earner households",
+   "t0": 576.223,
+   "t1": 580.154,
+   "role": "key",
+   "shot": "m2"
+  },
+  {
+   "text": "payment 14% → 17.5% · 2021 to 2025",
+   "t0": 583.174,
+   "t1": 591.308,
+   "role": "key",
+   "shot": "m2"
+  },
+  {
+   "text": "one earner · 4.8 → 5.8 yrs of income",
+   "t0": 594.688,
+   "t1": 606.358,
+   "role": "key",
+   "shot": "m3"
+  },
+  {
+   "text": "clock 11.5 years",
+   "t0": 603.628,
+   "t1": 606.858,
+   "role": "key",
+   "shot": "m3"
+  },
+  {
+   "text": "under 35 · homeownership",
+   "t0": 608.158,
+   "t1": 620.447,
+   "role": "key",
+   "shot": "m4"
+  },
+  {
+   "text": "1982 · 41%",
+   "t0": 611.798,
+   "t1": 620.447,
+   "role": "key",
+   "shot": "m4"
+  },
+  {
+   "text": "2025 · 37%",
+   "t0": 616.038,
+   "t1": 620.947,
+   "role": "key",
+   "shot": "m4"
+  },
+  {
+   "text": "1975 · every region 3 to 3.5 years",
+   "t0": 623.396,
+   "t1": 632.131,
+   "role": "key",
+   "shot": "m5"
+  },
+  {
+   "text": "Midwest, South ≈ 4.5",
+   "t0": 635.771,
+   "t1": 648.189,
+   "role": "key",
+   "shot": "m5"
+  },
+  {
+   "text": "West ≈ 5.5",
+   "t0": 638.551,
+   "t1": 648.189,
+   "role": "key",
+   "shot": "m5"
+  },
+  {
+   "text": "Northeast ≈ 8 · less precise",
+   "t0": 640.471,
+   "t1": 648.689,
+   "role": "key",
+   "shot": "m5"
+  },
+  {
+   "text": "no single cause",
+   "t0": 651.415,
+   "t1": 657.496,
+   "role": "key",
+   "shot": "n0"
+  },
+  {
+   "text": "1 lot = 10,000 homes started",
+   "t0": 658.096,
+   "t1": 666.909,
+   "role": "key",
+   "shot": "n1"
+  },
+  {
+   "text": "2005 · about 1.7 million",
+   "t0": 663.104,
+   "t1": 667.409,
+   "role": "key",
+   "shot": "n1"
+  },
+  {
+   "text": "Census, Dec. 2005: 1,714,300",
+   "t0": 664.684,
+   "t1": 667.184,
+   "role": "support",
+   "shot": "n1"
+  },
+  {
+   "text": "2011 · about 430,000 · down three-quarters",
+   "t0": 670.989,
+   "t1": 678.045,
+   "role": "key",
+   "shot": "n2"
+  },
+  {
+   "text": "Census, Dec. 2011: 428,600",
+   "t0": 673.029,
+   "t1": 675.529,
+   "role": "support",
+   "shot": "n2"
+  },
+  {
+   "text": "2025 · about 940,000",
+   "t0": 678.145,
+   "t1": 683.928,
+   "role": "key",
+   "shot": "n3"
+  },
+  {
+   "text": "45% below the 2005 peak",
+   "t0": 680.865,
+   "t1": 684.428,
+   "role": "key",
+   "shot": "n3"
+  },
+  {
+   "text": "Census, Dec. 2025: 943,000",
+   "t0": 678.145,
+   "t1": 680.645,
+   "role": "support",
+   "shot": "n3"
+  },
+  {
+   "text": "100 households added",
+   "t0": 694.132,
+   "t1": 700.946,
+   "role": "key",
+   "shot": "n4"
+  },
+  {
+   "text": "84 new homes completed",
+   "t0": 691.792,
+   "t1": 700.946,
+   "role": "key",
+   "shot": "n4"
+  },
+  {
+   "text": "16 fewer completions per 100 households added",
+   "t0": 695.012,
+   "t1": 701.946,
+   "role": "key",
+   "shot": "n4"
+  },
+  {
+   "text": "the ratio shows no household's outcome",
+   "t0": 696.252,
+   "t1": 701.946,
+   "role": "support",
+   "shot": "n4"
+  },
+  {
+   "text": "2010s: 84, lowest of five decades · 1970s: 98",
+   "t0": 696.252,
+   "t1": 701.446,
+   "role": "key",
+   "shot": "n5"
+  },
+  {
+   "text": "more buyers and renters for each home",
+   "t0": 705.406,
+   "t1": 710.046,
+   "role": "key",
+   "shot": "n6"
+  },
+  {
+   "text": "can push prices and rents up",
+   "t0": 707.446,
+   "t1": 710.846,
+   "role": "key",
+   "shot": "n6"
+  },
+  {
+   "text": "possible effect · not measured here",
+   "t0": 707.846,
+   "t1": 710.846,
+   "role": "support",
+   "shot": "n6"
+  },
+  {
+   "text": "A pointer, not a shortage count",
+   "t0": 710.046,
+   "t1": 720.526,
+   "role": "key",
+   "shot": "n7"
+  },
+  {
+   "text": "leaves out demolitions, manufactured homes",
+   "t0": 713.633,
+   "t1": 720.526,
+   "role": "key",
+   "shot": "n7"
+  },
+  {
+   "text": "3. no published shortage estimate cleared our checks",
+   "t0": 716.833,
+   "t1": 721.126,
+   "role": "key",
+   "shot": "n7"
+  },
+  {
+   "text": "materials prices +42% · 2020 to 2025",
+   "t0": 726.706,
+   "t1": 733.357,
+   "role": "key",
+   "shot": "o1"
+  },
+  {
+   "text": "price needed to break even",
+   "t0": 734.257,
+   "t1": 740.643,
+   "role": "key",
+   "shot": "o2"
+  },
+  {
+   "text": "what buyers can pay",
+   "t0": 737.257,
+   "t1": 740.643,
+   "role": "key",
+   "shot": "o2"
+  },
+  {
+   "text": "illustration · on hold",
+   "t0": 739.477,
+   "t1": 741.643,
+   "role": "key",
+   "shot": "o2"
+  },
+  {
+   "text": "rules limit homes per lot",
+   "t0": 744.963,
+   "t1": 753.8,
+   "role": "key",
+   "shot": "o3"
+  },
+  {
+   "text": "approvals take years",
+   "t0": 748.103,
+   "t1": 754.3,
+   "role": "key",
+   "shot": "o3"
+  },
+  {
+   "text": "illustration",
+   "t0": 744.963,
+   "t1": 753.8,
+   "role": "support",
+   "shot": "o3"
+  },
+  {
+   "text": "no national measure",
+   "t0": 754.54,
+   "t1": 759.431,
+   "role": "key",
+   "shot": "o4"
+  },
+  {
+   "text": "GAO · late 2011: none above 1,000 homes",
+   "t0": 768.185,
+   "t1": 773.816,
+   "role": "key",
+   "shot": "p1"
+  },
+  {
+   "text": "foreclosure crisis · bought in bulk",
+   "t0": 774.216,
+   "t1": 778.414,
+   "role": "key",
+   "shot": "p2"
+  },
+  {
+   "text": "32 investors · ~450,000 homes",
+   "t0": 780.994,
+   "t1": 791.847,
+   "role": "key",
+   "shot": "p3"
+  },
+  {
+   "text": "≈ 3% of single-family rentals",
+   "t0": 787.934,
+   "t1": 792.347,
+   "role": "key",
+   "shot": "p3"
+  },
+  {
+   "text": "Atlanta · ≈ 1/4 of single-family rentals · 2022",
+   "t0": 795.391,
+   "t1": 803.645,
+   "role": "key",
+   "shot": "p4"
+  },
+  {
+   "text": "GAO: may be overstated",
+   "t0": 802.191,
+   "t1": 804.645,
+   "role": "key",
+   "shot": "p4"
+  },
+  {
+   "text": "six metros · 4 to 22% of rentals",
+   "t0": 814.465,
+   "t1": 818.085,
+   "role": "key",
+   "shot": "p5"
+  },
+  {
+   "text": "≤ 3% of all single-family homes",
+   "t0": 818.225,
+   "t1": 824.758,
+   "role": "key",
+   "shot": "p5"
+  },
+  {
+   "text": "holdings fell in 2024",
+   "t0": 823.065,
+   "t1": 825.758,
+   "role": "key",
+   "shot": "p5"
+  },
+  {
+   "text": "may have contributed to higher prices and rents",
+   "t0": 827.518,
+   "t1": 838.267,
+   "role": "key",
+   "shot": "p6"
+  },
+  {
+   "text": "also helped stabilize some neighborhoods",
+   "t0": 835.278,
+   "t1": 843.527,
+   "role": "key",
+   "shot": "p6"
+  },
+  {
+   "text": "2020s effect: not measured",
+   "t0": 838.387,
+   "t1": 844.682,
+   "role": "key",
+   "shot": "p6"
+  },
+  {
+   "text": "2008 · 4.6 yrs of income",
+   "t0": 855.77,
+   "t1": 861.732,
+   "role": "key",
+   "shot": "p7"
+  },
+  {
+   "text": "1970 · 2.7 · 2025 · 4.8",
+   "t0": 852.07,
+   "t1": 861.732,
+   "role": "support",
+   "shot": "p7"
+  },
+  {
+   "text": "1970 · 5.4",
+   "t0": 863.152,
+   "t1": 874.202,
+   "role": "key",
+   "shot": "q1"
+  },
+  {
+   "text": "1981 · 7.2",
+   "t0": 866.792,
+   "t1": 874.202,
+   "role": "key",
+   "shot": "q1"
+  },
+  {
+   "text": "2025 · 9.5",
+   "t0": 870.452,
+   "t1": 874.702,
+   "role": "key",
+   "shot": "q1"
+  },
+  {
+   "text": "≈ $2,500 a month · estimate",
+   "t0": 884.962,
+   "t1": 897.699,
+   "role": "key",
+   "shot": "q2"
+  },
+  {
+   "text": "principal, interest, tax, insurance · 2023 AHS ratios",
+   "t0": 886.802,
+   "t1": 898.699,
+   "role": "support",
+   "shot": "q2"
+  },
+  {
+   "text": "≈ 35% of median household income",
+   "t0": 898.119,
+   "t1": 905.094,
+   "role": "key",
+   "shot": "q2"
+  },
+  {
+   "text": "before repairs, utilities or fees",
+   "t0": 901.299,
+   "t1": 905.594,
+   "role": "key",
+   "shot": "q2"
+  },
+  {
+   "text": "1981 → 2025: payment lighter, entry longer",
+   "t0": 906.888,
+   "t1": 927.538,
+   "role": "key",
+   "shot": "q3"
+  },
+  {
+   "text": "rates ≈ 2× the 2021 low",
+   "t0": 923.128,
+   "t1": 928.038,
+   "role": "key",
+   "shot": "q3"
+  },
+  {
+   "text": "one income · highest",
+   "t0": 928.478,
+   "t1": 932.825,
+   "role": "key",
+   "shot": "q4"
+  },
+  {
+   "text": "two incomes · barely changed",
+   "t0": 932.945,
+   "t1": 939.792,
+   "role": "key",
+   "shot": "q4"
+  },
+  {
+   "text": "the clock assumes prices wait",
+   "t0": 942.372,
+   "t1": 946.821,
+   "role": "key",
+   "shot": "q5"
+  },
+  {
+   "text": "income × 10",
+   "t0": 954.884,
+   "t1": 961.484,
+   "role": "key",
+   "shot": "q6"
+  },
+  {
+   "text": "price × 18",
+   "t0": 959.451,
+   "t1": 967.264,
+   "role": "key",
+   "shot": "q6"
+  },
+  {
+   "text": "18 against 10 · 5.4 → 9.5",
+   "t0": 962.184,
+   "t1": 970.264,
+   "role": "key",
+   "shot": "q6"
+  }
+ ],
+ "words": "epoch-ledger/episodes/american-housing-affordability/phase7/artifacts/words.json"
+}
