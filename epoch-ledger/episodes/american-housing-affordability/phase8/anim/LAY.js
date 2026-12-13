@@ -128,7 +128,7 @@ export default async function () {
   // ───────── timing ─────────
   const T0 = K('c1_05.1').s - .2, tSame = W1('c1_05.1', 'same'), tPlaces = W1e('c1_05.1', 'places.'), tFifteen = W1('c1_05.2', 'fifteen'), tFeet = W1e('c1_05.2', 'feet'), t1981 = W1('c1_05.2', '1981');
   const t2500 = W1('c1_05.2', '2,500'), t2014 = W1('c1_05.2', '2014.'), tE52 = K('c1_05.2').e;
-  const tShrink = W1('c1_05.3', 'shrinking'), t2020 = W1('c1_05.3', '2020'), tPrice = W1('c1_05.3', 'price'), tSq = W1('c1_05.3', 'square'), t38 = W1('c1_05.3', '38%.'), tE53 = K('c1_05.3').e;
+  const tShrink = W1('c1_05.3', 'shrinking'), t2020 = W1('c1_05.3', '2020'), tPrice = W1('c1_05.3', 'price'), tSq = W1('c1_05.3', 'square'), t38 = W1('c1_05.3', '38%.'), tRose = W1('c1_05.3', 'rose'), tE53 = K('c1_05.3').e;
   const tBeyond = K('c1_06b.1').s, tBuild = W1('c1_06b.1', 'build,'), tLand = W1('c1_06b.1', 'land'), tComp = W1('c1_06b.1', 'competing'), tE6 = K('c1_06b.2').e;
   const tPay = K('c1_07.1').s, t27 = W1('c1_07.1', '2.7'), t1970 = W1('c1_07.1', '1970,'), t48 = W1('c1_07.1', '4.8'), t2025 = W1('c1_07.1', '2025.'), END = K('c1_08.1').s - .2;
   const grow81 = t => [0, 1, 2, 3].map(i => ease3(ramp(t, tFifteen - .2 + i * .38, tFifteen + .55 + i * .38)));
@@ -140,7 +140,7 @@ export default async function () {
   for (let i = 0; i < 4; i++) SFX.push({ t: tFifteen - .2 + i * .38, kind: 'unroll', dur: .75, gain: .22 });
   SFX.push({ t: t2500 - .15, kind: 'unroll', dur: 1.2, gain: .3 }, { t: t2014 + .1, kind: 'whoosh', dur: 2.6, gain: .2 }, { t: tShrink - .05, kind: 'unroll', dur: 1.5, gain: .15 });
   for (let i = 0; i < 4; i++) SFX.push({ t: tSq - .45 + i * .12, kind: 'thud', gain: .25 });
-  SFX.push({ t: t38 - .05, kind: 'tag_swing', dur: 1.1, gain: .4 }, { t: tBeyond - .1, kind: 'whoosh', dur: 3.2, gain: .22 });
+  SFX.push({ t: tRose - .05, kind: 'tag_swing', dur: 1.1, gain: .4 }, { t: tBeyond - .1, kind: 'whoosh', dur: 3.2, gain: .22 });
   for (const a of [tBuild, tLand, tComp]) SFX.push({ t: a - .05, kind: 'thud', gain: .45 });
   SFX.push({ t: tPay - .2, kind: 'whoosh', dur: 2.2, gain: .2 }, { t: t48 - .15, kind: 'tag_swing', dur: 1.1, gain: .6 });
 
@@ -164,10 +164,10 @@ export default async function () {
     frame(t) {
       setRect(Y81, F81[0], F81[1], grow81(t)); const [hx, hz] = rect14(t); const k14 = out14(t);
       Y14.forEach(m => { m.visible = k14 > .001; m.material.opacity = ease(ramp(t, t2500 - .15, t2500 + .35)); }); if (k14 > .001) setRect(Y14, hx, hz, [1, 1, 1, 1], HL + .04);
-      A81.scale.set(2 * F81[0], 2 * F81[1], 1); A81.material.opacity = .16 * Math.min(...grow81(t)); A14.scale.set(2 * hx, 2 * hz, 1); A14.material.opacity = .14 * k14;
+      { const fk = ease(ramp(t, tFifteen + 1.7, t2500 - .3)); A81.scale.set(Math.max(.001, 2 * F81[0] * fk), 2 * F81[1], 1); A81.position.x = -F81[0] * (1 - fk); A81.material.opacity = .2 * Math.min(...grow81(t)) * (fk > 0 ? 1 : 0); } A14.scale.set(2 * hx, 2 * hz, 1); A14.material.opacity = .14 * k14;
       const s = sqK(t); sq.visible = s > .001; sq.position.set(0, 0, 0); sqS.forEach(m => { m.scale.y = s; m.position.y = .35 * s; });
       const cs = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]; sqL.forEach((m, i) => { const a = cs[i], b = cs[(i + 1) % 4], k = ease(ramp(t, tSq + i * .12, tSq + .3 + i * .12)); aim(m, V(a[0], .55, a[1]), V(lerp(a[0], b[0], k), .55, lerp(a[1], b[1], k))); });
-      { const dk = 1 - (1 - clamp((t - t38 + .3) / .38)) ** 3; sqTag.position.y = .5 + 1.3 * (1 - dk); } sqTag.visible = t > t38 - .3; sqTag.rotation.z = t > t38 - .3 ? .25 * Math.exp(-(t - t38 + .3) * 1.6) * Math.sin((t - t38) * 6) : 0;
+      { const dk = 1 - (1 - clamp((t - tRose + .1) / .38)) ** 3; sqTag.position.y = .5 + 1.3 * (1 - dk); } sqTag.visible = t > tRose - .1; sqTag.rotation.z = t > tRose - .1 ? .25 * Math.exp(-(t - tRose + .1) * 1.6) * Math.sin((t - tRose + .2) * 6) : 0;
       // causes
       [tBuild, tLand, tComp].forEach((a, i) => { const k = plateK(t, a); plates[i].scale.setScalar(Math.max(.001, k)); });
       const land = ease(ramp(t, tLand - .1, tLand + .8)); bnd.forEach((m, i) => { const a = LOT[i], b = LOT[(i + 1) % 4]; aim(m, V(a[0], 1.5, a[1]), V(lerp(a[0], b[0], land), 1.5, lerp(a[1], b[1], land))); });
