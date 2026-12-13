@@ -91,16 +91,45 @@ The act has six worlds, each chosen for what its passage has to explain.
 
 ## 3. Measured on the rendered act
 
-__QC__
+Final reel, joined from stream-copied chunks and checked after the last re-render:
+
+| check | result |
+|---|---|
+| picture | 6,617 frames, 220.57 s, 2560×1440, 30 fps, H.264 crf 16 |
+| sound | AAC 48 kHz; −16.2 LUFS integrated, loudness range 1.6 LU, true peak −4.2 dBFS |
+| still share (motion audit) | 0.21, down from 0.27 on the first render |
+| dead time over 1 s | 2 passages (1.67 s and 1.07 s, both in E2), down from 6 |
+| pop-ins over 1% of frame | 2, both at 23.9 to 24.3 s (see section 4); the other 212 are small ambient changes such as leaves, snow and flags |
+| pacing measured on the film | no high findings; 5 medium. 32 picture changes, 1.5 per 10 s, median hold 4.1 s |
+| phone-size reading | 39 frames at the key texts, read at phone size: all legible |
+
+The longest hold the film tool reports (55.3 s) is the string layout, which runs as one continuous world from the
+first board to the price tag. Inside it the picture changes on every figure: lines run, the area fills, the lines move
+out and back, the square foot is staked, the camera cranes to the three causes and the tag turns.
+
+What the reviews of the rendered act and its frames found, fixed before delivery:
+
+- The 2014 lines appeared all at once at 127.1 s. They now fade in as they slide outward.
+- The 1981 rectangle sat still for about three seconds after the lines were run. Its floor area now fills across the
+  pad while the figure is spoken.
+- The square-foot tag appeared without motion at 140.1 s. It now drops onto the stakes on "rose", with its sound.
+- The brochure held for 2.4 s with nothing happening (58.2 to 60.6 s). The camera now pushes in to the right-hand
+  door while the narration names it.
+- The brochure's "money to get in" label was cut off by the frame during that push. It now fades out during the push
+  and comes back under the title.
+- At 170.2 s the price tag was cut off at the right edge. The final framing was moved.
+- "labour" on the first cause card is now "labor".
+- In the closing desk shot the 2025 figure was hard to read on the tag at phone size. The card now carries
+  "2025 · 4.8 years" as well.
 
 ## 4. Remaining weaknesses
 
-- Two short holds remain inside sequence E (__HOLDS__). The camera is moving and the lines are drawn, but nothing new
+- Two short holds remain inside sequence E (131.8 to 133.5 s and 138.5 to 139.6 s). The camera is moving and the lines are drawn, but nothing new
   arrives in those moments.
 - The lumber delivery in E3 reads as a stack of crates at phone size more than as framing lumber.
 - In the window sequence the archival credit wraps onto two lines ("Library of / Congress") at one moment.
-- At 23.9 s a shadow refreshes on the rule (a subpixel change, about 2% of the frame); it is visible only if you look
-  for it.
+- At 23.9 and 24.3 s a shadow refreshes on the rule (a subpixel change; the audit counts 2.4% and 1.1% of the frame).
+  It is visible only if you look for it.
 - The pacing tool's plan-based estimate still flags 0 to 37 s and 39 to 73 s as dense. These are the opening and the
   1981 comparison, where every figure has its qualifier and the narration is fast. Measured on the film itself, the
   densest stretch is 1.8 times the comfortable rate of picture changes (46 to 68 s, the brochure), which the tool rates
