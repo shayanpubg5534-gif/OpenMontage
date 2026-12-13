@@ -32,12 +32,12 @@ export default async function () {
   gr.addColorStop(0, '#7f9cc0'); gr.addColorStop(.55, '#c9cdd2'); gr.addColorStop(.8, '#f0cfa8'); gr.addColorStop(1, '#f4dcc0'); sg.fillStyle = gr; sg.fillRect(0, 0, 16, 512);
   sc.background = ctex(SK); sc.fog = new THREE.Fog('#e6d6c2', 160, 520);
 
-  // ───────── ground: the graded pad (smooth, blade-marked, tyre-tracked) inside rough ground and weeds ─────────
+  // ───────── ground: the graded pad (smooth, blade-marked, tire-tracked) inside rough ground and weeds ─────────
   const PC = cv(2048, 2048), pg = PC.getContext('2d'), r = rng(11);
   pg.fillStyle = '#b39573'; pg.fillRect(0, 0, 2048, 2048);
   for (let i = 0; i < 60000; i++) { const v = (r() - .5) * 40; pg.fillStyle = v > 0 ? `rgba(255,240,220,${v / 255})` : `rgba(40,25,10,${-v / 255})`; pg.fillRect(r() * 2048, r() * 2048, 2 + r() * 3, 2); }
   for (let i = 0; i < 70; i++) { pg.strokeStyle = `rgba(90,65,40,${.02 + r() * .03})`; pg.lineWidth = 6 + r() * 10; const y = r() * 2048; pg.beginPath(); pg.moveTo(0, y); pg.bezierCurveTo(700, y + (r() - .5) * 60, 1400, y + (r() - .5) * 60, 2048, y + (r() - .5) * 40); pg.stroke(); }   // grader blade passes
-  for (const x0 of [300, 395]) { pg.strokeStyle = 'rgba(70,50,30,.07)'; pg.lineWidth = 26; pg.beginPath(); pg.moveTo(x0, 2048); pg.bezierCurveTo(x0 + 160, 1500, x0 + 420, 1100, x0 + 900, 760); pg.stroke(); }  // tyre tracks
+  for (const x0 of [300, 395]) { pg.strokeStyle = 'rgba(70,50,30,.07)'; pg.lineWidth = 26; pg.beginPath(); pg.moveTo(x0, 2048); pg.bezierCurveTo(x0 + 160, 1500, x0 + 420, 1100, x0 + 900, 760); pg.stroke(); }  // tire tracks
   for (let i = 0; i < 5000; i++) { const g0 = 90 + r() * 70; pg.fillStyle = `rgba(${g0 + 14},${g0 + 4},${g0 - 8},.55)`; const s2 = .8 + r() * 1.8; pg.beginPath(); pg.arc(r() * 2048, r() * 2048, s2, 0, 7); pg.fill(); }   // pebbles
   const pad = mesh(new THREE.PlaneGeometry(130, 130), std({ map: ctex(PC), roughness: .96 }), 0, 0, 0, sc); pad.rotation.x = -Math.PI / 2; pad.castShadow = false;
   const rough = mesh(new THREE.PlaneGeometry(1200, 1200), std({ map: noiseTex('#8f8358', { n: 30000, amp: 26, size: 3, seed: 5, rep: [60, 60] }), roughness: 1 }), 0, -.05, 0, sc); rough.rotation.x = -Math.PI / 2; rough.castShadow = false;
@@ -70,7 +70,7 @@ export default async function () {
   const aim = (m, a, b) => { const d = b.clone().sub(a), L = d.length(); m.visible = L > .01; if (!m.visible) return; m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); };
   // four lines per rectangle: two along x (at ±hz), two along z (at ±hx), each running board to board
   const rectLines = c => [0, 1, 2, 3].map(() => mkLine(c));
-  const Y81 = rectLines('#f2cf2e'), Y14 = rectLines('#ff4f9a');
+  const Y81 = rectLines('#f2cf2e'), Y14 = rectLines('#ff4f9a'); Y14.forEach(m => { m.material.transparent = true; });
   function setRect(ls, hx, hz, grow = [1, 1, 1, 1], y = HL) { const ext = [BB[0] + .2, BB[1] + .2];
     const seg = [[V(-ext[0], y, hz), V(ext[0], y, hz)], [V(ext[0], y, -hz), V(-ext[0], y, -hz)], [V(hx, y, ext[1]), V(hx, y, -ext[1])], [V(-hx, y, -ext[1]), V(-hx, y, ext[1])]];
     seg.forEach(([a, b], i) => aim(ls[i], a, a.clone().lerp(b, grow[i]))); }
@@ -145,11 +145,11 @@ export default async function () {
   SFX.push({ t: tPay - .2, kind: 'whoosh', dur: 2.2, gain: .2 }, { t: t48 - .15, kind: 'tag_swing', dur: 1.1, gain: .6 });
 
   // ───────── cameras ─────────
-  const E0 = { p: [-46, 7.5, 64], l: [0, 1.5, 4], fov: 36 }, E1a = { p: [-6, 96, 80], l: [0, 0, 5], fov: 36 }, E1b = { p: [5, 88, 72], l: [0, 0, 4], fov: 36 };
-  const E1c = { p: [-17, 5.4, 11], l: [12, 3.0, -6], fov: 40 }, E1d = { p: [-15.5, 5.4, 9.6], l: [14, 3.0, -5], fov: 40 };
-  const E2a = { p: [3.2, 6.4, 8.0], l: [0, .2, .2], fov: 34 }, E2b = { p: [2.7, 5.4, 6.6], l: [.1, .25, .2], fov: 32 };
+  const E0 = { p: [-46, 7.5, 64], l: [0, 1.5, 4], fov: 36 }, E1a = { p: [-6, 96, 80], l: [0, 0, 5], fov: 36 }, E1b = { p: [16, 76, 62], l: [2, 0, 2], fov: 36 };
+  const E1c = { p: [-17, 5.4, 11], l: [12, 3.0, -6], fov: 40 }, E1d = { p: [-10, 5.2, 5.6], l: [18, 3.0, -9], fov: 40 };
+  const E2a = { p: [3.2, 6.4, 8.0], l: [0, .2, .2], fov: 34 }, E2b = { p: [2.0, 4.4, 5.2], l: [.1, .25, .2], fov: 30 };
   const E3a = { p: [40, 64, 98], l: [-8, 0, 8], fov: 40 }, E3b = { p: [33, 60, 92], l: [-8, 0, 8], fov: 40 };
-  const E4a = { p: [9.6, 4.6, 34.5], l: [4.0, 2.3, 24.5], fov: 30 }, E4b = { p: [8.6, 4.2, 32.6], l: [3.7, 2.3, 24.5], fov: 28 };
+  const E4a = { p: [9.6, 4.6, 34.5], l: [3.3, 2.3, 24.5], fov: 30 }, E4b = { p: [7.9, 4.0, 31.6], l: [4.5, 2.4, 24.6], fov: 27 };
   const D0 = t2014 - .1;
   const UP = tFifteen - .5; const cams = [camPath([{ t: T0, ...E0 }, { t: tSame + .4, p: [-42, 8.5, 58], l: [0, 1.5, 4], fov: 36 }, { t: UP, ...E1a }], { in: false }), camPath([{ t: UP, ...E1a }, { t: D0, ...E1b }], { in: false, out: false }),
     camPath([{ t: D0, ...E1b }, { t: D0 + 1.6, p: [-30, 34, 40], l: [4, 1, -2], fov: 38 }, { t: tE52 + .9, ...E1c }]),
@@ -163,11 +163,11 @@ export default async function () {
   const shot = { id: 'layout', t0: T0, t1: END + 1, world: w,
     frame(t) {
       setRect(Y81, F81[0], F81[1], grow81(t)); const [hx, hz] = rect14(t); const k14 = out14(t);
-      Y14.forEach(m => m.visible = k14 > .001); if (k14 > .001) setRect(Y14, hx, hz, [1, 1, 1, 1], HL + .04);
+      Y14.forEach(m => { m.visible = k14 > .001; m.material.opacity = ease(ramp(t, t2500 - .15, t2500 + .35)); }); if (k14 > .001) setRect(Y14, hx, hz, [1, 1, 1, 1], HL + .04);
       A81.scale.set(2 * F81[0], 2 * F81[1], 1); A81.material.opacity = .16 * Math.min(...grow81(t)); A14.scale.set(2 * hx, 2 * hz, 1); A14.material.opacity = .14 * k14;
       const s = sqK(t); sq.visible = s > .001; sq.position.set(0, 0, 0); sqS.forEach(m => { m.scale.y = s; m.position.y = .35 * s; });
       const cs = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]; sqL.forEach((m, i) => { const a = cs[i], b = cs[(i + 1) % 4], k = ease(ramp(t, tSq + i * .12, tSq + .3 + i * .12)); aim(m, V(a[0], .55, a[1]), V(lerp(a[0], b[0], k), .55, lerp(a[1], b[1], k))); });
-      sqTag.visible = t > t38 - .3; sqTag.rotation.z = t > t38 - .3 ? .25 * Math.exp(-(t - t38 + .3) * 1.6) * Math.sin((t - t38) * 6) : 0;
+      { const dk = 1 - (1 - clamp((t - t38 + .3) / .38)) ** 3; sqTag.position.y = .5 + 1.3 * (1 - dk); } sqTag.visible = t > t38 - .3; sqTag.rotation.z = t > t38 - .3 ? .25 * Math.exp(-(t - t38 + .3) * 1.6) * Math.sin((t - t38) * 6) : 0;
       // causes
       [tBuild, tLand, tComp].forEach((a, i) => { const k = plateK(t, a); plates[i].scale.setScalar(Math.max(.001, k)); });
       const land = ease(ramp(t, tLand - .1, tLand + .8)); bnd.forEach((m, i) => { const a = LOT[i], b = LOT[(i + 1) % 4]; aim(m, V(a[0], 1.5, a[1]), V(lerp(a[0], b[0], land), 1.5, lerp(a[1], b[1], land))); });
@@ -196,7 +196,7 @@ export default async function () {
       const Psq = proj(w, [.55, .9, .6]), qA = vis(t, t38 - .1, tBeyond + .3);
       if (qA > .001 && onScreen(Psq)) h += `<div style="${CARD};right:96px;top:${236 + 10 * (1 - qA)}px;opacity:${qA};border-left:12px solid #ff7a1a"><div style="font:600 40px/1.2 Inter;color:#4c5866">median price per sq ft</div><div style="font:800 72px/1.05 Fraunces;color:#b4441a">+38%</div><div style="font:700 40px/1.2 Inter">2020 to 2025</div></div>`;
       // the three causes, beside their plates
-      [[tBuild, '1 · cost to build', 'lumber, labour, materials'], [tLand, '2 · land', 'the lot under it'], [tComp, '3 · competition', 'buyers for the homes available']].forEach(([a, l1, l2], i) => {
+      [[tBuild, '1 · cost to build', 'lumber, labor, materials'], [tLand, '2 · land', 'the lot under it'], [tComp, '3 · competition', 'buyers for the homes available']].forEach(([a, l1, l2], i) => {
         const P = proj(w, plates[i].localToWorld(V(0, 5.6, 0))), A = vis(t, a - .05, tPay - .6) * (onScreen(P) ? 1 : 0);
         const cx = clamp(P.x - 150, 96, 1420), cy = clamp(P.y - 200, 236, 680); if (A > .001) h += lead(P.x, P.y, cx + 60, cy + 104, A) + `<div style="${CARD};left:${cx}px;top:${cy + 10 * (1 - A)}px;opacity:${A};white-space:nowrap"><div style="font:800 44px/1.15 Inter">${l1}</div><div style="font:600 36px/1.25 Inter;color:#4c5866">${l2}</div></div>`; });
       const bA = vis(t, K('c1_06b.2').s + 1.4, tPay - .6);
@@ -204,7 +204,7 @@ export default async function () {
       // e4: the tag's reading as a card for the phone
       const r70 = vis(t, t27 - .05), r25 = vis(t, t48 + .1);
       if (r70 > .001) h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - r70)}px;opacity:${r70};background:rgba(246,236,214,.95);color:#2b1e12">
-        <div style="font:600 40px/1.2 Inter;color:#6a4a2a">median new home, in years of household income</div>
+        <div style="font:600 36px/1.2 Inter;color:#6a4a2a">median new home<br>in years of household income</div>
         <div style="display:flex;gap:40px;margin-top:8px"><div><div style="font:800 40px/1.2 Inter;color:#7a3f12">1970</div><div style="font:800 72px/1 Fraunces;color:#7a3f12">2.7</div></div>
         <div style="opacity:${r25}"><div style="font:800 40px/1.2 Inter;color:#26303c">2025</div><div style="font:800 72px/1 Fraunces;color:#26303c">4.8</div></div></div></div>`;
       return h;

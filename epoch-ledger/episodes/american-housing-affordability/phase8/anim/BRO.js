@@ -43,17 +43,17 @@ export default async function () {
   const lift = t => { let v = 0; for (let i = 0; i < NR; i++) { const a = L0 + (L1 - L0 - .28) * i / (NR - 1); v += ease(ramp(t, a, a + .28)); } return v / NR; };
   for (let i = 0; i < NR; i++) SFX.push({ t: L0 + (L1 - L0 - .28) * i / (NR - 1) + .2, kind: 'stamp', gain: .35 });
   const state = t => ({ band: 1 - .72 * ease(ramp(t, tMonthly + .55, tToward + .5)), lift: lift(t),
-    lblPay: ease(ramp(t, tMonthly - .1, tMonthly + .5)), lblIn: ease(ramp(t, tMoney - .05, tMoney + .5)), lblLow: ease(ramp(t, tHardly - .05, tHardly + .45)),
+    lblPay: ease(ramp(t, tMonthly - .1, tMonthly + .5)), lblIn: ease(ramp(t, tMoney - .05, tMoney + .5)) * (1 - ease(ramp(t, tAnd + .1, tAnd + .7)) * (1 - ease(ramp(t, tE + 1.3, tE + 2.4)))), lblLow: ease(ramp(t, tHardly - .05, tHardly + .45)),
     tag: ease(ramp(t, tThat - .1, tThat + .3)), sway: t < tThat ? 0 : .16 * Math.exp(-(t - tThat) * .8) * Math.sin((t - tThat) * 5.2) });
   // views: whole sheet (the desk push lands here) → the roofs → the left door and its flight → slide to the right door →
   // whole sheet for the title
-  const V0 = { u: .5, v: .5, span: 1 }, VROOF = { u: .5, v: .56, span: .72 }, VLEFT = { u: .317, v: .705, span: .58 }, VRIGHT = { u: .54, v: .7, span: .62 }, VALL = { u: .5, v: .5, span: 1.05 };
+  const VR2 = { u: .62, v: .745, span: .52 }, V0 = { u: .5, v: .5, span: 1 }, VROOF = { u: .5, v: .56, span: .72 }, VLEFT = { u: .317, v: .705, span: .58 }, VRIGHT = { u: .54, v: .7, span: .62 }, VALL = { u: .5, v: .5, span: 1.05 };
   const mv = (A, B2, k) => ({ u: lerp(A.u, B2.u, k), v: lerp(A.v, B2.v, k), span: lerp(A.span, B2.span, k) });
   const view = t => {
     if (t < tToward - .2) return mv(V0, VROOF, ease3(ramp(t, HB, tMonthly + .4)));
     if (t < tAnd - .1) return mv(VROOF, VLEFT, ease3(ramp(t, tToward - .2, tDoor + .5)));
-    if (t < tE + .3) return mv(VLEFT, VRIGHT, ease3(ramp(t, tAnd - .1, tAnd + 1.4)));
-    return mv(VRIGHT, VALL, ease3(ramp(t, tE + .3, tE + 2.4)));
+    if (t < tE + .3) return mv(mv(VLEFT, VRIGHT, ease3(ramp(t, tAnd - .1, tAnd + 1.4))), VR2, ease(ramp(t, tAnd + .9, tE + .3)));
+    return mv(VR2, VALL, ease3(ramp(t, tE + .3, tE + 2.4)));
   };
   SFX.push({ t: HB, kind: 'room', world: 'desk81', until: END + .4, gain: .8 }, { t: tToward - .2, kind: 'whoosh', dur: tDoor + .7 - tToward, gain: .18 },
     { t: tAnd - .1, kind: 'whoosh', dur: 1.5, gain: .18 }, { t: tE + .3, kind: 'whoosh', dur: 2.1, gain: .14 }, { t: tThat + .05, kind: 'paper', gain: .5 });
