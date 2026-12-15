@@ -21,10 +21,18 @@
 //   d8 100.9 2025: cool daylight, a printed listing stamped $417,000.
 //   d9 109.7 The same framing as d7: about $87,000 is stamped on the band, the count runs at the same tempo, nine slips
 //            and a half; the row reaches the table's end and the rule's last leaf overhangs it. Hard cut to E.
+// R2 (after the styleframe review): clear-coated oak with worn roughness, paper tooth, contact shadows, a sun beam through
+//   the window with dust lit only inside it. 1970 has wallpaper, a curtain, a radio, a classified page, low warm sun and
+//   heavier grain; 2025 has plaster, a raised blind, a phone, a higher cooler sun. Both counts run from one wide and end
+//   on the same 1.3 s move to the same low frame at the table's end; in 2025 the rule passes the red 1970 mark ("1970 ·
+//   5.4 years") and focus racks to the 9.5 tip. The two photographs are brief full-frame inserts with date and credit
+//   (1973 Potomac aerial at 86.8 s, Springville 2022 at 103.0 s) instead of window backgrounds. Overlays: one ledger card
+//   per era, the slip legend during the count only, one reading card per era; all clear before the cut to E.
 // Illustration of a model; figures: Census Bureau, New Residential Sales; CPS ASEC H-5 (exact inputs: 1970 $23,400 and
 // $8,734 → 5.36 years; 2025 $417,400 and $87,460 → 9.54 years; research/data/derived/model_2b_outputs.json). No people.
 import { THREE, world, postChain, ease, ease3, sm, ramp, clamp, lerp, V, vis, badges, credit, proj, wfind, wfindEnd, K, breathe } from '../../phase7/anim/rt.js';
-import { std, mesh, box, rbox, paper, rng, noiseTex, woodTex } from '../../phase6b/keyframes/lib.js';
+import { std, mesh, box, rbox, paper as paperLib, contact, rng, noiseTex, woodTex } from '../../phase6b/keyframes/lib.js';
+import * as PH from '../../phase7b/anim/ph.js';
 import { makeRule, makeMark } from '../../phase7c/anim/rule.js';
 import * as BR from './brochure.js';
 import { show as showBro } from './BRO.js';
@@ -36,6 +44,12 @@ const lead = (ax, ay, bx, by, a, col = '#2a2f3a') => a > .001 ? `<svg width="192
 const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const ctex = (c, rep) => { const T = new THREE.CanvasTexture(c); T.colorSpace = THREE.SRGBColorSpace; T.anisotropy = 16; if (rep) { T.wrapS = T.wrapT = THREE.RepeatWrapping; T.repeat.set(...rep); } return T; };
 const TYPE = '"Courier 10 Pitch", "Liberation Mono", monospace';
+// paper tooth: a fine fiber relief that the raking window light picks up on every sheet
+let TOOTH = null;
+const toothTex = () => { if (TOOTH) return TOOTH; const c = cv(512, 512), g = c.getContext('2d'), r = rng(808); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) { const v = 96 + r() * 80 | 0, x = r() * 512, y = r() * 512, a = r() * 6.3, l = 3 + r() * 10; g.strokeStyle = `rgba(${v},${v},${v},.55)`; g.lineWidth = .6 + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  TOOTH = new THREE.CanvasTexture(c); TOOTH.wrapS = TOOTH.wrapT = THREE.RepeatWrapping; TOOTH.repeat.set(3, 3); return TOOTH; };
+const paper = (map, w, h, o = {}) => { const g = paperLib(map, w, h, o), m = g.children[0].material; m.bumpMap = toothTex(); m.bumpScale = .5; m.roughness = .88; return g; };
 
 // a smooth camera path parameterised by time: cubic Hermite through keys {t, p, l, fov}, tangents from the neighbours
 // (C1 in time, so speed never jumps at a key); the ends ease unless a key gives a velocity (v: [dx, dy, dz] per second)
@@ -51,7 +65,7 @@ export function tPath(keys) {
     return { p: hv(P, mP), l: hv(L, mL), fov: F[i] * a + mF[i] * b * h + F[i + 1] * c + mF[i + 1] * d * h }; };
 }
 
-// paper fibre and a little handling: every printed sheet gets it
+// paper fiber and a little handling: every printed sheet gets it
 function fibre(g, w, h, seed, a = .05, col = '110,90,60') { const r = rng(seed); for (let i = 0; i < w * h / 110; i++) { g.fillStyle = `rgba(${col},${r() * a})`; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1); } }
 // a rubber-stamp impression in red ink, slightly uneven (as in WIN.js)
 function stamp(g, x, y, lines, k, rot, seed, col = '#b3261e') {
@@ -69,7 +83,8 @@ function pencilLine(g, x0, y, len, k, seed, col = 'rgba(178,38,30,.9)', wdt = 7)
   g.beginPath(); g.moveTo(x0, y); const n = 40; for (let i = 1; i <= n * k; i++) g.lineTo(x0 + len * i / n, y + Math.sin(i * .7 + seed) * 2.2 + (r() - .5) * 1.5); g.stroke(); g.restore(); }
 
 export default async function () {
-  for (const f of ['800 60px Inter', '700 40px Inter', '600 40px Inter', '800 60px Fraunces', '600 40px Fraunces']) await document.fonts.load(f);
+  for (const f of ['800 60px Inter', '700 40px Inter', '600 40px Inter', '800 60px Fraunces', '600 40px Fraunces', 'italic 600 60px Fraunces', '700 60px Fraunces']) await document.fonts.load(f);
+  await PH.load(['p_clearing_1973', 'p_springville_2022']);
   await document.fonts.load(`400 40px ${TYPE}`);
   const w = await world({ fov: 32, exposure: .95, envIntensity: .28 });
   const sc = w.scene; sc.background = new THREE.Color('#1c1915'); w.camera.near = .04; w.camera.far = 200;
@@ -84,20 +99,41 @@ export default async function () {
   const t25 = K('c1_04.1').s, t2025 = W1('c1_04.1', '2025,'), t417 = W1('c1_04.1', '$417,000,'), t87 = W1('c1_04.1', '87,000.'), tNine = W1('c1_04.2', 'nine'), tYrs = W1('c1_04.2', 'years.');
   const END = K('c1_05.1').s - .2;
   // shot boundaries
-  const S2 = K('c1_01.2').s - .02, S3 = K('c1_01.3').s - .05, S4 = tHH - .05, S5 = tSav - .1, S5b = tPrices - .25, S6 = t70 - .08, S7 = K('c1_03.2').s - .1, S8 = t25 - .06, S9 = t87 - 1.0;
+  const S2 = K('c1_01.2').s - .02, S3 = K('c1_01.3').s - .05, S4 = tHH - .05, S5 = tSav - .1, S5b = tPrices - .25, S6 = t70 - .08, S7 = K('c1_03.2').s - .1, S8 = t25 - .06, S9 = t87 - .1;
   // the count: 0.4 s a year in both eras; exact model outputs
-  const YR = .4, Y70 = 5.358, Y25 = 9.545, C70 = t54 - .07 - Y70 * YR, C25 = t87 + .05, S9b = C25 + 9 * YR - .1, tRead25 = C25 + 9 * YR + .1;
+  const YR = .4, Y70 = 5.358, Y25 = 9.545, C70 = t54 - .07 - Y70 * YR, C25 = t87 + .05, tRead25 = C25 + 9 * YR + .22;
   const leafT = (C, i) => C + (i - 1) * YR;   // leaf i swings over [leafT, leafT + .32]; its slip lands at leafT + .3
+  // the matched ending: .3 s after each count reaches 5.4, the same 1.3 s move from the wide to the table's end, in both eras
+  const MVD = 1.3, MV70 = C70 + Y70 * YR + .3, MV25 = C25 + Y70 * YR + .3, S9b = MV25 + MVD;
+  // one archival photograph per era, cut in on "the median new home" and out before the price is stamped (real dates, credited)
+  const INS = [{ a: W1('c1_03.1', 'the') - .25, b: t23 - .55, n: 'p_clearing_1973', A: { u: .5, v: .66, span: .9 }, B: { u: .53, v: .6, span: .84 }, filter: 'saturate(.92) contrast(1.04)',
+      label: 'Photograph · near the Potomac River · April 1973', credit: 'John Neubauer · DOCUMERICA (EPA) · National Archives' },
+    { a: W1('c1_04.1', 'the') - .25, b: t417 - .55, n: 'p_springville_2022', A: { u: .6, v: .56, span: .56 }, B: { u: .64, v: .55, span: .5 }, filter: 'saturate(.95) contrast(1.03)',
+      label: 'Photograph · Springville, Utah · 2022', credit: 'Carol M. Highsmith · Library of Congress' }];
+  const [I70, I25] = INS;
+  const insOf = t => { for (const I of INS) { const k = ramp(t, I.a, I.a + .16) * (1 - ramp(t, I.b - .2, I.b)); if (k > .001) return { ...I, k }; } return null; };
 
   // ───────── the room ─────────
   const TY = 2.5, TX = 2.35, TZ = 1.5, X0 = -2.15, ZR = 1.16, ZS = .84, LEAF = .5;   // table top, half-sizes; rule start, rule and slip-row z
   const WZ = -3.6, WX0 = -1.1, WX1 = 2.3, WY0 = 3.0, WY1 = 7.6, WT = .45;           // back wall plane, window opening
   const plaster = std({ map: noiseTex('#cfc6b3', { n: 16000, amp: 9, size: 2, seed: 7, rep: [4, 4] }), roughness: .93 });
   const trim = std({ map: noiseTex('#efe9dc', { n: 5000, amp: 7, size: 2, seed: 9, rep: [2, 2] }), roughness: .5 });
-  const wz = WZ - WT / 2;
-  box(20, 12, WT, plaster, WX0 - 10, 6, wz, sc); box(20, 12, WT, plaster, WX1 + 10, 6, wz, sc);
-  box(WX1 - WX0, 6, WT, plaster, (WX0 + WX1) / 2, WY1 + 3, wz, sc); box(WX1 - WX0, WY0, WT, plaster, (WX0 + WX1) / 2, WY0 / 2, wz, sc);
-  box(WT, 12, 14, plaster, -5.6, 6, 2.9, sc); box(WT, 12, 14, plaster, 6.4, 6, 2.9, sc); box(14, 12, WT, plaster, .4, 6, 7.2, sc); box(14, WT, 14, plaster, .4, 10.2, 2.9, sc);
+  const wz = WZ - WT / 2, plTex = plaster.map;
+  // 1970: a mustard-and-olive kitchen wallpaper of the period (rings, small orange flowers); now and 2025: painted plaster
+  const wpCanvas = (() => { const c = cv(512, 512), g = c.getContext('2d'), r = rng(70); g.fillStyle = '#d3bd8a'; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 6000; i++) { g.fillStyle = `rgba(${r() < .5 ? '255,250,230' : '90,70,30'},${r() * .06})`; g.fillRect(r() * 512, r() * 512, 2, 2); }
+    for (let row = 0; row < 4; row++) for (let col = 0; col <= 4; col++) { const x = col * 128 + (row % 2) * 64, y = row * 128 + 64;
+      g.strokeStyle = 'rgba(122,114,60,.55)'; g.lineWidth = 10; g.beginPath(); g.arc(x, y, 46, 0, 7); g.stroke();
+      g.strokeStyle = 'rgba(150,140,70,.3)'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 34, 0, 7); g.stroke();
+      g.fillStyle = 'rgba(168,88,46,.62)'; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; g.beginPath(); g.arc(x + Math.cos(a) * 13, y + Math.sin(a) * 13, 8.5, 0, 7); g.fill(); }
+      g.fillStyle = 'rgba(222,182,104,.8)'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); }
+    return c; })();
+  const WALLS = [];
+  const wall = (bw, bh, bd, x, y, z, fw, fh) => { const m = std({ map: plTex, roughness: .93 }); box(bw, bh, bd, m, x, y, z, sc); WALLS.push({ m, wp: ctex(wpCanvas, [fw / 1.45, fh / 1.45]) }); };
+  wall(20, 12, WT, WX0 - 10, 6, wz, 20, 12); wall(20, 12, WT, WX1 + 10, 6, wz, 20, 12);
+  wall(WX1 - WX0, 6, WT, (WX0 + WX1) / 2, WY1 + 3, wz, WX1 - WX0, 6); wall(WX1 - WX0, WY0, WT, (WX0 + WX1) / 2, WY0 / 2, wz, WX1 - WX0, WY0);
+  wall(WT, 12, 14, -5.6, 6, 2.9, 14, 12); wall(WT, 12, 14, 6.4, 6, 2.9, 14, 12); wall(14, 12, WT, .4, 6, 7.2, 14, 12); box(14, WT, 14, plaster, .4, 10.2, 2.9, sc);
+  const setWalls = era => { for (const W of WALLS) { W.m.map = era === 1970 ? W.wp : plTex; W.m.color.set(era === 1970 ? '#ffffff' : era === 2025 ? '#e2e6ea' : '#f6f1e8'); } };
   { const bb = std({ color: '#e6dfd0', roughness: .5 }); box(13, .45, .06, bb, .4, .22, WZ + .03, sc); box(.06, .45, 10.5, bb, -5.35, .22, 1.7, sc); box(.06, .45, 10.5, bb, 6.15, .22, 1.7, sc); box(13, .45, .06, bb, .4, .22, 6.95, sc); }
   { const cx = (WX0 + WX1) / 2, ow = WX1 - WX0;
     box(.12, WY1 - WY0, WT + .04, trim, WX0 - .06, (WY0 + WY1) / 2, wz, sc); box(.12, WY1 - WY0, WT + .04, trim, WX1 + .06, (WY0 + WY1) / 2, wz, sc);
@@ -115,7 +151,13 @@ export default async function () {
   // a sheer curtain gathered at the left of the window; its hem moves in the draught
   const cg = new THREE.PlaneGeometry(1.3, 5.3, 30, 12), cp = cg.attributes.position, c0 = Float32Array.from(cp.array);
   const curtain = new THREE.Mesh(cg, new THREE.MeshStandardMaterial({ color: '#efe4cc', roughness: .95, transparent: true, opacity: .7, side: THREE.DoubleSide, depthWrite: false }));
-  curtain.position.set(WX0 + .25, (WY0 + WY1) / 2 + .15, WZ + .22); curtain.userData.noAO = true; curtain.castShadow = true; sc.add(curtain);
+  curtain.position.set(WX0 + .25, (WY0 + WY1) / 2 + .15, WZ + .22); curtain.userData.noAO = true; curtain.castShadow = false; sc.add(curtain);
+  const blind = new THREE.Group(); sc.add(blind);
+  { const c = cv(256, 128), g = c.getContext('2d'); g.fillStyle = '#ecebe6'; g.fillRect(0, 0, 256, 128); for (let y = 0; y < 128; y += 9) { g.fillStyle = 'rgba(80,80,80,.28)'; g.fillRect(0, y, 256, 2); g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(0, y + 2, 256, 2); }
+    const bm = std({ map: ctex(c), roughness: .45 }), cx = (WX0 + WX1) / 2, ow = WX1 - WX0;
+    box(ow - .04, .34, .1, bm, cx, WY1 - .19, WZ - .07, blind); box(ow - .02, .07, .12, std({ color: '#e2e0da', roughness: .4 }), cx, WY1 - .035, WZ - .07, blind);
+    for (const x of [WX0 + .35, WX1 - .35]) mesh(new THREE.CylinderGeometry(.006, .006, 1.9, 5), std({ color: '#d8d4ca', roughness: .7 }), x, WY1 - 1.3, WZ - .03, blind);
+    mesh(new THREE.CylinderGeometry(.02, .016, .09, 10), std({ color: '#e2e0da', roughness: .5 }), WX1 - .35, WY1 - 2.28, WZ - .03, blind); }
   mesh(new THREE.CylinderGeometry(.025, .025, 4.2, 8), std({ color: '#8a7a62', roughness: .4, metalness: .5 }), (WX0 + WX1) / 2, WY1 + .5, WZ + .25, sc).rotation.z = Math.PI / 2;
   const sway = t => { for (let i = 0; i < cp.count; i++) { const x = c0[3 * i], y = c0[3 * i + 1], h = (2.65 - y) / 5.3; cp.setZ(i, .07 * Math.sin(x * 14 + 1.3) + h * h * .08 * Math.sin(t * .9 + x * 5 + y * .6)); } cp.needsUpdate = true; cg.computeVertexNormals(); };
   // floor: worn wide boards
@@ -133,9 +175,16 @@ export default async function () {
       for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(55,35,18,${.05 + r() * .08})`; g.fillRect(r() * 2048, y0 + r() * bh, 3 + r() * 9, 1); }
       g.fillStyle = 'rgba(40,24,12,.35)'; g.fillRect(0, y0, 2048, 1.5); }
     return ctex(c); })();
-  const oak = std({ map: oakTex, roughness: .5 });
+  const oakR = (() => { const c = cv(1024, 650), g = c.getContext('2d'), r = rng(78); g.fillStyle = 'rgb(120,120,120)'; g.fillRect(0, 0, 1024, 650);
+    for (let i = 0; i < 26; i++) { const x = r() * 1024, y = r() * 650, rr = 60 + r() * 180, v = 120 + (r() - .3) * 70 | 0, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+      gr.addColorStop(0, `rgba(${v},${v},${v},.5)`); gr.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+    for (let i = 0; i < 420; i++) { const v = 150 + r() * 60 | 0, x = r() * 1024, y = r() * 650, a = (r() - .5) * .6, l = 10 + r() * 50; g.strokeStyle = `rgba(${v},${v},${v},.35)`; g.lineWidth = .6 + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (const [x, y, rr] of [[700, 230, 34], [742, 262, 33]]) { g.strokeStyle = 'rgba(178,178,178,.6)'; g.lineWidth = 6; g.beginPath(); g.arc(x, y, rr, 0, 7); g.stroke(); }
+    const T = new THREE.CanvasTexture(c); T.anisotropy = 8; return T; })();
+  const oak = new THREE.MeshPhysicalMaterial({ map: oakTex, roughnessMap: oakR, roughness: 1, bumpMap: oakTex, bumpScale: .35, clearcoat: .28, clearcoatRoughness: .5, clearcoatRoughnessMap: oakR });
   const top = rbox(2 * TX, .1, 2 * TZ, .03, oak, 0, TY - .05, 0, sc);
-  const apron = std({ color: '#7e5c3c', roughness: .55 });
+  const oakA = oakTex.clone(); oakA.repeat.set(1, .25); oakA.needsUpdate = true;
+  const apron = std({ map: oakA, color: '#c4a88a', roughness: .55 });
   box(2 * TX - .5, .35, .07, apron, 0, TY - .28, TZ - .2, sc); box(2 * TX - .5, .35, .07, apron, 0, TY - .28, -TZ + .2, sc); box(.07, .35, 2 * TZ - .5, apron, TX - .2, TY - .28, 0, sc); box(.07, .35, 2 * TZ - .5, apron, -TX + .2, TY - .28, 0, sc);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(.16, TY - .1, .16, apron, sx * (TX - .22), (TY - .1) / 2, sz * (TZ - .22), sc);
   // a chair pushed in at the far left, for the scale of a person who is not shown
@@ -262,7 +311,7 @@ export default async function () {
   // the listing sheet for a new home: neutral, typed (1970) or printed (2025)
   const LC = cv(1000, 1300), LG = LC.getContext('2d'), LT = ctex(LC); let lkey = '';
   function drawListing(era, k1) { const key = era + k1.toFixed(3); if (key === lkey) return; lkey = key; const g = LG;
-    const old = era === 1970; g.fillStyle = old ? '#efe6cc' : era === 2025 ? '#fbfbf8' : '#f5f0e4'; g.fillRect(0, 0, 1000, 1300); fibre(g, 1000, 1300, 3, old ? .08 : .04);
+    const old = era === 1970; g.fillStyle = old ? '#efe6cc' : era === 2025 ? '#f2f1ec' : '#f5f0e4'; g.fillRect(0, 0, 1000, 1300); fibre(g, 1000, 1300, 3, old ? .08 : .04);
     if (old) { g.fillStyle = '#2a2420'; g.font = `400 78px ${TYPE}`; g.fillText('NEW HOME FOR SALE', 60, 150); g.font = `400 44px ${TYPE}`; g.fillText('median new home sold, 1970', 62, 222); }
     else { g.fillStyle = '#26303c'; g.font = '800 92px Inter'; g.fillText(era === 2025 ? 'New home' : 'NEW HOME', 70, 150); g.font = '600 46px Inter'; g.fillStyle = '#5a6470'; g.fillText(era === 2025 ? 'median new home sold, 2025' : 'for sale · median new home', 72, 222); }
     g.strokeStyle = old ? '#3a3028' : '#26303c'; g.lineWidth = 6; g.beginPath();
@@ -273,11 +322,11 @@ export default async function () {
     if (era) stamp(g, 520, 915, [[era === 1970 ? '$23,000' : '$417,000', 108]], k1, -.05, era);
     g.fillStyle = '#9aa2ac'; g.font = '500 30px Inter'; g.fillText('figure: Census Bureau, New Residential Sales', 72, 1250); LT.needsUpdate = true; }
   drawListing(0, 0);
-  const LSX = 1.42, LSZ = -.2, LSR = .1;
+  const LSX = 1.42, LSZ = -.2, LSR = .1, L70X = 1.0, L70Z = -.05;   // 2025 and now; 1970 (inside the evening light)
   const listing = paper(LT, .86, 1.12, { curl: .01 }); listing.rotation.set(-Math.PI / 2, 0, LSR); listing.position.set(LSX, TY + .003, LSZ); sc.add(listing);
   // deposit slips: one a year, a tenth of household income each (typed in 1970, printed in 2025)
   const slipC = (i, era, frac = 1) => { const W0 = 1000, c = cv(Math.round(W0 * frac), 440), g = c.getContext('2d'), old = era === 1970;
-    g.fillStyle = old ? '#dfe9d8' : '#f4f6f8'; g.fillRect(0, 0, c.width, 440); fibre(g, c.width, 440, 40 + i);
+    g.fillStyle = old ? '#dfe9d8' : '#eceef0'; g.fillRect(0, 0, c.width, 440); fibre(g, c.width, 440, 40 + i);
     g.strokeStyle = old ? '#6f8f6a' : '#7d8a99'; g.lineWidth = 6; g.strokeRect(12, 12, W0 - 24, 416);
     g.fillStyle = old ? '#3d5a3a' : '#3c4a5a'; g.font = '800 46px Inter'; g.fillText('DEPOSIT', 44, 82);
     g.fillStyle = '#1d2430'; g.font = old ? `400 120px ${TYPE}` : '800 116px Inter'; g.fillText(`year ${i}`, 44, 236);
@@ -291,6 +340,14 @@ export default async function () {
   const ruleY = makeRule({ n: 10, L: LEAF, W: .06, T: .016, style: 'y2025', seed: 15 }), ruleE = makeRule({ n: 10, L: LEAF, W: .06, T: .016, style: 'enamel', seed: 16 });
   for (const R of [ruleY, ruleE]) { R.group.position.set(X0, TY, ZR); sc.add(R.group); }
   const mark70 = makeMark({ color: '#b3261e', len: .95, seed: 4 }); mark70.scale.setScalar(.36); mark70.position.set(X0 + Y70 * LEAF, TY + .001, ZR); sc.add(mark70);
+  // the red-pencil "5.4" written beside the mark in 1970; it is still on the table in 2025
+  const HWC = cv(360, 170), HW = HWC.getContext('2d'), HWT = ctex(HWC); let hwk = -1;
+  const drawHW = k => { if (Math.abs(k - hwk) < .002) return; hwk = k; HW.clearRect(0, 0, 360, 170);
+    if (k > 0) { HW.save(); HW.beginPath(); HW.rect(0, 0, 360 * k, 170); HW.clip(); HW.fillStyle = 'rgba(170,36,28,.92)'; HW.font = 'italic 600 118px Fraunces'; HW.fillText('5.4', 18, 130);
+      HW.globalCompositeOperation = 'destination-out'; const r = rng(54); for (let i = 0; i < 900; i++) { HW.globalAlpha = .5 * r(); HW.fillRect(r() * 360, r() * 170, 2, 1.5); } HW.restore(); }
+    HWT.needsUpdate = true; };
+  const hw = new THREE.Mesh(new THREE.PlaneGeometry(.34, .16), new THREE.MeshStandardMaterial({ map: HWT, transparent: true, roughness: .9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  hw.rotation.x = -Math.PI / 2; hw.position.set(X0 + Y70 * LEAF + .21, TY + .0015, ZR + .2); hw.userData.noAO = true; sc.add(hw);
   const tick25 = new THREE.Mesh(new THREE.PlaneGeometry(.012, .07), new THREE.MeshBasicMaterial({ color: '#b3261e', transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
   tick25.rotation.x = -Math.PI / 2; tick25.position.set((Y25 - 9) * LEAF, .016 / 2 + .0015, 0); ruleY.leaves[9].add(tick25);
   // era props: a pencil (always); a transistor radio (1970); a mug and a phone (2025)
@@ -310,13 +367,44 @@ export default async function () {
     mesh(new THREE.CylinderGeometry(.12, .12, .01, 32), cer, 0, .005, 0, mug); mesh(new THREE.CylinderGeometry(.118, .118, .01, 32), std({ color: '#3b2616', roughness: .2 }), 0, .24, 0, mug);
     const hd = mesh(new THREE.TorusGeometry(.07, .018, 10, 20), cer, .15, .17, 0, mug); }
   const phone = rbox(.25, .018, .52, .03, std({ color: '#22252a', roughness: .35, metalness: .3 }), .62, TY + .009, -.95, sc); phone.rotation.y = .3;
+  contact(.95, .42, .55, radio, 0, .008, .02); contact(.42, .42, .5, mug, 0, .003, 0); contact(.66, .08, .4, pencil, 0, -.0125, 0);
+  const phC = contact(.36, .64, .42, sc, .62, TY + .0035, -.95); phC.rotation.z = .3;
+  // 1970: the classifieds, folded open at the homes column under the radio (no figures printed on it)
+  const NPC = cv(1400, 940), np = NPC.getContext('2d');
+  { np.fillStyle = '#e2dac6'; np.fillRect(0, 0, 1400, 940); fibre(np, 1400, 940, 51, .09);
+    np.fillStyle = '#2a2622'; np.font = '800 30px Inter'; np.fillText('CLASSIFIED', 60, 66); np.fillRect(60, 80, 1280, 4);
+    np.font = '700 86px Fraunces'; np.fillText('Homes for Sale', 60, 178); np.fillRect(60, 200, 1280, 2);
+    const r = rng(52); for (let c = 0; c < 5; c++) { const x0 = 60 + c * 262; let y = 240;
+      while (y < 900) { if (r() < .22) { np.fillStyle = 'rgba(40,36,32,.85)'; np.fillRect(x0, y, 140 + r() * 80, 15); y += 26; }
+        const n = 3 + (r() * 6 | 0); for (let i = 0; i < n && y < 900; i++) { np.fillStyle = `rgba(60,55,50,${.35 + r() * .15})`; np.fillRect(x0, y, 230 - (i === n - 1 ? r() * 120 : r() * 14), 8); y += 15; } y += 14; }
+      if (c) { np.fillStyle = 'rgba(40,36,32,.4)'; np.fillRect(x0 - 16, 220, 1.5, 690); } }
+    np.fillStyle = 'rgba(120,100,70,.18)'; np.fillRect(694, 0, 12, 940); }
+  const news = flat(ctex(NPC), .9, .6, 1.6, -1.0, .25, .0008, .012);
 
   // ───────── light ─────────
-  const hemi = new THREE.HemisphereLight('#e8eef2', '#6a5a48', .35); sc.add(hemi);
+  const hemi = new THREE.HemisphereLight('#e8eef2', '#6a5a48', .3); sc.add(hemi);
   const sun = new THREE.DirectionalLight('#fff1dc', 3.0); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
   Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 70 }); sun.shadow.bias = -.0002; sun.shadow.normalBias = .01; sc.add(sun, sun.target);
   const fill = new THREE.PointLight('#ffe2c0', 4, 30, 2); fill.position.set(1.5, 7.5, 5); sc.add(fill);
-  const setSun = (az, el, I, col) => { const d = V(Math.sin(az) * Math.cos(el), -Math.sin(el), Math.cos(az) * Math.cos(el)); sun.position.copy(d.clone().multiplyScalar(-30)).add(V(0, TY, 0)); sun.target.position.set(0, TY, 0); sun.intensity = I; sun.color.set(col); };
+  // az 0 = the sun straight behind the window wall, its light running into the room (+z); el = elevation
+  const SUND = V(0, -1, 1);
+  const setSun = (az, el, I, col) => { const d = V(Math.sin(az) * Math.cos(el), -Math.sin(el), Math.cos(az) * Math.cos(el)); SUND.copy(d); sun.position.copy(d.clone().multiplyScalar(-30)).add(V(0, TY, 0)); sun.target.position.set(0, TY, 0); sun.intensity = I; sun.color.set(col); };
+  // dust in the beam: lit only where a mote can see the sun through the window opening; faded near the lens
+  const NM = 320, mg = new THREE.BufferGeometry(), MP = new Float32Array(NM * 3), MCc = new Float32Array(NM * 3), MB = [];
+  { const r = rng(606); for (let i = 0; i < NM; i++) MB.push([-2.6 + r() * 5.6, TY + .15 + r() * 4.8, -3.4 + r() * 5.4, r() * 6.3, r() * 6.3, r() * 6.3, .5 + r() * .5]); }
+  mg.setAttribute('position', new THREE.BufferAttribute(MP, 3)); mg.setAttribute('color', new THREE.BufferAttribute(MCc, 3));
+  const moteTex = (() => { const c = cv(64, 64), g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const motes = new THREE.Points(mg, new THREE.PointsMaterial({ size: .02, map: moteTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  motes.userData.noAO = true; motes.frustumCulled = false; sc.add(motes);
+  const moveMotes = (t, cp) => { const cc = sun.color, I = sun.intensity * .045;
+    for (let i = 0; i < NM; i++) { const [x, y, z, a, b, c2, br] = MB[i];
+      const px = x + .09 * Math.sin(t * .11 + a) + .03 * Math.sin(t * .37 + b), py = y + .06 * Math.sin(t * .09 + b) - .02 * Math.sin(t * .23 + c2), pz = z + .07 * Math.sin(t * .13 + c2);
+      MP[3 * i] = px; MP[3 * i + 1] = py; MP[3 * i + 2] = pz;
+      const lam = (pz - WZ) / SUND.z, wx = px - SUND.x * lam, wy = py - SUND.y * lam;
+      const inB = lam > 0 && wx > WX0 + .05 && wx < WX1 - .05 && wy > WY0 + .05 && wy < WY1 - .05 ? 1 : 0;
+      const near = clamp((Math.hypot(px - cp.x, py - cp.y, pz - cp.z) - .9) / 1.2), k = inB * near * (.65 + .35 * Math.sin(t * 1.7 + a * 5)) * br * I;
+      MCc[3 * i] = cc.r * k; MCc[3 * i + 1] = cc.g * k; MCc[3 * i + 2] = cc.b * k; }
+    mg.attributes.position.needsUpdate = mg.attributes.color.needsUpdate = true; };
   postChain(w, { ao: .9, aoRadius: .12, bloom: .14, radius: .5, threshold: .92, dof: { focus: 3, aperture: .004, maxblur: .007 }, vignette: .3, split: ['#5a6b8a', '#f0d6a8', .05] });
 
   // ───────── motion ─────────
@@ -329,6 +417,8 @@ export default async function () {
   // recurring framings: the room with the window (the seasons, then each era opens here); the band; the same wide for both readings
   const ROOM = { p: [2.7, TY + 1.4, 2.75], l: [-.15, TY + .6, -1.35], fov: 40 }, BAND = { p: [.0, TY + 1.4, 2.1], l: [-1.25, TY, .28], fov: 32 }, BAND2 = { p: [-.35, TY + 1.45, 2.45], l: [-1.2, TY, .55], fov: 32 };
   const WIDE = { p: [.3, TY + 2.2, 4.5], l: [.3, TY, .82], fov: 36 }, WIDE2 = { p: [.33, TY + 2.16, 4.44], l: [.31, TY, .82], fov: 36 };
+  // the table's end, low (both readings end here; it is also the match frame for E's lumber bunk)
+  const ENDA = { p: [3.3, TY + .52, 2.05], l: [1.55, TY - .02, .95], fov: 34 }, ENDB = { p: [3.38, TY + .5, 2.12], l: [1.5, TY - .03, .95], fov: 34 };
   const P = {
     d1: tPath([{ t: T0, p: [BROX, TY + 1.96, BROZ + .02], l: [BROX, TY, BROZ], fov: 30 }, { t: T0 + .55, p: [BROX, TY + 2.0, BROZ + .07], l: [BROX, TY, BROZ - .02], fov: 30, v: [0, .03, .12], vl: [0, 0, 0] },
       { t: tClock - .2, p: [-.35, TY + 2.7, 2.2], l: [-.55, TY, -.1], fov: 33 }, { t: S2, p: [-.5, TY + 2.45, 2.75], l: [-.75, TY + .02, .2], fov: 33, v: [-.05, -.1, .12] }]),
@@ -337,15 +427,18 @@ export default async function () {
     d4: tPath([{ t: S4, p: [-.7, TY + 2.65, .62], l: [-.7, TY, -.14], fov: 36 }, { t: S5, p: [-.8, TY + 2.45, .58], l: [-.8, TY, -.14], fov: 36 }]),
     d5: tPath([{ t: S5, p: [-1.0, TY + 1.0, .3], l: [-1.12, TY, -.58], fov: 30 }, { t: S5b, p: [-1.05, TY + .92, .26], l: [-1.12, TY, -.6], fov: 30 }]),
     d5b: tPath([{ t: S5b, p: [2.95, TY + 1.5, 3.0], l: [-.1, TY + .55, -1.3], fov: 40 }, { t: S6, ...ROOM }]),
-    // 1970 is one continuous take: the room, down to the listing, across to the band, then back as the count runs to 5.4
-    d6: tPath([{ t: S6, ...ROOM }, { t: t1970 + 1.5, p: [2.6, TY + 1.36, 2.65], l: [-.1, TY + .62, -1.35], fov: 40 }, { t: t23 - .3, p: [2.05, TY + 1.25, 1.65], l: [1.3, TY, -.2], fov: 32 },
-      { t: t23 + .6, p: [1.95, TY + 1.2, 1.55], l: [1.3, TY, -.2], fov: 32 }, { t: t9k - .7, p: [.2, TY + 1.5, 2.25], l: [-1.15, TY, .25], fov: 32 }, { t: S7, ...BAND }]),
-    d7: tPath([{ t: S7, ...BAND }, { t: C70 + .3, ...BAND2 }, { t: t54 + .15, ...WIDE }, { t: S8, ...WIDE2 }]),
-    // 2025: the same room, a slow push and a rack from the window to the listing; then the band, the count, the same wide; then low at the table's end
-    d8: tPath([{ t: S8, ...ROOM }, { t: t417 - .3, p: [2.75, TY + 1.2, 2.2], l: [.95, TY + .32, -.75], fov: 40 }, { t: S9, p: [2.7, TY + 1.16, 2.1], l: [.95, TY + .3, -.75], fov: 40 }]),
-    d9: tPath([{ t: S9, ...BAND }, { t: C25 + .3, ...BAND2 }, { t: C25 + 2.3, ...WIDE }, { t: S9b, ...WIDE2 }]),
-    d9b: tPath([{ t: S9b, p: [3.3, TY + .52, 2.05], l: [1.55, TY - .02, .95], fov: 34 }, { t: END + .1, p: [3.38, TY + .5, 2.12], l: [1.5, TY - .03, .95], fov: 34 }]),
+    // each era is one take with one photograph cut into it: the room, the photograph, the listing (stamped), across to the band,
+    // the count from the same wide, then the same move to the table's end. Under each photograph the camera crosses unseen.
+    d6: tPath([{ t: S6, ...ROOM }, { t: I70.a, p: [2.6, TY + 1.36, 2.65], l: [-.1, TY + .62, -1.35], fov: 40, hold: 1 },
+      { t: I70.b, p: [1.76, TY + 1.4, 2.0], l: [.9, TY, -.02], fov: 32, v: [-.05, -.06, -.08] }, { t: t23 - .05, p: [1.63, TY + 1.25, 1.8], l: [.88, TY, -.05], fov: 32, hold: 1 },
+      { t: t23 + .6, p: [1.55, TY + 1.2, 1.72], l: [.86, TY, -.05], fov: 32 }, { t: t9k - .7, p: [.2, TY + 1.5, 2.25], l: [-1.15, TY, .25], fov: 32 }, { t: S7, ...BAND }]),
+    d7: tPath([{ t: S7, ...BAND }, { t: C70 + .3, ...BAND2 }, { t: C70 + 2.0, ...WIDE, hold: 1 }, { t: MV70, ...WIDE2, hold: 1 }, { t: MV70 + MVD, ...ENDA, hold: 1 }, { t: S8, ...ENDB }]),
+    d8: tPath([{ t: S8, ...ROOM }, { t: I25.a, p: [2.6, TY + 1.36, 2.65], l: [-.1, TY + .62, -1.35], fov: 40, hold: 1 },
+      { t: I25.b, p: [2.18, TY + 1.4, 1.85], l: [1.32, TY, -.17], fov: 32, v: [-.05, -.06, -.08] }, { t: t417 - .05, p: [2.05, TY + 1.25, 1.65], l: [1.3, TY, -.2], fov: 32, hold: 1 },
+      { t: t417 + .6, p: [1.97, TY + 1.2, 1.57], l: [1.28, TY, -.2], fov: 32 }, { t: t87 - .7, p: [.2, TY + 1.5, 2.25], l: [-1.15, TY, .25], fov: 32 }, { t: S9, ...BAND }]),
+    d9: tPath([{ t: S9, ...BAND }, { t: C25 + .3, ...BAND2 }, { t: C25 + 2.0, ...WIDE, hold: 1 }, { t: MV25, ...WIDE2, hold: 1 }, { t: MV25 + MVD, ...ENDA, hold: 1 }, { t: END + .1, ...ENDB }]),
   };
+  P.d9b = P.d9;
   const shotOf = t => t < S2 ? 'd1' : t < S3 ? 'd2' : t < S4 ? 'd3' : t < S5 ? 'd4' : t < S5b ? 'd5' : t < S6 ? 'd5b' : t < S7 ? 'd6' : t < S8 ? 'd7' : t < S9 ? 'd8' : t < S9b ? 'd9' : 'd9b';
   const eraOf = t => t < S6 ? 0 : t < S8 ? 1970 : 2025;
   // sound
@@ -356,23 +449,31 @@ export default async function () {
   for (let i = 0; i < 17; i++) SFX.push({ t: tComb - .45 + i * .05, kind: 'clack', gain: .55 });
   SFX.push({ t: tNo + .02, kind: 'stamp', gain: .8 }, { t: S5b, kind: 'cut_soft', gain: .4 }, { t: S5b + .1, kind: 'timelapse', dur: S6 - S5b, gain: .45 }, { t: tStill + .02, kind: 'stamp', gain: .6 },
     { t: S6, kind: 'cut_soft', gain: .5 }, { t: t23 + .02, kind: 'stamp', gain: .8 }, { t: t9k + .02, kind: 'stamp', gain: .8 }, { t: t54, kind: 'pencil', dur: .4, gain: .5 },
-    { t: S8, kind: 'cut_soft', gain: .5 }, { t: t417 + .02, kind: 'stamp', gain: .8 }, { t: S9, kind: 'cut_soft', gain: .35 }, { t: S9b, kind: 'cut_soft', gain: .3 }, { t: t87 + .02, kind: 'stamp', gain: .8 }, { t: C25 + .4, kind: 'whoosh', dur: 3.6, gain: .12 });
+    { t: S8, kind: 'cut_soft', gain: .5 }, { t: t417 + .02, kind: 'stamp', gain: .8 }, { t: t87 + .02, kind: 'stamp', gain: .8 });
+  // both counts pull back to the wide with the same breath of air, so the two eras sound alike as they look alike
+  for (const C of [C70, C25]) SFX.push({ t: C + .4, kind: 'whoosh', dur: 3.6, gain: .12 });
+  for (const I of INS) SFX.push({ t: I.a, kind: 'cut_soft', gain: .28 }, { t: I.b - .12, kind: 'cut_soft', gain: .28 });
+  for (const M of [MV70, MV25]) SFX.push({ t: M + .05, kind: 'whoosh', dur: MVD, gain: .07 });
 
   const shot = { id: 'win2', t0: T0, t1: END + 1, world: w,
     frame(t, f) {
       t_ = t; const id = shotOf(t), era = eraOf(t);
       // the brochure handoff: the 2D print fades as the same sheet, in 3D, takes over
-      const aB = 1 - ease(ramp(t, T0 + .05, T0 + .45));
-      if (aB > .001) showBro(BRS, { u: .5, v: .5, span: 1.05 }, f, { dim: 150, night: .5, alpha: aB }); else PHC.style.opacity = 0;
+      const aB = 1 - ease(ramp(t, T0 + .05, T0 + .45)), ins = insOf(t);
+      if (ins) PH.draw([{ n: ins.n, v: PH.move(ins.A, ins.B, ease(ramp(t, ins.a - .6, ins.b + .6))), filter: ins.filter }], { f, grain: .2, vig: .34, alpha: ins.k });
+      else if (aB > .001) showBro(BRS, { u: .5, v: .5, span: 1.05 }, f, { dim: 150, night: .5, alpha: aB }); else PHC.style.opacity = 0;
       // what is on the table in each era
-      const now = era === 0; bro.visible = now && t < S5b; pbook.visible = pcover.visible = t < S4; radio.visible = era === 1970; mug.visible = phone.visible = era === 2025;
+      const now = era === 0; bro.visible = now && t < S5b; pbook.visible = pcover.visible = t < S4; radio.visible = news.visible = curtain.visible = era === 1970; mug.visible = phone.visible = phC.visible = era === 2025; blind.visible = era !== 1970; setWalls(era);
       ruleY.group.visible = era !== 1970; ruleE.group.visible = era === 1970;
       if (era === 0) ruleY.setOpen(ease3(ramp(t, tClock - .22, tClock + .18)));
       else if (era === 1970) ruleE.setOpen(leafOpen(t, C70, 6));
       else ruleY.setOpen(leafOpen(t, C25, 10));
       if (era === 2025) { const k = clamp(leafOpen(t, C25, 10) - 9); ruleY.leaves[9].rotation.z = -.05 * ease(k); }   // the overhanging leaf dips a little
       tick25.visible = era === 2025 && t > tRead25 + .2; tick25.material.opacity = ease(ramp(t, tRead25 + .2, tRead25 + .45));
-      mark70.visible = era === 1970 && t > t54 - .1; mark70.children.forEach(m => m.material.opacity = .9 * ease(ramp(t, t54 - .1, t54 + .25)));
+      // 1970: drawn on the reading; 2025: the same mark is laid back over the table as the count approaches it
+      const back = ease(ramp(t, MV25 - .8, MV25 - .4));
+      mark70.visible = (era === 1970 && t > t54 - .1) || (era === 2025 && back > .001); mark70.children.forEach(m => m.material.opacity = .9 * (era === 2025 ? back : ease(ramp(t, t54 - .1, t54 + .25))));
+      drawHW(era === 1970 ? ease(ramp(t, t54 + .05, t54 + .45)) : era === 2025 ? 1 : 0); hw.visible = era === 1970 || (era === 2025 && back > .001); hw.material.opacity = era === 2025 ? .85 * back : 1;
       // the model card: slides over the passbook, then stays (it is the model's, in every era)
       const mIn = ease3(ramp(t, S3 + .1, S3 + .75)); mcard.visible = t > S3; mcard.position.set(lerp(-3.4, MCX, mIn), TY + .012 + .03 * Math.sin(Math.PI * mIn), lerp(-.35, MCZ, mIn)); mcard.rotation.z = MCR + .25 * (1 - mIn);
       drawModel(ease(ramp(t, tNothing - .05, tChanged + .1)), ramp(t, tComb - .45, tComb + .4), ease(ramp(t, tNo, tNo + .14)), ease(ramp(t, tStill, tStill + .14)));
@@ -383,7 +484,7 @@ export default async function () {
       band.visible = t > tEvery - .4; band.position.set(BNX, TY + .014 + .5 * (1 - bIn), BNZ); band.rotation.z = .02 + .2 * (1 - bIn);
       drawBand(era, era === 1970 ? ease(ramp(t, t9k, t9k + .14)) : era === 2025 ? ease(ramp(t, t87, t87 + .14)) : 0);
       drawListing(era, era === 1970 ? ease(ramp(t, t23, t23 + .14)) : era === 2025 ? ease(ramp(t, t417, t417 + .14)) : 0);
-      listing.visible = t > S4 - .01;
+      listing.visible = t > S4 - .01; listing.position.set(era === 1970 ? L70X : LSX, TY + .003, era === 1970 ? L70Z : LSZ);
       // the deposit slips
       for (const [arr, C, e] of [[slips70, C70, 1970], [slips25, C25, 2025]]) arr.forEach(s => { const on = era === e && t > leafT(C, s.i) - .02; s.m.visible = on; if (!on) return;
         const q = slipPos(s, e, C); s.m.position.set(q.x, TY + .02 + q.y + s.i * .0004, q.z); s.m.rotation.set(-Math.PI / 2 + .25 * Math.sin(Math.PI * q.k), 0, q.r); });
@@ -391,50 +492,58 @@ export default async function () {
       const sea = id === 'd5b' ? 2.0 * ease(ramp(t, S5b + .2, S6 - .15)) : 0;
       paintOut(t, sea, era, id === 'd5b' || id === 'd1');
       drawCal(id === 'd5b' ? Math.min(7, Math.floor(8 * ramp(t, S5b + .1, S6 - .05))) : 0, era);
+      // the sun through the window: now, summer to winter (d5b); 1970, a low warm evening sun; 2025, high cool daylight
       if (era === 0) { const k = id === 'd5b' ? ease(ramp(t, S5b + .2, S6 - .15)) : 0;
-        setSun(lerp(Math.PI + .5, Math.PI + .2, k), lerp(.62, .32, k), lerp(3.0, 2.6, k), k < .5 ? '#fff1dc' : '#f2f2ff'); hemi.intensity = .35; fill.color.set('#ffe2c0'); fill.intensity = 4; outM.color.set('#ffffff'); }
-      else if (era === 1970) { setSun(Math.PI + .62, .42, 3.3, '#ffc27e'); hemi.color.set('#f2dcc0'); hemi.intensity = .3; fill.color.set('#ffcf98'); fill.intensity = 5; outM.color.set('#ffe6c4'); }
-      else { setSun(Math.PI + .05, .7, 1.9, '#f4f7ff'); hemi.color.set('#e8eef6'); hemi.intensity = .42; fill.color.set('#eef2ff'); fill.intensity = 3.5; outM.color.set('#f2f6ff'); }
+        setSun(lerp(-.3, -.08, k), lerp(.45, .33, k), lerp(3.3, 2.8, k), k < .5 ? '#ffeed6' : '#e9eeff'); hemi.color.set('#e8eef2'); hemi.intensity = .3; fill.color.set('#ffe6cc'); fill.intensity = 2.6; outM.color.set('#ffffff'); }
+      else if (era === 1970) { setSun(-.28, .3, 4.4, '#ffb46e'); hemi.color.set('#f2dcc0'); hemi.intensity = .26; fill.color.set('#ffcf98'); fill.intensity = 2.6; outM.color.set('#ffe6c4'); }
+      else { setSun(.08, .76, 1.75, '#f1f5ff'); hemi.color.set('#e8eef6'); hemi.intensity = .5; fill.color.set('#eef2ff'); fill.intensity = 3.2; outM.color.set('#f2f6ff'); }
+      w.post.fin.uniforms.gr.value = era === 1970 ? .065 : .035;
       sway(t);
       // camera and grade
       const c = P[id](t); if (['d4', 'd6', 'd8'].includes(id)) c.p.add(breathe(t, .006, 3));
-      const WIN = [.6, 4.6, WZ], PAP = [-.4, TY, -.2], ROW = [-.6, TY, ZS];
-      const rack = id === 'd8' ? ease(ramp(t, t417 - 1.1, t417 - .4)) : 0;
-      const focusAt = { d1: [BROX, TY, BROZ], d2: [PBX + .1, TY, PBZ], d3: [MCX, TY, MCZ], d4: [-.6, TY, 0], d5: [MCX, TY, MCZ], d5b: PAP, d6: t < t1970 + 1.8 ? PAP : t < t9k - 1.2 ? [LSX, TY, LSZ] : [BNX, TY, BNZ],
-        d7: t < C70 + .3 ? [BNX, TY, BNZ] : ROW, d8: null, d9: t < C25 + .6 ? [BNX, TY, BNZ] : ROW, d9b: [X0 + 9.4 * LEAF, TY, ZR] }[id];
-      const focus = id === 'd8' ? lerp(c.p.distanceTo(V(...WIN)), c.p.distanceTo(V(LSX, TY, LSZ)), rack) : c.p.distanceTo(V(...focusAt));
-      const ap = { d1: .002, d2: .012, d3: .006, d4: .002, d5: .006, d5b: .004, d6: .004, d7: .004, d8: .006, d9: .004, d9b: .006 }[id];
-      const grade = era === 1970 ? { sh: '#5e4c3c', hi: '#ffcf90', sp: .085, vig: .32 } : era === 2025 ? { sh: '#4f6a8e', hi: '#eaf0f6', sp: .05, vig: .3 } : { sh: '#5a6b8a', hi: '#f0d6a8', sp: .05, vig: .3 };
+      moveMotes(t, c.p);
+      const PAP = [-.4, TY, -.2], ROW = [-.6, TY, ZS], BND = [BNX, TY, BNZ], MARK = [X0 + Y70 * LEAF, TY, ZR], TIP = [X0 + Y25 * LEAF, TY, ZR], fd = a => c.p.distanceTo(V(...a));
+      let focus;
+      if (id === 'd7' || id === 'd9' || id === 'd9b') { const C = id === 'd7' ? C70 : C25, MV = id === 'd7' ? MV70 : MV25;
+        focus = lerp(lerp(fd(BND), fd(ROW), ease(ramp(t, C, C + .6))), fd(MARK), ease(ramp(t, MV, MV + .6)));
+        if (id === 'd9b') focus = lerp(focus, fd(TIP), ease(ramp(t, tRead25 - .1, tRead25 + .45))); }   // 2025: from 1970's mark to the end of the rule
+      else focus = fd({ d1: [BROX, TY, BROZ], d2: [PBX + .1, TY, PBZ], d3: [MCX, TY, MCZ], d4: [-.6, TY, 0], d5: [MCX, TY, MCZ], d5b: PAP,
+        d6: t < I70.b ? PAP : t < t9k - 1.2 ? [L70X, TY, L70Z] : BND, d8: t < I25.b ? PAP : t < t87 - 1.2 ? [LSX, TY, LSZ] : BND }[id]);
+      const ap = { d1: .002, d2: .012, d3: .006, d4: .002, d5: .006, d5b: .004, d6: .004, d7: .004, d8: .005, d9: .004, d9b: .005 }[id];
+      const grade = era === 1970 ? { sh: '#5c4632', hi: '#ffca84', sp: .095, vig: .34 } : era === 2025 ? { sh: '#4b6688', hi: '#eef3f8', sp: .05, vig: .28 } : { sh: '#5a6b8a', hi: '#f0d6a8', sp: .05, vig: .3 };
       grade.fade = .5 * (1 - ease(ramp(t, T0 + .1, T0 + 1.2))); grade.fadeCol = '#120e0a';
-      return { cam: c, dof: { focus, aperture: ap }, grade, exposure: id === 'd5b' ? .84 : era === 1970 ? .9 : .95, shadow: true };
+      return { cam: c, dof: { focus, aperture: ap }, grade, exposure: era === 1970 ? .92 : .95, shadow: true };
     },
     ov(t) {
-      let h = ''; const era = eraOf(t);
+      let h = ''; const era = eraOf(t), ins = insOf(t), aI = ins ? ins.k : 0, clr = 1 - ease(ramp(t, END - .4, END - .05));
       // the episode title carries over from C and fades as the room comes up
       const aT = 1 - ease(ramp(t, T0 + .15, T0 + .8));
       if (aT > .001) h += `<div style="position:absolute;left:0;right:0;top:380px;text-align:center;opacity:${aT}"><div style="font:800 104px/1.06 Fraunces;color:#f4ead4;text-shadow:0 4px 30px rgba(10,8,6,.55)">Why Buying a House<br>in America Got So Hard</div></div>`;
       const B = era ? [['M', 'MD', 'IL'], 'Census Bureau: New Residential Sales; CPS ASEC H-5'] : [['MD', 'IL'], ''];
-      const aB = era ? vis(t, era === 1970 ? S6 + .3 : S8 + .3) : vis(t, T0 + .7);
-      h += badges(B[0], aB) + credit(B[1], aB);
+      const aB = (era ? vis(t, era === 1970 ? S6 + .3 : S8 + .3) : vis(t, T0 + .7)) * (1 - aI);
+      h += badges(B[0], aB * clr) + credit(B[1], aB * clr);
+      if (aI > .001) h += PH.srcBadge('PH', ins.label, aI) + PH.srcCredit(ins.credit, aI);
       const tA = vis(t, tClock - .3, S3 - .2);
       if (tA > .001) h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - tA)}px;opacity:${tA}"><div style="font:800 60px/1.1 Fraunces">the down-payment clock</div>
         <div style="overflow:hidden;max-height:${70 * ease(ramp(t, tDoesnt, tDoesnt + .4))}px"><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:6px">not how long anyone actually saved</div></div></div>`;
-      const sA = vis(t, tPrices + .2, S6 - .3);
-      if (sA > .001) h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - sA)}px;opacity:${sA}"><div style="font:700 44px/1.2 Inter">time passes</div><div style="font:600 38px/1.3 Inter;color:#4c5866">price and pay stay where they are</div></div>`;
-      // eras and figures
-      const eA = era === 1970 ? vis(t, S6 + .1, S8 - .3) : era === 2025 ? vis(t, S8 + .1) : 0;
-      if (eA > .001) h += `<div style="position:absolute;left:96px;top:${232}px;opacity:${eA};font:800 92px/1 Fraunces;color:${era === 1970 ? '#7a3f12' : '#26303c'};text-shadow:0 2px 18px rgba(250,246,238,.6)">${era}</div>`;
-      const fig = (label, val, a, x, y, col) => a > .001 ? `<div style="${CARD};left:${x}px;top:${y + 10 * (1 - a)}px;opacity:${a}"><div style="font:600 36px/1.2 Inter;color:#4c5866">${label}</div><div style="font:800 64px/1.1 Fraunces;color:${col}">${val}</div></div>` : '';
-      if (era === 1970) { h += fig('median new home', '≈ $23,000', vis(t, t23 + .05, S7 + 2.2), 1380, 236, '#7a3f12') + fig('household income a year', 'under $9,000', vis(t, t9k + .05, C70 + .2), 96, 380, '#7a3f12'); }
-      if (era === 2025) { h += fig('median new home', '≈ $417,000', vis(t, t417 + .05, C25 + 2.6), 1380, 236, '#26303c') + fig('household income a year', '≈ $87,000', vis(t, t87 + .05, C25 + 1.2), 96, 380, '#26303c'); }
-      const tenth = era === 1970 ? vis(t, tTenth - .1, S8 - .3) : era === 2025 ? vis(t, C25 + .1, S9b - .05) : 0;
-      const qL = proj(window.__w, [X0 + .05, TY, TZ]), lx = clamp(qL.x, 96, 420), ly = Math.min(Math.max(qL.y + 34, 560), 830);
-      if (tenth > .001) h += `<div style="${CARD};left:${lx}px;top:${ly + 10 * (1 - tenth)}px;opacity:${tenth};border-left:12px solid ${era === 1970 ? '#6f8f6a' : '#7d8a99'}"><div style="font:700 38px/1.25 Inter">1 slip = 1 year of saving</div><div style="font:600 34px/1.25 Inter;color:#4c5866">a tenth of household income</div></div>`;
-      // the reading
-      if (era === 1970) { const a = vis(t, t54 - .05, S8 - .25), q = proj(window.__w, [X0 + Y70 * LEAF, TY, ZR]);
-        if (a > .001) h += lead(q.x, q.y, 1150, 330, a, '#7a3f12') + `<div style="${CARD};left:1110px;top:${210 + 10 * (1 - a)}px;opacity:${a}"><div style="font:800 96px/1 Fraunces;color:#7a3f12">5.4 <span style="font:700 46px Inter">years</span></div><div style="font:600 34px/1.3 Inter;color:#4c5866">to save 20% down</div></div>`; }
-      if (era === 2025) { const a = vis(t, tRead25), q = proj(window.__w, ruleY.leaves[9].localToWorld(V((Y25 - 9) * LEAF, .01, 0)));
-        if (a > .001) h += lead(q.x, q.y, 1240, 400, a, '#26303c') + `<div style="${CARD};left:1170px;top:${236 + 10 * (1 - a)}px;opacity:${a}"><div style="font:800 96px/1 Fraunces;color:#26303c">9.5 <span style="font:700 46px Inter">years</span></div><div style="font:600 34px/1.3 Inter;color:#4c5866">to save 20% down</div></div>`; }
+      // the ledger card: the era, then each figure as it is stamped (it replaces the era title and two figure cards); during the count, the slip legend
+      const LG = era === 1970 ? { y: 1970, col: '#7a3f12', bar: '#6f8f6a', p: 'about $23,000', i: 'under $9,000 a year', tP: t23, tI: t9k, a0: S6 + .1, a1: C70 + 1.4 }
+        : era === 2025 ? { y: 2025, col: '#26303c', bar: '#7d8a99', p: 'about $417,000', i: 'about $87,000 a year', tP: t417, tI: t87, a0: S8 + .1, a1: C25 + 1.4 } : null;
+      if (LG) { const a = vis(t, LG.a0, LG.a1) * (1 - aI);
+        if (a > .001) { const kP = ease(ramp(t, LG.tP + .05, LG.tP + .4)), kI = ease(ramp(t, LG.tI + .05, LG.tI + .4));
+          const row = (lab, val, k) => `<div style="overflow:hidden;max-height:${(56 * k).toFixed(1)}px;opacity:${k.toFixed(3)}"><div style="display:flex;gap:18px;align-items:baseline;margin-top:6px;white-space:nowrap"><span style="font:600 30px/1.3 Inter;color:#4c5866;width:282px;flex:none">${lab}</span><span style="font:800 38px/1.25 Inter;color:${LG.col}">${val}</span></div></div>`;
+          h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - a)}px;opacity:${a};border-left:12px solid ${LG.bar};width:${Math.round(lerp(190, 690, kP))}px;overflow:hidden"><div style="font:800 76px/1 Fraunces;color:${LG.col}">${LG.y}</div>`
+            + row('median new home', LG.p, kP) + row('household income', LG.i, kI) + `</div>`; } }
+      const tenth = era === 1970 ? vis(t, tTenth - .1, MV70 - .2) : era === 2025 ? vis(t, C25 + .1, MV25 - .2) : 0;
+      if (tenth > .001) { const qL = proj(window.__w, [X0 + .05, TY, TZ]), lx = clamp(qL.x, 96, 420), ly = Math.min(Math.max(qL.y + 34, 600), 830);
+        h += `<div style="${CARD};left:${lx}px;top:${ly + 10 * (1 - tenth)}px;opacity:${tenth};border-left:12px solid ${era === 1970 ? '#6f8f6a' : '#7d8a99'}"><div style="font:700 38px/1.25 Inter">1 slip = 1 year of saving</div><div style="font:600 34px/1.25 Inter;color:#4c5866">a tenth of household income</div></div>`; }
+      // the readings: the same card in the same place in both eras; in 2025 the 1970 mark is labeled as the count passes it
+      const reading = (yr, val, a, q, col) => lead(q.x, q.y, 1240, 400, a, col) + `<div style="${CARD};left:1170px;top:${236 + 10 * (1 - a)}px;opacity:${a}"><div style="font:700 32px/1.1 Inter;color:${col}">${yr}</div><div style="font:800 96px/1 Fraunces;color:${col}">${val} <span style="font:700 46px Inter">years</span></div><div style="font:600 34px/1.3 Inter;color:#4c5866">to save 20% down</div></div>`;
+      const MK = proj(window.__w, [X0 + Y70 * LEAF, TY, ZR]);
+      if (era === 1970) { const a = vis(t, t54 - .05, S8 - .25); if (a > .001) h += reading(1970, '5.4', a, MK, '#7a3f12'); }
+      if (era === 2025) { const a0 = vis(t, MV25 - .35) * clr;
+        if (a0 > .001) h += lead(MK.x, MK.y, MK.x - 36, MK.y - 104, a0, '#7a3f12') + `<div style="${CARD};left:${MK.x - 210}px;top:${MK.y - 168 + 8 * (1 - a0)}px;opacity:${a0};padding:8px 16px 10px"><div style="font:700 34px/1.2 Inter;color:#7a3f12;white-space:nowrap">1970 · 5.4 years</div></div>`;
+        const a = vis(t, tRead25) * clr; if (a > .001) h += reading(2025, '9.5', a, proj(window.__w, ruleY.leaves[9].localToWorld(V((Y25 - 9) * LEAF, .01, 0))), '#26303c'); }
       return h;
     } };
   window.__w = w;

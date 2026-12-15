@@ -15,11 +15,20 @@
 //              "the homes available" (competition). Then all three in one view from across the street.
 //   e5  157.4  The price tag hangs in the 2014 frame's front door: 2.7 years of household income in 1970, turned to
 //              4.8 for 2025. Hard cut to T7 at 170.4.
+// R2 (after the styleframe review): a richer site (sky with high cloud, graded ground with ruts, stone entrances, offcuts,
+//   a subfloor stack and sawhorses; lumber in six grades and tints, twisted studs, kicker braces; warmer low sun, cooler fill,
+//   aerial haze, a print-like curve, no shallow focus on wide or aerial shots). The 1981 footprint is hatched over a pale wash
+//   and its lines throw chalk dust; on "shrinking" an orange line marks the 2025 median (2,194 sq ft, the 2014 outline scaled
+//   by the square root of 2194/2526 about the front center), labeled "2025" in crayon, with no figure on screen. The square
+//   foot moves onto bare subfloor behind the 1981 line; a tag reading $112 (2020) flutters into it, the pencil strikes it and
+//   writes $155 (2025); one card leads with +38%. e4a is a time-lapse (bunk empties in jumps, sun swings) before the wall is
+//   walked up. e5 opens on the whole 2014 frame and pushes in; tag and card read "whole price" in years of household income.
 // The frames are illustrative: median floor areas laid out on one level, not measured houses.
 // Figures: Census Bureau, Characteristics of New Housing (median floor area of new single-family homes sold: 1,560 sq ft
 // in 1981, 2,526 in 2014; median sales price per sq ft 112.47 in 2020, 154.79 in 2025); New Residential Sales; CPS ASEC H-5.
 import { THREE, world, postChain, ease, ease3, ramp, clamp, lerp, V, vis, badges, credit, proj, wfind, wfindEnd, K, breathe } from '../../phase7/anim/rt.js';
-import { std, mesh, box, paper, paperTex, rng } from '../../phase6b/keyframes/lib.js';
+import { std, mesh, box, paper, paperTex, rng, contact } from '../../phase6b/keyframes/lib.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { makeRule } from '../../phase7c/anim/rule.js';
 
 const SFX = [];
@@ -46,7 +55,12 @@ function tPath(keys) {
 // ───────── materials drawn on canvases ─────────
 // spruce-pine-fir: pale, planed, long grain, the odd knot and an inked grade mark; four variants so neighbours differ
 function lumberTex(seed) { const c = cv(256, 2048), g = c.getContext('2d'), r = rng(seed);
-  const base = [[224, 199, 152], [214, 187, 139], [228, 206, 162], [209, 184, 140]][seed % 4]; g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, 256, 2048);
+  const base = [[226, 197, 146], [208, 176, 128], [230, 208, 160], [203, 174, 134], [218, 186, 140], [196, 170, 132]][seed % 6]; g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, 256, 2048);
+  // broad tone drift along the board (heartwood streaks, sap stain), then weathering: gray rain marks and dark handling smudges
+  for (let i = 0; i < 6; i++) { const y = r() * 2048, hh = 200 + r() * 700, gr = g.createLinearGradient(0, y, 0, y + hh), c2 = r() < .5 ? '170,120,70' : '235,215,170'; gr.addColorStop(0, `rgba(${c2},0)`); gr.addColorStop(.5, `rgba(${c2},${.08 + r() * .1})`); gr.addColorStop(1, `rgba(${c2},0)`); g.fillStyle = gr; g.fillRect(0, y, 256, hh); }
+  if (seed % 3 === 1) for (let i = 0; i < 5; i++) { const y = r() * 2048, rg = g.createRadialGradient(128, y, 0, 128, y, 80 + r() * 160); rg.addColorStop(0, 'rgba(120,124,128,.16)'); rg.addColorStop(1, 'rgba(120,124,128,0)'); g.fillStyle = rg; g.fillRect(0, y - 260, 256, 520); }
+  for (let i = 0; i < 3; i++) { const y = r() * 2048, rg = g.createRadialGradient(60 + r() * 140, y, 0, 60 + r() * 140, y, 20 + r() * 40); rg.addColorStop(0, 'rgba(70,50,34,.14)'); rg.addColorStop(1, 'rgba(70,50,34,0)'); g.fillStyle = rg; g.fillRect(0, y - 80, 256, 160); }
+  for (let y = 0; y < 2048; y += 9 + r() * 7) { g.fillStyle = `rgba(255,248,230,${.015 + r() * .03})`; g.fillRect(0, y, 256, 2); }
   for (let i = 0; i < 14; i++) { g.fillStyle = `rgba(${150 + r() * 30},${110 + r() * 20},60,${.04 + r() * .06})`; g.fillRect(r() * 256, 0, 10 + r() * 40, 2048); }
   for (let i = 0; i < 90; i++) { const x0 = r() * 256, a = .05 + r() * .12, amp = 2 + r() * 8, f = 200 + r() * 500, ph = r() * 9; g.strokeStyle = `rgba(${120 + r() * 30},${80 + r() * 20},40,${a})`; g.lineWidth = .6 + r() * 1.6;
     g.beginPath(); for (let y = 0; y <= 2048; y += 32) { const x = x0 + Math.sin(y / f + ph) * amp; y ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
@@ -63,7 +77,7 @@ function endTex(seed) { const c = cv(256, 256), g = c.getContext('2d'), r = rng(
   const vg = g.createRadialGradient(128, 128, 40, 128, 128, 190); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(90,60,30,.18)'); g.fillStyle = vg; g.fillRect(0, 0, 256, 256);
   if (seed % 4 === 0) { g.fillStyle = 'rgba(70,120,96,.10)'; g.fillRect(0, 0, 256, 256); }
   return ctex(c); }
-// oriented strand board, two 4 x 8 sheets per tile (seams staggered), nail lines on 16 in centres with blue chalk, ink marks
+// oriented strand board, two 4 x 8 sheets per tile (seams staggered), nail lines on 16 in centers with blue chalk, ink marks
 function osbTex() { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(19); g.fillStyle = '#c29a62'; g.fillRect(0, 0, 2048, 2048);
   for (let i = 0; i < 26000; i++) { const x = r() * 2048, y = r() * 2048, L = 26 + r() * 80, W = 6 + r() * 12, a = (r() - .5) * .5, k = r();
     g.fillStyle = `rgba(${182 + k * 44 | 0},${142 + k * 38 | 0},${86 + k * 34 | 0},${.32 + r() * .3})`; g.save(); g.translate(x, y); g.rotate(a); g.fillRect(-L / 2, -W / 2, L, W); g.restore(); }
@@ -92,7 +106,7 @@ export default async function () {
   await document.fonts.load('800 60px Inter'); await document.fonts.load('600 40px Inter'); await document.fonts.load('800 60px Fraunces');
   const w = await world({ fov: 34, exposure: .9, envIntensity: .38 });
   const sc = w.scene; w.camera.near = .05; w.camera.far = 3000;
-  sc.fog = new THREE.Fog('#e2d6c6', 260, 1900);
+  sc.fog = new THREE.Fog('#d9d3c6', 45, 1500);   // a little aerial haze from 50 ft out: the far frames and the field fall back
 
   // ───────── timing ─────────
   const T0 = K('c1_05.1').s - .2, tSame = W1('c1_05.1', 'same'), tPlaces = W1('c1_05.1', 'places.');
@@ -106,9 +120,16 @@ export default async function () {
   const shotOf = t => t < S2a ? 'e1' : t < S2b ? 'e2a' : t < S3a ? 'e2b' : t < S3b ? 'e3a' : t < S4a ? 'e3b' : t < S4b ? 'e4a' : t < S4c ? 'e4b' : t < S4d ? 'e4c' : t < S5 ? 'e4d' : 'e5';
 
   // ───────── sky, haze, distant trees, ground ─────────
-  { const c = cv(16, 1024), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 1024);
-    gr.addColorStop(0, '#6f8db4'); gr.addColorStop(.32, '#9fb3c9'); gr.addColorStop(.47, '#dcd6cb'); gr.addColorStop(.5, '#efd8b8'); gr.addColorStop(.53, '#d9cdbd'); gr.addColorStop(1, '#bfb2a0'); g.fillStyle = gr; g.fillRect(0, 0, 16, 1024);
-    const sky = new THREE.Mesh(new THREE.SphereGeometry(2800, 48, 24), new THREE.MeshBasicMaterial({ map: ctex(c), side: THREE.BackSide, fog: false, depthWrite: false })); sky.renderOrder = -10; sc.add(sky); }
+  { const c = cv(4096, 1024), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 1024), r = rng(61);
+    gr.addColorStop(0, '#4f74a6'); gr.addColorStop(.25, '#7f9ec2'); gr.addColorStop(.42, '#b9c6d2'); gr.addColorStop(.485, '#e3dccd'); gr.addColorStop(.5, '#eed9b9'); gr.addColorStop(.53, '#d6cab9'); gr.addColorStop(1, '#bfb2a0'); g.fillStyle = gr; g.fillRect(0, 0, 4096, 1024);
+    // the sun's side of the sky is warmer and brighter (sun azimuth at u = .357, 21 degrees up)
+    const su = .357 * 4096, sv = 368; for (const dx of [-4096, 0, 4096]) { const rg = g.createRadialGradient(su + dx, sv, 0, su + dx, sv, 1500); rg.addColorStop(0, 'rgba(255,236,200,.55)'); rg.addColorStop(.25, 'rgba(255,226,186,.22)'); rg.addColorStop(1, 'rgba(255,226,186,0)'); g.fillStyle = rg; g.fillRect(su + dx - 1500, 0, 3000, 1024); }
+    // thin altocumulus and cirrus streaks, flattened toward the horizon
+    for (let i = 0; i < 520; i++) { const x = r() * 4096, y = 140 + Math.pow(r(), .7) * 340, k = (y - 140) / 340, rx = (30 + r() * 150) * (1 - k * .5), ry = rx * (.12 + .18 * (1 - k)), dxs = Math.min(Math.abs(x - su), 4096 - Math.abs(x - su)) / 2048;
+      const a = (.05 + r() * .12) * (1 - k * .55), col = `${248 - dxs * 20 | 0},${240 - dxs * 14 | 0},${228 - dxs * 4 | 0}`;
+      for (const dx of [-4096, 0, 4096]) { const rg = g.createRadialGradient(x + dx, y, 0, x + dx, y, rx); rg.addColorStop(0, `rgba(${col},${a})`); rg.addColorStop(1, `rgba(${col},0)`); g.save(); g.translate(x + dx, y); g.scale(1, ry / rx); g.translate(-x - dx, -y); g.fillStyle = rg; g.beginPath(); g.arc(x + dx, y, rx, 0, 7); g.fill(); g.restore(); } }
+    for (let i = 0; i < 40; i++) { const x = r() * 4096, y = 90 + r() * 200, L = 200 + r() * 500; g.strokeStyle = `rgba(250,246,238,${.05 + r() * .07})`; g.lineWidth = 3 + r() * 8; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + L * .3, y - 10 - r() * 20, x + L * .7, y + r() * 20, x + L, y + (r() - .5) * 30); g.stroke(); }
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(2800, 64, 32), new THREE.MeshBasicMaterial({ map: ctex(c), side: THREE.BackSide, fog: false, depthWrite: false })); sky.renderOrder = -10; sc.add(sky); }
   { const TC = cv(4096, 512), tg = TC.getContext('2d'), rr = rng(23);
     const band = (col, base, amp, n, alpha) => { tg.fillStyle = col; tg.globalAlpha = alpha; for (let i = 0; i < n; i++) { const x = rr() * 4096, rad = 10 + rr() * amp, y = base - rr() * amp * 1.5; tg.beginPath(); tg.arc(x, y, rad, 0, 7); tg.fill(); tg.fillRect(x - rad * .9, y, rad * 1.8, 512 - y); } tg.globalAlpha = 1; };
     band('#aab0ad', 330, 34, 900, .55); band('#8f9a8e', 365, 36, 1100, .8); band('#76826f', 400, 30, 1200, .95); tg.fillStyle = '#76826f'; tg.fillRect(0, 410, 4096, 102);
@@ -116,11 +137,17 @@ export default async function () {
     const cyl = new THREE.Mesh(new THREE.CylinderGeometry(1500, 1500, 120, 96, 1, true), new THREE.MeshBasicMaterial({ map: T, transparent: true, side: THREE.BackSide, fog: false, depthWrite: false }));
     cyl.position.set(0, 52, 0); cyl.renderOrder = -9; sc.add(cyl); }
   const detD = detailTex(7, 70), detG = detailTex(8, 90);
-  // the graded ground of the subdivision: big-scale tones, blade passes, tyre tracks; fine grit from the detail map
-  { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(11); g.fillStyle = '#ab8e6c'; g.fillRect(0, 0, 2048, 2048);
-    for (let i = 0; i < 900; i++) { const x = r() * 2048, y = r() * 2048, rad = 20 + r() * 120, rg = g.createRadialGradient(x, y, 0, x, y, rad), k = r(); rg.addColorStop(0, `rgba(${k > .5 ? '196,170,134' : '128,100,72'},${.12 + r() * .14})`); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - rad, y - rad, 2 * rad, 2 * rad); }
-    for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(90,66,40,${.04 + r() * .05})`; g.lineWidth = 8 + r() * 16; const y = r() * 2048; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(700, y + (r() - .5) * 60, 1400, y + (r() - .5) * 60, 2048, y + (r() - .5) * 40); g.stroke(); }
-    for (const x0 of [1050, 1090]) { g.strokeStyle = 'rgba(70,50,30,.10)'; g.lineWidth = 9; g.beginPath(); g.moveTo(x0, 2048); g.bezierCurveTo(x0 - 40, 1600, x0 + 120, 1300, x0 + 80, 900); g.stroke(); }
+  // the graded ground of the subdivision: big-scale tones, blade passes, tire tracks; fine grit from the detail map
+  { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(11); g.fillStyle = '#b29674'; g.fillRect(0, 0, 2048, 2048);
+    const P2 = (wx, wz) => [(wx + 200) * 2048 / 420, (wz + 200) * 2048 / 420];   // world feet to canvas pixels on the graded pad
+    for (let i = 0; i < 1400; i++) { const x = r() * 2048, y = r() * 2048, rad = 14 + r() * 130, rg = g.createRadialGradient(x, y, 0, x, y, rad), k = r(); rg.addColorStop(0, `rgba(${k > .55 ? '212,190,152' : k > .25 ? '140,112,82' : '118,94,70'},${.1 + r() * .14})`); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - rad, y - rad, 2 * rad, 2 * rad); }
+    // damp, darker soil where the frames shade it and along the stem walls
+    for (const [hx, hz, hw2, hd2] of [[-46, 5, 26, 15], [22, 0, 31.6, 20], [-118, 5, 23, 15], [96, 2, 25, 17]]) { const [x0, y0] = P2(hx - hw2 - 4, hz - hd2 - 4), [x1, y1] = P2(hx + hw2 + 4, hz + hd2 + 4); g.strokeStyle = 'rgba(80,60,42,.22)'; g.lineWidth = 26; g.strokeRect(x0 + 13, y0 + 13, x1 - x0 - 26, y1 - y0 - 26); }
+    for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(90,66,40,${.05 + r() * .06})`; g.lineWidth = 8 + r() * 16; const y = r() * 2048; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(700, y + (r() - .5) * 60, 1400, y + (r() - .5) * 60, 2048, y + (r() - .5) * 40); g.stroke(); }
+    // tire ruts: a truck's in from the street to the bunk, a loader's across the front of the lots
+    const rut = (pts, w2, a) => { for (const off of [-w2, w2]) { g.strokeStyle = `rgba(66,48,32,${a})`; g.lineWidth = 7; g.beginPath(); pts.forEach(([wx, wz], i) => { const [x, y] = P2(wx + off, wz); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+      g.strokeStyle = `rgba(205,184,150,${a * .6})`; g.lineWidth = 2; g.beginPath(); pts.forEach(([wx, wz], i) => { const [x, y] = P2(wx + off + .5, wz); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); } };
+    rut([[56, 48], [55, 42], [52, 37], [49, 34.5]], 3, .28); rut([[-30, 48], [-31, 40], [-33, 30], [-36, 25]], 2.8, .22); rut([[-140, 30], [-80, 27.5], [-20, 28.5], [40, 26], [120, 28]], 2.6, .16);
     const dirt = detailMat(ctex(c), detD, 26);
     const pad = mesh(new THREE.PlaneGeometry(420, 420), dirt, 10, 0, 10, sc); pad.rotation.x = -Math.PI / 2; pad.castShadow = false; }
   { const c = cv(1024, 1024), g = c.getContext('2d'), r = rng(12); g.fillStyle = '#8e8a5a'; g.fillRect(0, 0, 1024, 1024);
@@ -150,16 +177,23 @@ export default async function () {
       const tb = mesh(new THREE.TubeGeometry(crv, 24, .06, 4), wm, 0, 0, 0, sc); tb.castShadow = false; } }
 
   // ───────── framing: every stick is an instance of one unit box (long axis y), in four lumber variants ─────────
-  const LT = [0, 1, 2, 3].map(i => lumberTex(i + 2)), ET = [0, 1, 2, 3].map(i => endTex(i + 5));
-  const sideM = LT.map(t => std({ map: t, roughness: .72 })), endM = ET.map(t => std({ map: t, roughness: .8 }));
+  const LT = [0, 1, 2, 3, 4, 5].map(i => lumberTex(i + 6)), ET = [0, 1, 2, 3, 4, 5].map(i => endTex(i + 5)), NB = LT.length;
+  // planed faces take a little sheen along the grain; the grain itself is a faint relief
+  const sideM = LT.map(t => std({ map: t, roughness: .74, bumpMap: t, bumpScale: 1.1 })), endM = ET.map(t => std({ map: t, roughness: .86, bumpMap: t, bumpScale: 1.6 }));
+  // per-board color: most fresh and pale, some warmer or pinker, a few gray from weather, the odd dark one
+  const PAL = [[1, .98, .93, 5], [1, .93, .82, 3], [.97, .87, .78, 2], [.88, .87, .84, 2], [.84, .77, .66, 1]], PW = PAL.reduce((a, p) => a + p[3], 0);
+  const tint = r => { let u = r() * PW, p = PAL[0]; for (const q of PAL) { if (u < q[3]) { p = q; break; } u -= q[3]; } const k = .9 + r() * .12; return new THREE.Color(p[0] * k, p[1] * k, p[2] * k); };
   const unit = new THREE.BoxGeometry(1, 1, 1);
   const Mx = new THREE.Matrix4(), Q = new THREE.Quaternion(), QX = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -Math.PI / 2), QZ = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), Math.PI / 2);
-  // a stick: centre, axis ('y' upright, 'x' or 'z' lying), length, and its section (a: across, b: through; for lying sticks a is the height)
-  function sticks() { const L = []; const add = (x, y, z, axis, len, a, b) => { if (len > .01) L.push([x, y, z, axis, len, a, b]); }; return { L, add }; }
-  function build(L, parent, seed = 1) { const r = rng(seed), buckets = [[], [], [], []]; L.forEach(s => buckets[(r() * 4) | 0].push(s));
+  // a stick: center, axis ('y' upright, 'x' or 'z' lying), length, and its section (a: across, b: through; for lying sticks a is the height)
+  // a stick may also carry its own quaternion (braces); upright studs get a slight twist, as real ones do
+  function sticks() { const L = []; const add = (x, y, z, axis, len, a, b, q) => { if (len > .01) L.push([x, y, z, axis, len, a, b, q]); }; return { L, add }; }
+  const QT = new THREE.Quaternion(), ET2 = new THREE.Euler();
+  function build(L, parent, seed = 1) { const r = rng(seed), buckets = Array.from({ length: NB }, () => []); L.forEach(s => buckets[(r() * NB) | 0].push(s));
     return buckets.map((B, k) => { const im = new THREE.InstancedMesh(unit, [sideM[k], sideM[k], endM[k], endM[k], sideM[k], sideM[k]], Math.max(1, B.length)); im.count = B.length;
-      B.forEach((s, i) => { const [x, y, z, axis, len, a, b] = s; const q = axis === 'y' ? Q.identity() : axis === 'x' ? QX : QZ, sc3 = axis === 'y' ? V(a, len, b) : axis === 'x' ? V(a, len, b) : V(b, len, a);
-        Mx.compose(V(x, y, z), q, sc3); im.setMatrixAt(i, Mx); const k2 = .9 + r() * .1; im.setColorAt(i, new THREE.Color(k2, k2 * (.97 + r() * .03), k2 * (.93 + r() * .06))); });
+      B.forEach((s, i) => { const [x, y, z, axis, len, a, b, qq] = s; let q = qq || (axis === 'y' ? Q.identity() : axis === 'x' ? QX : QZ); const sc3 = axis === 'y' || axis === 'q' ? V(a, len, b) : axis === 'x' ? V(a, len, b) : V(b, len, a);
+        if (axis === 'y' && len > 4) { ET2.set((r() - .5) * .004, (r() - .5) * .05, (r() - .5) * .004); q = QT.setFromEuler(ET2); }
+        Mx.compose(V(x, y, z), q, sc3); im.setMatrixAt(i, Mx); im.setColorAt(i, tint(r)); });
       im.castShadow = im.receiveShadow = true; im.userData.list = B; parent.add(im); return im; }); }
 
   const FL = 1.96, ST = 7.72, PT = .125, WT = .292, WH = PT + ST + 2 * PT;   // floor level; stud length; plate; wall thickness; wall height
@@ -202,6 +236,12 @@ export default async function () {
     const inset = (a, b) => { const along = Math.abs(b[0] - a[0]) > .1 ? 'x' : 'z'; return along === 'x' ? [[a[0], a[1] - Math.sign(a[1]) * WT / 2], [b[0], b[1] - Math.sign(b[1]) * WT / 2]] : [[a[0] - Math.sign(a[0]) * WT / 2, a[1]], [b[0] - Math.sign(b[0]) * WT / 2, b[1]]]; };
     for (const [a, b, op] of ext) { const [a2, b2] = inset(a, b); wall(S, X(a2[0]), Z(a2[1]), X(b2[0]), Z(b2[1]), op || []); }
     for (const [a, b, op] of plan.parts) wall(S, X(a[0]), Z(a[1]), X(b[0]), Z(b[1]), op || []);
+    // temporary kicker braces: top plate (inside face) down to a cleat on the deck, as a crew leaves them until the sheathing goes on
+    for (const [px, pz, nx, nz] of [[-.58 * hw, hd - WT, 0, -1], [.58 * hw, hd - WT, 0, -1], [-.45 * hw, -hd + WT, 0, 1], [.45 * hw, -hd + WT, 0, 1], [-hw + WT, -.35 * hd, 1, 0], [hw - WT, -.35 * hd, -1, 0]]) {
+      const top = V(X(px - nx * .07), FL + PT + ST - .25, Z(pz - nz * .07)), foot = V(X(px + nx * 6.2), FL + .19, Z(pz + nz * 6.2)), d = top.clone().sub(foot), L = d.length(), alongX = nz !== 0;
+      const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize()), m = top.clone().add(foot).multiplyScalar(.5);
+      S.add(m.x, m.y, m.z, 'q', L, alongX ? .292 : .125, alongX ? .125 : .292, q);
+      S.add(X(px + nx * 6.55), FL + .0625, Z(pz + nz * 6.55), alongX ? 'x' : 'z', 1.2, .125, .292); }
     return build(S.L, parent, seed); }
   const win = (at, w = 3, sill = 3.0, h = 6.83) => ({ at, w, sill, h }), door = (at, w = 3.17, h = 6.83) => ({ at, w, h });
   // 1981 (A): 52 x 30 = 1,560 sq ft · 2014 (B): 63.15 x 40 = 2,526 sq ft · both laid out on one level, fronts on one line (z = 20)
@@ -219,6 +259,29 @@ export default async function () {
   house(170, 2, 54, 34, planA, sc, 44); house(-40, 104, 56, 36, planA, sc, 45, { front: -1 }); house(40, 108, 60, 40, planB, sc, 46, { front: -1 });
   // a portable toilet on the next lot by the street, a stack of block for a step at each front door
   const blockM = std({ color: '#9d9a92', roughness: .95 }); for (const hx of [A.x, B.x]) for (const [y, z] of [[.33, 21.4], [.33, 22.7], [1.0, 21.4]]) box(2.6, .66, 1.3, blockM, hx, y, z, sc);
+  // crushed-stone construction entrances from the curb
+  { const c = cv(512, 512), g = c.getContext('2d'), r = rng(17); g.fillStyle = '#8f8b84'; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 9000; i++) { const x = r() * 512, y = r() * 512, rad = 1.5 + r() * 4.5, v = 95 + r() * 110 | 0; g.fillStyle = `rgb(${v},${v - 4},${v - 10})`; g.beginPath(); g.ellipse(x, y, rad, rad * (.6 + r() * .4), r() * 3, 0, 7); g.fill();
+      g.fillStyle = 'rgba(40,36,32,.35)'; g.beginPath(); g.ellipse(x + 1, y + 1.5, rad * .9, rad * .4, 0, 0, 7); g.fill(); }
+    const gm = std({ map: ctex(c, [1, 1]), roughness: .95, transparent: false });
+    for (const [x0, x1, z0, z1] of [[50, 62, 29.5, 46.5], [-36, -25, 22, 46.5]]) { const gw = x1 - x0, gd = z1 - z0, T = gm.clone(); T.map = gm.map.clone(); T.map.repeat.set(gw / 3, gd / 3); T.map.needsUpdate = true;
+      const gp = mesh(new THREE.PlaneGeometry(gw, gd), T, (x0 + x1) / 2, .025, (z0 + z1) / 2, sc); gp.rotation.x = -Math.PI / 2; gp.castShadow = false; } }
+  // offcuts and scraps on the ground around the frames, where a crew drops them
+  { const S = sticks(), r = rng(91); for (const [hx, hz, hw2, hd2] of [[A.x, A.z, A.W / 2, A.D / 2], [B.x, B.z, B.W / 2, B.D / 2]]) for (let i = 0; i < 26; i++) {
+      const side = r() * 4 | 0, u = r() * 2 - 1, o = 1.2 + r() * 6, x = side < 2 ? hx + u * hw2 : hx + (side === 2 ? -1 : 1) * (hw2 + o), z = side < 2 ? hz + (side === 0 ? 1 : -1) * (hd2 + o) : hz + u * hd2;
+      if (z > hz + hd2 && Math.abs(x - hx) < 4) continue; const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, r() * 6.28)), L = .4 + r() * 2.4;
+      S.add(x, .07, z, 'q', L, .292, .125, q); }
+    build(S.L, sc, 92); }
+  // a stack of subfloor sheets on dunnage beside the bunk, and a pair of sawhorses with a plank in front of the 2014 frame
+  { const st = new THREE.Group(); st.position.set(55.5, 0, 22.5); st.rotation.y = .12; sc.add(st);
+    const ec = cv(64, 512), eg = ec.getContext('2d'), r = rng(29); for (let y = 0; y < 512; y += 16) { eg.fillStyle = `rgb(${176 + r() * 30 | 0},${136 + r() * 24 | 0},${84 + r() * 20 | 0})`; eg.fillRect(0, y, 64, 15); eg.fillStyle = 'rgba(70,46,24,.55)'; eg.fillRect(0, y + 15, 64, 1); }
+    const edge = std({ map: ctex(ec, [4, 1]), roughness: .9 }), top = std({ map: ctex(osbC, [.5, 1]), roughness: .84 }), edgeE = std({ map: ctex(ec, [2, 1]), roughness: .9 });
+    const H = 32 * .06; box(4, H, 8, [edgeE, edgeE, top, edge, edge, edge], 0, .36 + H / 2, 0, st).material = [edge, edge, top, edge, edgeE, edgeE];
+    const dS = sticks(); for (const z of [-3.2, 0, 3.2]) dS.add(0, .18, z, 'x', 4.6, .29, .29); build(dS.L, st, 93); contact(5.6, 9.6, .5, st, 0, .03, 0); }
+  { const hm = std({ map: lumberTex(13), roughness: .8, bumpMap: lumberTex(13), bumpScale: 1 }), SH = new THREE.Group(); SH.position.set(B.x - 19, 0, 28.4); SH.rotation.y = -.08; sc.add(SH);
+    for (const x of [-2.6, 2.6]) { const h = new THREE.Group(); h.position.x = x; SH.add(h); box(3.4, .292, .125, hm, 0, 2.55, 0, h);
+      for (const [sx, sz] of [[-1.25, 1], [1.25, 1], [-1.25, -1], [1.25, -1]]) { const leg = box(.29, 2.7, .125, hm, sx, 1.3, sz * .36, h); leg.rotation.x = sz * .26; leg.rotation.z = -sx * .06; } }
+    const pl = box(8.6, .125, .96, hm, 0, 2.77, 0, SH); pl.rotation.y = .03; contact(8, 2.4, .35, SH, 0, .03, 0); }
 
   // ───────── the bunk of studs in front of the 2014 frame (the rule lies on it at the cut) ─────────
   const BK = { x: 44, z: 31, len: 7.72, nW: 12, nL: 18 }, bw = .2917, bt = .125, dun = .29, BTOP = dun + BK.nL * bt, BX1 = BK.x + BK.len / 2, BZ1 = BK.z + BK.nW * bw / 2;
@@ -237,7 +300,7 @@ export default async function () {
   { const tk = new THREE.Mesh(new THREE.PlaneGeometry(.012, .07), new THREE.MeshBasicMaterial({ color: '#b3261e', polygonOffset: true, polygonOffsetFactor: -2 })); tk.rotation.x = -Math.PI / 2; tk.position.set(.545 * .5, .016 / 2 + .0015, 0); rule.leaves[9].add(tk); }
 
   // ───────── the square foot: a steel framing square on the 2014 subfloor, a carpenter's pencil, graphite lines, a tag ─────────
-  const SQ = V(B.x - 9, FL, 9);
+  const SQ = V(B.x - 7, FL, -12.6);   // on bare subfloor in the 2014 frame's extra depth, between the 1981 line and the 2025 line
   const fsq = new THREE.Group(); fsq.position.copy(SQ); fsq.rotation.y = .06; sc.add(fsq); fsq.updateMatrixWorld(true);
   const sqTex = (len, wd) => { const c = cv(2048, Math.round(2048 * wd / len)), g = c.getContext('2d'), H2 = c.height; g.fillStyle = '#9ea3a6'; g.fillRect(0, 0, 2048, H2); const gr = g.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(1, 'rgba(0,0,0,.12)'); g.fillStyle = gr; g.fillRect(0, 0, 2048, H2);
     const px = 2048 / (len * 12); g.fillStyle = '#1c1f22'; for (let i = 0; i <= len * 12 * 8; i++) { const x = i * px / 8, h = i % 8 === 0 ? H2 * .32 : i % 4 === 0 ? H2 * .2 : i % 2 === 0 ? H2 * .14 : H2 * .09; g.fillRect(x, 0, 1.4, h); g.fillRect(x, H2 - h, 1.4, h); }
@@ -247,26 +310,76 @@ export default async function () {
   tongue.material.map.rotation = Math.PI / 2; tongue.material.map.center.set(.5, .5);
   const IC = V(.125, 0, -.167);   // inner corner of the L, in the square's frame
   const gline = new THREE.MeshBasicMaterial({ color: '#3d3f44', transparent: true, opacity: .85, polygonOffset: true, polygonOffsetFactor: -3 });
-  const sides = [[IC, IC.clone().add(V(1, 0, 0))], [IC, IC.clone().add(V(0, 0, -1))], [IC.clone().add(V(0, 0, -1)), IC.clone().add(V(1, 0, -1))], [IC.clone().add(V(1, 0, 0)), IC.clone().add(V(1, 0, -1))]].map(([a, b]) => {
+  const sides = [[IC, IC.clone().add(V(1, 0, 0))], [IC.clone().add(V(1, 0, 0)), IC.clone().add(V(1, 0, -1))], [IC.clone().add(V(1, 0, -1)), IC.clone().add(V(0, 0, -1))], [IC.clone().add(V(0, 0, -1)), IC]].map(([a, b]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, .02), gline); m.rotation.x = -Math.PI / 2; m.position.y = .002; fsq.add(m); return { m, a, b }; });
-  const pencil = new THREE.Group(); fsq.add(pencil); { const pm = std({ color: '#c23b22', roughness: .45 }); const body = box(.58, .04, .1, pm, -.29, 0, 0, pencil); const wood2 = box(.06, .03, .07, std({ color: '#d8b98a', roughness: .8 }), .02, 0, 0, pencil); box(.03, .012, .03, std({ color: '#2a2a2c', metalness: .4 }), .06, 0, 0, pencil);
+  const pencil = new THREE.Group(); fsq.add(pencil); { const pm = std({ color: '#c23b22', roughness: .45 }); const body = box(.56, .024, .044, pm, -.37, 0, 0, pencil); const wood2 = box(.07, .018, .04, std({ color: '#d8b98a', roughness: .8 }), -.055, 0, 0, pencil); box(.022, .006, .03, std({ color: '#2a2a2c', metalness: .4, roughness: .35 }), -.011, 0, 0, pencil);
     const c = cv(512, 96), g = c.getContext('2d'); g.fillStyle = '#c23b22'; g.fillRect(0, 0, 512, 96); g.fillStyle = 'rgba(255,240,220,.8)'; g.font = '800 44px Inter'; g.fillText('CARPENTER', 60, 64); body.material = [pm, pm, std({ map: ctex(c), roughness: .45 }), pm, pm, pm]; }
-  const tagT = paperTex(720, 380, [{ t: 'median price per sq ft', size: 46, weight: 600, color: '#5b4a36' }, { t: '+38%', size: 150, weight: 800, color: '#a8401a', gap: 0, font: 'Fraunces' }, { t: '2020 to 2025', size: 48, weight: 700, color: '#2b1e12', gap: 6 }], { pad: 30, bg: '#d9c7a0', hole: [660, 56], seed: 5 });
-  const sqTag = paper(tagT, .62, .33, { curl: .015 }); sqTag.rotation.set(-Math.PI / 2, 0, .12); sc.add(sqTag);
-  const chalkC = cv(64, 1024), cg = chalkC.getContext('2d'), rc = rng(33); for (let i = 0; i < 7000; i++) { const x = 32 + (rc() + rc() + rc() - 1.5) * 14, y = rc() * 1024; cg.fillStyle = `rgba(70,140,225,${.18 + rc() * .5})`; cg.fillRect(x, y, 1 + rc() * 2, 1 + rc() * 3); }
-  cg.fillStyle = 'rgba(70,140,225,.85)'; cg.fillRect(22, 0, 20, 1024);
-  const chalkM = new THREE.MeshStandardMaterial({ map: ctex(chalkC), transparent: true, depthWrite: false, roughness: .95, polygonOffset: true, polygonOffsetFactor: -3 });
-  const AF = [[[B.x - 26, 20 - WT], [B.x - 26, -10]], [[B.x - 26, -10], [B.x + 26, -10]], [[B.x + 26, -10], [B.x + 26, 20 - WT]]].map(([a, b2]) => { const L = Math.hypot(b2[0] - a[0], b2[1] - a[1]), m = new THREE.Mesh(new THREE.PlaneGeometry(.28, L), chalkM.clone());
-    m.material.map = chalkM.map.clone(); m.material.map.needsUpdate = true; m.material.map.wrapT = THREE.RepeatWrapping; m.material.map.repeat.set(1, L / 6); m.rotation.x = -Math.PI / 2; m.rotation.z = a[0] === b2[0] ? 0 : Math.PI / 2; m.position.set((a[0] + b2[0]) / 2, FL + .004, (a[1] + b2[1]) / 2); m.receiveShadow = true; sc.add(m); return m; });
-  const crayon = (() => { const c = cv(1024, 300), g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,0)'; g.fillRect(0, 0, 1024, 300); g.font = '800 200px Inter'; g.fillStyle = 'rgba(40,110,205,.85)'; g.save(); g.transform(1, 0, -.12, 1, 0, 0); g.fillText('1981', 120, 220); g.restore();
-    g.strokeStyle = 'rgba(40,110,205,.8)'; g.lineWidth = 10; g.beginPath(); g.moveTo(100, 260); g.quadraticCurveTo(500, 245, 900, 262); g.stroke(); return ctex(c); })();
-  const crayonM = new THREE.MeshStandardMaterial({ map: crayon, transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -3 });
-  const yr81 = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.88), crayonM); yr81.rotation.x = -Math.PI / 2; yr81.position.set(B.x + 1.5, FL + .005, -8.4); sc.add(yr81);
+  // the tag that drops into the square foot: 2020's price, struck through by the pencil, and 2025's written beside it
+  const TGW = 1080, TGH = 560, tagC = cv(TGW, TGH), tagG = tagC.getContext('2d'), tagBG = cv(TGW, TGH);
+  { const g = tagBG.getContext('2d'), r = rng(5); g.fillStyle = '#dccaa4'; g.fillRect(0, 0, TGW, TGH); for (let i = 0; i < TGW * TGH / 70; i++) { const v = (r() - .5) * 28; g.fillStyle = v > 0 ? `rgba(255,255,255,${v / 255})` : `rgba(90,70,40,${-v / 255})`; g.fillRect(r() * TGW, r() * TGH, 1 + r() * 3, 1); }
+    g.fillStyle = 'rgba(120,90,50,.18)'; g.fillRect(0, 0, TGW, 6); g.fillRect(0, TGH - 6, TGW, 6); g.fillStyle = '#2a2016'; g.beginPath(); g.arc(TGW - 70, 70, 22, 0, 7); g.fill(); g.strokeStyle = '#b8a27a'; g.lineWidth = 10; g.beginPath(); g.arc(TGW - 70, 70, 34, 0, 7); g.stroke();
+    g.fillStyle = '#5b4a36'; g.font = '600 52px Inter'; g.fillText('median price · one square foot', 52, 92); g.fillStyle = 'rgba(91,74,54,.35)'; g.fillRect(52, 118, TGW - 190, 3);
+    g.fillStyle = '#5b4a36'; g.font = '700 50px Inter'; g.fillText('2020', 70, 214); g.fillText('2025', 590, 214);
+    g.fillStyle = '#3a3a3c'; g.font = '800 200px Fraunces'; g.fillText('$112', 52, 430); }
+  const tagT = ctex(tagC); let tagKey = '';
+  const drawTag = (ks, kw) => { const key = (ks * 20 | 0) + ':' + (kw * 30 | 0); if (key === tagKey) return; tagKey = key; const g = tagG; g.drawImage(tagBG, 0, 0);
+    if (ks > 0) { g.strokeStyle = 'rgba(178,38,30,.92)'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(40, 372); g.lineTo(40 + 420 * ks, 352 - 24 * ks); g.stroke(); }
+    if (kw > 0) { g.save(); g.beginPath(); g.rect(560, 230, 480 * kw, 300); g.clip(); g.fillStyle = '#b2261e'; g.save(); g.translate(580, 430); g.transform(1, 0, -.14, 1, 0, 0); g.font = '800 196px Fraunces'; g.fillText('$155', 0, 0); g.restore(); g.restore(); }
+    tagT.needsUpdate = true; };
+  drawTag(0, 0);
+  const sqTag = paper(tagT, .72, .373, { curl: .012 }); sqTag.rotation.set(-Math.PI / 2, 0, .12); sc.add(sqTag);
+  const TAGU = (u, v) => V((u - .5) * .72, (.5 - v) * .373, .004);   // a point on the tag, in the tag's own frame
+  const tagRest = new THREE.Object3D(); sc.add(tagRest);   // where the tag comes to rest (the pencil works to this)
+  // chalk lines snapped on the 2014 subfloor: blue for the 1981 footprint (52 x 30 ft against the front wall), hatched inside;
+  // orange, on "shrinking", for the 2025 median (2,194 sq ft: the 2014 outline scaled by its square root about the front center)
+  const chalkTex = (rgb, seed) => { const c = cv(64, 1024), g = c.getContext('2d'), r = rng(seed); for (let i = 0; i < 9000; i++) { const x = 32 + (r() + r() + r() - 1.5) * 16, y = r() * 1024; g.fillStyle = `rgba(${rgb},${.22 + r() * .55})`; g.fillRect(x, y, 1 + r() * 2, 1 + r() * 3); }
+    g.fillStyle = `rgba(${rgb},.92)`; g.fillRect(19, 0, 26, 1024); for (let i = 0; i < 60; i++) { g.clearRect(19 + r() * 26, r() * 1024, 2 + r() * 4, 4 + r() * 14); } return c; };
+  const chalkLine = (C, a, b2, wd, y) => { const L = Math.hypot(b2[0] - a[0], b2[1] - a[1]), T = ctex(C); T.wrapT = THREE.RepeatWrapping; T.repeat.set(1, L / 6);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(wd, L), new THREE.MeshStandardMaterial({ map: T, transparent: true, depthWrite: false, roughness: .95, polygonOffset: true, polygonOffsetFactor: -3 }));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = a[0] === b2[0] ? 0 : Math.PI / 2; m.position.set((a[0] + b2[0]) / 2, FL + y, (a[1] + b2[1]) / 2); m.receiveShadow = true; m.userData.noAO = true; sc.add(m); m.userData.ab = [a, b2]; return m; };
+  const blueC = chalkTex('64,140,236', 33), oraC = chalkTex('248,116,24', 34);
+  const AF = [[[B.x - 26, 20 - WT], [B.x - 26, -10]], [[B.x - 26, -10], [B.x + 26, -10]], [[B.x + 26, -10], [B.x + 26, 20 - WT]]].map(([a, b2]) => chalkLine(blueC, a, b2, .42, .004));
+  const SK = Math.sqrt(2194 / 2526), OW = B.W * SK / 2, OB = 20 - B.D * SK;
+  const OF = [[[B.x - OW, 20 - WT], [B.x - OW, OB]], [[B.x - OW, OB], [B.x + OW, OB]], [[B.x + OW, OB], [B.x + OW, 20 - WT]]].map(([a, b2]) => chalkLine(oraC, a, b2, .62, .0045));
+  // the dust a snapped line throws either side of itself: a soft orange spread, so the outline also reads from the air
+  const haloC = (() => { const c = cv(64, 256), g = c.getContext('2d'), r = rng(36); for (let i = 0; i < 5000; i++) { const x = 32 + (r() + r() + r() + r() - 2) * 22, y = r() * 256, a = .5 * Math.exp(-Math.pow((x - 32) / 18, 2)); g.fillStyle = `rgba(248,128,40,${a * (.3 + r() * .7)})`; g.fillRect(x, y, 1 + r() * 2, 1 + r() * 2); } return c; })();
+  const OH = OF.map(m => { const [a, b2] = m.userData.ab, h2 = chalkLine(haloC, a, b2, 1.7, .0042); h2.material.opacity = 0; return h2; });
+  // the hatch inside the 1981 footprint, revealed front to back (world-anchored so the strokes never slide)
+  const HT = 6, hatchC = (() => { const c = cv(512, 512), g = c.getContext('2d'), r = rng(35); for (let k = -4; k < 8; k++) { const c0 = k * 128;
+      for (let i = 0; i < 1500; i++) { const u = r() * 760 - 120, x = c0 + u, y = u + (r() - .5) * 9; if (x < -20 || x > 532 || y < -20 || y > 532) continue; g.fillStyle = `rgba(92,156,236,${.14 + r() * .36})`; g.fillRect(x, y, 2 + r() * 3, 2 + r() * 2); }
+      for (const dx of [0, 512, -512]) { g.strokeStyle = 'rgba(92,156,236,.30)'; g.lineWidth = 5; g.setLineDash([60 + r() * 90, 6 + r() * 14]); g.beginPath(); g.moveTo(c0 + dx, 0); g.lineTo(c0 + dx + 512, 512); g.stroke(); g.setLineDash([]); } }
+    // a pale rubbed wash under the strokes, so the area reads as one shape from the air
+    g.globalCompositeOperation = 'destination-over'; g.fillStyle = 'rgba(96,160,240,.17)'; g.fillRect(0, 0, 512, 512); g.globalCompositeOperation = 'source-over'; return c; })();
+  const hatchT = ctex(hatchC); hatchT.wrapS = hatchT.wrapT = THREE.RepeatWrapping;
+  const HZ0 = 20 - WT - .25, HZ1 = -10 + .25, HW = 52 - .5, hatch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: hatchT, transparent: true, depthWrite: false, roughness: .95, polygonOffset: true, polygonOffsetFactor: -2 }));
+  hatch.rotation.x = -Math.PI / 2; hatch.receiveShadow = true; hatch.userData.noAO = true; sc.add(hatch);
+  const setHatch = k => { const L = Math.max(.001, (HZ0 - HZ1) * k); hatch.visible = k > .001; hatch.scale.set(HW, L, 1); hatch.position.set(B.x, FL + .003, HZ0 - L / 2); hatchT.repeat.set(HW / HT, L / HT); hatchT.offset.set(0, 0); };
+  // chalk dust: a puff rises off each line as it is snapped
+  const NDp = 1800, dGeo = new THREE.BufferGeometry(), dPos = new Float32Array(NDp * 3), dCol = new Float32Array(NDp * 4), dSeed = [], rdp = rng(37);
+  for (let i = 0; i < NDp; i++) dSeed.push([rdp(), rdp(), rdp(), rdp(), rdp()]);
+  dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3)); dGeo.setAttribute('color', new THREE.BufferAttribute(dCol, 4));
+  const dotT = (() => { const c = cv(64, 64), g = c.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); return ctex(c); })();
+  const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ size: .24, map: dotT, vertexColors: true, transparent: true, depthWrite: false, sizeAttenuation: true }));
+  dust.frustumCulled = false; dust.userData.noAO = true; dust.castShadow = false; sc.add(dust);
+  const puffs = []; // [line mesh, time, rgb]
+  const setDust = t => { let any = false; for (let i = 0; i < NDp; i++) { const P0 = puffs[i % Math.max(1, puffs.length)], [u, v, w2, x2, y2] = dSeed[i];
+      if (!P0) { dCol[i * 4 + 3] = 0; continue; } const [m, ts, col] = P0, age = t - ts - x2 * .06; const [a, b2] = m.userData.ab;
+      if (age < 0 || age > 1.3) { dCol[i * 4 + 3] = 0; continue; } any = true; const px = lerp(a[0], b2[0], u), pz = lerp(a[1], b2[1], u), dr = 1 - Math.exp(-age * 3.2);
+      dPos[i * 3] = px + (v - .5) * .5 + (w2 - .5) * 1.6 * dr; dPos[i * 3 + 1] = FL + .03 + (.35 + y2 * 1.3) * dr; dPos[i * 3 + 2] = pz + (w2 - .5) * .5 + (v - .5) * 1.6 * dr;
+      dCol[i * 4] = col[0]; dCol[i * 4 + 1] = col[1]; dCol[i * 4 + 2] = col[2]; dCol[i * 4 + 3] = .8 * clamp(age / .05) * Math.pow(1 - age / 1.3, 1.6); }
+    dust.visible = any; dGeo.attributes.position.needsUpdate = dGeo.attributes.color.needsUpdate = true; };
+  const crayonTex = (txt, rgb) => { const c = cv(1024, 300), g = c.getContext('2d'); g.font = '800 210px Inter'; g.fillStyle = `rgba(${rgb},.9)`; g.save(); g.transform(1, 0, -.12, 1, 0, 0); g.fillText(txt, 120, 222); g.restore();
+    g.globalCompositeOperation = 'destination-out'; const r = rng(txt.length * 7); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(0,0,0,${.3 + r() * .6})`; g.fillRect(r() * 1024, r() * 300, 2 + r() * 4, 1 + r() * 3); } g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = `rgba(${rgb},.85)`; g.lineWidth = 12; g.beginPath(); g.moveTo(100, 262); g.quadraticCurveTo(500, 246, 900, 264); g.stroke(); return ctex(c); };
+  const crayonM = new THREE.MeshStandardMaterial({ map: crayonTex('1981', '40,110,215'), transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -4 });
+  const yr81 = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 2.64), crayonM); yr81.rotation.x = -Math.PI / 2; yr81.position.set(B.x + 1.5, FL + .005, -7.6); yr81.userData.noAO = true; sc.add(yr81);
+  const crayon25M = new THREE.MeshStandardMaterial({ map: crayonTex('2025', '226,104,30'), transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -4 });
+  const yr25 = new THREE.Mesh(new THREE.PlaneGeometry(13.0, 3.8), crayon25M); yr25.rotation.x = -Math.PI / 2; yr25.position.set(B.x + 4.5, FL + .005, OB + 2.2); yr25.userData.noAO = true; sc.add(yr25);
   // an orange extension cord across the deck: a leading line and a working site
   { const pts = [V(B.x - 31, FL + .04, 12), V(B.x - 22, FL + .04, 10.5), V(B.x - 15, FL + .04, 13.5), V(B.x - 6, FL + .04, 12.2), V(B.x + 2, FL + .04, 6), V(B.x + 6, FL + .04, -2)];
     const cord = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, .03, 6), std({ color: '#e56a1c', roughness: .5 }), 0, 0, 0, sc); }
   // offcuts on the 2014 deck
-  { const S = sticks(), r = rng(71); for (let i = 0; i < 9; i++) { const x = B.x - 25 + r() * 18, z = -12 + r() * 26; S.add(x, FL + .0625, z, r() < .5 ? 'x' : 'z', .5 + r() * 1.8, .125, .292); } build(S.L, sc, 72); }
+  { const S = sticks(), r = rng(71); for (let i = 0; i < 9; i++) { const x = B.x - 25 + r() * 18, z = -7 + r() * 21; S.add(x, FL + .0625, z, r() < .5 ? 'x' : 'z', .5 + r() * 1.8, .125, .292); } build(S.L, sc, 72); }
 
   // ───────── land: a survey pin at the front corner of the 2014 lot; pink marking paint down the lot line between the houses ─────────
   const PIN = V(-15, 0, 41.6), LATH = V(-16.3, 0, 41.95);
@@ -300,19 +413,27 @@ export default async function () {
 
   // ───────── the door tag: the price in years of household income, hung in the 2014 frame's front door ─────────
   const DX = B.x - B.W / 2 + 29.99 + 1.585, DZ = B.z + B.D / 2 - WT / 2, HB = FL + 6.83;
-  const tagF = paperTex(760, 420, [{ t: 'median new home · 1970', size: 50, weight: 600, color: '#5b4a36' }, { t: '2.7 years', size: 110, weight: 800, color: '#7a3f12', gap: 6, font: 'Fraunces' }, { t: 'of household income', size: 48, weight: 600, color: '#6a5a46', gap: 4 }], { pad: 34, bg: '#dcc9a2', hole: [700, 56], seed: 21 });
-  const tagB = paperTex(760, 420, [{ t: 'median new home · 2025', size: 50, weight: 600, color: '#4c5866' }, { t: '4.8 years', size: 110, weight: 800, color: '#26303c', gap: 6, font: 'Fraunces' }, { t: 'of household income', size: 48, weight: 600, color: '#5a6470', gap: 4 }], { pad: 34, bg: '#c8cfd4', hole: [700, 56], seed: 22 });
+  // the whole price, not a savings goal: the tag reads in years of a household's entire income
+  const tagF = paperTex(760, 420, [{ t: 'WHOLE PRICE · 1970', size: 50, weight: 800, color: '#5b4a36' }, { t: '2.7 years', size: 112, weight: 800, color: '#7a3f12', gap: 4, font: 'Fraunces' }, { t: 'of household income', size: 48, weight: 600, color: '#6a5a46', gap: 4 }], { pad: 34, bg: '#dcc9a2', hole: [700, 56], seed: 21 });
+  const tagB = paperTex(760, 420, [{ t: 'WHOLE PRICE · 2025', size: 50, weight: 800, color: '#4c5866' }, { t: '4.8 years', size: 112, weight: 800, color: '#26303c', gap: 4, font: 'Fraunces' }, { t: 'of household income', size: 48, weight: 600, color: '#5a6470', gap: 4 }], { pad: 34, bg: '#c8cfd4', hole: [700, 56], seed: 22 });
   const dtag = new THREE.Group(); sc.add(dtag); dtag.position.set(DX, HB - .9, DZ + .02);
   const tF = mesh(new THREE.PlaneGeometry(1.25, .69), std({ map: tagF, roughness: .85, side: THREE.FrontSide }), 0, -.35, 0, dtag), tB = mesh(new THREE.PlaneGeometry(1.25, .69), std({ map: tagB, roughness: .85 }), 0, -.35, -.004, dtag); tB.rotation.y = Math.PI;
   const twine = mesh(new THREE.CylinderGeometry(.006, .006, 1, 5), std({ color: '#b9a27a', roughness: .9 }), 0, 0, 0, sc);
   const aimT = (m, a, b) => { const d = b.clone().sub(a), L = d.length(); m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); };
 
   // ───────── light: a low morning sun from the front right, raking through the studs; cool sky fill ─────────
-  const SUN = V(-.58, -.36, -.73).normalize();
-  const sun = new THREE.DirectionalLight('#ffd2a0', 3.3); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0003; sun.shadow.normalBias = .02; sc.add(sun, sun.target);
+  const SUN0 = V(-.58, -.43, -.73).normalize(), SUN = SUN0.clone();
+  const sun = new THREE.DirectionalLight('#ffcb90', 4.1); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0003; sun.shadow.normalBias = .02; sc.add(sun, sun.target);
   const setBox = (cx, cz, span) => { sun.target.position.set(cx, 0, cz); sun.position.set(cx, 0, cz).addScaledVector(SUN, -320); Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 150, far: 520 }); sun.shadow.camera.updateProjectionMatrix(); };
-  const hemi = new THREE.HemisphereLight('#bccbe0', '#7d6648', .5); sc.add(hemi);
-  postChain(w, { ao: .85, aoRadius: .9, bloom: .16, radius: .5, threshold: .9, dof: { focus: 20, aperture: .0006, maxblur: .007 }, vignette: .3, split: ['#4f6a8a', '#ffd9a8', .06] });
+  const hemi = new THREE.HemisphereLight('#a3bcdc', '#7a6448', .44); sc.add(hemi);
+  postChain(w, { ao: 1.0, aoRadius: 1.1, bloom: .14, radius: .5, threshold: .92, dof: { focus: 20, aperture: .0006, maxblur: .007 }, vignette: .3, grain: .045, split: ['#46658a', '#ffd6a0', .07] });
+  // a gentle print-like S-curve in display space (deeper mid shadows, held highlights), just before the finishing pass
+  { const look = new ShaderPass({ uniforms: { tDiffuse: { value: null }, amt: { value: .3 }, sat: { value: 1.0 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float amt, sat; varying vec2 vUv;
+        void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 x = clamp(c.rgb, 0., 1.); vec3 s = x * x * (3. - 2. * x); c.rgb = mix(x, s, amt);
+          float l = dot(c.rgb, vec3(.299, .587, .114)); c.rgb = mix(vec3(l), c.rgb, sat); gl_FragColor = c; }` });
+    const P = w.post.comp.passes; w.post.comp.insertPass(look, P.indexOf(w.post.fin)); w.post.look = look; }
 
   // ───────── cameras ─────────
   const Ce = V(BX1, BTOP, BZ1 - .34), cO = (o) => Ce.clone().add(V(...o)).toArray();
@@ -321,26 +442,31 @@ export default async function () {
       { t: tSame + 1.2, p: [52.5, 8.0, 40.5], l: [36, 4.5, 18], fov: 36 }, { t: S2a, p: [60, 18, 56], l: [8, 4, -8], fov: 38, v: [2.2, 3.2, 4.0] }]),
     e2a: tPath([{ t: S2a, p: [A.x, EYE, 34], l: [A.x, EYE - 1.4, 22], fov: 44, v: [0, 0, -2.2], vl: [0, 0, -2.2] }, { t: S2b, p: [A.x, EYE, 12.4], l: [A.x, EYE - 2.4, .4], fov: 44, v: [0, 0, -3.7], vl: [0, 0, -3.7] }]),
     e2b: tPath([{ t: S2b, p: [B.x, EYE, 12.4], l: [B.x, EYE - 2.4, .4], fov: 44, v: [0, 0, -3.7], vl: [0, 0, -3.7] }, { t: S3a, p: [B.x, EYE, 1.9], l: [B.x, EYE - 2.6, -10.1], fov: 44, v: [0, 0, -2.6], vl: [0, 0, -2.6] }]),
-    e3a: tPath([{ t: S3a, p: [26, 72, 106], l: [-12, 0, -2], fov: 38 }, { t: S3b, p: [18, 69, 109], l: [-14, 0, -3], fov: 38 }]),
-    e3b: tPath([{ t: S3b, p: [B.x - 28, FL + 1.5, -6], l: [B.x - 14, FL + .5, 6], fov: 38 }, { t: tMed, p: [SQ.x - 2.0, FL + 1.6, SQ.z + .4], l: [SQ.x + .4, FL, SQ.z - .6], fov: 36 },
+    e3a: tPath([{ t: S3a, p: [26, 72, 106], l: [-12, 0, -2], fov: 38, v: [-.6, -.3, .3] }, { t: tShr - .1, p: [24.5, 70.8, 106.8], l: [-12.5, 0, -2.3], fov: 38 }, { t: S3b, p: [31, 42, 64], l: [16, 0, -5], fov: 38 }]),
+    e3b: tPath([{ t: S3b, p: [B.x - 12, FL + 1.6, 10], l: [B.x - 7.5, FL + .3, -8], fov: 38 }, { t: tMed, p: [SQ.x - 2.0, FL + 1.6, SQ.z + .4], l: [SQ.x + .4, FL, SQ.z - .6], fov: 36 },
       { t: tPrice + .3, p: [SQ.x - .25, FL + 1.7, SQ.z + 1.3], l: [SQ.x + .62, FL, SQ.z - .6], fov: 34 }, { t: t38 + .6, p: [SQ.x - .1, FL + 1.52, SQ.z + 1.12], l: [SQ.x + .64, FL, SQ.z - .62], fov: 34 }, { t: S4a, p: [SQ.x - .4, FL + 3.4, SQ.z + 2.4], l: [SQ.x + .6, FL, SQ.z - .6], fov: 34 }]),
     e4a: tPath([{ t: S4a, p: [36.2, 1.55, 36.6], l: [46.5, 2.3, 26], fov: 36 }, { t: S4b, p: [37.6, 1.75, 37.3], l: [48, 2.6, 25.5], fov: 36 }]),
     e4b: tPath([{ t: S4b, p: [PIN.x + .32, .6, PIN.z + 2.4], l: [PIN.x - .05, .42, PIN.z - 25], fov: 32 }, { t: S4c, p: [PIN.x + .26, .95, PIN.z + 2.0], l: [PIN.x - .1, .9, PIN.z - 40], fov: 32 }]),
     e4c: tPath([{ t: S4c, p: [SG.x - 2.45, 4.45, SG.z + 3.45], l: [SG.x - 3.3, 4.0, SG.z + .62], fov: 34 }, { t: tComp - .25, hold: 1, p: [SG.x - 2.6, 4.41, SG.z + 3.2], l: [SG.x - 3.32, 4.0, SG.z + .62], fov: 34 },
       { t: tAvail, p: [SG.x - 3.5, 4.85, SG.z + 7.3], l: [SG.x - 1.55, 4.65, SG.z], fov: 34, v: [-.08, .04, .24], vl: [-.04, 0, 0] }, { t: S4d, p: [SG.x - 3.6, 4.9, SG.z + 7.6], l: [SG.x - 1.6, 4.65, SG.z], fov: 34 }]),
     e4d: tPath([{ t: S4d, p: [52, 10.5, 76], l: [14, 4, 28], fov: 40 }, { t: S5, p: [46, 10, 78], l: [11, 4, 28], fov: 40 }]),
-    e5: tPath([{ t: S5, p: [DX - .2, FL + 5.0, DZ + 6.2], l: [DX - .75, FL + 5.6, DZ], fov: 32 }, { t: END + .1, p: [DX - .1, FL + 5.45, DZ + 3.5], l: [DX - .55, FL + 5.62, DZ], fov: 32 }]),
+    e5: tPath([{ t: S5, p: [DX - 5, FL + 5.6, DZ + 36], l: [DX - .4, FL + 4.6, DZ], fov: 34, v: [.9, -.05, -5.5] }, { t: t27 - .45, p: [DX - .25, FL + 5.05, DZ + 6.4], l: [DX - .72, FL + 5.55, DZ], fov: 32 },
+      { t: END + .1, p: [DX - .1, FL + 5.45, DZ + 3.5], l: [DX - .55, FL + 5.62, DZ], fov: 32 }]),
   };
-  const SHB = { e1: [36, 22, 30], e2a: [A.x, 8, 36], e2b: [B.x, 4, 40], e3a: [-8, 8, 90], e3b: [SQ.x + 6, SQ.z - 4, 30], e4a: [70, 20, 60], e4b: [PIN.x, PIN.z - 20, 40], e4c: [SG.x, SG.z - 8, 26], e4d: [20, 18, 90], e5: [DX, DZ - 6, 26] };
+  const SHB = { e1: [36, 22, 30], e2a: [A.x, 8, 36], e2b: [B.x, 4, 40], e3a: [-8, 8, 90], e3b: [SQ.x + 6, SQ.z - 4, 30], e4a: [70, 20, 60], e4b: [PIN.x, PIN.z - 20, 40], e4c: [SG.x, SG.z - 8, 26], e4d: [20, 18, 90], e5: [DX, DZ - 2, 36] };
 
   // ───────── sound ─────────
   SFX.push({ t: T0, kind: 'room', world: 'site_morning', until: END + .3, gain: .8 }, { t: T0, kind: 'cut_soft', gain: .45 }, { t: tSame, kind: 'whoosh', dur: 3.2, gain: .16 },
-    { t: S2a, kind: 'cut_soft', gain: .4 }, { t: S2b, kind: 'cut_soft', gain: .3 }, { t: S2b + .35, kind: 'chalk', gain: .5 }, { t: S2b + .65, kind: 'chalk', gain: .5 }, { t: S2b + .95, kind: 'chalk', gain: .5 }, { t: S3a, kind: 'cut_soft', gain: .35 }, { t: S3b, kind: 'cut_soft', gain: .35 },
-    { t: tPrice, kind: 'pencil', dur: .5, gain: .5 }, { t: tPrice + .55, kind: 'pencil', dur: .5, gain: .5 }, { t: tSq + .4, kind: 'pencil', dur: .45, gain: .45 }, { t: tRose + .3, kind: 'paperland', gain: .6 },
-    { t: S4a, kind: 'cut_soft', gain: .4 }, { t: S4a + .5, kind: 'timelapse', dur: S4b - S4a - .6, gain: .4 }, { t: tBuild - .8, kind: 'creak', dur: 1.2, gain: .35 }, { t: tBuild + .25, kind: 'thud', gain: .5 },
+    { t: S2a, kind: 'cut_soft', gain: .4 }, { t: S2b, kind: 'cut_soft', gain: .3 }, { t: S3a, kind: 'cut_soft', gain: .35 }, { t: S3b, kind: 'cut_soft', gain: .35 });
+  // a chalk line snapped on the deck: the string's dull slap, a breath of dust; the hatch is rubbed in; quieter from the air
+  for (const [ts, gn] of [[S2b + .35, 1], [S2b + .65, 1], [S2b + .95, 1], [tShr + .05, .45], [tShr + .3, .45], [tShr + .55, .45]]) SFX.push({ t: ts, kind: 'stamp', gain: .42 * gn }, { t: ts + .02, kind: 'sand', dur: .45, gain: .12 * gn });
+  SFX.push({ t: S2b + 1.05, kind: 'chalk', dur: .8, gain: .28 }, { t: S2b + 1.35, kind: 'chalk', dur: .4, gain: .32 });
+  for (let i = 0; i < 4; i++) SFX.push({ t: tPrice - .05 + i * .3, kind: 'pencil', dur: .27, gain: .5 });
+  SFX.push({ t: tSq + 1.12, kind: 'paperland', gain: .5 }, { t: tRose - .02, kind: 'pencil', dur: .28, gain: .6 }, { t: tRose + .4, kind: 'pencil', dur: t38 - tRose - .38, gain: .45 }, { t: t38 + .7, kind: 'paperland', gain: .2 },
+    { t: S4a, kind: 'cut_soft', gain: .4 }, { t: S4a + .5, kind: 'timelapse', dur: tBuild - .9 - S4a - .5, gain: .4 }, { t: tBuild - .8, kind: 'creak', dur: 1.2, gain: .35 }, { t: tBuild + .25, kind: 'thud', gain: .5 },
     { t: S4b, kind: 'cut_soft', gain: .4 }, { t: tLand - .1, kind: 'sand', dur: 1.3, gain: .3 }, { t: S4c, kind: 'cut_soft', gain: .4 });
   for (let i = 0; i < 12; i++) SFX.push({ t: S4c + .5 + i * .2, kind: 'pen', gain: .35 });
-  SFX.push({ t: S4d, kind: 'whoosh', dur: 2.6, gain: .14 }, { t: S5, kind: 'cut_soft', gain: .45 }, { t: t48 - .15, kind: 'tag_swing', dur: 1.1, gain: .55 });
+  SFX.push({ t: S4d, kind: 'whoosh', dur: 2.6, gain: .14 }, { t: S5, kind: 'cut_soft', gain: .45 }, { t: S5 + .05, kind: 'whoosh', dur: t27 - .45 - S5, gain: .08 }, { t: t48 - .15, kind: 'tag_swing', dur: 1.1, gain: .55 });
 
   // the bunk empties over the build shot; the wall next door is tilted up
   const emptyK = t => ease(ramp(t, S4a + .5, tBuild + .2)), tiltK = t => ease3(ramp(t, tBuild - .9, tBuild + .25));
@@ -348,23 +474,51 @@ export default async function () {
   let lastEmpty = -1;
   const setEmpty = k => { const gone = Math.round(k * 9 * BK.nW); if (gone === lastEmpty) return; lastEmpty = gone; const Z = new THREE.Matrix4().makeScale(0, 0, 0);
     bunkIM.forEach((im, b) => { bunkBoards[b].forEach(({ i, s, M }) => { const layer = Math.round((s[1] - dun - bt / 2) / bt), col = Math.round((s[2] - (BK.z - BK.nW * bw / 2) - bw / 2) / bw);
-      const order = (BK.nL - 1 - layer) * BK.nW + col; im.setMatrixAt(i, s[3] === 'x' && order < gone ? Z : M); }); im.instanceMatrix.needsUpdate = true; }); };
+      const order = (BK.nL - 1 - layer) * BK.nW + (col * 7 + layer * 5) % BK.nW; im.setMatrixAt(i, s[3] === 'x' && order < gone ? Z : M); }); im.instanceMatrix.needsUpdate = true; }); };
 
   const shot = { id: 'lay2', t0: T0, t1: END + 1, world: w,
     frame(t) {
       const id = shotOf(t);
       // the rule is on the bunk only in e1; the bunk empties in e4a and stays emptied
-      rule.group.visible = id === 'e1'; setEmpty(t < S4a ? 0 : emptyK(t)); bands.forEach(b => b.visible = t < S4a + .4);
-      tiltW.rotation.x = (1 - tiltK(t)) * (-Math.PI / 2) * (t < S4a ? 1 : 1);
-      // the square foot
-      const dk = [0, 1, 2, 3].map(i => ease(ramp(t, tPrice - .05 + [0, .5, .95, 1.3][i], tPrice + [.45, .95, 1.3, 1.62][i])));
+      rule.group.visible = id === 'e1';
+      // e4a is a time-lapse: the bunk empties in jumps (8 exposures a second) while the sun swings round; the wall next door is then walked up in real time
+      const tq = t < S4a + .5 ? t : S4a + .5 + Math.floor((t - S4a - .5) / .125) * .125; setEmpty(t < S4a ? 0 : emptyK(tq)); bands.forEach(b => b.visible = t < S4a + .4);
+      { const k = tiltK(t), dt = t - (tBuild + .25); tiltW.rotation.x = (1 - k) * (-Math.PI / 2) + (dt > 0 ? -.014 * Math.exp(-dt * 7) * Math.sin(dt * 26) : 0); }
+      { const tl = id === 'e4a' ? ease(ramp(tq, S4a + .5, tBuild - .9)) : 0; SUN.copy(SUN0).applyAxisAngle(V(0, 1, 0), -.95 * tl); SUN.y -= .1 * tl; SUN.normalize();
+        sun.color.set('#ffcb90').lerp(new THREE.Color('#ffae68'), tl); sun.intensity = 4.1 - .7 * tl; }
+      // the square foot: four strokes round the framing square's inside corner, one continuous loop
+      const sd = [0, 1, 2, 3].map(i => tPrice - .05 + i * .3), dk = sd.map(a => ease(ramp(t, a, a + .27)));
       sides.forEach(({ m, a, b }, i) => { const k = dk[i]; m.visible = k > .001; const e = a.clone().lerp(b, k), mid = a.clone().add(e).multiplyScalar(.5), L = a.distanceTo(e); m.position.set(mid.x, .002, mid.z); m.scale.set(Math.max(.001, L), 1, 1); m.rotation.z = Math.abs(b.x - a.x) > .5 ? 0 : Math.PI / 2; });
-      { let i = dk.findIndex(k => k < 1); if (i < 0) i = 3; const s = sides[i], e = s.a.clone().lerp(s.b, dk[i]), lift = t < tPrice - .3 ? .25 : t > tPrice + 1.75 ? .3 * ramp(t, tPrice + 1.75, tPrice + 2.2) : 0;
-        pencil.position.set(e.x + .02, .05 + lift + .02 * Math.sin(t * 9), e.z + .02); pencil.rotation.set(0, -.6, .55); pencil.visible = id === 'e3b' && t > tMed - .6; }
-      { const dt = t - (tRose - .25), land = clamp(dt / .32), y = dt < 0 ? 3 : dt < .32 ? 3 * (1 - land * land) : .012 + .04 * Math.exp(-(dt - .32) * 9) * Math.abs(Math.sin((dt - .32) * 18));
-        sqTag.visible = dt > -.05; const ctr = fsq.localToWorld(IC.clone().add(V(.5, 0, -.5))); sqTag.position.set(ctr.x + .02, FL + .012 + y, ctr.z + .03); sqTag.rotation.set(-Math.PI / 2 + (dt < .32 ? .3 * (1 - land) : 0), 0, .12 + (dt < .32 ? .5 * (1 - land) : 0)); }
-      AF.forEach((m, i) => { const a = t > S2b + .35 + i * .3 ? 1 : 0; m.visible = a > 0; m.material.opacity = a * (.75 + .25 * Math.exp(-(t - S2b - .35 - i * .3) * 6)); });
+      // the tag flutters down into the square (a paper tag falls slowly and rocks), lands, slides a little
+      const tDrop = tSq + .5, tLand = tDrop + .62, ctr = fsq.localToWorld(IC.clone().add(V(.5, 0, -.5)));
+      { const dt = t - tDrop, s1 = clamp(dt / .62), y = dt < 0 ? 1.5 : dt < .62 ? 1.5 * (1 - Math.pow(s1, 1.5)) : 0, sl = dt > .62 ? .035 * (1 - Math.exp(-(dt - .62) * 9)) : 0;
+        sqTag.visible = dt > -.05; sqTag.position.set(ctr.x + .02 + sl * .6, FL + .012 + y, ctr.z + .03 + sl * .4);
+        sqTag.rotation.set(-Math.PI / 2 + (dt < .62 ? .5 * (1 - s1) * Math.sin(s1 * 10) : 0), (dt < .62 ? .3 * (1 - s1) * Math.cos(s1 * 8) : 0), .12 + (dt < .62 ? .7 * (1 - s1) : 0)); sqTag.updateMatrixWorld(true);
+        tagRest.position.set(ctr.x + .02 + .021, FL + .012, ctr.z + .03 + .014); tagRest.rotation.set(-Math.PI / 2, 0, .12); tagRest.updateMatrixWorld(true); }
+      // on "rose" the pencil strikes 2020's price and writes 2025's beside it, then is laid down by the square
+      const tS = tRose - .02, tW = tRose + .4, tWe = t38 + .02;
+      drawTag(clamp((t - tS) / .28), clamp((t - tW) / (tWe - tW)));
+      { const tg = (u, v) => fsq.worldToLocal((t < tLand ? tagRest : sqTag).localToWorld(TAGU(u, v))), rest = V(1.62, .013, -.52), endD = sd[3] + .27;
+        let tip, lift = 0, lay = 0;
+        if (t < sd[0]) { tip = sides[0].a.clone(); lift = .22 * (1 - ease(ramp(t, sd[0] - .55, sd[0]))); }
+        else if (t < endD) { let i = dk.findIndex(k => k < 1); if (i < 0) i = 3; tip = sides[i].a.clone().lerp(sides[i].b, dk[i]); }
+        else if (t < tS) { const h = tg(.03, .67), k = ease(ramp(t, endD, endD + .35)), d = ease(ramp(t, tS - .22, tS)); tip = sides[3].b.clone().lerp(h, k); lift = .26 * Math.sin(Math.PI * k) * (1 - d) + .12 * k * (1 - d); }
+        else if (t < tS + .28) { const k = ramp(t, tS, tS + .28); tip = tg(.037 + .389 * k, .664 - .078 * k); }
+        else if (t < tW) { const k = ease(ramp(t, tS + .28, tW)); tip = tg(.426, .586).lerp(tg(.53, .66), k); lift = .06 * Math.sin(Math.PI * k); }
+        else if (t < tWe + .05) { const k = clamp((t - tW) / (tWe - tW)); tip = tg(.53 + .42 * k, .64 + .07 * Math.sin(k * 26) - .04 * k); }
+        else { const k = ease(ramp(t, tWe + .1, tWe + .75)); tip = tg(.95, .62).lerp(rest, k); lift = .3 * Math.sin(Math.PI * k); lay = k; }
+        pencil.rotation.set(0, -.6 + .9 * lay, -.9 * (1 - lay)); pencil.updateMatrix();
+        const off = V(0, 0, 0).applyQuaternion(pencil.quaternion);   // the tip is the group's origin
+        const hj = t < endD && t > sd[0] ? 0 : .003 * Math.sin(t * 7.3) * (1 - lay);
+        pencil.position.set(tip.x - off.x + hj, tip.y + lift + .003 * (1 - lay), tip.z - off.z); pencil.visible = id === 'e3b' && t > tMed - .6; }
+      // the chalk: three blue snaps, the hatch drawn in from the front, the crayon year; on "shrinking" three orange snaps and "2025"
+      const snB = [0, 1, 2].map(i => S2b + .35 + i * .3), snO = [0, 1, 2].map(i => tShr + .05 + i * .25);
+      AF.forEach((m, i) => { m.visible = t > snB[i]; m.material.opacity = .82 + .18 * Math.exp(-(t - snB[i]) * 6); });
+      OF.forEach((m, i) => { m.visible = OH[i].visible = t > snO[i]; m.material.opacity = .9 + .1 * Math.exp(-(t - snO[i]) * 6); OH[i].material.opacity = .85 * ease(ramp(t, snO[i], snO[i] + .5)); });
+      setHatch(ease(ramp(t, S2b + 1.05, S2b + 1.85)));
+      puffs.length = 0; AF.forEach((m, i) => puffs.push([m, snB[i], [.62, .78, 1]])); OF.forEach((m, i) => puffs.push([m, snO[i], [1, .74, .52]])); setDust(t);
       yr81.visible = t > S2b + 1.35; crayonM.opacity = ease(ramp(t, S2b + 1.35, S2b + 1.75));
+      yr25.visible = t > tShr + .75; crayon25M.opacity = ease(ramp(t, tShr + .75, tShr + 1.15));
       // land, competition
       setPaint(ease3(ramp(t, tLand - .1, tLand + 1.25)) * (t > S4b ? 1 : 0));
       flags.forEach((f, j) => { const p = f.geometry.attributes.position, p0 = f.userData.p0; for (let i = 0; i < p.count; i++) { const y = p0[3 * i + 1], k = -y / 1.2; p.setZ(i, p0[3 * i + 2] + .22 * k * Math.sin(t * 5.2 + j * 2 + y * 4)); p.setX(i, p0[3 * i] + .12 * k * Math.sin(t * 3.7 + j + y * 3)); } p.needsUpdate = true; f.geometry.computeVertexNormals(); });
@@ -379,7 +533,7 @@ export default async function () {
       const d = v => c.p.distanceTo(v);
       const focus = { e1: d(Ce) * (1 - ease(ramp(t, tSame - .1, tSame + 1.2))) + d(V(22, 6, 18)) * ease(ramp(t, tSame - .1, tSame + 1.2)), e2a: 15, e2b: 15, e3a: d(V(-10, 4, 4)), e3b: d(fsq.localToWorld(IC.clone().add(V(.5, 0, -.5)))),
         e4a: d(V(BK.x - 3.86, 1.8, BK.z)) * (1 - ease(ramp(t, tBuild - 1.3, tBuild - .6))) + d(V(N.x, 6, N.z + N.D / 2)) * ease(ramp(t, tBuild - 1.3, tBuild - .6)), e4b: d(PIN.clone().add(V(0, .5, 0))), e4c: d(SG.clone().add(V(-3.35, 4.0, .62))) * (1 - ease(ramp(t, tComp - .1, tAvail - .2))) + d(SG.clone().add(V(-.3, 5.0, .2))) * ease(ramp(t, tComp - .1, tAvail - .2)), e4d: d(V(20, 4, 24)), e5: d(V(DX, HB - 1.2, DZ)) }[id];
-      const ap = { e1: t < tSame + .6 ? .004 : .0004, e2a: .0008, e2b: .0008, e3a: .0002, e3b: .004, e4a: .0025, e4b: .004, e4c: .003, e4d: .0002, e5: .003 }[id];
+      const ap = { e1: t < tSame + .6 ? .004 : lerp(.004, .00006, ease(ramp(t, tSame + .6, tSame + 1.6))), e2a: .0008, e2b: .0008, e3a: .00004, e3b: lerp(.0012, .004, ease(ramp(t, tMed - 1.2, tMed))), e4a: .0025, e4b: .004, e4c: .003, e4d: .00006, e5: t < t27 - 1.2 ? lerp(.0004, .003, ease(ramp(t, S5, t27 - 1.2))) : .003 }[id];
       return { cam: c, dof: { focus, aperture: ap }, grade: { sh: '#4f6a8a', hi: '#ffd9a8', sp: .06, vig: .3 }, exposure: .92, shadow: true };
     },
     ov(t) {
@@ -395,14 +549,16 @@ export default async function () {
       const a81 = vis(t, tFifteen - .05, S3b - .4), a14 = vis(t, t2500 - .05, S3b - .4), shA = ease(ramp(t, tShr - .05, tShr + .45));
       const fig = (yr, txt, col, a, side, extra = '') => `<div style="${CARD};${side}:96px;top:${236 + 10 * (1 - a)}px;opacity:${a};border-left:12px solid ${col}"><div style="font:800 64px/1 Fraunces;color:#2b1e12">${yr}</div><div style="font:700 44px/1.25 Inter;margin-top:6px">${txt}</div>${extra}</div>`;
       if (id === 'e3a') { const pa = proj(w, [A.x, FL + WH + .5, A.z]), pb = proj(w, [B.x, FL + WH + .5, B.z]);
-        if (a81 > .001) h += lead(pa.x, pa.y, 300, 420, a81, '#7a5a10'); if (a14 > .001) h += lead(pb.x, pb.y, 1620, 470, a14, '#a0305e'); }
-      if (a81 > .001) h += fig('1981', 'about 1,560 sq ft', '#e2b81c', a81, 'left');
-      if (a14 > .001 && t > S2b - .05) h += fig('2014', 'over 2,500 sq ft', '#d2457e', a14, 'right', `<div style="overflow:hidden;max-height:${70 * shA}px;opacity:${shA}"><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:4px">smaller since</div></div>`);
-      // the square foot
-      const pA = vis(t, t2020 - .05, S4a - .3);
-      if (pA > .001) h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - pA)}px;opacity:${pA}"><div style="font:800 56px/1 Fraunces;color:#2b1e12">2020 to 2025</div><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:6px">one square foot of new home</div></div>`;
+        if (a81 > .001) h += lead(pa.x, pa.y, 300, 420, a81, '#2f6fc4'); if (a14 > .001) h += lead(pb.x, pb.y, 1620, 470, a14 * (1 - shA * .0), '#5a4a36'); }
+      // the 1981 card carries the blue of its chalk footprint; the 2014 card takes the orange line's "smaller since" on "shrinking"
+      if (a81 > .001) h += fig('1981', 'about 1,560 sq ft', '#3f86e0', a81, 'left');
+      if (a14 > .001 && t > S2b - .05) h += fig('2014', 'over 2,500 sq ft', '#8a6a44', a14, 'right', `<div style="overflow:hidden;max-height:${70 * shA}px;opacity:${shA}"><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:6px;display:flex;align-items:center;gap:14px"><span style="display:inline-block;width:40px;height:10px;border-radius:3px;background:#e8762a"></span>smaller since</div></div>`);
+      // the square foot: one card, the change first
       const qq = vis(t, t38 - .1, S4a - .3);
-      if (qq > .001) h += `<div style="${CARD};right:96px;top:${236 + 10 * (1 - qq)}px;opacity:${qq};border-left:12px solid #c4521f"><div style="font:600 38px/1.2 Inter;color:#4c5866">median price per sq ft</div><div style="font:800 76px/1.05 Fraunces;color:#a8401a">+38%</div><div style="font:600 34px/1.2 Inter;color:#4c5866">about $112 to $155</div></div>`;
+      if (qq > .001) h += `<div style="${CARD};right:96px;top:${236 + 10 * (1 - qq)}px;opacity:${qq};border-left:12px solid #c4521f;padding:14px 26px 16px">
+        <div style="font:800 112px/1 Fraunces;color:#a8401a;letter-spacing:-.01em">+38%</div>
+        <div style="font:700 44px/1.2 Inter;color:#1d2430;margin-top:8px">about $112 → $155</div>
+        <div style="font:600 30px/1.3 Inter;color:#4c5866;margin-top:6px">median price per sq ft · 2020 to 2025</div></div>`;
       // the three causes
       const cause = (n, l1, l2, a) => a > .001 ? `<div style="${CARD};left:96px;top:${236 + 10 * (1 - a)}px;opacity:${a}"><div style="font:800 46px/1.15 Inter">${n} · ${l1}</div><div style="font:600 36px/1.3 Inter;color:#4c5866">${l2}</div></div>` : '';
       if (id === 'e4a') h += cause(1, 'cost to build', 'lumber, labor, materials', vis(t, tBuild - .3, S4b - .1));
@@ -413,7 +569,8 @@ export default async function () {
       // the tag's reading, as a card for the phone
       const r70 = vis(t, t27 - .05), r25 = vis(t, t48 + .1);
       if (r70 > .001) h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - r70)}px;opacity:${r70};background:rgba(246,236,214,.95);color:#2b1e12">
-        <div style="font:600 36px/1.2 Inter;color:#6a4a2a">median new home<br>in years of household income</div>
+        <div style="font:800 30px/1.2 Inter;color:#6a4a2a;letter-spacing:.06em">THE WHOLE PRICE</div>
+        <div style="font:600 34px/1.25 Inter;color:#6a4a2a">median new home ÷<br>a year of household income</div>
         <div style="display:flex;gap:40px;margin-top:8px"><div><div style="font:800 40px/1.2 Inter;color:#7a3f12">1970</div><div style="font:800 72px/1 Fraunces;color:#7a3f12">2.7</div></div>
         <div style="opacity:${r25}"><div style="font:800 40px/1.2 Inter;color:#26303c">2025</div><div style="font:800 72px/1 Fraunces;color:#26303c">4.8</div></div></div></div>`;
       return h;
