@@ -1,0 +1,423 @@
+// Phase 8 · LAY2 · Act 1, sequence E, redesigned: "It isn't the same house, or built in the same places." (115.7 to 170.4 s)
+// Revision 5.2 narration (locked). Units: 1 = 1 foot. No people. LAY.js (the string layout) is kept unchanged.
+//   e1  115.7  Match cut from D: the same folding rule, overhanging the end of a bunk of studs the way it overhung the
+//              table. The camera cranes up and back: a 2014-size timber frame, a 1981-size frame beside it, and the
+//              edge of a new subdivision (lots at different stages, open field beyond) on "built in the same places".
+//   e2  119.9  Eye-height dolly through the 1981 frame's front door (52 x 30 ft = 1,560 sq ft, one level). On "to" the
+//              cut on motion lands at the same step inside the 2014 frame (63.15 x 40 ft = 2,526 sq ft): the room goes on.
+//              Three chalk lines snap the 1981 footprint onto the 2014 subfloor, and "1981" is written in crayon at its back line.
+//   e3  128.8  Both frames from above with their figures; "shrinking since" is a card line only (no figure narrated).
+//              A low glide over the 2014 subfloor to a steel framing square; a carpenter's pencil draws one square
+//              foot; a tag drops into it on "rose": +38%, median price per square foot, 2020 to 2025.
+//   e4  143.4  Three short shots: a bunk of studs empties in a time-lapse while a wall is tilted up next door (cost
+//              to build); a survey pin, and marking paint running down the lot line between the two houses (land);
+//              close on an interest list filling with names, then a pull back to the builder's sign ("lots 12 to 30") on
+//              "the homes available" (competition). Then all three in one view from across the street.
+//   e5  157.4  The price tag hangs in the 2014 frame's front door: 2.7 years of household income in 1970, turned to
+//              4.8 for 2025. Hard cut to T7 at 170.4.
+// The frames are illustrative: median floor areas laid out on one level, not measured houses.
+// Figures: Census Bureau, Characteristics of New Housing (median floor area of new single-family homes sold: 1,560 sq ft
+// in 1981, 2,526 in 2014; median sales price per sq ft 112.47 in 2020, 154.79 in 2025); New Residential Sales; CPS ASEC H-5.
+import { THREE, world, postChain, ease, ease3, ramp, clamp, lerp, V, vis, badges, credit, proj, wfind, wfindEnd, K, breathe } from '../../phase7/anim/rt.js';
+import { std, mesh, box, paper, paperTex, rng } from '../../phase6b/keyframes/lib.js';
+import { makeRule } from '../../phase7c/anim/rule.js';
+
+const SFX = [];
+const W1 = (k, w, n = 0) => wfind(k, w, n), W1e = (k, w, n = 0) => wfindEnd(k, w, n);
+const CARD = 'position:absolute;background:rgba(250,246,238,.93);border-radius:10px;box-shadow:0 4px 18px rgba(30,30,40,.16);padding:12px 20px 14px;color:#1d2430';
+const lead = (ax, ay, bx, by, a, col = '#2a2f3a') => a > .001 ? `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;opacity:${a.toFixed(3)}"><path d="M${ax} ${ay} L${bx} ${by}" stroke="${col}" stroke-width="3" fill="none"/><circle cx="${ax}" cy="${ay}" r="7" fill="${col}"/></svg>` : '';
+const onScreen = (q, m = 40) => q.z < 1 && q.x > -m && q.x < 1920 + m && q.y > -m && q.y < 1080 + m;
+const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const ctex = (c, rep, lin) => { const T = new THREE.CanvasTexture(c); T.colorSpace = lin ? THREE.NoColorSpace : THREE.SRGBColorSpace; T.anisotropy = 16; if (rep) { T.wrapS = T.wrapT = THREE.RepeatWrapping; T.repeat.set(...rep); } return T; };
+
+// time-parameterised camera path (as in WIN2): cubic Hermite through keys {t, p, l, fov, v?, vl?, hold?}
+function tPath(keys) {
+  const n = keys.length, T = keys.map(k => k.t), P = keys.map(k => V(...k.p)), L = keys.map(k => V(...k.l)), F = keys.map(k => k.fov ?? 34);
+  const tanV = (A, vk) => A.map((a, i) => { if (keys[i][vk]) return V(...keys[i][vk]); if (i === 0 || i === n - 1 || keys[i].hold) return V(0, 0, 0);
+    return A[i + 1].clone().sub(A[i - 1]).multiplyScalar(1 / (T[i + 1] - T[i - 1])); });
+  const mP = tanV(P, 'v'), mL = tanV(L, 'vl'), mF = F.map((f, i) => (i === 0 || i === n - 1 || keys[i].hold) ? 0 : (F[i + 1] - F[i - 1]) / (T[i + 1] - T[i - 1]));
+  const H = s => { const s2 = s * s, s3 = s2 * s; return [2 * s3 - 3 * s2 + 1, s3 - 2 * s2 + s, -2 * s3 + 3 * s2, s3 - s2]; };
+  return t => { if (n === 1 || t <= T[0]) return { p: P[0].clone(), l: L[0].clone(), fov: F[0] }; if (t >= T[n - 1]) return { p: P[n - 1].clone(), l: L[n - 1].clone(), fov: F[n - 1] };
+    let i = 0; while (i < n - 2 && t > T[i + 1]) i++; const h = T[i + 1] - T[i], [a, b, c, d] = H((t - T[i]) / h);
+    const hv = (A, M) => A[i].clone().multiplyScalar(a).addScaledVector(M[i], b * h).addScaledVector(A[i + 1], c).addScaledVector(M[i + 1], d * h);
+    return { p: hv(P, mP), l: hv(L, mL), fov: F[i] * a + mF[i] * b * h + F[i + 1] * c + mF[i + 1] * d * h }; };
+}
+
+// ───────── materials drawn on canvases ─────────
+// spruce-pine-fir: pale, planed, long grain, the odd knot and an inked grade mark; four variants so neighbours differ
+function lumberTex(seed) { const c = cv(256, 2048), g = c.getContext('2d'), r = rng(seed);
+  const base = [[224, 199, 152], [214, 187, 139], [228, 206, 162], [209, 184, 140]][seed % 4]; g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, 256, 2048);
+  for (let i = 0; i < 14; i++) { g.fillStyle = `rgba(${150 + r() * 30},${110 + r() * 20},60,${.04 + r() * .06})`; g.fillRect(r() * 256, 0, 10 + r() * 40, 2048); }
+  for (let i = 0; i < 90; i++) { const x0 = r() * 256, a = .05 + r() * .12, amp = 2 + r() * 8, f = 200 + r() * 500, ph = r() * 9; g.strokeStyle = `rgba(${120 + r() * 30},${80 + r() * 20},40,${a})`; g.lineWidth = .6 + r() * 1.6;
+    g.beginPath(); for (let y = 0; y <= 2048; y += 32) { const x = x0 + Math.sin(y / f + ph) * amp; y ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+  const nk = 1 + (r() * 3 | 0); for (let k = 0; k < nk; k++) { const kx = 40 + r() * 176, ky = 100 + r() * 1848, rx = 5 + r() * 10, ry = rx * (1.6 + r());
+    for (let j = 6; j >= 0; j--) { g.fillStyle = `rgba(${120 - j * 6},${78 - j * 4},34,${.06 + .08 * (6 - j) / 6})`; g.beginPath(); g.ellipse(kx, ky, rx * (1 + j * .5), ry * (1 + j * .9), 0, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(78,46,20,.75)'; g.beginPath(); g.ellipse(kx, ky, rx * .7, ry * .6, 0, 0, 7); g.fill(); }
+  if (seed % 2 === 0) { g.save(); g.translate(150, 500 + r() * 1000); g.rotate(-Math.PI / 2); g.fillStyle = 'rgba(46,48,70,.5)'; g.font = '700 34px Inter'; g.fillText('S-P-F  No.2', -100, -14); g.font = '600 26px Inter'; g.fillText('KD-HT · STUD', -96, 22); g.restore(); }
+  return ctex(c); }
+// end grain: growth rings from a pith off the board, saw marks; some ends carry mill paint
+function endTex(seed) { const c = cv(256, 256), g = c.getContext('2d'), r = rng(seed); g.fillStyle = ['#d8b984', '#cfae78', '#dec08e', '#cba871'][seed % 4]; g.fillRect(0, 0, 256, 256);
+  const cx = 128 + (r() < .5 ? -1 : 1) * (220 + r() * 300), cy = 128 + (r() - .5) * 500;
+  for (let rad = 6; rad < 1000; rad += 6 + r() * 5) { g.strokeStyle = `rgba(140,96,50,${.07 + r() * .13})`; g.lineWidth = 1 + r() * 2; g.beginPath(); g.arc(cx, cy, rad, 0, 7); g.stroke(); }
+  for (let i = 0; i < 50; i++) { g.strokeStyle = `rgba(255,240,210,${.04 + r() * .06})`; g.lineWidth = 2; const y = r() * 256; g.beginPath(); g.moveTo(0, y); g.lineTo(256, y + (r() - .5) * 24); g.stroke(); }
+  const vg = g.createRadialGradient(128, 128, 40, 128, 128, 190); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(90,60,30,.18)'); g.fillStyle = vg; g.fillRect(0, 0, 256, 256);
+  if (seed % 4 === 0) { g.fillStyle = 'rgba(70,120,96,.10)'; g.fillRect(0, 0, 256, 256); }
+  return ctex(c); }
+// oriented strand board, two 4 x 8 sheets per tile (seams staggered), nail lines on 16 in centres with blue chalk, ink marks
+function osbTex() { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(19); g.fillStyle = '#c29a62'; g.fillRect(0, 0, 2048, 2048);
+  for (let i = 0; i < 26000; i++) { const x = r() * 2048, y = r() * 2048, L = 26 + r() * 80, W = 6 + r() * 12, a = (r() - .5) * .5, k = r();
+    g.fillStyle = `rgba(${182 + k * 44 | 0},${142 + k * 38 | 0},${86 + k * 34 | 0},${.32 + r() * .3})`; g.save(); g.translate(x, y); g.rotate(a); g.fillRect(-L / 2, -W / 2, L, W); g.restore(); }
+  for (let i = 0; i < 1300; i++) { g.fillStyle = `rgba(100,66,32,${.12 + r() * .16})`; g.save(); g.translate(r() * 2048, r() * 2048); g.rotate((r() - .5) * .6); g.fillRect(0, 0, 14 + r() * 40, 3 + r() * 4); g.restore(); }
+  const px = 256; // px per foot
+  for (let x = 0; x < 2048; x += px * 4 / 3) { g.strokeStyle = 'rgba(70,110,170,.22)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x + 4, 0); g.lineTo(x + 6, 2048); g.stroke();
+    for (let y = 30; y < 2048; y += px / 2) { g.fillStyle = 'rgba(60,62,66,.85)'; g.beginPath(); g.arc(x + 5, y + (r() - .5) * 6, 4.5, 0, 7); g.fill(); g.fillStyle = 'rgba(210,210,215,.5)'; g.beginPath(); g.arc(x + 4, y - 1, 1.6, 0, 7); g.fill(); } }
+  g.fillStyle = 'rgba(50,30,14,.6)'; g.fillRect(0, 0, 2048, 5); g.fillRect(0, 1024, 2048, 5); g.fillRect(0, 0, 5, 1024); g.fillRect(1024, 1024, 5, 1024);
+  g.save(); g.fillStyle = 'rgba(60,70,120,.4)'; g.font = '700 46px Inter'; for (const [x, y] of [[300, 420], [1300, 1520]]) { g.fillText('RATED SUBFLOOR', x, y); g.font = '600 38px Inter'; g.fillText('23/32 IN · 24 OC · EXPOSURE 1', x, y + 50); g.font = '700 46px Inter'; } g.restore();
+  for (let i = 0; i < 18; i++) { const x = r() * 2048, y = r() * 2048, rg = g.createRadialGradient(x, y, 0, x, y, 60 + r() * 120); rg.addColorStop(0, 'rgba(90,70,50,.10)'); rg.addColorStop(1, 'rgba(90,70,50,0)'); g.fillStyle = rg; g.fillRect(x - 200, y - 200, 400, 400); }
+  return c; }
+// concrete: form-board seams and tie holes
+function concTex() { const c = cv(1024, 256), g = c.getContext('2d'), r = rng(3); g.fillStyle = '#b3aea3'; g.fillRect(0, 0, 1024, 256);
+  for (let i = 0; i < 9000; i++) { const v = (r() - .5) * 40; g.fillStyle = v > 0 ? `rgba(255,255,250,${v / 255})` : `rgba(40,40,40,${-v / 255})`; g.fillRect(r() * 1024, r() * 256, 1 + r() * 3, 1 + r() * 2); }
+  for (let x = 0; x < 1024; x += 256) { g.fillStyle = 'rgba(80,80,80,.25)'; g.fillRect(x, 0, 2, 256); for (const y of [70, 180]) { g.fillStyle = 'rgba(60,60,60,.6)'; g.beginPath(); g.arc(x + 128, y, 5, 0, 7); g.fill(); } }
+  g.fillStyle = 'rgba(70,60,50,.25)'; g.fillRect(0, 226, 1024, 30); return ctex(c, [1, 1]); }
+// a soft detail texture (linear data, mean about .5) multiplied into big ground maps at a much finer repeat
+function detailTex(seed, amp = 60) { const c = cv(1024, 1024), g = c.getContext('2d'), r = rng(seed); g.fillStyle = 'rgb(128,128,128)'; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 40000; i++) { const v = 128 + (r() - .5) * amp; g.fillStyle = `rgb(${v | 0},${v | 0},${v | 0})`; g.fillRect(r() * 1024, r() * 1024, 1 + r() * 4, 1 + r() * 3); }
+  for (let i = 0; i < 2500; i++) { const v = 128 + (r() - .5) * amp * 1.6; g.fillStyle = `rgb(${v | 0},${v | 0},${v | 0})`; g.beginPath(); g.arc(r() * 1024, r() * 1024, 1 + r() * 4, 0, 7); g.fill(); }
+  return ctex(c, null, true); }
+function detailMat(map, det, rep, o = {}) { const m = std({ map, roughness: .97, ...o }); m.onBeforeCompile = sh => { sh.uniforms.detMap = { value: det }; sh.uniforms.detRep = { value: rep };
+  sh.fragmentShader = 'uniform sampler2D detMap; uniform float detRep;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= texture2D(detMap, vMapUv * detRep).rgb * 2.0;'); }; return m; }
+
+export default async function () {
+  await document.fonts.load('800 60px Inter'); await document.fonts.load('600 40px Inter'); await document.fonts.load('800 60px Fraunces');
+  const w = await world({ fov: 34, exposure: .9, envIntensity: .38 });
+  const sc = w.scene; w.camera.near = .05; w.camera.far = 3000;
+  sc.fog = new THREE.Fog('#e2d6c6', 260, 1900);
+
+  // ───────── timing ─────────
+  const T0 = K('c1_05.1').s - .2, tSame = W1('c1_05.1', 'same'), tPlaces = W1('c1_05.1', 'places.');
+  const tNew = K('c1_05.2').s, tFifteen = W1('c1_05.2', 'fifteen'), t1981 = W1('c1_05.2', '1981'), tTo = W1('c1_05.2', 'to'), t2500 = W1('c1_05.2', '2,500'), t2014 = W1('c1_05.2', '2014.');
+  const tShr = W1('c1_05.3', 'shrinking'), t2020 = W1('c1_05.3', '2020'), tMed = W1('c1_05.3', 'median'), tPrice = W1('c1_05.3', 'price'), tSq = W1('c1_05.3', 'square'), tRose = W1('c1_05.3', 'rose'), t38 = W1('c1_05.3', '38%.');
+  const tBeyond = K('c1_06b.1').s, tAnew = W1('c1_06b.1', 'a'), tBuild = W1('c1_06b.1', 'build,'), tWhat2 = W1('c1_06b.1', 'what', 1), tLand = W1('c1_06b.1', 'land'), tAnd = W1('c1_06b.1', 'and');
+  const tComp = W1('c1_06b.1', 'competing'), tAvail = W1('c1_06b.1', 'available'), tAny = K('c1_06b.2').s, tPush = W1('c1_06b.2', 'push'), tFilm = W1('c1_06b.2', 'film');
+  const tPay = K('c1_07.1').s, t27 = W1('c1_07.1', '2.7'), t1970 = W1('c1_07.1', '1970,'), t48 = W1('c1_07.1', '4.8'), t2025 = W1('c1_07.1', '2025.'), END = K('c1_08.1').s - .2;
+  // shots: e1 match and crane, e2a 1981 dolly, e2b 2014 dolly, e3a both from above, e3b the square foot, e4a bunk, e4b pin, e4c sign, e4d all three, e5 door tag
+  const S2a = tNew, S2b = tTo, S3a = t2014, S3b = t2020 - .1, S4a = tAnew - .02, S4b = tWhat2 - .04, S4c = tAnd - .02, S4d = tAny - .05, S5 = tPay - .2;
+  const shotOf = t => t < S2a ? 'e1' : t < S2b ? 'e2a' : t < S3a ? 'e2b' : t < S3b ? 'e3a' : t < S4a ? 'e3b' : t < S4b ? 'e4a' : t < S4c ? 'e4b' : t < S4d ? 'e4c' : t < S5 ? 'e4d' : 'e5';
+
+  // ───────── sky, haze, distant trees, ground ─────────
+  { const c = cv(16, 1024), g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 1024);
+    gr.addColorStop(0, '#6f8db4'); gr.addColorStop(.32, '#9fb3c9'); gr.addColorStop(.47, '#dcd6cb'); gr.addColorStop(.5, '#efd8b8'); gr.addColorStop(.53, '#d9cdbd'); gr.addColorStop(1, '#bfb2a0'); g.fillStyle = gr; g.fillRect(0, 0, 16, 1024);
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(2800, 48, 24), new THREE.MeshBasicMaterial({ map: ctex(c), side: THREE.BackSide, fog: false, depthWrite: false })); sky.renderOrder = -10; sc.add(sky); }
+  { const TC = cv(4096, 512), tg = TC.getContext('2d'), rr = rng(23);
+    const band = (col, base, amp, n, alpha) => { tg.fillStyle = col; tg.globalAlpha = alpha; for (let i = 0; i < n; i++) { const x = rr() * 4096, rad = 10 + rr() * amp, y = base - rr() * amp * 1.5; tg.beginPath(); tg.arc(x, y, rad, 0, 7); tg.fill(); tg.fillRect(x - rad * .9, y, rad * 1.8, 512 - y); } tg.globalAlpha = 1; };
+    band('#aab0ad', 330, 34, 900, .55); band('#8f9a8e', 365, 36, 1100, .8); band('#76826f', 400, 30, 1200, .95); tg.fillStyle = '#76826f'; tg.fillRect(0, 410, 4096, 102);
+    const T = ctex(TC); T.wrapS = THREE.RepeatWrapping; T.repeat.set(3, 1);
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(1500, 1500, 120, 96, 1, true), new THREE.MeshBasicMaterial({ map: T, transparent: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+    cyl.position.set(0, 52, 0); cyl.renderOrder = -9; sc.add(cyl); }
+  const detD = detailTex(7, 70), detG = detailTex(8, 90);
+  // the graded ground of the subdivision: big-scale tones, blade passes, tyre tracks; fine grit from the detail map
+  { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(11); g.fillStyle = '#ab8e6c'; g.fillRect(0, 0, 2048, 2048);
+    for (let i = 0; i < 900; i++) { const x = r() * 2048, y = r() * 2048, rad = 20 + r() * 120, rg = g.createRadialGradient(x, y, 0, x, y, rad), k = r(); rg.addColorStop(0, `rgba(${k > .5 ? '196,170,134' : '128,100,72'},${.12 + r() * .14})`); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - rad, y - rad, 2 * rad, 2 * rad); }
+    for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(90,66,40,${.04 + r() * .05})`; g.lineWidth = 8 + r() * 16; const y = r() * 2048; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(700, y + (r() - .5) * 60, 1400, y + (r() - .5) * 60, 2048, y + (r() - .5) * 40); g.stroke(); }
+    for (const x0 of [1050, 1090]) { g.strokeStyle = 'rgba(70,50,30,.10)'; g.lineWidth = 9; g.beginPath(); g.moveTo(x0, 2048); g.bezierCurveTo(x0 - 40, 1600, x0 + 120, 1300, x0 + 80, 900); g.stroke(); }
+    const dirt = detailMat(ctex(c), detD, 26);
+    const pad = mesh(new THREE.PlaneGeometry(420, 420), dirt, 10, 0, 10, sc); pad.rotation.x = -Math.PI / 2; pad.castShadow = false; }
+  { const c = cv(1024, 1024), g = c.getContext('2d'), r = rng(12); g.fillStyle = '#8e8a5a'; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 1600; i++) { const x = r() * 1024, y = r() * 1024, rad = 8 + r() * 60, k = r(); g.fillStyle = `rgba(${k > .5 ? '170,158,104' : '96,104,62'},${.15 + r() * .2})`; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill(); }
+    const fld = mesh(new THREE.PlaneGeometry(6000, 6000), detailMat(ctex(c, [8, 8]), detG, 120), 0, -.08, 0, sc); fld.rotation.x = -Math.PI / 2; fld.castShadow = false; }
+  // weeds along the edges of the graded ground (instanced blades)
+  { const geo = new THREE.ConeGeometry(.08, 1.1, 3), mat = std({ color: '#76784a', roughness: 1 }), N = 9000, im = new THREE.InstancedMesh(geo, mat, N), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), r = rng(5); let k = 0;
+    while (k < N) { const x = -200 + r() * 420, z = -420 + r() * 900; const inPad = x > -200 && x < 220 && z > -200 && z < 220; if (inPad && !(z < -64 || x < -170 || x > 190)) continue; if (z > 46 && z < 76) continue;
+      e.set((r() - .5) * .6, r() * 6, (r() - .5) * .6); q.setFromEuler(e); const s = .5 + r() * 1.4; M.compose(V(x, .5 * s, z), q, V(s, s, s)); im.setMatrixAt(k++, M); } im.castShadow = false; im.receiveShadow = true; sc.add(im); }
+
+  // the street, a curb and a sidewalk on the house side; it stops in raw ground to the left (the edge of the subdivision)
+  const asph = std({ map: (() => { const c = cv(1024, 256), g = c.getContext('2d'), r = rng(8); g.fillStyle = '#505154'; g.fillRect(0, 0, 1024, 256); for (let i = 0; i < 30000; i++) { const v = (r() - .5) * 50; g.fillStyle = v > 0 ? `rgba(255,255,255,${v / 255})` : `rgba(0,0,0,${-v / 255})`; g.fillRect(r() * 1024, r() * 256, 1 + r() * 2, 1 + r() * 2); } return ctex(c, [24, 3]); })(), roughness: .92 });
+  const concM = std({ map: (() => { const c = cv(512, 128), g = c.getContext('2d'), r = rng(4); g.fillStyle = '#c6c1b5'; g.fillRect(0, 0, 512, 128); for (let i = 0; i < 6000; i++) { const v = (r() - .5) * 30; g.fillStyle = v > 0 ? `rgba(255,255,255,${v / 255})` : `rgba(0,0,0,${-v / 255})`; g.fillRect(r() * 512, r() * 128, 1 + r() * 2, 1); } g.fillStyle = 'rgba(60,60,60,.35)'; for (let x = 0; x < 512; x += 102) g.fillRect(x, 0, 2, 128); return ctex(c, [50, 1]); })(), roughness: .85 });
+  { const road = mesh(new THREE.PlaneGeometry(520, 28), asph, 130, .03, 61.5, sc); road.rotation.x = -Math.PI / 2; road.castShadow = false;
+    box(520, .5, 1.0, concM, 130, .25, 47.0, sc).castShadow = false; const walk = mesh(new THREE.PlaneGeometry(520, 4.5), concM, 130, .06, 44.2, sc); walk.rotation.x = -Math.PI / 2; walk.castShadow = false;
+    box(1.0, .5, 28, concM, 130, .25, 75.5, sc); const walk2 = mesh(new THREE.PlaneGeometry(520, 4.5), concM, 130, .06, 78.6, sc); walk2.rotation.x = -Math.PI / 2;
+    // the end of the paving: barricade
+    const bar = new THREE.Group(); sc.add(bar); bar.position.set(-128, 0, 61.5); const st = std({ map: (() => { const c = cv(512, 64), g = c.getContext('2d'); for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#f2efe8' : '#d8602a'; g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32 + 32, 0); g.lineTo(i * 32, 64); g.lineTo(i * 32 - 32, 64); g.fill(); } return ctex(c); })(), roughness: .6 });
+    for (const y of [3.0, 4.4]) box(.15, .8, 20, st, 0, y, 0, bar); for (const z of [-9, 9]) box(.3, 5, .3, std({ color: '#d8d2c4' }), 0, 2.5, z, bar); }
+  // street lights along the sidewalk
+  for (const x of [-84, 118, 236]) { const g = new THREE.Group(); sc.add(g); g.position.set(x, 0, 45.8); mesh(new THREE.CylinderGeometry(.22, .3, 24, 10), std({ color: '#7d7f80', metalness: .6, roughness: .45 }), 0, 12, 0, g);
+    const arm = box(.3, .3, 6, std({ color: '#7d7f80', metalness: .6, roughness: .45 }), 0, 23.8, 3, g); box(1.2, .4, 2, std({ color: '#5d5f60', metalness: .5, roughness: .4 }), 0, 23.6, 6, g); }
+  // utility poles and wires along the back of the field
+  { const pm = std({ color: '#6a5442', roughness: .9 }), xs = [-260, -110, 40, 190, 340]; for (const x of xs) { mesh(new THREE.CylinderGeometry(.5, .65, 38, 8), pm, x, 19, -190, sc); box(9, .5, .5, pm, x, 35, -190, sc); }
+    const wm = std({ color: '#2b2b2b', roughness: .6 }); for (let i = 0; i < xs.length - 1; i++) for (const dx of [-4, 0, 4]) { const a = V(xs[i] + dx, 35.3, -190), b = V(xs[i + 1] + dx, 35.3, -190);
+      const crv = new THREE.CatmullRomCurve3([a, a.clone().lerp(b, .25).add(V(0, -2.6, 0)), a.clone().lerp(b, .5).add(V(0, -3.6, 0)), a.clone().lerp(b, .75).add(V(0, -2.6, 0)), b]);
+      const tb = mesh(new THREE.TubeGeometry(crv, 24, .06, 4), wm, 0, 0, 0, sc); tb.castShadow = false; } }
+
+  // ───────── framing: every stick is an instance of one unit box (long axis y), in four lumber variants ─────────
+  const LT = [0, 1, 2, 3].map(i => lumberTex(i + 2)), ET = [0, 1, 2, 3].map(i => endTex(i + 5));
+  const sideM = LT.map(t => std({ map: t, roughness: .72 })), endM = ET.map(t => std({ map: t, roughness: .8 }));
+  const unit = new THREE.BoxGeometry(1, 1, 1);
+  const Mx = new THREE.Matrix4(), Q = new THREE.Quaternion(), QX = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -Math.PI / 2), QZ = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), Math.PI / 2);
+  // a stick: centre, axis ('y' upright, 'x' or 'z' lying), length, and its section (a: across, b: through; for lying sticks a is the height)
+  function sticks() { const L = []; const add = (x, y, z, axis, len, a, b) => { if (len > .01) L.push([x, y, z, axis, len, a, b]); }; return { L, add }; }
+  function build(L, parent, seed = 1) { const r = rng(seed), buckets = [[], [], [], []]; L.forEach(s => buckets[(r() * 4) | 0].push(s));
+    return buckets.map((B, k) => { const im = new THREE.InstancedMesh(unit, [sideM[k], sideM[k], endM[k], endM[k], sideM[k], sideM[k]], Math.max(1, B.length)); im.count = B.length;
+      B.forEach((s, i) => { const [x, y, z, axis, len, a, b] = s; const q = axis === 'y' ? Q.identity() : axis === 'x' ? QX : QZ, sc3 = axis === 'y' ? V(a, len, b) : axis === 'x' ? V(a, len, b) : V(b, len, a);
+        Mx.compose(V(x, y, z), q, sc3); im.setMatrixAt(i, Mx); const k2 = .9 + r() * .1; im.setColorAt(i, new THREE.Color(k2, k2 * (.97 + r() * .03), k2 * (.93 + r() * .06))); });
+      im.castShadow = im.receiveShadow = true; im.userData.list = B; parent.add(im); return im; }); }
+
+  const FL = 1.96, ST = 7.72, PT = .125, WT = .292, WH = PT + ST + 2 * PT;   // floor level; stud length; plate; wall thickness; wall height
+  const oc = 4 / 3;
+  // a wall from (x0, z0) to (x1, z1) along x or z, openings [{at, w, h, sill}] measured from the start
+  function wall(S, x0, z0, x1, z1, opens = [], y0 = FL) { const along = Math.abs(x1 - x0) > Math.abs(z1 - z0) ? 'x' : 'z', len = along === 'x' ? Math.abs(x1 - x0) : Math.abs(z1 - z0), dir = along === 'x' ? Math.sign(x1 - x0) : Math.sign(z1 - z0);
+    const at = s => along === 'x' ? [x0 + dir * s, z0] : [x0, z0 + dir * s];
+    const stud = (s, h = ST, yb = y0 + PT) => { const [x, z] = at(s); S.add(x, yb + h / 2, z, 'y', h, along === 'x' ? .125 : WT, along === 'x' ? WT : .125); };
+    const flat = (s0, s1, y, h = PT, thick = WT) => { const [xa, za] = at(s0), [xb, zb] = at(s1); for (let s = s0; s < s1 - .01; s += 14) { const e = Math.min(s1, s + 14), [xc, zc] = at((s + e) / 2);
+      S.add(xc, y, zc, along, e - s - .012, h, thick); } };
+    // bottom plate (cut at doors), double top plate
+    const cuts = opens.filter(o => !o.sill).map(o => [o.at - .07, o.at + o.w + .07]).sort((a, b) => a[0] - b[0]); let s0 = 0; for (const [a, b] of cuts) { flat(s0, a, y0 + PT / 2); s0 = b; } flat(s0, len, y0 + PT / 2);
+    flat(0, len, y0 + PT + ST + PT / 2); flat(0, len, y0 + PT + ST + 1.5 * PT);
+    const inOpen = s => opens.some(o => s > o.at - .2 && s < o.at + o.w + .2);
+    for (let s = .0625; s < len; s += oc) if (!inOpen(s)) stud(s); stud(len - .0625); stud(.25); stud(len - .25);
+    for (const o of opens) { const hh = o.h ?? 6.83, hd = .77, sill = o.sill || 0;
+      stud(o.at - .0625 - .125); stud(o.at + o.w + .0625 + .125);                                   // kings
+      stud(o.at - .0625, hh - PT, y0 + PT); stud(o.at + o.w + .0625, hh - PT, y0 + PT);            // jacks
+      flat(o.at - .125, o.at + o.w + .125, y0 + hh + hd / 2, hd);                                    // header
+      for (let s = o.at + .6; s < o.at + o.w - .2; s += oc) { const top = y0 + PT + ST, hb = y0 + hh + hd; if (top - hb > .05) stud(s, top - hb, hb); }
+      if (sill) { flat(o.at, o.at + o.w, y0 + sill - PT / 2); for (let s = o.at + .4; s < o.at + o.w - .2; s += oc) stud(s, sill - PT * 2, y0 + PT); } } }
+  // a platform: concrete stem wall, sill, rim board and a 23/32 subfloor
+  const osbC = osbTex(), conc = concTex();
+  function platform(cx, cz, W, D, parent, S) { const osb = std({ map: ctex(osbC, [W / 8, D / 8]), roughness: .82 });
+    const top = box(W, .06, D, osb, cx, FL - .03, cz, parent);
+    top.material = [std({ color: '#b08c5c', roughness: .9 }), std({ color: '#b08c5c', roughness: .9 }), osb, std({ color: '#2e2620' }), std({ color: '#b08c5c', roughness: .9 }), std({ color: '#b08c5c', roughness: .9 })];
+    const cm = std({ map: conc, roughness: .9 });
+    for (const [x, z, w2, d2] of [[cx, cz + D / 2 - .33, W, .67], [cx, cz - D / 2 + .33, W, .67], [cx - W / 2 + .33, cz, .67, D], [cx + W / 2 - .33, cz, .67, D]]) { const b = box(w2, 1.4, d2, cm, x, .3, z, parent); }
+    const dark = box(W - 1.4, .9, D - 1.4, std({ color: '#2a241e', roughness: 1 }), cx, .55, cz, parent); dark.castShadow = false;
+    // sill and rim (sticks), so they carry grain and end grain like the rest
+    for (const [x0, z0, x1, z1] of [[cx - W / 2, cz + D / 2, cx + W / 2, cz + D / 2], [cx - W / 2, cz - D / 2, cx + W / 2, cz - D / 2], [cx - W / 2, cz - D / 2, cx - W / 2, cz + D / 2], [cx + W / 2, cz - D / 2, cx + W / 2, cz + D / 2]]) {
+      const along = z0 === z1 ? 'x' : 'z', len = along === 'x' ? W : D, n = Math.ceil(len / 14);
+      for (let i = 0; i < n; i++) { const a = i / n, b2 = (i + 1) / n, mx = lerp(x0, x1, (a + b2) / 2), mz = lerp(z0, z1, (a + b2) / 2), inset = .0625, ox = along === 'z' ? (x0 < cx ? inset : -inset) : 0, oz = along === 'x' ? (z0 < cz ? inset : -inset) : 0;
+        S.add(mx + ox, FL - .06 - .385, mz + oz, along, len / n - .012, .77, .125); S.add(mx + ox * 3, 1.0 + .0625 + .1, mz + oz * 3, along, len / n - .012, .125, .46); } }
+    return top; }
+  // a house frame on its platform; walls and partitions in house coordinates (x across, z from front (+) to back (-))
+  function house(cx, cz, W, D, plan, parent, seed, { front = 1 } = {}) { const S = sticks(); platform(cx, cz, W, D, parent, S);
+    const X = x => cx + x * front, Z = z => cz + z * front, hw = W / 2, hd = D / 2;
+    const ext = [[[-hw, hd], [hw, hd], plan.front], [[hw, -hd], [-hw, -hd], plan.back], [[-hw, -hd + WT], [-hw, hd - WT], plan.left], [[hw, hd - WT], [hw, -hd + WT], plan.right]];
+    const inset = (a, b) => { const along = Math.abs(b[0] - a[0]) > .1 ? 'x' : 'z'; return along === 'x' ? [[a[0], a[1] - Math.sign(a[1]) * WT / 2], [b[0], b[1] - Math.sign(b[1]) * WT / 2]] : [[a[0] - Math.sign(a[0]) * WT / 2, a[1]], [b[0] - Math.sign(b[0]) * WT / 2, b[1]]]; };
+    for (const [a, b, op] of ext) { const [a2, b2] = inset(a, b); wall(S, X(a2[0]), Z(a2[1]), X(b2[0]), Z(b2[1]), op || []); }
+    for (const [a, b, op] of plan.parts) wall(S, X(a[0]), Z(a[1]), X(b[0]), Z(b[1]), op || []);
+    return build(S.L, parent, seed); }
+  const win = (at, w = 3, sill = 3.0, h = 6.83) => ({ at, w, sill, h }), door = (at, w = 3.17, h = 6.83) => ({ at, w, h });
+  // 1981 (A): 52 x 30 = 1,560 sq ft · 2014 (B): 63.15 x 40 = 2,526 sq ft · both laid out on one level, fronts on one line (z = 20)
+  const A = { x: -46, z: 5, W: 52, D: 30 }, B = { x: 22, z: 0, W: 63.15, D: 40 };
+  const planA = { front: [win(5), win(11), door(24.4), win(36), win(43)], back: [win(6), win(14), door(23, 6), win(38), win(45)], left: [win(8), win(19)], right: [win(8), win(19)],
+    parts: [[[6, 15 - WT], [6, -15 + WT], [door(4.5, 2.67), door(13.5, 2.67)]], [[-26 + WT, -3], [6 - WT / 2, -3], [door(18, 6)]], [[6 + WT / 2, 1], [26 - WT, 1], [door(4, 2.67)]], [[16, 1 - WT / 2], [16, -15 + WT], [door(3, 2.67)]]] };
+  const planB = { front: [win(5), win(11), win(19), door(29.99), win(41), win(49), win(56)], back: [win(6), win(14), win(22), door(28.6, 6), win(41), win(50), win(57)], left: [win(8), win(17), win(28)], right: [win(8), win(17), win(28)],
+    parts: [[[9, 20 - WT], [9, -20 + WT], [door(6, 2.67), door(19, 2.67), door(31, 2.67)]], [[-31.575 + WT, -8], [-12, -8], [door(6, 2.67)]], [[9 + WT / 2, 3], [31.575 - WT, 3], [door(5, 2.67)]], [[20, 3 - WT / 2], [20, -20 + WT], [door(4, 2.67), door(16, 2.67)]], [[9 + WT / 2, -9], [20 - WT / 2, -9]]] };
+  const gA = new THREE.Group(), gB = new THREE.Group(); sc.add(gA, gB);
+  house(A.x, A.z, A.W, A.D, planA, gA, 31); house(B.x, B.z, B.W, B.D, planB, gB, 32);
+  // other lots: a foundation to the left, a deck with a wall about to be tilted up on the right, and frames further along and across the street
+  { const S = sticks(); platform(-118, 5, 46, 30, sc, S); build(S.L, sc, 41); }
+  const N = { x: 96, z: 2, W: 50, D: 34 }; let tiltW; { const S = sticks(); platform(N.x, N.z, N.W, N.D, sc, S); wall(S, N.x - N.W / 2 + WT / 2, N.z - N.D / 2 + WT, N.x - N.W / 2 + WT / 2, N.z + N.D / 2 - WT, [win(6), win(18)]); wall(S, N.x - N.W / 2, N.z - N.D / 2 + WT / 2, N.x + N.W / 2, N.z - N.D / 2 + WT / 2, [win(8), win(30)]); build(S.L, sc, 42);
+    tiltW = new THREE.Group(); tiltW.position.set(N.x, FL, N.z + N.D / 2 - WT / 2); sc.add(tiltW); const T = sticks(); wall(T, -N.W / 2 + 2, 0, N.W / 2 - 2, 0, [win(6), win(14), door(22), win(33)], 0); build(T.L, tiltW, 43); }
+  house(170, 2, 54, 34, planA, sc, 44); house(-40, 104, 56, 36, planA, sc, 45, { front: -1 }); house(40, 108, 60, 40, planB, sc, 46, { front: -1 });
+  // a portable toilet on the next lot by the street, a stack of block for a step at each front door
+  const blockM = std({ color: '#9d9a92', roughness: .95 }); for (const hx of [A.x, B.x]) for (const [y, z] of [[.33, 21.4], [.33, 22.7], [1.0, 21.4]]) box(2.6, .66, 1.3, blockM, hx, y, z, sc);
+
+  // ───────── the bunk of studs in front of the 2014 frame (the rule lies on it at the cut) ─────────
+  const BK = { x: 44, z: 31, len: 7.72, nW: 12, nL: 18 }, bw = .2917, bt = .125, dun = .29, BTOP = dun + BK.nL * bt, BX1 = BK.x + BK.len / 2, BZ1 = BK.z + BK.nW * bw / 2;
+  const bunk = new THREE.Group(); sc.add(bunk);
+  const bS = sticks(); for (let l = 0; l < BK.nL; l++) for (let i = 0; i < BK.nW; i++) bS.add(BK.x + (rng(l * 31 + i)() - .5) * .04, dun + bt * (l + .5), BK.z - BK.nW * bw / 2 + bw * (i + .5), 'x', BK.len, bt - .002, bw - .003);
+  for (const x of [-2.9, 0, 2.9]) bS.add(BK.x + x, dun / 2, BK.z, 'z', 4.2, dun, dun);
+  const bunkIM = build(bS.L, bunk, 51);
+  const bandM = std({ color: '#9aa1a8', metalness: .55, roughness: .42 });
+  const bands = [-2.3, 2.3].map(dx => { const g = new THREE.Group(); bunk.add(g); const H = BK.nL * bt + .02, Wd = BK.nW * bw + .02; box(.1, .012, Wd, bandM, BK.x + dx, BTOP + .006, BK.z, g); box(.07, H, .012, bandM, BK.x + dx, dun + H / 2, BK.z + Wd / 2, g); box(.07, H, .012, bandM, BK.x + dx, dun + H / 2, BK.z - Wd / 2, g); return g; });
+  // a mill tag stapled to an end
+  { const c = cv(480, 320), g = c.getContext('2d'); g.fillStyle = '#f4f2ec'; g.fillRect(0, 0, 480, 320); g.fillStyle = '#1d2228'; g.font = '800 44px Inter'; g.fillText('SPF  2X4  STUD', 24, 64); g.font = '600 32px Inter'; g.fillText('92-5/8 IN · KD-HT · No.2', 24, 112); g.fillText('216 PCS', 24, 156);
+    for (let i = 0; i < 60; i++) { g.fillRect(24 + i * 7 + (i % 3), 190, i % 4 ? 3 : 5, 90); }
+    const mt = mesh(new THREE.PlaneGeometry(.5, .333), std({ map: ctex(c), roughness: .5 }), BK.x - BK.len / 2 - .03, dun + bt * 9.5, BK.z + .55, bunk); mt.rotation.y = -Math.PI / 2 - .04; mt.rotation.z = .03; }
+  // the same folding rule as sequence D, ten leaves open, the last one past the end; the red pencil tick at 9.545
+  const rule = makeRule({ n: 10, L: .5, W: .06, T: .016, style: 'y2025', seed: 15 }); rule.group.position.set(BX1 - 4.5, BTOP, BZ1 - .34); sc.add(rule.group); rule.setOpen(10); rule.leaves[9].rotation.z = -.05;
+  { const tk = new THREE.Mesh(new THREE.PlaneGeometry(.012, .07), new THREE.MeshBasicMaterial({ color: '#b3261e', polygonOffset: true, polygonOffsetFactor: -2 })); tk.rotation.x = -Math.PI / 2; tk.position.set(.545 * .5, .016 / 2 + .0015, 0); rule.leaves[9].add(tk); }
+
+  // ───────── the square foot: a steel framing square on the 2014 subfloor, a carpenter's pencil, graphite lines, a tag ─────────
+  const SQ = V(B.x - 9, FL, 9);
+  const fsq = new THREE.Group(); fsq.position.copy(SQ); fsq.rotation.y = .06; sc.add(fsq); fsq.updateMatrixWorld(true);
+  const sqTex = (len, wd) => { const c = cv(2048, Math.round(2048 * wd / len)), g = c.getContext('2d'), H2 = c.height; g.fillStyle = '#9ea3a6'; g.fillRect(0, 0, 2048, H2); const gr = g.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(1, 'rgba(0,0,0,.12)'); g.fillStyle = gr; g.fillRect(0, 0, 2048, H2);
+    const px = 2048 / (len * 12); g.fillStyle = '#1c1f22'; for (let i = 0; i <= len * 12 * 8; i++) { const x = i * px / 8, h = i % 8 === 0 ? H2 * .32 : i % 4 === 0 ? H2 * .2 : i % 2 === 0 ? H2 * .14 : H2 * .09; g.fillRect(x, 0, 1.4, h); g.fillRect(x, H2 - h, 1.4, h); }
+    g.font = `700 ${H2 * .22}px Inter`; for (let i = 1; i < len * 12; i++) g.fillText(String(i), i * px - H2 * .08, H2 * .62); return ctex(c); };
+  const steel = (len, wd, tex) => std({ map: tex, metalness: .75, roughness: .38 });
+  const blade = mesh(new THREE.BoxGeometry(2, .012, .167), steel(2, .167, sqTex(2, .167)), 1, .006, -.0835, fsq), tongue = mesh(new THREE.BoxGeometry(.125, .012, 1.333), steel(1.333, .125, sqTex(1.333, .125)), .0625, .006, -.6665, fsq);
+  tongue.material.map.rotation = Math.PI / 2; tongue.material.map.center.set(.5, .5);
+  const IC = V(.125, 0, -.167);   // inner corner of the L, in the square's frame
+  const gline = new THREE.MeshBasicMaterial({ color: '#3d3f44', transparent: true, opacity: .85, polygonOffset: true, polygonOffsetFactor: -3 });
+  const sides = [[IC, IC.clone().add(V(1, 0, 0))], [IC, IC.clone().add(V(0, 0, -1))], [IC.clone().add(V(0, 0, -1)), IC.clone().add(V(1, 0, -1))], [IC.clone().add(V(1, 0, 0)), IC.clone().add(V(1, 0, -1))]].map(([a, b]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, .02), gline); m.rotation.x = -Math.PI / 2; m.position.y = .002; fsq.add(m); return { m, a, b }; });
+  const pencil = new THREE.Group(); fsq.add(pencil); { const pm = std({ color: '#c23b22', roughness: .45 }); const body = box(.58, .04, .1, pm, -.29, 0, 0, pencil); const wood2 = box(.06, .03, .07, std({ color: '#d8b98a', roughness: .8 }), .02, 0, 0, pencil); box(.03, .012, .03, std({ color: '#2a2a2c', metalness: .4 }), .06, 0, 0, pencil);
+    const c = cv(512, 96), g = c.getContext('2d'); g.fillStyle = '#c23b22'; g.fillRect(0, 0, 512, 96); g.fillStyle = 'rgba(255,240,220,.8)'; g.font = '800 44px Inter'; g.fillText('CARPENTER', 60, 64); body.material = [pm, pm, std({ map: ctex(c), roughness: .45 }), pm, pm, pm]; }
+  const tagT = paperTex(720, 380, [{ t: 'median price per sq ft', size: 46, weight: 600, color: '#5b4a36' }, { t: '+38%', size: 150, weight: 800, color: '#a8401a', gap: 0, font: 'Fraunces' }, { t: '2020 to 2025', size: 48, weight: 700, color: '#2b1e12', gap: 6 }], { pad: 30, bg: '#d9c7a0', hole: [660, 56], seed: 5 });
+  const sqTag = paper(tagT, .62, .33, { curl: .015 }); sqTag.rotation.set(-Math.PI / 2, 0, .12); sc.add(sqTag);
+  const chalkC = cv(64, 1024), cg = chalkC.getContext('2d'), rc = rng(33); for (let i = 0; i < 7000; i++) { const x = 32 + (rc() + rc() + rc() - 1.5) * 14, y = rc() * 1024; cg.fillStyle = `rgba(70,140,225,${.18 + rc() * .5})`; cg.fillRect(x, y, 1 + rc() * 2, 1 + rc() * 3); }
+  cg.fillStyle = 'rgba(70,140,225,.85)'; cg.fillRect(22, 0, 20, 1024);
+  const chalkM = new THREE.MeshStandardMaterial({ map: ctex(chalkC), transparent: true, depthWrite: false, roughness: .95, polygonOffset: true, polygonOffsetFactor: -3 });
+  const AF = [[[B.x - 26, 20 - WT], [B.x - 26, -10]], [[B.x - 26, -10], [B.x + 26, -10]], [[B.x + 26, -10], [B.x + 26, 20 - WT]]].map(([a, b2]) => { const L = Math.hypot(b2[0] - a[0], b2[1] - a[1]), m = new THREE.Mesh(new THREE.PlaneGeometry(.28, L), chalkM.clone());
+    m.material.map = chalkM.map.clone(); m.material.map.needsUpdate = true; m.material.map.wrapT = THREE.RepeatWrapping; m.material.map.repeat.set(1, L / 6); m.rotation.x = -Math.PI / 2; m.rotation.z = a[0] === b2[0] ? 0 : Math.PI / 2; m.position.set((a[0] + b2[0]) / 2, FL + .004, (a[1] + b2[1]) / 2); m.receiveShadow = true; sc.add(m); return m; });
+  const crayon = (() => { const c = cv(1024, 300), g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,0)'; g.fillRect(0, 0, 1024, 300); g.font = '800 200px Inter'; g.fillStyle = 'rgba(40,110,205,.85)'; g.save(); g.transform(1, 0, -.12, 1, 0, 0); g.fillText('1981', 120, 220); g.restore();
+    g.strokeStyle = 'rgba(40,110,205,.8)'; g.lineWidth = 10; g.beginPath(); g.moveTo(100, 260); g.quadraticCurveTo(500, 245, 900, 262); g.stroke(); return ctex(c); })();
+  const crayonM = new THREE.MeshStandardMaterial({ map: crayon, transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -3 });
+  const yr81 = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.88), crayonM); yr81.rotation.x = -Math.PI / 2; yr81.position.set(B.x + 1.5, FL + .005, -8.4); sc.add(yr81);
+  // an orange extension cord across the deck: a leading line and a working site
+  { const pts = [V(B.x - 31, FL + .04, 12), V(B.x - 22, FL + .04, 10.5), V(B.x - 15, FL + .04, 13.5), V(B.x - 6, FL + .04, 12.2), V(B.x + 2, FL + .04, 6), V(B.x + 6, FL + .04, -2)];
+    const cord = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, .03, 6), std({ color: '#e56a1c', roughness: .5 }), 0, 0, 0, sc); }
+  // offcuts on the 2014 deck
+  { const S = sticks(), r = rng(71); for (let i = 0; i < 9; i++) { const x = B.x - 25 + r() * 18, z = -12 + r() * 26; S.add(x, FL + .0625, z, r() < .5 ? 'x' : 'z', .5 + r() * 1.8, .125, .292); } build(S.L, sc, 72); }
+
+  // ───────── land: a survey pin at the front corner of the 2014 lot; pink marking paint down the lot line between the houses ─────────
+  const PIN = V(-15, 0, 41.6), LATH = V(-16.3, 0, 41.95);
+  { mesh(new THREE.CylinderGeometry(.03, .03, .55, 8), std({ color: '#5a3a28', roughness: .8, metalness: .3 }), PIN.x, .2, PIN.z, sc); mesh(new THREE.CylinderGeometry(.07, .06, .1, 14), std({ color: '#f04f9a', roughness: .5 }), PIN.x, .5, PIN.z, sc);
+    const lath = box(.125, 3.2, .04, std({ map: lumberTex(9), roughness: .8 }), LATH.x, 1.3, LATH.z, sc); lath.rotation.y = .5;
+    const lc = cv(64, 512), lg = lc.getContext('2d'); lg.fillStyle = '#d9c39a'; lg.fillRect(0, 0, 64, 512); lg.save(); lg.translate(40, 300); lg.rotate(-Math.PI / 2); lg.fillStyle = '#1f2a6a'; lg.font = '800 34px Inter'; lg.fillText('PIN · LOT 14', -110, 0); lg.restore(); lath.material = std({ map: ctex(lc), roughness: .8 }); }
+  const flags = [0, 1, 2].map(i => { const geo = new THREE.PlaneGeometry(.11, 1.2, 1, 12); geo.translate(0, -.6, 0); const m = mesh(geo, std({ color: '#f2559e', side: THREE.DoubleSide, roughness: .6 }), PIN.x + .55 + (i === 2 ? 0 : 0), i === 2 ? 2.85 : .52, PIN.z + .1 + i * .02, sc); m.userData.p0 = Float32Array.from(geo.attributes.position.array); m.castShadow = false; return m; });
+  flags[1].position.set(PIN.x + .02, .52, PIN.z); flags[1].scale.y = .42; flags[0].position.set(LATH.x, 2.85, LATH.z + .03); flags[2].position.set(LATH.x + .02, 2.82, LATH.z + .05);
+  const paintC = cv(64, 2048), pg2 = paintC.getContext('2d'), rp = rng(14); pg2.clearRect(0, 0, 64, 2048); for (let i = 0; i < 9000; i++) { const x = 32 + (rp() + rp() + rp() - 1.5) * 18, y = rp() * 2048; pg2.fillStyle = `rgba(242,70,150,${.25 + rp() * .5})`; pg2.fillRect(x, y, 1 + rp() * 3, 1 + rp() * 3); }
+  pg2.fillStyle = 'rgba(242,70,150,.9)'; pg2.fillRect(20, 0, 24, 2048);
+  const PL = 97, paintM = new THREE.MeshStandardMaterial({ map: ctex(paintC, [1, 1]), transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -4 });
+  const paint = new THREE.Mesh(new THREE.PlaneGeometry(.32, 1), paintM); paint.rotation.x = -Math.PI / 2; paint.receiveShadow = true; sc.add(paint);
+  const setPaint = k => { const L = Math.max(.001, PL * k); paint.scale.set(1, L, 1); paint.position.set(PIN.x, .07, PIN.z - .2 - L / 2); paintM.map.repeat.set(1, L / 18); };
+
+  // ───────── competition: the builder's sign at the curb, and its interest list ─────────
+  const SG = V(30.5, 0, 44.9), sign = new THREE.Group(); sign.position.copy(SG); sc.add(sign);
+  { const pm = std({ map: lumberTex(10), roughness: .8 }); box(.29, 7.4, .29, pm, -2.2, 3.4, 0, sign); box(.29, 7.4, .29, pm, 2.2, 3.4, 0, sign);
+    const sc2 = cv(1200, 860), g = sc2.getContext('2d'); g.fillStyle = '#25303b'; g.fillRect(0, 0, 1200, 860); g.fillStyle = '#b4441a'; g.fillRect(0, 214, 1200, 14); g.fillStyle = '#c9c2b2'; g.font = '800 150px Inter'; g.fillText('NEW HOMES', 120, 168);
+    g.fillStyle = '#c9c2b2'; g.font = '700 96px Inter'; g.fillText('now selling', 120, 360); g.fillStyle = '#9aa1a9'; g.font = '600 62px Inter'; g.fillText('lots 12 to 30 · from the 400s', 120, 470); g.fillStyle = '#b4441a'; g.fillRect(120, 540, 700, 10);
+    g.fillStyle = '#c9c2b2'; g.font = '600 56px Inter'; g.fillText('model home open weekends', 120, 640); g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 8; g.strokeRect(4, 4, 1192, 852);
+    const panel = box(4.9, 3.5, .08, std({ map: ctex(sc2), roughness: .6 }), 0, 5.0, .2, sign); panel.material = [std({ color: '#ddd' }), std({ color: '#ddd' }), std({ color: '#ddd' }), std({ color: '#ddd' }), std({ map: ctex(sc2), roughness: .8 }), std({ color: '#cfcac0' })]; }
+  const LC = cv(700, 1000), LG = LC.getContext('2d'), LTX = ctex(LC); let lkey = -1;
+  const drawList = k => { const n = Math.floor(k); if (n === lkey) return; lkey = n; const g = LG, r = rng(5); g.fillStyle = '#cfc9bb'; g.fillRect(0, 0, 700, 1000); g.fillStyle = '#1d2430'; g.font = '800 64px Inter'; g.fillText('INTEREST LIST', 60, 112); g.font = '600 30px Inter'; g.fillStyle = '#5a6470'; g.fillText('name · phone', 60, 160);
+    for (let i = 0; i < 16; i++) { g.fillStyle = 'rgba(90,120,170,.45)'; g.fillRect(60, 220 + i * 48, 580, 2); }
+    for (let i = 0; i < Math.min(16, n); i++) { g.strokeStyle = ['#1f2a6a', '#222', '#1d3d6b', '#333'][i % 4]; g.lineWidth = 5; g.beginPath(); let x = 70 + r() * 20; const y = 210 + i * 48; g.moveTo(x, y); const L = 220 + r() * 220;
+      for (let s = 0; s < L; s += 6) { x += 6; g.lineTo(x, y - 6 - 12 * Math.abs(Math.sin(s * .21 + i)) * (r() * .6 + .5)); } g.stroke(); g.beginPath(); g.moveTo(430 + r() * 40, y - 4); for (let s = 0; s < 150; s += 6) g.lineTo(430 + s + r() * 30, y - 4 - 8 * Math.abs(Math.sin(s * .4))); g.stroke(); }
+    LTX.needsUpdate = true; };
+  const clip = new THREE.Group(); sign.add(clip); clip.position.set(-3.35, 4.0, .62); clip.rotation.set(0, .3, .03); box(.17, 4.4, .17, std({ map: lumberTex(11), roughness: .8 }), -3.35, 2.0, .52, sign);
+  { box(.78, 1.08, .03, std({ color: '#7a5a3a', roughness: .7 }), 0, 0, 0, clip); mesh(new THREE.PlaneGeometry(.7, 1.0), std({ map: LTX, roughness: .85 }), 0, -.02, .018, clip); box(.36, .12, .05, std({ color: '#b9bcc0', metalness: .8, roughness: .3 }), 0, .5, .03, clip); }
+  drawList(0);
+
+  // ───────── the door tag: the price in years of household income, hung in the 2014 frame's front door ─────────
+  const DX = B.x - B.W / 2 + 29.99 + 1.585, DZ = B.z + B.D / 2 - WT / 2, HB = FL + 6.83;
+  const tagF = paperTex(760, 420, [{ t: 'median new home · 1970', size: 50, weight: 600, color: '#5b4a36' }, { t: '2.7 years', size: 110, weight: 800, color: '#7a3f12', gap: 6, font: 'Fraunces' }, { t: 'of household income', size: 48, weight: 600, color: '#6a5a46', gap: 4 }], { pad: 34, bg: '#dcc9a2', hole: [700, 56], seed: 21 });
+  const tagB = paperTex(760, 420, [{ t: 'median new home · 2025', size: 50, weight: 600, color: '#4c5866' }, { t: '4.8 years', size: 110, weight: 800, color: '#26303c', gap: 6, font: 'Fraunces' }, { t: 'of household income', size: 48, weight: 600, color: '#5a6470', gap: 4 }], { pad: 34, bg: '#c8cfd4', hole: [700, 56], seed: 22 });
+  const dtag = new THREE.Group(); sc.add(dtag); dtag.position.set(DX, HB - .9, DZ + .02);
+  const tF = mesh(new THREE.PlaneGeometry(1.25, .69), std({ map: tagF, roughness: .85, side: THREE.FrontSide }), 0, -.35, 0, dtag), tB = mesh(new THREE.PlaneGeometry(1.25, .69), std({ map: tagB, roughness: .85 }), 0, -.35, -.004, dtag); tB.rotation.y = Math.PI;
+  const twine = mesh(new THREE.CylinderGeometry(.006, .006, 1, 5), std({ color: '#b9a27a', roughness: .9 }), 0, 0, 0, sc);
+  const aimT = (m, a, b) => { const d = b.clone().sub(a), L = d.length(); m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); };
+
+  // ───────── light: a low morning sun from the front right, raking through the studs; cool sky fill ─────────
+  const SUN = V(-.58, -.36, -.73).normalize();
+  const sun = new THREE.DirectionalLight('#ffd2a0', 3.3); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0003; sun.shadow.normalBias = .02; sc.add(sun, sun.target);
+  const setBox = (cx, cz, span) => { sun.target.position.set(cx, 0, cz); sun.position.set(cx, 0, cz).addScaledVector(SUN, -320); Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 150, far: 520 }); sun.shadow.camera.updateProjectionMatrix(); };
+  const hemi = new THREE.HemisphereLight('#bccbe0', '#7d6648', .5); sc.add(hemi);
+  postChain(w, { ao: .85, aoRadius: .9, bloom: .16, radius: .5, threshold: .9, dof: { focus: 20, aperture: .0006, maxblur: .007 }, vignette: .3, split: ['#4f6a8a', '#ffd9a8', .06] });
+
+  // ───────── cameras ─────────
+  const Ce = V(BX1, BTOP, BZ1 - .34), cO = (o) => Ce.clone().add(V(...o)).toArray();
+  const EYE = FL + 5.25, P = {
+    e1: tPath([{ t: T0, p: cO([1.03, .5, .96]), l: cO([-.85, -.03, -.21]), fov: 34 }, { t: tSame - .1, p: cO([1.12, .58, 1.06]), l: cO([-.9, -.02, -.25]), fov: 34 },
+      { t: tSame + 1.2, p: [52.5, 8.0, 40.5], l: [36, 4.5, 18], fov: 36 }, { t: S2a, p: [60, 18, 56], l: [8, 4, -8], fov: 38, v: [2.2, 3.2, 4.0] }]),
+    e2a: tPath([{ t: S2a, p: [A.x, EYE, 34], l: [A.x, EYE - 1.4, 22], fov: 44, v: [0, 0, -2.2], vl: [0, 0, -2.2] }, { t: S2b, p: [A.x, EYE, 12.4], l: [A.x, EYE - 2.4, .4], fov: 44, v: [0, 0, -3.7], vl: [0, 0, -3.7] }]),
+    e2b: tPath([{ t: S2b, p: [B.x, EYE, 12.4], l: [B.x, EYE - 2.4, .4], fov: 44, v: [0, 0, -3.7], vl: [0, 0, -3.7] }, { t: S3a, p: [B.x, EYE, 1.9], l: [B.x, EYE - 2.6, -10.1], fov: 44, v: [0, 0, -2.6], vl: [0, 0, -2.6] }]),
+    e3a: tPath([{ t: S3a, p: [26, 72, 106], l: [-12, 0, -2], fov: 38 }, { t: S3b, p: [18, 69, 109], l: [-14, 0, -3], fov: 38 }]),
+    e3b: tPath([{ t: S3b, p: [B.x - 28, FL + 1.5, -6], l: [B.x - 14, FL + .5, 6], fov: 38 }, { t: tMed, p: [SQ.x - 2.0, FL + 1.6, SQ.z + .4], l: [SQ.x + .4, FL, SQ.z - .6], fov: 36 },
+      { t: tPrice + .3, p: [SQ.x - .25, FL + 1.7, SQ.z + 1.3], l: [SQ.x + .62, FL, SQ.z - .6], fov: 34 }, { t: t38 + .6, p: [SQ.x - .1, FL + 1.52, SQ.z + 1.12], l: [SQ.x + .64, FL, SQ.z - .62], fov: 34 }, { t: S4a, p: [SQ.x - .4, FL + 3.4, SQ.z + 2.4], l: [SQ.x + .6, FL, SQ.z - .6], fov: 34 }]),
+    e4a: tPath([{ t: S4a, p: [36.2, 1.55, 36.6], l: [46.5, 2.3, 26], fov: 36 }, { t: S4b, p: [37.6, 1.75, 37.3], l: [48, 2.6, 25.5], fov: 36 }]),
+    e4b: tPath([{ t: S4b, p: [PIN.x + .32, .6, PIN.z + 2.4], l: [PIN.x - .05, .42, PIN.z - 25], fov: 32 }, { t: S4c, p: [PIN.x + .26, .95, PIN.z + 2.0], l: [PIN.x - .1, .9, PIN.z - 40], fov: 32 }]),
+    e4c: tPath([{ t: S4c, p: [SG.x - 2.45, 4.45, SG.z + 3.45], l: [SG.x - 3.3, 4.0, SG.z + .62], fov: 34 }, { t: tComp - .25, hold: 1, p: [SG.x - 2.6, 4.41, SG.z + 3.2], l: [SG.x - 3.32, 4.0, SG.z + .62], fov: 34 },
+      { t: tAvail, p: [SG.x - 3.5, 4.85, SG.z + 7.3], l: [SG.x - 1.55, 4.65, SG.z], fov: 34, v: [-.08, .04, .24], vl: [-.04, 0, 0] }, { t: S4d, p: [SG.x - 3.6, 4.9, SG.z + 7.6], l: [SG.x - 1.6, 4.65, SG.z], fov: 34 }]),
+    e4d: tPath([{ t: S4d, p: [52, 10.5, 76], l: [14, 4, 28], fov: 40 }, { t: S5, p: [46, 10, 78], l: [11, 4, 28], fov: 40 }]),
+    e5: tPath([{ t: S5, p: [DX - .2, FL + 5.0, DZ + 6.2], l: [DX - .75, FL + 5.6, DZ], fov: 32 }, { t: END + .1, p: [DX - .1, FL + 5.45, DZ + 3.5], l: [DX - .55, FL + 5.62, DZ], fov: 32 }]),
+  };
+  const SHB = { e1: [36, 22, 30], e2a: [A.x, 8, 36], e2b: [B.x, 4, 40], e3a: [-8, 8, 90], e3b: [SQ.x + 6, SQ.z - 4, 30], e4a: [70, 20, 60], e4b: [PIN.x, PIN.z - 20, 40], e4c: [SG.x, SG.z - 8, 26], e4d: [20, 18, 90], e5: [DX, DZ - 6, 26] };
+
+  // ───────── sound ─────────
+  SFX.push({ t: T0, kind: 'room', world: 'site_morning', until: END + .3, gain: .8 }, { t: T0, kind: 'cut_soft', gain: .45 }, { t: tSame, kind: 'whoosh', dur: 3.2, gain: .16 },
+    { t: S2a, kind: 'cut_soft', gain: .4 }, { t: S2b, kind: 'cut_soft', gain: .3 }, { t: S2b + .35, kind: 'chalk', gain: .5 }, { t: S2b + .65, kind: 'chalk', gain: .5 }, { t: S2b + .95, kind: 'chalk', gain: .5 }, { t: S3a, kind: 'cut_soft', gain: .35 }, { t: S3b, kind: 'cut_soft', gain: .35 },
+    { t: tPrice, kind: 'pencil', dur: .5, gain: .5 }, { t: tPrice + .55, kind: 'pencil', dur: .5, gain: .5 }, { t: tSq + .4, kind: 'pencil', dur: .45, gain: .45 }, { t: tRose + .3, kind: 'paperland', gain: .6 },
+    { t: S4a, kind: 'cut_soft', gain: .4 }, { t: S4a + .5, kind: 'timelapse', dur: S4b - S4a - .6, gain: .4 }, { t: tBuild - .8, kind: 'creak', dur: 1.2, gain: .35 }, { t: tBuild + .25, kind: 'thud', gain: .5 },
+    { t: S4b, kind: 'cut_soft', gain: .4 }, { t: tLand - .1, kind: 'sand', dur: 1.3, gain: .3 }, { t: S4c, kind: 'cut_soft', gain: .4 });
+  for (let i = 0; i < 12; i++) SFX.push({ t: S4c + .5 + i * .2, kind: 'pen', gain: .35 });
+  SFX.push({ t: S4d, kind: 'whoosh', dur: 2.6, gain: .14 }, { t: S5, kind: 'cut_soft', gain: .45 }, { t: t48 - .15, kind: 'tag_swing', dur: 1.1, gain: .55 });
+
+  // the bunk empties over the build shot; the wall next door is tilted up
+  const emptyK = t => ease(ramp(t, S4a + .5, tBuild + .2)), tiltK = t => ease3(ramp(t, tBuild - .9, tBuild + .25));
+  const bunkBoards = bunkIM.map(im => im.userData.list.map((s, i) => ({ i, s, M: (() => { const m = new THREE.Matrix4(); im.getMatrixAt(i, m); return m; })() })));
+  let lastEmpty = -1;
+  const setEmpty = k => { const gone = Math.round(k * 9 * BK.nW); if (gone === lastEmpty) return; lastEmpty = gone; const Z = new THREE.Matrix4().makeScale(0, 0, 0);
+    bunkIM.forEach((im, b) => { bunkBoards[b].forEach(({ i, s, M }) => { const layer = Math.round((s[1] - dun - bt / 2) / bt), col = Math.round((s[2] - (BK.z - BK.nW * bw / 2) - bw / 2) / bw);
+      const order = (BK.nL - 1 - layer) * BK.nW + col; im.setMatrixAt(i, s[3] === 'x' && order < gone ? Z : M); }); im.instanceMatrix.needsUpdate = true; }); };
+
+  const shot = { id: 'lay2', t0: T0, t1: END + 1, world: w,
+    frame(t) {
+      const id = shotOf(t);
+      // the rule is on the bunk only in e1; the bunk empties in e4a and stays emptied
+      rule.group.visible = id === 'e1'; setEmpty(t < S4a ? 0 : emptyK(t)); bands.forEach(b => b.visible = t < S4a + .4);
+      tiltW.rotation.x = (1 - tiltK(t)) * (-Math.PI / 2) * (t < S4a ? 1 : 1);
+      // the square foot
+      const dk = [0, 1, 2, 3].map(i => ease(ramp(t, tPrice - .05 + [0, .5, .95, 1.3][i], tPrice + [.45, .95, 1.3, 1.62][i])));
+      sides.forEach(({ m, a, b }, i) => { const k = dk[i]; m.visible = k > .001; const e = a.clone().lerp(b, k), mid = a.clone().add(e).multiplyScalar(.5), L = a.distanceTo(e); m.position.set(mid.x, .002, mid.z); m.scale.set(Math.max(.001, L), 1, 1); m.rotation.z = Math.abs(b.x - a.x) > .5 ? 0 : Math.PI / 2; });
+      { let i = dk.findIndex(k => k < 1); if (i < 0) i = 3; const s = sides[i], e = s.a.clone().lerp(s.b, dk[i]), lift = t < tPrice - .3 ? .25 : t > tPrice + 1.75 ? .3 * ramp(t, tPrice + 1.75, tPrice + 2.2) : 0;
+        pencil.position.set(e.x + .02, .05 + lift + .02 * Math.sin(t * 9), e.z + .02); pencil.rotation.set(0, -.6, .55); pencil.visible = id === 'e3b' && t > tMed - .6; }
+      { const dt = t - (tRose - .25), land = clamp(dt / .32), y = dt < 0 ? 3 : dt < .32 ? 3 * (1 - land * land) : .012 + .04 * Math.exp(-(dt - .32) * 9) * Math.abs(Math.sin((dt - .32) * 18));
+        sqTag.visible = dt > -.05; const ctr = fsq.localToWorld(IC.clone().add(V(.5, 0, -.5))); sqTag.position.set(ctr.x + .02, FL + .012 + y, ctr.z + .03); sqTag.rotation.set(-Math.PI / 2 + (dt < .32 ? .3 * (1 - land) : 0), 0, .12 + (dt < .32 ? .5 * (1 - land) : 0)); }
+      AF.forEach((m, i) => { const a = t > S2b + .35 + i * .3 ? 1 : 0; m.visible = a > 0; m.material.opacity = a * (.75 + .25 * Math.exp(-(t - S2b - .35 - i * .3) * 6)); });
+      yr81.visible = t > S2b + 1.35; crayonM.opacity = ease(ramp(t, S2b + 1.35, S2b + 1.75));
+      // land, competition
+      setPaint(ease3(ramp(t, tLand - .1, tLand + 1.25)) * (t > S4b ? 1 : 0));
+      flags.forEach((f, j) => { const p = f.geometry.attributes.position, p0 = f.userData.p0; for (let i = 0; i < p.count; i++) { const y = p0[3 * i + 1], k = -y / 1.2; p.setZ(i, p0[3 * i + 2] + .22 * k * Math.sin(t * 5.2 + j * 2 + y * 4)); p.setX(i, p0[3 * i] + .12 * k * Math.sin(t * 3.7 + j + y * 3)); } p.needsUpdate = true; f.geometry.computeVertexNormals(); });
+      drawList(t < S4c ? 0 : clamp((t - S4c - .3) / .11, 0, 16));
+      // the door tag
+      const fk = ease3(ramp(t, t48 - .15, t48 + .45)); dtag.rotation.y = Math.PI * fk + .06 * Math.sin(t * 1.3); dtag.rotation.z = .04 * Math.sin(t * 1.05); dtag.updateMatrixWorld(true); dtag.visible = twine.visible = t > S5 - .1;
+      aimT(twine, V(DX, HB - .02, DZ + .02), dtag.localToWorld(V(0, -.02, 0)));
+      // camera, light, focus
+      const c = P[id](t); if (['e3a', 'e4d', 'e5'].includes(id)) c.p.add(breathe(t, id === 'e5' ? .004 : .05, 3));
+      const [bx, bz, sp] = SHB[id]; setBox(bx, bz, sp);
+      const near = { e1: .05, e2a: .3, e2b: .3, e3a: 1, e3b: .05, e4a: .1, e4b: .05, e4c: .1, e4d: 1, e5: .1 }[id]; w.camera.near = near;
+      const d = v => c.p.distanceTo(v);
+      const focus = { e1: d(Ce) * (1 - ease(ramp(t, tSame - .1, tSame + 1.2))) + d(V(22, 6, 18)) * ease(ramp(t, tSame - .1, tSame + 1.2)), e2a: 15, e2b: 15, e3a: d(V(-10, 4, 4)), e3b: d(fsq.localToWorld(IC.clone().add(V(.5, 0, -.5)))),
+        e4a: d(V(BK.x - 3.86, 1.8, BK.z)) * (1 - ease(ramp(t, tBuild - 1.3, tBuild - .6))) + d(V(N.x, 6, N.z + N.D / 2)) * ease(ramp(t, tBuild - 1.3, tBuild - .6)), e4b: d(PIN.clone().add(V(0, .5, 0))), e4c: d(SG.clone().add(V(-3.35, 4.0, .62))) * (1 - ease(ramp(t, tComp - .1, tAvail - .2))) + d(SG.clone().add(V(-.3, 5.0, .2))) * ease(ramp(t, tComp - .1, tAvail - .2)), e4d: d(V(20, 4, 24)), e5: d(V(DX, HB - 1.2, DZ)) }[id];
+      const ap = { e1: t < tSame + .6 ? .004 : .0004, e2a: .0008, e2b: .0008, e3a: .0002, e3b: .004, e4a: .0025, e4b: .004, e4c: .003, e4d: .0002, e5: .003 }[id];
+      return { cam: c, dof: { focus, aperture: ap }, grade: { sh: '#4f6a8a', hi: '#ffd9a8', sp: .06, vig: .3 }, exposure: .92, shadow: true };
+    },
+    ov(t) {
+      let h = ''; const id = shotOf(t);
+      const seg = t < S4a ? 0 : t < S5 ? 1 : 2;
+      const B0 = [[['M', 'IL'], 'Census Bureau: Characteristics of New Housing · median floor area of new single-family homes sold; median sales price per sq ft'], [['C'], 'Concept: three things a new home’s price reflects'], [['M'], 'Census Bureau: New Residential Sales; CPS ASEC H-5 · median new home price ÷ median household income']][seg];
+      const segA = seg === 0 ? vis(t, T0 + .5, S4a - .3) : seg === 1 ? vis(t, S4a + .1, S5 - .35) : vis(t, S5 + .2);
+      h += badges(B0[0], segA) + credit(B0[1], segA);
+      // what the frames are
+      const qA = vis(t, S2a + .15, S3b - .4);
+      if (qA > .001) h += `<div style="${CARD};right:72px;top:158px;opacity:${qA * .96};padding:8px 16px;white-space:nowrap"><div style="font:600 28px/1.25 Inter;color:#4c5866">illustrative frames at the median floor area, on one level · not actual houses</div></div>`;
+      // 1981 and 2014
+      const a81 = vis(t, tFifteen - .05, S3b - .4), a14 = vis(t, t2500 - .05, S3b - .4), shA = ease(ramp(t, tShr - .05, tShr + .45));
+      const fig = (yr, txt, col, a, side, extra = '') => `<div style="${CARD};${side}:96px;top:${236 + 10 * (1 - a)}px;opacity:${a};border-left:12px solid ${col}"><div style="font:800 64px/1 Fraunces;color:#2b1e12">${yr}</div><div style="font:700 44px/1.25 Inter;margin-top:6px">${txt}</div>${extra}</div>`;
+      if (id === 'e3a') { const pa = proj(w, [A.x, FL + WH + .5, A.z]), pb = proj(w, [B.x, FL + WH + .5, B.z]);
+        if (a81 > .001) h += lead(pa.x, pa.y, 300, 420, a81, '#7a5a10'); if (a14 > .001) h += lead(pb.x, pb.y, 1620, 470, a14, '#a0305e'); }
+      if (a81 > .001) h += fig('1981', 'about 1,560 sq ft', '#e2b81c', a81, 'left');
+      if (a14 > .001 && t > S2b - .05) h += fig('2014', 'over 2,500 sq ft', '#d2457e', a14, 'right', `<div style="overflow:hidden;max-height:${70 * shA}px;opacity:${shA}"><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:4px">smaller since</div></div>`);
+      // the square foot
+      const pA = vis(t, t2020 - .05, S4a - .3);
+      if (pA > .001) h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - pA)}px;opacity:${pA}"><div style="font:800 56px/1 Fraunces;color:#2b1e12">2020 to 2025</div><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:6px">one square foot of new home</div></div>`;
+      const qq = vis(t, t38 - .1, S4a - .3);
+      if (qq > .001) h += `<div style="${CARD};right:96px;top:${236 + 10 * (1 - qq)}px;opacity:${qq};border-left:12px solid #c4521f"><div style="font:600 38px/1.2 Inter;color:#4c5866">median price per sq ft</div><div style="font:800 76px/1.05 Fraunces;color:#a8401a">+38%</div><div style="font:600 34px/1.2 Inter;color:#4c5866">about $112 to $155</div></div>`;
+      // the three causes
+      const cause = (n, l1, l2, a) => a > .001 ? `<div style="${CARD};left:96px;top:${236 + 10 * (1 - a)}px;opacity:${a}"><div style="font:800 46px/1.15 Inter">${n} · ${l1}</div><div style="font:600 36px/1.3 Inter;color:#4c5866">${l2}</div></div>` : '';
+      if (id === 'e4a') h += cause(1, 'cost to build', 'lumber, labor, materials', vis(t, tBuild - .3, S4b - .1));
+      if (id === 'e4b') h += cause(2, 'land', 'the lot under it', vis(t, tLand - .05, S4c - .1));
+      if (id === 'e4c') h += cause(3, 'competition', 'buyers for the homes available', vis(t, tComp - .1, S4d - .1));
+      if (id === 'e4d') { const a = vis(t, S4d + .5, S5 - .35); [[V(BK.x, BTOP, BK.z), '1 · cost to build', 1020, 640], [V(PIN.x, .5, PIN.z), '2 · land', 280, 760], [V(SG.x, 6.8, SG.z), '3 · competition', 760, 300]].forEach(([p, l, x, y], i) => {
+          const q = proj(w, p), ai = a * ease(ramp(t, S4d + .5 + i * .25, S4d + 1.0 + i * .25)); if (ai > .001 && onScreen(q)) h += lead(q.x, q.y, x + 40, y + 30, ai) + `<div style="${CARD};left:${x}px;top:${y - 40}px;opacity:${ai};white-space:nowrap"><div style="font:800 40px/1.15 Inter">${l}</div></div>`; }); }
+      // the tag's reading, as a card for the phone
+      const r70 = vis(t, t27 - .05), r25 = vis(t, t48 + .1);
+      if (r70 > .001) h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - r70)}px;opacity:${r70};background:rgba(246,236,214,.95);color:#2b1e12">
+        <div style="font:600 36px/1.2 Inter;color:#6a4a2a">median new home<br>in years of household income</div>
+        <div style="display:flex;gap:40px;margin-top:8px"><div><div style="font:800 40px/1.2 Inter;color:#7a3f12">1970</div><div style="font:800 72px/1 Fraunces;color:#7a3f12">2.7</div></div>
+        <div style="opacity:${r25}"><div style="font:800 40px/1.2 Inter;color:#26303c">2025</div><div style="font:800 72px/1 Fraunces;color:#26303c">4.8</div></div></div></div>`;
+      return h;
+    } };
+  window.SFX = SFX;
+  return { shots: [shot] };
+}
