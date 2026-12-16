@@ -65,6 +65,33 @@ export function tPath(keys) {
     return { p: hv(P, mP), l: hv(L, mL), fov: F[i] * a + mF[i] * b * h + F[i + 1] * c + mF[i + 1] * d * h }; };
 }
 
+// R3 camera moves. glide(u): distance covered at time fraction u for a move whose speed rises on a half-cosine over the
+// first rin of its time, cruises, and settles on a half-cosine over the last rout (no braking at keys; acceleration is
+// continuous, so a move starts and lands the way a dolly does). gpath(keys): holds and single moves between framings,
+// the position on a cubic arc (bow lifts or swings it), aim and lens on the same eased parameter. Each key may carry
+// rin, rout and bow for the move that ends on it; two keys with the same framing make a hold.
+export const glide = (u, rin = .3, rout = .4) => { u = clamp(u); const A = 1 - (rin + rout) / 2; let d;
+  if (u < rin) d = u / 2 - rin / (2 * Math.PI) * Math.sin(Math.PI * u / rin);
+  else if (u <= 1 - rout) d = rin / 2 + (u - rin);
+  else { const v = 1 - u; d = A - (v / 2 - rout / (2 * Math.PI) * Math.sin(Math.PI * v / rout)); }
+  return d / A; };
+export function gpath(keys) {
+  const n = keys.length;
+  return t => { let i = 0; while (i < n - 1 && t >= keys[i + 1].t) i++;
+    const A = keys[i]; if (i === n - 1 || t <= keys[0].t) { const K0 = t <= keys[0].t ? keys[0] : A; return { p: V(...K0.p), l: V(...K0.l), fov: K0.fov ?? 32, s: 1 }; }
+    const B = keys[i + 1], s = glide((t - A.t) / (B.t - A.t), B.rin ?? .3, B.rout ?? .4), bw = V(...(B.bow || [0, 0, 0]));
+    const pa = V(...A.p), pb = V(...B.p), c1 = pa.clone().lerp(pb, 1 / 3).add(bw), c2 = pa.clone().lerp(pb, 2 / 3).add(bw), q = 1 - s;
+    const p = pa.multiplyScalar(q * q * q).addScaledVector(c1, 3 * q * q * s).addScaledVector(c2, 3 * q * s * s).addScaledVector(pb, s * s * s);
+    return { p, l: V(...A.l).lerp(V(...B.l), s), fov: lerp(A.fov ?? 32, B.fov ?? 32, s), s }; };
+}
+// R3 rule and slip physics. A leaf is flicked open: it speeds up, meets its hinge stop still moving (the click) and
+// rebounds a few degrees. rule.js eases each swing with ease3, so the wanted angle is passed through ease3's inverse.
+const inv3 = s => s < .5 ? Math.cbrt(s / 4) : 1 - Math.cbrt(2 * (1 - s)) / 2;
+const SWING = .27, REB = .08;
+const leafS = (t, t0) => { const u = (t - t0) / SWING; if (u <= 0) return 0; if (u <= 1) return 2 * u * u - u * u * u;
+  const w = (t - t0 - SWING) / REB; return w >= 1 ? 1 : 1 - .02 * Math.sin(Math.PI * w); };
+const ruleK = (sum) => { const m = Math.floor(sum + 1e-9), f = sum - m; return f < 1e-6 ? m : m + inv3(f); };
+
 // paper fiber and a little handling: every printed sheet gets it
 function fibre(g, w, h, seed, a = .05, col = '110,90,60') { const r = rng(seed); for (let i = 0; i < w * h / 110; i++) { g.fillStyle = `rgba(${col},${r() * a})`; g.fillRect(r() * w, r() * h, 1 + r() * 2, 1); } }
 // a rubber-stamp impression in red ink, slightly uneven (as in WIN.js)
@@ -103,8 +130,9 @@ export default async function () {
   // the count: 0.4 s a year in both eras; exact model outputs
   const YR = .4, Y70 = 5.358, Y25 = 9.545, C70 = t54 - .07 - Y70 * YR, C25 = t87 + .05, tRead25 = C25 + 9 * YR + .22;
   const leafT = (C, i) => C + (i - 1) * YR;   // leaf i swings over [leafT, leafT + .32]; its slip lands at leafT + .3
-  // the matched ending: .3 s after each count reaches 5.4, the same 1.3 s move from the wide to the table's end, in both eras
-  const MVD = 1.3, MV70 = C70 + Y70 * YR + .3, MV25 = C25 + Y70 * YR + .3, S9b = MV25 + MVD;
+  // the matched ending (R3): in both eras the camera leaves the band with the first slip and has settled on the same final
+  // framing before the count passes 5.4; in 2025 the rule crosses the 1970 mark at tX25 with the camera still
+  const tX25 = C25 + Y70 * YR, S9b = END + 1;
   // one archival photograph per era, cut in on "the median new home" and out before the price is stamped (real dates, credited)
   const INS = [{ a: W1('c1_03.1', 'the') - .25, b: t23 - .55, n: 'p_clearing_1973', A: { u: .5, v: .66, span: .9 }, B: { u: .53, v: .6, span: .84 }, filter: 'saturate(.92) contrast(1.04)',
       label: 'Photograph · near the Potomac River · April 1973', credit: 'John Neubauer · DOCUMERICA (EPA) · National Archives' },
@@ -339,15 +367,16 @@ export default async function () {
   // the rules: the 2025 yellow rule (also the "now" rule) and the white-enamelled 1970 rule
   const ruleY = makeRule({ n: 10, L: LEAF, W: .06, T: .016, style: 'y2025', seed: 15 }), ruleE = makeRule({ n: 10, L: LEAF, W: .06, T: .016, style: 'enamel', seed: 16 });
   for (const R of [ruleY, ruleE]) { R.group.position.set(X0, TY, ZR); sc.add(R.group); }
-  const mark70 = makeMark({ color: '#b3261e', len: .95, seed: 4 }); mark70.scale.setScalar(.36); mark70.position.set(X0 + Y70 * LEAF, TY + .001, ZR); sc.add(mark70);
+  // R3: the 1970 mark at phone size: a longer, heavier crow's foot and a larger "5.4", written to read from the final framing
+  const mark70 = makeMark({ color: '#c0281d', len: .95, seed: 4 }); mark70.scale.setScalar(.56); mark70.position.set(X0 + Y70 * LEAF, TY + .001, ZR); sc.add(mark70);
   // the red-pencil "5.4" written beside the mark in 1970; it is still on the table in 2025
   const HWC = cv(360, 170), HW = HWC.getContext('2d'), HWT = ctex(HWC); let hwk = -1;
   const drawHW = k => { if (Math.abs(k - hwk) < .002) return; hwk = k; HW.clearRect(0, 0, 360, 170);
     if (k > 0) { HW.save(); HW.beginPath(); HW.rect(0, 0, 360 * k, 170); HW.clip(); HW.fillStyle = 'rgba(170,36,28,.92)'; HW.font = 'italic 600 118px Fraunces'; HW.fillText('5.4', 18, 130);
       HW.globalCompositeOperation = 'destination-out'; const r = rng(54); for (let i = 0; i < 900; i++) { HW.globalAlpha = .5 * r(); HW.fillRect(r() * 360, r() * 170, 2, 1.5); } HW.restore(); }
     HWT.needsUpdate = true; };
-  const hw = new THREE.Mesh(new THREE.PlaneGeometry(.34, .16), new THREE.MeshStandardMaterial({ map: HWT, transparent: true, roughness: .9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
-  hw.rotation.x = -Math.PI / 2; hw.position.set(X0 + Y70 * LEAF + .21, TY + .0015, ZR + .2); hw.userData.noAO = true; sc.add(hw);
+  const hw = new THREE.Mesh(new THREE.PlaneGeometry(.32, .15), new THREE.MeshStandardMaterial({ map: HWT, transparent: true, roughness: .9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  hw.rotation.order = 'YXZ'; hw.rotation.set(-Math.PI / 2, 1.06, 0); hw.position.set(X0 + Y70 * LEAF + .3, TY + .0015, ZR + .2); hw.userData.noAO = true; sc.add(hw);
   const tick25 = new THREE.Mesh(new THREE.PlaneGeometry(.012, .07), new THREE.MeshBasicMaterial({ color: '#b3261e', transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
   tick25.rotation.x = -Math.PI / 2; tick25.position.set((Y25 - 9) * LEAF, .016 / 2 + .0015, 0); ruleY.leaves[9].add(tick25);
   // era props: a pencil (always); a transistor radio (1970); a mug and a phone (2025)
@@ -408,17 +437,23 @@ export default async function () {
   postChain(w, { ao: .9, aoRadius: .12, bloom: .14, radius: .5, threshold: .92, dof: { focus: 3, aperture: .004, maxblur: .007 }, vignette: .3, split: ['#5a6b8a', '#f0d6a8', .05] });
 
   // ───────── motion ─────────
-  const leafOpen = (t, C, n) => { let k = 0; for (let i = 1; i <= n; i++) k += ease3(ramp(t, leafT(C, i), leafT(C, i) + .32)); return k; };
-  const slipPos = (s, era, C) => { const a = leafT(C, s.i) - .02, k = ease3(ramp(t_, a, a + .3)); const x1 = X0 + (s.i - 1) * LEAF + LEAF * s.f / 2, z1 = ZS;
-    const x0 = BNX + .2, z0 = BNZ; return { k, x: lerp(x0, x1, k), z: lerp(z0, z1, k), y: .004 + .22 * Math.sin(Math.PI * k), r: (1 - k) * .5 * (s.i % 2 ? 1 : -1) }; };
+  const leafOpen = (t, C, n) => { let k = 0; for (let i = 1; i <= n; i++) k += leafS(t, leafT(C, i)); return ruleK(k); };
+  // a slip is peeled off the band (its edge lifts first), carried over in a low arc, touches down just short of its place
+  // and slides the last inch to rest with a small flutter
+  const slipPos = (s, era, C) => { const a = leafT(C, s.i) - .02, T = t_ - a, x1 = X0 + (s.i - 1) * LEAF + LEAF * s.f / 2, z1 = ZS, x0 = BNX + .2, z0 = BNZ;
+    const pk = ease(clamp(T / .07)), fk = clamp((T - .05) / .22), fe = ease(fk), sk = 1 - (1 - clamp((T - .27) / .18)) ** 2.5, r0 = .5 * (s.i % 2 ? 1 : -1);
+    if (T < .27) return { k: fk, x: lerp(x0, x1 - .035, fe), z: lerp(z0, z1, fe), y: .004 + .025 * pk * (1 - fk) + .1 * Math.sin(Math.PI * fk), rx: .22 * pk * (1 - fk) + .06 * Math.sin(Math.PI * fk), r: r0 * (1 - fe) };
+    const d = T - .27; return { k: 1, x: x1 - .035 + .035 * sk, z: z1, y: .004, rx: .05 * Math.exp(-d / .05) * Math.cos(40 * d), r: 0 }; };
   let t_ = 0;
-  for (const [C, n, e] of [[C70, 6, 1970], [C25, 10, 2025]]) for (let i = 1; i <= n; i++) SFX.push({ t: leafT(C, i) + .26, kind: 'rule_click', gain: .55 }, { t: leafT(C, i) + .28, kind: 'paperland', gain: .35 });
+  for (const [C, n, e] of [[C70, 6, 1970], [C25, 10, 2025]]) for (let i = 1; i <= n; i++) SFX.push({ t: leafT(C, i) + SWING, kind: 'rule_click', gain: 1.15 }, { t: leafT(C, i) + .25, kind: 'paperland', gain: .42 });   // R3: clicks lifted 6.4 dB (still short, high transients under the count)
   // cameras, one path per shot
   // recurring framings: the room with the window (the seasons, then each era opens here); the band; the same wide for both readings
-  const ROOM = { p: [2.7, TY + 1.4, 2.75], l: [-.15, TY + .6, -1.35], fov: 40 }, BAND = { p: [.0, TY + 1.4, 2.1], l: [-1.25, TY, .28], fov: 32 }, BAND2 = { p: [-.35, TY + 1.45, 2.45], l: [-1.2, TY, .55], fov: 32 };
-  const WIDE = { p: [.3, TY + 2.2, 4.5], l: [.3, TY, .82], fov: 36 }, WIDE2 = { p: [.33, TY + 2.16, 4.44], l: [.31, TY, .82], fov: 36 };
-  // the table's end, low (both readings end here; it is also the match frame for E's lumber bunk)
-  const ENDA = { p: [3.3, TY + .52, 2.05], l: [1.55, TY - .02, .95], fov: 34 }, ENDB = { p: [3.38, TY + .5, 2.12], l: [1.5, TY - .03, .95], fov: 34 };
+  const ROOM = { p: [2.7, TY + 1.4, 2.75], l: [-.15, TY + .6, -1.35], fov: 40 }, BAND = { p: [-.25, TY + 1.3, 2.35], l: [-1.75, TY, .62], fov: 32 }, BAND0 = { p: [-.05, TY + 1.5, 2.6], l: [-1.6, TY, .55], fov: 33 };
+  // R3: one framing ends both counts and is E's match frame: a high three-quarter view down onto the rule, the 1970 mark a
+  // little left of center, the table's end and the 2025 overhang at about 85% of the width. The crane outpaces the
+  // leading leaf just enough that the tip stays between a fifth and a third of the width all the way. Each count reaches it in one
+  // continuous crane that starts with the first leaf and has settled (C + 1.7 s) before the count passes 5.4 (C + 2.14 s).
+  const FIN = { p: [1.34, TY + 2.8, 3.94], l: [1.02, TY, .85], fov: 36 }, CMV = 1.7, FMOVE = { rin: .32, rout: .5, bow: [0, .12, .22] };
   const P = {
     d1: tPath([{ t: T0, p: [BROX, TY + 1.96, BROZ + .02], l: [BROX, TY, BROZ], fov: 30 }, { t: T0 + .55, p: [BROX, TY + 2.0, BROZ + .07], l: [BROX, TY, BROZ - .02], fov: 30, v: [0, .03, .12], vl: [0, 0, 0] },
       { t: tClock - .2, p: [-.35, TY + 2.7, 2.2], l: [-.55, TY, -.1], fov: 33 }, { t: S2, p: [-.5, TY + 2.45, 2.75], l: [-.75, TY + .02, .2], fov: 33, v: [-.05, -.1, .12] }]),
@@ -431,12 +466,12 @@ export default async function () {
     // the count from the same wide, then the same move to the table's end. Under each photograph the camera crosses unseen.
     d6: tPath([{ t: S6, ...ROOM }, { t: I70.a, p: [2.6, TY + 1.36, 2.65], l: [-.1, TY + .62, -1.35], fov: 40, hold: 1 },
       { t: I70.b, p: [1.76, TY + 1.4, 2.0], l: [.9, TY, -.02], fov: 32, v: [-.05, -.06, -.08] }, { t: t23 - .05, p: [1.63, TY + 1.25, 1.8], l: [.88, TY, -.05], fov: 32, hold: 1 },
-      { t: t23 + .6, p: [1.55, TY + 1.2, 1.72], l: [.86, TY, -.05], fov: 32 }, { t: t9k - .7, p: [.2, TY + 1.5, 2.25], l: [-1.15, TY, .25], fov: 32 }, { t: S7, ...BAND }]),
-    d7: tPath([{ t: S7, ...BAND }, { t: C70 + .3, ...BAND2 }, { t: C70 + 2.0, ...WIDE, hold: 1 }, { t: MV70, ...WIDE2, hold: 1 }, { t: MV70 + MVD, ...ENDA, hold: 1 }, { t: S8, ...ENDB }]),
+      { t: t23 + .6, p: [1.55, TY + 1.2, 1.72], l: [.86, TY, -.05], fov: 32 }, { t: t9k - .7, ...BAND0 }, { t: S7, ...BAND }]),
+    d7: gpath([{ t: S7, ...BAND }, { t: C70, ...BAND }, { t: C70 + CMV, ...FIN, ...FMOVE }]),
     d8: tPath([{ t: S8, ...ROOM }, { t: I25.a, p: [2.6, TY + 1.36, 2.65], l: [-.1, TY + .62, -1.35], fov: 40, hold: 1 },
       { t: I25.b, p: [2.18, TY + 1.4, 1.85], l: [1.32, TY, -.17], fov: 32, v: [-.05, -.06, -.08] }, { t: t417 - .05, p: [2.05, TY + 1.25, 1.65], l: [1.3, TY, -.2], fov: 32, hold: 1 },
-      { t: t417 + .6, p: [1.97, TY + 1.2, 1.57], l: [1.28, TY, -.2], fov: 32 }, { t: t87 - .7, p: [.2, TY + 1.5, 2.25], l: [-1.15, TY, .25], fov: 32 }, { t: S9, ...BAND }]),
-    d9: tPath([{ t: S9, ...BAND }, { t: C25 + .3, ...BAND2 }, { t: C25 + 2.0, ...WIDE, hold: 1 }, { t: MV25, ...WIDE2, hold: 1 }, { t: MV25 + MVD, ...ENDA, hold: 1 }, { t: END + .1, ...ENDB }]),
+      { t: t417 + .6, p: [1.97, TY + 1.2, 1.57], l: [1.28, TY, -.2], fov: 32 }, { t: t87 - 1.0, ...BAND0 }, { t: t87 - .3, ...BAND }]),
+    d9: gpath([{ t: S9, ...BAND }, { t: C25, ...BAND }, { t: C25 + CMV, ...FIN, ...FMOVE }]),
   };
   P.d9b = P.d9;
   const shotOf = t => t < S2 ? 'd1' : t < S3 ? 'd2' : t < S4 ? 'd3' : t < S5 ? 'd4' : t < S5b ? 'd5' : t < S6 ? 'd5b' : t < S7 ? 'd6' : t < S8 ? 'd7' : t < S9 ? 'd8' : t < S9b ? 'd9' : 'd9b';
@@ -451,9 +486,8 @@ export default async function () {
     { t: S6, kind: 'cut_soft', gain: .5 }, { t: t23 + .02, kind: 'stamp', gain: .8 }, { t: t9k + .02, kind: 'stamp', gain: .8 }, { t: t54, kind: 'pencil', dur: .4, gain: .5 },
     { t: S8, kind: 'cut_soft', gain: .5 }, { t: t417 + .02, kind: 'stamp', gain: .8 }, { t: t87 + .02, kind: 'stamp', gain: .8 });
   // both counts pull back to the wide with the same breath of air, so the two eras sound alike as they look alike
-  for (const C of [C70, C25]) SFX.push({ t: C + .4, kind: 'whoosh', dur: 3.6, gain: .12 });
+  for (const C of [C70, C25]) SFX.push({ t: C + .1, kind: 'whoosh', dur: 2.3, gain: .1 });
   for (const I of INS) SFX.push({ t: I.a, kind: 'cut_soft', gain: .28 }, { t: I.b - .12, kind: 'cut_soft', gain: .28 });
-  for (const M of [MV70, MV25]) SFX.push({ t: M + .05, kind: 'whoosh', dur: MVD, gain: .07 });
 
   const shot = { id: 'win2', t0: T0, t1: END + 1, world: w,
     frame(t, f) {
@@ -471,7 +505,7 @@ export default async function () {
       if (era === 2025) { const k = clamp(leafOpen(t, C25, 10) - 9); ruleY.leaves[9].rotation.z = -.05 * ease(k); }   // the overhanging leaf dips a little
       tick25.visible = era === 2025 && t > tRead25 + .2; tick25.material.opacity = ease(ramp(t, tRead25 + .2, tRead25 + .45));
       // 1970: drawn on the reading; 2025: the same mark is laid back over the table as the count approaches it
-      const back = ease(ramp(t, MV25 - .8, MV25 - .4));
+      const back = ease(ramp(t, C25 + .7, C25 + 1.3));
       mark70.visible = (era === 1970 && t > t54 - .1) || (era === 2025 && back > .001); mark70.children.forEach(m => m.material.opacity = .9 * (era === 2025 ? back : ease(ramp(t, t54 - .1, t54 + .25))));
       drawHW(era === 1970 ? ease(ramp(t, t54 + .05, t54 + .45)) : era === 2025 ? 1 : 0); hw.visible = era === 1970 || (era === 2025 && back > .001); hw.material.opacity = era === 2025 ? .85 * back : 1;
       // the model card: slides over the passbook, then stays (it is the model's, in every era)
@@ -487,7 +521,7 @@ export default async function () {
       listing.visible = t > S4 - .01; listing.position.set(era === 1970 ? L70X : LSX, TY + .003, era === 1970 ? L70Z : LSZ);
       // the deposit slips
       for (const [arr, C, e] of [[slips70, C70, 1970], [slips25, C25, 2025]]) arr.forEach(s => { const on = era === e && t > leafT(C, s.i) - .02; s.m.visible = on; if (!on) return;
-        const q = slipPos(s, e, C); s.m.position.set(q.x, TY + .02 + q.y + s.i * .0004, q.z); s.m.rotation.set(-Math.PI / 2 + .25 * Math.sin(Math.PI * q.k), 0, q.r); });
+        const q = slipPos(s, e, C); s.m.position.set(q.x, TY + .02 + q.y + s.i * .0004, q.z); s.m.rotation.set(-Math.PI / 2 + q.rx, 0, q.r); });
       // the window, the light and the seasons
       const sea = id === 'd5b' ? 2.0 * ease(ramp(t, S5b + .2, S6 - .15)) : 0;
       paintOut(t, sea, era, id === 'd5b' || id === 'd1');
@@ -496,26 +530,30 @@ export default async function () {
       if (era === 0) { const k = id === 'd5b' ? ease(ramp(t, S5b + .2, S6 - .15)) : 0;
         setSun(lerp(-.3, -.08, k), lerp(.45, .33, k), lerp(3.3, 2.8, k), k < .5 ? '#ffeed6' : '#e9eeff'); hemi.color.set('#e8eef2'); hemi.intensity = .3; fill.color.set('#ffe6cc'); fill.intensity = 2.6; outM.color.set('#ffffff'); }
       else if (era === 1970) { setSun(-.28, .3, 4.4, '#ffb46e'); hemi.color.set('#f2dcc0'); hemi.intensity = .26; fill.color.set('#ffcf98'); fill.intensity = 2.6; outM.color.set('#ffe6c4'); }
-      else { setSun(.08, .76, 1.75, '#f1f5ff'); hemi.color.set('#e8eef6'); hemi.intensity = .5; fill.color.set('#eef2ff'); fill.intensity = 3.2; outM.color.set('#f2f6ff'); }
+      else { setSun(.08, .95, 1.75, '#f1f5ff'); hemi.color.set('#e8eef6'); hemi.intensity = .5; fill.color.set('#eef2ff'); fill.intensity = 3.2; outM.color.set('#f2f6ff'); }
       w.post.fin.uniforms.gr.value = era === 1970 ? .065 : .035;
       sway(t);
       // camera and grade
-      const c = P[id](t); if (['d4', 'd6', 'd8'].includes(id)) c.p.add(breathe(t, .006, 3));
+      const c = P[id](t); if (['d4', 'd6', 'd8'].includes(id)) c.p.add(breathe(t, .006 * (id === 'd6' ? 1 - ease(ramp(t, S7 - .9, S7)) : id === 'd8' ? 1 - ease(ramp(t, S9 - .9, S9)) : 1), 3));   // R3: the drift dies out before d7/d9 take over the same framing (it used to stop dead there, a 5 px jump)
       moveMotes(t, c.p);
       const PAP = [-.4, TY, -.2], ROW = [-.6, TY, ZS], BND = [BNX, TY, BNZ], MARK = [X0 + Y70 * LEAF, TY, ZR], TIP = [X0 + Y25 * LEAF, TY, ZR], fd = a => c.p.distanceTo(V(...a));
       let focus;
-      if (id === 'd7' || id === 'd9' || id === 'd9b') { const C = id === 'd7' ? C70 : C25, MV = id === 'd7' ? MV70 : MV25;
-        focus = lerp(lerp(fd(BND), fd(ROW), ease(ramp(t, C, C + .6))), fd(MARK), ease(ramp(t, MV, MV + .6)));
-        if (id === 'd9b') focus = lerp(focus, fd(TIP), ease(ramp(t, tRead25 - .1, tRead25 + .45))); }   // 2025: from 1970's mark to the end of the rule
+      // the counts: focus travels with the move from the band to the span between the 1970 mark and the table's end, and the
+      // aperture closes as it settles, so mark and tip are both sharp for the comparison (no rack during the reading)
+      const MID = [X0 + (Y70 + Y25) / 2 * LEAF, TY, ZR];
+      if (id === 'd7' || id === 'd9' || id === 'd9b') focus = lerp(fd(BND), fd(MID), c.s);
       else focus = fd({ d1: [BROX, TY, BROZ], d2: [PBX + .1, TY, PBZ], d3: [MCX, TY, MCZ], d4: [-.6, TY, 0], d5: [MCX, TY, MCZ], d5b: PAP,
         d6: t < I70.b ? PAP : t < t9k - 1.2 ? [L70X, TY, L70Z] : BND, d8: t < I25.b ? PAP : t < t87 - 1.2 ? [LSX, TY, LSZ] : BND }[id]);
-      const ap = { d1: .002, d2: .012, d3: .006, d4: .002, d5: .006, d5b: .004, d6: .004, d7: .004, d8: .005, d9: .004, d9b: .005 }[id];
+      let ap = { d1: .002, d2: .012, d3: .006, d4: .002, d5: .006, d5b: .004, d6: .004, d7: .004, d8: .005, d9: .004, d9b: .004 }[id];
+      if (id === 'd7' || id === 'd9' || id === 'd9b') ap = lerp(.004, .0014, c.s);
       const grade = era === 1970 ? { sh: '#5c4632', hi: '#ffca84', sp: .095, vig: .34 } : era === 2025 ? { sh: '#4b6688', hi: '#eef3f8', sp: .05, vig: .28 } : { sh: '#5a6b8a', hi: '#f0d6a8', sp: .05, vig: .3 };
       grade.fade = .5 * (1 - ease(ramp(t, T0 + .1, T0 + 1.2))); grade.fadeCol = '#120e0a';
       return { cam: c, dof: { focus, aperture: ap }, grade, exposure: era === 1970 ? .92 : .95, shadow: true };
     },
     ov(t) {
-      let h = ''; const era = eraOf(t), ins = insOf(t), aI = ins ? ins.k : 0, clr = 1 - ease(ramp(t, END - .4, END - .05));
+      let h = ''; const era = eraOf(t), ins = insOf(t), aI = ins ? ins.k : 0, clr = 1 - ease(ramp(t, END + .22, END + .5)), clrM = 1 - ease(ramp(t, END - .15, END + .2));
+      // R3: nothing clears before the cut. The reading, badges and credit carry across it into E (LAY2 draws the same
+      // overlays with the same fades) and go once E's crane is under way; the 1970 label goes a little earlier.
       // the episode title carries over from C and fades as the room comes up
       const aT = 1 - ease(ramp(t, T0 + .15, T0 + .8));
       if (aT > .001) h += `<div style="position:absolute;left:0;right:0;top:380px;text-align:center;opacity:${aT}"><div style="font:800 104px/1.06 Fraunces;color:#f4ead4;text-shadow:0 4px 30px rgba(10,8,6,.55)">Why Buying a House<br>in America Got So Hard</div></div>`;
@@ -527,21 +565,22 @@ export default async function () {
       if (tA > .001) h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - tA)}px;opacity:${tA}"><div style="font:800 60px/1.1 Fraunces">the down-payment clock</div>
         <div style="overflow:hidden;max-height:${70 * ease(ramp(t, tDoesnt, tDoesnt + .4))}px"><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:6px">not how long anyone actually saved</div></div></div>`;
       // the ledger card: the era, then each figure as it is stamped (it replaces the era title and two figure cards); during the count, the slip legend
-      const LG = era === 1970 ? { y: 1970, col: '#7a3f12', bar: '#6f8f6a', p: 'about $23,000', i: 'under $9,000 a year', tP: t23, tI: t9k, a0: S6 + .1, a1: C70 + 1.4 }
-        : era === 2025 ? { y: 2025, col: '#26303c', bar: '#7d8a99', p: 'about $417,000', i: 'about $87,000 a year', tP: t417, tI: t87, a0: S8 + .1, a1: C25 + 1.4 } : null;
+      const LG = era === 1970 ? { y: 1970, col: '#7a3f12', bar: '#6f8f6a', p: 'about $23,000', i: 'under $9,000 a year', tP: t23, tI: t9k, a0: S6 + .1, a1: C70 + .7, w: 690 }
+        : era === 2025 ? { y: 2025, col: '#26303c', bar: '#7d8a99', p: 'about $417,000', i: 'about $87,000 a year', tP: t417, tI: t87, a0: S8 + .1, a1: C25 + 1.25, w: 760 } : null;   // R3: the 2025 figure is wider ("a year" was clipped at 690)
       if (LG) { const a = vis(t, LG.a0, LG.a1) * (1 - aI);
         if (a > .001) { const kP = ease(ramp(t, LG.tP + .05, LG.tP + .4)), kI = ease(ramp(t, LG.tI + .05, LG.tI + .4));
           const row = (lab, val, k) => `<div style="overflow:hidden;max-height:${(56 * k).toFixed(1)}px;opacity:${k.toFixed(3)}"><div style="display:flex;gap:18px;align-items:baseline;margin-top:6px;white-space:nowrap"><span style="font:600 30px/1.3 Inter;color:#4c5866;width:282px;flex:none">${lab}</span><span style="font:800 38px/1.25 Inter;color:${LG.col}">${val}</span></div></div>`;
-          h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - a)}px;opacity:${a};border-left:12px solid ${LG.bar};width:${Math.round(lerp(190, 690, kP))}px;overflow:hidden"><div style="font:800 76px/1 Fraunces;color:${LG.col}">${LG.y}</div>`
+          h += `<div style="${CARD};left:96px;top:${236 + 10 * (1 - a)}px;opacity:${a};border-left:12px solid ${LG.bar};width:${Math.round(lerp(190, LG.w, kP))}px;overflow:hidden"><div style="font:800 76px/1 Fraunces;color:${LG.col}">${LG.y}</div>`
             + row('median new home', LG.p, kP) + row('household income', LG.i, kI) + `</div>`; } }
-      const tenth = era === 1970 ? vis(t, tTenth - .1, MV70 - .2) : era === 2025 ? vis(t, C25 + .1, MV25 - .2) : 0;
-      if (tenth > .001) { const qL = proj(window.__w, [X0 + .05, TY, TZ]), lx = clamp(qL.x, 96, 420), ly = Math.min(Math.max(qL.y + 34, 600), 830);
+      // the slip legend: fixed at the lower left, above the caption line, only while the count gets going
+      const tenth = era === 1970 ? vis(t, tTenth - .1, C70 + 1.5) : era === 2025 ? vis(t, C25 + .1, C25 + 1.5) : 0;
+      if (tenth > .001) { const lx = 96, ly = 744;
         h += `<div style="${CARD};left:${lx}px;top:${ly + 10 * (1 - tenth)}px;opacity:${tenth};border-left:12px solid ${era === 1970 ? '#6f8f6a' : '#7d8a99'}"><div style="font:700 38px/1.25 Inter">1 slip = 1 year of saving</div><div style="font:600 34px/1.25 Inter;color:#4c5866">a tenth of household income</div></div>`; }
       // the readings: the same card in the same place in both eras; in 2025 the 1970 mark is labeled as the count passes it
       const reading = (yr, val, a, q, col) => lead(q.x, q.y, 1240, 400, a, col) + `<div style="${CARD};left:1170px;top:${236 + 10 * (1 - a)}px;opacity:${a}"><div style="font:700 32px/1.1 Inter;color:${col}">${yr}</div><div style="font:800 96px/1 Fraunces;color:${col}">${val} <span style="font:700 46px Inter">years</span></div><div style="font:600 34px/1.3 Inter;color:#4c5866">to save 20% down</div></div>`;
       const MK = proj(window.__w, [X0 + Y70 * LEAF, TY, ZR]);
       if (era === 1970) { const a = vis(t, t54 - .05, S8 - .25); if (a > .001) h += reading(1970, '5.4', a, MK, '#7a3f12'); }
-      if (era === 2025) { const a0 = vis(t, MV25 - .35) * clr;
+      if (era === 2025) { const a0 = vis(t, C25 + 1.6) * clrM;
         if (a0 > .001) h += lead(MK.x, MK.y, MK.x - 36, MK.y - 104, a0, '#7a3f12') + `<div style="${CARD};left:${MK.x - 210}px;top:${MK.y - 168 + 8 * (1 - a0)}px;opacity:${a0};padding:8px 16px 10px"><div style="font:700 34px/1.2 Inter;color:#7a3f12;white-space:nowrap">1970 · 5.4 years</div></div>`;
         const a = vis(t, tRead25) * clr; if (a > .001) h += reading(2025, '9.5', a, proj(window.__w, ruleY.leaves[9].localToWorld(V((Y25 - 9) * LEAF, .01, 0))), '#26303c'); }
       return h;

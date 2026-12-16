@@ -34,6 +34,27 @@ import { makeRule } from '../../phase7c/anim/rule.js';
 const SFX = [];
 const W1 = (k, w, n = 0) => wfind(k, w, n), W1e = (k, w, n = 0) => wfindEnd(k, w, n);
 const CARD = 'position:absolute;background:rgba(250,246,238,.93);border-radius:10px;box-shadow:0 4px 18px rgba(30,30,40,.16);padding:12px 20px 14px;color:#1d2430';
+// R3 camera moves (as in WIN2): a glide is one move with eased ends and a steady middle (no keyframe braking);
+// gpath holds and moves between framings with it, the position on a gentle bezier (key.bow lifts its middle)
+const glide = (u, rin = .3, rout = .4) => { u = clamp(u); const A = 1 - (rin + rout) / 2; let d;
+  if (u < rin) d = u / 2 - rin / (2 * Math.PI) * Math.sin(Math.PI * u / rin);
+  else if (u <= 1 - rout) d = rin / 2 + (u - rin);
+  else { const v = 1 - u; d = A - (v / 2 - rout / (2 * Math.PI) * Math.sin(Math.PI * v / rout)); }
+  return d / A; };
+function gpath(keys) {
+  const n = keys.length;
+  return t => { let i = 0; while (i < n - 1 && t >= keys[i + 1].t) i++;
+    const A = keys[i]; if (i === n - 1 || t <= keys[0].t) { const K0 = t <= keys[0].t ? keys[0] : A; return { p: V(...K0.p), l: V(...K0.l), fov: K0.fov ?? 32, s: 1 }; }
+    const B = keys[i + 1], s = glide((t - A.t) / (B.t - A.t), B.rin ?? .3, B.rout ?? .4), bw = V(...(B.bow || [0, 0, 0]));
+    const pa = V(...A.p), pb = V(...B.p), c1 = pa.clone().lerp(pb, 1 / 3).add(bw), c2 = pa.clone().lerp(pb, 2 / 3).add(bw), q = 1 - s;
+    const p = pa.multiplyScalar(q * q * q).addScaledVector(c1, 3 * q * q * s).addScaledVector(c2, 3 * q * s * s).addScaledVector(pb, s * s * s);
+    // aim: by default the look point slides between the keys; with B.dir the view direction turns at a steady share of the
+    // move instead (for a crane that starts a foot from its subject, where a sliding look point would whip the view round)
+    if (B.dir) { const dA = V(...A.l).sub(V(...A.p)), dB = V(...B.l).sub(V(...B.p)), rA = dA.length(), rB = dB.length(); dA.normalize(); dB.normalize();
+      const q = new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(dA, dB), s), dir = dA.clone().applyQuaternion(q);
+      return { p, l: p.clone().addScaledVector(dir, lerp(rA, rB, s)), fov: lerp(A.fov ?? 32, B.fov ?? 32, s), s }; }
+    return { p, l: V(...A.l).lerp(V(...B.l), s), fov: lerp(A.fov ?? 32, B.fov ?? 32, s), s }; };
+}
 const lead = (ax, ay, bx, by, a, col = '#2a2f3a') => a > .001 ? `<svg width="1920" height="1080" style="position:absolute;left:0;top:0;opacity:${a.toFixed(3)}"><path d="M${ax} ${ay} L${bx} ${by}" stroke="${col}" stroke-width="3" fill="none"/><circle cx="${ax}" cy="${ay}" r="7" fill="${col}"/></svg>` : '';
 const onScreen = (q, m = 40) => q.z < 1 && q.x > -m && q.x < 1920 + m && q.y > -m && q.y < 1080 + m;
 const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -74,13 +95,26 @@ function endTex(seed) { const c = cv(256, 256), g = c.getContext('2d'), r = rng(
   const cx = 128 + (r() < .5 ? -1 : 1) * (220 + r() * 300), cy = 128 + (r() - .5) * 500;
   for (let rad = 6; rad < 1000; rad += 6 + r() * 5) { g.strokeStyle = `rgba(140,96,50,${.07 + r() * .13})`; g.lineWidth = 1 + r() * 2; g.beginPath(); g.arc(cx, cy, rad, 0, 7); g.stroke(); }
   for (let i = 0; i < 50; i++) { g.strokeStyle = `rgba(255,240,210,${.04 + r() * .06})`; g.lineWidth = 2; const y = r() * 256; g.beginPath(); g.moveTo(0, y); g.lineTo(256, y + (r() - .5) * 24); g.stroke(); }
+  // R3: more character from end to end: some faces hold the pith (boxed heart) with drying checks running out from it,
+  // faint saw arcs, a gray-blue sap stain, and on two of the six a swipe of the mill's end paint
+  if (seed % 3 === 0) { const px = 70 + r() * 116, py = 70 + r() * 116; for (let rad = 3; rad < 260; rad += 3 + r() * 4) { g.strokeStyle = `rgba(120,80,40,${.08 + r() * .14})`; g.lineWidth = 1 + r() * 1.6; g.beginPath(); g.arc(px, py, rad, 0, 7); g.stroke(); }
+    g.fillStyle = 'rgba(90,56,28,.55)'; g.beginPath(); g.arc(px, py, 4, 0, 7); g.fill();
+    for (let k = 0; k < 2 + (r() * 2 | 0); k++) { const a = r() * 6.28, L = 50 + r() * 90; g.strokeStyle = 'rgba(60,38,20,.6)'; g.lineWidth = 1.5 + r(); g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * L * .5 + (r() - .5) * 8, py + Math.sin(a) * L * .5); g.lineTo(px + Math.cos(a) * L, py + Math.sin(a) * L); g.stroke(); } }
+  for (let i = 0; i < 4; i++) { g.strokeStyle = `rgba(255,236,200,${.05 + r() * .05})`; g.lineWidth = 3; g.beginPath(); g.arc(-300 + r() * 100, 128 + (r() - .5) * 200, 380 + i * 40, -.5, .5); g.stroke(); }
+  if (seed % 4 === 1) { const rg = g.createRadialGradient(40 + r() * 170, 40 + r() * 170, 0, 128, 128, 160); rg.addColorStop(0, 'rgba(90,104,118,.28)'); rg.addColorStop(1, 'rgba(90,104,118,0)'); g.fillStyle = rg; g.fillRect(0, 0, 256, 256); }
+  if (seed % 6 === 2 || seed % 6 === 5) { g.fillStyle = seed % 6 === 2 ? 'rgba(58,110,70,.78)' : 'rgba(160,52,40,.72)'; g.beginPath(); g.moveTo(0, 150 + r() * 40); g.bezierCurveTo(80, 120 + r() * 30, 170, 190 + r() * 30, 256, 140 + r() * 40); g.lineTo(256, 256); g.lineTo(0, 256); g.fill();
+    for (let i = 0; i < 400; i++) { g.clearRect(r() * 256, 120 + r() * 136, 2 + r() * 3, 1 + r() * 2); } }
   const vg = g.createRadialGradient(128, 128, 40, 128, 128, 190); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(90,60,30,.18)'); g.fillStyle = vg; g.fillRect(0, 0, 256, 256);
   if (seed % 4 === 0) { g.fillStyle = 'rgba(70,120,96,.10)'; g.fillRect(0, 0, 256, 256); }
   return ctex(c); }
 // oriented strand board, two 4 x 8 sheets per tile (seams staggered), nail lines on 16 in centers with blue chalk, ink marks
-function osbTex() { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(19); g.fillStyle = '#c29a62'; g.fillRect(0, 0, 2048, 2048);
-  for (let i = 0; i < 26000; i++) { const x = r() * 2048, y = r() * 2048, L = 26 + r() * 80, W = 6 + r() * 12, a = (r() - .5) * .5, k = r();
-    g.fillStyle = `rgba(${182 + k * 44 | 0},${142 + k * 38 | 0},${86 + k * 34 | 0},${.32 + r() * .3})`; g.save(); g.translate(x, y); g.rotate(a); g.fillRect(-L / 2, -W / 2, L, W); g.restore(); }
+// R3: real strand board: straw-pale strands two to seven inches long laid in overlapping layers, a few darker bark strands,
+// each strand with its own tone and a faint shaded edge (was finer, redder streaks that read as orange paint up close)
+function osbTex() { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(19); g.fillStyle = '#bfa274'; g.fillRect(0, 0, 2048, 2048);
+  for (let i = 0; i < 11000; i++) { const x = r() * 2048, y = r() * 2048, L = 50 + r() * 110, W = 12 + r() * 18, a = (r() - .5) * .55, k = r(), bark = r() < .05;
+    const col = bark ? [118 + k * 30, 88 + k * 22, 58 + k * 16] : [188 + k * 46, 158 + k * 40, 108 + k * 42];
+    g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${.5 + r() * .4})`; g.beginPath(); g.moveTo(-L / 2, -W / 2); g.lineTo(L / 2, -W / 2 + (r() - .5) * 6); g.lineTo(L / 2 - 4, W / 2); g.lineTo(-L / 2 + 3, W / 2 + (r() - .5) * 5); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(96,70,40,.16)'; g.lineWidth = 1.4; g.stroke(); g.restore(); }
   for (let i = 0; i < 1300; i++) { g.fillStyle = `rgba(100,66,32,${.12 + r() * .16})`; g.save(); g.translate(r() * 2048, r() * 2048); g.rotate((r() - .5) * .6); g.fillRect(0, 0, 14 + r() * 40, 3 + r() * 4); g.restore(); }
   const px = 256; // px per foot
   for (let x = 0; x < 2048; x += px * 4 / 3) { g.strokeStyle = 'rgba(70,110,170,.22)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x + 4, 0); g.lineTo(x + 6, 2048); g.stroke();
@@ -90,6 +124,18 @@ function osbTex() { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(19
   for (let i = 0; i < 18; i++) { const x = r() * 2048, y = r() * 2048, rg = g.createRadialGradient(x, y, 0, x, y, 60 + r() * 120); rg.addColorStop(0, 'rgba(90,70,50,.10)'); rg.addColorStop(1, 'rgba(90,70,50,0)'); g.fillStyle = rg; g.fillRect(x - 200, y - 200, 400, 400); }
   return c; }
 // concrete: form-board seams and tie holes
+// R3: the 1981 frame stands on plywood (pale veneer, long grain, football patches, a grade stamp); the 2014 frame on OSB.
+// The two subfloors make the cut between the frames read at a glance
+function plyTex() { const c = cv(2048, 2048), g = c.getContext('2d'), r = rng(23); g.fillStyle = '#d8bf8a'; g.fillRect(0, 0, 2048, 2048);
+  for (let sh = 0; sh < 4; sh++) { const x0 = (sh % 2) * 1024, y0 = (sh >> 1) * 1024, tone = (r() - .5) * 22; g.fillStyle = `rgba(${tone > 0 ? '255,240,210' : '120,90,50'},${Math.abs(tone) / 160})`; g.fillRect(x0, y0, 1024, 1024);
+    for (let k = 0; k < 70; k++) { const y = y0 + r() * 1024, amp = 8 + r() * 60, ph = r() * 6.3, fr = .002 + r() * .004, a = .05 + r() * .12;
+      g.strokeStyle = `rgba(${150 + r() * 30 | 0},${108 + r() * 24 | 0},${60 + r() * 20 | 0},${a})`; g.lineWidth = 1 + r() * 4; g.beginPath();
+      for (let x = 0; x <= 1024; x += 16) { const yy = y + amp * Math.sin(ph + x * fr) + 6 * Math.sin(x * .03 + k); x ? g.lineTo(x0 + x, yy) : g.moveTo(x0, yy); } g.stroke(); }
+    for (let k = 0; k < 5; k++) { const px = x0 + 80 + r() * 860, py = y0 + 80 + r() * 860; g.fillStyle = 'rgba(206,182,128,.9)'; g.beginPath(); g.ellipse(px, py, 46, 15, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(120,90,50,.35)'; g.lineWidth = 2; g.stroke(); } }
+  const px = 256; for (let x = 0; x < 2048; x += px * 4 / 3) for (let y = 30; y < 2048; y += px / 2) { g.fillStyle = 'rgba(60,62,66,.8)'; g.beginPath(); g.arc(x + 5, y + (r() - .5) * 6, 4.5, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(60,40,20,.55)'; g.fillRect(0, 0, 2048, 5); g.fillRect(0, 1024, 2048, 5); g.fillRect(0, 0, 5, 2048); g.fillRect(1024, 0, 5, 2048);
+  g.fillStyle = 'rgba(40,40,40,.45)'; for (const [x, y] of [[260, 520], [1290, 1560]]) { g.font = '700 44px Inter'; g.fillText('C-D PLUGGED', x, y); g.font = '600 36px Inter'; g.fillText('EXTERIOR GLUE · 23/32 IN', x, y + 46); }
+  return c; }
 function concTex() { const c = cv(1024, 256), g = c.getContext('2d'), r = rng(3); g.fillStyle = '#b3aea3'; g.fillRect(0, 0, 1024, 256);
   for (let i = 0; i < 9000; i++) { const v = (r() - .5) * 40; g.fillStyle = v > 0 ? `rgba(255,255,250,${v / 255})` : `rgba(40,40,40,${-v / 255})`; g.fillRect(r() * 1024, r() * 256, 1 + r() * 3, 1 + r() * 2); }
   for (let x = 0; x < 1024; x += 256) { g.fillStyle = 'rgba(80,80,80,.25)'; g.fillRect(x, 0, 2, 256); for (const y of [70, 180]) { g.fillStyle = 'rgba(60,60,60,.6)'; g.beginPath(); g.arc(x + 128, y, 5, 0, 7); g.fill(); } }
@@ -115,8 +161,11 @@ export default async function () {
   const tBeyond = K('c1_06b.1').s, tAnew = W1('c1_06b.1', 'a'), tBuild = W1('c1_06b.1', 'build,'), tWhat2 = W1('c1_06b.1', 'what', 1), tLand = W1('c1_06b.1', 'land'), tAnd = W1('c1_06b.1', 'and');
   const tComp = W1('c1_06b.1', 'competing'), tAvail = W1('c1_06b.1', 'available'), tAny = K('c1_06b.2').s, tPush = W1('c1_06b.2', 'push'), tFilm = W1('c1_06b.2', 'film');
   const tPay = K('c1_07.1').s, t27 = W1('c1_07.1', '2.7'), t1970 = W1('c1_07.1', '1970,'), t48 = W1('c1_07.1', '4.8'), t2025 = W1('c1_07.1', '2025.'), END = K('c1_08.1').s - .2;
+  // R3 retiming: e1 runs on to "1,560" (121.3), the walk enters the 1981 frame there and stays in the 2014 frame until
+  // "They've" (131.0); the aerial is the 2.1 s of "They've been shrinking since"
   // shots: e1 match and crane, e2a 1981 dolly, e2b 2014 dolly, e3a both from above, e3b the square foot, e4a bunk, e4b pin, e4c sign, e4d all three, e5 door tag
-  const S2a = tNew, S2b = tTo, S3a = t2014, S3b = t2020 - .1, S4a = tAnew - .02, S4b = tWhat2 - .04, S4c = tAnd - .02, S4d = tAny - .05, S5 = tPay - .2;
+  const S2a = tFifteen - .05, S2b = tTo, S3a = K('c1_05.3').s - .08, S3b = t2020 - .1, S4a = tAnew - .02, S4b = tWhat2 - .04, S4c = tAnd - .02, S4d = tAny - .05, S5 = tPay - .2;
+  const tWL = tBuild - .01, tR0 = tWL - 2.2;   // R3: the wall next door lands on "build," after a 2.2 s raise
   const shotOf = t => t < S2a ? 'e1' : t < S2b ? 'e2a' : t < S3a ? 'e2b' : t < S3b ? 'e3a' : t < S4a ? 'e3b' : t < S4b ? 'e4a' : t < S4c ? 'e4b' : t < S4d ? 'e4c' : t < S5 ? 'e4d' : 'e5';
 
   // ───────── sky, haze, distant trees, ground ─────────
@@ -216,8 +265,8 @@ export default async function () {
       for (let s = o.at + .6; s < o.at + o.w - .2; s += oc) { const top = y0 + PT + ST, hb = y0 + hh + hd; if (top - hb > .05) stud(s, top - hb, hb); }
       if (sill) { flat(o.at, o.at + o.w, y0 + sill - PT / 2); for (let s = o.at + .4; s < o.at + o.w - .2; s += oc) stud(s, sill - PT * 2, y0 + PT); } } }
   // a platform: concrete stem wall, sill, rim board and a 23/32 subfloor
-  const osbC = osbTex(), conc = concTex();
-  function platform(cx, cz, W, D, parent, S) { const osb = std({ map: ctex(osbC, [W / 8, D / 8]), roughness: .82 });
+  const osbC = osbTex(), plyC = plyTex(), conc = concTex();
+  function platform(cx, cz, W, D, parent, S, ply = false) { const osb = std({ map: ctex(ply ? plyC : osbC, [W / 8, D / 8]), roughness: ply ? .74 : .82 });
     const top = box(W, .06, D, osb, cx, FL - .03, cz, parent);
     top.material = [std({ color: '#b08c5c', roughness: .9 }), std({ color: '#b08c5c', roughness: .9 }), osb, std({ color: '#2e2620' }), std({ color: '#b08c5c', roughness: .9 }), std({ color: '#b08c5c', roughness: .9 })];
     const cm = std({ map: conc, roughness: .9 });
@@ -230,7 +279,7 @@ export default async function () {
         S.add(mx + ox, FL - .06 - .385, mz + oz, along, len / n - .012, .77, .125); S.add(mx + ox * 3, 1.0 + .0625 + .1, mz + oz * 3, along, len / n - .012, .125, .46); } }
     return top; }
   // a house frame on its platform; walls and partitions in house coordinates (x across, z from front (+) to back (-))
-  function house(cx, cz, W, D, plan, parent, seed, { front = 1 } = {}) { const S = sticks(); platform(cx, cz, W, D, parent, S);
+  function house(cx, cz, W, D, plan, parent, seed, { front = 1, ply = false } = {}) { const S = sticks(); platform(cx, cz, W, D, parent, S, ply);
     const X = x => cx + x * front, Z = z => cz + z * front, hw = W / 2, hd = D / 2;
     const ext = [[[-hw, hd], [hw, hd], plan.front], [[hw, -hd], [-hw, -hd], plan.back], [[-hw, -hd + WT], [-hw, hd - WT], plan.left], [[hw, hd - WT], [hw, -hd + WT], plan.right]];
     const inset = (a, b) => { const along = Math.abs(b[0] - a[0]) > .1 ? 'x' : 'z'; return along === 'x' ? [[a[0], a[1] - Math.sign(a[1]) * WT / 2], [b[0], b[1] - Math.sign(b[1]) * WT / 2]] : [[a[0] - Math.sign(a[0]) * WT / 2, a[1]], [b[0] - Math.sign(b[0]) * WT / 2, b[1]]]; };
@@ -251,11 +300,17 @@ export default async function () {
   const planB = { front: [win(5), win(11), win(19), door(29.99), win(41), win(49), win(56)], back: [win(6), win(14), win(22), door(28.6, 6), win(41), win(50), win(57)], left: [win(8), win(17), win(28)], right: [win(8), win(17), win(28)],
     parts: [[[9, 20 - WT], [9, -20 + WT], [door(6, 2.67), door(19, 2.67), door(31, 2.67)]], [[-31.575 + WT, -8], [-12, -8], [door(6, 2.67)]], [[9 + WT / 2, 3], [31.575 - WT, 3], [door(5, 2.67)]], [[20, 3 - WT / 2], [20, -20 + WT], [door(4, 2.67), door(16, 2.67)]], [[9 + WT / 2, -9], [20 - WT / 2, -9]]] };
   const gA = new THREE.Group(), gB = new THREE.Group(); sc.add(gA, gB);
-  house(A.x, A.z, A.W, A.D, planA, gA, 31); house(B.x, B.z, B.W, B.D, planB, gB, 32);
+  house(A.x, A.z, A.W, A.D, planA, gA, 31, { ply: true }); house(B.x, B.z, B.W, B.D, planB, gB, 32);
   // other lots: a foundation to the left, a deck with a wall about to be tilted up on the right, and frames further along and across the street
   { const S = sticks(); platform(-118, 5, 46, 30, sc, S); build(S.L, sc, 41); }
-  const N = { x: 96, z: 2, W: 50, D: 34 }; let tiltW; { const S = sticks(); platform(N.x, N.z, N.W, N.D, sc, S); wall(S, N.x - N.W / 2 + WT / 2, N.z - N.D / 2 + WT, N.x - N.W / 2 + WT / 2, N.z + N.D / 2 - WT, [win(6), win(18)]); wall(S, N.x - N.W / 2, N.z - N.D / 2 + WT / 2, N.x + N.W / 2, N.z - N.D / 2 + WT / 2, [win(8), win(30)]); build(S.L, sc, 42);
-    tiltW = new THREE.Group(); tiltW.position.set(N.x, FL, N.z + N.D / 2 - WT / 2); sc.add(tiltW); const T = sticks(); wall(T, -N.W / 2 + 2, 0, N.W / 2 - 2, 0, [win(6), win(14), door(22), win(33)], 0); build(T.L, tiltW, 43); }
+  const N = { x: 82, z: 2, W: 44, D: 34 }; let tiltW, braces = [];   // R3: nearer (was x 96, 50 ft wide) so the raise is framed large from the bunk
+  { const S = sticks(); platform(N.x, N.z, N.W, N.D, sc, S); wall(S, N.x - N.W / 2 + WT / 2, N.z - N.D / 2 + WT, N.x - N.W / 2 + WT / 2, N.z + N.D / 2 - WT, [win(6), win(18)]); wall(S, N.x - N.W / 2, N.z - N.D / 2 + WT / 2, N.x + N.W / 2, N.z - N.D / 2 + WT / 2, [win(8), win(30)]); build(S.L, sc, 42);
+    tiltW = new THREE.Group(); tiltW.position.set(N.x, FL, N.z + N.D / 2 - WT / 2); sc.add(tiltW); const T = sticks(); wall(T, -N.W / 2 + 2, 0, N.W / 2 - 2, 0, [win(6), win(14), door(22), win(33)], 0); build(T.L, tiltW, 43);
+    // two temporary braces, nailed to the wall at 6 ft: their feet slide along the deck as the wall rises and are stopped
+    // by a cleat nailed to the deck, which is what catches the wall at plumb
+    const bm = std({ map: lumberTex(12), roughness: .8 });
+    for (const bx of [-11, 9]) { const b = box(.125, 9, .292, bm, 0, 0, 0, sc); b.castShadow = true; braces.push({ b, bx });
+      box(1.1, .125, .292, bm, N.x + bx, FL + .0625, N.z + N.D / 2 - WT / 2 - Math.sqrt(81 - 35.3) + .26, sc); } }
   house(170, 2, 54, 34, planA, sc, 44); house(-40, 104, 56, 36, planA, sc, 45, { front: -1 }); house(40, 108, 60, 40, planB, sc, 46, { front: -1 });
   // a portable toilet on the next lot by the street, a stack of block for a step at each front door
   const blockM = std({ color: '#9d9a92', roughness: .95 }); for (const hx of [A.x, B.x]) for (const [y, z] of [[.33, 21.4], [.33, 22.7], [1.0, 21.4]]) box(2.6, .66, 1.3, blockM, hx, y, z, sc);
@@ -286,11 +341,11 @@ export default async function () {
   // ───────── the bunk of studs in front of the 2014 frame (the rule lies on it at the cut) ─────────
   const BK = { x: 44, z: 31, len: 7.72, nW: 12, nL: 18 }, bw = .2917, bt = .125, dun = .29, BTOP = dun + BK.nL * bt, BX1 = BK.x + BK.len / 2, BZ1 = BK.z + BK.nW * bw / 2;
   const bunk = new THREE.Group(); sc.add(bunk);
-  const bS = sticks(); for (let l = 0; l < BK.nL; l++) for (let i = 0; i < BK.nW; i++) bS.add(BK.x + (rng(l * 31 + i)() - .5) * .04, dun + bt * (l + .5), BK.z - BK.nW * bw / 2 + bw * (i + .5), 'x', BK.len, bt - .002, bw - .003);
+  const bS = sticks(); for (let l = 0; l < BK.nL; l++) for (let i = 0; i < BK.nW; i++) bS.add(BK.x + (rng(l * 31 + i)() - .5) * .09, dun + bt * (l + .5), BK.z - BK.nW * bw / 2 + bw * (i + .5), 'x', BK.len, bt - .002, bw - .003);
   for (const x of [-2.9, 0, 2.9]) bS.add(BK.x + x, dun / 2, BK.z, 'z', 4.2, dun, dun);
   const bunkIM = build(bS.L, bunk, 51);
   const bandM = std({ color: '#9aa1a8', metalness: .55, roughness: .42 });
-  const bands = [-2.3, 2.3].map(dx => { const g = new THREE.Group(); bunk.add(g); const H = BK.nL * bt + .02, Wd = BK.nW * bw + .02; box(.1, .012, Wd, bandM, BK.x + dx, BTOP + .006, BK.z, g); box(.07, H, .012, bandM, BK.x + dx, dun + H / 2, BK.z + Wd / 2, g); box(.07, H, .012, bandM, BK.x + dx, dun + H / 2, BK.z - Wd / 2, g); return g; });
+  const bands = [-3.0, .9].map(dx => { const g = new THREE.Group(); bunk.add(g); const H = BK.nL * bt + .02, Wd = BK.nW * bw + .02; box(.1, .012, Wd, bandM, BK.x + dx, BTOP + .006, BK.z, g); box(.07, H, .012, bandM, BK.x + dx, dun + H / 2, BK.z + Wd / 2, g); box(.07, H, .012, bandM, BK.x + dx, dun + H / 2, BK.z - Wd / 2, g); return g; });
   // a mill tag stapled to an end
   { const c = cv(480, 320), g = c.getContext('2d'); g.fillStyle = '#f4f2ec'; g.fillRect(0, 0, 480, 320); g.fillStyle = '#1d2228'; g.font = '800 44px Inter'; g.fillText('SPF  2X4  STUD', 24, 64); g.font = '600 32px Inter'; g.fillText('92-5/8 IN · KD-HT · No.2', 24, 112); g.fillText('216 PCS', 24, 156);
     for (let i = 0; i < 60; i++) { g.fillRect(24 + i * 7 + (i % 3), 190, i % 4 ? 3 : 5, 90); }
@@ -305,7 +360,7 @@ export default async function () {
   const sqTex = (len, wd) => { const c = cv(2048, Math.round(2048 * wd / len)), g = c.getContext('2d'), H2 = c.height; g.fillStyle = '#9ea3a6'; g.fillRect(0, 0, 2048, H2); const gr = g.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(1, 'rgba(0,0,0,.12)'); g.fillStyle = gr; g.fillRect(0, 0, 2048, H2);
     const px = 2048 / (len * 12); g.fillStyle = '#1c1f22'; for (let i = 0; i <= len * 12 * 8; i++) { const x = i * px / 8, h = i % 8 === 0 ? H2 * .32 : i % 4 === 0 ? H2 * .2 : i % 2 === 0 ? H2 * .14 : H2 * .09; g.fillRect(x, 0, 1.4, h); g.fillRect(x, H2 - h, 1.4, h); }
     g.font = `700 ${H2 * .22}px Inter`; for (let i = 1; i < len * 12; i++) g.fillText(String(i), i * px - H2 * .08, H2 * .62); return ctex(c); };
-  const steel = (len, wd, tex) => std({ map: tex, metalness: .75, roughness: .38 });
+  const steel = (len, wd, tex) => std({ map: tex, metalness: .55, roughness: .46 });   // R3: brushed, less mirror-like (it took on the deck's color from above)
   const blade = mesh(new THREE.BoxGeometry(2, .012, .167), steel(2, .167, sqTex(2, .167)), 1, .006, -.0835, fsq), tongue = mesh(new THREE.BoxGeometry(.125, .012, 1.333), steel(1.333, .125, sqTex(1.333, .125)), .0625, .006, -.6665, fsq);
   tongue.material.map.rotation = Math.PI / 2; tongue.material.map.center.set(.5, .5);
   const IC = V(.125, 0, -.167);   // inner corner of the L, in the square's frame
@@ -314,6 +369,9 @@ export default async function () {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, .02), gline); m.rotation.x = -Math.PI / 2; m.position.y = .002; fsq.add(m); return { m, a, b }; });
   const pencil = new THREE.Group(); fsq.add(pencil); { const pm = std({ color: '#c23b22', roughness: .45 }); const body = box(.56, .024, .044, pm, -.37, 0, 0, pencil); const wood2 = box(.07, .018, .04, std({ color: '#d8b98a', roughness: .8 }), -.055, 0, 0, pencil); box(.022, .006, .03, std({ color: '#2a2a2c', metalness: .4, roughness: .35 }), -.011, 0, 0, pencil);
     const c = cv(512, 96), g = c.getContext('2d'); g.fillStyle = '#c23b22'; g.fillRect(0, 0, 512, 96); g.fillStyle = 'rgba(255,240,220,.8)'; g.font = '800 44px Inter'; g.fillText('CARPENTER', 60, 64); body.material = [pm, pm, std({ map: ctex(c), roughness: .45 }), pm, pm, pm]; }
+  // R3: one writing pose, the butt leaning back toward the lens and to the right at about 55 degrees, the label face to the camera
+  const PQ = (() => { const PX = V(-.258, -.819, -.51).normalize(), TC = V(-.3, 1.6, 1.4), PY = TC.sub(PX.clone().multiplyScalar(TC.dot(PX))).normalize(), PZ = PX.clone().cross(PY);
+    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(PX, PY, PZ)); })();
   // the tag that drops into the square foot: 2020's price, struck through by the pencil, and 2025's written beside it
   const TGW = 1080, TGH = 560, tagC = cv(TGW, TGH), tagG = tagC.getContext('2d'), tagBG = cv(TGW, TGH);
   { const g = tagBG.getContext('2d'), r = rng(5); g.fillStyle = '#dccaa4'; g.fillRect(0, 0, TGW, TGH); for (let i = 0; i < TGW * TGH / 70; i++) { const v = (r() - .5) * 28; g.fillStyle = v > 0 ? `rgba(255,255,255,${v / 255})` : `rgba(90,70,40,${-v / 255})`; g.fillRect(r() * TGW, r() * TGH, 1 + r() * 3, 1); }
@@ -344,16 +402,25 @@ export default async function () {
   // the dust a snapped line throws either side of itself: a soft orange spread, so the outline also reads from the air
   const haloC = (() => { const c = cv(64, 256), g = c.getContext('2d'), r = rng(36); for (let i = 0; i < 5000; i++) { const x = 32 + (r() + r() + r() + r() - 2) * 22, y = r() * 256, a = .5 * Math.exp(-Math.pow((x - 32) / 18, 2)); g.fillStyle = `rgba(248,128,40,${a * (.3 + r() * .7)})`; g.fillRect(x, y, 1 + r() * 2, 1 + r() * 2); } return c; })();
   const OH = OF.map(m => { const [a, b2] = m.userData.ab, h2 = chalkLine(haloC, a, b2, 1.7, .0042); h2.material.opacity = 0; return h2; });
+  // R3: on "shrinking" the band between the 1981 line and the 2025 line is rubbed with orange chalk, so from the air the
+  // areas read as nested tones: blue for 1981, orange for the rest of 2025, bare subfloor for what 2014 had beyond it
+  const ringC = (() => { const c = cv(512, 512), g = c.getContext('2d'), r = rng(38); g.fillStyle = 'rgba(246,124,38,.2)'; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 3200; i++) { g.fillStyle = `rgba(240,112,30,${.08 + r() * .24})`; g.save(); g.translate(r() * 512, r() * 512); g.rotate(-.7 + (r() - .5) * .3); g.fillRect(0, 0, 6 + r() * 26, 2 + r() * 2); g.restore(); } return c; })();
+  const RING = [[B.x - OW, B.x - 26, -10, 20 - WT], [B.x + 26, B.x + OW, -10, 20 - WT], [B.x - OW, B.x + OW, OB, -10]].map(([x0, x1, z0, z1]) => {
+    const T = ctex(ringC); T.wrapS = T.wrapT = THREE.RepeatWrapping; T.repeat.set((x1 - x0) / 6, (z1 - z0) / 6);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshStandardMaterial({ map: T, transparent: true, depthWrite: false, roughness: .95, opacity: 0, polygonOffset: true, polygonOffsetFactor: -2 }));
+    m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, FL + .0028, (z0 + z1) / 2); m.receiveShadow = true; m.userData.noAO = true; m.visible = false; sc.add(m); return m; });
   // the hatch inside the 1981 footprint, revealed front to back (world-anchored so the strokes never slide)
   const HT = 6, hatchC = (() => { const c = cv(512, 512), g = c.getContext('2d'), r = rng(35); for (let k = -4; k < 8; k++) { const c0 = k * 128;
-      for (let i = 0; i < 1500; i++) { const u = r() * 760 - 120, x = c0 + u, y = u + (r() - .5) * 9; if (x < -20 || x > 532 || y < -20 || y > 532) continue; g.fillStyle = `rgba(92,156,236,${.14 + r() * .36})`; g.fillRect(x, y, 2 + r() * 3, 2 + r() * 2); }
-      for (const dx of [0, 512, -512]) { g.strokeStyle = 'rgba(92,156,236,.30)'; g.lineWidth = 5; g.setLineDash([60 + r() * 90, 6 + r() * 14]); g.beginPath(); g.moveTo(c0 + dx, 0); g.lineTo(c0 + dx + 512, 512); g.stroke(); g.setLineDash([]); } }
+      for (let i = 0; i < 1500; i++) { const u = r() * 760 - 120, x = c0 + u, y = u + (r() - .5) * 9; if (x < -20 || x > 532 || y < -20 || y > 532) continue; g.fillStyle = `rgba(70,140,238,${.18 + r() * .4})`; g.fillRect(x, y, 2 + r() * 3, 2 + r() * 2); }
+      for (const dx of [0, 512, -512]) { g.strokeStyle = 'rgba(70,140,238,.36)'; g.lineWidth = 5; g.setLineDash([60 + r() * 90, 6 + r() * 14]); g.beginPath(); g.moveTo(c0 + dx, 0); g.lineTo(c0 + dx + 512, 512); g.stroke(); g.setLineDash([]); } }
     // a pale rubbed wash under the strokes, so the area reads as one shape from the air
-    g.globalCompositeOperation = 'destination-over'; g.fillStyle = 'rgba(96,160,240,.17)'; g.fillRect(0, 0, 512, 512); g.globalCompositeOperation = 'source-over'; return c; })();
+    g.globalCompositeOperation = 'destination-over'; g.fillStyle = 'rgba(40,136,240,.4)'; g.fillRect(0, 0, 512, 512); g.globalCompositeOperation = 'source-over'; return c; })();
   const hatchT = ctex(hatchC); hatchT.wrapS = hatchT.wrapT = THREE.RepeatWrapping;
   const HZ0 = 20 - WT - .25, HZ1 = -10 + .25, HW = 52 - .5, hatch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: hatchT, transparent: true, depthWrite: false, roughness: .95, polygonOffset: true, polygonOffsetFactor: -2 }));
   hatch.rotation.x = -Math.PI / 2; hatch.receiveShadow = true; hatch.userData.noAO = true; sc.add(hatch);
-  const setHatch = k => { const L = Math.max(.001, (HZ0 - HZ1) * k); hatch.visible = k > .001; hatch.scale.set(HW, L, 1); hatch.position.set(B.x, FL + .003, HZ0 - L / 2); hatchT.repeat.set(HW / HT, L / HT); hatchT.offset.set(0, 0); };
+  const setHatch = k => { const L = Math.max(.001, (HZ0 - HZ1) * k); hatch.visible = k > .001; hatch.scale.set(HW, L, 1); hatch.position.set(B.x, FL + .003, HZ1 + L / 2);   // R3: from the back line forward, ahead of the walk
+    hatchT.repeat.set(HW / HT, L / HT); hatchT.offset.set(0, (HZ0 - HZ1 - L) / HT); };   // offset keeps the strokes fixed to the floor as the front edge moves
   // chalk dust: a puff rises off each line as it is snapped
   const NDp = 1800, dGeo = new THREE.BufferGeometry(), dPos = new Float32Array(NDp * 3), dCol = new Float32Array(NDp * 4), dSeed = [], rdp = rng(37);
   for (let i = 0; i < NDp; i++) dSeed.push([rdp(), rdp(), rdp(), rdp(), rdp()]);
@@ -362,6 +429,8 @@ export default async function () {
   const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ size: .24, map: dotT, vertexColors: true, transparent: true, depthWrite: false, sizeAttenuation: true }));
   dust.frustumCulled = false; dust.userData.noAO = true; dust.castShadow = false; sc.add(dust);
   const puffs = []; // [line mesh, time, rgb]
+  const WPUFF = [];   // R3: where the raised wall kicks up sawdust: along its bottom plate and at each brace foot
+  { const zf = N.z + N.D / 2 - WT / 2; WPUFF.push({ userData: { ab: [[N.x - 20, zf - .5], [N.x + 20, zf - .5]] } }); for (const bx of [-11, 9]) WPUFF.push({ userData: { ab: [[N.x + bx - .6, zf - 6.6], [N.x + bx + .4, zf - 6.6]] } }); }
   const setDust = t => { let any = false; for (let i = 0; i < NDp; i++) { const P0 = puffs[i % Math.max(1, puffs.length)], [u, v, w2, x2, y2] = dSeed[i];
       if (!P0) { dCol[i * 4 + 3] = 0; continue; } const [m, ts, col] = P0, age = t - ts - x2 * .06; const [a, b2] = m.userData.ab;
       if (age < 0 || age > 1.3) { dCol[i * 4 + 3] = 0; continue; } any = true; const px = lerp(a[0], b2[0], u), pz = lerp(a[1], b2[1], u), dr = 1 - Math.exp(-age * 3.2);
@@ -372,14 +441,63 @@ export default async function () {
     g.globalCompositeOperation = 'destination-out'; const r = rng(txt.length * 7); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(0,0,0,${.3 + r() * .6})`; g.fillRect(r() * 1024, r() * 300, 2 + r() * 4, 1 + r() * 3); } g.globalCompositeOperation = 'source-over';
     g.strokeStyle = `rgba(${rgb},.85)`; g.lineWidth = 12; g.beginPath(); g.moveTo(100, 262); g.quadraticCurveTo(500, 246, 900, 264); g.stroke(); return ctex(c); };
   const crayonM = new THREE.MeshStandardMaterial({ map: crayonTex('1981', '40,110,215'), transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -4 });
-  const yr81 = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 2.64), crayonM); yr81.rotation.x = -Math.PI / 2; yr81.position.set(B.x + 1.5, FL + .005, -7.6); yr81.userData.noAO = true; sc.add(yr81);
+  const yr81 = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 1.47), crayonM); yr81.rotation.x = -Math.PI / 2; yr81.position.set(B.x + 5.2, FL + .005, -8.6); yr81.userData.noAO = true; sc.add(yr81);   // R3: right of the walk line, so it never passes under the captions
   const crayon25M = new THREE.MeshStandardMaterial({ map: crayonTex('2025', '226,104,30'), transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -4 });
   const yr25 = new THREE.Mesh(new THREE.PlaneGeometry(13.0, 3.8), crayon25M); yr25.rotation.x = -Math.PI / 2; yr25.position.set(B.x + 4.5, FL + .005, OB + 2.2); yr25.userData.noAO = true; sc.add(yr25);
-  // an orange extension cord across the deck: a leading line and a working site
+  // a black extension cord across the deck: a leading line and a working site (R3: no longer orange, which belongs to 2025)
   { const pts = [V(B.x - 31, FL + .04, 12), V(B.x - 22, FL + .04, 10.5), V(B.x - 15, FL + .04, 13.5), V(B.x - 6, FL + .04, 12.2), V(B.x + 2, FL + .04, 6), V(B.x + 6, FL + .04, -2)];
-    const cord = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, .03, 6), std({ color: '#e56a1c', roughness: .5 }), 0, 0, 0, sc); }
+    const cord = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, .03, 6), std({ color: '#2b2d2f', roughness: .55 }), 0, 0, 0, sc); }
   // offcuts on the 2014 deck
   { const S = sticks(), r = rng(71); for (let i = 0; i < 9; i++) { const x = B.x - 25 + r() * 18, z = -7 + r() * 21; S.add(x, FL + .0625, z, r() < .5 ? 'x' : 'z', .5 + r() * 1.8, .125, .292); } build(S.L, sc, 72); }
+
+  // ───────── R3: traces of the crew (no people): a hard hat and a coffee cup by the bunk, a nailer and its hose and a
+  // bucket on the 2014 deck, sawdust and dusty boot prints, a hard hat beyond the square foot
+  { const white = std({ color: '#efede6', roughness: .42 }), ink = std({ color: '#26282b', roughness: .6 });
+    const hardHat = (x, y, z, ry, col = '#efede6') => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; sc.add(g); const m = std({ color: col, roughness: .42 });
+      const sh = mesh(new THREE.SphereGeometry(.36, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), m, 0, .03, 0, g); sh.scale.set(1, .9, 1.2);
+      const br = mesh(new THREE.CylinderGeometry(.43, .45, .025, 30), m, 0, .03, .05, g); br.scale.set(1, 1, 1.18);
+      box(.07, .05, .7, m, 0, .33, 0, g); const st = mesh(new THREE.PlaneGeometry(.16, .1), std({ color: '#3d6e9e', roughness: .5 }), .3, .17, 0, g); st.rotation.y = Math.PI / 2 + .05; return g; };
+    hardHat(41.0, .02, 34.1, .6); hardHat(SQ.x + 3.1, FL + .02, SQ.z - 2.4, -.8, '#e8c33a');
+    { const g = new THREE.Group(); g.position.set(41.9, .02, 34.4); sc.add(g); mesh(new THREE.CylinderGeometry(.145, .1, .46, 24), white, 0, .23, 0, g);
+      mesh(new THREE.CylinderGeometry(.152, .15, .035, 24), std({ color: '#2d2a28', roughness: .5 }), 0, .475, 0, g); mesh(new THREE.CylinderGeometry(.142, .128, .15, 24), std({ color: '#9a6a3c', roughness: .9 }), 0, .26, 0, g); }
+    // the 5-gallon bucket and the nailer with a coil of hose
+    // R3: a used bucket: dull grey-white plastic with a rolled lip, a grey slurry stain inside and down one side, the bail dropped against the rim
+    { const g = new THREE.Group(); g.position.set(B.x - 6.5, FL, -18.2); g.rotation.y = .5; sc.add(g);
+      const bc = cv(256, 128), bg = bc.getContext('2d'), br = rng(57); bg.fillStyle = '#b8b3a8'; bg.fillRect(0, 0, 256, 128);
+      for (let i = 0; i < 260; i++) { bg.fillStyle = `rgba(${br() < .5 ? '120,114,104' : '210,205,196'},${.05 + .08 * br()})`; bg.fillRect(br() * 256, br() * 128, 2 + br() * 10, 1 + br() * 3); }
+      bg.fillStyle = 'rgba(128,124,116,.55)'; bg.beginPath(); bg.moveTo(40, 0); bg.bezierCurveTo(52, 40, 36, 70, 48, 104); bg.lineTo(62, 104); bg.bezierCurveTo(56, 66, 74, 34, 70, 0); bg.fill();
+      bg.fillStyle = 'rgba(70,66,60,.35)'; bg.fillRect(0, 118, 256, 10);
+      const bm = std({ map: ctex(bc), roughness: .86, side: THREE.DoubleSide });
+      mesh(new THREE.CylinderGeometry(.5, .44, 1.2, 30, 1, true), bm, 0, .6, 0, g); mesh(new THREE.CircleGeometry(.44, 30), std({ color: '#5e5a53', roughness: .95 }), 0, .02, 0, g).rotation.x = -Math.PI / 2;
+      const lip = mesh(new THREE.TorusGeometry(.505, .035, 8, 30), std({ color: '#aaa59a', roughness: .8 }), 0, 1.19, 0, g); lip.rotation.x = Math.PI / 2;
+      mesh(new THREE.CircleGeometry(.47, 30), std({ color: '#8d897f', roughness: .95 }), 0, .62, 0, g).rotation.x = -Math.PI / 2;
+      const hd = mesh(new THREE.TorusGeometry(.5, .012, 6, 30, Math.PI), ink, 0, 1.2, 0, g); hd.rotation.x = 1.3; }
+    { const g = new THREE.Group(); g.position.set(B.x + 4.6, FL + .01, -16.4); g.rotation.y = -.7; sc.add(g); const gm = std({ color: '#2f3134', roughness: .45, metalness: .3 });
+      box(.95, .3, .14, gm, 0, .38, 0, g); const hdl = box(.13, .42, .1, ink, -.25, .2, 0, g); hdl.rotation.z = .5; const mg = box(.62, .09, .07, gm, .12, .07, 0, g); mg.rotation.z = -.32;
+      mesh(new THREE.CylinderGeometry(.05, .05, .2, 12), std({ color: '#8a8f94', metalness: .7, roughness: .35 }), .5, .16, 0, g);
+      const pts = []; for (let i = 0; i <= 90; i++) { const a = i / 90 * Math.PI * 2 * 3.2, rr = .9 + .08 * Math.sin(i * .7); pts.push(V(-1.9 + Math.cos(a) * rr, .03 + i * .0012, .4 + Math.sin(a) * rr * .8)); } pts.push(V(-.45, .06, .1));
+      mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 260, .035, 6), std({ color: '#3e5a3a', roughness: .55 }), 0, 0, 0, g); }
+    // sawdust and dusty boot prints: decals on the deck and in the dirt
+    // a worn work-boot print: a soft sole and heel of dust with broken chevron lugs, blurred, never complete
+    const bootC = (() => { const c = cv(128, 320), g = c.getContext('2d'), r = rng(81);
+      const sole = () => { g.beginPath(); g.ellipse(64, 92, 44, 80, 0, 0, 7); g.ellipse(64, 252, 34, 56, 0, 0, 7); };
+      g.filter = 'blur(2.5px)'; g.save(); sole(); g.clip(); g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(0, 0, 128, 320);
+      g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 6; for (let y = 18; y < 320; y += 19) { if (r() < .3) continue; const o = (r() - .5) * 6; g.beginPath(); g.moveTo(20 + o, y + 7); g.lineTo(64 + o, y); g.lineTo(108 + o, y + 7); g.stroke(); }
+      g.restore(); g.filter = 'none'; g.globalCompositeOperation = 'destination-out';
+      for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(0,0,0,${.35 + r() * .6})`; g.beginPath(); g.ellipse(r() * 128, r() * 320, 8 + r() * 26, 6 + r() * 18, r() * 3, 0, 7); g.fill(); }
+      g.globalCompositeOperation = 'source-over'; return c; })();
+    const dustM = std({ map: ctex(bootC), color: '#d8cdb8', transparent: true, opacity: .3, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 });
+    const dirtM = std({ map: ctex(bootC), color: '#3a2e24', transparent: true, opacity: .42, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 });
+    const prints = (m, y, x0, z0, dx, dz, n, seed) => { const r = rng(seed), a = Math.atan2(dx, dz); for (let i = 0; i < n; i++) { const side = i % 2 ? 1 : -1, x = x0 + dx * i * 1.3 + Math.cos(a) * side * .28, z = z0 + dz * i * 1.3 - Math.sin(a) * side * .28;
+        const p = mesh(new THREE.PlaneGeometry(.38, .95), m, x, y, z, sc); p.rotation.x = -Math.PI / 2; p.rotation.z = a + (r() - .5) * .25; p.castShadow = false; p.userData.noAO = true; } };
+    prints(dustM, FL + .006, SQ.x + 2.2, SQ.z + 3.5, -.25, -.97, 6, 82); prints(dustM, FL + .006, B.x + 3.2, 6, .1, -1, 9, 83);
+    prints(dirtM, .03, 38.6, 40, .42, -.9, 7, 84); prints(dirtM, .03, 62, 30, .2, -.98, 8, 85);
+    const sawC = (() => { const c = cv(256, 256), g = c.getContext('2d'), r = rng(86);   // a drift of sawdust: a soft warm haze with fine chips, densest in the middle
+      const rg = g.createRadialGradient(128, 128, 0, 128, 128, 120); rg.addColorStop(0, 'rgba(214,184,138,.45)'); rg.addColorStop(.6, 'rgba(214,184,138,.16)'); rg.addColorStop(1, 'rgba(214,184,138,0)'); g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 1300; i++) { const x = 128 + (r() + r() + r() - 1.5) * 100, y = 128 + (r() + r() + r() - 1.5) * 100; g.fillStyle = `rgba(${206 + r() * 28 | 0},${172 + r() * 26 | 0},${118 + r() * 34 | 0},${.25 + r() * .45})`; g.fillRect(x, y, 1 + r() * 2, 1 + r() * 1.5); } return c; })();
+    const sawM = std({ map: ctex(sawC), transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 });
+    for (const [x, y, z, s2] of [[B.x - 19, .03, 28.4, 3.2], [B.x - 17.6, .03, 27.9, 1.8], [SQ.x + 1.9, FL + .005, SQ.z + .5, 1.1], [SQ.x - .6, FL + .005, SQ.z - 1.7, .8], [N.x - 12, FL + .005, 14, 2.4], [N.x + 6, FL + .005, 12, 1.8], [BK.x - 4.6, .03, BK.z + 1.2, 1.6]]) {
+      const p = mesh(new THREE.PlaneGeometry(s2, s2), sawM, x, y, z, sc); p.rotation.x = -Math.PI / 2; p.castShadow = false; p.userData.noAO = true; } }
 
   // ───────── land: a survey pin at the front corner of the 2014 lot; pink marking paint down the lot line between the houses ─────────
   const PIN = V(-15, 0, 41.6), LATH = V(-16.3, 0, 41.95);
@@ -437,15 +555,32 @@ export default async function () {
 
   // ───────── cameras ─────────
   const Ce = V(BX1, BTOP, BZ1 - .34), cO = (o) => Ce.clone().add(V(...o)).toArray();
-  const EYE = FL + 5.25, P = {
-    e1: tPath([{ t: T0, p: cO([1.03, .5, .96]), l: cO([-.85, -.03, -.21]), fov: 34 }, { t: tSame - .1, p: cO([1.12, .58, 1.06]), l: cO([-.9, -.02, -.25]), fov: 34 },
-      { t: tSame + 1.2, p: [52.5, 8.0, 40.5], l: [36, 4.5, 18], fov: 36 }, { t: S2a, p: [60, 18, 56], l: [8, 4, -8], fov: 38, v: [2.2, 3.2, 4.0] }]),
-    e2a: tPath([{ t: S2a, p: [A.x, EYE, 34], l: [A.x, EYE - 1.4, 22], fov: 44, v: [0, 0, -2.2], vl: [0, 0, -2.2] }, { t: S2b, p: [A.x, EYE, 12.4], l: [A.x, EYE - 2.4, .4], fov: 44, v: [0, 0, -3.7], vl: [0, 0, -3.7] }]),
-    e2b: tPath([{ t: S2b, p: [B.x, EYE, 12.4], l: [B.x, EYE - 2.4, .4], fov: 44, v: [0, 0, -3.7], vl: [0, 0, -3.7] }, { t: S3a, p: [B.x, EYE, 1.9], l: [B.x, EYE - 2.6, -10.1], fov: 44, v: [0, 0, -2.6], vl: [0, 0, -2.6] }]),
-    e3a: tPath([{ t: S3a, p: [26, 72, 106], l: [-12, 0, -2], fov: 38, v: [-.6, -.3, .3] }, { t: tShr - .1, p: [24.5, 70.8, 106.8], l: [-12.5, 0, -2.3], fov: 38 }, { t: S3b, p: [31, 42, 64], l: [16, 0, -5], fov: 38 }]),
-    e3b: tPath([{ t: S3b, p: [B.x - 12, FL + 1.6, 10], l: [B.x - 7.5, FL + .3, -8], fov: 38 }, { t: tMed, p: [SQ.x - 2.0, FL + 1.6, SQ.z + .4], l: [SQ.x + .4, FL, SQ.z - .6], fov: 36 },
-      { t: tPrice + .3, p: [SQ.x - .25, FL + 1.7, SQ.z + 1.3], l: [SQ.x + .62, FL, SQ.z - .6], fov: 34 }, { t: t38 + .6, p: [SQ.x - .1, FL + 1.52, SQ.z + 1.12], l: [SQ.x + .64, FL, SQ.z - .62], fov: 34 }, { t: S4a, p: [SQ.x - .4, FL + 3.4, SQ.z + 2.4], l: [SQ.x + .6, FL, SQ.z - .6], fov: 34 }]),
-    e4a: tPath([{ t: S4a, p: [36.2, 1.55, 36.6], l: [46.5, 2.3, 26], fov: 36 }, { t: S4b, p: [37.6, 1.75, 37.3], l: [48, 2.6, 25.5], fov: 36 }]),
+  const EYE = FL + 5.25, ME = { p: cO([-1.01, 2.8, 2.78]), l: cO([-1.33, 0, -.31]), fov: 36 }, HOLD = .45;   // ME: WIN2's FIN less the table end
+  const VW = 5.2, ZC = 8, TD = 2.2, PITCH = Math.tan(13 * Math.PI / 180);   // walking speed (ft/s), the step at the cut (z), the final ease (s), 13 degrees down
+  const P = {
+    // R3: the cut lands on D's last frame (the same rule, overhang and lens) and holds 14 frames; then one crane rises and
+    // backs away over the bunk until both frames and the edge of the subdivision are in view, still easing out when it cuts
+    // inside the 1981 frame on "1,560"
+    e1: gpath([{ t: T0, ...ME }, { t: T0 + HOLD, ...ME }, { t: S2a, p: [60, 18, 56], l: [6, 4, -6], fov: 38, rin: .2, rout: .62, bow: [4, 6, 2], dir: 1 }]),
+    // R3 walk: a steady dolly at eye height with no bob. It comes in through the 1981 front door; on "to" the cut lands at
+    // the same step inside the 2014 frame, the 1981 back line comes up ahead and passes under the lens, and the walk eases
+    // to a stop well inside the extra depth just before "They've"
+    e2a: t => { const z = ZC + VW * (S2b - t); return { p: V(A.x, EYE, z), l: V(A.x, EYE - PITCH * 12, z - 12), fov: 44 }; },
+    e2b: t => { const u = clamp(t - S2b, 0, S3a - S2b), tc = S3a - S2b - TD, v = clamp((u - tc) / TD);
+      const d = VW * Math.min(u, tc) + (u > tc ? VW * TD * (v / 2 + Math.sin(Math.PI * v) / (2 * Math.PI)) : 0), z = ZC - d;
+      return { p: V(B.x, EYE, z), l: V(B.x, EYE - PITCH * 12, z - 12), fov: 44 }; },
+    // both frames from above: one slow push while the 2025 line is snapped
+    e3a: gpath([{ t: S3a, p: [22, 76, 108], l: [-10, 0, -3], fov: 38 }, { t: S3b + .4, p: [27, 64, 93], l: [1, 0, -4], fov: 38, rin: .25, rout: .3 }]),
+    // R3: the cut lands above the square and settles onto it by 134.5 (critically damped: no braking at a key), then
+    // creeps in by a few inches until "38%"; after the card it rises and backs away, still moving at the cut
+    e3b: (() => { const P0 = V(SQ.x - 1.5, FL + 3.1, SQ.z + 3.3), L0 = V(SQ.x + .5, FL, SQ.z - .55), P1 = V(SQ.x - .22, FL + 1.72, SQ.z + 1.32), L1 = V(SQ.x + .62, FL, SQ.z - .6),
+        P2 = V(SQ.x - .14, FL + 1.6, SQ.z + 1.2), L2 = V(SQ.x + .63, FL, SQ.z - .61), P3 = V(SQ.x - .4, FL + 3.2, SQ.z + 2.35), L3 = V(SQ.x + .6, FL, SQ.z - .6), tR = t38 + .6;
+      return t => { const u = Math.max(0, t - S3b), g = (1 + 3.6 * u) * Math.exp(-3.6 * u), h = glide((t - S3b) / (tR - S3b), .35, .45), r = glide((t - tR) / (S4a - tR), .6, 0);   // still rising at full speed through the cut
+        const p = P1.clone().lerp(P2, h).addScaledVector(P0.clone().sub(P1), g).lerp(P3, r), l = L1.clone().lerp(L2, h).addScaledVector(L0.clone().sub(L1), g).lerp(L3, r);
+        return { p, l, fov: lerp(34, 36, g), s: 1 - g }; }; })(),
+    // R3: one continuous move from the bunk (emptying in time-lapse) up and across to the next lot, where a 40 ft wall is
+    // walked up in real time and lands on "build,"; the move is still easing out at the cut
+    e4a: (() => { const g = gpath([{ t: S4a, p: [40, 2.6, 41.5], l: [47.5, 2.0, 29.5], fov: 36 }, { t: S4b + .3, p: [49, 4.6, 39], l: [74, 4.4, 18.5], fov: 34, rin: .3, rout: .6 }]); return t => g(t); })(),
     e4b: tPath([{ t: S4b, p: [PIN.x + .32, .6, PIN.z + 2.4], l: [PIN.x - .05, .42, PIN.z - 25], fov: 32 }, { t: S4c, p: [PIN.x + .26, .95, PIN.z + 2.0], l: [PIN.x - .1, .9, PIN.z - 40], fov: 32 }]),
     e4c: tPath([{ t: S4c, p: [SG.x - 2.45, 4.45, SG.z + 3.45], l: [SG.x - 3.3, 4.0, SG.z + .62], fov: 34 }, { t: tComp - .25, hold: 1, p: [SG.x - 2.6, 4.41, SG.z + 3.2], l: [SG.x - 3.32, 4.0, SG.z + .62], fov: 34 },
       { t: tAvail, p: [SG.x - 3.5, 4.85, SG.z + 7.3], l: [SG.x - 1.55, 4.65, SG.z], fov: 34, v: [-.08, .04, .24], vl: [-.04, 0, 0] }, { t: S4d, p: [SG.x - 3.6, 4.9, SG.z + 7.6], l: [SG.x - 1.6, 4.65, SG.z], fov: 34 }]),
@@ -453,23 +588,27 @@ export default async function () {
     e5: tPath([{ t: S5, p: [DX - 5, FL + 5.6, DZ + 36], l: [DX - .4, FL + 4.6, DZ], fov: 34, v: [.9, -.05, -5.5] }, { t: t27 - .45, p: [DX - .25, FL + 5.05, DZ + 6.4], l: [DX - .72, FL + 5.55, DZ], fov: 32 },
       { t: END + .1, p: [DX - .1, FL + 5.45, DZ + 3.5], l: [DX - .55, FL + 5.62, DZ], fov: 32 }]),
   };
-  const SHB = { e1: [36, 22, 30], e2a: [A.x, 8, 36], e2b: [B.x, 4, 40], e3a: [-8, 8, 90], e3b: [SQ.x + 6, SQ.z - 4, 30], e4a: [70, 20, 60], e4b: [PIN.x, PIN.z - 20, 40], e4c: [SG.x, SG.z - 8, 26], e4d: [20, 18, 90], e5: [DX, DZ - 2, 36] };
+  const SHB = { e1: [36, 22, 30], e2a: [A.x, 8, 36], e2b: [B.x, 4, 40], e3a: [-8, 8, 90], e3b: [SQ.x + 3, SQ.z - 4, 12], e4a: [70, 20, 60], e4b: [PIN.x, PIN.z - 20, 40], e4c: [SG.x, SG.z - 8, 26], e4d: [20, 18, 90], e5: [DX, DZ - 2, 36] };
 
   // ───────── sound ─────────
-  SFX.push({ t: T0, kind: 'room', world: 'site_morning', until: END + .3, gain: .8 }, { t: T0, kind: 'cut_soft', gain: .45 }, { t: tSame, kind: 'whoosh', dur: 3.2, gain: .16 },
+  SFX.push({ t: T0, kind: 'room', world: 'site_morning', until: END + .3, gain: .8 }, { t: T0, kind: 'cut_soft', gain: .45 }, { t: T0 + HOLD, kind: 'whoosh', dur: 3.6, gain: .13 },
     { t: S2a, kind: 'cut_soft', gain: .4 }, { t: S2b, kind: 'cut_soft', gain: .3 }, { t: S3a, kind: 'cut_soft', gain: .35 }, { t: S3b, kind: 'cut_soft', gain: .35 });
   // a chalk line snapped on the deck: the string's dull slap, a breath of dust; the hatch is rubbed in; quieter from the air
-  for (const [ts, gn] of [[S2b + .35, 1], [S2b + .65, 1], [S2b + .95, 1], [tShr + .05, .45], [tShr + .3, .45], [tShr + .55, .45]]) SFX.push({ t: ts, kind: 'stamp', gain: .42 * gn }, { t: ts + .02, kind: 'sand', dur: .45, gain: .12 * gn });
-  SFX.push({ t: S2b + 1.05, kind: 'chalk', dur: .8, gain: .28 }, { t: S2b + 1.35, kind: 'chalk', dur: .4, gain: .32 });
-  for (let i = 0; i < 4; i++) SFX.push({ t: tPrice - .05 + i * .3, kind: 'pencil', dur: .27, gain: .5 });
-  SFX.push({ t: tSq + 1.12, kind: 'paperland', gain: .5 }, { t: tRose - .02, kind: 'pencil', dur: .28, gain: .6 }, { t: tRose + .4, kind: 'pencil', dur: t38 - tRose - .38, gain: .45 }, { t: t38 + .7, kind: 'paperland', gain: .2 },
-    { t: S4a, kind: 'cut_soft', gain: .4 }, { t: S4a + .5, kind: 'timelapse', dur: tBuild - .9 - S4a - .5, gain: .4 }, { t: tBuild - .8, kind: 'creak', dur: 1.2, gain: .35 }, { t: tBuild + .25, kind: 'thud', gain: .5 },
+  for (const [ts, gn] of [[S2b + .3, 1], [S2b + .8, 1], [S2b + 1.05, 1], [tShr + .05, .45], [tShr + .3, .45], [tShr + .55, .45]]) SFX.push({ t: ts, kind: 'stamp', gain: .75 * gn }, { t: ts, kind: 'thud', gain: .32 * gn }, { t: ts + .02, kind: 'sand', dur: .45, gain: .12 * gn });   // R3: a heavier slap (a low body under the knock)
+  SFX.push({ t: S2b + .55, kind: 'chalk', dur: .4, gain: .32 }, { t: S2b + 1.0, kind: 'chalk', dur: .8, gain: .28 });
+  // R3: the price is pencilled right after the camera settles on the square (tDraw, as in frame()); the tag lands at tDraw + 2.17
+  { const tDraw = S3b + 1.55; for (let i = 0; i < 4; i++) SFX.push({ t: tDraw + i * .3, kind: 'pencil', dur: .27, gain: .5 }); SFX.push({ t: tDraw + 2.17, kind: 'paperland', gain: .5 }); }
+  SFX.push({ t: tRose - .02, kind: 'pencil', dur: .28, gain: .6 }, { t: tRose + .4, kind: 'pencil', dur: t38 - tRose - .38, gain: .45 },
+    { t: S4a, kind: 'cut_soft', gain: .4 }, { t: S4a + .1, kind: 'timelapse', dur: 1.0, gain: .4 }, { t: tR0 + .25, kind: 'creak', dur: 1.2, gain: .3 }, { t: tWL - 1.0, kind: 'creak', dur: 1.0, gain: .38 },
+    { t: tWL, kind: 'thud', gain: 1.3 }, { t: tWL + .01, kind: 'brick', gain: 1.0 }, { t: tWL + .07, kind: 'thud', gain: .62 }, { t: tWL + .03, kind: 'sand', dur: .7, gain: .2 },
     { t: S4b, kind: 'cut_soft', gain: .4 }, { t: tLand - .1, kind: 'sand', dur: 1.3, gain: .3 }, { t: S4c, kind: 'cut_soft', gain: .4 });
   for (let i = 0; i < 12; i++) SFX.push({ t: S4c + .5 + i * .2, kind: 'pen', gain: .35 });
   SFX.push({ t: S4d, kind: 'whoosh', dur: 2.6, gain: .14 }, { t: S5, kind: 'cut_soft', gain: .45 }, { t: S5 + .05, kind: 'whoosh', dur: t27 - .45 - S5, gain: .08 }, { t: t48 - .15, kind: 'tag_swing', dur: 1.1, gain: .55 });
 
   // the bunk empties over the build shot; the wall next door is tilted up
-  const emptyK = t => ease(ramp(t, S4a + .5, tBuild + .2)), tiltK = t => ease3(ramp(t, tBuild - .9, tBuild + .25));
+  // R3: the bunk empties in a one-second time-lapse; the wall then rises for 2.2 s, accelerating as the crew walks it up, and
+  // lands against the braces' cleats on "build,"
+  const emptyK = t => ease(ramp(t, S4a + .12, S4a + 1.05)), tiltK = t => 1 - Math.cos(Math.PI / 2 * ramp(t, tR0, tWL));
   const bunkBoards = bunkIM.map(im => im.userData.list.map((s, i) => ({ i, s, M: (() => { const m = new THREE.Matrix4(); im.getMatrixAt(i, m); return m; })() })));
   let lastEmpty = -1;
   const setEmpty = k => { const gone = Math.round(k * 9 * BK.nW); if (gone === lastEmpty) return; lastEmpty = gone; const Z = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -482,42 +621,50 @@ export default async function () {
       // the rule is on the bunk only in e1; the bunk empties in e4a and stays emptied
       rule.group.visible = id === 'e1';
       // e4a is a time-lapse: the bunk empties in jumps (8 exposures a second) while the sun swings round; the wall next door is then walked up in real time
-      const tq = t < S4a + .5 ? t : S4a + .5 + Math.floor((t - S4a - .5) / .125) * .125; setEmpty(t < S4a ? 0 : emptyK(tq)); bands.forEach(b => b.visible = t < S4a + .4);
-      { const k = tiltK(t), dt = t - (tBuild + .25); tiltW.rotation.x = (1 - k) * (-Math.PI / 2) + (dt > 0 ? -.014 * Math.exp(-dt * 7) * Math.sin(dt * 26) : 0); }
-      { const tl = id === 'e4a' ? ease(ramp(tq, S4a + .5, tBuild - .9)) : 0; SUN.copy(SUN0).applyAxisAngle(V(0, 1, 0), -.95 * tl); SUN.y -= .1 * tl; SUN.normalize();
+      const tq = t < S4a + .12 ? t : S4a + .12 + Math.floor((t - S4a - .12) / .125) * .125; setEmpty(t < S4a ? 0 : emptyK(tq)); bands.forEach(b => b.visible = t < S4a + .4);
+      { const k = tiltK(t), dt = t - tWL; tiltW.rotation.x = (1 - k) * (-Math.PI / 2) + (dt > 0 ? .02 * Math.exp(-dt * 7) * Math.sin(dt * 24) : 0); tiltW.updateMatrixWorld(true);
+        // each brace hangs from a nail 6 ft up the wall; its foot drags across the deck toward the wall until it meets the cleat
+        for (const { b, bx } of braces) { const pin = tiltW.localToWorld(V(bx - .2, 6, 0)), hy = Math.max(0, pin.y - FL - .06), foot = V(pin.x, FL + .06, pin.z - Math.sqrt(Math.max(0, 81 - hy * hy)));
+          b.position.copy(pin).add(foot).multiplyScalar(.5); b.quaternion.setFromUnitVectors(V(0, 1, 0), pin.clone().sub(foot).normalize()); } }
+      { const tl = id === 'e4a' ? .5 * ease(ramp(t, S4a + .12, S4a + 1.05)) : 0; SUN.copy(SUN0).applyAxisAngle(V(0, 1, 0), -.95 * tl); SUN.y -= .1 * tl; SUN.normalize();
         sun.color.set('#ffcb90').lerp(new THREE.Color('#ffae68'), tl); sun.intensity = 4.1 - .7 * tl; }
-      // the square foot: four strokes round the framing square's inside corner, one continuous loop
-      const sd = [0, 1, 2, 3].map(i => tPrice - .05 + i * .3), dk = sd.map(a => ease(ramp(t, a, a + .27)));
+      // R3 the square foot: the pencil comes in from the lower right (the hand is just out of frame), draws the four sides
+      // round the framing square's inside corner in one loop and is drawn away again; it never hangs in the air
+      const tDraw = S3b + 1.55, sd = [0, 1, 2, 3].map(i => tDraw + i * .3), dk = sd.map(a => ease(ramp(t, a, a + .27))), endD = sd[3] + .27;
       sides.forEach(({ m, a, b }, i) => { const k = dk[i]; m.visible = k > .001; const e = a.clone().lerp(b, k), mid = a.clone().add(e).multiplyScalar(.5), L = a.distanceTo(e); m.position.set(mid.x, .002, mid.z); m.scale.set(Math.max(.001, L), 1, 1); m.rotation.z = Math.abs(b.x - a.x) > .5 ? 0 : Math.PI / 2; });
-      // the tag flutters down into the square (a paper tag falls slowly and rocks), lands, slides a little
-      const tDrop = tSq + .5, tLand = tDrop + .62, ctr = fsq.localToWorld(IC.clone().add(V(.5, 0, -.5)));
+      // the tag flutters down into the square (a paper tag falls slowly and rocks), lands, slides a little: it is in place
+      // about three seconds before "rose", so $112 can be read
+      const tDrop = tDraw + 1.55, tTagL = tDrop + .62, ctr = fsq.localToWorld(IC.clone().add(V(.5, 0, -.5)));
       { const dt = t - tDrop, s1 = clamp(dt / .62), y = dt < 0 ? 1.5 : dt < .62 ? 1.5 * (1 - Math.pow(s1, 1.5)) : 0, sl = dt > .62 ? .035 * (1 - Math.exp(-(dt - .62) * 9)) : 0;
         sqTag.visible = dt > -.05; sqTag.position.set(ctr.x + .02 + sl * .6, FL + .012 + y, ctr.z + .03 + sl * .4);
         sqTag.rotation.set(-Math.PI / 2 + (dt < .62 ? .5 * (1 - s1) * Math.sin(s1 * 10) : 0), (dt < .62 ? .3 * (1 - s1) * Math.cos(s1 * 8) : 0), .12 + (dt < .62 ? .7 * (1 - s1) : 0)); sqTag.updateMatrixWorld(true);
         tagRest.position.set(ctr.x + .02 + .021, FL + .012, ctr.z + .03 + .014); tagRest.rotation.set(-Math.PI / 2, 0, .12); tagRest.updateMatrixWorld(true); }
-      // on "rose" the pencil strikes 2020's price and writes 2025's beside it, then is laid down by the square
+      // on "rose" the pencil comes back in, strikes 2020's price, writes 2025's beside it and is drawn away
       const tS = tRose - .02, tW = tRose + .4, tWe = t38 + .02;
       drawTag(clamp((t - tS) / .28), clamp((t - tW) / (tWe - tW)));
-      { const tg = (u, v) => fsq.worldToLocal((t < tLand ? tagRest : sqTag).localToWorld(TAGU(u, v))), rest = V(1.62, .013, -.52), endD = sd[3] + .27;
-        let tip, lift = 0, lay = 0;
-        if (t < sd[0]) { tip = sides[0].a.clone(); lift = .22 * (1 - ease(ramp(t, sd[0] - .55, sd[0]))); }
-        else if (t < endD) { let i = dk.findIndex(k => k < 1); if (i < 0) i = 3; tip = sides[i].a.clone().lerp(sides[i].b, dk[i]); }
-        else if (t < tS) { const h = tg(.03, .67), k = ease(ramp(t, endD, endD + .35)), d = ease(ramp(t, tS - .22, tS)); tip = sides[3].b.clone().lerp(h, k); lift = .26 * Math.sin(Math.PI * k) * (1 - d) + .12 * k * (1 - d); }
-        else if (t < tS + .28) { const k = ramp(t, tS, tS + .28); tip = tg(.037 + .389 * k, .664 - .078 * k); }
-        else if (t < tW) { const k = ease(ramp(t, tS + .28, tW)); tip = tg(.426, .586).lerp(tg(.53, .66), k); lift = .06 * Math.sin(Math.PI * k); }
-        else if (t < tWe + .05) { const k = clamp((t - tW) / (tWe - tW)); tip = tg(.53 + .42 * k, .64 + .07 * Math.sin(k * 26) - .04 * k); }
-        else { const k = ease(ramp(t, tWe + .1, tWe + .75)); tip = tg(.95, .62).lerp(rest, k); lift = .3 * Math.sin(Math.PI * k); lay = k; }
-        pencil.rotation.set(0, -.6 + .9 * lay, -.9 * (1 - lay)); pencil.updateMatrix();
-        const off = V(0, 0, 0).applyQuaternion(pencil.quaternion);   // the tip is the group's origin
-        const hj = t < endD && t > sd[0] ? 0 : .003 * Math.sin(t * 7.3) * (1 - lay);
-        pencil.position.set(tip.x - off.x + hj, tip.y + lift + .003 * (1 - lay), tip.z - off.z); pencil.visible = id === 'e3b' && t > tMed - .6; }
+      { const tg = (u, v) => fsq.worldToLocal((t < tTagL ? tagRest : sqTag).localToWorld(TAGU(u, v))), AW = V(1.1, .5, 1.1);
+        const eo = k => Math.sin(k * Math.PI / 2), ei = k => 1 - Math.cos(k * Math.PI / 2);
+        const come = (a, t0, t1) => a.clone().addScaledVector(AW, 1 - eo(ramp(t, t0, t1))), go = (a, t0, t1) => a.clone().addScaledVector(AW, ei(ramp(t, t0, t1)));
+        let tip = null, lift = 0;
+        if (t >= tDraw - .45 && t < sd[0]) tip = come(sides[0].a, tDraw - .45, sd[0]);
+        else if (t >= sd[0] && t < endD) { let i = dk.findIndex(k => k < 1); if (i < 0) i = 3; tip = sides[i].a.clone().lerp(sides[i].b, dk[i]); }
+        else if (t >= endD && t < endD + .45) tip = go(sides[3].b, endD + .05, endD + .45);
+        else if (t >= tS - .42 && t < tS) tip = come(tg(.037, .664), tS - .42, tS);
+        else if (t >= tS && t < tS + .28) { const k = ramp(t, tS, tS + .28); tip = tg(.037 + .389 * k, .664 - .078 * k); }
+        else if (t >= tS + .28 && t < tW) { const k = ease(ramp(t, tS + .28, tW)); tip = tg(.426, .586).lerp(tg(.53, .66), k); lift = .04 * Math.sin(Math.PI * k); }
+        else if (t >= tW && t < tWe) { const k = clamp((t - tW) / (tWe - tW)); tip = tg(.53 + .42 * k, .64 + .07 * Math.sin(k * 26) - .04 * k); }
+        else if (t >= tWe && t < tWe + .5) tip = tg(.95, .62).addScaledVector(V(1.0, .1, 1.6), ei(ramp(t, tWe + .05, tWe + .5)));   // out low to the right, clear of the +38% card
+        pencil.visible = id === 'e3b' && !!tip;
+        if (tip) { pencil.quaternion.copy(PQ); pencil.position.set(tip.x, tip.y + lift + .002, tip.z); } }
       // the chalk: three blue snaps, the hatch drawn in from the front, the crayon year; on "shrinking" three orange snaps and "2025"
-      const snB = [0, 1, 2].map(i => S2b + .35 + i * .3), snO = [0, 1, 2].map(i => tShr + .05 + i * .25);
+      const snB = [S2b + .8, S2b + .3, S2b + 1.05],   // R3: the back line (ahead of the walk) first, then the sides
+        snO = [0, 1, 2].map(i => tShr + .05 + i * .25);
       AF.forEach((m, i) => { m.visible = t > snB[i]; m.material.opacity = .82 + .18 * Math.exp(-(t - snB[i]) * 6); });
       OF.forEach((m, i) => { m.visible = OH[i].visible = t > snO[i]; m.material.opacity = .9 + .1 * Math.exp(-(t - snO[i]) * 6); OH[i].material.opacity = .85 * ease(ramp(t, snO[i], snO[i] + .5)); });
-      setHatch(ease(ramp(t, S2b + 1.05, S2b + 1.85)));
-      puffs.length = 0; AF.forEach((m, i) => puffs.push([m, snB[i], [.62, .78, 1]])); OF.forEach((m, i) => puffs.push([m, snO[i], [1, .74, .52]])); setDust(t);
-      yr81.visible = t > S2b + 1.35; crayonM.opacity = ease(ramp(t, S2b + 1.35, S2b + 1.75));
+      setHatch(ease(ramp(t, S2b + 1.0, S2b + 1.75)));
+      puffs.length = 0; if (id === 'e4a') { for (const P of WPUFF) puffs.push([P, tWL + .02, [.86, .77, .62]]); } else { AF.forEach((m, i) => puffs.push([m, snB[i], [.62, .78, 1]])); OF.forEach((m, i) => puffs.push([m, snO[i], [1, .74, .52]])); } setDust(t);
+      yr81.visible = t > S2b + .55; crayonM.opacity = ease(ramp(t, S2b + .55, S2b + .9));
+      RING.forEach(m => { const k = ease(ramp(t, tShr + .6, tShr + 1.2)); m.visible = k > .001; m.material.opacity = k * (id === 'e3b' ? .35 : 1); });   // R3: up close the rub is a light dusting, so the deck still reads
       yr25.visible = t > tShr + .75; crayon25M.opacity = ease(ramp(t, tShr + .75, tShr + 1.15));
       // land, competition
       setPaint(ease3(ramp(t, tLand - .1, tLand + 1.25)) * (t > S4b ? 1 : 0));
@@ -531,9 +678,11 @@ export default async function () {
       const [bx, bz, sp] = SHB[id]; setBox(bx, bz, sp);
       const near = { e1: .05, e2a: .3, e2b: .3, e3a: 1, e3b: .05, e4a: .1, e4b: .05, e4c: .1, e4d: 1, e5: .1 }[id]; w.camera.near = near;
       const d = v => c.p.distanceTo(v);
-      const focus = { e1: d(Ce) * (1 - ease(ramp(t, tSame - .1, tSame + 1.2))) + d(V(22, 6, 18)) * ease(ramp(t, tSame - .1, tSame + 1.2)), e2a: 15, e2b: 15, e3a: d(V(-10, 4, 4)), e3b: d(fsq.localToWorld(IC.clone().add(V(.5, 0, -.5)))),
-        e4a: d(V(BK.x - 3.86, 1.8, BK.z)) * (1 - ease(ramp(t, tBuild - 1.3, tBuild - .6))) + d(V(N.x, 6, N.z + N.D / 2)) * ease(ramp(t, tBuild - 1.3, tBuild - .6)), e4b: d(PIN.clone().add(V(0, .5, 0))), e4c: d(SG.clone().add(V(-3.35, 4.0, .62))) * (1 - ease(ramp(t, tComp - .1, tAvail - .2))) + d(SG.clone().add(V(-.3, 5.0, .2))) * ease(ramp(t, tComp - .1, tAvail - .2)), e4d: d(V(20, 4, 24)), e5: d(V(DX, HB - 1.2, DZ)) }[id];
-      const ap = { e1: t < tSame + .6 ? .004 : lerp(.004, .00006, ease(ramp(t, tSame + .6, tSame + 1.6))), e2a: .0008, e2b: .0008, e3a: .00004, e3b: lerp(.0012, .004, ease(ramp(t, tMed - 1.2, tMed))), e4a: .0025, e4b: .004, e4c: .003, e4d: .00006, e5: t < t27 - 1.2 ? lerp(.0004, .003, ease(ramp(t, S5, t27 - 1.2))) : .003 }[id];
+      const cs = id === 'e1' && t > T0 + HOLD ? ease(clamp(c.s * 2.2)) : 0;
+      const focus = { e1: lerp(d(V(BX1 - .77, BTOP, BZ1 - .34)), d(V(22, 6, 18)), cs),   // starts on D's focus (the middle of the rule)
+        e2a: 15, e2b: 15, e3a: d(V(-10, 4, 4)), e3b: d(fsq.localToWorld(IC.clone().add(V(.5, 0, -.5)))),
+        e4a: lerp(d(V(BK.x - 1, 1.8, BK.z)), d(V(N.x - 8, FL + 3.5, N.z + N.D / 2 - 2)), ease(ramp(t, S4a + .7, S4a + 1.8))), e4b: d(PIN.clone().add(V(0, .5, 0))), e4c: d(SG.clone().add(V(-3.35, 4.0, .62))) * (1 - ease(ramp(t, tComp - .1, tAvail - .2))) + d(SG.clone().add(V(-.3, 5.0, .2))) * ease(ramp(t, tComp - .1, tAvail - .2)), e4d: d(V(20, 4, 24)), e5: d(V(DX, HB - 1.2, DZ)) }[id];
+      const ap = { e1: lerp(.0014, .00006, cs), e2a: .0008, e2b: .0008, e3a: .00004, e3b: lerp(.001, .0016, ease(ramp(t, S3b + .6, S3b + 1.6))) * (1 - .4 * ease(ramp(t, t38 + .6, S4a))), e4a: .0009, e4b: .004, e4c: .003, e4d: .00006, e5: t < t27 - 1.2 ? lerp(.0004, .003, ease(ramp(t, S5, t27 - 1.2))) : .003 }[id];
       return { cam: c, dof: { focus, aperture: ap }, grade: { sh: '#4f6a8a', hi: '#ffd9a8', sp: .06, vig: .3 }, exposure: .92, shadow: true };
     },
     ov(t) {
@@ -542,17 +691,26 @@ export default async function () {
       const B0 = [[['M', 'IL'], 'Census Bureau: Characteristics of New Housing · median floor area of new single-family homes sold; median sales price per sq ft'], [['C'], 'Concept: three things a new home’s price reflects'], [['M'], 'Census Bureau: New Residential Sales; CPS ASEC H-5 · median new home price ÷ median household income']][seg];
       const segA = seg === 0 ? vis(t, T0 + .5, S4a - .3) : seg === 1 ? vis(t, S4a + .1, S5 - .35) : vis(t, S5 + .2);
       h += badges(B0[0], segA) + credit(B0[1], segA);
-      // what the frames are
-      const qA = vis(t, S2a + .15, S3b - .4);
+      // R3: D's last overlays carry across the cut unchanged (WIN2 draws the same ones with the same fades): the 2025 reading,
+      // its badges and credit go as the crane gets under way; the 1970 label goes first, since the lumber has no mark
+      { const XC = 1 - ease(ramp(t, T0 + .22, T0 + .5)), XM = 1 - ease(ramp(t, T0 - .15, T0 + .2));
+        if (XM > .001) { const MK = proj(w, [BX1 - 4.5 + 5.358 * .5, BTOP, BZ1 - .34]);
+          h += lead(MK.x, MK.y, MK.x - 36, MK.y - 104, XM, '#7a3f12') + `<div style="${CARD};left:${MK.x - 210}px;top:${MK.y - 168}px;opacity:${XM};padding:8px 16px 10px"><div style="font:700 34px/1.2 Inter;color:#7a3f12;white-space:nowrap">1970 · 5.4 years</div></div>`; }
+        if (XC > .001) { rule.leaves[9].updateWorldMatrix(true, false); const q = proj(w, rule.leaves[9].localToWorld(V(.545 * .5, .01, 0)));
+          h += badges(['M', 'MD', 'IL'], XC) + credit('Census Bureau: New Residential Sales; CPS ASEC H-5', XC) + lead(q.x, q.y, 1240, 400, XC, '#26303c')
+            + `<div style="${CARD};left:1170px;top:236px;opacity:${XC}"><div style="font:700 32px/1.1 Inter;color:#26303c">2025</div><div style="font:800 96px/1 Fraunces;color:#26303c">9.5 <span style="font:700 46px Inter">years</span></div><div style="font:600 34px/1.3 Inter;color:#4c5866">to save 20% down</div></div>`; } }
+      // what the frames are: from the moment both are in view
+      const qA = vis(t, T0 + 1.9, S3b - .4);
       if (qA > .001) h += `<div style="${CARD};right:72px;top:158px;opacity:${qA * .96};padding:8px 16px;white-space:nowrap"><div style="font:600 28px/1.25 Inter;color:#4c5866">illustrative frames at the median floor area, on one level · not actual houses</div></div>`;
       // 1981 and 2014
-      const a81 = vis(t, tFifteen - .05, S3b - .4), a14 = vis(t, t2500 - .05, S3b - .4), shA = ease(ramp(t, tShr - .05, tShr + .45));
-      const fig = (yr, txt, col, a, side, extra = '') => `<div style="${CARD};${side}:96px;top:${236 + 10 * (1 - a)}px;opacity:${a};border-left:12px solid ${col}"><div style="font:800 64px/1 Fraunces;color:#2b1e12">${yr}</div><div style="font:700 44px/1.25 Inter;margin-top:6px">${txt}</div>${extra}</div>`;
+      const a81 = vis(t, tFifteen - .05, S3b - .4), a14 = vis(t, S2b + .05, S3b - .4), k14 = ease(ramp(t, t2500 - .05, t2500 + .35)), shA = ease(ramp(t, tShr - .05, tShr + .45));
+      const fig = (yr, txt, col, a, side, extra = '', kt = 1) => `<div style="${CARD};${side}:96px;top:${236 + 10 * (1 - a)}px;opacity:${a};border-left:12px solid ${col}"><div style="font:800 64px/1 Fraunces;color:#2b1e12">${yr}</div><div style="overflow:hidden;max-height:${(64 * kt).toFixed(1)}px;opacity:${kt.toFixed(3)}"><div style="font:700 44px/1.25 Inter;margin-top:6px;white-space:nowrap">${txt}</div></div>${extra}</div>`;
       if (id === 'e3a') { const pa = proj(w, [A.x, FL + WH + .5, A.z]), pb = proj(w, [B.x, FL + WH + .5, B.z]);
         if (a81 > .001) h += lead(pa.x, pa.y, 300, 420, a81, '#2f6fc4'); if (a14 > .001) h += lead(pb.x, pb.y, 1620, 470, a14 * (1 - shA * .0), '#5a4a36'); }
       // the 1981 card carries the blue of its chalk footprint; the 2014 card takes the orange line's "smaller since" on "shrinking"
       if (a81 > .001) h += fig('1981', 'about 1,560 sq ft', '#3f86e0', a81, 'left');
-      if (a14 > .001 && t > S2b - .05) h += fig('2014', 'over 2,500 sq ft', '#8a6a44', a14, 'right', `<div style="overflow:hidden;max-height:${70 * shA}px;opacity:${shA}"><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:6px;display:flex;align-items:center;gap:14px"><span style="display:inline-block;width:40px;height:10px;border-radius:3px;background:#e8762a"></span>smaller since</div></div>`);
+      // the 2014 card comes with the cut into its frame; its figure on "2,500"
+      if (a14 > .001) h += fig('2014', 'over 2,500 sq ft', '#8a6a44', a14, 'right', `<div style="overflow:hidden;max-height:${70 * shA}px;opacity:${shA}"><div style="font:600 38px/1.3 Inter;color:#4c5866;margin-top:6px;display:flex;align-items:center;gap:14px"><span style="display:inline-block;width:40px;height:10px;border-radius:3px;background:#e8762a"></span>smaller since</div></div>`, k14);
       // the square foot: one card, the change first
       const qq = vis(t, t38 - .1, S4a - .3);
       if (qq > .001) h += `<div style="${CARD};right:96px;top:${236 + 10 * (1 - qq)}px;opacity:${qq};border-left:12px solid #c4521f;padding:14px 26px 16px">
