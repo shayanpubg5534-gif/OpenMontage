@@ -41,3 +41,17 @@ grain, motion and overlays; no upscaling, inpainting or generated pixels.
 The 1973 and 1982 photographs are used exactly as in OPN.js. Credits: the Springville chips move to the paper tab at
 6.85 s (OPN.js: 7.27 s) so that the Census source can print in their place by 7.3 s; the tab stays on through all three
 compositions. In the closing band the Springville credit prints at 42.6 s, when the photograph returns, instead of 43.2 s.
+
+## Task #98: privacy softening of a house number (Dec 16, 2026)
+
+At the request of the series producer, the house number on the porch column of p_spr22_entrance.jpg (readable at 1:1 in
+the 12.39 to 16.09 s composition) is softened. `phase8/anim/redact_ent.py` writes a 27x146 px RGBA patch from the
+column's own pixels (file x 1168 to 1194, y 318 to 463): a Gaussian blur (sigma 3 px across the column, 9 px along it)
+that samples only the light column face, edge-clamped so the trim does not bleed in, feathered to transparent at every
+edge. OPN2.js draws it over the same spot at render time, with the same grade, weave and grain. The digits read as a soft
+smudge; nothing is painted in or generated, the framing is unchanged, and the derivative JPEG itself is not modified
+(its SHA-256 above still holds).
+
+| File | SHA-256 |
+|---|---|
+| p_spr22_entrance_redact.png (in `projects/american-housing-affordability/phase8/work/opn2/`) | c27a1bd65b284223cf217e5b2e0b165ea5bf6bdbbf19437f7a93de82ece08347 |

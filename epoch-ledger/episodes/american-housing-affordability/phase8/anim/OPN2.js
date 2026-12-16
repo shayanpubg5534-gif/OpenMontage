@@ -9,6 +9,9 @@
 // at 7.3 s; the Illustration chip stays on through the brochure hand-off; the split-flap board is re-gridded with margins,
 // larger figures and its full header landing with the first value; the mortgage rate keeps its FHFA line after the page
 // turns to Census; qualifiers 46 px and sources 38 px (the two optional model marks are dropped, as the fallback allows).
+// Task #98 (Dec 16, 2026, before the 1440p act render; R2 as reviewed is commit 2eaec9d): the 41% and 28% modules flap to
+// blank at 39.33-39.53 s, before the new header's first module lands, and the house number in the entrance composition is
+// softened by a blurred patch of the photograph's own pixels (redact_ent.py; see ASSETS_USE_ADDENDUM.md).
 //
 // One line carries the passage. Photographs sit below it, for what is real; the brochure's paper and its two inks sit
 // above it, for what is modelled. The frame is 9.5 years wide (202.1 px a year from the left edge) and a brick-red door
@@ -24,14 +27,14 @@ import broBuild, { show as showBro } from './BRO.js';
 // the two 1:1 crops of the Springville original (LC-DIG-highsm-70710, 8530 x 5687 TIFF), each 2592 x 992 with a 16 px
 // margin: the blue house's gables at TIFF (3440, 2680) and its front entrance at (3480, 3330); see ASSETS_USE_ADDENDUM.md
 const ASSET2 = '/projects/american-housing-affordability/phase8/work/opn2/', IM2 = {};
-async function load2(ns) { await Promise.all(ns.map(async n => { const im = new Image(); im.src = ASSET2 + n + '.jpg'; await im.decode(); IM2[n] = im; })); }
+async function load2(ns, ext = '.jpg') { await Promise.all(ns.map(async n => { const im = new Image(); im.src = ASSET2 + n + ext; await im.decode(); IM2[n] = im; })); }
 const img = n => IM2[n] || PH.img(n);
 
 const SFX = [];
 const CV = document.getElementById('ph'), X = CV.getContext('2d'), FW = CV.width, FH = CV.height, S = FW / 1920;
 const NAVY = 'rgb(32,58,92)', RED = 'rgb(200,70,46)', PAPER = '#efe5cf', CREAM = '#f6ecd6', FLAPC = '#ece2cb';
 const FR = 1 / 30, PRINT = 7 * FR, DT = .075, PXY = 202.1;
-const SPR = 'p_springville_2022', P73 = 'p_clearing_1973', HER = 'p_heritage_1982', FAC = 'p_spr22_facade', ENT = 'p_spr22_entrance';
+const SPR = 'p_springville_2022', P73 = 'p_clearing_1973', HER = 'p_heritage_1982', FAC = 'p_spr22_facade', ENT = 'p_spr22_entrance', ENTR = 'p_spr22_entrance_redact';
 const FS = 'saturate(.95) contrast(1.03)', FH8 = 'saturate(.9) contrast(1.04)';
 
 // grain tiles generated exactly as the archival layer's (ph.js, seed 12345) and the brochure's (BRO.js, seed 4242)
@@ -59,7 +62,10 @@ function pics(ctx, layers, o) {
     if (L.clip) { ctx.beginPath(); ctx.rect(L.clip[0] * S, L.clip[1] * S, L.clip[2] * S, L.clip[3] * S); ctx.clip(); }
     ctx.filter = L.filter || 'none';
     if (L.v) { const p = place(im, L.v); ctx.drawImage(im, p.x + wx, p.y + wy, p.w, p.h); }
-    else { const [sx, sy, sw, sh] = L.src, [x, y, w, h] = L.rect; ctx.drawImage(im, sx, sy, sw, sh, x * S + wx, y * S + wy, w * S, h * S); }
+    else { const [sx, sy, sw, sh] = L.src, [x, y, w, h] = L.rect; ctx.drawImage(im, sx, sy, sw, sh, x * S + wx, y * S + wy, w * S, h * S);
+      // privacy patch (Task #98): the photo's own pixels, blurred offline by redact_ent.py, drawn over the same spot, same grade
+      if (L.patch) { const pi = img(L.patch.n), [px, py] = L.patch.at, kx = w * S / sw, ky = h * S / sh;
+        ctx.drawImage(pi, x * S + wx + (px - sx) * kx, y * S + wy + (py - sy) * ky, pi.width * kx, pi.height * ky); } }
     ctx.restore(); }
   const g = o.grain ?? .14; if (g > 0) { ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = g; ctx.drawImage(GR[o.f % GR.length], 0, 0, FW, FH); ctx.globalAlpha = 1; }
   const vg = o.vig ?? .3; if (vg > 0) { ctx.globalCompositeOperation = 'multiply'; const rg = ctx.createRadialGradient(FW / 2, FH / 2, FH * .35, FW / 2, FH / 2, FW * .62);
@@ -184,7 +190,7 @@ function plate(p, t) { let prev = null, cur = null, ph = 1;
 export default async function () {
   // BRO.js's own build, read-only: its first 0.65 s are drawn here (window.SFX is set again below, so its sound list is not used)
   const BRO = (await broBuild()).shots[0];
-  await PH.load([SPR, P73, HER]); await load2([FAC, ENT]);
+  await PH.load([SPR, P73, HER]); await load2([FAC, ENT]); await load2([ENTR], '.png');
   for (const f of ['800 152px Fraunces', '600 48px Fraunces', '800 260px Fraunces', '600 100px Fraunces', '800 60px Inter', '700 40px Inter', '600 46px Inter', '600 40px Inter', '700 44px Inter', '600 38px Inter', '600 34px Inter']) await document.fonts.load(f);
   const W = (k, w, n = 0) => wfind(k, w, n), We = (k, w, n = 0) => wfindEnd(k, w, n);
   const mt = (font, s) => { X.font = font; X.letterSpacing = '0px'; return X.measureText(s).width; };   // fonts given in layout px
@@ -220,7 +226,7 @@ export default async function () {
   const DA = tThats, CUT1 = W('c0_02.1', 'a', 1) - 2 * FR, CUT2 = W('c0_02.1', 'put') - 2 * FR, CUT3 = W('c0_02.1', 'in', 1) - 2 * FR;
   const vSpring = t => t < DA ? PH.move(V0, V1, ease(ramp(t, 0, KS - .45))) : t < CUT3 ? V1 : V2;
   const CROP = [16, 16, 2560, 960], CROPR = [0, 360, 1920, 720];   // 1:1 at the master, filling the picture below the line
-  const springL = t => t >= CUT1 && t < CUT2 ? { n: FAC, src: CROP, rect: CROPR, filter: FS } : t >= CUT2 && t < CUT3 ? { n: ENT, src: CROP, rect: CROPR, filter: FS } : { n: SPR, v: vSpring(t), filter: FS };
+  const springL = t => t >= CUT1 && t < CUT2 ? { n: FAC, src: CROP, rect: CROPR, filter: FS } : t >= CUT2 && t < CUT3 ? { n: ENT, src: CROP, rect: CROPR, filter: FS, patch: { n: ENTR, at: [1168, 318] } } : { n: SPR, v: vSpring(t), filter: FS };
   // 1973: the lower middle of the aerial, the road running up the frame, the full width inside the slide mount
   const C73 = { x0: 22, x1: 1882, y1: 2745 };
   const crop73 = h => { const sw = C73.x1 - C73.x0, sh = sw * h / 1091; return [C73.x0, C73.y1 - sh, sw, sh]; };
@@ -265,7 +271,11 @@ export default async function () {
   wave(firmLast(nonBlank(R2)), t25b + .26, t25b + .71, 3, 5, t25b);
   wave(nonBlank(LAB), tMort + .25, tMort + 1.05, 3, 5, tMort);
   wave(cells(V3).map(c => [c[0], c[1], true]), t14 - .21, t14, 3, 5, t14 - .55);
-  // "But": the header and rows 1 and 2 turn in one wave (every module, the longest cascade of the opening); row 3 stays
+  // "But": the header and rows 1 and 2 turn in one wave (every module, the longest cascade of the opening); row 3 stays.
+  // Task #98: the 41% and 28% value modules flap to blank first (one flap each, 39.33-39.53 s, before the first module of
+  // the new header lands at 39.55 s), so no outgoing percentage is ever read under "PRICE IN YEARS OF INCOME". Pushed
+  // directly (no rnd() draws), so every other module's faces and timings are exactly R2's
+  ['r1v0', 'r1v1', 'r1v2', 'r2v0', 'r2v1', 'r2v2'].forEach((id, i) => R(id).ev.push({ t0: tPage + .08 + .04 * i - DT, dt: DT, faces: [BLANK], w: 1.15 }));
   wave(cells(H1b), tPage + .3, tPage + .85, 3, 6, tPage, 1.15);
   wave(cells(H2b), tPage + .35, tPage + .9, 3, 6, tPage, 1.15);
   wave(firmLast(cells(R1b)), tPage + .4, tCost + .23, 3, 6, tPage, 1.15);
