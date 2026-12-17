@@ -112,12 +112,13 @@ export default async function build() {
   const qAt = t => t < T.its - .2 ? (t < T.mid ? 0 : (Q.length - 1) * ease(ramp(t, T.mid, T.half + .2))) : (t < T.its + .6 ? Q.length - 1 : (Q.length - 1) * ease(ramp(t, T.its + .6, T.trip + .4)));
   const qName = q => Q[Math.round(q)].period.replace('Q', ' Q');
   const state = t => {
-    const q = t < 517.2 ? qAt(t) : (t < T.its + .6 ? 0 : qAt(t)); setQ(q);
+    const q = t < 517.45 ? qAt(t) : (t < T.its + .6 ? 0 : qAt(t)); setQ(q);   // the field returns to 2021 Q4 on the cut into l4, not before it
     const glow = vis(t, T.two - .3, 527.4); headAmber.emissiveIntensity = 1.2 * glow;
     head6.emissiveIntensity = .45 * vis(t, T.its + .3, 527.4);
     const bA = vis(t, T.r61 - .2, null) * (t > 527.6 ? 1 - .7 * sm(t, 527.6, 529.5) : 1); bladeM.opacity = .55 * bA; bladeLine.material.opacity = bA; bladeL.intensity = 2.5 * bA;
     // L2
-    const pA = vis(t, T.trade, 505.0); pay.visible = pA > .01; const gb = settle(t, T.trade + .4, .9), gc = settle(t, T.trade + 1.6, .9);
+    // the payment blocks leave with the cut into l3
+    const pA = vis(t, T.trade, 505.0); pay.visible = pA > .01 && t < 505.13; const gb = settle(t, T.trade + .4, .9), gc = settle(t, T.trade + 1.6, .9);
     barA.scale.y = Math.max(.001, H3 * gb); barA.position.y = H3 * gb / 2; barB.scale.y = Math.max(.001, H6 * gc); barB.position.y = H6 * gc / 2;
     lockM.material.opacity = vis(t, T.lock - .1, 527.4);
     // L3: the measured gap from the average outstanding rate to the blade
@@ -155,7 +156,7 @@ export default async function build() {
   const at = (t, p, html, t0, t1, o = {}) => { const q = proj(w, p), x = q.x + (o.dx || 0), y = q.y + (o.dy || 0);
     return o.bare ? lockup(html, x, y, { a: vis(t, t0, t1), anchor: o.anchor || 'cb', size: o.size || 36, shadow: .75 }) : card(html, x, y, { a: vis(t, t0, t1), anchor: o.anchor || 'cb', dark: true, size: o.size || 36 }); };   // bare: a dimension note set on the scene, no box
   const shot = (id, t0, t1, path, ov) => ({ id, t0, t1, world: w, frame(t) { const st = state(t); const c = path(t); st.c = c; return { cam: c, dof: { focus: c.p.distanceTo(c.l), aperture: .00028, maxblur: .005 }, shadow: true }; },
-    ov: t => { const q = t < 517.2 ? qAt(t) : (t < T.its + .6 ? 0 : qAt(t)); return ov(t, q); } });
+    ov: t => { const q = t < 517.45 ? qAt(t) : (t < T.its + .6 ? 0 : qAt(t)); return ov(t, q); } });
 
   // sound: an open field at blue hour; the quarters advance as a time-lapse; lock-in is a deadbolt; the gap is measured with a rule
   window.SFX = [{ t: 471.59, kind: 'room', world: 'wind_overcast', until: 527.57, gain: .35 }, { t: 474.5, kind: 'stamp', gain: .2 },

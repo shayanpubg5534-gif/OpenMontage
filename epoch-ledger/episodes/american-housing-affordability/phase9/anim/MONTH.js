@@ -154,13 +154,23 @@ export default async function build() {
   // so on "2025" the tablet comes into the same frame beside it
   const h2b = camPath([{ t: 294.4, p: [.42, 1.49, 1.35], l: [.14, 1.47, 0], fov: 36 }, { t: 301.3, p: [.52, 1.49, 1.45], l: [.2, 1.46, 0], fov: 36 },
     { t: 304.4, p: [1.2, 1.48, 2.72], l: [1.19, 1.42, 0], fov: 36 }, { t: 307.6, p: [1.17, 1.48, 2.62], l: [1.19, 1.42, 0], fov: 36 }]);
-  const h3 = camPath([{ t: 307.6, p: [-2.07, 1.48, 1.45], l: [-2.15, 1.42, 0], fov: 34 }, { t: 323.9, p: [-2.03, 1.48, 1.3], l: [-2.13, 1.42, 0], fov: 34 }]);
   const h4 = camPath([{ t: 323.9, p: [.55, 1.5, 6.6], l: [.75, 1.32, 0], fov: 42 }, { t: 328.75, p: [.6, 1.5, 6.3], l: [.78, 1.32, 0], fov: 42 }]);
+  // h3: the camera settles onto the 1970 calendar on "If they bought in 1970", holds close while the pencil marks the month,
+  // and on "among the lowest in this data" pulls back along the wall to the three calendars, coming to rest on h4's
+  // first frame (h4 then continues its own slow push, so the comparison arrives without a cut)
+  const h3 = (() => { const K = [[307.6, [-2.2, 1.5, 1.95], [-2.24, 1.43, 0], 34], [310.4, [-2.07, 1.48, 1.45], [-2.15, 1.42, 0], 34],
+      [321.25, [-2.04, 1.48, 1.34], [-2.135, 1.42, 0], 34], [323.9, [.55, 1.5, 6.6], [.75, 1.32, 0], 42]];
+    const seg = (i, k) => ({ p: V(...K[i][1]).lerp(V(...K[i + 1][1]), k), l: V(...K[i][2]).lerp(V(...K[i + 1][2]), k), fov: lerp(K[i][3], K[i + 1][3], k), roll: 0 });
+    return t => { const u = i => clamp((t - K[i][0]) / (K[i + 1][0] - K[i][0]));
+      if (t < K[1][0]) return seg(0, 1 - Math.pow(1 - u(0), 3));
+      if (t < K[2][0]) return seg(1, (1 - Math.cos(Math.PI * u(1))) / 2);
+      return seg(2, (1 - Math.cos(Math.PI * u(2))) / 2); }; })();
 
   const CR = 'Calculated: 20% down, 30-year fixed at the year\'s average rate (FHFA MIRS; FHFA NMDB from 2019) · Census CPS ASEC median household income';
   const base = (t, extra) => badges(['IL', 'MD'], vis(t, T.ill, null)) + credit(CR, vis(t, T.ill + .3, null) * .95) + extra;
   const at = (t, p, html, t0, t1, o = {}) => { const q = proj(w, p); return card(html, q.x + (o.dx || 0), q.y + (o.dy || 0), { a: vis(t, t0, t1), anchor: o.anchor || 'cb', size: o.size || 40 }); };
   const note = small('income spread evenly over the month', 28, .75);
+  const lineup = t => t < 323.3 ? '' : at(t, [-2.4, 1.9, 0], fig('1970 · 19%', 46), 323.3, null) + at(t, [0, 1.9, 0], fig('1981 · 41%', 46), 323.3, null) + at(t, [2.4, 1.68, 0], fig('2025 · 28%', 46), 323.3, null);
   // a card row that opens smoothly (height and opacity follow the same ramp)
   const row = (v, mt, h, html) => `<div style="overflow:hidden;max-height:${(v * h).toFixed(1)}px;margin-top:${(v * mt).toFixed(1)}px;opacity:${v.toFixed(3)}">${html}</div>`;
   const shot = (id, t0, t1, path, ov) => ({ id, t0, t1, world: w, frame(t) { setMarks(t); const c = path(t); return { cam: c, dof: { focus: c.p.distanceTo(c.l), aperture: .0005, maxblur: .005 }, shadow: false }; }, ov });
@@ -169,7 +179,7 @@ export default async function build() {
     { t: 288.6, kind: 'cut_soft', gain: .22 }, { t: 288.6, kind: 'room', world: 'kitchen25', until: 294.4, gain: .35 }, { t: T.y25 - .3, kind: 'glow', dur: Math.max(.5, T.p28 - T.y25 + .3), gain: .15 },
     { t: 294.4, kind: 'cut_soft', gain: .2 }, { t: 294.4, kind: 'room', world: 'hall', until: 307.6, gain: .35 },
     { t: 307.6, kind: 'cut_soft', gain: .22 }, { t: 307.6, kind: 'room', world: 'kitchen70', until: 323.9, gain: .35 }, { t: T.y70, kind: 'pencil', dur: Math.max(.5, T.p19 - T.y70), gain: .25 },
-    { t: 323.9, kind: 'cut_soft', gain: .2 }, { t: 323.9, kind: 'room', world: 'hall', until: 328.75, gain: .35 }];
+    { t: 321.6, kind: 'cut_soft', gain: .2 }, { t: 323.9, kind: 'room', world: 'hall', until: 328.75, gain: .35 }];   // the air swell rides the pull-back
   return { shots: [
     shot('h1', 274.62, 288.6, h1, t => base(t,
       card(`illustration · 20% down · 30-year loan`, 1848, 190, { a: vis(t, T.ill + .2, T.p41), anchor: 'rt' }) +
@@ -182,7 +192,7 @@ export default async function build() {
         row(vis(t, T.price, null), 12, 60, `price under ${fig('3 years', 44)} of household income`) +
         row(vis(t, T.rates, null), 10, 60, `mortgage rates a little over ${fig('8%', 44)}`) +
         row(vis(t, T.p19, null), 12, 110, `payment ${fig('≈ 19%', 54)} of household income<br>${small('among the lowest in this data', 28, .8)}`),
-        1848, 190, { a: vis(t, T.price - .3, 323.6), anchor: 'rt', size: 32, w: 720 }))),
-    shot('h4', 323.9, 328.75, h4, t => base(t, at(t, [-2.4, 1.9, 0], fig('1970 · 19%', 46), 323.9, null) + at(t, [0, 1.9, 0], fig('1981 · 41%', 46), 323.9, null) + at(t, [2.4, 1.68, 0], fig('2025 · 28%', 46), 323.9, null))),
+        1848, 190, { a: vis(t, T.price - .3, 321.5), anchor: 'rt', size: 32, w: 720 }) + lineup(t))),
+    shot('h4', 323.9, 328.75, h4, t => base(t, lineup(t))),
   ] };
 }
