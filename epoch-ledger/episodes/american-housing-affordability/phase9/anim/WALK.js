@@ -113,11 +113,14 @@ export default async function build() {
     mesh(textGeo(u1, { size: .115, depth: .014, bevel: .002 }), brz, -WW / 2 + .25, -.93, FACE + .001, g);
     mesh(textGeo(u2, { size: .062, depth: .01, bevel: .0015 }), brz, -WW / 2 + .25, -1.07, FACE + .001, g);
     const ins = engrave(name, .072, g, -WW / 2 + .25, -.19, FACE + .003);
-    return { g, num, ins, txt: null }; };
+    const yr = new THREE.Mesh(new THREE.BufferGeometry(), brz); yr.castShadow = true; yr.receiveShadow = true; yr.visible = false; g.add(yr);   // K3 on: the wall's year, cast beside its figure
+    return { g, num, ins, txt: null, yr, ytxt: null }; };
   const E = mkWall(ZE, 'YEARS OF SAVING', 'FOR A 20% DOWN PAYMENT', 'THE MONEY TO GET IN');
   const P = mkWall(ZP, 'OF HOUSEHOLD INCOME', 'MONTHLY PRINCIPAL AND INTEREST', 'THE PAYMENT TO STAY IN');
   const setNum = (Wl, txt) => { if (Wl.txt === txt) return; Wl.txt = txt; Wl.num.geometry.dispose(); Wl.num.geometry = textGeo(txt, { size: .42, depth: .035, bevel: .006 });
     Wl.num.position.set(-WW / 2 + .24, -.75, FACE + .001); };
+  const setYr = (Wl, y, on) => { Wl.yr.visible = on; if (!on) return; if (Wl.ytxt !== y) { Wl.ytxt = y; Wl.yr.geometry.dispose(); Wl.yr.geometry = textGeo(y, { size: .15, depth: .02, bevel: .003 }); }
+    const nb = Wl.num.geometry.boundingBox; Wl.yr.position.set(Wl.num.position.x + nb.max.x + .13, Wl.num.position.y + .42 - .15, FACE + .001); };
   const setWall = (Wl, h) => { Wl.g.position.y = YARD + Math.max(.001, h); };
 
   // wall lighting: a front wash (shadowed, so the numerals cast) and two grazing uplights per wall, with their fixtures
@@ -279,7 +282,9 @@ export default async function build() {
     x.fillStyle = BRN; x.fillRect(BX, 910, Lg, 110);
     x.fillStyle = INK; x.fillRect(BX + L0 - 3, 880, 6, 170);
     x.fillStyle = '#5a6270'; x.font = '600 46px Inter'; x.fillText(`at ${RT(2020).toFixed(1)}%`, BX + L0 - 3 - measure('600 46px Inter', `at ${RT(2020).toFixed(1)}%`) / 2, 1110);
-    if (grow > .02) { x.globalAlpha = clamp(grow * 3); x.fillStyle = BLUE; x.fillText(`at ${RT(2025).toFixed(1)}%`, BX + Lg - measure('600 46px Inter', `at ${RT(2025).toFixed(1)}%`) / 2 + 20, 1110); x.globalAlpha = 1; }
+    { const l1 = `at ${RT(2020).toFixed(1)}%`, l2 = `at ${RT(2025).toFixed(1)}%`, w1 = measure('600 46px Inter', l1), w2 = measure('600 46px Inter', l2);
+      const sep = (Lg + 20) - (L0 - 3), la = grow > .02 ? clamp((sep - (w1 + w2) / 2 - 24) / 50) : 0;   // the 6.3% label appears once it clears the 3.3% label
+      if (la > .01) { x.globalAlpha = la; x.fillStyle = BLUE; x.fillText(l2, BX + Lg - w2 / 2 + 20, 1110); x.globalAlpha = 1; } }
     if (pctA > .01) { x.globalAlpha = pctA; x.fillStyle = BRN; x.font = '800 150px Fraunces'; x.fillText(`+${Math.round((RATIO - 1) * 100)}%`, BX + L0 * RATIO + 70, 1020); x.globalAlpha = 1; }
     x.fillStyle = 'rgba(30,36,48,.35)'; x.fillRect(BX, 1180, W - 2 * BX, 4);
     // the rest of the page: unprinted rules (no figures)
@@ -318,6 +323,7 @@ export default async function build() {
     setWall(E, hE(ce) * eUp); setWall(P, hP(cp) * pUp);
     const ny = J ? (era < .5 ? 1981 : 2025) : Math.round(y);
     setNum(E, fmtE(CLK(ny))); setNum(P, ny === 2020 ? '20.5%' : fmtP(SHR(ny)));
+    { const on = !J && t >= 421.92; setYr(E, String(ny), on); setYr(P, String(ny), on); }   // from k3a the slab stamp leaves frame, so each wall carries its year
     E.ins.material.opacity = .95 * sm(t, T.money - .1, T.money + .6); P.ins.material.opacity = .95 * sm(t, T.pay + .3, T.pay + 1.0);
     const kd = ramp(t, 456.6, 458.4), k5 = t >= 456.38; trE.visible = trP.visible = yrM.visible = k5 && kd > .001; yrM.material.opacity = sm(t, 456.4, 457.2);
     for (const tb of [trE, trP]) { const n = tb.geometry.index.count; tb.geometry.setDrawRange(0, Math.floor(n * kd / 48) * 48); }
@@ -384,7 +390,7 @@ export default async function build() {
   const k3b2 = camPath([{ t: 431.4, p: [-1.4, Y + .45, 1.15], l: [-.2, Y + 1.45, FP], fov: 36 }, { t: 437.7, p: [-1.25, Y + .5, 1.0], l: [-.2, Y + 1.45, FP], fov: 36 }]);
   const k3c = camPath([{ t: 437.7, p: [.15, Y + .5, ZPQ + .15], l: [2.0, Y + .4, ZPQ - .3], fov: 34 }, { t: 441.26, p: [.35, Y + .5, ZPQ + .1], l: [2.0, Y + .4, ZPQ - .3], fov: 34 }]);
   const k4a = camPath([{ t: 441.26, p: [-3.4, 1.15, 8.25], l: [-.4, 1.2, 1.4], fov: 34 }, { t: 445.0, p: [-3.32, 1.15, 8.1], l: [-.2, 1.18, 2.0], fov: 34 }]);
-  const k4b = glide([{ t: 445.0, p: [0, .265, -.02], l: [-.004, 0, -.075], fov: 30 }, { t: T.k_33 - .2, d: 1.2, p: [.004, .228, -.03], l: [0, 0, -.078] }], [0, -.0012, 0]);
+  const k4b = glide([{ t: 445.0, p: [0, .265, -.02], l: [-.004, 0, -.075], fov: 30 }, { t: T.k_33 - .2, d: 1.2, p: [.004, .234, -.036], l: [0, 0, -.087] }], [0, -.0012, 0]);
   const k4e = k4b(451.0); const k4c = glide([{ t: 451.0, p: k4e.p.toArray(), l: k4e.l.toArray(), fov: 30 }, { t: 451.0, d: 1.0, p: [-.004, .285, .03], l: [-.004, 0, -.03] }], [0, -.0008, 0]);
   const k5a = camPath([{ t: 456.38, p: [9.9, .62, 8.35], l: [4.4, .36, 5.58], fov: 32 }, { t: 460.2, p: [7.3, .6, 7.45], l: [KX(2022), .4, 5.58], fov: 32 }, { t: 466.87, p: [7.75, .6, 7.35], l: [KX(2023) - .3, .4, 5.58], fov: 32 }], {});
   const k5b = camPath([{ t: 466.87, p: [.18, 1.62, 6.55], l: [0, 2.05, -6], fov: 40 }, { t: 471.59, p: [.15, 1.62, 6.15], l: [0, 2.05, -6], fov: 40 }]);
