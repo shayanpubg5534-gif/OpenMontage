@@ -39,7 +39,7 @@ def gray(mp4, w=320, h=180, ss=None, to=None):
 
 
 def framemd5(mp4, f0, f1):
-    b = run('ffmpeg', '-v', 'error', '-i', str(mp4), '-vf', f'select=between(n\\,{f0}\\,{f1 - 1})', '-vsync', '0', '-f', 'framemd5', '-', text=True)
+    b = run('ffmpeg', '-v', 'error', '-i', str(mp4), '-an', '-vf', f'select=between(n\\,{f0}\\,{f1 - 1})', '-vsync', '0', '-f', 'framemd5', '-', text=True)
     return [l.split(',')[-1].strip() for l in b.splitlines() if l and not l.startswith('#')]
 
 
@@ -89,6 +89,7 @@ def main():
     words = [{'word': x[2], 'start': x[0], 'end': x[1]} for k in sorted(TM) for x in TM[k]['w'] if x[0] < SEGS[-1][2] / F]
     r = Q.audit(str(MP4), shots, words); r['shots'] = shots; r['measured_cuts_s'] = cuts
     (OUT / 'motion.json').write_text(json.dumps(r, indent=1))
+    del a, ch  # the 320 px greyscale decode is large; free it before the next full decode
     C['motion'] = {k: r[k] for k in ('frames', 'seconds', 'still_share')} | {'dead_time': len(r['dead_time']), 'pop_ins': len(r['pop_ins'])}
     # continuity at chunk joins: change across the join against the median change around it (cuts on a join are named)
     full = gray(MP4); dd = np.abs(np.diff(full, axis=0)).mean(axis=(1, 2)); J = []
@@ -97,16 +98,21 @@ def main():
         J.append({'frame': f0, 'at_s': round(f0 / F, 3), 'chunk': c.parent.name + '/' + c.name, 'join_change': round(float(dd[k]), 2),
                   'median_around': round(float(around), 2), 'scene_cut': bool(f0 / F in cuts or dd[k] > 25)})
     C['joins'] = J
+    del full, dd
     C['joins_flagged'] = [j for j in J if not j['scene_cut'] and j['join_change'] > 3 * j['median_around'] + 1.5]
     # identity of reused passages against the master
     for name, f0, f1 in (('BRO 1638-1896', 1638, 1897), ('T7 + KD 5113-6616', 5113, 6617)):
         x, y = framemd5(MP4, f0, f1), framemd5(MASTER, f0, f1)
         C[f'identical_to_master {name}'] = {'frames': len(x), 'identical': x == y}
     # the new BRO chunk against the master's same frames
-    ps = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(MP4), '-i', str(MASTER), '-lavfi',
-                         f'[0:v]trim=start_frame=1508:end_frame=1638,setpts=PTS-STARTPTS[a];[1:v]trim=start_frame=1508:end_frame=1638,setpts=PTS-STARTPTS[b];[a][b]psnr',
-                         '-f', 'null', '-'], capture_output=True, text=True).stderr
-    C['BRO 1508-1637 vs master PSNR'] = [l.split('PSNR')[-1].strip() for l in ps.splitlines() if 'PSNR' in l][-1]
+    # video only (-an: a mapped audio stream keeps both inputs decoding to the end and the queued 1440p frames exhaust
+    # memory); both inputs are seeked to 50.0 s (frame 1500, decoded exactly from the keyframe before it), so the comparison
+    # covers frames 1508-1637 without decoding two full 1440p streams side by side
+    ps = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-threads', '2', '-ss', '50', '-i', str(MP4), '-threads', '2', '-ss', '50', '-i', str(MASTER),
+                         '-lavfi', '[0:v]trim=start_frame=8:end_frame=138,setpts=PTS-STARTPTS[a];[1:v]trim=start_frame=8:end_frame=138,setpts=PTS-STARTPTS[b];[a][b]psnr',
+                         '-an', '-f', 'null', '-'], capture_output=True, text=True)
+    assert ps.returncode == 0, ps.stderr[-800:]
+    C['BRO 1508-1637 vs master PSNR'] = [l.split('PSNR')[-1].strip() for l in ps.stderr.splitlines() if 'PSNR' in l][-1]
     # shadow flicker: the old b1 shot toggled its shadow-map updates (KD.js 'shadow: moving'); WIN2 and LAY2 update it every
     # frame with a fixed per-shot frustum. Grain defeats a numeric detector (calibrated on the master: b1 does not stand out),
     # so this writes a sheet for review: three consecutive frames per moment and their differences amplified x8
