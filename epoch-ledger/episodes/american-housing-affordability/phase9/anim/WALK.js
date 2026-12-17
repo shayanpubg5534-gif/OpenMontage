@@ -382,7 +382,7 @@ export default async function build() {
   const k1 = camPath([{ t: 386.94, p: [.28, Y + 1.0, 4.2], l: [0, Y + .06, 3.3], fov: 34 }, { t: 389.4, p: [.22, Y + .9, 4.05], l: [0, Y + .06, 3.32], fov: 34 }]);
   const k1a = camPath([{ t: 389.4, p: [-2.1, Y + 1.45, 1.75], l: [.05, Y + 1.05, ZP], fov: 36 }, { t: 394.6, p: [-1.85, Y + 1.42, 1.5], l: [.1, Y + 1.05, ZP], fov: 36 }]);
   const k1b = glide([{ t: 394.6, p: [-.3, Y + 1.0, FP + 2.9], l: [-.05, Y + .95, FP], fov: 36 }, { t: T.k_low - .4, d: 1.6, p: [.12, Y + 1.05, FP + 2.95], l: [.2, Y + 1.04, FP] }], [.005, 0, -.006]);
-  const k1c = camPath([{ t: 402.7, p: [.85, Y + .4, 1.25], l: [2.1, Y + .3, .444], fov: 34 }, { t: 409.4, p: [.7, Y + .36, .956], l: [2.07, Y + .3, .464], fov: 34 }]);   // low, beside the 2021 rod; the walls stay out of frame
+  const k1c = camPath([{ t: 402.7, p: [.545, Y + .42, 1.447], l: [2.1, Y + .3, .444], fov: 34 }, { t: 409.4, p: [.847, Y + .36, .903], l: [2.07, Y + .3, .464], fov: 34 }]);   // low, beside the 2021 rod; the walls stay out of frame. A slow push toward the rod through the setup, arriving as it falls
   const k2 = camPath([{ t: 409.4, p: [1.4, .95, 10.2], l: [0, Y + 1.2, .9], fov: 36 }, { t: 412.2, p: [1.3, 1.05, 8.6], l: [-.05, Y + 1.15, FE], fov: 36 },
     { t: 421.9, p: [.6, Y + 1.08, FE + 3.9], l: [-.15, Y + 1.3, FE], fov: 36 }], {});
   const k3a = camPath([{ t: 421.9, p: [-3.5, 3.5, 7.0], l: [.15, 1.05, -.6], fov: 34 }, { t: 424.5, p: [-3.3, 3.45, 6.75], l: [.15, 1.05, -.6], fov: 34 }]);

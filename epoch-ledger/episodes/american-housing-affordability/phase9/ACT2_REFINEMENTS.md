@@ -39,7 +39,7 @@ two-wall picture is interrupted by four inserts that live outside it:
 | j3 | 366.35 to 370.4 | High three-quarter wide: the whole yard, the street now 2025 |
 | j4a, j4b | 370.4 to 386.94 | Insert: the bronze survey plaque in the walk (the series break); then a low lateral view along the steel rate rods |
 | k1, k1a, k1b | 386.94 to 402.7 | Night: down at the walk; three-quarter view between the walls; frontal on the payment wall at 20.5% with the lit door above |
-| k1c | 402.7 to 409.4 | Insert: one steel rate rod at ground level, sinking from 2019 (4.3%) to 2021 (3.1%) on "fell" |
+| k1c | 402.7 to 409.4 | Insert: one steel rate rod at ground level, sinking from 2019 (4.3%) to 2021 (3.1%) on "fell"; the camera pushes in slowly toward the rod through the setup |
 | k2a, k2b | 409.4 to 421.9 | From the sidewalk, moving in to the entry wall and its chalk note (years of household income) |
 | k3a, k3b, k3b2, k3c | 421.9 to 441.26 | High wide; sweep across the payment wall; low view up it (+52%); low along the rate rods (6.3%) |
 | k4a, k4b, k4c | 441.26 to 456.38 | The curbside mailbox with a rack focus; then the statement on a table in its own small world (macro) |
@@ -160,7 +160,7 @@ Before the full render, all 68 chunks of the act were rendered at 960x540 (`SCAL
 modules, assembled with the act's mix (`finish9.py --lowres`) and checked with `qc9.py --lowres`: frame count, full
 decode, stream tags per chunk, continuity at chunk joins, cuts against word onsets, the motion audit, loudness, and
 the phone sheets (landscape, portrait, and the portrait band at 1:1, at 34 moments). Every defect below was fixed in
-the module, its chunks were rendered again at low resolution, and the check was repeated. In all, 39 chunk renders were
+the module, its chunks were rendered again at low resolution, and the check was repeated. In all, 41 chunk renders were
 superseded; they are kept in `projects/.../phase9/lowres/_superseded/`.
 
 | # | Where | Found | Fix (commit) |
@@ -178,6 +178,7 @@ superseded; they are kept in `projects/.../phase9/lowres/_superseded/`.
 | 11 | H h3, 307.6 to 323.9 s | the motion audit found 12.7 s of the 16.3 s shot still while the narrator speaks | the camera settles onto the 1970 calendar on "If they bought in 1970"; on "among the lowest in this data" it pulls back along the wall to the three calendars and comes to rest on h4's first frame, so the comparison arrives without a cut; the sound's air swell moved from the old cut to the pull-back and the mix was rebuilt (a7eb9d9) |
 | 12 | L3 into L4, 517.2 s | the field and its quarter stamp snapped back to 2021 Q4 a quarter second before the cut | the reset happens on the cut, 517.45 s (a7eb9d9) |
 | 13 | L2 into L3, 505.3 s | the two payment blocks vanished in one frame 0.2 s after the cut | they leave with the cut (a7eb9d9) |
+| 14 | k1c, 402.7 to 409.4 s | found while preparing the motion audit, after the full render had started: the one stretch that was truly still, about 3 s on the single rod before it falls ("In 2021, the average purchase rate fell to"); the camera circled the rod at a constant distance against the dark yard | a slow push toward the rod (from about 1.85 m to 1.3 m) that builds through the setup and lands as the rod falls; the final framing is the approved one; camera only, the sound cues are unchanged. The two low-resolution chunks were rendered again: the longest still run in the shot fell from 2.97 s to 0.33 s. The full render had not reached these frames |
 
 Result of the final low-resolution check: 9,895 of 9,895 frames, no decode errors, identical stream tags on all 68
 chunks, no flagged join; 46 shots (mean 7.2 s, median 5.9 s, longest l5 at 22.8 s); loudness -16.1 LUFS integrated,
