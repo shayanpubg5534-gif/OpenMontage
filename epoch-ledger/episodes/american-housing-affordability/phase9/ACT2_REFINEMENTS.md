@@ -189,3 +189,16 @@ and one a one-pixel step of three labels as the l5 camera creeps in.
 
 Items noted and left as designed: the j3 and k1b chalk lockups cross a lit window but stay readable, and the j4a credit
 briefly overlaps the plaque's lower text.
+
+### Full render
+
+The 68 chunks were rendered at 2560x1440 (crf 16) on four workers from 07:42 to 11:55, 13 to 20 minutes per chunk,
+with no failures. The k1c change (item 14) was made while the render ran, before it reached those frames, so every
+chunk was rendered once from the final modules. Assembly (`finish9.py`) and QC (`qc9.py --strips`) gave: 9,895 of
+9,895 frames, no decode errors, identical stream tags and the planned frame count on all 68 chunks, no flagged join;
+46 shots; 45 cuts; loudness -16.1 LUFS integrated, LRA 1.4 LU, true peak -4.3 dBTP; narration lag 0 samples at eight
+points. Motion audit on the full render: still share 0.33; 22 stretches of 1 s or more held while the narrator speaks
+(45.4 s), 19 of them slow camera moves and 3 close to frozen; three pop-in flags over 1% of the frame, none of them
+content appearing in one frame. The low-resolution files read lower (19 stretches, 33.2 s) because their encoder
+noise counted as motion on slow moves; `MOTION_AUDIT_ACT2.md` gives the comparison. On the 1440p video the longest still
+run in k1c is 0.57 s. Deliverables, checksums and the backup: `REVIEW_ACT2.md`.
