@@ -113,6 +113,13 @@ parts included. To restore a file: `cat ACT2_review.mp4.part* > ACT2_review.mp4`
 `REASSEMBLED.sha256`. To bring the media back into a working tree, follow `SPARSE_CHECKOUT_RESTORE.md` in that
 repository.
 
+Backup record. The backup is three commits on `claude/pensive-darwin-9kc9yq` (5cc08cf, ca7981d, 1a7b29e), pushed one at a
+time: a single 2.2 GB push was refused by GitHub with HTTP 500, so the same tree was split into commits of 0.6 to 0.9 GB,
+the size of the Act 1 R2 pushes. After the last push, `git ls-remote` gives 1a7b29e for the remote branch, the same as
+the local head. `python3 anim/backup9.py --verify 1a7b29e` rejoined each split file from that commit's blobs: the
+1440p video (22 parts), the 1080p copy (2 parts) and the mix match their SHA-256 values above, and all 98 checksummed
+files in the folder match `SHA256SUMS`. Free disk after the backup: 2.9 GB.
+
 ## For your review
 
 - The full act at 1080p, with attention to the cuts into H at 274.6 s, into I at 328.8 s, into J at 340.4 s and into L
