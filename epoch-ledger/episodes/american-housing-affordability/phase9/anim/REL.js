@@ -155,10 +155,11 @@ export default async function build() {
   const relOv = (t, extra = '') => badges(['M'], vis(t, 220.8, null)) + credit(CR, vis(t, 221.0, null) * .95) + extra;
   const at = (t, p, html, t0, t1, o = {}) => { const q = proj(w, p); return card(html, q.x + (o.dx || 0), q.y + (o.dy || 0), { a: vis(t, t0, t1), anchor: o.anchor || 'lb', size: o.size || 40, dark: o.dark }); };
 
-  // the cast numerals read correctly from the front only: they fade as the camera passes behind the relief
+  // the cast numerals read correctly from the front only: they fade as the camera passes behind the relief (solid for z ≥ .9,
+  // so the g1 close-up at z .95 sees them opaque; gone for z ≤ .1)
   numM.transparent = true;
   const shotRel = (id, t0, t1, path) => ({ id, t0, t1, world: w, frame(t) { setState(t); sunAt(t); const c = path(t); const d = c.p.distanceTo(c.l);
-    numM.opacity = clamp((c.p.z - .2) / 1.2); numM.depthWrite = numM.opacity > .99; n81.visible = n82.visible = numM.opacity > .002;
+    numM.opacity = clamp((c.p.z - .1) / .8); numM.depthWrite = numM.opacity > .99; n81.visible = n82.visible = numM.opacity > .002;
     return { cam: c, dof: { focus: d, aperture: .00022, maxblur: .0025 }, shadow: true }; }, ov: null });
 
   // ── archival inserts ───────────────────────────────────────────────────────────────────────────────────────────
