@@ -1,0 +1,769 @@
+{
+ "episode": "american-housing-affordability",
+ "part": "Act 2 (chapters 2 and 3, 220.57 to 550.39 s)",
+ "from": "Phase 7D production plan and phase8/plan/shots.py rows g2 to l5 (this span)",
+ "storytelling": 1,
+ "thesis": {
+  "understand": "In 1981 the price was low but the money was expensive because of inflation, and rates came down years after inflation did; on the payment alone 1981 was worse than 2025 and 1970 better than both; a median model cannot show who was shut out; there are two barriers, getting in and staying in, and between 1981 and 2025 they traded places; around 2020 the payment barrier fell while the entry barrier did not, then it came back; cheap loans from that window keep many owners in place (measured) with an inferred effect on listings; getting back to 2020 would take a move nobody is forecasting.",
+  "feel": "The weight of expensive money and its slow release; recognition of the family story told fairly; gravity at unequal access; the aha of the reversal; hope in 2020 and the door closing after it; understanding of a stuck market without anyone to blame."
+ },
+ "arc": "weight (G) → the household's month (H) → the record (I) → the reversal (J) → hope and loss (K) → a stuck market and the distance back (L); light runs from late afternoon to the blue before dawn",
+ "through_line": "The two walls between a buyer and the front door: the money to get in and the payment to stay in, and what moved them.",
+ "signature": "Dimensional typography: each figure is a physical object in its world (cast steel numerals, bronze numerals on concrete walls, stamped years in fresh concrete, scribed marks in a curb).",
+ "motifs": [
+  "the front door at the end (H hall, J and K walk)",
+  "figures as cast or stamped objects",
+  "the evening light running down across the act",
+  "solid for measured, dashed for inferred or hypothetical"
+ ],
+ "worlds": [
+  {
+   "id": "a2_relief",
+   "place": "a quiet gallery hall with one tall window; a 1970 to 1990 cast relief on a long plinth",
+   "role": "G: rates and inflation as two cast profiles; the lag as a passage",
+   "build": "3d",
+   "status": "new"
+  },
+  {
+   "id": "a2_archive",
+   "place": "authentic photographs, Library of Congress, U.S. News & World Report collection (1980 shoppers; 1983 Volcker)",
+   "role": "G: the era's reality and the person named",
+   "build": "plate",
+   "status": "new"
+  },
+  {
+   "id": "a2_hall",
+   "place": "one hallway wall in three era finishes (1970, 1981, 2025) with each era's April and a front door at the end",
+   "role": "H: the payment share as days of the month",
+   "build": "3d",
+   "status": "new"
+  },
+  {
+   "id": "a2_record",
+   "place": "Statutes at Large opening pages, 1968 and 1974",
+   "role": "I: the public record of unequal access",
+   "build": "document",
+   "status": "new"
+  },
+  {
+   "id": "a2_walk",
+   "place": "a front walk to a lit door, dusk 1981 and 2025, night 2019 to 2025",
+   "role": "J and K: the two walls at full size, the reversal, the 2020 window, the curb chart, the mailbox statement",
+   "build": "3d",
+   "status": "new"
+  },
+  {
+   "id": "a2_field",
+   "place": "an open field of marks before dawn, one mark per 10,000 outstanding mortgages, on a rate axis with a lit blade at the new-loan rate",
+   "role": "L: lock-in, measured and inferred, loosening, the distance back to 2020",
+   "build": "3d",
+   "status": "new"
+  }
+ ],
+ "carry_forward": [
+  {
+   "decision": "7D spans, on-screen texts, qualifiers, evidence codes and sources for g2 to l5",
+   "status": "keep",
+   "reason": "locked specification; the user asked to use it"
+  },
+  {
+   "decision": "g2 rate board drops its 14% onto a printed timeline",
+   "status": "improve",
+   "reason": "the split-flap board is Act 1's; replaced by a match on the loan-desk sign's 14 into cast numerals on the relief"
+  },
+  {
+   "decision": "G printed timeline with record pins",
+   "status": "improve",
+   "reason": "paper on a surface again; the relief turns 'behind' and 'the lag' into camera moves and space"
+  },
+  {
+   "decision": "H three calendars on a wall",
+   "status": "improve",
+   "reason": "kept as the medium, restaged as one wall in three eras so the comparison is one continuous place"
+  },
+  {
+   "decision": "J brochure returns and turns into a 2025 flyer",
+   "status": "drop",
+   "reason": "Act 1's composition again; replaced by the walls built at full size on the front walk, where the reversal happens around them"
+  },
+  {
+   "decision": "K phone in the 2025 kitchen",
+   "status": "drop",
+   "reason": "Act 1's kitchen and a small screen inside a wide frame; replaced by the walk at night with stamped year slabs, the curb chart and the mailbox"
+  },
+  {
+   "decision": "K2 price tag pinned at 2020",
+   "status": "drop",
+   "reason": "Act 1 device; replaced by the entry wall that stays standing, with a card for 4.9 years"
+  },
+  {
+   "decision": "L editorial distribution chart",
+   "status": "improve",
+   "reason": "same NMD data as a unit field of marks so turnover is visible as motion"
+  },
+  {
+   "decision": "I Statutes at Large pages",
+   "status": "keep",
+   "reason": "neutral public record, dated either side of 1970, implies nothing about pictured people"
+  }
+ ],
+ "explanation": {
+  "core_ideas": [
+   {
+    "idea": "the lag",
+    "mechanism": "high inflation pushed rates up; the Fed's 1979 change brought inflation down by 1983; mortgage rates fell slowly, under 10% only by 1986",
+    "misconception": "rates and inflation move together, at once",
+    "approaches": [
+     "two lines on a printed timeline",
+     "strip-chart recorder",
+     "two cast profiles with a passage between their descents"
+    ],
+    "chosen": "cast relief, walk-round to find inflation behind the rates, then travel the gap",
+    "kind": "data",
+    "why": "the narration's own words (behind, slowly) become camera and space"
+   },
+   {
+    "idea": "two walls trade places",
+    "mechanism": "the entry barrier (years of saving) and the payment barrier (share of income) are separate; 1981 had a high payment and low entry; 2025 the reverse",
+    "misconception": "housing was simply easier for parents",
+    "approaches": [
+     "brochure steps and band",
+     "drafted walls on vellum",
+     "full-size walls on a front walk"
+    ],
+    "chosen": "full-size walls on the walk with the street changing era around them",
+    "kind": "metaphor",
+    "why": "the narration names walls; order on the walk is the order in life",
+    "breaks": "walls are scaled each to its own maximum; heights are not comparable across walls"
+   },
+   {
+    "idea": "lock-in",
+    "mechanism": "most owners hold loans far below the market rate, so moving would raise their payment; turnover slowly drains the low-rate heap",
+    "misconception": "people are hoarding homes; or that the listings effect is measured",
+    "approaches": [
+     "stacked band chart",
+     "street of houses with rates",
+     "field of unit marks"
+    ],
+    "chosen": "field of marks on a rate axis with a lit blade at the market rate",
+    "kind": "data",
+    "why": "shows owners, not shares; the drain is visible motion"
+   }
+  ],
+  "payoffs": [
+   "J's 2025 walls are where K's night begins",
+   "K's no relief hands to L's stuck field",
+   "L's three routes measure the distance back to the 2020 window K showed"
+  ]
+ },
+ "sequences": [
+  {
+   "id": "G",
+   "t": [
+    220.57,
+    274.62
+   ],
+   "narration": "c2_01.1 to c2_04.1: the money was the expensive part; 14.1% (1981), 14.5% (1982), averages mix fixed and adjustable; inflation over 10% a year 1979 to 1981; October 1979, the Fed under Paul Volcker; inflation about 3% by 1983; rates under 10% by 1986",
+   "hero": false,
+   "understand": "14.1% and 14.5% were averages of fixed and adjustable loans; inflation drove them; the Fed changed course in October 1979; inflation fell first and rates followed years later.",
+   "feel": "weight, then a slow release",
+   "concepts": [
+    {
+     "name": "printed timeline with pins",
+     "kind": "literal",
+     "idea": "7D g2 to g5: two lines on a long printed timeline, pinned records",
+     "verdict": "rejected",
+     "why": "paper on a surface again and entered through Act 1's rate board"
+    },
+    {
+     "name": "archival montage",
+     "kind": "other",
+     "idea": "period photographs and film of 1979 to 1981",
+     "verdict": "rejected",
+     "why": "mood without mechanism; most news film is under copyright"
+    },
+    {
+     "name": "strip-chart recorder",
+     "kind": "mechanism",
+     "idea": "a recorder draws both lines as paper scrolls",
+     "verdict": "rejected",
+     "why": "moves only forward while the narration starts in 1981 and steps back to 1979"
+    },
+    {
+     "name": "data landscape",
+     "kind": "data",
+     "idea": "the two series as terrain to fly through",
+     "verdict": "rejected",
+     "why": "reads as a game environment and needs explaining"
+    },
+    {
+     "name": "the relief",
+     "kind": "data",
+     "idea": "1970 to 1990 cast as a relief: dark steel rate profile, amber glass inflation profile standing behind it, raking late sun; the camera walks round to find inflation behind the rates and passes through the lag",
+     "verdict": "chosen",
+     "why": "turns the narration's 'behind' and 'slowly' into a camera move and a space; heights are true values"
+    }
+   ],
+   "accuracy": [
+    "steps at true annual values from FHFA MIRS Table 10 and BLS CPI-U",
+    "no shallow focus on wide shots so it never reads as a miniature",
+    "the 1983 Volcker photograph is labeled 1983",
+    "the 1980 shoppers photograph is tagged illustrative and not identified as anyone's household"
+   ],
+   "human_anchor": "1980 shoppers at a discount food store; Paul Volcker testifying (1983)",
+   "worlds": [
+    "a2_relief",
+    "a2_archive"
+   ],
+   "transitions": [
+    {
+     "to": "H",
+     "motive": "hard cut on 'Now an illustration' from the low sun on the 1986 step to the lamplit 1981 April"
+    }
+   ],
+   "storyboard": [
+    {
+     "frame": "styleframes/SF01_G_relief_1981.png",
+     "shows": "14.1 and 14.5 cast numerals on the steel steps, amber inflation behind"
+    },
+    {
+     "frame": "styleframes/SF02_G_volcker.png",
+     "shows": "Volcker insert, dated 1983"
+    },
+    {
+     "frame": "styleframes/SF03_G_lag.png",
+     "shows": "the lag passage 1983 to 1986"
+    }
+   ],
+   "approved": false,
+   "pace": "diagram",
+   "steps": [
+    "rates 1981 and 1982",
+    "inflation behind",
+    "October 1979",
+    "inflation falls",
+    "rates follow slowly"
+   ],
+   "beats": [
+    {
+     "beat": "the money was expensive",
+     "method": "hard cut to the cast 14.1 in macro",
+     "alternatives": [
+      "rate board drop (Act 1)"
+     ]
+    },
+    {
+     "beat": "inflation behind the rates",
+     "method": "walk-round parallax reveals the amber profile",
+     "alternatives": [
+      "second line drawn on paper"
+     ]
+    },
+    {
+     "beat": "the Fed changed course",
+     "method": "brass blade at October 1979 and the Volcker photograph",
+     "alternatives": [
+      "Fed statement only (needs host approval)"
+     ]
+    },
+    {
+     "beat": "the lag",
+     "method": "low travel between the low amber steps and the tall steel steps",
+     "alternatives": [
+      "bracket on a chart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "t": [
+    274.62,
+    328.75
+   ],
+   "narration": "c2_05.1 to c2_07.1: payment illustration 41% (1981), 28% (2025), 19% (1970); depends on the year they signed",
+   "hero": false,
+   "understand": "Illustration (20% down, 30-year loan): principal and interest took about 41% of median household income in 1981, 28% in 2025, 19% in 1970.",
+   "feel": "recognition of the family story, told fairly",
+   "concepts": [
+    {
+     "name": "share bars",
+     "kind": "literal",
+     "idea": "three bars, 41, 28 and 19",
+     "verdict": "rejected",
+     "why": "the split-flap board already did 41 against 28 in Act 1"
+    },
+    {
+     "name": "coins or pay envelope",
+     "kind": "metaphor",
+     "idea": "41 cents of each dollar",
+     "verdict": "rejected",
+     "why": "cliché and small on a phone"
+    },
+    {
+     "name": "tear-off day pages",
+     "kind": "other",
+     "idea": "pages torn from a page-a-day block",
+     "verdict": "rejected",
+     "why": "thickness differences do not read on a phone"
+    },
+    {
+     "name": "one wall, three eras",
+     "kind": "human",
+     "idea": "one hallway wall in 1970, 1981 and 2025 finishes with each era's April; the payment's share marked off day by day in each era's own hand",
+     "verdict": "chosen",
+     "why": "a payment is monthly; the marked days make 41% something you live through, and one continuous wall keeps one scale"
+    }
+   ],
+   "accuracy": [
+    "days = share × 30 (April); card says income spread evenly over the month",
+    "Illustration chip and the 20% down, 30-year card on first appearance",
+    "no brands or app chrome"
+   ],
+   "human_anchor": "'your parents': the hand that crosses off days",
+   "worlds": [
+    "a2_hall"
+   ],
+   "transitions": [
+    {
+     "to": "I",
+     "motive": "cut from the warm wide of the three Aprils to the flat light of the record"
+    }
+   ],
+   "storyboard": [
+    {
+     "frame": "styleframes/SF04_H_1981_april.png",
+     "shows": "1981 April crossed through the 13th"
+    },
+    {
+     "frame": "styleframes/SF05_H_three_eras.png",
+     "shows": "the wall in three eras and the door"
+    }
+   ],
+   "approved": false,
+   "pace": "illustration",
+   "steps": [
+    "1981 41%",
+    "2025 28%",
+    "1970 19% with both advantages"
+   ],
+   "beats": [
+    {
+     "beat": "41% in 1981",
+     "method": "red felt-tip crosses through April 1 to 13",
+     "alternatives": [
+      "shaded calendar cells"
+     ]
+    },
+    {
+     "beat": "28% in 2025",
+     "method": "phone month view highlighting 8.5 days",
+     "alternatives": [
+      "second shaded calendar"
+     ]
+    },
+    {
+     "beat": "1970 had both advantages",
+     "method": "pencil strokes through 5.8 days plus two tags",
+     "alternatives": [
+      "pan along three calendars"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "t": [
+    328.75,
+    340.4
+   ],
+   "narration": "c2_07.2: access was not equal; a median model can't show that",
+   "hero": false,
+   "understand": "Access to homes and mortgage credit was not equal for every American; the median model cannot show it.",
+   "feel": "gravity",
+   "concepts": [
+    {
+     "name": "Statutes at Large pages",
+     "kind": "literal",
+     "idea": "opening pages of the Fair Housing Act (1968) and the Equal Credit Opportunity Act (1974), headings and dates only",
+     "verdict": "chosen",
+     "why": "neutral public record dated either side of 1970; implies nothing about pictured people and states only what the narration says"
+    },
+    {
+     "name": "faces of the period",
+     "kind": "human",
+     "idea": "photographs of families",
+     "verdict": "rejected",
+     "why": "would imply pictured people faced discrimination, which we cannot know"
+    },
+    {
+     "name": "1938 underwriting evidence",
+     "kind": "reconstruction",
+     "idea": "FHA manual and maps",
+     "verdict": "rejected",
+     "why": "outside the film's years and more specific than the narration"
+    }
+   ],
+   "human_anchor_reason": "the record is deliberately impersonal: the narration makes a general statement and any face would imply a specific claim",
+   "worlds": [
+    "a2_record"
+   ],
+   "transitions": [
+    {
+     "to": "J",
+     "motive": "from the still record to the lit front door at dusk: who could reach the door"
+    }
+   ],
+   "storyboard": [],
+   "approved": false,
+   "pace": "illustration",
+   "steps": [],
+   "beats": [
+    {
+     "beat": "access was not equal",
+     "method": "the two statute pages held still",
+     "alternatives": [
+      "dots under a median line"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J",
+   "t": [
+    340.4,
+    386.94
+   ],
+   "narration": "c2_08.1 to c2_10.2: the clock 7.2 (1981) and 9.5 (2025); two walls; 1981 higher payment wall, lower entry wall; by 2025 reversed; the rate-series caution",
+   "hero": true,
+   "understand": "Two barriers: the money to get in and the payment to stay in. 1981: payment 41%, entry 7.2 years. 2025: payment 28%, entry 9.5 years. The rate-series difference is a few tenths, small next to 14 against 6.",
+   "feel": "the aha of the reversal",
+   "concepts": [
+    {
+     "name": "brochure turns into a flyer",
+     "kind": "literal",
+     "idea": "7D j1 to j3: the Act 1 brochure and a 2025 flyer",
+     "verdict": "rejected",
+     "why": "Act 1's composition; the reversal would happen on a printed page"
+    },
+    {
+     "name": "drafted walls with vellum",
+     "kind": "other",
+     "idea": "walls drawn on drafting film",
+     "verdict": "rejected",
+     "why": "a third drafting sequence; 7C withdrew it"
+    },
+    {
+     "name": "rule and calendar trade heights",
+     "kind": "other",
+     "idea": "the folding rule for entry, the calendar for payment",
+     "verdict": "rejected",
+     "why": "reuses two instruments and needs explaining"
+    },
+    {
+     "name": "brick walls on a street",
+     "kind": "metaphor",
+     "idea": "Phase 7 T2 brick walls",
+     "verdict": "rejected",
+     "why": "toy material, already ruled out"
+    },
+    {
+     "name": "walls at full size on the front walk",
+     "kind": "metaphor",
+     "idea": "two board-formed concrete walls across a front walk, entry wall near the street, payment wall near the door, figures in raised bronze; the street turns from 1981 to 2025 around them while the camera holds",
+     "verdict": "chosen",
+     "why": "the narration's own metaphor at human scale; order on the walk is the order in life; the reversal happens in one locked frame"
+    }
+   ],
+   "accuracy": [
+    "each wall scaled to its own 1970 to 2025 maximum (entry 11.65 years in 2022; payment 41.5% in 1981) and the card says so",
+    "the house is an original illustration with no address or number",
+    "the caution plaque quotes the methodology: 0.3 to 0.4 points in overlap years"
+   ],
+   "human_anchor": "the buyer whose eye height the camera takes on the walk",
+   "worlds": [
+    "a2_walk"
+   ],
+   "transitions": [
+    {
+     "to": "K",
+     "motive": "the same walk; night falls and a new slab is stamped 2020"
+    }
+   ],
+   "storyboard": [
+    {
+     "frame": "styleframes/SF06_J_1981_walls.png",
+     "shows": "dusk 1981: entry 7.2, payment 41%"
+    },
+    {
+     "frame": "styleframes/SF07_J_2025_reversed.png",
+     "shows": "2025: entry 9.5, payment 28%"
+    }
+   ],
+   "approved": false,
+   "pace": "illustration",
+   "steps": [
+    "clock 7.2 and 9.5",
+    "two walls",
+    "1981 high payment, low entry",
+    "reversed by 2025",
+    "series caution"
+   ],
+   "beats": [
+    {
+     "beat": "the clock",
+     "method": "entry wall rises with 7.2; chalk outline to 9.5",
+     "alternatives": [
+      "rule returns"
+     ]
+    },
+    {
+     "beat": "two walls",
+     "method": "crane up as the payment wall rises near the door",
+     "alternatives": [
+      "labels on a print"
+     ]
+    },
+    {
+     "beat": "reversed",
+     "method": "locked-off era change around the walls",
+     "alternatives": [
+      "page turn"
+     ]
+    },
+    {
+     "beat": "caution",
+     "method": "bronze survey plaque and true-scale rods",
+     "alternatives": [
+      "fine print with asterisk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K",
+   "t": [
+    386.94,
+    471.59
+   ],
+   "narration": "c3_01.1 to c3_05.2: around 2020 the payment wall dropped (20.5%, lowest since 1972; 2021 rate 3.1%); the entry wall stayed (4.9 years); then it came back (+52% index; rates 6.3%); same loan +41%; peaks 2022 and 2023; 2025 no relief",
+   "hero": true,
+   "understand": "The 2020 window lowered the payment wall only; prices and rates then pushed it back up; the clock peaked in 2022 and the payment share in 2023.",
+   "feel": "hope, then the door closing",
+   "concepts": [
+    {
+     "name": "phone in the 2025 kitchen",
+     "kind": "literal",
+     "idea": "7D k1 to k5: charts on a phone",
+     "verdict": "rejected",
+     "why": "Act 1's kitchen; a small screen inside a wide frame is the least legible choice on a phone"
+    },
+    {
+     "name": "drawing set on a table",
+     "kind": "other",
+     "idea": "dated drawings turning",
+     "verdict": "rejected",
+     "why": "paper and drafting again, monotonous for 84 s"
+    },
+    {
+     "name": "compact chart only",
+     "kind": "data",
+     "idea": "a clean line chart 2019 to 2025",
+     "verdict": "rejected",
+     "why": "drops the walls the narration keeps naming; its role moves into the curb chart"
+    },
+    {
+     "name": "walls through the years",
+     "kind": "metaphor",
+     "idea": "the same walk at night; each year a fresh slab stamped with its year; the walls move to that year's values and scribe their heights into the curb; the mailbox holds one loan's statement",
+     "verdict": "chosen",
+     "why": "keeps the narration's walls, gives each year a physical mark, and turns the chart into something the walls themselves write"
+    }
+   ],
+   "accuracy": [
+    "the entry wall's unit changes to price-to-income in k2, so its numerals dim and the card carries 4.9 years of household income",
+    "+52% is a repeat-sales index, labeled as such",
+    "the statement is an illustration of one loan at 2025 prices"
+   ],
+   "human_anchor": "the household at the lit door, and one loan's statement in the mailbox",
+   "worlds": [
+    "a2_walk"
+   ],
+   "transitions": [
+    {
+     "to": "L",
+     "motive": "from the one warm porch light to the cold field of everyone's loans"
+    }
+   ],
+   "storyboard": [
+    {
+     "frame": "styleframes/SF08_K_2020_window.png",
+     "shows": "night 2020: payment wall low at 20.5% with the 1972 line"
+    },
+    {
+     "frame": "styleframes/SF09_K_curb_chart.png",
+     "shows": "the curb chart with the 2022 and 2023 peaks"
+    }
+   ],
+   "approved": false,
+   "pace": "diagram",
+   "steps": [
+    "payment wall drops 2020",
+    "entry wall stays",
+    "payment wall comes back",
+    "same loan +41%",
+    "peaks 2022 and 2023"
+   ],
+   "beats": [
+    {
+     "beat": "the window",
+     "method": "slab stamped 2020, payment wall sinks",
+     "alternatives": [
+      "share line on a phone"
+     ]
+    },
+    {
+     "beat": "the other wall stayed",
+     "method": "low angle on the unmoved entry wall",
+     "alternatives": [
+      "price tag"
+     ]
+    },
+    {
+     "beat": "it came back",
+     "method": "slabs 2021 to 2023 poured, wall climbs",
+     "alternatives": [
+      "index line on a phone"
+     ]
+    },
+    {
+     "beat": "same loan",
+     "method": "mailbox statement rate field turns",
+     "alternatives": [
+      "calculator UI"
+     ]
+    },
+    {
+     "beat": "peaks",
+     "method": "curb chart along the walk",
+     "alternatives": [
+      "chart on screen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "t": [
+    471.59,
+    550.39
+   ],
+   "narration": "c3_06.1 to c3_09.3: cheap loans still out there; two-thirds under 4% (2021), about half (mid-2026); new loans 6.1; lock-in; measured and inferred; loosening (6%+ nearly tripled, over 1 in 5); what it would take to get back to 2020",
+   "hero": false,
+   "understand": "Two-thirds of outstanding mortgages were under 4% at end 2021 and about half by mid-2026 against new loans near 6.1%; the gap is measured, its listings effect inferred; 6% or more nearly tripled; rates near 3%, prices 31% lower or pay 46% higher would be needed, none forecast.",
+   "feel": "understanding of a stuck market without blame",
+   "concepts": [
+    {
+     "name": "distribution chart",
+     "kind": "literal",
+     "idea": "bars by rate band shifting by quarter",
+     "verdict": "rejected",
+     "why": "the right data, but bars show shares, not owners; kept as the data"
+    },
+    {
+     "name": "street of houses with rates",
+     "kind": "other",
+     "idea": "3D houses labeled by rate",
+     "verdict": "rejected",
+     "why": "implies particular homes' loans; generic 3D"
+    },
+    {
+     "name": "lock and key",
+     "kind": "metaphor",
+     "idea": "a padlock",
+     "verdict": "rejected",
+     "why": "cliché"
+    },
+    {
+     "name": "the field",
+     "kind": "data",
+     "idea": "every outstanding mortgage as one field of marks, one per 10,000 loans, stacked by NMD rate band on a rate axis, with a lit blade at the new-loan rate; quarters advance and marks drain toward the blade",
+     "verdict": "chosen",
+     "why": "shows owners and the turnover as motion while keeping NMD's exact band shares"
+    }
+   ],
+   "accuracy": [
+    "marks are binned by NMD's five bands only; position within a band is not a loan's rate",
+    "the listings effect is dashed and carries the Inferred chip",
+    "the l5 routes are labeled what it would take, not a forecast"
+   ],
+   "human_anchor": "one mark: one owner's 3% loan that stays put",
+   "worlds": [
+    "a2_field"
+   ],
+   "transitions": [
+    {
+     "to": "end",
+     "motive": "the field's final wide is a clean frame to cut to Act 3's two-paycheck household"
+    }
+   ],
+   "storyboard": [
+    {
+     "frame": "styleframes/SF10_L_field_2021.png",
+     "shows": "end 2021: two-thirds under 4%, blade at 6.1"
+    },
+    {
+     "frame": "styleframes/SF11_L_routes.png",
+     "shows": "three routes back to the 2020 share"
+    }
+   ],
+   "approved": false,
+   "pace": "diagram",
+   "steps": [
+    "cheap loans outstanding",
+    "about half by 2026",
+    "lock-in",
+    "measured vs inferred",
+    "loosening",
+    "what it would take"
+   ],
+   "beats": [
+    {
+     "beat": "still out there",
+     "method": "pull back from one mark to the field",
+     "alternatives": [
+      "chart cut"
+     ]
+    },
+    {
+     "beat": "lock-in",
+     "method": "a mark that stays, dashed jump to the blade",
+     "alternatives": [
+      "two loan notes"
+     ]
+    },
+    {
+     "beat": "measured and inferred",
+     "method": "solid gap and dashed arrow to listings",
+     "alternatives": [
+      "labels on chart"
+     ]
+    },
+    {
+     "beat": "loosening",
+     "method": "6%+ column grows",
+     "alternatives": [
+      "band grows"
+     ]
+    },
+    {
+     "beat": "what it would take",
+     "method": "three ghost bars measured to the 2020 line",
+     "alternatives": [
+      "scale with marks"
+     ]
+    }
+   ]
+  }
+ ]
+}
