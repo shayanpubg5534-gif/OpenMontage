@@ -51,7 +51,7 @@ Its weaknesses: it is cooler and more analytical than A, and a whole film in thi
 
 ## What I fixed after inspecting my own frames
 
-- A: a blank side wall on the neighboring garage (added a window, corner boards, a meter and a foundation strip), a title that sat on sunlit foliage with weak contrast (added a soft burn behind it), and painted lettering that collided with the footer in the close shot (lowered the camera aim and widened the lens).
+- A: a blank side wall on the neighboring garage (added a window, corner boards, a meter and a foundation strip), a title that sat on sunlit foliage with weak contrast (added a soft burn behind it), and painted lettering that collided with the footer in the close shot (lowered the camera aim and widened the lens). At full size I then found that a flat ground plane covered the sloped driveway apron where it meets the street. I corrected the model, added curb returns, and rendered the styleframe and every animation frame again from the corrected scene.
 - B (four versions): the walls were refitted to the photograph's own vanishing point and to the known size of the stop sign, the sign's post was kept in front of the near wall where it physically stands, the photograph's color was eased back so the drawing leads, and one layer of grain was laid over both so drawing and photograph share a surface.
 - C: lettering with a heavy black stroke, a sale sign covering a figure, labels touching shadows, helmet-like heads on the couple, hard rectangular clearings around labels, white letters turning pink under the red tint, and ink that printed gray.
 

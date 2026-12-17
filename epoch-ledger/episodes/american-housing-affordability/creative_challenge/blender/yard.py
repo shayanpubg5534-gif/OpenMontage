@@ -69,7 +69,10 @@ def build(lite=False, year=1981):
 
     # ------------------------------------------------------------ ground
     plane('ground_all', -90, -0.7, 90, 110, z=-0.03, mat=lawn_far, col=col)
-    plane('ground_strip', -90, -3.06, 90, -0.6, z=-0.025, mat=lawn_far, col=col)
+    # the base under the planting strip stops at the driveway, so it does not cover the sloped apron
+    plane('ground_strip_a', -90, -3.06, DRIVE[0] - 0.3, -0.6, z=-0.025, mat=lawn_far, col=col)
+    plane('ground_strip_b', DRIVE[1] + 0.3, -3.06, 90, -0.6, z=-0.025, mat=lawn_far, col=col)
+    plane('ground_strip_c', DRIVE[0] - 0.3, -1.9, DRIVE[1] + 0.3, -0.6, z=-0.025, mat=lawn_far, col=col)
     plane('ground_far', -90, -60, 90, -16, z=-0.05, mat=lawn_far, col=col)
     L1 = plane('lawn_L', -14.0, -0.6, -0.6, HOUSE_Y, z=0.0, mat=lawn_m, col=col, sub=3)
     L2 = plane('lawn_R', 0.6, -0.6, DRIVE[0], HOUSE_Y - 1.8, z=0.0, mat=lawn_m, col=col, sub=2)
@@ -81,8 +84,11 @@ def build(lite=False, year=1981):
     # street, gutter, curb
     plane('street', -90, -16, 90, -3.2, z=STREET_Z, mat=asphalt, col=col)
     box('gutter', (180, 0.45, 0.05), (0, -3.425, STREET_Z), curb_m, col=col)
-    box('curb_a', (DRIVE[0] - 0.4 + 90, 0.16, 0.2), ((DRIVE[0] - 0.4 - 90) / 2, -3.12, -0.1), curb_m, bevel=0.02, col=col)
-    box('curb_b', (90 - DRIVE[1] - 0.4, 0.16, 0.2), ((90 + DRIVE[1] + 0.4) / 2, -3.12, -0.1), curb_m, bevel=0.02, col=col)
+    box('curb_a', (DRIVE[0] - 0.3 + 90, 0.16, 0.2), ((DRIVE[0] - 0.3 - 90) / 2, -3.12, -0.1), curb_m, bevel=0.02, col=col)
+    box('curb_b', (90 - DRIVE[1] - 0.3, 0.16, 0.2), ((90 + DRIVE[1] + 0.3) / 2, -3.12, -0.1), curb_m, bevel=0.02, col=col)
+    # curb returns up both sides of the driveway cut; the apron rises through them toward the sidewalk
+    for nm, x in (('curb_ret_a', DRIVE[0] - 0.22), ('curb_ret_b', DRIVE[1] + 0.22)):
+        box(nm, (0.16, 1.3, 0.2), (x, -2.55, -0.1), curb_m, bevel=0.02, col=col)
     # driveway apron (sloped) and driveway slabs
     ap_len = math.hypot(1.3, 0.17)
     box('apron', (DRIVE[1] - DRIVE[0] + 0.8, ap_len, 0.1), ((DRIVE[0] + DRIVE[1]) / 2, -2.55, -0.065 - 0.05), conc_d,
