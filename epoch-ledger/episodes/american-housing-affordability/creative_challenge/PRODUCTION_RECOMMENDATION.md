@@ -5,7 +5,7 @@
 Stop building the film in one technique. Give The Epoch Ledger three registers under one identity, and let each passage of narration choose its register:
 
 1. Place. Path-traced 3D environments for the moments when the viewer needs to stand somewhere and feel a consequence at human scale: a front walk, a kitchen wall, a bank counter, a street at dusk. Direction A is the proof.
-2. Plate. Original engraved illustrations in two inks on ledger paper for mechanisms, comparisons and data. Black is the earlier state and vermilion is the later one, so change over time is shown by overprinting. Direction C is the proof. This register is the one that can become the channel's signature, because it follows from the series name and costs almost nothing to render.
+2. Plate. Original engraved illustrations in two inks on ledger paper for mechanisms, comparisons and data. Black is the earlier state and vermilion is the later one, so change over time is shown by overprinting. Direction C is the proof, as a still and as a 20-second motion test. This register is the one that can become the channel's signature, because it follows from the series name and costs almost nothing to render.
 3. Record. Authentic photographs and documents, shown as what they are, with drafted overlays only when the overlay is labeled as drawn. Direction B is the proof, and the existing Statutes and Federal Reserve inserts already belong here.
 
 One identity ties them together: the same type system (Fraunces for figures, Inter for labels, Big Shoulders for painted and signage lettering), the same two-color code for the two years being compared, and one quiet footer line for tags, qualifier and source in place of floating chips.
@@ -26,11 +26,11 @@ All figures are from this container: 4 CPU cores, 15 GB of memory, no GPU. Path-
 | The 20-second demonstration (600 frames) | 7.7 to 8.5 hours, rendered in resumable chunks of under two hours |
 | Intermediate files per 1080p frame (JPEG, depth map, metadata) | about 1.25 MB, so about 750 MB for 20 seconds and 2.2 GB per film minute |
 | Direction C plate, 2560×1440, drawn, rasterized at twice size and printed onto paper | about 6 seconds |
-| Screenshot of the plate page at 1920×1080, the per-frame cost if it were animated | 0.31 seconds |
+| The 20-second plate motion test, 1920×1080, 600 frames (385 distinct drawings), each printed onto paper | about 5 minutes in total, about half a second per frame |
 | Direction B frame, 2560×1440 | about 4 seconds |
 | Isolated Blender install and downloaded assets | 945 MB and 274 MB, outside both repositories |
 
-Not measured, so treat as estimates: path-traced animation at 2560×1440 has 1.78 times the pixels, which suggests 80 to 90 seconds per frame. An animated plate has not been built. Its parts are measured, and I expect one to two seconds per frame including the paper pass.
+Not measured, so treat as estimates: path-traced animation at 2560×1440 has 1.78 times the pixels, which suggests 80 to 90 seconds per frame.
 
 ## What this means for the rest of the film
 
@@ -51,7 +51,7 @@ The series masters at 2560×1440. For path-traced shots I would render at 1080p 
 Nothing in the production pipeline was changed for this experiment, and nothing needs to be thrown away.
 
 - Kept as they are: the locked narration and word timings, the caption system, the figures ledger and qualifiers, the asset registers, the sound approach, the assembly, the QC and motion audit, and the checksummed backups.
-- Plates fit the current engine. They are SVG drawn by code and rasterized by the same Chromium that records the existing scenes, so an animated plate can run through the existing recorder with a `frame(t)` function and no new dependency.
+- Plates fit the current engine. They are SVG drawn by code and rasterized by the same Chromium that records the existing scenes. The plate motion test (`motion_c.py`) seeks the page to a narration time and takes a screenshot, which is how the existing recorder works. I have not run it through that recorder.
 - Path-traced shots would be a new, separate stage: a Python script per scene that renders numbered frames and a small metadata file per frame, then a finishing script that grades, adds titles from that metadata and hands a clip to the existing assembly. Both scripts exist for the demonstration (`blender/anim_a.py`, `finish_a.py`).
 - Blender is not one of the pinned production engines. Adopting it is a pipeline decision for you. Until then it stays in its isolated folder.
 - One new quality gate is needed, because the current ones did not catch the problem you saw: before a passage is accepted, sampled frames are judged paused at full size and at phone width, as images.

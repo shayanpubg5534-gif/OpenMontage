@@ -75,6 +75,22 @@ Sound is synthesized for this demonstration: a low evening bed, one knock per br
 
 What I would still improve with more time: visible, well-acted buyers; a house that also ages between 1981 and 2025; motion blur, which is off to keep the render affordable; and more samples in the foliage, which is slightly soft because each frame gets only 10 to 12 samples per pixel before denoising.
 
+## A second motion test: the plate
+
+`C_ledger_plate_motion_test_1080p.mp4`, 1920×1080, 30 fps, 20.0 seconds, with the same narration.
+
+I also animated direction C. The recommendation leans on the plate for data passages, and I did not want that to rest on a still. Nothing pans or zooms; every change happens in the drawing.
+
+| Time (narration) | Narration | What happens on the plate |
+|---|---|---|
+| 350.4 to 357.1 s | "Think of two walls every buyer has to get past: the money to get in, and the payment to stay in." | The black plate is engraved on in order: lawn and street, then the house, the couple and the sale sign. Both walls rise course by course, and their painted names appear only on the courses already laid. Each 1981 figure is pressed in as its wall is capped. |
+| 357.1 to 366.3 s | "Compared with 2025, the 1981 buyer faced a higher payment wall and a lower entry wall." | The vermilion key and the two 2025 figures arrive. The 2025 height is cut across the face of the payment wall on "higher payment wall", then above the entry wall on "lower entry wall". |
+| 366.3 to 370.4 s | "By 2025, that had reversed." | The second plate is struck: the tint and the red brickwork land in one impression. The closing note is written on "that had reversed". |
+
+Sound is synthesized in the same way as for A: a graver while lines are cut, one stroke for each course, a soft press for each figure and a heavier one for the second plate. The levels match (effects 22 LU under the narration, mix -16.1 LUFS).
+
+The 600 frames rendered in about five minutes while the path-traced render was using all four cores. This is a supporting test and it is less finished than the main demonstration: the plate holds still for about two and a half seconds around "the 1981 buyer", and the couple do not move.
+
 ## Original versus redesign
 
 - `comparison_two_walls_side_by_side_1080p.mp4`: the delivered Act 2 passage on the left and the redesign on the right, in sync, with the same narration.
@@ -97,6 +113,10 @@ python3 direction_b.py p_springville_2022.jpg B_real_street_2560x1440.png
 
 # C
 python3 direction_c.py svg WORK && NODE_PATH=/opt/node-tools/node_modules node snap_c.js WORK && python3 direction_c.py compose WORK C_ledger_plate_2560x1440.png
+
+# C, motion test (about five minutes), then its sound
+python3 motion_c.py page WORK && python3 motion_c.py video WORK NARRATION_PASSAGE.wav plate_narration_only.mp4
+python3 sound_c.py NARRATION.wav SOUND_DIR
 ```
 
 B and C are deterministic: rerunning them reproduces the delivered files byte for byte.
