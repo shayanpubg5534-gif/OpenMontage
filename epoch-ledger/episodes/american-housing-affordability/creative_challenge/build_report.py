@@ -4,7 +4,8 @@ documents in this folder, with the styleframes and comparison stills embedded.
     python3 build_report.py STILLS_DIR OUT.pdf
 
 STILLS_DIR must hold A_front_walk_1981_2560x1440.png, B_real_street_2560x1440.png,
-C_ledger_plate_2560x1440.png and comparison_two_walls_stills.png.
+C_ledger_plate_2560x1440.png and comparison_two_walls_stills.png; C_plate_motion_frames.jpg
+is included when present.
 Needs pandoc and the pre-installed Chromium (through Playwright).
 """
 import os
@@ -103,6 +104,14 @@ def build(stills, out):
     chal = after_heading(chal, '### C. The ledger plate', fig(C, 'Direction C. Original two-ink engraved illustration, drawn in code.'))
     cmp_html = ''.join(fig(p, 'Delivered Act 2 on the left, redesign on the right.') for p in rows)
     chal = after_heading(chal, '## Original versus redesign', '\n\n' + cmp_html)
+    pm = os.path.join(stills, 'C_plate_motion_frames.jpg')
+    if os.path.exists(pm):
+        chal = after_heading(chal, '## A second motion test: the plate',
+                             fig(small(pm, os.path.join(tmp, 'PM.jpg'), 1800), 'Four moments of the plate motion test, at 352.4, 356.4, 363.4 and 368.4 s of the narration.'))
+    # in the report the recommendation follows as a section, so the audit's pointer to its file is dropped
+    head, _, last = audit.rstrip().rpartition('\n\n')
+    if 'PRODUCTION_RECOMMENDATION.md' in last:
+        audit = head + '\n'
     # the reproduction commands are for the repository, not for this report
     chal = chal.split('## Reproducing the frames')[0]
 
