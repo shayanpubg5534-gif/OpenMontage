@@ -154,4 +154,37 @@ Low-resolution checks before the full render: see section 8.
 
 ## 8. Production
 
-Pending; filled in after the low-resolution checks and the full render.
+### Low-resolution check
+
+Before the full render, all 68 chunks of the act were rendered at 960x540 (`SCALE=0.5`, crf 20) from the production
+modules, assembled with the act's mix (`finish9.py --lowres`) and checked with `qc9.py --lowres`: frame count, full
+decode, stream tags per chunk, continuity at chunk joins, cuts against word onsets, the motion audit, loudness, and
+the phone sheets (landscape, portrait, and the portrait band at 1:1, at 34 moments). Every defect below was fixed in
+the module, its chunks were rendered again at low resolution, and the check was repeated. In all, 39 chunk renders were
+superseded; they are kept in `projects/.../phase9/lowres/_superseded/`.
+
+| # | Where | Found | Fix (commit) |
+|---|---|---|---|
+| 1 | G g1, 220.6 to 223.7 s | the cast numerals read translucent in the close-up | fully opaque, fade ramp moved off the faces (0019c07) |
+| 2 | H h2b, 294.4 to 307.6 s | an empty stretch of wall between the calendars | restaged: the 1981 calendar on "parents bought in 1981", a move along the wall to the 2025 tablet on "2025" (565c07c) |
+| 3 | H h3, 1970 calendar | pencil marks too faint at phone width | heavier pencil (53353b8) |
+| 4 | K3, from 421.9 s | the wall figures step from 2021 to 2025 with no year in frame | a small bronze year plate beside each figure (2d0ad1d) |
+| 5 | K4 statement | the "at 6.3%" label printed over "at 3.3%" | the 6.3% label appears only once it clears the 3.3% label (2d0ad1d) |
+| 6 | k4b | the chips sat over the MONTHLY STATEMENT heading | end framing lowered (2d0ad1d) |
+| 7 | first frame (6617) | showed g5b for one frame, because g1 started at 220.567 s, after that frame's time | g1 starts at 220.55 s (7ad5b29) |
+| 8 | H h1, 274.6 to 288.6 s | the calendar drifted under the credit and the "1981 · 41%" card | the camera keeps the calendar left of the cards and below the credit for the whole shot (7ad5b29) |
+| 9 | L5, 527.6 to 550.4 s | "2020 · 27%" and "pay +46%" outside title-safe; the "payment −31%" boxes over the neighboring columns | slightly wider lens (37.5 degrees) and an eased final push; the three gap figures set as two-line notes on the scene without boxes; "2025 / 40%" on two lines (7ad5b29) |
+| 10 | k1c, 402.7 to 409.4 s | the rod labels touched the lit rod cap | moved clear of the cap (7ad5b29) |
+| 11 | H h3, 307.6 to 323.9 s | the motion audit found 12.7 s of the 16.3 s shot still while the narrator speaks | the camera settles onto the 1970 calendar on "If they bought in 1970"; on "among the lowest in this data" it pulls back along the wall to the three calendars and comes to rest on h4's first frame, so the comparison arrives without a cut; the sound's air swell moved from the old cut to the pull-back and the mix was rebuilt (a7eb9d9) |
+| 12 | L3 into L4, 517.2 s | the field and its quarter stamp snapped back to 2021 Q4 a quarter second before the cut | the reset happens on the cut, 517.45 s (a7eb9d9) |
+| 13 | L2 into L3, 505.3 s | the two payment blocks vanished in one frame 0.2 s after the cut | they leave with the cut (a7eb9d9) |
+
+Result of the final low-resolution check: 9,895 of 9,895 frames, no decode errors, identical stream tags on all 68
+chunks, no flagged join; 46 shots (mean 7.2 s, median 5.9 s, longest l5 at 22.8 s); loudness -16.1 LUFS integrated,
+LRA 1.4 LU, true peak -4.3 dBTP. Motion audit: still share 0.31; 19 stretches of 1 s or more held while the narrator
+speaks (33.2 s in all, down from 38.3 s), discussed in `MOTION_AUDIT_ACT2.md`; three pop-in flags larger than 1% of the
+frame, two of them where a low-resolution chunk begins (the encoder starts a new keyframe; the join check passes them)
+and one a one-pixel step of three labels as the l5 camera creeps in.
+
+Items noted and left as designed: the j3 and k1b chalk lockups cross a lit window but stay readable, and the j4a credit
+briefly overlaps the plaque's lower text.
