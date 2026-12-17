@@ -6,7 +6,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 **Feel:** The weight of expensive money and its slow release; recognition of the family story told fairly; gravity at unequal access; the aha of the reversal; hope in 2020 and the door closing after it; understanding of a stuck market without anyone to blame.  
 **Arc:** weight (G) → the household's month (H) → the record (I) → the reversal (J) → hope and loss (K) → a stuck market and the distance back (L); light runs from late afternoon to the blue before dawn  
 **Through-line:** The two walls between a buyer and the front door: the money to get in and the payment to stay in, and what moved them.  
-**Signature device:** Dimensional typography: each figure is a physical object in its world (cast steel numerals, bronze numerals on concrete walls, stamped years in fresh concrete, scribed marks in a curb).  
+**Signature device:** Dimensional typography: each figure is a physical object in its world (cast steel numerals, bronze numerals on concrete walls, stamped years in fresh concrete, inlaid lines in a retaining wall).  
 **Motifs:** the front door at the end (H hall, J and K walk), figures as cast or stamped objects, the evening light running down across the act, solid for measured, dashed for inferred or hypothetical
 
 ## Explanation
@@ -25,7 +25,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 | G printed timeline with record pins | improve | paper on a surface again; the relief turns 'behind' and 'the lag' into camera moves and space |
 | H three calendars on a wall | improve | kept as the medium, restaged as one wall in three eras so the comparison is one continuous place |
 | J brochure returns and turns into a 2025 flyer | drop | Act 1's composition again; replaced by the walls built at full size on the front walk, where the reversal happens around them |
-| K phone in the 2025 kitchen | drop | Act 1's kitchen and a small screen inside a wide frame; replaced by the walk at night with stamped year slabs, the curb chart and the mailbox |
+| K phone in the 2025 kitchen | drop | Act 1's kitchen and a small screen inside a wide frame; replaced by the walk at night with stamped year slabs, the retaining-wall chart and the mailbox |
 | K2 price tag pinned at 2020 | drop | Act 1 device; replaced by the entry wall that stays standing, with a card for 4.9 years |
 | L editorial distribution chart | improve | same NMD data as a unit field of marks so turnover is visible as motion |
 | I Statutes at Large pages | keep | neutral public record, dated either side of 1970, implies nothing about pictured people |
@@ -38,7 +38,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 | a2_archive | authentic photographs, Library of Congress, U.S. News & World Report collection (1980 shoppers; 1983 Volcker) | G: the era's reality and the person named | plate | new |
 | a2_hall | one hallway wall in three era finishes (1970, 1981, 2025) with each era's April and a front door at the end | H: the payment share as days of the month | 3d | new |
 | a2_record | Statutes at Large opening pages, 1968 and 1974 | I: the public record of unequal access | document | new |
-| a2_walk | a front walk to a lit door, dusk 1981 and 2025, night 2019 to 2025 | J and K: the two walls at full size, the reversal, the 2020 window, the curb chart, the mailbox statement | 3d | new |
+| a2_walk | a front walk to a lit door, dusk 1981 and 2025, night 2019 to 2025 | J and K: the two walls at full size, the reversal, the 2020 window, the retaining-wall chart, the mailbox statement | 3d | new |
 | a2_field | an open field of marks before dawn, one mark per 10,000 outstanding mortgages, on a rate axis with a lit blade at the new-loan rate | L: lock-in, measured and inferred, loosening, the distance back to 2020 | 3d | new |
 
 ## G: c2_01.1 to c2_04.1: the money was the expensive part; 14.1% (1981), 14.5% (1982), averages mix fixed and adjustable; inflation over 10% a year 1979 to 1981; October 1979, the Fed under Paul Volcker; inflation about 3% by 1983; rates under 10% by 1986
@@ -140,10 +140,10 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 |---|---|---|---|---|
 | phone in the 2025 kitchen | literal | 7D k1 to k5: charts on a phone | **rejected** | Act 1's kitchen; a small screen inside a wide frame is the least legible choice on a phone |
 | drawing set on a table | other | dated drawings turning | **rejected** | paper and drafting again, monotonous for 84 s |
-| compact chart only | data | a clean line chart 2019 to 2025 | **rejected** | drops the walls the narration keeps naming; its role moves into the curb chart |
-| walls through the years | metaphor | the same walk at night; each year a fresh slab stamped with its year; the walls move to that year's values and scribe their heights into the curb; the mailbox holds one loan's statement | **chosen** | keeps the narration's walls, gives each year a physical mark, and turns the chart into something the walls themselves write |
+| compact chart only | data | a clean line chart 2019 to 2025 | **rejected** | drops the walls the narration keeps naming; its role moves into the retaining-wall chart |
+| walls through the years | metaphor | the same walk at night; each year a fresh slab stamped with its year; the walls move to that year's values and inlay their heights in the low retaining wall at the sidewalk; the mailbox holds one loan's statement | **chosen** | keeps the narration's walls, gives each year a physical mark, and turns the chart into something the walls themselves write |
 
-**Beats:** the window → slab stamped 2020, payment wall sinks (considered: share line on a phone) · the other wall stayed → low angle on the unmoved entry wall (considered: price tag) · it came back → slabs 2021 to 2023 poured, wall climbs (considered: index line on a phone) · same loan → mailbox statement rate field turns (considered: calculator UI) · peaks → curb chart along the walk (considered: chart on screen)
+**Beats:** the window → slab stamped 2020, payment wall sinks (considered: share line on a phone) · the other wall stayed → low angle on the unmoved entry wall (considered: price tag) · it came back → slabs 2021 to 2023 poured, wall climbs (considered: index line on a phone) · same loan → mailbox statement rate field turns (considered: calculator UI) · peaks → retaining-wall chart along the sidewalk (considered: chart on screen)
 
 **Pace:** diagram · **Steps:** payment wall drops 2020 → entry wall stays → payment wall comes back → same loan +41% → peaks 2022 and 2023
 
@@ -151,7 +151,7 @@ _Generated from treatment.json by kit/treatment.py; edit the JSON._
 
 **Transitions:** → L: from the one warm porch light to the cold field of everyone's loans
 
-**Storyboard:** `styleframes/SF08_K_2020_window.png` (night 2020: payment wall low at 20.5% with the 1972 line) · `styleframes/SF09_K_curb_chart.png` (the curb chart with the 2022 and 2023 peaks)
+**Storyboard:** `styleframes/SF08_K_2020_window.png` (night 2020: payment wall low at 20.5% with the 1972 line) · `styleframes/SF09_K_retaining_wall_chart.png` (the retaining-wall chart with the 2022 and 2023 peaks)
 
 ## L: c3_06.1 to c3_09.3: cheap loans still out there; two-thirds under 4% (2021), about half (mid-2026); new loans 6.1; lock-in; measured and inferred; loosening (6%+ nearly tripled, over 1 in 5); what it would take to get back to 2020
 

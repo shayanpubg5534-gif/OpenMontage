@@ -124,9 +124,9 @@ export default async function build() {
   const g1 = camPath([{ t: 220.57, p: [xOf(1981) + .30, Y0 + 1.32, .95], l: [xOf(1981) - .02, Y0 + 1.27, .06], fov: 26 }, { t: 223.7, p: [xOf(1981) + .38, Y0 + 1.33, 1.0], l: [xOf(1981) + .02, Y0 + 1.27, .06], fov: 26 }]);
   const g2 = camPath([{ t: 223.7, p: [xOf(1981) + .38, Y0 + 1.33, 1.0], l: [xOf(1981) + .02, Y0 + 1.27, .06], fov: 26 },
     { t: 230.0, p: [xOf(1982.9), Y0 + 1.75, 2.6], l: [xOf(1980.9), Y0 + 1.05, -.2], fov: 32 },
-    { t: 239.0, p: [xOf(1981.0), 1.5, 6.4], l: [xOf(1980.9), Y0 + .86, -.2], fov: 30 }]);
+    { t: 239.0, p: [xOf(1981.0), 1.3, 6.4], l: [xOf(1980.9), Y0 + .53, -.2], fov: 30 }]);
   // the walk-round: past the 1990 end to the back, where the sun comes through the amber profile
-  const g3 = camPath([{ t: 239.21, p: [xOf(1981.0), 1.5, 6.4], l: [xOf(1980.9), Y0 + .86, -.2], fov: 30 },
+  const g3 = camPath([{ t: 239.21, p: [xOf(1981.0), 1.3, 6.4], l: [xOf(1980.9), Y0 + .53, -.2], fov: 30 },
     { t: 242.3, p: [xOf(1990.2), 2.2, 2.2], l: [xOf(1982.4), Y0 + .85, -.45], fov: 34 },
     { t: 246.3, p: [xOf(1983.5), 1.75, -3.7], l: [xOf(1980.0), Y0 + .9, -.6], fov: 34 }]);
   const g4 = camPath([{ t: 251.4, p: [xOct - 1.6, 1.75, 2.7], l: [xOct + .55, Y0 + .7, -.3], fov: 34 }, { t: 256.3, p: [xOct - 1.35, 1.7, 2.45], l: [xOct + .55, Y0 + .7, -.3], fov: 34 }]);
@@ -139,7 +139,10 @@ export default async function build() {
   const relOv = (t, extra = '') => badges(['M'], vis(t, 220.8, null)) + credit(CR, vis(t, 221.0, null) * .95) + extra;
   const at = (t, p, html, t0, t1, o = {}) => { const q = proj(w, p); return card(html, q.x + (o.dx || 0), q.y + (o.dy || 0), { a: vis(t, t0, t1), anchor: o.anchor || 'lb', size: o.size || 40, dark: o.dark }); };
 
+  // the cast numerals read correctly from the front only: they fade as the camera passes behind the relief
+  numM.transparent = true;
   const shotRel = (id, t0, t1, path) => ({ id, t0, t1, world: w, frame(t) { setState(t); sunAt(t); const c = path(t); const d = c.p.distanceTo(c.l);
+    numM.opacity = clamp((c.p.z - .2) / 1.2); numM.depthWrite = numM.opacity > .99; n81.visible = n82.visible = numM.opacity > .002;
     return { cam: c, dof: { focus: d, aperture: .00022, maxblur: .0025 }, shadow: true }; }, ov: null });
 
   // ── archival inserts ───────────────────────────────────────────────────────────────────────────────────────────

@@ -9,7 +9,7 @@
  },
  "arc": "weight (G) → the household's month (H) → the record (I) → the reversal (J) → hope and loss (K) → a stuck market and the distance back (L); light runs from late afternoon to the blue before dawn",
  "through_line": "The two walls between a buyer and the front door: the money to get in and the payment to stay in, and what moved them.",
- "signature": "Dimensional typography: each figure is a physical object in its world (cast steel numerals, bronze numerals on concrete walls, stamped years in fresh concrete, scribed marks in a curb).",
+ "signature": "Dimensional typography: each figure is a physical object in its world (cast steel numerals, bronze numerals on concrete walls, stamped years in fresh concrete, inlaid lines in a retaining wall).",
  "motifs": [
   "the front door at the end (H hall, J and K walk)",
   "figures as cast or stamped objects",
@@ -48,7 +48,7 @@
   {
    "id": "a2_walk",
    "place": "a front walk to a lit door, dusk 1981 and 2025, night 2019 to 2025",
-   "role": "J and K: the two walls at full size, the reversal, the 2020 window, the curb chart, the mailbox statement",
+   "role": "J and K: the two walls at full size, the reversal, the 2020 window, the retaining-wall chart, the mailbox statement",
    "build": "3d",
    "status": "new"
   },
@@ -89,7 +89,7 @@
   {
    "decision": "K phone in the 2025 kitchen",
    "status": "drop",
-   "reason": "Act 1's kitchen and a small screen inside a wide frame; replaced by the walk at night with stamped year slabs, the curb chart and the mailbox"
+   "reason": "Act 1's kitchen and a small screen inside a wide frame; replaced by the walk at night with stamped year slabs, the retaining-wall chart and the mailbox"
   },
   {
    "decision": "K2 price tag pinned at 2020",
@@ -570,12 +570,12 @@
      "kind": "data",
      "idea": "a clean line chart 2019 to 2025",
      "verdict": "rejected",
-     "why": "drops the walls the narration keeps naming; its role moves into the curb chart"
+     "why": "drops the walls the narration keeps naming; its role moves into the retaining-wall chart"
     },
     {
      "name": "walls through the years",
      "kind": "metaphor",
-     "idea": "the same walk at night; each year a fresh slab stamped with its year; the walls move to that year's values and scribe their heights into the curb; the mailbox holds one loan's statement",
+     "idea": "the same walk at night; each year a fresh slab stamped with its year; the walls move to that year's values and inlay their heights in the low retaining wall at the sidewalk; the mailbox holds one loan's statement",
      "verdict": "chosen",
      "why": "keeps the narration's walls, gives each year a physical mark, and turns the chart into something the walls themselves write"
     }
@@ -601,8 +601,8 @@
      "shows": "night 2020: payment wall low at 20.5% with the 1972 line"
     },
     {
-     "frame": "styleframes/SF09_K_curb_chart.png",
-     "shows": "the curb chart with the 2022 and 2023 peaks"
+     "frame": "styleframes/SF09_K_retaining_wall_chart.png",
+     "shows": "the retaining-wall chart with the 2022 and 2023 peaks"
     }
    ],
    "approved": false,
@@ -645,7 +645,7 @@
     },
     {
      "beat": "peaks",
-     "method": "curb chart along the walk",
+     "method": "retaining-wall chart along the sidewalk",
      "alternatives": [
       "chart on screen"
      ]

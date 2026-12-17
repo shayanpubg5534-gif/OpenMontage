@@ -150,6 +150,7 @@ export default async function build() {
     setWall(E, hE(ce) * eUp); setWall(P, hP(cp) * pUp);
     const ny = J ? (era < .5 ? 1981 : 2025) : Math.round(y);
     setNum(E, fmtE(CLK(ny))); setNum(P, ny === 2020 ? '20.5%' : fmtP(SHR(ny)));
+    trE.visible = trP.visible = yrM.visible = !J; dots.forEach(d => d.visible = !J);
     E.num.visible = E.unit.visible = !(t >= T.k_49 - .5 && t < T.k_came);           // k2: the unit changes, so the entry wall's own figure dims
     const yk = J ? 2019 : clamp(y, 2019, 2025); mk[0].position.set(KX(yk), val(kE, yk), 5.6); mk[1].position.set(KX(yk), val(kP, yk), 5.6); mk[0].visible = mk[1].visible = !J;
     // the chalk ghost for 2025's clock above the 1981 entry wall
@@ -185,16 +186,16 @@ export default async function build() {
   const shot = (id, t0, t1, path, ov, foc = null) => ({ id, t0, t1, world: w, frame(t) { const st = state(t); const c = path(t); return { cam: c, exposure: 1.0 * (1 - .82 * st.dip), dof: { focus: foc ?? c.p.distanceTo(c.l), aperture: .0003, maxblur: .004 }, shadow: true }; }, ov });
   const wallTop = (Wl, dy = .12) => [-.2, Wl.g.position.y + dy, Wl.g.position.z];
 
-  const wallL = (Wl, txt, t, t0, t1 = null) => { const R = Wl === E, q = proj(w, [(R ? 1 : -1) * (WW / 2 + .06), Wl.g.position.y - .28, Wl.g.position.z]); return card(txt, q.x + (R ? 14 : -14), q.y, { a: vis(t, t0, t1), anchor: R ? 'lc' : 'rc', dark: true, size: 34 }); };
-  const scaleNote = (t, t0) => card('each wall drawn to its own scale', 72, 190, { a: vis(t, t0, null), anchor: 'lt', dark: true, size: 28 });
+  const wallL = (Wl, txt, t, t0, t1 = null) => { const R = Wl === E, q = proj(w, [(R ? 1 : -1) * (WW / 2 + .06), Wl.g.position.y - .28, Wl.g.position.z]); return card(txt, q.x + (R ? 14 : -14), q.y, { a: vis(t, t0, t1), anchor: R ? 'lc' : 'rc', dark: true, size: 42 }); };
+  const scaleNote = (t, t0) => card('each wall drawn to its own scale', 72, 246, { a: vis(t, t0, null), anchor: 'lt', dark: true, size: 36 });
   return { shots: [
     shot('j1', 340.4, 350.4, j1, t => chips(t, ['MD', 'IL'], 340.6) + card(`the clock · ${fig('1981 · 7.2 years', 48)}`, 72, 190, { a: vis(t, T.y72, 350.2), anchor: 'lt', dark: true }) +
       (ghost.visible ? at(t, [0, gTop.position.y + .06, ZE], `${fig('2025 · 9.5 years', 48)}`, T.nine, 350.2) : '')),
     shot('j2', 350.4, 357.0, j2, t => chips(t, ['MD', 'IL'], 340.6) + wallL(E, 'the money to get in', t, T.money) + wallL(P, 'the payment to stay in', t, T.pay)),
     shot('j2b', 357.0, 366.35, j2b, t => chips(t, ['MD', 'IL'], 340.6) + wallL(E, 'the money to get in', t, 0) + wallL(P, 'the payment to stay in', t, 0) +
-      card(`${fig('1981', 50)} · payment ${fig('41%', 50)} · entry ${fig('7.2', 50)} yrs`, 960, 150, { a: vis(t, T.y1981, 366.0), anchor: 'ct', dark: true }) + scaleNote(t, 358.5)),
+      card(`${fig('1981', 50)} · payment ${fig('41%', 50)} · entry ${fig('7.2', 50)} yrs<br>${small('each wall drawn to its own scale', 32, .8)}`, 960, 150, { a: vis(t, T.y1981, 366.0), anchor: 'ct', dark: true })),
     shot('j3', 366.35, 370.4, j3, t => chips(t, ['MD', 'IL'], 340.6) + wallL(E, 'the money to get in', t, 0) + wallL(P, 'the payment to stay in', t, 0) +
-      card(`${fig('2025', 50)} · payment ${fig('28%', 50)} · entry ${fig('9.5', 50)} yrs`, 960, 150, { a: vis(t, T.y2025, null), anchor: 'ct', dark: true }) + scaleNote(t, 0)),
+      card(`${fig('2025', 50)} · payment ${fig('28%', 50)} · entry ${fig('9.5', 50)} yrs<br>${small('each wall drawn to its own scale', 32, .8)}`, 960, 150, { a: vis(t, T.y2025, null), anchor: 'ct', dark: true })),
     shot('j4', 370.4, 386.94, j4, t => chips(t, ['M'], 370.5)),
     shot('k1', 386.94, 409.4, k1, t => chips(t, ['MD', 'IL'], 387.1) + card(`payment share ${fig('≈ 20.5%', 52)} · lowest since 1972`, 960, 150, { a: vis(t, T.k_20, null), anchor: 'ct', dark: true }) +
       card(`${fig('2021', 46)} · rate ${fig('≈ 3.1%', 46)}`, 960, 250, { a: vis(t, T.k_31, null), anchor: 'ct', dark: true })),
@@ -202,8 +203,8 @@ export default async function build() {
     shot('k3', 421.9, 441.26, k3, t => chips(t, ['M', 'MD'], 422.0) + card(`repeat-sales price index ${fig('+52%', 50)} · 2020 to 2025`, 960, 150, { a: vis(t, T.k_idx, null), anchor: 'ct', dark: true }) +
       card(`rates ${fig('6.3%', 50)}`, 960, 250, { a: vis(t, T.k_63, null), anchor: 'ct', dark: true })),
     shot('k5', 456.38, 471.59, k5, t => chips(t, ['MD', 'IL'], 456.5) +
-      at(t, [KX(2022), kE(2022) + .05, 5.6], `${fig('2022', 44)} · clock > 11.5 years`, T.k_2022, null, { size: 34 }) +
-      at(t, [KX(2023), kP(2023) - .06, 5.6], `${fig('2023', 44)} · payment share peak`, T.k_2023, null, { anchor: 'ct', size: 34 }) +
-      card(`<span style="color:#ece6d8">━</span> entry wall (clock) &nbsp; <span style="color:#c88a42">━</span> payment wall (share)`, 72, 200, { a: vis(t, 456.6, null), anchor: 'lt', dark: true, size: 30 })),
+      at(t, [KX(2022), kE(2022) + .05, 5.6], `${fig('2022', 48)} · clock > 11.5 years`, T.k_2022, null, { size: 42 }) +
+      at(t, [KX(2023), kP(2023) - .06, 5.6], `${fig('2023', 48)} · payment share peak`, T.k_2023, null, { anchor: 'ct', size: 42 }) +
+      card(`<span style="color:#ece6d8">━</span> entry wall (clock) &nbsp; <span style="color:#c88a42">━</span> payment wall (share)`, 72, 200, { a: vis(t, 456.6, null), anchor: 'lt', dark: true, size: 38 })),
   ] };
 }

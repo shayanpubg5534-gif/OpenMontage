@@ -18,7 +18,7 @@ language:
 | H | 274.62 to 328.75 | the payment illustration: 41%, 28%, 19% | One hallway wall in three eras (1970, 1981, 2025). Each era's April is marked off, day by day, for the share of the month's income the payment took. |
 | I | 328.75 to 340.40 | access was not equal | The Statutes at Large pages, headings and dates only. |
 | J | 340.40 to 386.94 | the clock; the two walls; the reversal; the rate-series caution | The front walk at dusk. Two concrete walls rise between the camera and the front door, each carrying its figure in cast numerals. On "reversed" the street turns from 1981 to 2025 around them and the walls trade heights. |
-| K | 386.94 to 471.59 | the 2020 window and the snap-back | The same walk at night, 2019 to 2025. A new concrete slab is stamped with each year and the walls move to that year's values. The walls' history is scribed into the curb as a chart. One loan's statement in the mailbox. |
+| K | 386.94 to 471.59 | the 2020 window and the snap-back | The same walk at night, 2019 to 2025. A new concrete slab is stamped with each year and the walls move to that year's values. The walls' history is inlaid in the low retaining wall at the sidewalk as a chart. One loan's statement in the mailbox. |
 | L | 471.59 to 550.39 | lock-in; measured and inferred; loosening; how far away 2020 is | Every outstanding mortgage as one field of marks (one mark = 10,000 loans) on a rate axis, moving quarter by quarter toward the market rate. It ends on one bar measured back to 2020 three ways. |
 
 The act moves through one evening: late afternoon sun in G, lamplight in H, the flat light of the record in I, dusk in J,
@@ -51,7 +51,7 @@ closing after it; understanding of a stuck market without anyone to blame.
 
 The discovery (§3H.9) in each sequence: G, the lag is a place you can stand in (three years when inflation had already
 fallen and the money was still expensive); H, 41% of income is the first twelve days of every month; J, the two barriers are
-parts of the same walk to the same door, and they swap; K, the walls' own history, scribed in the curb, shows the two peaks a
+parts of the same walk to the same door, and they swap; K, the walls' own history, inlaid in the retaining wall at the sidewalk, shows the two peaks a
 year apart; L, two-thirds of all mortgages sit in one heap far from the market rate, and the heap visibly drains toward it.
 
 ## 3. How Act 2 differs from Act 1
@@ -77,7 +77,7 @@ What carries over on purpose is the series system, which is identity rather than
 Model, Illustration, Inferred), the source credit at top right, the caption band, Fraunces figures and Inter labels.
 
 The new signature of Act 2 is dimensional typography. The figures exist as objects in each world: cast steel numerals on the
-relief, raised bronze numerals on the concrete walls, stamped years in fresh concrete, scribed marks in a curb. A figure that
+relief, raised bronze numerals on the concrete walls, stamped years in fresh concrete, inlaid lines in a retaining wall. A figure that
 is a physical thing can be lit, can cast a shadow, can rise or sink, and stays legible on a phone because it is large.
 
 ## 4. Light, place, camera and sound across the act
@@ -88,7 +88,7 @@ is a physical thing can be lit, can cast a shadow, can rise or sink, and stays l
 | H | a hallway wall in 1970, 1981 and 2025 | warm evening lamplight, each era its own lamp color | close, still frames; hard cuts between eras; one pull-back | era room tones (a 1970 wall clock, a 1981 refrigerator hum, 2025 near-silence), felt-tip and pencil |
 | I | the record | flat, neutral, cool | locked | silence under the narration |
 | J | a front walk to a lit door | dusk: sodium streetlight and incandescent porch (1981), LED (2025) | low and still; one crane; a locked-off transformation | evening exterior (1981 crickets and a distant car; 2025 hum), concrete grinding as the walls move |
-| K | the same walk | night, the porch light the only warm source | locked-off year changes, one low track along the curb, one insert | slab tamping for each year, concrete movement, mailbox |
+| K | the same walk | night, the porch light the only warm source | locked-off year changes, one low track along the retaining wall, one insert | slab tamping for each year, concrete movement, mailbox |
 | L | an open field of marks | blue hour before dawn, the market-rate blade lit | a long pull-back from one mark; slow push-ins; a final wide | air, soft ticks as marks move, nothing musical |
 
 ## 5. Sequences
@@ -271,7 +271,7 @@ Concepts considered:
    for the peaks only.
 4. Chosen: the walls through the years. The same walk, now at night. Each year gets a newly poured slab stamped with its
    year, the way sidewalks are dated, and the walls move to that year's values. As they move, a scribe on each wall cuts its
-   height into the curb, so the walls write their own 2019 to 2025 chart. For the one-loan arithmetic (c3_04) the camera
+   height into the low retaining wall at the sidewalk, so the walls write their own 2019 to 2025 chart. For the one-loan arithmetic (c3_04) the camera
    leaves the walls for the mailbox at the end of the walk: one illustrative statement, the rate field turning from 3.3% to
    6.3% and the principal-and-interest bar growing by 41%.
 
@@ -284,7 +284,7 @@ Beats:
 | k2 | @4.9 (415.31) | Low angle up at the entry wall, which has not moved. Its numerals are dimmed and a card carries the narrated unit: "2020 · median new home ≈ 4.9 years of household income (2025: 4.8)". |
 | k3 | @came (423.06) to @6.3% (439.14) | Slabs for 2021, 2022 and 2023 are poured in turn; the payment wall climbs past where it was. Cards: "repeat-sales price index +52% · 2020 to 2025" @index (426.66), "rates 6.3%" @6.3 (439.14). |
 | k4 | 441.26 to 456.38 | Insert at the mailbox: an illustrative statement for one loan at 2025 prices. @3.3% (447.78) the rate field reads 3.3%; @6.3% (449.74) it turns over; the principal-and-interest bar grows; @41% (454.54) "+41%". Card: "same loan · 2025 prices · illustration". |
-| k5 | @2022 (458.48) to 471.59 | Low track along the curb: two scribed lines, the walls' heights year by year, with "2022 · clock > 11.5 years" and "2023 · payment share peak" at their highs. The camera rises to eye height for 2025: the walls stand at 9.5 and 28%, where J left them. "No relief": the porch light is the only warm thing in frame. |
+| k5 | @2022 (458.48) to 471.59 | Low track along the retaining wall at the sidewalk: two inlaid lines (pale stone for the entry wall, bronze for the payment wall), the walls' heights year by year, with "2022 · clock > 11.5 years" and "2023 · payment share peak" at their highs. The camera rises to eye height for 2025: the walls stand at 9.5 and 28%, where J left them. "No relief": the porch light is the only warm thing in frame. |
 
 Chips: Model, Illustration, Data. Credits: as H, plus FHFA House Price Index (purchase-only) for k3.
 
@@ -348,10 +348,12 @@ Authentic records proposed for Act 2, all from approved hosts unless marked:
 | I | Statutes at Large: Civil Rights Act of 1968, Title VIII (Fair Housing); Equal Credit Opportunity Act (1974) | Library of Congress (returned 503 today) or govinfo.gov (needs your approval) | United States government works |
 | g4, optional | Federal Reserve Board press release, October 6, 1979 | fraser.stlouisfed.org or federalreserve.gov (needs your approval) | to be quoted from the item record |
 
-Both photographs were found through the Library of Congress catalog; their records are saved in the scratch folder, and the
-1024 px previews were used for the styleframes. Before production I will read the collection's rights page
-(hdl.loc.gov/loc.pnp/res.078.usnw), download the TIFF masters, record checksums in a new Act 2 assets register (the Phase
-7B register stays locked) and caption each one with its own date. The 1980 photograph shows identifiable shoppers and a
+Both photographs were found through the Library of Congress catalog; their item records are saved in `phase9/research/`.
+The uncompressed TIFF masters were downloaded from tile.loc.gov and their sizes and SHA-256 checksums are recorded in the
+new Act 2 assets register, `ASSETS_ACT2.md` (the Phase 7B register stays locked); the styleframes use crops of the full
+masters. The collection's rights link (hdl.loc.gov/loc.pnp/res.078.usnw) now leads to the Prints and Photographs rights
+guide, whose collection statement did not load in a plain request; reading it is still a step before production. Each
+photograph is captioned with its own date. The 1980 photograph shows identifiable shoppers and a
 child; it is captioned factually with the tag "illustrative" and is never presented as the model's household. The Volcker
 photograph is dated 1983 and is labeled 1983 while the narration speaks of 1979.
 
@@ -366,7 +368,7 @@ their label.
 
 Within Act 2: the walls appear in J and K. That is deliberate, because the narration names the walls six times across
 both chapters; the device changes job between them (J: the two walls and their reversal across 44 years; K: the same walls
-year by year, with the curb chart and the mailbox as K's own devices). Height-for-value appears in G (steps), J and K
+year by year, with the retaining-wall chart and the mailbox as K's own devices). Height-for-value appears in G (steps), J and K
 (walls) and L (columns); each is a different object in a different place, and the contact sheet will be checked for two
 shots doing the same job.
 
@@ -399,7 +401,7 @@ adds a figure to the narration.
 - Rendering: about 9,895 frames at 2560×1440. The 3D worlds here are simpler than the Act 1 desk (G and L have few
   materials; J and K have one set), so I expect 1.5 to 5 s per frame per worker, about 4 to 8 hours with four workers in
   this container, plus the motion audit, sound and QC.
-- Disk: 1.1 GB is free now. That is enough for the treatment and the styleframes (they used under 150 MB). It is not
+- Disk: about 0.7 GB is free after this review's backups (the styleframes, sheets and photograph masters take about 106 MB). It is not
   enough for Act 2 production, which needs about 4.5 GB at peak (the 1440p chunks and the joined reel both exist until the
   backup is verified, plus the 1080p copy and the mix).
 - A reversible way to make room, for your decision at this gate: in the private renders repository, stop materializing
@@ -410,9 +412,10 @@ adds a figure to the narration.
 
 ## 11. Styleframes in this review
 
-Rendered with the production stack (three.js r0.186.1 through the Phase 7 runtime, read-only) from new Act 2 modules in
-`phase9/anim/`, at 2560×1440 with captions from the locked timing. They are listed with their timestamps in
-`STYLEFRAMES_ACT2.md`, together with the contact sheet and the phone check.
+Fifteen frames, rendered with the production stack (three.js r0.186.1 through the Phase 7 runtime, read-only) from new
+Act 2 modules in `phase9/anim/`, at 2560×1440 with captions from the locked timing. They are listed with their timestamps in
+`STYLEFRAMES_ACT2.md`, together with the contact sheet, the phone check, the fixes made during review and what the frames
+do not yet show (I has no frame until the Statutes pages are in hand).
 
 ## 12. Decisions for you
 

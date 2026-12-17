@@ -1,7 +1,7 @@
 # Act 2 assets register (proposed)
 
 Episode 006, Act 2. Status: candidates for review. The Phase 7B register (`phase7b/ASSETS_REGISTER.md`) is locked and
-is not changed; approved Act 2 assets will be recorded here with checksums before production.
+is not changed; Act 2 assets are recorded here with checksums.
 
 ## Authentic photographs (Library of Congress, approved host)
 
@@ -18,7 +18,7 @@ Both come from the U.S. News & World Report Magazine Photograph Collection. The 
   Collection," https://hdl.loc.gov/loc.pnp/res.078.usnw"
 - What it shows: shoppers boxing groceries at the checkout of a discount store, with the store's signs ("At Last the Price
   is Right", "food at discount"). The location is not stated in the record.
-- Use: G, c2_03.2 (246.3 to 251.4 s), full frame, label "Shoppers at a discount food store · May 29, 1980 · Warren K.
+- Use: G, c2_03.2 (246.3 to 251.4 s), full screen as a slow move across a 16:9 crop of the master, label "Shoppers at a discount food store · May 29, 1980 · Warren K.
   Leffler, U.S. News & World Report Collection, Library of Congress", tag "illustrative". Identifiable shoppers and a child:
   shown as a period record only, never as the model household, with no added text that characterizes them.
 
@@ -30,14 +30,22 @@ Both come from the U.S. News & World Report Magazine Photograph Collection. The 
 - Call number LC-U9-41297- 29 [P&P]; reproduction number LC-DIG-ppmsca-87454 (digital file from original).
 - Record: https://www.loc.gov/item/2024630612/ (saved as `research/loc_2024630612.json`).
 - Rights advisory: same statement as A2-P1.
-- Use: G, @Paul (256.27 s) to @bringing (260.51 s), full frame, labeled with its own date: "Paul Volcker, chairman of the
+- Use: G, @Paul (256.27 s) to @bringing (260.51 s), full screen as a slow move across a 16:9 crop of the master, labeled with its own date: "Paul Volcker, chairman of the
   Federal Reserve, Senate Banking Committee · February 16, 1983 · Chick Harrity, U.S. News & World Report Collection,
   Library of Congress".
 
-Before production, for both: read the collection rights page (hdl.loc.gov/loc.pnp/res.078.usnw); download the TIFF
-masters (tile.loc.gov, master files 87454u.tif and 98247u.tif or the archival TIFFs); record size and SHA-256; work from the
-master; keep crops at native resolution or above (no upscaling beyond 1.5×). The styleframes use the 1024 px service
-previews, which are enough to judge composition only.
+Masters downloaded from tile.loc.gov (uncompressed TIFF, the "digital file from original"), kept outside the code
+repository and backed up to the private renders repository (`ep006-housing/phase9_act2/masters/`):
+
+| Id | File | Pixels | Bytes | SHA-256 |
+|---|---|---|---|---|
+| A2-P1 | 98247u.tif | 3589 × 5296 | 19,029,015 | 04af9dbdba50360d5c57eae4d612a4735df5422b2e0313a6dd468f29b01f1164 |
+| A2-P2 | 87454u.tif | 3658 × 5340 | 19,554,627 | b7a09eedc6d31d526e84eddbec488c49f91f5386700611831a4d5a2ea34ae48a |
+
+The styleframes use 16:9 crops of the full masters (the widest crop is 3,300 px across, shown at 2,560: no upscaling).
+Still to do before production: read the collection rights statement. The rights link (hdl.loc.gov/loc.pnp/res.078.usnw)
+now leads to the Prints and Photographs rights guide on guides.loc.gov, and the collection statement did not load in a
+plain request on December 17, 2026.
 
 Considered and not proposed: "[Woman shopping in the produce section of a Giant Food store]" (Nov 12, 1981; brand name and
 one identifiable woman in close view); "[Grocery store checkout showing a sign ... use of pennies]" (June 27, 1980; about a
