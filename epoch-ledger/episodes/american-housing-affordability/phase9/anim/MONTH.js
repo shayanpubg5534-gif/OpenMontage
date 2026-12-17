@@ -161,6 +161,12 @@ export default async function build() {
   // a card row that opens smoothly (height and opacity follow the same ramp)
   const row = (v, mt, h, html) => `<div style="overflow:hidden;max-height:${(v * h).toFixed(1)}px;margin-top:${(v * mt).toFixed(1)}px;opacity:${v.toFixed(3)}">${html}</div>`;
   const shot = (id, t0, t1, path, ov) => ({ id, t0, t1, world: w, frame(t) { setMarks(t); const c = path(t); return { cam: c, dof: { focus: c.p.distanceTo(c.l), aperture: .0005, maxblur: .005 }, shadow: false }; }, ov });
+  // sound: each era's room under its own wall finish; the marks in each era's hand (felt-tip, tablet, pencil) as they are made
+  window.SFX = [{ t: 274.62, kind: 'room', world: 'desk81', until: 288.6, gain: .4 }, { t: T.ill - .05, kind: 'stamp', gain: .25 }, { t: T.pct20, kind: 'marker', dur: Math.max(.5, T.p41 - T.pct20), gain: .25 },
+    { t: 288.6, kind: 'cut_soft', gain: .22 }, { t: 288.6, kind: 'room', world: 'kitchen25', until: 294.4, gain: .35 }, { t: T.y25 - .3, kind: 'glow', dur: Math.max(.5, T.p28 - T.y25 + .3), gain: .15 },
+    { t: 294.4, kind: 'cut_soft', gain: .2 }, { t: 294.4, kind: 'room', world: 'hall', until: 307.6, gain: .35 },
+    { t: 307.6, kind: 'cut_soft', gain: .22 }, { t: 307.6, kind: 'room', world: 'kitchen70', until: 323.9, gain: .35 }, { t: T.y70, kind: 'pencil', dur: Math.max(.5, T.p19 - T.y70), gain: .25 },
+    { t: 323.9, kind: 'cut_soft', gain: .2 }, { t: 323.9, kind: 'room', world: 'hall', until: 328.75, gain: .35 }];
   return { shots: [
     shot('h1', 274.62, 288.6, h1, t => base(t,
       card(`illustration · 20% down · 30-year loan`, 1848, 190, { a: vis(t, T.ill + .2, T.p41), anchor: 'rt' }) +

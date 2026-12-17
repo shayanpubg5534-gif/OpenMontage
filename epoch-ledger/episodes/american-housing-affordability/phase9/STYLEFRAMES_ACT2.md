@@ -1,6 +1,6 @@
 # Act 2 styleframes
 
-Episode 006 "Why Buying a House in America Got So Hard", Act 2 (220.57 to 550.69 s). December 17, 2026. For review with
+Episode 006 "Why Buying a House in America Got So Hard", Act 2 (220.57 to 550.40 s; corrected from 550.69, see `ACT2_REFINEMENTS.md` §4.5). December 17, 2026. For review with
 `ACT2_TREATMENT.md` before any full-resolution production.
 
 Fifteen frames at 2560×1440, rendered with the production stack (three.js r0.186.1 through the Phase 7 runtime, imported

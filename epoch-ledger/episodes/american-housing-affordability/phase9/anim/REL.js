@@ -183,5 +183,12 @@ export default async function build() {
       at(t, [xOf(1983.35), Y0 + infl(1983) * KP + .03, -.87], `inflation ${fig('≈ 3%', 44)} · 1983`, 267.6, null, { anchor: 'cb', dy: -8, size: 34 }) +
       at(t, [xOf(1986), Y0 + mirs[1986] * KP + .08, 0], `rates under ${fig('10%', 50)} · 1986`, T.ten2, null, { anchor: 'cb', dy: -10 })) },
   ];
+  // sound: the gallery's room tone over the relief, held low under the two photographs; steel and plate events on their words
+  window.SFX = [{ t: 220.567, kind: 'room', world: 'hall', until: 246.3, gain: .4 }, { t: T.n82 - .2, kind: 'clack', gain: .14 }, { t: T.avg - .1, kind: 'thud', gain: .22 },
+    { t: T.ten, kind: 'slide_far', dur: .9, gain: .3 }, { t: 239.4, kind: 'whoosh', dur: 6.6, gain: .22 },
+    { t: 246.3, kind: 'cut_soft', gain: .25 }, { t: 246.3, kind: 'room', world: 'hall', until: 251.4, gain: .18 }, { t: 251.4, kind: 'cut_soft', gain: .22 }, { t: 251.4, kind: 'room', world: 'hall', until: 256.27, gain: .4 },
+    { t: T.oct + .45, kind: 'thud', gain: .45 }, { t: T.oct + 1.1, kind: 'clack', gain: .2 },
+    { t: 256.27, kind: 'cut_soft', gain: .25 }, { t: 256.27, kind: 'room', world: 'hall', until: 260.51, gain: .18 }, { t: 260.51, kind: 'cut_soft', gain: .22 }, { t: 260.51, kind: 'room', world: 'hall', until: 274.62, gain: .4 },
+    { t: T.slowly, kind: 'pen', dur: 1.2, gain: .25 }, { t: 267.6, kind: 'cut_soft', gain: .2 }];
   return { shots };
 }

@@ -156,6 +156,14 @@ export default async function build() {
   const shot = (id, t0, t1, path, ov) => ({ id, t0, t1, world: w, frame(t) { const st = state(t); const c = path(t); st.c = c; return { cam: c, dof: { focus: c.p.distanceTo(c.l), aperture: .00028, maxblur: .005 }, shadow: true }; },
     ov: t => { const q = t < 517.2 ? qAt(t) : (t < T.its + .6 ? 0 : qAt(t)); return ov(t, q); } });
 
+  // sound: an open field at blue hour; the quarters advance as a time-lapse; lock-in is a deadbolt; the gap is measured with a rule
+  window.SFX = [{ t: 471.59, kind: 'room', world: 'wind_overcast', until: 527.57, gain: .35 }, { t: 474.5, kind: 'stamp', gain: .2 },
+    { t: T.mid, kind: 'timelapse', dur: Math.max(1, T.half + .2 - T.mid), gain: .3 }, { t: T.r61 - .2, kind: 'glow', dur: 1.2, gain: .22 },
+    { t: 494.3, kind: 'cut_soft', gain: .22 }, { t: T.trade + .4, kind: 'slide_far', dur: .9, gain: .3 }, { t: T.trade + 1.6, kind: 'slide_far', dur: .9, gain: .3 }, { t: T.lock - .1, kind: 'deadbolt', gain: .3 },
+    { t: 505.13, kind: 'cut_soft', gain: .22 }, { t: T.meas - .6, kind: 'rule_click', gain: .25 },
+    { t: 517.45, kind: 'cut_soft', gain: .22 }, { t: T.its + .6, kind: 'timelapse', dur: Math.max(1, T.trip + .4 - T.its - .6), gain: .3 },
+    { t: 527.57, kind: 'cut_soft', gain: .22 }, { t: 527.57, kind: 'room', world: 'site_morning', until: 550.4, gain: .32 },
+    { t: T.r3, kind: 'slide_far', dur: 1.1, gain: .22 }, { t: T.p31, kind: 'slide_far', dur: 1.1, gain: .22 }, { t: T.p46, kind: 'slide_far', dur: 1.1, gain: .22 }, { t: T.far - .2, kind: 'pen', dur: 1.0, gain: .2 }];
   return { shots: [
     shot('l1', 471.59, 479.6, l1, (t, q) => badges(['M'], vis(t, 471.8, null), true) + credit(CR, vis(t, 472.0, null) * .95, true) + stamp(t, q, 474.5, 475.0) +
       card(`under 4% · end of 2021 · ${fig('almost two-thirds', 46)}`, 960, 150, { a: vis(t, T.two, null), anchor: 'ct', dark: true })),
