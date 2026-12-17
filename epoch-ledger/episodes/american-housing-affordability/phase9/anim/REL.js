@@ -169,7 +169,7 @@ export default async function build() {
   const volkA = { cx: 1860, cy: 1790, w: 3300 }, volkB = { cx: 1880, cy: 1760, w: 2980 };
 
   const shots = [
-    { ...shotRel('g1', 220.567, 223.7, g1), ov: t => relOv(t) },
+    { ...shotRel('g1', 220.55, 223.7, g1), ov: t => relOv(t) },
     { ...shotRel('g2', 223.7, 235.3, g2), ov: t => relOv(t) },
     { ...shotRel('g2b', 235.3, 239.21, g2b), ov: t => relOv(t) },
     { ...shotRel('g3', 239.21, 246.3, g3), ov: t => relOv(t, lockup(`consumer prices rose more than ${fig('10%', 56)} a year · 1979 to 1981`, 960, 170, { a: vis(t, T.cons, 246.0), anchor: 'ct', size: 42 })) },

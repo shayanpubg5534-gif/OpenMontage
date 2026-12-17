@@ -9,7 +9,7 @@
 
 Writes:
   motion.json      the Phase 7 motion audit (dead time while the narrator speaks; pop-ins), with the shots taken from the
-                   modules' own cut list (the shot id of every frame, recorded by rec9.mjs in each chunk's .ids.json).
+                   modules' own cut list (the shot id of every frame, recorded by rec9.mjs in each chunk's .mp4.ids.json: queue9.sh records to <chunk>.mp4.part.mp4 and rec9.mjs strips the .part.mp4).
   checks.json      frame count and duration (video and audio), stream and colour tags of every chunk and its frame
                    count, a full decode for errors, continuity at every chunk join that is not a cut (change across the
                    join against the median change around it), shot lengths, cut timing against the narration words.
@@ -50,7 +50,7 @@ def shot_list():
     """Shots from the per-frame ids rec9.mjs wrote next to each chunk: runs of one (module, id)."""
     ids = []
     for c, a, b in FIN.PLAN:
-        j = json.loads(Path(str(c)[:-4] + '.ids.json').read_text()); assert j['f0'] == a and j['f1'] == b and len(j['ids']) == b - a, c
+        j = json.loads(Path(str(c) + '.ids.json').read_text()); assert j['f0'] == a and j['f1'] == b and len(j['ids']) == b - a, c
         ids += [(j['module'], i) for i in j['ids']]
     assert len(ids) == F1 - F0
     shots, s = [], 0

@@ -5,7 +5,7 @@
 // purchase loans stand as a lit blade at 6.1% (end of 2025). L5: one bar for a median full-time worker's month and the
 // three things that would bring its payment share back to 2020's (research model, model_burden_series_1979_2025.csv).
 import { THREE, world, postChain, camPath, wfind, badges, credit, vis, proj, sm, ramp, clamp, lerp, V, ease, settle } from '../../phase7/anim/rt.js';
-import { font, textGeo, ctex, speckle, mottle, concreteTex, bronze, mesh, box, card, fig, small, csv, skyDome, rng } from './a2lib.js';
+import { font, textGeo, ctex, speckle, mottle, concreteTex, bronze, mesh, box, card, lockup, fig, small, csv, skyDome, rng } from './a2lib.js';
 
 const XR = r => (r - 5) * 2.2, PITCH = .1, ACROSS = 18, PER = 10;   // PER: thousand loans per mark (TOT_LOANS is in thousands)
 const BANDS = [['PCT_INTRATE_LT_3', 2, 3, 'under 3%'], ['PCT_INTRATE_3_4', 3, 4, '3 to 4%'], ['PCT_INTRATE_4_5', 4, 5, '4 to 5%'], ['PCT_INTRATE_5_6', 5, 6, '5 to 6%'], ['PCT_INTRATE_GE_6', 6, 7, '6% or more']];
@@ -140,7 +140,7 @@ export default async function build() {
   const l2 = camPath([{ t: 494.3, p: [-3.1, .95, 4.2], l: [-.2, .42, -.4], fov: 38 }, { t: 505.13, p: [-2.8, 1.0, 3.9], l: [-.2, .42, -.4], fov: 38 }]);
   const l3 = camPath([{ t: 505.13, p: [1.4, 3.4, 7.6], l: [0, .1, -3.2], fov: 38 }, { t: 517.45, p: [1.0, 3.6, 7.9], l: [0, .1, -3.2], fov: 38 }]);
   const l4 = camPath([{ t: 517.45, p: [7.6, 1.9, 4.6], l: [plotX(4) - 1.2, .1, -3.6], fov: 38 }, { t: 527.57, p: [7.2, 1.9, 4.1], l: [plotX(4) - 1.2, .1, -3.6], fov: 38 }]);
-  const l5 = camPath([{ t: 527.57, p: [0, 3.6, 10.6], l: [0, .6, -1], fov: 36 }, { t: 532.0, p: [0, 1.3, 9.7], l: [0, 1.06, GZ], fov: 34 }, { t: 550.4, p: [0, 1.28, 9.3], l: [0, 1.06, GZ], fov: 34 }]);
+  const l5 = camPath([{ t: 527.57, p: [0, 3.6, 10.6], l: [0, .6, -1], fov: 36 }, { t: 532.0, p: [0, 1.3, 9.7], l: [0, 1.06, GZ], fov: 37.5 }, { t: 550.4, p: [0, 1.28, 9.45], l: [0, 1.06, GZ], fov: 37.5 }]);
 
   const CR = 'FHFA National Mortgage Database: outstanding mortgages by rate band (quarterly); new purchase loans, average rate';
   const CR5 = 'Model: P&I (20% down, 30 years) ÷ median full-time pay · Census, FHFA';
@@ -152,7 +152,8 @@ export default async function build() {
   const unit = () => '';
   // the plots' names, set along the front of the field (overlay type, sized for a phone screen)
   const plotNames = (t, a) => a <= .001 ? '' : BANDS.map((b, i) => { const q = proj(w, [plotX(i), 0, .62]); return `<div style="position:absolute;left:${q.x.toFixed(1)}px;top:${(q.y + 6).toFixed(1)}px;transform:translateX(-50%);opacity:${a.toFixed(3)};white-space:nowrap;font:700 40px/1 Inter;color:${i < 2 ? '#ffc684' : '#eef1f6'};text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)">${b[3]}</div>`; }).join('');
-  const at = (t, p, html, t0, t1, o = {}) => { const q = proj(w, p); return card(html, q.x + (o.dx || 0), q.y + (o.dy || 0), { a: vis(t, t0, t1), anchor: o.anchor || 'cb', dark: true, size: o.size || 36 }); };
+  const at = (t, p, html, t0, t1, o = {}) => { const q = proj(w, p), x = q.x + (o.dx || 0), y = q.y + (o.dy || 0);
+    return o.bare ? lockup(html, x, y, { a: vis(t, t0, t1), anchor: o.anchor || 'cb', size: o.size || 36, shadow: .75 }) : card(html, x, y, { a: vis(t, t0, t1), anchor: o.anchor || 'cb', dark: true, size: o.size || 36 }); };   // bare: a dimension note set on the scene, no box
   const shot = (id, t0, t1, path, ov) => ({ id, t0, t1, world: w, frame(t) { const st = state(t); const c = path(t); st.c = c; return { cam: c, dof: { focus: c.p.distanceTo(c.l), aperture: .00028, maxblur: .005 }, shadow: true }; },
     ov: t => { const q = t < 517.2 ? qAt(t) : (t < T.its + .6 ? 0 : qAt(t)); return ov(t, q); } });
 
@@ -182,9 +183,9 @@ export default async function build() {
       card(`more than ${fig('1 in 5', 44)}`, 1848, 310, { a: vis(t, T.five - .2, null), anchor: 'rt', dark: true })),
     shot('l5', 527.57, 550.4, l5, (t, q) => badges(['MD'], vis(t, 527.8, null), true) + credit(CR5, vis(t, 528.0, null) * .95, true) +
       routes.map((r, i) => at(t, [r.x, .1 + cols[i].col.scale.y + .08, GZ], i === 0 ? `${fig('2025', 44)}` : r.name, [T.y20, T.r3, T.p31, T.p46][i], null, { size: 38 })).join('') +
-      [[1, 'payment −31%'], [2, 'payment −31%'], [3, 'pay +46%']].map(([i, s]) => at(t, [routes[i].x + .42, .06 + (i < 3 ? (PH * S25 / 100 + PH * S20 / 100) / 2 : PH * (1 + S25 / S20) / 2), GZ + .1], s, T.far + .4, null, { anchor: 'lc', size: 38 })).join('') +
+      [[1, `payment<br>${fig('−31%', 44)}`], [2, `payment<br>${fig('−31%', 44)}`], [3, `pay<br>${fig('+46%', 44)}`]].map(([i, s]) => at(t, [routes[i].x + .42, .06 + (i < 3 ? (PH * S25 / 100 + PH * S20 / 100) / 2 : PH * (1 + S25 / S20) / 2), GZ + .1], s, T.far + .4, null, { anchor: 'lc', size: 30, bare: true, dx: 16 })).join('') +
       at(t, [cols[0].g.position.x - .3, .06 + PH * S20 / 100, GZ + .26], `2020 · ${fig('27%', 40)}<br>${small('of full-time pay', 26, .85)}`, T.y20 + .4, null, { anchor: 'rc', dx: -10, size: 32 }) +
-      at(t, [cols[0].g.position.x + .3, .06 + PH * S25 / 100, GZ + .26], `2025 · ${fig('40%', 44)}`, T.y20 + .4, null, { anchor: 'lc', dx: 10, size: 32 }) +
+      at(t, [cols[0].g.position.x + .3, .06 + PH * S25 / 100, GZ + .26], `2025<br>${fig('40%', 44)}`, T.y20 + .4, null, { anchor: 'lc', dx: 10, size: 30 }) +
       card(`<div>${fig('a different measure', 46)}</div><div style="margin-top:6px">the payment as a share of ${fig('one median full-time worker’s pay', 38)}</div>` +
         `<div style="margin-top:8px">${small('not household income, as on the walls (20.5% in 2020, 28% in 2025)', 28, .85)}</div>`, 72, 118, { a: vis(t, 528.3, T.none - .35), anchor: 'lt', dark: true, size: 32 }) +
       card(`what it would take · ${fig('none is a forecast', 44)}`, 72, 118, { a: vis(t, T.none - .1, T.far - .3), anchor: 'lt', dark: true }) +

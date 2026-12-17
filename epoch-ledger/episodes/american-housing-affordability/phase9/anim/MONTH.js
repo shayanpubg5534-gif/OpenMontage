@@ -148,7 +148,7 @@ export default async function build() {
     c70.set(ND(1970) * clamp((t - T.y70) / (T.p19 - T.y70)));
     const s = settle(t, T.ill - .05, .25); stamp.visible = t > T.ill - .05; stamp.scale.setScalar(1 + (1 - s) * .5); stamp.material.opacity = s;
   };
-  const h1 = camPath([{ t: 274.62, p: [-.22, 1.47, 1.55], l: [.02, 1.43, 0], fov: 34 }, { t: 288.6, p: [-.12, 1.46, 1.28], l: [.03, 1.42, 0], fov: 34 }]);
+  const h1 = camPath([{ t: 274.62, p: [-.05, 1.52, 1.56], l: [.2, 1.494, 0], fov: 34 }, { t: 288.6, p: [-.04, 1.52, 1.47], l: [.17, 1.494, 0], fov: 34 }]);   // calendar kept left of the cards and below the credit
   const h2 = camPath([{ t: 288.6, p: [2.34, 1.39, .78], l: [2.4, 1.38, 0], fov: 34 }, { t: 294.4, p: [2.36, 1.39, .7], l: [2.4, 1.38, 0], fov: 34 }]);
   // h2b: on "parents bought in 1981" the 1981 calendar alone; on "then took more" the camera moves along the wall and back,
   // so on "2025" the tablet comes into the same frame beside it

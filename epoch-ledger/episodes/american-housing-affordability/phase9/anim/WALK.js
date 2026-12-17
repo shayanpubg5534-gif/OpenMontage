@@ -445,8 +445,8 @@ export default async function build() {
     shot('k1b', 394.6, 402.7, k1b, t => chips(t, ['MD', 'IL'], 387.3) + head2(t, 72, TL(2), '2020', `monthly payment ≈ ${fig('20.5%', 44)} of household income`, T.k_20 - .1, null, { ss: 34 }) +
       lockup('the lowest share since 1972', 72, TL(2) + 128, { a: vis(t, T.k_low + .1, null), size: 32 })),
     shot('k1c', 402.7, 409.4, k1c, t => chips(t, ['M'], 402.8, CRR) + rateTag(t, 72, TL(1), 'average on home-purchase loans', T.k_2021 - .1, null, true) +
-      at(t, [2.0, YARD + .02 + RT(2019) * .1, rods[0].g.position.z], `2019 · ${fig(RT(2019).toFixed(1) + '%', 34)}`, 403.2, null, { col: RATE, size: 28, anchor: 'lc', align: 'left', dx: 34 }) +
-      at(t, [2.0, YARD + .02 + rods[0].h, rods[0].g.position.z], `2021 · ${fig(RT(2021).toFixed(1) + '%', 50)}`, T.k_31 - .1, null, { col: RATE, size: 34, anchor: 'lc', align: 'left', dx: 34 }),
+      at(t, [2.0, YARD + .02 + RT(2019) * .1, rods[0].g.position.z], `2019 · ${fig(RT(2019).toFixed(1) + '%', 34)}`, 403.2, null, { col: RATE, size: 28, anchor: 'lc', align: 'left', dx: 58 }) +
+      at(t, [2.0, YARD + .02 + rods[0].h, rods[0].g.position.z], `2021 · ${fig(RT(2021).toFixed(1) + '%', 50)}`, T.k_31 - .1, null, { col: RATE, size: 34, anchor: 'lc', align: 'left', dx: 58 }),
       { dof: (t, c) => ({ focus: c.p.distanceTo(V(2.0, YARD + .2, ZPQ - .62)), aperture: .0012, maxblur: .008 }) }),
     shot('k2a', 409.4, 412.2, k2, t => chips(t, ['MD', 'IL'], 387.3)),
     shot('k2b', 412.2, 421.9, k2, t => chips(t, ['MD', 'M', 'IL'], 412.3, CRK2)),
