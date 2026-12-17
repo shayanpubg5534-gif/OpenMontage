@@ -54,9 +54,9 @@ function drawApril(x, W, H, o) {
       if (o.kind === 'kitchen81') { x.strokeStyle = 'rgba(196,28,30,.88)'; x.lineWidth = cw * .075; x.lineCap = 'round';
         if (k >= .999) { for (const [a, b, c2, e] of [[.14, .16, .86, .86], [.86, .14, .14, .86]]) { x.beginPath(); x.moveTo(cx + a * cw + (R() - .5) * 6, cy + b * rh); x.quadraticCurveTo(cx + .5 * cw + (R() - .5) * 14, cy + .5 * rh + (R() - .5) * 14, cx + c2 * cw, cy + e * rh); x.stroke(); } }
         else { x.save(); x.beginPath(); x.rect(cx, cy, cw * k, rh); x.clip(); x.lineWidth = cw * .05; for (let s = -rh; s < cw; s += cw * .14) { x.beginPath(); x.moveTo(cx + s, cy + rh * .92); x.lineTo(cx + s + rh * .8, cy + rh * .1); x.stroke(); } x.restore(); } }
-      else { x.strokeStyle = 'rgba(70,70,74,.8)'; x.lineCap = 'round';
-        if (k >= .999) { x.lineWidth = 5; x.beginPath(); x.moveTo(cx + cw * .12, cy + rh * .88); x.lineTo(cx + cw * .9 + (R() - .5) * 8, cy + rh * .14); x.stroke(); }
-        else { x.save(); x.beginPath(); x.rect(cx, cy, cw * k, rh); x.clip(); x.lineWidth = 2.5; for (let s = -rh; s < cw; s += 10) { x.beginPath(); x.moveTo(cx + s, cy + rh); x.lineTo(cx + s + rh, cy); x.stroke(); } x.restore(); } } };
+      else { x.strokeStyle = 'rgba(48,48,54,.9)'; x.lineCap = 'round';   // a soft pencil, pressed hard: heavy enough to read on a phone
+        if (k >= .999) { const e = (R() - .5) * 8; for (const [lw, o] of [[cw * .06, 0], [cw * .025, 3]]) { x.lineWidth = lw; x.beginPath(); x.moveTo(cx + cw * .12 + o, cy + rh * .88); x.lineTo(cx + cw * .9 + e + o, cy + rh * .14); x.stroke(); } }
+        else { x.save(); x.beginPath(); x.rect(cx, cy, cw * k, rh); x.clip(); x.lineWidth = 3.5; for (let s = -rh; s < cw; s += 10) { x.beginPath(); x.moveTo(cx + s, cy + rh); x.lineTo(cx + s + rh, cy); x.stroke(); } x.restore(); } } };
     if (d <= full) mark(1); else if (d === full + 1 && frac > .01) mark(frac);
   }
 }
