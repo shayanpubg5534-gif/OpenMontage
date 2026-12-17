@@ -1,4 +1,4 @@
-// Act 2 · Sequence L "Lock-in" (471.59 to 550.69 s): every outstanding mortgage in FHFA's National Mortgage Database as
+// Act 2 · Sequence L "Lock-in" (471.59 to 550.40 s; Act 2 ends at frame 16512, 0.3 s before c4_01.1 "Now,"): every outstanding mortgage in FHFA's National Mortgage Database as
 // one field of small marks at blue hour, one mark for 10,000 loans, set into five plots along a rate axis (under 3%, 3 to
 // 4%, 4 to 5%, 5 to 6%, 6% or more). The quarters advance 2021 Q4 to 2026 Q2 from the quarterly file (counts between
 // quarters are interpolated for motion only; the quarter stamp shows the quarter whose figures are on screen). New
@@ -102,7 +102,7 @@ export default async function build() {
   const dawn = new THREE.DirectionalLight('#ffd6b0', 1.1); dawn.position.set(6, 3.2, -16); dawn.target.position.set(0, 0, -2); dawn.castShadow = true;
   dawn.shadow.mapSize.set(4096, 4096); Object.assign(dawn.shadow.camera, { left: -9, right: 9, top: 10, bottom: -10, near: 1, far: 40 }); dawn.shadow.bias = -.0004; S.add(dawn, dawn.target);
   const fillL = new THREE.DirectionalLight('#9fb4e0', .35); fillL.position.set(-4, 6, 8); S.add(fillL);
-  postChain(w, { ao: .8, aoRadius: .25, bloom: .45, radius: .45, threshold: .7, vignette: .36, grain: .04, dof: { focus: 9, aperture: .0003, maxblur: .005 }, split: ['#1a2a4a', '#ffc890', .07] });
+  postChain(w, { ao: .8, aoRadius: .25, bloom: .2, radius: .4, threshold: .9, vignette: .36, grain: .04, dof: { focus: 9, aperture: .0003, maxblur: .005 }, split: ['#1a2a4a', '#ffc890', .07] });
 
   // ── cues ──
   const T = { two: wfind('c3_06.2', 'two-thirds'), mid: wfind('c3_06.3', 'mid-2026'), half: wfind('c3_06.3', 'half'), r61: wfind('c3_06.3', '6.1'), trade: wfind('c3_07.1', 'trade'),
@@ -113,8 +113,8 @@ export default async function build() {
   const qName = q => Q[Math.round(q)].period.replace('Q', ' Q');
   const state = t => {
     const q = t < 517.2 ? qAt(t) : (t < T.its + .6 ? 0 : qAt(t)); setQ(q);
-    const glow = vis(t, T.two - .3, 527.4); headAmber.emissiveIntensity = 2.2 * glow;
-    head6.emissiveIntensity = .55 * vis(t, T.its + .3, 527.4);
+    const glow = vis(t, T.two - .3, 527.4); headAmber.emissiveIntensity = 1.2 * glow;
+    head6.emissiveIntensity = .45 * vis(t, T.its + .3, 527.4);
     const bA = vis(t, T.r61 - .2, null) * (t > 527.6 ? 1 - .7 * sm(t, 527.6, 529.5) : 1); bladeM.opacity = .55 * bA; bladeLine.material.opacity = bA; bladeL.intensity = 2.5 * bA;
     // L2
     const pA = vis(t, T.trade, 505.0); pay.visible = pA > .01; const gb = settle(t, T.trade + .4, .9), gc = settle(t, T.trade + 1.6, .9);
@@ -140,12 +140,16 @@ export default async function build() {
   const l2 = camPath([{ t: 494.3, p: [-3.1, .95, 4.2], l: [-.2, .42, -.4], fov: 38 }, { t: 505.13, p: [-2.8, 1.0, 3.9], l: [-.2, .42, -.4], fov: 38 }]);
   const l3 = camPath([{ t: 505.13, p: [1.4, 3.4, 7.6], l: [0, .1, -3.2], fov: 38 }, { t: 517.45, p: [1.0, 3.6, 7.9], l: [0, .1, -3.2], fov: 38 }]);
   const l4 = camPath([{ t: 517.45, p: [7.6, 1.9, 4.6], l: [plotX(4) - 1.2, .1, -3.6], fov: 38 }, { t: 527.57, p: [7.2, 1.9, 4.1], l: [plotX(4) - 1.2, .1, -3.6], fov: 38 }]);
-  const l5 = camPath([{ t: 527.57, p: [0, 3.6, 10.6], l: [0, .6, -1], fov: 36 }, { t: 532.0, p: [0, 1.3, 9.7], l: [0, 1.06, GZ], fov: 34 }, { t: 550.69, p: [0, 1.28, 9.3], l: [0, 1.06, GZ], fov: 34 }]);
+  const l5 = camPath([{ t: 527.57, p: [0, 3.6, 10.6], l: [0, .6, -1], fov: 36 }, { t: 532.0, p: [0, 1.3, 9.7], l: [0, 1.06, GZ], fov: 34 }, { t: 550.4, p: [0, 1.28, 9.3], l: [0, 1.06, GZ], fov: 34 }]);
 
   const CR = 'FHFA National Mortgage Database: outstanding mortgages by rate band (quarterly); new purchase loans, average rate';
   const CR5 = 'Model: P&I (20% down, 30 years) ÷ median full-time pay · Census, FHFA';
-  const stamp = (t, q, t0) => card(`${fig(qName(q), 48)}`, 72, 200, { a: vis(t, t0, null), anchor: 'lt', dark: true });
-  const unit = (t, t0) => card('1 mark = 10,000 mortgages', 72, 292, { a: vis(t, t0, null), anchor: 'lt', dark: true, size: 36 });
+  // the quarter on screen, the unit, and what each quarter is: a snapshot of all loans then outstanding (no loan is followed)
+  const stamp = (t, q, t0, t1 = t0) => card(`${fig(qName(q), 48)}` +
+    `<div style="overflow:hidden;max-height:${(vis(t, t1, null) * 230).toFixed(1)}px;opacity:${vis(t, t1, null).toFixed(3)}"><div style="margin-top:10px">1 mark = 10,000 mortgages</div>` +
+    `<div style="margin-top:8px;font:500 26px/1.3 Inter;opacity:.82;white-space:normal;width:430px">each quarter is a snapshot of all outstanding loans; the mix changes as loans are paid off and new ones are made</div></div>`,
+    72, 200, { a: vis(t, t0, null), anchor: 'lt', dark: true, size: 34 });
+  const unit = () => '';
   // the plots' names, set along the front of the field (overlay type, sized for a phone screen)
   const plotNames = (t, a) => a <= .001 ? '' : BANDS.map((b, i) => { const q = proj(w, [plotX(i), 0, .62]); return `<div style="position:absolute;left:${q.x.toFixed(1)}px;top:${(q.y + 6).toFixed(1)}px;transform:translateX(-50%);opacity:${a.toFixed(3)};white-space:nowrap;font:700 40px/1 Inter;color:${i < 2 ? '#ffc684' : '#eef1f6'};text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)">${b[3]}</div>`; }).join('');
   const at = (t, p, html, t0, t1, o = {}) => { const q = proj(w, p); return card(html, q.x + (o.dx || 0), q.y + (o.dy || 0), { a: vis(t, t0, t1), anchor: o.anchor || 'cb', dark: true, size: o.size || 36 }); };
@@ -153,27 +157,29 @@ export default async function build() {
     ov: t => { const q = t < 517.2 ? qAt(t) : (t < T.its + .6 ? 0 : qAt(t)); return ov(t, q); } });
 
   return { shots: [
-    shot('l1', 471.59, 479.6, l1, (t, q) => badges(['M'], vis(t, 471.8, null), true) + credit(CR, vis(t, 472.0, null) * .95, true) + stamp(t, q, 474.5) + unit(t, 475.0) +
+    shot('l1', 471.59, 479.6, l1, (t, q) => badges(['M'], vis(t, 471.8, null), true) + credit(CR, vis(t, 472.0, null) * .95, true) + stamp(t, q, 474.5, 475.0) +
       card(`under 4% · end of 2021 · ${fig('almost two-thirds', 46)}`, 960, 150, { a: vis(t, T.two, null), anchor: 'ct', dark: true })),
-    shot('l1b', 479.6, 494.3, l1b, (t, q) => badges(['M'], 1, true) + credit(CR, .95, true) + stamp(t, q, 0) + unit(t, 0) + plotNames(t, vis(t, 479.0, null)) +
+    shot('l1b', 479.6, 494.3, l1b, (t, q) => badges(['M'], 1, true) + credit(CR, .95, true) + stamp(t, q, 0) + plotNames(t, vis(t, 479.0, null)) +
       card(`under 4% · end of 2021 · ${fig('almost two-thirds', 46)}`, 960, 150, { a: vis(t, 0, T.mid - .2), anchor: 'ct', dark: true }) +
       card(`under 4% · mid-2026 · ${fig('about half', 46)}`, 960, 150, { a: vis(t, T.half, null), anchor: 'ct', dark: true }) +
       at(t, [XB, 1.62, -1.0], `new purchase loans ${fig('≈ 6.1%', 48)}<br>${small('end of 2025', 34)}`, T.r61 - .1, null, { size: 40 })),
     shot('l2', 494.3, 505.13, l2, (t, q) => badges(['M', 'MD'], 1, true) + credit(CR, .95, true) +
       at(t, [XR(4.5) - .3, H3 + .06, 1.5], `at ${fig('3%', 40)}`, T.trade + .4, null, { size: 30 }) + at(t, [XR(4.5) + .3, H6 + .06, 1.5], `at ${fig('6%', 40)}`, T.trade + 1.6, null, { size: 30 }) +
-      card(`same balance · ${fig('monthly payment', 44)}`, 960, 150, { a: vis(t, T.trade + 1.0, null), anchor: 'ct', dark: true })),
+      card(`same balance · 30-year fixed · ${fig('monthly payment', 44)}`, 960, 150, { a: vis(t, T.trade + 1.0, null), anchor: 'ct', dark: true })),
     shot('l3', 505.13, 517.45, l3, (t, q) => badges(['M', 'I'], 1, true) + credit(CR, .95, true) + stamp(t, q, 0) + plotNames(t, 1) +
       at(t, [(XR(Q[Q.length - 1].AVE_INTRATE) + XB) / 2, .1, .6], `rate gap · ${fig('measured', 40)}`, T.meas - .4, null, { size: 32 }) +
       card(`homes kept off the market · <i>inferred</i>`, 960, 150, { a: vis(t, T.inf - .3, null), anchor: 'ct', dark: true, size: 36 })),
     shot('l4', 517.45, 527.57, l4, (t, q) => badges(['M'], 1, true) + credit(CR, .95, true) + stamp(t, q, 0) +
-      card(`6% or more · ${fig('7.8%', 44)} → ${fig('22.5%', 44)} · 2021 Q4 to 2026 Q2`, 960, 150, { a: vis(t, T.trip - .2, null), anchor: 'ct', dark: true }) +
-      card(`more than ${fig('1 in 5', 44)}`, 960, 250, { a: vis(t, T.five - .2, null), anchor: 'ct', dark: true })),
-    shot('l5', 527.57, 550.69, l5, (t, q) => badges(['MD'], vis(t, 527.8, null), true) + credit(CR5, vis(t, 528.0, null) * .95, true) +
+      card(`outstanding mortgages at 6% or more · ${fig('7.8%', 44)} → ${fig('22.5%', 44)}<br>${small('share of all loans outstanding · 2021 Q4 to 2026 Q2', 30, .85)}`, 1848, 170, { a: vis(t, T.trip - .2, null), anchor: 'rt', dark: true }) +
+      card(`more than ${fig('1 in 5', 44)}`, 1848, 310, { a: vis(t, T.five - .2, null), anchor: 'rt', dark: true })),
+    shot('l5', 527.57, 550.4, l5, (t, q) => badges(['MD'], vis(t, 527.8, null), true) + credit(CR5, vis(t, 528.0, null) * .95, true) +
       routes.map((r, i) => at(t, [r.x, .1 + cols[i].col.scale.y + .08, GZ], i === 0 ? `${fig('2025', 44)}` : r.name, [T.y20, T.r3, T.p31, T.p46][i], null, { size: 38 })).join('') +
-      [[1, '−31%'], [2, '−31%'], [3, '+46%']].map(([i, s]) => at(t, [routes[i].x + .42, .06 + (i < 3 ? (PH * S25 / 100 + PH * S20 / 100) / 2 : PH * (1 + S25 / S20) / 2), GZ + .1], s, T.far + .4, null, { anchor: 'lc', size: 38 })).join('') +
-      at(t, [cols[0].g.position.x - .3, .06 + PH * S20 / 100, GZ + .26], `2020 · ${fig('27%', 40)}`, T.y20 + .4, null, { anchor: 'rc', dx: -10, size: 36 }) +
-      at(t, [cols[0].g.position.x + .3, .06 + PH * S25 / 100, GZ + .26], `${fig('40%', 44)}`, T.y20 + .4, null, { anchor: 'lc', dx: 10, size: 36 }) +
-      card(`what it would take · ${fig('none is a forecast', 44)}`, 900, 150, { a: vis(t, T.none - .1, T.far - .3), anchor: 'ct', dark: true }) +
-      card(`how far away 2020 is · ${fig('none is a forecast', 44)}`, 900, 150, { a: vis(t, T.far, null), anchor: 'ct', dark: true })),
+      [[1, 'payment −31%'], [2, 'payment −31%'], [3, 'pay +46%']].map(([i, s]) => at(t, [routes[i].x + .42, .06 + (i < 3 ? (PH * S25 / 100 + PH * S20 / 100) / 2 : PH * (1 + S25 / S20) / 2), GZ + .1], s, T.far + .4, null, { anchor: 'lc', size: 38 })).join('') +
+      at(t, [cols[0].g.position.x - .3, .06 + PH * S20 / 100, GZ + .26], `2020 · ${fig('27%', 40)}<br>${small('of full-time pay', 26, .85)}`, T.y20 + .4, null, { anchor: 'rc', dx: -10, size: 32 }) +
+      at(t, [cols[0].g.position.x + .3, .06 + PH * S25 / 100, GZ + .26], `2025 · ${fig('40%', 44)}`, T.y20 + .4, null, { anchor: 'lc', dx: 10, size: 32 }) +
+      card(`<div>${fig('a different measure', 46)}</div><div style="margin-top:6px">the payment as a share of ${fig('one median full-time worker’s pay', 38)}</div>` +
+        `<div style="margin-top:8px">${small('not household income, as on the walls (20.5% in 2020, 28% in 2025)', 28, .85)}</div>`, 72, 118, { a: vis(t, 528.3, T.none - .35), anchor: 'lt', dark: true, size: 32 }) +
+      card(`what it would take · ${fig('none is a forecast', 44)}`, 72, 118, { a: vis(t, T.none - .1, T.far - .3), anchor: 'lt', dark: true }) +
+      card(`how far away 2020 is · ${fig('none is a forecast', 44)}`, 72, 118, { a: vis(t, T.far, null), anchor: 'lt', dark: true })),
   ] };
 }

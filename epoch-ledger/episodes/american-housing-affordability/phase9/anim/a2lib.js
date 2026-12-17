@@ -83,6 +83,14 @@ export function card(html, x, y, { a = 1, dark = false, anchor = 'lt', pad = '14
     `background:${bg};color:${col};font:${weight} ${size}px/1.18 Inter;padding:${pad};border-radius:12px;${w ? `width:${w}px;` : 'white-space:nowrap;'}` +
     `box-shadow:0 6px 26px rgba(0,0,0,${dark ? .35 : .16});${dark ? 'backdrop-filter:blur(10px);' : 'backdrop-filter:blur(14px);'}">${html}</div>`;
 }
+// type set directly on the scene, without a box: for skies, dark walls and other quiet backgrounds (a soft shadow keeps it legible)
+export function lockup(html, x, y, { a = 1, anchor = 'lt', size = 40, weight = 600, col = '#f4f1ea', align = 'left', shadow = .6, w = null } = {}) {
+  if (a <= .001) return '';
+  const tx = anchor[0] === 'c' ? '-50%' : anchor[0] === 'r' ? '-100%' : '0', ty = anchor[1] === 'c' ? '-50%' : anchor[1] === 'b' ? '-100%' : '0';
+  return `<div style="position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;transform:translate(${tx},${ty}) translateY(${(6 * (1 - a)).toFixed(1)}px);opacity:${a.toFixed(3)};` +
+    `color:${col};font:${weight} ${size}px/1.18 Inter;text-align:${align};${w ? `width:${w}px;` : 'white-space:nowrap;'}` +
+    `text-shadow:0 2px 3px rgba(0,0,0,${shadow}),0 0 22px rgba(0,0,0,${(shadow * .7).toFixed(2)})">${html}</div>`;
+}
 export const fig = (s, size = 64, col = 'inherit') => `<span style="font:800 ${size}px/1 Fraunces;color:${col};letter-spacing:-.01em">${s}</span>`;
 export const small = (s, size = 30, op = .78) => `<span style="font:500 ${size}px/1.25 Inter;opacity:${op}">${s}</span>`;
 

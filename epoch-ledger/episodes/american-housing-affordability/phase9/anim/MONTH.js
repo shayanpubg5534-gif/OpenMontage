@@ -151,24 +151,29 @@ export default async function build() {
   const h1 = camPath([{ t: 274.62, p: [-.22, 1.47, 1.55], l: [.02, 1.43, 0], fov: 34 }, { t: 288.6, p: [-.12, 1.46, 1.28], l: [.03, 1.42, 0], fov: 34 }]);
   const h2 = camPath([{ t: 288.6, p: [2.34, 1.39, .78], l: [2.4, 1.38, 0], fov: 34 }, { t: 294.4, p: [2.36, 1.39, .7], l: [2.4, 1.38, 0], fov: 34 }]);
   const h2b = camPath([{ t: 294.4, p: [1.6, 1.45, 1.4], l: [1.6, 1.38, 0], fov: 38 }, { t: 307.6, p: [1.3, 1.5, 2.9], l: [1.2, 1.36, 0], fov: 38 }]);
-  const h3 = camPath([{ t: 307.6, p: [-2.32, 1.48, 1.45], l: [-2.4, 1.42, 0], fov: 34 }, { t: 323.9, p: [-2.28, 1.48, 1.3], l: [-2.38, 1.42, 0], fov: 34 }]);
+  const h3 = camPath([{ t: 307.6, p: [-2.07, 1.48, 1.45], l: [-2.15, 1.42, 0], fov: 34 }, { t: 323.9, p: [-2.03, 1.48, 1.3], l: [-2.13, 1.42, 0], fov: 34 }]);
   const h4 = camPath([{ t: 323.9, p: [.55, 1.5, 6.6], l: [.75, 1.32, 0], fov: 42 }, { t: 328.75, p: [.6, 1.5, 6.3], l: [.78, 1.32, 0], fov: 42 }]);
 
   const CR = 'Calculated: 20% down, 30-year fixed at the year\'s average rate (FHFA MIRS; FHFA NMDB from 2019) · Census CPS ASEC median household income';
-  const base = (t, extra) => badges(['IL'], vis(t, T.ill, null)) + credit(CR, vis(t, T.ill + .3, null) * .95) + extra;
+  const base = (t, extra) => badges(['IL', 'MD'], vis(t, T.ill, null)) + credit(CR, vis(t, T.ill + .3, null) * .95) + extra;
   const at = (t, p, html, t0, t1, o = {}) => { const q = proj(w, p); return card(html, q.x + (o.dx || 0), q.y + (o.dy || 0), { a: vis(t, t0, t1), anchor: o.anchor || 'cb', size: o.size || 40 }); };
   const note = small('income spread evenly over the month', 28, .75);
+  // a card row that opens smoothly (height and opacity follow the same ramp)
+  const row = (v, mt, h, html) => `<div style="overflow:hidden;max-height:${(v * h).toFixed(1)}px;margin-top:${(v * mt).toFixed(1)}px;opacity:${v.toFixed(3)}">${html}</div>`;
   const shot = (id, t0, t1, path, ov) => ({ id, t0, t1, world: w, frame(t) { setMarks(t); const c = path(t); return { cam: c, dof: { focus: c.p.distanceTo(c.l), aperture: .0005, maxblur: .005 }, shadow: false }; }, ov });
   return { shots: [
     shot('h1', 274.62, 288.6, h1, t => base(t,
       card(`illustration · 20% down · 30-year loan`, 1848, 190, { a: vis(t, T.ill + .2, T.p41), anchor: 'rt' }) +
       card(`<div>${fig('1981 · 41%', 58)}</div><div style="margin-top:4px">of median household income goes to principal and interest</div><div style="margin-top:6px">${note}</div>`, 1848, 190, { a: vis(t, T.p41, null), anchor: 'rt', w: 560, size: 32 }))),
-    shot('h2', 288.6, 294.4, h2, t => base(t, card(`${fig('2025 · 28%', 58)}`, 1848, 190, { a: vis(t, T.p28 - .1, null), anchor: 'rt' }))),
+    shot('h2', 288.6, 294.4, h2, t => base(t, card(`<div>${fig('2025 · 28%', 58)}</div><div style="margin-top:4px">of median household income</div>`, 1848, 190, { a: vis(t, T.p28 - .1, null), anchor: 'rt', size: 32 }))),
     shot('h2b', 294.4, 307.6, h2b, t => base(t, at(t, [0, 1.86, 0], fig('1981 · 41%', 50), 294.4, null) + at(t, [2.4, 1.6, 0], fig('2025 · 28%', 50), 294.4, null) +
       card(`a 1981 payment took more of a median income`, 960, 150, { a: vis(t, T.more, null), anchor: 'ct' }))),
     shot('h3', 307.6, 323.9, h3, t => base(t,
-      card(`price under 3 years of income`, 1848, 190, { a: vis(t, T.price, 323.6), anchor: 'rt' }) + card(`rates a little over 8%`, 1848, 290, { a: vis(t, T.rates, 323.6), anchor: 'rt' }) +
-      card(`<div>${fig('1970 · 19%', 58)}</div><div style="margin-top:6px">among the lowest in this data</div>`, 1848, 390, { a: vis(t, T.p19, 323.6), anchor: 'rt', size: 32 }))),
+      card(`<div style="font:800 46px/1 Fraunces">1970</div>` +
+        row(vis(t, T.price, null), 12, 60, `price under ${fig('3 years', 44)} of household income`) +
+        row(vis(t, T.rates, null), 10, 60, `mortgage rates a little over ${fig('8%', 44)}`) +
+        row(vis(t, T.p19, null), 12, 110, `payment ${fig('≈ 19%', 54)} of household income<br>${small('among the lowest in this data', 28, .8)}`),
+        1848, 190, { a: vis(t, T.price - .3, 323.6), anchor: 'rt', size: 32, w: 720 }))),
     shot('h4', 323.9, 328.75, h4, t => base(t, at(t, [-2.4, 1.9, 0], fig('1970 · 19%', 46), 323.9, null) + at(t, [0, 1.9, 0], fig('1981 · 41%', 46), 323.9, null) + at(t, [2.4, 1.68, 0], fig('2025 · 28%', 46), 323.9, null))),
   ] };
 }
