@@ -76,4 +76,4 @@ Nothing in the production pipeline was changed for this experiment, and nothing 
 
 ## Suggested next step
 
-If you want to continue, the lowest-risk move is a pilot of one complete sequence in the mixed approach before anything is decided for the whole act: the walk sequence (340.4 to 471.6 s), reusing the front walk that now exists, with about 45 seconds of new path-traced shots (about 18 hours of rendering) and plates for the passages that are really about data, such as the rate series and the monthly statement. I have not started it, and I will not start it without your instruction.
+If you want to continue, the lowest-risk move is a pilot of one complete sequence in the mixed approach before anything is decided for the whole act: the walk sequence (340.4 to 471.6 s), reusing the front walk that now exists, with about 45 seconds of new path-traced shots (about 20 hours of rendering) and plates for the passages that are really about data, such as the rate series and the monthly statement. I have not started it, and I will not start it without your instruction.
