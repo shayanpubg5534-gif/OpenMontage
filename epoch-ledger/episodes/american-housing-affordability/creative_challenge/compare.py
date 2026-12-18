@@ -94,7 +94,7 @@ def video(original, demo, out):
         cmd = ['ffmpeg', '-y', '-v', 'error', '-i', original, '-i', demo, '-loop', '1', '-framerate', '30', '-i', bgp,
                '-filter_complex', fc, '-map', '[v]', '-map', '1:a', '-frames:v', str(n), '-r', '30',
                '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-               '-c:a', 'copy', '-movflags', '+faststart', '-shortest', out]
+               '-c:a', 'copy', '-movflags', '+faststart', out]
         subprocess.run(cmd, check=True)
     print('wrote', out)
 

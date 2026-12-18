@@ -71,7 +71,7 @@ I chose A. The passage is the film's emotional thesis, and A is the only directi
 
 The cuts are motivated: the first goes to the instrument that measures what was just built, the second goes wide because the change now involves both walls at once. There are no orbits and no moves across a still image. Every frame is rendered in 3D with a moving camera or moving objects.
 
-Sound is synthesized for this demonstration: a low evening bed, one knock per brick course, a thud for each cap, a soft pluck when each line goes taut and a tick for each plate. The effects stem sits 22 LU under the narration and the mix measures -16.1 LUFS.
+Sound is synthesized for this demonstration: a low evening bed, one knock per brick course, a thud for each cap, a soft pluck when each line goes taut and a tick for each plate. The effects stem sits 22 LU under the narration. The delivered file measures -16.1 LUFS with a true peak of -4.1 dBFS. The demonstration carries no captions. In production the existing caption system would add them.
 
 What I would still improve with more time: visible, well-acted buyers; a house that also ages between 1981 and 2025; motion blur, which is off to keep the render affordable; and more samples in the foliage, which is slightly soft because each frame gets only 10 to 12 samples per pixel before denoising.
 
@@ -94,7 +94,7 @@ The 600 frames rendered in about five minutes while the path-traced render was u
 ## Original versus redesign
 
 - `comparison_two_walls_side_by_side_1080p.mp4`: the delivered Act 2 passage on the left and the redesign on the right, in sync, with the same narration.
-- `comparison_two_walls_stills.png`: five moments of the passage, original above and redesign below.
+- `comparison_two_walls_stills.png`: five moments of the passage, each named by the words being spoken, with the delivered frame on the left and the redesign on the right.
 
 ## Reproducing the frames
 
@@ -107,6 +107,7 @@ python3 finish_a.py still A_raw.png A_raw.json A_front_walk_1981_2560x1440.png
 /home/user/el_lab/venv/bin/python blender/anim_a.py --frames 0 600 --out FRAMES --res 1920 1080 --spp 10 --spp2 12 --budget 6800
 python3 finish_a.py video FRAMES NARRATION.wav demo_narration_only.mp4
 python3 sound_a.py NARRATION.wav SOUND_DIR
+ffmpeg -i demo_narration_only.mp4 -i SOUND_DIR/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart A_two_walls_demo_1080p.mp4
 
 # B
 python3 direction_b.py p_springville_2022.jpg B_real_street_2560x1440.png
