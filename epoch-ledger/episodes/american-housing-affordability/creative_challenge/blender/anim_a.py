@@ -162,16 +162,17 @@ class Anim:
             o.hide_render = o.hide_viewport = not on
         return f
 
-    def _ptr(self, o, z, t, a, b):
+    def _ptr(self, o, z, t, a, b, z0=2.36):
         f = seg(t, a, b)
         o_vis = f > 0
         o.hide_render = o.hide_viewport = not o_vis
         clip = bpy.data.objects.get(o.name + '_clip')
         if clip:
             clip.hide_render = clip.hide_viewport = not o_vis
-        # slides down the pole, overshoots a touch and settles on its mark
+        # slides along the pole from z0, overshoots a touch and settles on its mark
         e = eout(f, 3.0)
-        zz = lerp(2.36, z, e) + 0.035 * math.sin(f * math.pi) * (1 - f) * 2.0 * (-1)
+        over = -1.0 if z0 > z else 1.0
+        zz = lerp(z0, z, e) + 0.035 * math.sin(f * math.pi) * (1 - f) * 2.0 * over
         o.location.z = zz
         if clip:
             clip.location.z = zz
@@ -189,7 +190,9 @@ class Anim:
         self._ptr(P['e25'], Z_E25, t, *EV['ptr_e25'])
         self._ptr(P['p25'], Z_P25, t, *EV['ptr_p25'])
         self._ptr(P['p81'], Z_P81, t, *EV['ptr_p81'])
-        self._ptr(P['e81'], Z_E81, t, *EV['ptr_e81'])
+        # the 1981 entry mark sits below the 2025 one, so its tag comes up from the foot of the pole
+        # and never crosses the tag already on it
+        self._ptr(P['e81'], Z_E81, t, *EV['ptr_e81'], z0=0.12)
         # wind in the trees
         for o, base, amp, ph in self.sway:
             a = amp * (0.7 + 0.3 * math.sin(0.5 * t + ph))

@@ -270,19 +270,83 @@ def finish(rgb, t, shot, year, seed=0, still=False, grain=0.011):
 
 
 # ------------------------------------------------------------------ video
-def steady(cur, prev, nxt, z, shot):
-    """Blend the far background (tree line, sky) over three frames. Path traced
-    foliage at low sample counts sizzles; the foreground is left untouched."""
+def _far(z, shot):
+    """Soft mask of the far background (tree line, sky) from the 8-bit depth pass (0..80 m)."""
+    lo, hi = (19.0, 23.0) if shot == 2 else (28.0, 33.0)
+    return np.clip((z.astype(np.float32) / 255.0 * 80.0 - lo) / (hi - lo), 0, 1)
+
+
+def _shift(a, dx, dy):
+    """out[y, x] = a[y - dy, x - dx]; pixels with no source are zero."""
+    out = np.zeros_like(a)
+    h, w = a.shape[:2]
+    x0, x1, y0, y1 = max(0, dx), min(w, w + dx), max(0, dy), min(h, h + dy)
+    if x1 > x0 and y1 > y0:
+        out[y0:y1, x0:x1] = a[y0 - dy:y1 - dy, x0 - dx:x1 - dx]
+    return out
+
+
+def _down(a, k):
+    h, w = a.shape
+    return a[:h - h % k, :w - w % k].reshape(h // k, k, w // k, k).mean(axis=(1, 3))
+
+
+def _bg_shift(lc, mc, ln, mn):
+    """Whole-pixel (dx, dy) that lays a neighbour frame's far background over the
+    current frame's. A camera move slides the tree line across the frame; blending
+    without this doubles every branch."""
+    bx = by = 0
+    for k, rx, ry in ((8, 6, 2), (4, 2, 2), (2, 1, 1), (1, 1, 1)):
+        c, n = (lc, ln) if k == 1 else (_down(lc, k), _down(ln, k))
+        wc, wn = (mc, mn) if k == 1 else (_down(mc, k), _down(mn, k))
+        cx, cy = int(round(bx / k)), int(round(by / k))
+        best = None
+        for dy in range(cy - ry, cy + ry + 1):
+            for dx in range(cx - rx, cx + rx + 1):
+                w = wc * _shift(wn, dx, dy)
+                tot = float(w.sum())
+                if tot < 0.02 * w.size:
+                    continue
+                cost = float((w * np.abs(c - _shift(n, dx, dy))).sum()) / tot * (1 + 0.004 * (abs(dx) + abs(dy)))
+                if best is None or cost < best[0]:
+                    best = (cost, dx, dy)
+        if best is None:
+            return 0, 0
+        bx, by = best[1] * k, best[2] * k
+    return bx, by
+
+
+_LUM = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+GATE = 70.0   # 8-bit levels: how far a neighbour may differ before it stops contributing
+
+
+def steady(cur, zc, shot, prev=None, zp=None, nxt=None, zn=None):
+    """Average the far background (tree line, sky) with the two neighbouring frames.
+    Path traced foliage at low sample counts sizzles. Each neighbour is first laid
+    over the current frame's background, and it only contributes where both frames
+    show background and agree, so a pole or a tag passing in front leaves no ghost.
+    The foreground is left untouched."""
     if prev is None and nxt is None:
         return cur
-    lo, hi = (19.0, 23.0) if shot == 2 else (28.0, 33.0)
-    m = np.clip((z.astype(np.float32) / 255.0 * 80.0 - lo) / (hi - lo), 0, 1)
-    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.0)), dtype=np.float32)[..., None] / 255.0
     c = cur.astype(np.float32)
-    p = prev.astype(np.float32) if prev is not None else c
-    n = nxt.astype(np.float32) if nxt is not None else c
-    avg = 0.25 * p + 0.5 * c + 0.25 * n
-    return (c * (1 - m) + avg * m + 0.5).astype(np.uint8)
+    mc = _far(zc, shot)
+    lc = c @ _LUM
+    out = c.copy()
+    wsum = np.ones(mc.shape, dtype=np.float32)
+    for nb, zb in ((prev, zp), (nxt, zn)):
+        if nb is None or zb is None:
+            continue
+        n = nb.astype(np.float32)
+        mn = _far(zb, shot)
+        dx, dy = _bg_shift(lc, mc, n @ _LUM, mn)
+        n2, m2 = _shift(n, dx, dy), _shift(mn, dx, dy)
+        d = np.abs(n2 - c).max(axis=2)
+        d = np.asarray(Image.fromarray(np.clip(d, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), dtype=np.float32)
+        w = mc * m2 * np.exp(-(d / GATE) ** 2)
+        w = np.asarray(Image.fromarray((np.minimum(mc, w) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), dtype=np.float32) / 255.0 * 0.5
+        out += n2 * w[..., None]
+        wsum += w
+    return (out / wsum[..., None] + 0.5).astype(np.uint8)
 
 
 def shot_of(f):
@@ -304,20 +368,22 @@ def video(frames_dir, wav, out, preview=False, f0=0, f1=600):
            '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-af', 'afade=t=in:st=%.3f:d=0.02,afade=t=out:st=%.3f:d=0.05' % (a0, a0 + dur - 0.05),
            '-shortest', out]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    def loadz(f):
+        p = os.path.join(frames_dir, 'z_%04d.png' % f)
+        return np.asarray(Image.open(p).convert('L')) if os.path.exists(p) else None
     buf = {}
     for f in range(f0, f1):
         for g in (f - 1, f, f + 1):
-            if g not in buf and f0 <= g < f1:
-                buf[g] = load(g)
-        cur = buf.get(f)
+            if g not in buf and 0 <= g < 600:
+                buf[g] = (load(g), loadz(g))
+        cur, zc = buf.get(f, (None, None))
         if cur is None:
             raise SystemExit('missing frame %d' % f)
         s = shot_of(f)
-        prev = buf.get(f - 1) if (f - 1 >= f0 and shot_of(f - 1) == s) else None
-        nxt = buf.get(f + 1) if (f + 1 < f1 and shot_of(f + 1) == s) else None
-        zp = os.path.join(frames_dir, 'z_%04d.png' % f)
-        if os.path.exists(zp):
-            cur2 = steady(cur, prev, nxt, np.asarray(Image.open(zp).convert('L')), s)
+        prev, zp = buf.get(f - 1, (None, None)) if (f - 1 >= 0 and shot_of(f - 1) == s) else (None, None)
+        nxt, zn = buf.get(f + 1, (None, None)) if (f + 1 < 600 and shot_of(f + 1) == s) else (None, None)
+        if zc is not None:
+            cur2 = steady(cur, zc, s, prev, zp, nxt, zn)
         else:
             cur2 = cur
         meta = json.load(open(os.path.join(frames_dir, 'f_%04d.json' % f)))
