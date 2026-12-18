@@ -3,10 +3,13 @@
 backup does (creative_challenge/backup_cc.py): copies, never moves.
 
   ep006-housing/creative_showcase/
-    two_walls_showcase_1080p.mp4          the film, with sound
+    two_walls_showcase_1080p.mp4          the film with sound, viewing copy
+    two_walls_showcase_1080p_master.mp4   the same film at the render's own quality (split, being over 95 MB)
     mix.wav, effects.wav                  the soundtrack as mixed, and the synthesized effects alone (24-bit, 48 kHz)
     key_frames.jpg, every_second.jpg, phone_412px.png, strip_*.jpg, qc.json, cues.json
     README.md, SHOWCASE.md, ASSETS.md     as committed in the code repository
+    redundant_scratch_deleted.tsv         the approved deletion of 200 redundant scratch files: path, bytes, SHA-256,
+                                          Git blob id and the backup path each was checked against
     REASSEMBLED.sha256                    the SHA-256 of each whole media file
     SHA256SUMS                            every file in the folder
 
@@ -30,10 +33,10 @@ REL = 'ep006-housing/creative_showcase'
 DST = RR / REL
 SPLIT = 95 * 1024 * 1024
 
-MEDIA = [PJ / 'two_walls_showcase_1080p.mp4', PJ / 'sound' / 'mix.wav', PJ / 'sound' / 'effects.wav']
+MEDIA = [PJ / 'two_walls_showcase_1080p.mp4', PJ / 'two_walls_showcase_1080p_master.mp4', PJ / 'sound' / 'mix.wav', PJ / 'sound' / 'effects.wav']
 FILES = [PJ / 'qc' / 'key_frames.jpg', PJ / 'qc' / 'every_second.jpg', PJ / 'qc' / 'phone_412px.png', PJ / 'qc' / 'qc.json',
          PJ / 'qc' / 'strip_walk_in.jpg', PJ / 'qc' / 'strip_whip_pan.jpg', PJ / 'qc' / 'strip_years.jpg',
-         PJ / 'sound' / 'cues.json', HERE / 'README.md', HERE / 'SHOWCASE.md', HERE / 'ASSETS.md']
+         PJ / 'sound' / 'cues.json', PJ / 'redundant_scratch_deleted.tsv', HERE / 'README.md', HERE / 'SHOWCASE.md', HERE / 'ASSETS.md']
 
 
 def sha(p):

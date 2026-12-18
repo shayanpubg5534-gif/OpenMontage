@@ -134,16 +134,39 @@ def _orbit_param(angle):
 _P81, _P25 = _orbit_param(math.radians(33.0)), _orbit_param(math.radians(57.0))      # where the sun rests in each year
 
 
+TWILIGHT = 0.085                # seconds: half the time a dusk or a dawn is spread over while the years run
+
+
+def _sky_clock(t):
+    """Where the sun and moon stand at time t, and how far the days have turned."""
+    e = ss(clamp((t - TL0) / (TL1 - TL0)))
+    th = 2 * math.pi * 3 * e                                 # three days and nights stand in for forty-four years
+    p = lerp(_P81, _P25, e) - th
+    phi = p + SUN_WARP * math.cos(p)                         # lingers over the day, hurries through the night
+    sun = (SUN_C[0] + SUN_R * math.cos(phi), SUN_C[1] + SUN_R * math.sin(phi))
+    moon = (SUN_C[0] - SUN_R * 0.8 * math.cos(phi), SUN_C[1] + 3.0 - SUN_R * 0.8 * math.sin(phi))
+    return sun, moon, th
+
+
+def _night(t):
+    """How far into night the light is at time t.
+
+    While the years run the sun crosses the horizon inside a single frame, and a sky that followed it exactly would
+    strobe: full day to full night five times in under two seconds. So twilight is spread in time. The sky begins
+    to turn a few frames before the sun reaches the horizon and finishes a few frames after."""
+    tot = 0.0
+    for k in range(-8, 9):
+        wk = 1.0 - abs(k) / 9.0
+        tot += wk * (1 - ramp(_sky_clock(t + k * TWILIGHT / 8)[0][1], -5.0, 1.5))
+    return tot / 9.0
+
+
 def state(t):
     u = clamp((t - TL0) / (TL1 - TL0))
     e = ss(u)
     S = {'t': t, 'u': u, 'era': e, 'year': 1981 + 44 * e}
-    th = 2 * math.pi * 3 * e                                 # three days and nights stand in for forty-four years
-    p = lerp(_P81, _P25, e) - th
-    phi = p + SUN_WARP * math.cos(p)                         # lingers over the day, hurries through the night
-    S['sun'] = (SUN_C[0] + SUN_R * math.cos(phi), SUN_C[1] + SUN_R * math.sin(phi))
-    S['moon'] = (SUN_C[0] - SUN_R * 0.8 * math.cos(phi), SUN_C[1] + 3.0 - SUN_R * 0.8 * math.sin(phi))
-    S['night'] = 1 - ramp(S['sun'][1], -5.0, 1.5)
+    S['sun'], S['moon'], th = _sky_clock(t)
+    S['night'] = _night(t) if 0 < u < 1 else 0.0
     S['sun_gain'] = ramp(S['sun'][1], -2.5, 0.8)
     S['theta'] = th
     S['moving'] = math.sin(math.pi * u) if 0 < u < 1 else 0.0

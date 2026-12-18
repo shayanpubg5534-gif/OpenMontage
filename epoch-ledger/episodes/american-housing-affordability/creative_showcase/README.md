@@ -44,8 +44,10 @@ Check it:
 python3 qc.py OUT/two_walls_showcase_1080p.mp4 OUT/qc
 ```
 
-A 1080p render takes about 40 minutes on four CPU cores. `--w 960` without `--blur` gives a preview in about four minutes.
+A 1080p render takes about 31 minutes on four CPU cores. `--w 960` without `--blur` gives a preview in a few minutes. `--start` and `--end` render a range of frames.
+
+The delivered master was assembled from two renders: frames 0 to 326 from the first complete pass, and frames 327 to 599 rendered again after the dusk and dawn of the time-lapse were softened. They were joined without re-encoding. The viewing copy is the master encoded once more with `libx264 -preset slow -crf 21 -tune grain`. A single run of `render.py` with the code as committed draws the same film.
 
 ## Where the output lives
 
-Renders are written under `projects/american-housing-affordability/creative_showcase/`, which Git ignores. The delivered film, the soundtrack, the QC sheets and these documents are backed up in the private renders repository under `ep006-housing/creative_showcase/`, with `SHA256SUMS`.
+Renders are written under `projects/american-housing-affordability/creative_showcase/`, which Git ignores. The delivered film (`two_walls_showcase_1080p.mp4` for viewing, `two_walls_showcase_1080p_master.mp4` as the master), the soundtrack, the QC sheets and these documents are backed up in the private renders repository under `ep006-housing/creative_showcase/`, with `SHA256SUMS`.
