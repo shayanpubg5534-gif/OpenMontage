@@ -10,6 +10,9 @@ backup does (creative_challenge/backup_cc.py): copies, never moves.
     README.md, SHOWCASE.md, ASSETS.md     as committed in the code repository
     redundant_scratch_deleted.tsv         the approved deletion of 200 redundant scratch files: path, bytes, SHA-256,
                                           Git blob id and the backup path each was checked against
+    work_intermediates_deleted.tsv        the approved deletion of the seven superseded render intermediates
+                                          (first pass, the two halves of the final assembly, the soundtrack as it
+                                          was before the twilight fix): bytes, SHA-256, path
     REASSEMBLED.sha256                    the SHA-256 of each whole media file
     SHA256SUMS                            every file in the folder
 
@@ -36,7 +39,8 @@ SPLIT = 95 * 1024 * 1024
 MEDIA = [PJ / 'two_walls_showcase_1080p.mp4', PJ / 'two_walls_showcase_1080p_master.mp4', PJ / 'sound' / 'mix.wav', PJ / 'sound' / 'effects.wav']
 FILES = [PJ / 'qc' / 'key_frames.jpg', PJ / 'qc' / 'every_second.jpg', PJ / 'qc' / 'phone_412px.png', PJ / 'qc' / 'qc.json',
          PJ / 'qc' / 'strip_walk_in.jpg', PJ / 'qc' / 'strip_whip_pan.jpg', PJ / 'qc' / 'strip_years.jpg',
-         PJ / 'sound' / 'cues.json', PJ / 'redundant_scratch_deleted.tsv', HERE / 'README.md', HERE / 'SHOWCASE.md', HERE / 'ASSETS.md']
+         PJ / 'sound' / 'cues.json', PJ / 'redundant_scratch_deleted.tsv', PJ / 'work_intermediates_deleted.tsv',
+         HERE / 'README.md', HERE / 'SHOWCASE.md', HERE / 'ASSETS.md']
 
 
 def sha(p):
