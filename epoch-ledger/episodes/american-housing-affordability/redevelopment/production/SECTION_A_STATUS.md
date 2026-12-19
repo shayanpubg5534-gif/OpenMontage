@@ -28,6 +28,18 @@ Updated December 19, 2026, 12:20 UTC. Read with `SECTION_A_PLAN.md`, `SECTION_A_
 - Not yet done: review of the builders' stills, integration, the 1080p render, QC, backup to the renders repository
   (`ep006-housing/redevelopment/finalA/`), delivery, then the stop for the user's review.
 
+## After the 20:05 UTC container restart (read RECOVERY.md first)
+
+- The restart wiped /dev/shm: the 24 finished 1440p chunks, the superseded 1080p render (never backed up; the user
+  had approved deleting it) and the regenerable sound outputs. Everything committed survived.
+- Recovery system in place and proven (RECOVERY.md): every chunk is pushed to the renders repository and verified by
+  blob checksum before it counts as complete; the manifest is `ep006-housing/redevelopment/finalA/MANIFEST.json`;
+  `tools/render_dispatch.py` restores verified chunks instead of re-rendering them. Records in the vault: a full
+  redevelopment code snapshot, the render settings and RECOVERY.md (`.../finalA/records/`).
+- 20:22 UTC: the 1440p render restarted with up to 2 processes (chunks 0000 and 0120 already verified). The sound
+  chain (score_a, fx_a with events_a.py, mix_a) is being regenerated; its mix.wav must match SHA-256
+  f3d1fa293bc8e4fb07b64fe4b3710f15c4f9d5a6ad1106138bb33af3dca9d98c (the approved mix) or be compared by measurement.
+
 ## Native 1440p and the memory ceiling (17:45 UTC)
 
 - The user's correction (`USER_NOTES_2026-12-19_1440p.md`): final masters are native 2560 x 1440, 30 fps. The 1080p render
