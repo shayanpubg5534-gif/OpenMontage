@@ -14,6 +14,9 @@ nothing is ever removed or rewritten, and the push is a fast-forward. The clone 
 new files' objects are stored locally. GitHub refuses files over 100 MiB, so files are stored in parts of 90 MiB.
 
     vault.py put LOCAL REMOTE_REL [LOCAL REMOTE_REL ...] -m MESSAGE [--meta JSON]
+    vault.py put-big LOCAL REMOTE_REL -m MESSAGE [--meta JSON] [--batch 6]
+                                              a file over 2 GB (GitHub's push limit): parts pushed and verified in
+                                              batches, each batch's local copy removed once recorded; resumable
     vault.py verify [REMOTE_REL ...]          re-check entries against the remote (default: all)
     vault.py restore REMOTE_REL DEST          download the parts, join them, check SHA-256, write DEST
     vault.py status [PREFIX]                  list manifest entries
@@ -38,7 +41,7 @@ RR = os.environ.get('VAULT_CLONE', '/dev/shm/w/rr')
 TMP = os.environ.get('VAULT_TMP', '/dev/shm/w/tmp')
 MANIFEST = 'ep006-housing/redevelopment/finalA/MANIFEST.json'
 LOCAL_MANIFEST = '/dev/shm/w/vault_manifest.json'
-PART = 90 * 1024 * 1024
+PART = int(os.environ.get("VAULT_PART_BYTES", 90 * 1024 * 1024))   # override only for tests
 TRAILER = ('\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
            'Claude-Session: https://claude.ai/code/session_01M6wjYrAn2gzx2o8v331nr1\n')
 
@@ -241,12 +244,94 @@ def _put(pairs, message, meta=None):
     return commit
 
 
-def _commit_manifest(man, message):
+def put_big(local, rel, message, meta=None, batch=6):
+    ensure_clone()
+    with Lock():
+        return _put_big(local, rel, message, meta, batch)
+
+
+def _put_big(local, rel, message, meta, batch):
+    """A file too large for one push (GitHub refuses pushes over 2 GB): its 90 MiB parts go up BATCH at a time, each
+    batch in its own commit. After every batch the new parts are verified on GitHub (blob SHA-1 and size) and the manifest
+    records the file as partial with the verified parts so far; only then is that batch's local temporary copy removed.
+    So at most one batch (6 x 90 MiB) is ever held twice locally. The last step re-checks every part against the final
+    branch tip and marks the file verified. A run that stops midway resumes after the last recorded part."""
+    size = os.path.getsize(local)
+    if size <= PART * batch:
+        return _put([(local, rel)], message, meta)
+    whole = sha256_file(local)
+    nparts = (size + PART - 1) // PART
+    prev = read_manifest(remote_tip())['files'].get(rel)
+    done, commits = [], []
+    if prev and prev.get('sha256') == whole:
+        if prev.get('verified'):
+            print('already verified %s' % rel)
+            return prev.get('commit')
+        done, commits = list(prev.get('parts', [])), list(prev.get('commits', []))
+    entry = {'bytes': size, 'sha256': whole, 'meta': meta or {}, 'verified': None}
+    with open(local, 'rb') as f:
+        k = len(done)
+        f.seek(k * PART)
+        while k < nparts:
+            od, oex = opdir_env('putbig')
+            new = []
+            for _ in range(batch):
+                if k >= nparts:
+                    break
+                data = f.read(PART)
+                sha = git('hash-object', '-w', '--stdin', input=data, extra=oex).stdout.decode().strip()
+                new.append({'path': '%s.part%03d' % (rel, k + 1), 'bytes': len(data), 'git_sha1': sha})
+                k += 1
+            data = None
+            for attempt in range(5):
+                tip = remote_tip()
+                idx = os.path.join(TMP, 'vault_index_%d' % os.getpid())
+                ex = dict(oex, GIT_INDEX_FILE=idx)
+                git('read-tree', tip, extra=ex)
+                for p in new:
+                    git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (p['git_sha1'], p['path']), extra=ex)
+                tree = git('write-tree', '--missing-ok', extra=ex).stdout.decode().strip()
+                msg = '%s (parts %d to %d of %d)' % (message, k - len(new) + 1, k, nparts)
+                commit = git('commit-tree', tree, '-p', tip, input=(msg + TRAILER).encode(), extra=oex).stdout.decode().strip()
+                r = git('-c', 'core.bigFileThreshold=32m', 'push', '-q', '--no-verify', '--no-thin', 'origin',
+                        '%s:refs/heads/%s' % (commit, BRANCH), check=False, extra=oex)
+                if r.returncode == 0:
+                    break
+                time.sleep(2 ** attempt * 2)
+            else:
+                raise RuntimeError('push failed: ' + r.stderr.decode(errors='replace')[-800:])
+            out = git('ls-remote', 'origin', 'refs/heads/' + BRANCH).stdout.decode().split()
+            assert out and out[0] == commit, ('remote branch is not at the pushed commit', out, commit)
+            cache = {}
+            for p in new:
+                got = remote_entry(commit, p['path'], cache)
+                assert got is not None and got[0] == p['git_sha1'] and int(got[1]) == p['bytes'], ('remote mismatch', p, got)
+            done += new
+            commits.append(commit)
+            stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+            ent = dict(entry, parts=done, commits=commits, partial='%d of %d parts verified %s' % (len(done), nparts, stamp))
+            _commit_manifest({'files': {rel: ent}}, 'vault: %s, %d of %d parts verified' % (rel.split('/')[-1], len(done), nparts), force=(rel,))
+            remove_verified_copy(od, '%s parts %d to %d' % (rel, k - len(new) + 1, k))
+            print('  %s: parts %d to %d of %d verified (commit %s)' % (rel.split('/')[-1], k - len(new) + 1, k, nparts, commit[:10]), flush=True)
+    assert sum(p['bytes'] for p in done) == size and len(done) == nparts
+    tip = remote_tip()
+    cache = {}
+    for p in done:
+        got = remote_entry(tip, p['path'], cache)
+        assert got is not None and got[0] == p['git_sha1'] and int(got[1]) == p['bytes'], ('final check', p, got)
+    stamp = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    ent = dict(entry, parts=done, commits=commits, commit=commits[-1], verified=stamp)
+    _commit_manifest({'files': {rel: ent}}, 'vault: verified %s (%d parts)' % (rel.split('/')[-1], nparts), force=(rel,))
+    print('verified %s  %d bytes  sha256 %s  %d part(s) in %d commits' % (rel, size, whole[:16], nparts, len(commits)))
+    return commits[-1]
+
+
+def _commit_manifest(man, message, force=()):
     for attempt in range(5):
         tip = remote_tip()
         cur = read_manifest(tip)
         for k, v in man['files'].items():          # merge, in case another push landed in between
-            if v.get('verified') or k not in cur['files']:
+            if v.get('verified') or k not in cur['files'] or k in force:
                 cur['files'][k] = v
         mj = json.dumps(cur, indent=1, sort_keys=True).encode()
         od, oex = opdir_env('manifest')
@@ -273,15 +358,26 @@ def prune_local():
     before per-operation folders). Only exact blob ids listed as verified; nothing else in the clone is touched."""
     man = manifest()
     n, b = 0, 0
+    dirs = [os.path.join(RR, '.git', 'objects')]
+    # operation folders left by a backup that stopped midway (its process is gone): only the part objects the manifest
+    # lists as verified on GitHub are removed (a partial entry lists only verified parts); anything else stays
+    ops = os.path.join(TMP, 'vaultops')
+    for d in sorted(os.listdir(ops)) if os.path.isdir(ops) else []:
+        try:
+            os.kill(int(d.split('_')[1]), 0)
+            continue                                   # still running
+        except (ProcessLookupError, ValueError, IndexError):
+            dirs.append(os.path.join(ops, d))
     for rel, ent in man['files'].items():
-        if not ent.get('verified'):
+        if not (ent.get('verified') or ent.get('partial')):
             continue
         for p in ent['parts']:
-            f = os.path.join(RR, '.git', 'objects', p['git_sha1'][:2], p['git_sha1'][2:])
-            if os.path.exists(f):
-                b += os.path.getsize(f)
-                os.remove(f)
-                n += 1
+            for od in dirs:
+                f = os.path.join(od, p['git_sha1'][:2], p['git_sha1'][2:])
+                if os.path.exists(f):
+                    b += os.path.getsize(f)
+                    os.remove(f)
+                    n += 1
     with open(os.path.join(TMP, 'vault_cleanup.log'), 'a') as f:
         f.write('%s  pruned %d loose objects (%d MB), all verified manifest parts\n' % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), n, b >> 20))
     print('pruned %d verified local copies, %d MB' % (n, b >> 20))
@@ -341,6 +437,15 @@ if __name__ == '__main__':
         if '--meta' in a:
             i = a.index('--meta'); meta = json.loads(a[i + 1]); del a[i:i + 2]
         put(list(zip(a[0::2], a[1::2])), msg, meta)
+    elif cmd == 'put-big':
+        msg, meta, batch = 'vault backup', None, 6
+        if '-m' in a:
+            i = a.index('-m'); msg = a[i + 1]; del a[i:i + 2]
+        if '--meta' in a:
+            i = a.index('--meta'); meta = json.loads(a[i + 1]); del a[i:i + 2]
+        if '--batch' in a:
+            i = a.index('--batch'); batch = int(a[i + 1]); del a[i:i + 2]
+        put_big(a[0], a[1], msg, meta, batch)
     elif cmd == 'verify':
         sys.exit(0 if verify(a or None) else 1)
     elif cmd == 'restore':
