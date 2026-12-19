@@ -53,6 +53,14 @@ parent session re-rendered the same code, assembled the sound and made the backu
   effects were timed to the approved opening, so in the three restaged passages (8.8 to 17 s, 38.6 to 41.9 s,
   54.6 to 60.4 s) the paper and light sounds land near, not exactly on, the new actions.
 
+## Checks on the delivered file
+
+`EP006_animatic_r1.mp4`: 85,384,151 bytes, SHA-256 7faa933cfdb555350e4ca12530a992cc963bb7bf63bb8d61e017d8190e8053cc.
+966.5 s, 28,995 frames at 960 x 540, 30 fps, H.264 High yuv420p, AAC 48 kHz stereo 128 kb/s, index at the front
+(plays while it downloads). Loudness -16.1 LUFS integrated (also -16.1 for 88 s to the end, narration only), range
+1.5 LU, true peak -3.2 dBTP after AAC encoding. The narration lines up with the locked recording at 0.0 ms offset at
+5, 300, 700 and 940 s. Captions are drawn from the locked timing on every frame, so they follow the same clock.
+
 ## What changes in the opening (against opening_r1)
 
 - 8.83 to 17.0 s: the median demonstration replaces the street's quick window lights (point 1).
@@ -70,6 +78,12 @@ parent session re-rendered the same code, assembled the sound and made the backu
 - The regions map is a schematic paper cut-out, not a survey map; for the final it should be redrawn from Census region boundaries.
 - Some boards show many small elements (100 rental tags, 84 houses) that are hard to read at phone size; the final should frame them closer.
 - Puppet acting is limited to turns, looks, expressions, arms and walk cycles; the final can add weight shifts and hand contact.
+- A few boards hold very little while the narration runs: about 1:58 ("or built in the same places", a blueprint with
+  one small locator), 10:52 ("There's no single cause", three small tabs on an empty table) and 14:12 (one small
+  bundle). Each needs a stronger picture in the final.
+- At about 6:46 a buyer stands in front of the PAYMENT label on the wall and hides part of it.
+- The small serif type on the GAO research cards (about 13:56) renders with uneven letter spacing at this size; the
+  final sets it larger.
 
 ## Estimate for final rendering
 
