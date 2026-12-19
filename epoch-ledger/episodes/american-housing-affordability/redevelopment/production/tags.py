@@ -16,7 +16,7 @@ FONTS = os.path.join(os.path.dirname(HERE), 'fonts')
 F_TAG = os.path.join(FONTS, 'Inter-SemiBold.otf')
 F_NOTE = os.path.join(FONTS, 'Inter-Medium.otf')
 FADE = 0.35
-GRADE = {'RECORD': (236, 226, 204), 'MODEL': (242, 198, 109), 'ILLUSTRATION': (132, 214, 204)}
+GRADE = {'RECORD': (236, 226, 204), 'MEASURED': (236, 226, 204), 'MODEL': (242, 198, 109), 'ILLUSTRATION': (132, 214, 204)}
 
 SPRINGVILLE = 'Springville, Utah, 2022  ·  Carol M. Highsmith  ·  Library of Congress'
 HERITAGE = 'Heritage Savings and Loan, Winchester, Virginia, 1982  ·  John Margolies  ·  Library of Congress  ·  Rate: FHFA'
@@ -24,12 +24,23 @@ TAGS = [
     (0.45, 2.24, 'MODEL', '2025  ·  Census'),
     (2.40, 7.45, 'RECORD', SPRINGVILLE),
     (7.55, 8.80, 'MODEL', 'Not real savings: one fixed rule, applied to every year'),
-    (9.10, 24.75, 'MODEL', 'A tenth of median household income a year, toward 20% down on the median new home  ·  Census'),
+    (9.10, 13.10, 'MODEL', 'Median household income: the household in the middle  ·  Census'),
+    (13.25, 16.95, 'MODEL', 'Median new home: the new home in the middle  ·  Census'),
+    (17.10, 24.75, 'MODEL', 'A tenth of median household income a year, toward 20% down on the median new home  ·  Census'),
     (24.95, 35.15, 'ILLUSTRATION', 'Monthly payment on a 30-year loan with 20% down, as a share of median household income  ·  Census, FHFA'),
     (35.30, 38.55, 'RECORD', HERITAGE),
     (38.75, 54.50, 'MODEL', 'Down-payment model and payment illustration, median household income  ·  Census, FHFA'),
     (54.70, 60.30, 'MODEL', 'The same model, for one kind of household; the people are illustrative  ·  Census'),
-    (63.70, 86.40, 'MODEL', 'How the down-payment clock works'),
+    (63.70, 84.70, 'MODEL', 'How the down-payment clock works'),
+    # chapter 1, section A (December 19, 2026)
+    (85.00, 115.75, 'MODEL', 'Median new-home price and median household income  ·  Census'),
+    (116.00, 130.95, 'MEASURED', 'Median floor area of new single-family homes sold  ·  Census  ·  room layouts are illustrative'),
+    (131.10, 142.10, 'MEASURED', 'Median price per square foot of new homes sold, 2020 to 2025  ·  Census'),
+    (142.40, 157.40, 'ILLUSTRATION', 'What a new home\u2019s price reflects'),
+    (157.70, 170.40, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
+    (170.75, 193.20, 'MODEL', 'One full-time earner at median full-time pay; the people are illustrative  ·  Census'),
+    (193.50, 203.00, 'MODEL', 'Households by number of paychecks; the people are illustrative'),
+    (203.30, 217.45, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
 ]
 
 _F = {}
