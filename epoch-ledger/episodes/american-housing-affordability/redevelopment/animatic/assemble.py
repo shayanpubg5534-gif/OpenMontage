@@ -89,6 +89,13 @@ def final(music=None, fx=None, kbps=580):
     audio = os.path.join(OUT, 'mix.m4a')
     run(['ffmpeg', '-v', 'error', '-y'] + inputs + ['-filter_complex', filt, '-map', '[a]', '-c:a', 'aac', '-b:a', '128k',
          '-ar', '48000', '-ac', '2', audio])
+    pre = os.path.join(OUT, 'video_%dk.mp4' % kbps)
+    if os.path.exists(pre) and os.path.getmtime(pre) > os.path.getmtime(pic):
+        # the two-pass picture is already encoded: only the sound is muxed
+        run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-i', audio, '-map', '0:v', '-map', '1:a', '-c', 'copy',
+             '-movflags', '+faststart', '-t', '%.3f' % base.FILM_END, out])
+        print('%s  %.1f MB' % (out, os.path.getsize(out) / 1e6))
+        return
     log = os.path.join(OUT, 'x264pass')
     common = ['-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-b:v', '%dk' % kbps,
               '-maxrate', '%dk' % int(kbps * 2.2), '-bufsize', '%dk' % int(kbps * 4), '-passlogfile', log]
