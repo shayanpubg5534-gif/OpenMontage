@@ -86,8 +86,9 @@ MED = 2
 ENVELOPE = (690.0, -215.0, -6.0)
 TAB_HOUSE = (-480.0, -55.0, 0.0)            # stands where the median's tag ends; the 2025 receipt runs under its foot
 TAB_PAY70 = (400.0, -185.0, 0.0)
-TAB_REC25 = (-650.0, -170.0, -45.0)       # beside the receipt
-TAB_PAY25 = (-190.0, -250.0, -50.0)         # beside the end of the 2025 pay strip
+TAB_REC25 = (-660.0, -150.0, 0.0)         # beside the receipt, facing the reveal
+TAB_REC25S = (-650.0, 770.0, 90.0)        # the comparison (seen from the side): under the receipt, where it runs on past the pay
+TAB_PAY25 = (-330.0, 755.0, 90.0)         # the comparison: right where the 2025 pay strip stops
 TAB_READ = (430.0, 30.0, 62.0)          # the clock's reading, beside the dial where the eye already is
 STRIP25_X = -330.0                        # in 2025 the pay strip lies beside the receipt
 
@@ -560,6 +561,15 @@ class _Clock(ck.Clock):
         return craft.Look(lamp=ck.LAMP, gain=0.90 * d, amb=ck.AMB, amb_gain=0.62 * (0.08 + 0.92 * d), window=3.5 * (0.1 + 0.9 * d))
 
 
+def receipt_clip(cam, x, near=200.0, far=2600.0):
+    """Where the receipt (along +y at x, on the glass) comes within `near` mm of the lens plane: it is drawn up to there."""
+    E, f = np.asarray(cam.E, float), np.asarray(cam.f, float)
+    if f[1] > -1e-3:
+        return far
+    y = E[1] + (near - (x - E[0]) * f[0] + E[2] * f[2]) / f[1]
+    return min(far, y)
+
+
 def _keys(t, keys):
     if t <= keys[0][0]:
         k = keys[0]
@@ -584,25 +594,25 @@ CAM1 = [(85.07, (-300.0, 560.0, 440.0), (-440.0, -170.0), 1.05),
         (94.80, (405.0, 295.0, 378.0), (405.0, -268.0), 1.16),
         (95.55, (560.0, 350.0, 520.0), (590.0, -240.0), 1.05),
         (96.70, (562.0, 352.0, 520.0), (592.0, -238.0), 1.05),
-        (97.22, (-600.0, 450.0, 850.0), (40.0, -20.0), 0.74),          # the reading: dial and tab above the captions
-        (101.09, (-605.0, 455.0, 852.0), (40.0, -20.0), 0.745),
+        (97.22, (-600.0, 450.0, 850.0), (40.0, -32.0), 0.74),          # the reading: dial and tab above the captions
+        (101.09, (-605.0, 455.0, 852.0), (40.0, -32.0), 0.745),
         (101.11, (-650.0, 600.0, 600.0), (-650.0, -150.0), 0.95),      # cut in the dark of the dip
         (104.30, (-648.0, 595.0, 598.0), (-650.0, -150.0), 0.95),
         (105.35, (-655.0, 610.0, 610.0), (-650.0, -140.0), 0.95),
         (108.20, (-655.0, 612.0, 612.0), (-650.0, -138.0), 0.95),
-        (109.10, (300.0, 450.0, 950.0), (-380.0, 40.0), 0.85),         # the comparison: receipt and strip side by side
-        (112.00, (305.0, 455.0, 955.0), (-380.0, 40.0), 0.85),
-        (112.52, (-600.0, 450.0, 850.0), (40.0, -20.0), 0.74),
-        (115.91, (-605.0, 455.0, 852.0), (40.0, -20.0), 0.745)]
+        (109.10, (-1650.0, 350.0, 1250.0), (-450.0, 350.0), 0.93),      # the comparison, from the side: the pay stops, the receipt runs on
+        (112.00, (-1640.0, 356.0, 1244.0), (-450.0, 352.0), 0.93),
+        (112.52, (-600.0, 450.0, 850.0), (40.0, -32.0), 0.74),
+        (115.91, (-605.0, 455.0, 852.0), (40.0, -32.0), 0.745)]
 
 CAM2 = [(142.26, (-380.0, 700.0, 560.0), (-420.0, -40.0, 80.0), 0.82),
         (145.50, (-385.0, 705.0, 562.0), (-420.0, -38.0, 80.0), 0.83),
-        (146.05, (-330.0, 1000.0, 820.0), (-330.0, 368.0, 0.0), 1.0),
-        (151.80, (-326.0, 1004.0, 822.0), (-328.0, 370.0, 0.0), 1.0),
+        (146.05, (-330.0, 1000.0, 820.0), (-330.0, 316.0, -68.0), 1.0),
+        (151.80, (-326.0, 1004.0, 822.0), (-328.2, 317.4, -68.2), 1.0),
         (152.90, (-490.0, 420.0, 260.0), (-440.0, -150.0, 125.0), 0.80),     # the post and its tag, big
         (154.90, (-492.0, 425.0, 262.0), (-440.0, -150.0, 125.0), 0.80),
-        (155.55, (-330.0, 1000.0, 820.0), (-330.0, 368.0, 0.0), 1.0),
-        (157.40, (-326.0, 1004.0, 822.0), (-328.0, 370.0, 0.0), 1.0),
+        (155.55, (-330.0, 1000.0, 820.0), (-330.0, 316.0, -68.0), 1.0),
+        (157.40, (-326.0, 1004.0, 822.0), (-328.2, 317.4, -68.2), 1.0),
         (158.80, (-50.0, 620.0, 470.0), (-50.0, -230.0), 0.95),
         (159.90, (-40.0, 610.0, 465.0), (-40.0, -230.0), 0.96),
         (160.90, (130.0, 540.0, 420.0), (60.0, -230.0), 1.12),
@@ -629,23 +639,24 @@ class Scene:
         kit = self.kit
         cap_v, cap_c, tr = 18.0, 12.0, 0.06
 
-        def two(v, cap):
-            return [(v, cap_v, F_CUT, 800, tr), (cap, cap_c, F_LABB, None, 0.10)]
+        def two(v, cap, cv=cap_v, cc=cap_c):
+            return [(v, cv, F_CUT, 800, tr), (cap, cc, F_LABB, None, 0.10)]
         self.tabs = [
             Tab(kit, two('ABOUT $23,000', 'MEDIAN NEW HOME, 1970'), TAB_HOUSE, '1970', TAG70 - 0.55, TAG70, gone=DIP25 + 0.17, fold=91.55),
             Tab(kit, two('UNDER $9,000 A YEAR', 'MEDIAN HOUSEHOLD, 1970'), TAB_PAY70, '1970', PAY70 - 0.55, PAY70, gone=DIP25 + 0.17, fold=95.25),
-            Tab(kit, [('5.4' + DOT + '1970', 50.0, F_CUT, 800, 0.08)], TAB_READ, '1970', SWEEP70[1] - 0.75, SWEEP70[1], gone=DIP25 + 0.17, lean=50.0),
-            Tab(kit, two('ABOUT $417,000', 'MEDIAN NEW HOME, 2025'), TAB_REC25, '2025', RECEIPT[1] - 0.45, RECEIPT[1], fold=112.25),
-            Tab(kit, two('ABOUT $87,000 A YEAR', 'MEDIAN HOUSEHOLD, 2025'), TAB_PAY25, '2025', GROW25[1] - 0.45, GROW25[1], fold=112.25),
-            Tab(kit, [('9.5' + DOT + '2025', 50.0, F_CUT, 800, 0.08)], TAB_READ, '2025', SWEEP25[1] - 0.75, SWEEP25[1], lean=50.0),
+            Tab(kit, [('5.4' + DOT + '1970', 58.0, F_CUT, 800, 0.08)], TAB_READ, '1970', SWEEP70[1] - 0.75, SWEEP70[1], gone=DIP25 + 0.17, lean=50.0),
+            Tab(kit, two('ABOUT $417,000', 'MEDIAN NEW HOME, 2025'), TAB_REC25, '2025', RECEIPT[1] - 0.45, RECEIPT[1], fold=107.95),
+            Tab(kit, two('ABOUT $417,000', 'MEDIAN NEW HOME, 2025', 36.0, 22.0), TAB_REC25S, '2025', 108.75, 108.75, fold=111.95, lean=36.0),
+            Tab(kit, two('ABOUT $87,000 A YEAR', 'MEDIAN HOUSEHOLD, 2025', 36.0, 22.0), TAB_PAY25, '2025', GROW25[1] - 0.45, GROW25[1], fold=111.95, lean=36.0),
+            Tab(kit, [('9.5' + DOT + '2025', 58.0, F_CUT, 800, 0.08)], TAB_READ, '2025', SWEEP25[1] - 0.75, SWEEP25[1], lean=50.0),
         ]
         self.stack_tabs = {}
         for era, (sx, sy, yrs, land) in STACKS.items():
             self.stack_tabs[era] = Tab(kit, [('%.1f' % yrs + DOT + era, 22.0, F_CUT, 800, 0.08)], (sx, sy + 92.0, -3.0), era, land - 0.9, land)
         self.index = []
         for i, (word, x) in enumerate(INDEX):
-            p, w = kit.text(word, 0, 0, 17.0, F_LABB, None, 'c', 0.10)
-            self.index.append((word, x, p, w + 36.0))
+            p, w = kit.text(word, 0, 0, 25.0, F_LABB, None, 'c', 0.10)
+            self.index.append((word, x, p, w + 40.0))
         self.receipt = self._receipt_picture()
         self.card2 = self._card2_build()
         self._tag_paths = ts._tag_build(kit)
@@ -760,8 +771,8 @@ class Scene:
                 continue
             Lt = self.tag_len(i, t)
             if i == MED and not y70 and Lt > L + 0.5:
-                y1 = TAG_Y0 + Lt
-                craft.paper(c, kit, craft.rect_path(x - 12, TAG_Y0, x + 12, min(y1, self._cam.E[1] - 150.0), 0.5), through, rec_stock, tile=200, grain=0.35, seed=41)
+                y1 = min(TAG_Y0 + Lt, receipt_clip(self._cam, x))
+                craft.paper(c, kit, craft.rect_path(x - 12, TAG_Y0, x + 12, y1, 0.5), through, rec_stock, tile=200, grain=0.35, seed=41)
                 c.save()
                 c.clipRect(skia.Rect.MakeLTRB(x - 14, TAG_Y0, x + 14, y1))
                 c.translate(x, TAG_Y0)
@@ -940,7 +951,7 @@ class Scene:
             x = STRIP25_X
             out.append(craft.pin_item(cam, x, STRIP_Y0 + 8.0, 0.0, scale=1.25))
             Lt = self.tag_len(MED, t)
-            if RECEIPT[0] <= t and TAG_Y0 + Lt < cam.E[1] - 300.0:
+            if RECEIPT[0] <= t and TAG_Y0 + Lt < receipt_clip(cam, HOUSES[MED][0]) - 150.0:
                 out.append(roll_item(cam, HOUSES[MED][0], TAG_Y0 + Lt + 15.0, r=15.0, width=26.0))
             Ls = self.strip_len(MED, t)
             if GROW25[0] <= t < GROW25[1] + 0.4:
@@ -953,6 +964,8 @@ class Scene:
 
     def standing_ch2(self, cam, t):
         kit = self.kit
+        if t >= GOODS_OFF:                   # off the top of the frame by now: only the stacks stay on the glass
+            return self.stack_items(cam, t, ('1970', '2025'))
         out = [house_item(cam, HOUSE2[0], HOUSE2[1], 200.0, kit)]
         # the price post and its tag on a thread
         px, py = POST
@@ -962,9 +975,6 @@ class Scene:
         zn = NOTCH[0] + NOTCH[1] * lifts
         sway = 2.5 * math.sin(2 * math.pi * 0.7 * t) * math.exp(-max(0.0, t - LIFTS[-1]) / 2.0) if t > LIFTS[0] else 0.8 * math.sin(2 * math.pi * 0.5 * t)
         out.append(self.hang_tag(cam, px + 2.0, py + 8.0, zn, sway))
-        if t >= GOODS_OFF:
-            out += self.stack_items(cam, t, ('1970', '2025'))
-            return out
         # lumber, stakes, buyers
         if t >= BUILD - 0.45:
             u = eout(clamp((t - (BUILD - 0.45)) / 0.45), 2.6)
@@ -1004,12 +1014,7 @@ class Scene:
         return out
 
     def standing_ch3(self, cam, t):
-        out = [house_item(cam, HOUSE2[0], HOUSE2[1], 200.0, self.kit)]
-        px, py = POST
-        out.append(craft.mesh_item(cam, [m.moved(None, (px, py, 0.0)) for m in _post_meshes()], at=(px, py, 120.0)))
-        out.append(self.hang_tag(cam, px + 2.0, py + 8.0, NOTCH[0] + 3 * NOTCH[1], 0.6 * math.sin(2 * math.pi * 0.5 * t)))
-        out += self.stack_items(cam, t, ('1970', '2025', '1981'))
-        return out
+        return self.stack_items(cam, t, ('1970', '2025', '1981'))
 
     def stack_items(self, cam, t, eras):
         kit = self.kit
@@ -1137,7 +1142,7 @@ class Scene:
             strap = skia.Path()
             strap.addRect(skia.Rect.MakeLTRB(cx + h * 0.16, hy + hr * 1.6, cx + h * 0.20, h * 0.52))
             p = skia.Op(p, skia.Op(bag, strap, skia.PathOp.kUnion_PathOp), skia.PathOp.kUnion_PathOp)
-        alb = [(0.20, 0.17, 0.14), (0.14, 0.16, 0.20), (0.24, 0.15, 0.12)][k % 3]
+        alb = [(0.11, 0.095, 0.08), (0.075, 0.09, 0.12), (0.14, 0.085, 0.07)][k % 3]
         seam = skia.Path()                                           # the coat's front edge and a collar, scored in the card
         seam.moveTo(cx, hy + hr * 1.3)
         seam.lineTo(cx, h * 0.74)
@@ -1154,7 +1159,7 @@ class Scene:
 
     def index_item(self, cam, x, p, w, u):
         """An index tab clipped to the table's front edge, standing up off it."""
-        h = 48.0
+        h = 64.0
         y = GLASS[3] + 8.0
 
         def ink_fn(c, rgb):
@@ -1164,7 +1169,7 @@ class Scene:
         lp.addPath(p, w / 2, h * 0.64 + 6.0)
         p_shift = lp
         alb = (0.92, 0.86, 0.66)
-        it = card_item(cam, self.kit, (x, y + 120.0 * (1 - u)), 0.0, w, h, path, alb, lean=8.0,
+        it = card_item(cam, self.kit, (x, y + 45.0 * (1 - u)), 0.0, w, h, path, alb, lean=8.0,
                        ink_fn=lambda c, rgb: c.drawPath(p_shift, fill(lin4(*(np.asarray((0.10, 0.09, 0.08)) * 1.0)))))
         return it
 
@@ -1214,25 +1219,32 @@ class Scene:
 def _events():
     ev = [(DIP70, 'lamp dips; comes back gold (1970)'),
           (HOUSES_IN, 'five paper houses slide in, in order of price (paper slide x5)'),
-          (88.30, 'flip tab stands up (blank)'),
+          (TAG70 - 0.55, 'flip tab stands up (blank)'),
           (TAG70, 'flip: ABOUT $23,000 / MEDIAN NEW HOME, 1970'),
           (STRIPS_IN, 'five pay strips slide in (paper slide x5)'),
-          (92.55, 'flip tab stands up (blank)'),
+          (91.55, 'tab laid face down (card tap)'),
+          (PAY70 - 0.55, 'flip tab stands up (blank)'),
           (PIN70, 'brass pin into the median pay strip'),
           (PAY70, 'flip: UNDER $9,000 A YEAR / MEDIAN HOUSEHOLD, 1970'),
           (TEAR, 'tear: a tenth torn off the pay strip'),
           (INTO_ENV[1], 'the tenth slips into the savings envelope'),
-          (97.20, 'flip tab stands up (blank)')]
+          (95.25, 'tab laid face down (card tap)'),
+          (SWEEP70[1] - 0.75, 'flip tab stands up (blank)')]
     ev += [(round(x, 3), 'clock hand steps one year (tick)') for x in tick_times(SWEEP70[0], SWEEP70[1], 5.4)]
     ev += [(SWEEP70[1], 'flip: 5.4 \u00b7 1970'),
            (DIP25, 'lamp dips; comes back teal (2025); the other houses and strips are gone'),
            (RECEIPT[0], 'receipt starts unrolling towards the lens (paper roll)'),
+           (RECEIPT[1] - 0.45, 'flip tab stands up (blank)'),
            (RECEIPT[1], 'flip: ABOUT $417,000 / MEDIAN NEW HOME, 2025'),
-           (108.70, 'flip tab stands up (blank)'),
+           (107.95, 'tab laid face down (card tap)'),
+           (108.75, 'side view: the $417,000 label stands up under the receipt, already showing (card)'),
+           (GROW25[1] - 0.45, 'flip tab stands up (blank)'),
            (GROW25[0], 'pay strip unrolls (paper roll, shorter)'),
            (GROW25[1], 'flip: ABOUT $87,000 A YEAR / MEDIAN HOUSEHOLD, 2025')]
     ev += [(round(x, 3), 'clock hand steps one year (tick)') for x in tick_times(SWEEP25[0], SWEEP25[1], 9.5)]
-    ev += [(SWEEP25[1], 'flip: 9.5 \u00b7 2025'),
+    ev += [(111.95, 'both labels laid face down (card tap x2)'),
+           (SWEEP25[1] - 0.75, 'flip tab stands up (blank)'),
+           (SWEEP25[1], 'flip: 9.5 \u00b7 2025'),
            (142.26, 'cut from the overhead blueprint to the low table'),
            (BUILD, 'lumber set down (wood on glass, three boards)'),
            (LAND, 'land parcel slides in; four survey stakes tapped in (x4, 0.09 s apart)'),
