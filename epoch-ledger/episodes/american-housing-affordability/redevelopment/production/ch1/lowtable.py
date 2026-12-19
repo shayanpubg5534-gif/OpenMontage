@@ -105,6 +105,61 @@ CARD2_AT = (350.0, 262.0, -2.0)
 GOODS_OFF = 157.58               # the lumber, the land, the buyers and the index tabs are gone when the pay comes in
 
 
+# the 2025 comparison (f3): weights that are exactly 0 outside 103.5..112.52 s
+SIDE = (108.20, 109.10, 112.00, 112.52)      # the side view: the bands widen as the camera goes round, narrow as it comes back
+POOL = (103.50, 104.50, 112.00, 112.52)      # the warm pool of lamp light on the desk beyond the glass
+HOUSE_LIFT = (108.30, 108.62, 112.10, 112.45)   # the median house is lifted off the glass and out of frame for the side view, then set back
+POOL_RGB = (1.00, 0.70, 0.40)                # a warm desk lamp (linear)
+DESK = (-1700.0, -2000.0, 2600.0, 3400.0)    # the desk the light table stands on (mm)
+
+
+def _win(t, w):
+    """0 before w[0], up to 1 by w[1], 1 until w[2], back to 0 by w[3]; exactly 0 outside (w[0], w[3])."""
+    a, b, c_, d = w
+    if t <= a or t >= d:
+        return 0.0
+    if t < b:
+        return ss((t - a) / (b - a))
+    if t > c_:
+        return 1.0 - ss((t - c_) / (d - c_))
+    return 1.0
+
+
+def _clip_front(poly, cam, near=150.0):
+    """The part of a polygon on the table that lies at least `near` mm in front of the lens (Sutherland-Hodgman)."""
+    E, f = np.asarray(cam.E, float), np.asarray(cam.f, float)
+    k = float(f @ E) + near
+
+    def dist(p):
+        return f[0] * p[0] + f[1] * p[1] - k
+    out = []
+    n = len(poly)
+    for i in range(n):
+        p, q = poly[i], poly[(i + 1) % n]
+        dp, dq = dist(p), dist(q)
+        if dp >= 0:
+            out.append(p)
+        if (dp >= 0) != (dq >= 0):
+            u = dp / (dp - dq)
+            out.append((p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])))
+    return out
+
+
+def _lifted(make, cam, z, *args, **kw):
+    """An Item made by `make`, lifted z mm off the glass: drawn from a camera lowered by z, its shadow fading."""
+    low = craft.Cam(cam.W, cam.H, np.asarray(cam.E, float) - np.array((0.0, 0.0, z)), cam.r, cam.u, cam.f, cam.F)
+    it = make(low, *args, **kw)
+    a = clamp(1.0 - z / 160.0)
+
+    def shadow(c, through):
+        if a > 0.01 and it.shadow is not None:
+            c.saveLayer(None, fill(skia.Color4f(0, 0, 0, a)))
+            it.shadow(c, through)
+            c.restore()
+    return craft.Item(it.key, lambda c, cam_, light: it.draw(c, low, light),
+                      (lambda c, cam_, code: it.depth(c, low, code)) if it.depth is not None else None, shadow)
+
+
 def _ease_spring(u, k=0.18):
     """0 -> 1 with a small overshoot, for a hand that steps."""
     if u <= 0:
@@ -760,6 +815,8 @@ class Scene:
     def flat_ch1(self, c, t, through):
         kit = self.kit
         y70 = self.in_1970(t)
+        if _win(t, SIDE) > 0:
+            self._desk(c, through, _win(t, SIDE))
         # tags in front of the houses
         tag_stock = (_e(0.12), _e(0.10), _e(0.07)) if through else (rd.LEDGER[0] / 255, rd.LEDGER[1] / 255, rd.LEDGER[2] / 255)
         rec_stock = (_e(0.30), _e(0.30), _e(0.28)) if through else (0.93, 0.93, 0.90)
@@ -770,7 +827,9 @@ class Scene:
             if s is None:
                 continue
             Lt = self.tag_len(i, t)
-            if i == MED and not y70 and Lt > L + 0.5:
+            if i == MED and not y70 and Lt > L + 0.5 and _win(t, SIDE) > 0:
+                self._receipt_wide(c, x, min(TAG_Y0 + Lt, receipt_clip(self._cam, x)), through, _win(t, SIDE))
+            elif i == MED and not y70 and Lt > L + 0.5:
                 y1 = min(TAG_Y0 + Lt, receipt_clip(self._cam, x))
                 craft.paper(c, kit, craft.rect_path(x - 12, TAG_Y0, x + 12, y1, 0.5), through, rec_stock, tile=200, grain=0.35, seed=41)
                 c.save()
@@ -796,6 +855,8 @@ class Scene:
             stock = (_e(0.09), _e(0.10), _e(0.07)) if through else (0.80, 0.86, 0.74)
             if i == MED and y70 and t >= TEAR:
                 self._strip(c, x, STRIP_Y0, L, STRIP_W, through, stock, (38, 60, 44), segs=10, seed=50 + i, show=(0.0, 0.9))
+            elif not y70 and _win(t, SIDE) > 0:
+                self._strip_wide(c, STRIP25_X, STRIP_Y0, Ls, through, _win(t, SIDE), seed=50 + i)
             elif not y70:
                 self._strip(c, STRIP25_X, STRIP_Y0, Ls, STRIP_W, through, stock, (38, 60, 44), segs=0, seed=50 + i)
             else:
@@ -818,6 +879,84 @@ class Scene:
         self.ck._envelope(c, ENVELOPE, through)
         # the dial, its sectors and the hand
         self.draw_dial(c, t, through)
+
+    # ---- the 2025 comparison (f3) ---------------------------------------------------------------------------------
+    def _band(self, c, x, y0, y1, hw, through, stock_t, stock_c, ws, seed):
+        """A paper band lying on the glass and running on over the desk: lighter stock, a visible edge and shadow."""
+        u = 1.0 + 2.0 * ws
+        r = craft.rect_path(x - hw, y0, x + hw, y1, 0.6 * u)
+        craft.paper(c, self.kit, r, through, stock_t if through else stock_c, unit=u, tile=220, grain=0.45, seed=seed,
+                    curl=((1.0, 0.0), 0.5), shadow=0.40 + 0.20 * ws, lift=2.0 * ws, edge=1.0 + 0.8 * ws)
+        if not through:                                  # the cut edges, a hair darker where the band meets the glass
+            e = stroke(skia.Color4f(0, 0, 0, 0.30 * ws), 0.9 * u)
+            c.drawLine(x - hw, y0, x - hw, y1, e)
+            c.drawLine(x + hw, y0, x + hw, y1, e)
+
+    def _receipt_wide(self, c, x, y1, through, ws):
+        k = 1.0 + 2.0 * ws
+        hw = 12.0 * k
+        self._band(c, x, TAG_Y0, y1, hw, through, (_e(0.30 + 0.16 * ws), _e(0.30 + 0.16 * ws), _e(0.28 + 0.15 * ws)),
+                   (lerp(0.93, 0.97, ws), lerp(0.93, 0.96, ws), lerp(0.90, 0.92, ws)), ws, 41)
+        c.save()
+        c.clipRect(skia.Rect.MakeLTRB(x - hw + 2.0 * k, TAG_Y0, x + hw - 2.0 * k, y1))
+        c.translate(x, TAG_Y0)
+        c.scale(k, 1.0)
+        c.saveLayer(None, fill(skia.Color4f(0, 0, 0, 0.75 if through else 0.55)))
+        c.drawPicture(self.receipt)
+        c.restore()
+        c.restore()
+
+    def _strip_wide(self, c, x, y0, Ls, through, ws, seed):
+        hw = STRIP_W / 2 * (1.0 + 2.0 * ws)
+        self._band(c, x, y0, y0 + Ls, hw, through, (_e(0.09 + 0.12 * ws), _e(0.10 + 0.13 * ws), _e(0.07 + 0.09 * ws)),
+                   (lerp(0.80, 0.90, ws), lerp(0.86, 0.94, ws), lerp(0.74, 0.83, ws)), ws, seed)
+        per = stroke(skia.Color4f(0, 0, 0, 0.30 * ws) if through else ts._b4((38, 60, 44), 0.40 * ws), 1.0)
+        per.setPathEffect(skia.DashPathEffect.Make([3.0, 3.0], 0))
+        c.drawLine(x - hw + 6.0, y0 + 24.0, x + hw - 6.0, y0 + 24.0, per)
+
+    def _desk(self, c, through, ws):
+        """The desk the table stands on, beyond its wooden frame, so the receipt has wood to run out over."""
+        g = self.lt.glass
+        x0, y0, x1, y1 = DESK
+        poly = _clip_front([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], self._cam)
+        if len(poly) < 3:
+            return
+        p = craft.poly(poly)
+        p = skia.Op(p, g._wood_path(), skia.PathOp.kDifference_PathOp)
+        gl = skia.Path()
+        gl.addRect(skia.Rect.MakeLTRB(*g.rect))
+        p = skia.Op(p, gl, skia.PathOp.kDifference_PathOp)
+        if through:
+            c.drawPath(p, fill(skia.Color4f(0, 0, 0, ws)))
+        else:
+            wp = skia.Paint(g.wood)
+            wp.setAlphaf(ws)
+            c.drawPath(p, wp)
+
+    @staticmethod
+    def _house_z(t):
+        """Height of the lifted house (mm), None while it is away."""
+        a, b, c_, d = HOUSE_LIFT
+        if t < b:
+            return 600.0 * ein(clamp((t - a) / (b - a)), 2.0)
+        if t < c_:
+            return None
+        return 600.0 * (1.0 - eout(clamp((t - c_) / (d - c_)), 2.4))
+
+    def _pool(self, L, cam, wp):
+        """A warm pool of lamp light on the desk and the table's frame beyond the glass (not on the glass)."""
+        X, Y, Z, far = cam.plane(1)
+        C, cov = craft.read_lin(self.kit.sC)
+        K, A = craft.read_lin(self.lt.sS)
+        din, dout = craft.rect_dist(X, Y, GLASS)
+        out = np.clip(dout / 25.0, 0.0, 1.0).astype(np.float32)
+        spill = 0.80 * np.exp(-dout / 420.0)
+        lampp = 0.60 * np.exp(-((X + 420.0) ** 2 + (Y - 1050.0) ** 2) / (2 * 650.0 ** 2))
+        w = ((spill + lampp) * out).astype(np.float32) * np.float32(wp)
+        w[far] = 0.0
+        w *= (1.0 - A)
+        L += C * (w[..., None] * np.asarray(POOL_RGB, np.float32))
+        return L
 
     def draw_dial(self, c, t, through):
         kit, b = self.kit, self.ck.b
@@ -942,6 +1081,11 @@ class Scene:
             s = self.house_slide(i, t)
             if s is None:
                 continue
+            if not y70 and HOUSE_LIFT[0] <= t < HOUSE_LIFT[3]:
+                z = self._house_z(t)
+                if z is not None:
+                    out.append(_lifted(house_item, cam, z, x, HOUSE_Y, w, kit, slide=s))
+                continue
             out.append(house_item(cam, x, HOUSE_Y, w, kit, slide=s))
         if y70 and t >= PIN70 - 0.28:
             x, L = STRIPS[MED]
@@ -954,7 +1098,11 @@ class Scene:
             if RECEIPT[0] <= t and TAG_Y0 + Lt < receipt_clip(cam, HOUSES[MED][0]) - 150.0:
                 out.append(roll_item(cam, HOUSES[MED][0], TAG_Y0 + Lt + 15.0, r=15.0, width=26.0))
             Ls = self.strip_len(MED, t)
-            if GROW25[0] <= t < GROW25[1] + 0.4:
+            if GROW25[0] <= t < GROW25[1] + 0.4 and _win(t, SIDE) > 0:
+                ws = _win(t, SIDE)
+                out.append(roll_item(cam, x, STRIP_Y0 + Ls + 9.0 * (1 + ws), r=9.0 * (1 + ws), width=round(32.0 * (1 + 2 * ws), 1),
+                                     rgb=(lerp(0.80, 0.90, ws), lerp(0.86, 0.94, ws), lerp(0.74, 0.83, ws))))
+            elif GROW25[0] <= t < GROW25[1] + 0.4:
                 out.append(roll_item(cam, x, STRIP_Y0 + Ls + 9.0, r=9.0, width=32.0, rgb=(0.80, 0.86, 0.74)))
         for tb in self.tabs:
             it = tb.item(cam, t)
@@ -1198,6 +1346,9 @@ class Scene:
         if t < DIP70 + 5 / 30.0:                     # the clock shot's table, as the lamp goes down
             self.ck.years = None
             return self.lt.light(cam, lambda c, th: self.ck.draw_table(c, t, th), self.ck.standing(cam, t), self.ck.look(t))
+        if t < 120.0 and _win(t, POOL) > 0:
+            L = self.lt.light(cam, lambda c, th: self.flat_ch1(c, t, th), self.standing_ch1(cam, t), self.look(t))
+            return self._pool(L, cam, _win(t, POOL))
         if t < 120.0:
             flat, items = (lambda c, th: self.flat_ch1(c, t, th)), self.standing_ch1(cam, t)
         elif t < 190.0:
