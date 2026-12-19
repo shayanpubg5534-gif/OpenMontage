@@ -1,0 +1,251 @@
+{
+ "episode": "american-housing-affordability",
+ "test": "T3",
+ "duration": 56.333,
+ "words": "/home/user/OpenMontage/epoch-ledger/episodes/american-housing-affordability/phase7/anim/data/pacing/T3_words.json",
+ "shots": [
+  {
+   "id": "porch",
+   "t0": 0.0,
+   "t1": 3.798,
+   "pace": "character"
+  },
+  {
+   "id": "street",
+   "t0": 3.798,
+   "t1": 22.949,
+   "pace": "mechanism"
+  },
+  {
+   "id": "porch_payment",
+   "t0": 22.949,
+   "t1": 31.5,
+   "pace": "character"
+  },
+  {
+   "id": "deadbolt",
+   "t0": 31.5,
+   "t1": 33.884,
+   "pace": "transition"
+  },
+  {
+   "id": "street_2",
+   "t0": 33.884,
+   "t1": 56.333,
+   "pace": "mechanism"
+  }
+ ],
+ "events": [
+  {
+   "id": "T3e0",
+   "t": 0.0,
+   "medium": "cut"
+  },
+  {
+   "id": "T3e1",
+   "t": 3.798,
+   "medium": "cut"
+  },
+  {
+   "id": "T3e2",
+   "t": 4.998,
+   "medium": "data"
+  },
+  {
+   "id": "T3e3",
+   "t": 5.398,
+   "medium": "camera",
+   "motivated": "crane up to see the whole street"
+  },
+  {
+   "id": "T3e4",
+   "t": 7.118,
+   "medium": "data"
+  },
+  {
+   "id": "T3e5",
+   "t": 7.318,
+   "medium": "camera",
+   "motivated": "slow push across the count"
+  },
+  {
+   "id": "T3e6",
+   "t": 14.984,
+   "medium": "data"
+  },
+  {
+   "id": "T3e7",
+   "t": 15.384,
+   "medium": "graphic"
+  },
+  {
+   "id": "T3e8",
+   "t": 18.064,
+   "medium": "data"
+  },
+  {
+   "id": "T3e9",
+   "t": 22.949,
+   "medium": "cut"
+  },
+  {
+   "id": "T3e10",
+   "t": 23.559,
+   "medium": "data"
+  },
+  {
+   "id": "T3e11",
+   "t": 24.939,
+   "medium": "data"
+  },
+  {
+   "id": "T3e12",
+   "t": 28.719,
+   "medium": "data"
+  },
+  {
+   "id": "T3e13",
+   "t": 31.5,
+   "medium": "cut"
+  },
+  {
+   "id": "T3e14",
+   "t": 32.74,
+   "medium": "prop"
+  },
+  {
+   "id": "T3e15",
+   "t": 33.884,
+   "medium": "cut"
+  },
+  {
+   "id": "T3e16",
+   "t": 33.984,
+   "medium": "camera",
+   "motivated": "push in to the stem as owners stay put"
+  },
+  {
+   "id": "T3e17",
+   "t": 35.714,
+   "medium": "graphic"
+  },
+  {
+   "id": "T3e18",
+   "t": 37.214,
+   "medium": "prop"
+  },
+  {
+   "id": "T3e19",
+   "t": 38.194,
+   "medium": "character-action"
+  },
+  {
+   "id": "T3e20",
+   "t": 40.353,
+   "medium": "camera",
+   "motivated": "pull back for the rate gap"
+  },
+  {
+   "id": "T3e21",
+   "t": 40.953,
+   "medium": "data"
+  },
+  {
+   "id": "T3e22",
+   "t": 46.347,
+   "medium": "data"
+  },
+  {
+   "id": "T3e23",
+   "t": 47.847,
+   "medium": "camera",
+   "motivated": "a slow orbit as the coral flags spread"
+  }
+ ],
+ "text": [
+  {
+   "text": "END OF 2021, 64%, of outstanding mortgages under 4%",
+   "t0": 7.018,
+   "t1": 14.384,
+   "role": "key"
+  },
+  {
+   "text": "19 of 30 houses, 63%, each house, 1/30, rounded",
+   "t0": 9.158,
+   "t1": 14.384,
+   "role": "support"
+  },
+  {
+   "text": "under 4%, 4% to under 6%, 6% or higher",
+   "t0": 11.498,
+   "t1": 22.949,
+   "role": "support"
+  },
+  {
+   "text": "MID-2026, about half, of outstanding mortgages under 4% (49%)",
+   "t0": 14.684,
+   "t1": 22.949,
+   "role": "key"
+  },
+  {
+   "text": "15 of 30 houses, 50%, each house, 1/30, rounded",
+   "t0": 15.784,
+   "t1": 22.949,
+   "role": "support"
+  },
+  {
+   "text": "6.1% new purchase loans Q4 2025, 4.4% average outstanding mid-2026",
+   "t0": 18.064,
+   "t1": 22.949,
+   "role": "key"
+  },
+  {
+   "text": "Same balance, monthly payment, 30-year fixed, principal and interest",
+   "t0": 23.249,
+   "t1": 31.5,
+   "role": "key"
+  },
+  {
+   "text": "3%, 6%, about 42% more each month",
+   "t0": 23.559,
+   "t1": 31.5,
+   "role": "key"
+  },
+  {
+   "text": "lock-in",
+   "t0": 32.86,
+   "t1": 33.884,
+   "role": "key"
+  },
+  {
+   "text": "MEASURED, THE RATE GAP, 6.1%, 4.4%",
+   "t0": 40.953,
+   "t1": 46.047,
+   "role": "key"
+  },
+  {
+   "text": "INFERRED, FEWER LISTINGS, ghost signs: homes kept off the market, how many is not measured",
+   "t0": 42.693,
+   "t1": 47.387,
+   "role": "support"
+  },
+  {
+   "text": "LOANS AT 6% OR MORE, 7.8%, 22.5%, end of 2021, mid-2026",
+   "t0": 46.347,
+   "t1": 56.333,
+   "role": "key"
+  },
+  {
+   "text": "2, 7 of 30 houses, more than 1 in 5",
+   "t0": 48.847,
+   "t1": 56.333,
+   "role": "support"
+  },
+  {
+   "text": "FHFA, National Mortgage Database (outstanding loans)",
+   "t0": 3.798,
+   "t1": 56.333,
+   "role": "support"
+  }
+ ]
+}

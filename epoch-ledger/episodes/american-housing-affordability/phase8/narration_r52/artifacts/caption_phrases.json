@@ -1,0 +1,12419 @@
+[
+ {
+  "start": 0.1,
+  "end": 1.48,
+  "text": "Nine and a half years.",
+  "words": [
+   {
+    "word": "Nine",
+    "start": 0.1,
+    "end": 0.46
+   },
+   {
+    "word": "and",
+    "start": 0.46,
+    "end": 0.8
+   },
+   {
+    "word": "a",
+    "start": 0.8,
+    "end": 0.9
+   },
+   {
+    "word": "half",
+    "start": 0.9,
+    "end": 1.16
+   },
+   {
+    "word": "years.",
+    "start": 1.16,
+    "end": 1.48
+   }
+  ]
+ },
+ {
+  "start": 2.34,
+  "end": 3.66,
+  "text": "Not to pay off a house.",
+  "words": [
+   {
+    "word": "Not",
+    "start": 2.34,
+    "end": 2.52
+   },
+   {
+    "word": "to",
+    "start": 2.52,
+    "end": 2.7
+   },
+   {
+    "word": "pay",
+    "start": 2.7,
+    "end": 2.9
+   },
+   {
+    "word": "off",
+    "start": 2.9,
+    "end": 3.12
+   },
+   {
+    "word": "a",
+    "start": 3.12,
+    "end": 3.36
+   },
+   {
+    "word": "house.",
+    "start": 3.36,
+    "end": 3.66
+   }
+  ]
+ },
+ {
+  "start": 4.453,
+  "end": 6.373,
+  "text": "Just to save the down payment.",
+  "words": [
+   {
+    "word": "Just",
+    "start": 4.453,
+    "end": 4.693
+   },
+   {
+    "word": "to",
+    "start": 4.693,
+    "end": 4.933
+   },
+   {
+    "word": "save",
+    "start": 4.933,
+    "end": 5.333
+   },
+   {
+    "word": "the",
+    "start": 5.333,
+    "end": 5.713
+   },
+   {
+    "word": "down",
+    "start": 5.713,
+    "end": 6.053
+   },
+   {
+    "word": "payment.",
+    "start": 6.053,
+    "end": 6.373
+   }
+  ]
+ },
+ {
+  "start": 7.273,
+  "end": 7.813,
+  "text": "That's a model,",
+  "words": [
+   {
+    "word": "That's",
+    "start": 7.273,
+    "end": 7.473
+   },
+   {
+    "word": "a",
+    "start": 7.473,
+    "end": 7.553
+   },
+   {
+    "word": "model,",
+    "start": 7.553,
+    "end": 7.813
+   }
+  ]
+ },
+ {
+  "start": 8.073,
+  "end": 9.193,
+  "text": "not real savings:",
+  "words": [
+   {
+    "word": "not",
+    "start": 8.073,
+    "end": 8.273
+   },
+   {
+    "word": "real",
+    "start": 8.273,
+    "end": 8.633
+   },
+   {
+    "word": "savings:",
+    "start": 8.633,
+    "end": 9.193
+   }
+  ]
+ },
+ {
+  "start": 9.913,
+  "end": 11.893,
+  "text": "a tenth of median household income",
+  "words": [
+   {
+    "word": "a",
+    "start": 9.913,
+    "end": 9.953
+   },
+   {
+    "word": "tenth",
+    "start": 9.953,
+    "end": 10.173
+   },
+   {
+    "word": "of",
+    "start": 10.173,
+    "end": 10.393
+   },
+   {
+    "word": "median",
+    "start": 10.393,
+    "end": 10.593
+   },
+   {
+    "word": "household",
+    "start": 10.593,
+    "end": 11.333
+   },
+   {
+    "word": "income",
+    "start": 11.333,
+    "end": 11.893
+   }
+  ]
+ },
+ {
+  "start": 11.893,
+  "end": 12.453,
+  "text": "a year,",
+  "words": [
+   {
+    "word": "a",
+    "start": 11.893,
+    "end": 12.093
+   },
+   {
+    "word": "year,",
+    "start": 12.093,
+    "end": 12.453
+   }
+  ]
+ },
+ {
+  "start": 12.453,
+  "end": 15.093,
+  "text": "put toward 20% down on the",
+  "words": [
+   {
+    "word": "put",
+    "start": 12.453,
+    "end": 13.013
+   },
+   {
+    "word": "toward",
+    "start": 13.013,
+    "end": 13.313
+   },
+   {
+    "word": "20%",
+    "start": 13.313,
+    "end": 14.153
+   },
+   {
+    "word": "down",
+    "start": 14.153,
+    "end": 14.573
+   },
+   {
+    "word": "on",
+    "start": 14.573,
+    "end": 14.973
+   },
+   {
+    "word": "the",
+    "start": 14.973,
+    "end": 15.093
+   }
+  ]
+ },
+ {
+  "start": 15.093,
+  "end": 16.153,
+  "text": "median new home,",
+  "words": [
+   {
+    "word": "median",
+    "start": 15.093,
+    "end": 15.413
+   },
+   {
+    "word": "new",
+    "start": 15.413,
+    "end": 15.733
+   },
+   {
+    "word": "home,",
+    "start": 15.733,
+    "end": 16.153
+   }
+  ]
+ },
+ {
+  "start": 16.153,
+  "end": 17.893,
+  "text": "in 2025.",
+  "words": [
+   {
+    "word": "in",
+    "start": 16.153,
+    "end": 16.713
+   },
+   {
+    "word": "2025.",
+    "start": 16.713,
+    "end": 17.893
+   }
+  ]
+ },
+ {
+  "start": 19.188,
+  "end": 20.408,
+  "text": "For 1970,",
+  "words": [
+   {
+    "word": "For",
+    "start": 19.188,
+    "end": 19.308
+   },
+   {
+    "word": "1970,",
+    "start": 19.308,
+    "end": 20.408
+   }
+  ]
+ },
+ {
+  "start": 21.228,
+  "end": 24.028,
+  "text": "the same model gives 5.4 years.",
+  "words": [
+   {
+    "word": "the",
+    "start": 21.228,
+    "end": 21.308
+   },
+   {
+    "word": "same",
+    "start": 21.308,
+    "end": 21.608
+   },
+   {
+    "word": "model",
+    "start": 21.608,
+    "end": 21.948
+   },
+   {
+    "word": "gives",
+    "start": 21.948,
+    "end": 22.448
+   },
+   {
+    "word": "5.4",
+    "start": 22.448,
+    "end": 23.628
+   },
+   {
+    "word": "years.",
+    "start": 23.628,
+    "end": 24.028
+   }
+  ]
+ },
+ {
+  "start": 24.794,
+  "end": 28.014,
+  "text": "Yet the math for 1981 gives",
+  "words": [
+   {
+    "word": "Yet",
+    "start": 24.794,
+    "end": 24.954
+   },
+   {
+    "word": "the",
+    "start": 24.954,
+    "end": 25.114
+   },
+   {
+    "word": "math",
+    "start": 25.114,
+    "end": 25.394
+   },
+   {
+    "word": "for",
+    "start": 25.394,
+    "end": 25.674
+   },
+   {
+    "word": "1981",
+    "start": 25.674,
+    "end": 26.894
+   },
+   {
+    "word": "gives",
+    "start": 26.894,
+    "end": 28.014
+   }
+  ]
+ },
+ {
+  "start": 28.014,
+  "end": 30.294,
+  "text": "a heavier monthly payment than in",
+  "words": [
+   {
+    "word": "a",
+    "start": 28.014,
+    "end": 28.214
+   },
+   {
+    "word": "heavier",
+    "start": 28.214,
+    "end": 28.534
+   },
+   {
+    "word": "monthly",
+    "start": 28.534,
+    "end": 29.014
+   },
+   {
+    "word": "payment",
+    "start": 29.014,
+    "end": 29.594
+   },
+   {
+    "word": "than",
+    "start": 29.594,
+    "end": 30.154
+   },
+   {
+    "word": "in",
+    "start": 30.154,
+    "end": 30.294
+   }
+  ]
+ },
+ {
+  "start": 30.294,
+  "end": 31.574,
+  "text": "2025,",
+  "words": [
+   {
+    "word": "2025,",
+    "start": 30.294,
+    "end": 31.574
+   }
+  ]
+ },
+ {
+  "start": 31.574,
+  "end": 34.514,
+  "text": "as a share of household income.",
+  "words": [
+   {
+    "word": "as",
+    "start": 31.574,
+    "end": 32.634
+   },
+   {
+    "word": "a",
+    "start": 32.634,
+    "end": 32.814
+   },
+   {
+    "word": "share",
+    "start": 32.814,
+    "end": 33.094
+   },
+   {
+    "word": "of",
+    "start": 33.094,
+    "end": 33.514
+   },
+   {
+    "word": "household",
+    "start": 33.514,
+    "end": 33.994
+   },
+   {
+    "word": "income.",
+    "start": 33.994,
+    "end": 34.514
+   }
+  ]
+ },
+ {
+  "start": 35.314,
+  "end": 38.434,
+  "text": "Mortgage rates averaged more than 14%.",
+  "words": [
+   {
+    "word": "Mortgage",
+    "start": 35.314,
+    "end": 35.654
+   },
+   {
+    "word": "rates",
+    "start": 35.654,
+    "end": 36.154
+   },
+   {
+    "word": "averaged",
+    "start": 36.154,
+    "end": 36.794
+   },
+   {
+    "word": "more",
+    "start": 36.794,
+    "end": 37.274
+   },
+   {
+    "word": "than",
+    "start": 37.274,
+    "end": 37.494
+   },
+   {
+    "word": "14%.",
+    "start": 37.494,
+    "end": 38.434
+   }
+  ]
+ },
+ {
+  "start": 39.232,
+  "end": 40.812,
+  "text": "But the house itself cost those",
+  "words": [
+   {
+    "word": "But",
+    "start": 39.232,
+    "end": 39.312
+   },
+   {
+    "word": "the",
+    "start": 39.312,
+    "end": 39.412
+   },
+   {
+    "word": "house",
+    "start": 39.412,
+    "end": 39.632
+   },
+   {
+    "word": "itself",
+    "start": 39.632,
+    "end": 40.072
+   },
+   {
+    "word": "cost",
+    "start": 40.072,
+    "end": 40.492
+   },
+   {
+    "word": "those",
+    "start": 40.492,
+    "end": 40.812
+   }
+  ]
+ },
+ {
+  "start": 40.812,
+  "end": 42.452,
+  "text": "buyers less of their income,",
+  "words": [
+   {
+    "word": "buyers",
+    "start": 40.812,
+    "end": 41.272
+   },
+   {
+    "word": "less",
+    "start": 41.272,
+    "end": 41.612
+   },
+   {
+    "word": "of",
+    "start": 41.612,
+    "end": 41.792
+   },
+   {
+    "word": "their",
+    "start": 41.792,
+    "end": 41.992
+   },
+   {
+    "word": "income,",
+    "start": 41.992,
+    "end": 42.452
+   }
+  ]
+ },
+ {
+  "start": 42.872,
+  "end": 43.692,
+  "text": "and in the model,",
+  "words": [
+   {
+    "word": "and",
+    "start": 42.872,
+    "end": 43.152
+   },
+   {
+    "word": "in",
+    "start": 43.152,
+    "end": 43.252
+   },
+   {
+    "word": "the",
+    "start": 43.252,
+    "end": 43.372
+   },
+   {
+    "word": "model,",
+    "start": 43.372,
+    "end": 43.692
+   }
+  ]
+ },
+ {
+  "start": 44.112,
+  "end": 46.072,
+  "text": "their down payment came more than",
+  "words": [
+   {
+    "word": "their",
+    "start": 44.112,
+    "end": 44.252
+   },
+   {
+    "word": "down",
+    "start": 44.252,
+    "end": 44.572
+   },
+   {
+    "word": "payment",
+    "start": 44.572,
+    "end": 45.032
+   },
+   {
+    "word": "came",
+    "start": 45.032,
+    "end": 45.572
+   },
+   {
+    "word": "more",
+    "start": 45.572,
+    "end": 45.852
+   },
+   {
+    "word": "than",
+    "start": 45.852,
+    "end": 46.072
+   }
+  ]
+ },
+ {
+  "start": 46.072,
+  "end": 46.972,
+  "text": "two years sooner.",
+  "words": [
+   {
+    "word": "two",
+    "start": 46.072,
+    "end": 46.292
+   },
+   {
+    "word": "years",
+    "start": 46.292,
+    "end": 46.612
+   },
+   {
+    "word": "sooner.",
+    "start": 46.612,
+    "end": 46.972
+   }
+  ]
+ },
+ {
+  "start": 47.735,
+  "end": 48.375,
+  "text": "Since then,",
+  "words": [
+   {
+    "word": "Since",
+    "start": 47.735,
+    "end": 47.955
+   },
+   {
+    "word": "then,",
+    "start": 47.955,
+    "end": 48.375
+   }
+  ]
+ },
+ {
+  "start": 48.575,
+  "end": 49.695,
+  "text": "the barrier has shifted,",
+  "words": [
+   {
+    "word": "the",
+    "start": 48.575,
+    "end": 48.675
+   },
+   {
+    "word": "barrier",
+    "start": 48.675,
+    "end": 49.015
+   },
+   {
+    "word": "has",
+    "start": 49.015,
+    "end": 49.255
+   },
+   {
+    "word": "shifted,",
+    "start": 49.255,
+    "end": 49.695
+   }
+  ]
+ },
+ {
+  "start": 49.695,
+  "end": 51.895,
+  "text": "from the monthly payment toward the",
+  "words": [
+   {
+    "word": "from",
+    "start": 49.695,
+    "end": 50.275
+   },
+   {
+    "word": "the",
+    "start": 50.275,
+    "end": 50.455
+   },
+   {
+    "word": "monthly",
+    "start": 50.455,
+    "end": 50.815
+   },
+   {
+    "word": "payment",
+    "start": 50.815,
+    "end": 51.315
+   },
+   {
+    "word": "toward",
+    "start": 51.315,
+    "end": 51.675
+   },
+   {
+    "word": "the",
+    "start": 51.675,
+    "end": 51.895
+   }
+  ]
+ },
+ {
+  "start": 51.895,
+  "end": 52.515,
+  "text": "door itself:",
+  "words": [
+   {
+    "word": "door",
+    "start": 51.895,
+    "end": 52.095
+   },
+   {
+    "word": "itself:",
+    "start": 52.095,
+    "end": 52.515
+   }
+  ]
+ },
+ {
+  "start": 53.175,
+  "end": 54.555,
+  "text": "the money it takes to get in.",
+  "words": [
+   {
+    "word": "the",
+    "start": 53.175,
+    "end": 53.275
+   },
+   {
+    "word": "money",
+    "start": 53.275,
+    "end": 53.475
+   },
+   {
+    "word": "it",
+    "start": 53.475,
+    "end": 53.675
+   },
+   {
+    "word": "takes",
+    "start": 53.675,
+    "end": 53.895
+   },
+   {
+    "word": "to",
+    "start": 53.895,
+    "end": 54.175
+   },
+   {
+    "word": "get",
+    "start": 54.175,
+    "end": 54.315
+   },
+   {
+    "word": "in.",
+    "start": 54.315,
+    "end": 54.555
+   }
+  ]
+ },
+ {
+  "start": 55.245,
+  "end": 56.485,
+  "text": "And for one kind of household,",
+  "words": [
+   {
+    "word": "And",
+    "start": 55.245,
+    "end": 55.325
+   },
+   {
+    "word": "for",
+    "start": 55.325,
+    "end": 55.465
+   },
+   {
+    "word": "one",
+    "start": 55.465,
+    "end": 55.685
+   },
+   {
+    "word": "kind",
+    "start": 55.685,
+    "end": 55.845
+   },
+   {
+    "word": "of",
+    "start": 55.845,
+    "end": 56.025
+   },
+   {
+    "word": "household,",
+    "start": 56.025,
+    "end": 56.485
+   }
+  ]
+ },
+ {
+  "start": 56.985,
+  "end": 59.025,
+  "text": "that door has hardly moved in",
+  "words": [
+   {
+    "word": "that",
+    "start": 56.985,
+    "end": 57.145
+   },
+   {
+    "word": "door",
+    "start": 57.145,
+    "end": 57.465
+   },
+   {
+    "word": "has",
+    "start": 57.465,
+    "end": 57.685
+   },
+   {
+    "word": "hardly",
+    "start": 57.685,
+    "end": 58.105
+   },
+   {
+    "word": "moved",
+    "start": 58.105,
+    "end": 58.625
+   },
+   {
+    "word": "in",
+    "start": 58.625,
+    "end": 59.025
+   }
+  ]
+ },
+ {
+  "start": 59.025,
+  "end": 60.205,
+  "text": "nearly 40 years.",
+  "words": [
+   {
+    "word": "nearly",
+    "start": 59.025,
+    "end": 59.325
+   },
+   {
+    "word": "40",
+    "start": 59.325,
+    "end": 59.725
+   },
+   {
+    "word": "years.",
+    "start": 59.725,
+    "end": 60.205
+   }
+  ]
+ },
+ {
+  "start": 63.514,
+  "end": 65.174,
+  "text": "Call it the down-payment clock.",
+  "words": [
+   {
+    "word": "Call",
+    "start": 63.514,
+    "end": 63.714
+   },
+   {
+    "word": "it",
+    "start": 63.714,
+    "end": 63.934
+   },
+   {
+    "word": "the",
+    "start": 63.934,
+    "end": 64.134
+   },
+   {
+    "word": "down-payment",
+    "start": 64.134,
+    "end": 64.754
+   },
+   {
+    "word": "clock.",
+    "start": 64.754,
+    "end": 65.174
+   }
+  ]
+ },
+ {
+  "start": 65.912,
+  "end": 67.972,
+  "text": "It doesn't measure how long people",
+  "words": [
+   {
+    "word": "It",
+    "start": 65.912,
+    "end": 66.012
+   },
+   {
+    "word": "doesn't",
+    "start": 66.012,
+    "end": 66.372
+   },
+   {
+    "word": "measure",
+    "start": 66.372,
+    "end": 66.712
+   },
+   {
+    "word": "how",
+    "start": 66.712,
+    "end": 67.272
+   },
+   {
+    "word": "long",
+    "start": 67.272,
+    "end": 67.572
+   },
+   {
+    "word": "people",
+    "start": 67.572,
+    "end": 67.972
+   }
+  ]
+ },
+ {
+  "start": 67.972,
+  "end": 68.932,
+  "text": "actually saved.",
+  "words": [
+   {
+    "word": "actually",
+    "start": 67.972,
+    "end": 68.512
+   },
+   {
+    "word": "saved.",
+    "start": 68.512,
+    "end": 68.932
+   }
+  ]
+ },
+ {
+  "start": 69.756,
+  "end": 71.256,
+  "text": "It asks how long the saving",
+  "words": [
+   {
+    "word": "It",
+    "start": 69.756,
+    "end": 69.836
+   },
+   {
+    "word": "asks",
+    "start": 69.836,
+    "end": 70.136
+   },
+   {
+    "word": "how",
+    "start": 70.136,
+    "end": 70.436
+   },
+   {
+    "word": "long",
+    "start": 70.436,
+    "end": 70.736
+   },
+   {
+    "word": "the",
+    "start": 70.736,
+    "end": 70.936
+   },
+   {
+    "word": "saving",
+    "start": 70.936,
+    "end": 71.256
+   }
+  ]
+ },
+ {
+  "start": 71.256,
+  "end": 73.456,
+  "text": "would take if nothing else changed.",
+  "words": [
+   {
+    "word": "would",
+    "start": 71.256,
+    "end": 71.516
+   },
+   {
+    "word": "take",
+    "start": 71.516,
+    "end": 71.896
+   },
+   {
+    "word": "if",
+    "start": 71.896,
+    "end": 72.396
+   },
+   {
+    "word": "nothing",
+    "start": 72.396,
+    "end": 72.696
+   },
+   {
+    "word": "else",
+    "start": 72.696,
+    "end": 72.976
+   },
+   {
+    "word": "changed.",
+    "start": 72.976,
+    "end": 73.456
+   }
+  ]
+ },
+ {
+  "start": 74.326,
+  "end": 77.246,
+  "text": "Household income here means everyone in",
+  "words": [
+   {
+    "word": "Household",
+    "start": 74.326,
+    "end": 74.786
+   },
+   {
+    "word": "income",
+    "start": 74.786,
+    "end": 75.286
+   },
+   {
+    "word": "here",
+    "start": 75.286,
+    "end": 75.766
+   },
+   {
+    "word": "means",
+    "start": 75.766,
+    "end": 76.406
+   },
+   {
+    "word": "everyone",
+    "start": 76.406,
+    "end": 76.966
+   },
+   {
+    "word": "in",
+    "start": 76.966,
+    "end": 77.246
+   }
+  ]
+ },
+ {
+  "start": 77.246,
+  "end": 78.286,
+  "text": "the household combined.",
+  "words": [
+   {
+    "word": "the",
+    "start": 77.246,
+    "end": 77.346
+   },
+   {
+    "word": "household",
+    "start": 77.346,
+    "end": 77.826
+   },
+   {
+    "word": "combined.",
+    "start": 77.826,
+    "end": 78.286
+   }
+  ]
+ },
+ {
+  "start": 79.198,
+  "end": 80.958,
+  "text": "The savings earn no interest,",
+  "words": [
+   {
+    "word": "The",
+    "start": 79.198,
+    "end": 79.318
+   },
+   {
+    "word": "savings",
+    "start": 79.318,
+    "end": 79.818
+   },
+   {
+    "word": "earn",
+    "start": 79.818,
+    "end": 80.218
+   },
+   {
+    "word": "no",
+    "start": 80.218,
+    "end": 80.498
+   },
+   {
+    "word": "interest,",
+    "start": 80.498,
+    "end": 80.958
+   }
+  ]
+ },
+ {
+  "start": 80.958,
+  "end": 83.258,
+  "text": "and prices and pay hold still",
+  "words": [
+   {
+    "word": "and",
+    "start": 80.958,
+    "end": 81.618
+   },
+   {
+    "word": "prices",
+    "start": 81.618,
+    "end": 82.038
+   },
+   {
+    "word": "and",
+    "start": 82.038,
+    "end": 82.358
+   },
+   {
+    "word": "pay",
+    "start": 82.358,
+    "end": 82.558
+   },
+   {
+    "word": "hold",
+    "start": 82.558,
+    "end": 82.878
+   },
+   {
+    "word": "still",
+    "start": 82.878,
+    "end": 83.258
+   }
+  ]
+ },
+ {
+  "start": 83.258,
+  "end": 84.058,
+  "text": "while you save.",
+  "words": [
+   {
+    "word": "while",
+    "start": 83.258,
+    "end": 83.598
+   },
+   {
+    "word": "you",
+    "start": 83.598,
+    "end": 83.778
+   },
+   {
+    "word": "save.",
+    "start": 83.778,
+    "end": 84.058
+   }
+  ]
+ },
+ {
+  "start": 84.874,
+  "end": 86.214,
+  "text": "In 1970,",
+  "words": [
+   {
+    "word": "In",
+    "start": 84.874,
+    "end": 85.034
+   },
+   {
+    "word": "1970,",
+    "start": 85.034,
+    "end": 86.214
+   }
+  ]
+ },
+ {
+  "start": 87.034,
+  "end": 88.994,
+  "text": "the median new home sold for",
+  "words": [
+   {
+    "word": "the",
+    "start": 87.034,
+    "end": 87.154
+   },
+   {
+    "word": "median",
+    "start": 87.154,
+    "end": 87.474
+   },
+   {
+    "word": "new",
+    "start": 87.474,
+    "end": 87.814
+   },
+   {
+    "word": "home",
+    "start": 87.814,
+    "end": 88.174
+   },
+   {
+    "word": "sold",
+    "start": 88.174,
+    "end": 88.614
+   },
+   {
+    "word": "for",
+    "start": 88.614,
+    "end": 88.994
+   }
+  ]
+ },
+ {
+  "start": 88.994,
+  "end": 90.574,
+  "text": "about $23,000,",
+  "words": [
+   {
+    "word": "about",
+    "start": 88.994,
+    "end": 89.254
+   },
+   {
+    "word": "$23,000,",
+    "start": 89.254,
+    "end": 90.574
+   }
+  ]
+ },
+ {
+  "start": 91.114,
+  "end": 93.454,
+  "text": "and the median household earned under",
+  "words": [
+   {
+    "word": "and",
+    "start": 91.114,
+    "end": 91.494
+   },
+   {
+    "word": "the",
+    "start": 91.494,
+    "end": 91.614
+   },
+   {
+    "word": "median",
+    "start": 91.614,
+    "end": 91.894
+   },
+   {
+    "word": "household",
+    "start": 91.894,
+    "end": 92.514
+   },
+   {
+    "word": "earned",
+    "start": 92.514,
+    "end": 93.034
+   },
+   {
+    "word": "under",
+    "start": 93.034,
+    "end": 93.454
+   }
+  ]
+ },
+ {
+  "start": 93.454,
+  "end": 94.794,
+  "text": "9,000 a year.",
+  "words": [
+   {
+    "word": "9,000",
+    "start": 93.454,
+    "end": 94.394
+   },
+   {
+    "word": "a",
+    "start": 94.394,
+    "end": 94.554
+   },
+   {
+    "word": "year.",
+    "start": 94.554,
+    "end": 94.794
+   }
+  ]
+ },
+ {
+  "start": 95.499,
+  "end": 96.779,
+  "text": "Save a tenth of that each",
+  "words": [
+   {
+    "word": "Save",
+    "start": 95.499,
+    "end": 95.739
+   },
+   {
+    "word": "a",
+    "start": 95.739,
+    "end": 95.899
+   },
+   {
+    "word": "tenth",
+    "start": 95.899,
+    "end": 96.079
+   },
+   {
+    "word": "of",
+    "start": 96.079,
+    "end": 96.279
+   },
+   {
+    "word": "that",
+    "start": 96.279,
+    "end": 96.499
+   },
+   {
+    "word": "each",
+    "start": 96.499,
+    "end": 96.779
+   }
+  ]
+ },
+ {
+  "start": 96.779,
+  "end": 97.199,
+  "text": "year,",
+  "words": [
+   {
+    "word": "year,",
+    "start": 96.779,
+    "end": 97.199
+   }
+  ]
+ },
+ {
+  "start": 97.479,
+  "end": 100.139,
+  "text": "and the clock reads 5.4 years.",
+  "words": [
+   {
+    "word": "and",
+    "start": 97.479,
+    "end": 97.699
+   },
+   {
+    "word": "the",
+    "start": 97.699,
+    "end": 97.819
+   },
+   {
+    "word": "clock",
+    "start": 97.819,
+    "end": 98.099
+   },
+   {
+    "word": "reads",
+    "start": 98.099,
+    "end": 98.619
+   },
+   {
+    "word": "5.4",
+    "start": 98.619,
+    "end": 99.799
+   },
+   {
+    "word": "years.",
+    "start": 99.799,
+    "end": 100.139
+   }
+  ]
+ },
+ {
+  "start": 100.952,
+  "end": 102.392,
+  "text": "In 2025,",
+  "words": [
+   {
+    "word": "In",
+    "start": 100.952,
+    "end": 101.092
+   },
+   {
+    "word": "2025,",
+    "start": 101.092,
+    "end": 102.392
+   }
+  ]
+ },
+ {
+  "start": 103.232,
+  "end": 105.192,
+  "text": "the median new home sold for",
+  "words": [
+   {
+    "word": "the",
+    "start": 103.232,
+    "end": 103.332
+   },
+   {
+    "word": "median",
+    "start": 103.332,
+    "end": 103.692
+   },
+   {
+    "word": "new",
+    "start": 103.692,
+    "end": 104.032
+   },
+   {
+    "word": "home",
+    "start": 104.032,
+    "end": 104.412
+   },
+   {
+    "word": "sold",
+    "start": 104.412,
+    "end": 104.832
+   },
+   {
+    "word": "for",
+    "start": 104.832,
+    "end": 105.192
+   }
+  ]
+ },
+ {
+  "start": 105.192,
+  "end": 107.912,
+  "text": "about $417,000,",
+  "words": [
+   {
+    "word": "about",
+    "start": 105.192,
+    "end": 105.452
+   },
+   {
+    "word": "$417,000,",
+    "start": 105.452,
+    "end": 107.912
+   }
+  ]
+ },
+ {
+  "start": 107.912,
+  "end": 111.972,
+  "text": "against a household income of about 87,000.",
+  "words": [
+   {
+    "word": "against",
+    "start": 107.912,
+    "end": 108.552
+   },
+   {
+    "word": "a",
+    "start": 108.552,
+    "end": 108.772
+   },
+   {
+    "word": "household",
+    "start": 108.772,
+    "end": 109.212
+   },
+   {
+    "word": "income",
+    "start": 109.212,
+    "end": 109.752
+   },
+   {
+    "word": "of",
+    "start": 109.752,
+    "end": 110.392
+   },
+   {
+    "word": "about",
+    "start": 110.392,
+    "end": 110.652
+   },
+   {
+    "word": "87,000.",
+    "start": 110.652,
+    "end": 111.972
+   }
+  ]
+ },
+ {
+  "start": 112.682,
+  "end": 114.522,
+  "text": "The clock reads nine and a",
+  "words": [
+   {
+    "word": "The",
+    "start": 112.682,
+    "end": 112.802
+   },
+   {
+    "word": "clock",
+    "start": 112.802,
+    "end": 113.082
+   },
+   {
+    "word": "reads",
+    "start": 113.082,
+    "end": 113.502
+   },
+   {
+    "word": "nine",
+    "start": 113.502,
+    "end": 113.962
+   },
+   {
+    "word": "and",
+    "start": 113.962,
+    "end": 114.422
+   },
+   {
+    "word": "a",
+    "start": 114.422,
+    "end": 114.522
+   }
+  ]
+ },
+ {
+  "start": 114.522,
+  "end": 115.082,
+  "text": "half years.",
+  "words": [
+   {
+    "word": "half",
+    "start": 114.522,
+    "end": 114.742
+   },
+   {
+    "word": "years.",
+    "start": 114.742,
+    "end": 115.082
+   }
+  ]
+ },
+ {
+  "start": 115.906,
+  "end": 117.026,
+  "text": "It isn't the same house,",
+  "words": [
+   {
+    "word": "It",
+    "start": 115.906,
+    "end": 116.006
+   },
+   {
+    "word": "isn't",
+    "start": 116.006,
+    "end": 116.246
+   },
+   {
+    "word": "the",
+    "start": 116.246,
+    "end": 116.386
+   },
+   {
+    "word": "same",
+    "start": 116.386,
+    "end": 116.626
+   },
+   {
+    "word": "house,",
+    "start": 116.626,
+    "end": 117.026
+   }
+  ]
+ },
+ {
+  "start": 117.026,
+  "end": 119.006,
+  "text": "or built in the same places.",
+  "words": [
+   {
+    "word": "or",
+    "start": 117.026,
+    "end": 117.566
+   },
+   {
+    "word": "built",
+    "start": 117.566,
+    "end": 117.886
+   },
+   {
+    "word": "in",
+    "start": 117.886,
+    "end": 118.206
+   },
+   {
+    "word": "the",
+    "start": 118.206,
+    "end": 118.346
+   },
+   {
+    "word": "same",
+    "start": 118.346,
+    "end": 118.606
+   },
+   {
+    "word": "places.",
+    "start": 118.606,
+    "end": 119.006
+   }
+  ]
+ },
+ {
+  "start": 119.866,
+  "end": 121.835,
+  "text": "New homes grew from about fifteen",
+  "words": [
+   {
+    "word": "New",
+    "start": 119.866,
+    "end": 120.046
+   },
+   {
+    "word": "homes",
+    "start": 120.046,
+    "end": 120.446
+   },
+   {
+    "word": "grew",
+    "start": 120.446,
+    "end": 120.746
+   },
+   {
+    "word": "from",
+    "start": 120.746,
+    "end": 121.026
+   },
+   {
+    "word": "about",
+    "start": 121.026,
+    "end": 121.326
+   },
+   {
+    "word": "fifteen",
+    "start": 121.326,
+    "end": 121.835
+   }
+  ]
+ },
+ {
+  "start": 121.835,
+  "end": 124.466,
+  "text": "hundred and sixty square feet in",
+  "words": [
+   {
+    "word": "hundred",
+    "start": 121.835,
+    "end": 122.344
+   },
+   {
+    "word": "and",
+    "start": 122.344,
+    "end": 122.562
+   },
+   {
+    "word": "sixty",
+    "start": 122.562,
+    "end": 122.926
+   },
+   {
+    "word": "square",
+    "start": 122.926,
+    "end": 123.526
+   },
+   {
+    "word": "feet",
+    "start": 123.526,
+    "end": 124.026
+   },
+   {
+    "word": "in",
+    "start": 124.026,
+    "end": 124.466
+   }
+  ]
+ },
+ {
+  "start": 124.466,
+  "end": 130.106,
+  "text": "1981 to over 2,500 by 2014.",
+  "words": [
+   {
+    "word": "1981",
+    "start": 124.466,
+    "end": 125.766
+   },
+   {
+    "word": "to",
+    "start": 125.766,
+    "end": 126.886
+   },
+   {
+    "word": "over",
+    "start": 126.886,
+    "end": 127.106
+   },
+   {
+    "word": "2,500",
+    "start": 127.106,
+    "end": 128.006
+   },
+   {
+    "word": "by",
+    "start": 128.006,
+    "end": 128.786
+   },
+   {
+    "word": "2014.",
+    "start": 128.786,
+    "end": 130.106
+   }
+  ]
+ },
+ {
+  "start": 131.083,
+  "end": 132.423,
+  "text": "They've been shrinking since,",
+  "words": [
+   {
+    "word": "They've",
+    "start": 131.083,
+    "end": 131.283
+   },
+   {
+    "word": "been",
+    "start": 131.283,
+    "end": 131.423
+   },
+   {
+    "word": "shrinking",
+    "start": 131.423,
+    "end": 131.783
+   },
+   {
+    "word": "since,",
+    "start": 131.783,
+    "end": 132.423
+   }
+  ]
+ },
+ {
+  "start": 132.783,
+  "end": 137.263,
+  "text": "yet from 2020 to 2025 the",
+  "words": [
+   {
+    "word": "yet",
+    "start": 132.783,
+    "end": 133.003
+   },
+   {
+    "word": "from",
+    "start": 133.003,
+    "end": 133.203
+   },
+   {
+    "word": "2020",
+    "start": 133.203,
+    "end": 134.343
+   },
+   {
+    "word": "to",
+    "start": 134.343,
+    "end": 134.903
+   },
+   {
+    "word": "2025",
+    "start": 134.903,
+    "end": 136.443
+   },
+   {
+    "word": "the",
+    "start": 137.183,
+    "end": 137.263
+   }
+  ]
+ },
+ {
+  "start": 137.263,
+  "end": 139.643,
+  "text": "median price per square foot still",
+  "words": [
+   {
+    "word": "median",
+    "start": 137.263,
+    "end": 137.623
+   },
+   {
+    "word": "price",
+    "start": 137.623,
+    "end": 138.003
+   },
+   {
+    "word": "per",
+    "start": 138.003,
+    "end": 138.303
+   },
+   {
+    "word": "square",
+    "start": 138.303,
+    "end": 138.583
+   },
+   {
+    "word": "foot",
+    "start": 138.583,
+    "end": 139.083
+   },
+   {
+    "word": "still",
+    "start": 139.083,
+    "end": 139.643
+   }
+  ]
+ },
+ {
+  "start": 139.643,
+  "end": 141.523,
+  "text": "rose nearly 38%.",
+  "words": [
+   {
+    "word": "rose",
+    "start": 139.643,
+    "end": 139.983
+   },
+   {
+    "word": "nearly",
+    "start": 139.983,
+    "end": 140.423
+   },
+   {
+    "word": "38%.",
+    "start": 140.423,
+    "end": 141.523
+   }
+  ]
+ },
+ {
+  "start": 142.264,
+  "end": 142.924,
+  "text": "Beyond size,",
+  "words": [
+   {
+    "word": "Beyond",
+    "start": 142.264,
+    "end": 142.464
+   },
+   {
+    "word": "size,",
+    "start": 142.464,
+    "end": 142.924
+   }
+  ]
+ },
+ {
+  "start": 143.404,
+  "end": 145.404,
+  "text": "a new home's price reflects what",
+  "words": [
+   {
+    "word": "a",
+    "start": 143.404,
+    "end": 143.484
+   },
+   {
+    "word": "new",
+    "start": 143.484,
+    "end": 143.744
+   },
+   {
+    "word": "home's",
+    "start": 143.744,
+    "end": 144.204
+   },
+   {
+    "word": "price",
+    "start": 144.204,
+    "end": 144.544
+   },
+   {
+    "word": "reflects",
+    "start": 144.544,
+    "end": 145.104
+   },
+   {
+    "word": "what",
+    "start": 145.104,
+    "end": 145.404
+   }
+  ]
+ },
+ {
+  "start": 145.404,
+  "end": 146.464,
+  "text": "it costs to build,",
+  "words": [
+   {
+    "word": "it",
+    "start": 145.404,
+    "end": 145.564
+   },
+   {
+    "word": "costs",
+    "start": 145.564,
+    "end": 145.864
+   },
+   {
+    "word": "to",
+    "start": 145.864,
+    "end": 146.164
+   },
+   {
+    "word": "build,",
+    "start": 146.164,
+    "end": 146.464
+   }
+  ]
+ },
+ {
+  "start": 146.984,
+  "end": 148.544,
+  "text": "what the land under it costs,",
+  "words": [
+   {
+    "word": "what",
+    "start": 146.984,
+    "end": 147.184
+   },
+   {
+    "word": "the",
+    "start": 147.184,
+    "end": 147.344
+   },
+   {
+    "word": "land",
+    "start": 147.344,
+    "end": 147.644
+   },
+   {
+    "word": "under",
+    "start": 147.644,
+    "end": 147.964
+   },
+   {
+    "word": "it",
+    "start": 147.964,
+    "end": 148.164
+   },
+   {
+    "word": "costs,",
+    "start": 148.164,
+    "end": 148.544
+   }
+  ]
+ },
+ {
+  "start": 149.004,
+  "end": 150.704,
+  "text": "and how many buyers are competing",
+  "words": [
+   {
+    "word": "and",
+    "start": 149.004,
+    "end": 149.184
+   },
+   {
+    "word": "how",
+    "start": 149.184,
+    "end": 149.384
+   },
+   {
+    "word": "many",
+    "start": 149.384,
+    "end": 149.584
+   },
+   {
+    "word": "buyers",
+    "start": 149.584,
+    "end": 150.044
+   },
+   {
+    "word": "are",
+    "start": 150.044,
+    "end": 150.324
+   },
+   {
+    "word": "competing",
+    "start": 150.324,
+    "end": 150.704
+   }
+  ]
+ },
+ {
+  "start": 150.704,
+  "end": 151.924,
+  "text": "for the homes available.",
+  "words": [
+   {
+    "word": "for",
+    "start": 150.704,
+    "end": 151.044
+   },
+   {
+    "word": "the",
+    "start": 151.044,
+    "end": 151.184
+   },
+   {
+    "word": "homes",
+    "start": 151.184,
+    "end": 151.584
+   },
+   {
+    "word": "available.",
+    "start": 151.584,
+    "end": 151.924
+   }
+  ]
+ },
+ {
+  "start": 152.793,
+  "end": 154.173,
+  "text": "Any of those can push the",
+  "words": [
+   {
+    "word": "Any",
+    "start": 152.793,
+    "end": 152.953
+   },
+   {
+    "word": "of",
+    "start": 152.953,
+    "end": 153.113
+   },
+   {
+    "word": "those",
+    "start": 153.113,
+    "end": 153.433
+   },
+   {
+    "word": "can",
+    "start": 153.433,
+    "end": 153.713
+   },
+   {
+    "word": "push",
+    "start": 153.713,
+    "end": 153.993
+   },
+   {
+    "word": "the",
+    "start": 153.993,
+    "end": 154.173
+   }
+  ]
+ },
+ {
+  "start": 154.173,
+  "end": 154.793,
+  "text": "price up,",
+  "words": [
+   {
+    "word": "price",
+    "start": 154.173,
+    "end": 154.453
+   },
+   {
+    "word": "up,",
+    "start": 154.453,
+    "end": 154.793
+   }
+  ]
+ },
+ {
+  "start": 154.793,
+  "end": 156.793,
+  "text": "and the film comes back to each.",
+  "words": [
+   {
+    "word": "and",
+    "start": 154.793,
+    "end": 155.273
+   },
+   {
+    "word": "the",
+    "start": 155.273,
+    "end": 155.393
+   },
+   {
+    "word": "film",
+    "start": 155.393,
+    "end": 155.653
+   },
+   {
+    "word": "comes",
+    "start": 155.653,
+    "end": 156.053
+   },
+   {
+    "word": "back",
+    "start": 156.053,
+    "end": 156.333
+   },
+   {
+    "word": "to",
+    "start": 156.333,
+    "end": 156.553
+   },
+   {
+    "word": "each.",
+    "start": 156.553,
+    "end": 156.793
+   }
+  ]
+ },
+ {
+  "start": 157.58,
+  "end": 158.48,
+  "text": "In years of pay,",
+  "words": [
+   {
+    "word": "In",
+    "start": 157.58,
+    "end": 157.7
+   },
+   {
+    "word": "years",
+    "start": 157.7,
+    "end": 157.96
+   },
+   {
+    "word": "of",
+    "start": 157.96,
+    "end": 158.16
+   },
+   {
+    "word": "pay,",
+    "start": 158.16,
+    "end": 158.48
+   }
+  ]
+ },
+ {
+  "start": 158.96,
+  "end": 161.04,
+  "text": "the median new home cost about",
+  "words": [
+   {
+    "word": "the",
+    "start": 158.96,
+    "end": 159.04
+   },
+   {
+    "word": "median",
+    "start": 159.04,
+    "end": 159.36
+   },
+   {
+    "word": "new",
+    "start": 159.36,
+    "end": 159.7
+   },
+   {
+    "word": "home",
+    "start": 159.7,
+    "end": 160.1
+   },
+   {
+    "word": "cost",
+    "start": 160.1,
+    "end": 160.46
+   },
+   {
+    "word": "about",
+    "start": 160.46,
+    "end": 161.04
+   }
+  ]
+ },
+ {
+  "start": 161.04,
+  "end": 164.22,
+  "text": "2.7 years of household income in",
+  "words": [
+   {
+    "word": "2.7",
+    "start": 161.04,
+    "end": 162.12
+   },
+   {
+    "word": "years",
+    "start": 162.12,
+    "end": 162.56
+   },
+   {
+    "word": "of",
+    "start": 162.56,
+    "end": 162.78
+   },
+   {
+    "word": "household",
+    "start": 162.78,
+    "end": 163.22
+   },
+   {
+    "word": "income",
+    "start": 163.22,
+    "end": 163.74
+   },
+   {
+    "word": "in",
+    "start": 163.74,
+    "end": 164.22
+   }
+  ]
+ },
+ {
+  "start": 164.22,
+  "end": 165.46,
+  "text": "1970,",
+  "words": [
+   {
+    "word": "1970,",
+    "start": 164.22,
+    "end": 165.46
+   }
+  ]
+ },
+ {
+  "start": 165.46,
+  "end": 169.32,
+  "text": "and 4.8 in 2025.",
+  "words": [
+   {
+    "word": "and",
+    "start": 165.46,
+    "end": 166.52
+   },
+   {
+    "word": "4.8",
+    "start": 166.52,
+    "end": 167.52
+   },
+   {
+    "word": "in",
+    "start": 167.52,
+    "end": 167.98
+   },
+   {
+    "word": "2025.",
+    "start": 167.98,
+    "end": 169.32
+   }
+  ]
+ },
+ {
+  "start": 170.607,
+  "end": 171.647,
+  "text": "On a single paycheck,",
+  "words": [
+   {
+    "word": "On",
+    "start": 170.607,
+    "end": 170.727
+   },
+   {
+    "word": "a",
+    "start": 170.727,
+    "end": 170.907
+   },
+   {
+    "word": "single",
+    "start": 170.907,
+    "end": 171.187
+   },
+   {
+    "word": "paycheck,",
+    "start": 171.187,
+    "end": 171.647
+   }
+  ]
+ },
+ {
+  "start": 172.167,
+  "end": 173.327,
+  "text": "the clock looks harsher.",
+  "words": [
+   {
+    "word": "the",
+    "start": 172.167,
+    "end": 172.307
+   },
+   {
+    "word": "clock",
+    "start": 172.307,
+    "end": 172.607
+   },
+   {
+    "word": "looks",
+    "start": 172.607,
+    "end": 172.967
+   },
+   {
+    "word": "harsher.",
+    "start": 172.967,
+    "end": 173.327
+   }
+  ]
+ },
+ {
+  "start": 174.221,
+  "end": 175.581,
+  "text": "For a man earning the median",
+  "words": [
+   {
+    "word": "For",
+    "start": 174.221,
+    "end": 174.341
+   },
+   {
+    "word": "a",
+    "start": 174.341,
+    "end": 174.461
+   },
+   {
+    "word": "man",
+    "start": 174.461,
+    "end": 174.761
+   },
+   {
+    "word": "earning",
+    "start": 174.761,
+    "end": 175.081
+   },
+   {
+    "word": "the",
+    "start": 175.081,
+    "end": 175.261
+   },
+   {
+    "word": "median",
+    "start": 175.261,
+    "end": 175.581
+   }
+  ]
+ },
+ {
+  "start": 175.581,
+  "end": 176.641,
+  "text": "full-time pay,",
+  "words": [
+   {
+    "word": "full-time",
+    "start": 175.581,
+    "end": 176.261
+   },
+   {
+    "word": "pay,",
+    "start": 176.261,
+    "end": 176.641
+   }
+  ]
+ },
+ {
+  "start": 177.041,
+  "end": 177.921,
+  "text": "it more than doubled,",
+  "words": [
+   {
+    "word": "it",
+    "start": 177.041,
+    "end": 177.161
+   },
+   {
+    "word": "more",
+    "start": 177.161,
+    "end": 177.361
+   },
+   {
+    "word": "than",
+    "start": 177.361,
+    "end": 177.601
+   },
+   {
+    "word": "doubled,",
+    "start": 177.601,
+    "end": 177.921
+   }
+  ]
+ },
+ {
+  "start": 177.921,
+  "end": 180.921,
+  "text": "from 5.2 years to 11 and",
+  "words": [
+   {
+    "word": "from",
+    "start": 177.921,
+    "end": 178.561
+   },
+   {
+    "word": "5.2",
+    "start": 178.561,
+    "end": 179.561
+   },
+   {
+    "word": "years",
+    "start": 179.561,
+    "end": 179.921
+   },
+   {
+    "word": "to",
+    "start": 179.921,
+    "end": 180.301
+   },
+   {
+    "word": "11",
+    "start": 180.301,
+    "end": 180.641
+   },
+   {
+    "word": "and",
+    "start": 180.641,
+    "end": 180.921
+   }
+  ]
+ },
+ {
+  "start": 180.921,
+  "end": 181.281,
+  "text": "a half.",
+  "words": [
+   {
+    "word": "a",
+    "start": 180.921,
+    "end": 181.021
+   },
+   {
+    "word": "half.",
+    "start": 181.021,
+    "end": 181.281
+   }
+  ]
+ },
+ {
+  "start": 182.045,
+  "end": 183.265,
+  "text": "For a woman on her own",
+  "words": [
+   {
+    "word": "For",
+    "start": 182.045,
+    "end": 182.165
+   },
+   {
+    "word": "a",
+    "start": 182.165,
+    "end": 182.285
+   },
+   {
+    "word": "woman",
+    "start": 182.285,
+    "end": 182.505
+   },
+   {
+    "word": "on",
+    "start": 182.505,
+    "end": 182.805
+   },
+   {
+    "word": "her",
+    "start": 182.805,
+    "end": 182.965
+   },
+   {
+    "word": "own",
+    "start": 182.965,
+    "end": 183.265
+   }
+  ]
+ },
+ {
+  "start": 183.265,
+  "end": 184.245,
+  "text": "full-time pay,",
+  "words": [
+   {
+    "word": "full-time",
+    "start": 183.265,
+    "end": 183.885
+   },
+   {
+    "word": "pay,",
+    "start": 183.885,
+    "end": 184.245
+   }
+  ]
+ },
+ {
+  "start": 184.705,
+  "end": 187.365,
+  "text": "it was already 8.8 years in",
+  "words": [
+   {
+    "word": "it",
+    "start": 184.705,
+    "end": 184.865
+   },
+   {
+    "word": "was",
+    "start": 184.865,
+    "end": 184.985
+   },
+   {
+    "word": "already",
+    "start": 184.985,
+    "end": 185.325
+   },
+   {
+    "word": "8.8",
+    "start": 185.325,
+    "end": 186.345
+   },
+   {
+    "word": "years",
+    "start": 186.345,
+    "end": 186.805
+   },
+   {
+    "word": "in",
+    "start": 186.805,
+    "end": 187.365
+   }
+  ]
+ },
+ {
+  "start": 187.365,
+  "end": 188.645,
+  "text": "1970,",
+  "words": [
+   {
+    "word": "1970,",
+    "start": 187.365,
+    "end": 188.645
+   }
+  ]
+ },
+ {
+  "start": 189.255,
+  "end": 192.045,
+  "text": "and nearly 14 by 2025.",
+  "words": [
+   {
+    "word": "and",
+    "start": 189.255,
+    "end": 189.605
+   },
+   {
+    "word": "nearly",
+    "start": 189.605,
+    "end": 189.865
+   },
+   {
+    "word": "14",
+    "start": 189.865,
+    "end": 190.485
+   },
+   {
+    "word": "by",
+    "start": 190.485,
+    "end": 190.865
+   },
+   {
+    "word": "2025.",
+    "start": 190.865,
+    "end": 192.045
+   }
+  ]
+ },
+ {
+  "start": 193.337,
+  "end": 195.157,
+  "text": "So the number of paychecks under",
+  "words": [
+   {
+    "word": "So",
+    "start": 193.337,
+    "end": 193.477
+   },
+   {
+    "word": "the",
+    "start": 193.477,
+    "end": 193.617
+   },
+   {
+    "word": "number",
+    "start": 193.617,
+    "end": 193.817
+   },
+   {
+    "word": "of",
+    "start": 193.817,
+    "end": 193.997
+   },
+   {
+    "word": "paychecks",
+    "start": 193.997,
+    "end": 194.597
+   },
+   {
+    "word": "under",
+    "start": 194.597,
+    "end": 195.157
+   }
+  ]
+ },
+ {
+  "start": 195.157,
+  "end": 197.217,
+  "text": "one roof changes the answer,",
+  "words": [
+   {
+    "word": "one",
+    "start": 195.157,
+    "end": 195.437
+   },
+   {
+    "word": "roof",
+    "start": 195.437,
+    "end": 195.877
+   },
+   {
+    "word": "changes",
+    "start": 195.877,
+    "end": 196.397
+   },
+   {
+    "word": "the",
+    "start": 196.397,
+    "end": 196.737
+   },
+   {
+    "word": "answer,",
+    "start": 196.737,
+    "end": 197.217
+   }
+  ]
+ },
+ {
+  "start": 197.557,
+  "end": 199.237,
+  "text": "and that is where the household",
+  "words": [
+   {
+    "word": "and",
+    "start": 197.557,
+    "end": 197.897
+   },
+   {
+    "word": "that",
+    "start": 197.897,
+    "end": 198.097
+   },
+   {
+    "word": "is",
+    "start": 198.097,
+    "end": 198.317
+   },
+   {
+    "word": "where",
+    "start": 198.317,
+    "end": 198.537
+   },
+   {
+    "word": "the",
+    "start": 198.537,
+    "end": 198.737
+   },
+   {
+    "word": "household",
+    "start": 198.737,
+    "end": 199.237
+   }
+  ]
+ },
+ {
+  "start": 199.237,
+  "end": 200.857,
+  "text": "from the opening comes in.",
+  "words": [
+   {
+    "word": "from",
+    "start": 199.237,
+    "end": 199.577
+   },
+   {
+    "word": "the",
+    "start": 199.577,
+    "end": 199.717
+   },
+   {
+    "word": "opening",
+    "start": 199.717,
+    "end": 200.157
+   },
+   {
+    "word": "comes",
+    "start": 200.157,
+    "end": 200.517
+   },
+   {
+    "word": "in.",
+    "start": 200.517,
+    "end": 200.857
+   }
+  ]
+ },
+ {
+  "start": 201.564,
+  "end": 202.324,
+  "text": "It has two.",
+  "words": [
+   {
+    "word": "It",
+    "start": 201.564,
+    "end": 201.704
+   },
+   {
+    "word": "has",
+    "start": 201.704,
+    "end": 201.904
+   },
+   {
+    "word": "two.",
+    "start": 201.904,
+    "end": 202.324
+   }
+  ]
+ },
+ {
+  "start": 203.176,
+  "end": 204.136,
+  "text": "On price alone,",
+  "words": [
+   {
+    "word": "On",
+    "start": 203.176,
+    "end": 203.316
+   },
+   {
+    "word": "price",
+    "start": 203.316,
+    "end": 203.636
+   },
+   {
+    "word": "alone,",
+    "start": 203.636,
+    "end": 204.136
+   }
+  ]
+ },
+ {
+  "start": 204.636,
+  "end": 206.236,
+  "text": "the early eighties look like an",
+  "words": [
+   {
+    "word": "the",
+    "start": 204.636,
+    "end": 204.736
+   },
+   {
+    "word": "early",
+    "start": 204.736,
+    "end": 205.036
+   },
+   {
+    "word": "eighties",
+    "start": 205.036,
+    "end": 205.516
+   },
+   {
+    "word": "look",
+    "start": 205.516,
+    "end": 205.716
+   },
+   {
+    "word": "like",
+    "start": 205.716,
+    "end": 206.056
+   },
+   {
+    "word": "an",
+    "start": 206.056,
+    "end": 206.236
+   }
+  ]
+ },
+ {
+  "start": 206.236,
+  "end": 209.036,
+  "text": "easier time to buy than 2025.",
+  "words": [
+   {
+    "word": "easier",
+    "start": 206.236,
+    "end": 206.556
+   },
+   {
+    "word": "time",
+    "start": 206.556,
+    "end": 206.896
+   },
+   {
+    "word": "to",
+    "start": 206.896,
+    "end": 207.136
+   },
+   {
+    "word": "buy",
+    "start": 207.136,
+    "end": 207.436
+   },
+   {
+    "word": "than",
+    "start": 207.436,
+    "end": 208.076
+   },
+   {
+    "word": "2025.",
+    "start": 208.076,
+    "end": 209.036
+   }
+  ]
+ },
+ {
+  "start": 210.369,
+  "end": 211.629,
+  "text": "In 1981,",
+  "words": [
+   {
+    "word": "In",
+    "start": 210.369,
+    "end": 210.509
+   },
+   {
+    "word": "1981,",
+    "start": 210.509,
+    "end": 211.629
+   }
+  ]
+ },
+ {
+  "start": 212.609,
+  "end": 214.849,
+  "text": "the median new home cost about",
+  "words": [
+   {
+    "word": "the",
+    "start": 212.609,
+    "end": 212.689
+   },
+   {
+    "word": "median",
+    "start": 212.689,
+    "end": 213.049
+   },
+   {
+    "word": "new",
+    "start": 213.049,
+    "end": 213.389
+   },
+   {
+    "word": "home",
+    "start": 213.389,
+    "end": 213.709
+   },
+   {
+    "word": "cost",
+    "start": 213.709,
+    "end": 214.149
+   },
+   {
+    "word": "about",
+    "start": 214.149,
+    "end": 214.849
+   }
+  ]
+ },
+ {
+  "start": 214.849,
+  "end": 217.609,
+  "text": "3.6 years of household income.",
+  "words": [
+   {
+    "word": "3.6",
+    "start": 214.849,
+    "end": 215.889
+   },
+   {
+    "word": "years",
+    "start": 215.889,
+    "end": 216.309
+   },
+   {
+    "word": "of",
+    "start": 216.309,
+    "end": 216.689
+   },
+   {
+    "word": "household",
+    "start": 216.689,
+    "end": 217.129
+   },
+   {
+    "word": "income.",
+    "start": 217.129,
+    "end": 217.609
+   }
+  ]
+ },
+ {
+  "start": 220.865,
+  "end": 222.845,
+  "text": "The expensive part was the money.",
+  "words": [
+   {
+    "word": "The",
+    "start": 220.865,
+    "end": 220.985
+   },
+   {
+    "word": "expensive",
+    "start": 220.985,
+    "end": 221.405
+   },
+   {
+    "word": "part",
+    "start": 221.405,
+    "end": 222.025
+   },
+   {
+    "word": "was",
+    "start": 222.025,
+    "end": 222.465
+   },
+   {
+    "word": "the",
+    "start": 222.465,
+    "end": 222.645
+   },
+   {
+    "word": "money.",
+    "start": 222.645,
+    "end": 222.845
+   }
+  ]
+ },
+ {
+  "start": 223.704,
+  "end": 224.844,
+  "text": "In 1981,",
+  "words": [
+   {
+    "word": "In",
+    "start": 223.704,
+    "end": 223.824
+   },
+   {
+    "word": "1981,",
+    "start": 223.824,
+    "end": 224.844
+   }
+  ]
+ },
+ {
+  "start": 225.724,
+  "end": 227.884,
+  "text": "the average rate on conventional purchase",
+  "words": [
+   {
+    "word": "the",
+    "start": 225.724,
+    "end": 225.924
+   },
+   {
+    "word": "average",
+    "start": 225.924,
+    "end": 226.264
+   },
+   {
+    "word": "rate",
+    "start": 226.264,
+    "end": 226.584
+   },
+   {
+    "word": "on",
+    "start": 226.584,
+    "end": 226.784
+   },
+   {
+    "word": "conventional",
+    "start": 226.784,
+    "end": 227.324
+   },
+   {
+    "word": "purchase",
+    "start": 227.324,
+    "end": 227.884
+   }
+  ]
+ },
+ {
+  "start": 227.884,
+  "end": 230.684,
+  "text": "mortgages was 14.1%,",
+  "words": [
+   {
+    "word": "mortgages",
+    "start": 227.884,
+    "end": 228.424
+   },
+   {
+    "word": "was",
+    "start": 228.564,
+    "end": 229.044
+   },
+   {
+    "word": "14.1%,",
+    "start": 229.044,
+    "end": 230.684
+   }
+  ]
+ },
+ {
+  "start": 230.684,
+  "end": 233.024,
+  "text": "and fourteen and a half in",
+  "words": [
+   {
+    "word": "and",
+    "start": 230.684,
+    "end": 231.284
+   },
+   {
+    "word": "fourteen",
+    "start": 231.284,
+    "end": 232.034
+   },
+   {
+    "word": "and",
+    "start": 232.034,
+    "end": 232.315
+   },
+   {
+    "word": "a",
+    "start": 232.315,
+    "end": 232.409
+   },
+   {
+    "word": "half",
+    "start": 232.409,
+    "end": 232.784
+   },
+   {
+    "word": "in",
+    "start": 232.784,
+    "end": 233.024
+   }
+  ]
+ },
+ {
+  "start": 233.024,
+  "end": 234.404,
+  "text": "1982:",
+  "words": [
+   {
+    "word": "1982:",
+    "start": 233.024,
+    "end": 234.404
+   }
+  ]
+ },
+ {
+  "start": 235.444,
+  "end": 238.344,
+  "text": "averages that mix fixed and adjustable loans.",
+  "words": [
+   {
+    "word": "averages",
+    "start": 235.444,
+    "end": 235.744
+   },
+   {
+    "word": "that",
+    "start": 235.744,
+    "end": 236.164
+   },
+   {
+    "word": "mix",
+    "start": 236.164,
+    "end": 236.404
+   },
+   {
+    "word": "fixed",
+    "start": 236.404,
+    "end": 236.924
+   },
+   {
+    "word": "and",
+    "start": 236.924,
+    "end": 237.364
+   },
+   {
+    "word": "adjustable",
+    "start": 237.364,
+    "end": 237.844
+   },
+   {
+    "word": "loans.",
+    "start": 237.844,
+    "end": 238.344
+   }
+  ]
+ },
+ {
+  "start": 239.205,
+  "end": 241.225,
+  "text": "Behind those rates was inflation.",
+  "words": [
+   {
+    "word": "Behind",
+    "start": 239.205,
+    "end": 239.585
+   },
+   {
+    "word": "those",
+    "start": 239.585,
+    "end": 239.845
+   },
+   {
+    "word": "rates",
+    "start": 239.845,
+    "end": 240.325
+   },
+   {
+    "word": "was",
+    "start": 240.325,
+    "end": 240.745
+   },
+   {
+    "word": "inflation.",
+    "start": 240.745,
+    "end": 241.225
+   }
+  ]
+ },
+ {
+  "start": 242.24,
+  "end": 245.14,
+  "text": "Consumer prices rose more than 10%",
+  "words": [
+   {
+    "word": "Consumer",
+    "start": 242.24,
+    "end": 242.62
+   },
+   {
+    "word": "prices",
+    "start": 242.62,
+    "end": 243.14
+   },
+   {
+    "word": "rose",
+    "start": 243.14,
+    "end": 243.9
+   },
+   {
+    "word": "more",
+    "start": 243.9,
+    "end": 244.26
+   },
+   {
+    "word": "than",
+    "start": 244.26,
+    "end": 244.48
+   },
+   {
+    "word": "10%",
+    "start": 244.48,
+    "end": 245.14
+   }
+  ]
+ },
+ {
+  "start": 245.14,
+  "end": 250.22,
+  "text": "a year from 1979 through 1981.",
+  "words": [
+   {
+    "word": "a",
+    "start": 245.14,
+    "end": 245.4
+   },
+   {
+    "word": "year",
+    "start": 245.4,
+    "end": 245.74
+   },
+   {
+    "word": "from",
+    "start": 245.74,
+    "end": 246.32
+   },
+   {
+    "word": "1979",
+    "start": 246.32,
+    "end": 247.72
+   },
+   {
+    "word": "through",
+    "start": 247.72,
+    "end": 248.94
+   },
+   {
+    "word": "1981.",
+    "start": 248.94,
+    "end": 250.22
+   }
+  ]
+ },
+ {
+  "start": 251.547,
+  "end": 253.447,
+  "text": "In October 1979,",
+  "words": [
+   {
+    "word": "In",
+    "start": 251.547,
+    "end": 251.647
+   },
+   {
+    "word": "October",
+    "start": 251.647,
+    "end": 252.007
+   },
+   {
+    "word": "1979,",
+    "start": 252.007,
+    "end": 253.447
+   }
+  ]
+ },
+ {
+  "start": 254.367,
+  "end": 255.287,
+  "text": "the Federal Reserve,",
+  "words": [
+   {
+    "word": "the",
+    "start": 254.367,
+    "end": 254.507
+   },
+   {
+    "word": "Federal",
+    "start": 254.507,
+    "end": 254.787
+   },
+   {
+    "word": "Reserve,",
+    "start": 254.787,
+    "end": 255.287
+   }
+  ]
+ },
+ {
+  "start": 255.607,
+  "end": 257.027,
+  "text": "chaired by Paul Volcker,",
+  "words": [
+   {
+    "word": "chaired",
+    "start": 255.607,
+    "end": 255.987
+   },
+   {
+    "word": "by",
+    "start": 255.987,
+    "end": 256.267
+   },
+   {
+    "word": "Paul",
+    "start": 256.267,
+    "end": 256.567
+   },
+   {
+    "word": "Volcker,",
+    "start": 256.567,
+    "end": 257.027
+   }
+  ]
+ },
+ {
+  "start": 257.467,
+  "end": 259.867,
+  "text": "changed how it ran monetary policy,",
+  "words": [
+   {
+    "word": "changed",
+    "start": 257.467,
+    "end": 257.907
+   },
+   {
+    "word": "how",
+    "start": 257.907,
+    "end": 258.187
+   },
+   {
+    "word": "it",
+    "start": 258.187,
+    "end": 258.327
+   },
+   {
+    "word": "ran",
+    "start": 258.327,
+    "end": 258.667
+   },
+   {
+    "word": "monetary",
+    "start": 258.667,
+    "end": 259.147
+   },
+   {
+    "word": "policy,",
+    "start": 259.147,
+    "end": 259.867
+   }
+  ]
+ },
+ {
+  "start": 259.867,
+  "end": 262.707,
+  "text": "with bringing inflation down as the aim.",
+  "words": [
+   {
+    "word": "with",
+    "start": 259.867,
+    "end": 260.507
+   },
+   {
+    "word": "bringing",
+    "start": 260.507,
+    "end": 260.847
+   },
+   {
+    "word": "inflation",
+    "start": 260.847,
+    "end": 261.307
+   },
+   {
+    "word": "down",
+    "start": 261.307,
+    "end": 261.867
+   },
+   {
+    "word": "as",
+    "start": 261.867,
+    "end": 262.247
+   },
+   {
+    "word": "the",
+    "start": 262.247,
+    "end": 262.407
+   },
+   {
+    "word": "aim.",
+    "start": 262.407,
+    "end": 262.707
+   }
+  ]
+ },
+ {
+  "start": 263.44,
+  "end": 264.44,
+  "text": "When inflation fell,",
+  "words": [
+   {
+    "word": "When",
+    "start": 263.44,
+    "end": 263.54
+   },
+   {
+    "word": "inflation",
+    "start": 263.54,
+    "end": 263.96
+   },
+   {
+    "word": "fell,",
+    "start": 263.96,
+    "end": 264.44
+   }
+  ]
+ },
+ {
+  "start": 264.44,
+  "end": 267.58,
+  "text": "to about 3% by 1983,",
+  "words": [
+   {
+    "word": "to",
+    "start": 264.44,
+    "end": 264.96
+   },
+   {
+    "word": "about",
+    "start": 264.96,
+    "end": 265.24
+   },
+   {
+    "word": "3%",
+    "start": 265.24,
+    "end": 265.98
+   },
+   {
+    "word": "by",
+    "start": 265.98,
+    "end": 266.3
+   },
+   {
+    "word": "1983,",
+    "start": 266.3,
+    "end": 267.58
+   }
+  ]
+ },
+ {
+  "start": 268.6,
+  "end": 269.7,
+  "text": "mortgage rates followed,",
+  "words": [
+   {
+    "word": "mortgage",
+    "start": 268.6,
+    "end": 268.7
+   },
+   {
+    "word": "rates",
+    "start": 268.7,
+    "end": 269.2
+   },
+   {
+    "word": "followed,",
+    "start": 269.2,
+    "end": 269.7
+   }
+  ]
+ },
+ {
+  "start": 269.7,
+  "end": 270.58,
+  "text": "slowly:",
+  "words": [
+   {
+    "word": "slowly:",
+    "start": 269.7,
+    "end": 270.58
+   }
+  ]
+ },
+ {
+  "start": 271.08,
+  "end": 273.56,
+  "text": "under 10% by 1986.",
+  "words": [
+   {
+    "word": "under",
+    "start": 271.08,
+    "end": 271.38
+   },
+   {
+    "word": "10%",
+    "start": 271.38,
+    "end": 272.06
+   },
+   {
+    "word": "by",
+    "start": 272.06,
+    "end": 272.4
+   },
+   {
+    "word": "1986.",
+    "start": 272.4,
+    "end": 273.56
+   }
+  ]
+ },
+ {
+  "start": 274.817,
+  "end": 276.077,
+  "text": "Now an illustration.",
+  "words": [
+   {
+    "word": "Now",
+    "start": 274.817,
+    "end": 275.117
+   },
+   {
+    "word": "an",
+    "start": 275.117,
+    "end": 275.477
+   },
+   {
+    "word": "illustration.",
+    "start": 275.477,
+    "end": 276.077
+   }
+  ]
+ },
+ {
+  "start": 277.109,
+  "end": 279.309,
+  "text": "With 20% down on a thirty-year",
+  "words": [
+   {
+    "word": "With",
+    "start": 277.109,
+    "end": 277.229
+   },
+   {
+    "word": "20%",
+    "start": 277.229,
+    "end": 277.889
+   },
+   {
+    "word": "down",
+    "start": 277.889,
+    "end": 278.309
+   },
+   {
+    "word": "on",
+    "start": 278.309,
+    "end": 278.589
+   },
+   {
+    "word": "a",
+    "start": 278.589,
+    "end": 278.749
+   },
+   {
+    "word": "thirty-year",
+    "start": 278.749,
+    "end": 279.309
+   }
+  ]
+ },
+ {
+  "start": 279.309,
+  "end": 281.489,
+  "text": "loan at those early-eighties rates,",
+  "words": [
+   {
+    "word": "loan",
+    "start": 279.309,
+    "end": 279.629
+   },
+   {
+    "word": "at",
+    "start": 279.629,
+    "end": 280.089
+   },
+   {
+    "word": "those",
+    "start": 280.089,
+    "end": 280.349
+   },
+   {
+    "word": "early-eighties",
+    "start": 280.349,
+    "end": 281.089
+   },
+   {
+    "word": "rates,",
+    "start": 281.089,
+    "end": 281.489
+   }
+  ]
+ },
+ {
+  "start": 282.089,
+  "end": 284.369,
+  "text": "principal and interest would have taken",
+  "words": [
+   {
+    "word": "principal",
+    "start": 282.089,
+    "end": 282.409
+   },
+   {
+    "word": "and",
+    "start": 282.409,
+    "end": 282.809
+   },
+   {
+    "word": "interest",
+    "start": 282.809,
+    "end": 283.409
+   },
+   {
+    "word": "would",
+    "start": 283.409,
+    "end": 283.949
+   },
+   {
+    "word": "have",
+    "start": 283.949,
+    "end": 284.069
+   },
+   {
+    "word": "taken",
+    "start": 284.069,
+    "end": 284.369
+   }
+  ]
+ },
+ {
+  "start": 284.369,
+  "end": 287.949,
+  "text": "about 41% of median household income.",
+  "words": [
+   {
+    "word": "about",
+    "start": 284.369,
+    "end": 284.749
+   },
+   {
+    "word": "41%",
+    "start": 284.749,
+    "end": 286.009
+   },
+   {
+    "word": "of",
+    "start": 286.009,
+    "end": 286.389
+   },
+   {
+    "word": "median",
+    "start": 286.389,
+    "end": 286.769
+   },
+   {
+    "word": "household",
+    "start": 286.769,
+    "end": 287.429
+   },
+   {
+    "word": "income.",
+    "start": 287.429,
+    "end": 287.949
+   }
+  ]
+ },
+ {
+  "start": 288.712,
+  "end": 292.672,
+  "text": "The same illustration for 2025 gives",
+  "words": [
+   {
+    "word": "The",
+    "start": 288.712,
+    "end": 288.832
+   },
+   {
+    "word": "same",
+    "start": 288.832,
+    "end": 289.132
+   },
+   {
+    "word": "illustration",
+    "start": 289.132,
+    "end": 289.772
+   },
+   {
+    "word": "for",
+    "start": 289.772,
+    "end": 290.152
+   },
+   {
+    "word": "2025",
+    "start": 290.152,
+    "end": 292.012
+   },
+   {
+    "word": "gives",
+    "start": 292.012,
+    "end": 292.672
+   }
+  ]
+ },
+ {
+  "start": 292.672,
+  "end": 293.552,
+  "text": "about 28.",
+  "words": [
+   {
+    "word": "about",
+    "start": 292.672,
+    "end": 293.032
+   },
+   {
+    "word": "28.",
+    "start": 293.032,
+    "end": 293.552
+   }
+  ]
+ },
+ {
+  "start": 294.459,
+  "end": 296.099,
+  "text": "So if your parents bought in",
+  "words": [
+   {
+    "word": "So",
+    "start": 294.459,
+    "end": 294.619
+   },
+   {
+    "word": "if",
+    "start": 294.619,
+    "end": 294.779
+   },
+   {
+    "word": "your",
+    "start": 294.779,
+    "end": 294.979
+   },
+   {
+    "word": "parents",
+    "start": 294.979,
+    "end": 295.459
+   },
+   {
+    "word": "bought",
+    "start": 295.459,
+    "end": 295.799
+   },
+   {
+    "word": "in",
+    "start": 295.799,
+    "end": 296.099
+   }
+  ]
+ },
+ {
+  "start": 296.099,
+  "end": 297.339,
+  "text": "1981,",
+  "words": [
+   {
+    "word": "1981,",
+    "start": 296.099,
+    "end": 297.339
+   }
+  ]
+ },
+ {
+  "start": 298.339,
+  "end": 300.939,
+  "text": "the illustration suggests a typical payment",
+  "words": [
+   {
+    "word": "the",
+    "start": 298.339,
+    "end": 298.499
+   },
+   {
+    "word": "illustration",
+    "start": 298.499,
+    "end": 298.959
+   },
+   {
+    "word": "suggests",
+    "start": 298.959,
+    "end": 299.699
+   },
+   {
+    "word": "a",
+    "start": 299.699,
+    "end": 300.039
+   },
+   {
+    "word": "typical",
+    "start": 300.039,
+    "end": 300.379
+   },
+   {
+    "word": "payment",
+    "start": 300.379,
+    "end": 300.939
+   }
+  ]
+ },
+ {
+  "start": 301.379,
+  "end": 302.839,
+  "text": "then took more of a median",
+  "words": [
+   {
+    "word": "then",
+    "start": 301.379,
+    "end": 301.659
+   },
+   {
+    "word": "took",
+    "start": 301.659,
+    "end": 301.899
+   },
+   {
+    "word": "more",
+    "start": 301.899,
+    "end": 302.239
+   },
+   {
+    "word": "of",
+    "start": 302.239,
+    "end": 302.439
+   },
+   {
+    "word": "a",
+    "start": 302.439,
+    "end": 302.539
+   },
+   {
+    "word": "median",
+    "start": 302.539,
+    "end": 302.839
+   }
+  ]
+ },
+ {
+  "start": 302.839,
+  "end": 306.919,
+  "text": "income than a 2025 payment does.",
+  "words": [
+   {
+    "word": "income",
+    "start": 302.839,
+    "end": 303.519
+   },
+   {
+    "word": "than",
+    "start": 303.799,
+    "end": 304.139
+   },
+   {
+    "word": "a",
+    "start": 304.139,
+    "end": 304.259
+   },
+   {
+    "word": "2025",
+    "start": 304.259,
+    "end": 305.639
+   },
+   {
+    "word": "payment",
+    "start": 305.639,
+    "end": 306.519
+   },
+   {
+    "word": "does.",
+    "start": 306.519,
+    "end": 306.919
+   }
+  ]
+ },
+ {
+  "start": 307.707,
+  "end": 309.427,
+  "text": "If they bought in 1970,",
+  "words": [
+   {
+    "word": "If",
+    "start": 307.707,
+    "end": 307.807
+   },
+   {
+    "word": "they",
+    "start": 307.807,
+    "end": 307.987
+   },
+   {
+    "word": "bought",
+    "start": 307.987,
+    "end": 308.287
+   },
+   {
+    "word": "in",
+    "start": 308.287,
+    "end": 308.547
+   },
+   {
+    "word": "1970,",
+    "start": 308.547,
+    "end": 309.427
+   }
+  ]
+ },
+ {
+  "start": 310.587,
+  "end": 312.767,
+  "text": "the same math shows both advantages:",
+  "words": [
+   {
+    "word": "the",
+    "start": 310.587,
+    "end": 310.687
+   },
+   {
+    "word": "same",
+    "start": 310.687,
+    "end": 310.967
+   },
+   {
+    "word": "math",
+    "start": 310.967,
+    "end": 311.327
+   },
+   {
+    "word": "shows",
+    "start": 311.327,
+    "end": 311.687
+   },
+   {
+    "word": "both",
+    "start": 311.687,
+    "end": 312.067
+   },
+   {
+    "word": "advantages:",
+    "start": 312.067,
+    "end": 312.767
+   }
+  ]
+ },
+ {
+  "start": 313.567,
+  "end": 315.167,
+  "text": "a price under three years of",
+  "words": [
+   {
+    "word": "a",
+    "start": 313.567,
+    "end": 313.687
+   },
+   {
+    "word": "price",
+    "start": 313.687,
+    "end": 314.027
+   },
+   {
+    "word": "under",
+    "start": 314.027,
+    "end": 314.367
+   },
+   {
+    "word": "three",
+    "start": 314.367,
+    "end": 314.707
+   },
+   {
+    "word": "years",
+    "start": 314.707,
+    "end": 314.987
+   },
+   {
+    "word": "of",
+    "start": 314.987,
+    "end": 315.167
+   }
+  ]
+ },
+ {
+  "start": 315.167,
+  "end": 315.607,
+  "text": "income,",
+  "words": [
+   {
+    "word": "income,",
+    "start": 315.167,
+    "end": 315.607
+   }
+  ]
+ },
+ {
+  "start": 315.607,
+  "end": 317.687,
+  "text": "rates a little over 8%,",
+  "words": [
+   {
+    "word": "rates",
+    "start": 315.607,
+    "end": 316.267
+   },
+   {
+    "word": "a",
+    "start": 316.267,
+    "end": 316.467
+   },
+   {
+    "word": "little",
+    "start": 316.467,
+    "end": 316.587
+   },
+   {
+    "word": "over",
+    "start": 316.587,
+    "end": 316.987
+   },
+   {
+    "word": "8%,",
+    "start": 316.987,
+    "end": 317.687
+   }
+  ]
+ },
+ {
+  "start": 318.087,
+  "end": 320.327,
+  "text": "and a payment of about 19%",
+  "words": [
+   {
+    "word": "and",
+    "start": 318.087,
+    "end": 318.427
+   },
+   {
+    "word": "a",
+    "start": 318.427,
+    "end": 318.527
+   },
+   {
+    "word": "payment",
+    "start": 318.527,
+    "end": 318.827
+   },
+   {
+    "word": "of",
+    "start": 318.827,
+    "end": 319.107
+   },
+   {
+    "word": "about",
+    "start": 319.107,
+    "end": 319.367
+   },
+   {
+    "word": "19%",
+    "start": 319.367,
+    "end": 320.327
+   }
+  ]
+ },
+ {
+  "start": 320.327,
+  "end": 320.967,
+  "text": "of income,",
+  "words": [
+   {
+    "word": "of",
+    "start": 320.327,
+    "end": 320.487
+   },
+   {
+    "word": "income,",
+    "start": 320.487,
+    "end": 320.967
+   }
+  ]
+ },
+ {
+  "start": 321.287,
+  "end": 323.167,
+  "text": "among the lowest in this data.",
+  "words": [
+   {
+    "word": "among",
+    "start": 321.287,
+    "end": 321.627
+   },
+   {
+    "word": "the",
+    "start": 321.627,
+    "end": 321.847
+   },
+   {
+    "word": "lowest",
+    "start": 321.847,
+    "end": 322.207
+   },
+   {
+    "word": "in",
+    "start": 322.207,
+    "end": 322.687
+   },
+   {
+    "word": "this",
+    "start": 322.687,
+    "end": 322.887
+   },
+   {
+    "word": "data.",
+    "start": 322.887,
+    "end": 323.167
+   }
+  ]
+ },
+ {
+  "start": 323.976,
+  "end": 325.896,
+  "text": "Whether your parents had it easier",
+  "words": [
+   {
+    "word": "Whether",
+    "start": 323.976,
+    "end": 324.176
+   },
+   {
+    "word": "your",
+    "start": 324.176,
+    "end": 324.436
+   },
+   {
+    "word": "parents",
+    "start": 324.436,
+    "end": 324.936
+   },
+   {
+    "word": "had",
+    "start": 324.936,
+    "end": 325.376
+   },
+   {
+    "word": "it",
+    "start": 325.376,
+    "end": 325.516
+   },
+   {
+    "word": "easier",
+    "start": 325.516,
+    "end": 325.896
+   }
+  ]
+ },
+ {
+  "start": 325.896,
+  "end": 328.036,
+  "text": "depends on the year they signed.",
+  "words": [
+   {
+    "word": "depends",
+    "start": 325.896,
+    "end": 326.396
+   },
+   {
+    "word": "on",
+    "start": 326.796,
+    "end": 327.056
+   },
+   {
+    "word": "the",
+    "start": 327.056,
+    "end": 327.216
+   },
+   {
+    "word": "year",
+    "start": 327.216,
+    "end": 327.456
+   },
+   {
+    "word": "they",
+    "start": 327.456,
+    "end": 327.676
+   },
+   {
+    "word": "signed.",
+    "start": 327.676,
+    "end": 328.036
+   }
+  ]
+ },
+ {
+  "start": 328.847,
+  "end": 330.487,
+  "text": "It also depended on who they",
+  "words": [
+   {
+    "word": "It",
+    "start": 328.847,
+    "end": 328.927
+   },
+   {
+    "word": "also",
+    "start": 328.927,
+    "end": 329.287
+   },
+   {
+    "word": "depended",
+    "start": 329.287,
+    "end": 329.727
+   },
+   {
+    "word": "on",
+    "start": 329.727,
+    "end": 330.067
+   },
+   {
+    "word": "who",
+    "start": 330.067,
+    "end": 330.287
+   },
+   {
+    "word": "they",
+    "start": 330.287,
+    "end": 330.487
+   }
+  ]
+ },
+ {
+  "start": 330.487,
+  "end": 331.007,
+  "text": "were:",
+  "words": [
+   {
+    "word": "were:",
+    "start": 330.487,
+    "end": 331.007
+   }
+  ]
+ },
+ {
+  "start": 331.467,
+  "end": 333.507,
+  "text": "access to homes and mortgage credit",
+  "words": [
+   {
+    "word": "access",
+    "start": 331.467,
+    "end": 331.667
+   },
+   {
+    "word": "to",
+    "start": 331.667,
+    "end": 331.927
+   },
+   {
+    "word": "homes",
+    "start": 331.927,
+    "end": 332.267
+   },
+   {
+    "word": "and",
+    "start": 332.267,
+    "end": 332.667
+   },
+   {
+    "word": "mortgage",
+    "start": 332.667,
+    "end": 332.987
+   },
+   {
+    "word": "credit",
+    "start": 332.987,
+    "end": 333.507
+   }
+  ]
+ },
+ {
+  "start": 333.507,
+  "end": 335.507,
+  "text": "has not always been equal for",
+  "words": [
+   {
+    "word": "has",
+    "start": 333.507,
+    "end": 334.027
+   },
+   {
+    "word": "not",
+    "start": 334.027,
+    "end": 334.247
+   },
+   {
+    "word": "always",
+    "start": 334.247,
+    "end": 334.627
+   },
+   {
+    "word": "been",
+    "start": 334.627,
+    "end": 334.847
+   },
+   {
+    "word": "equal",
+    "start": 334.847,
+    "end": 335.227
+   },
+   {
+    "word": "for",
+    "start": 335.227,
+    "end": 335.507
+   }
+  ]
+ },
+ {
+  "start": 335.507,
+  "end": 336.307,
+  "text": "every American,",
+  "words": [
+   {
+    "word": "every",
+    "start": 335.507,
+    "end": 335.827
+   },
+   {
+    "word": "American,",
+    "start": 335.827,
+    "end": 336.307
+   }
+  ]
+ },
+ {
+  "start": 336.667,
+  "end": 338.147,
+  "text": "and a model of the median",
+  "words": [
+   {
+    "word": "and",
+    "start": 336.667,
+    "end": 337.007
+   },
+   {
+    "word": "a",
+    "start": 337.007,
+    "end": 337.147
+   },
+   {
+    "word": "model",
+    "start": 337.147,
+    "end": 337.347
+   },
+   {
+    "word": "of",
+    "start": 337.347,
+    "end": 337.687
+   },
+   {
+    "word": "the",
+    "start": 337.687,
+    "end": 337.827
+   },
+   {
+    "word": "median",
+    "start": 337.827,
+    "end": 338.147
+   }
+  ]
+ },
+ {
+  "start": 338.147,
+  "end": 339.907,
+  "text": "household can't show that.",
+  "words": [
+   {
+    "word": "household",
+    "start": 338.147,
+    "end": 338.767
+   },
+   {
+    "word": "can't",
+    "start": 338.767,
+    "end": 339.267
+   },
+   {
+    "word": "show",
+    "start": 339.267,
+    "end": 339.567
+   },
+   {
+    "word": "that.",
+    "start": 339.567,
+    "end": 339.907
+   }
+  ]
+ },
+ {
+  "start": 340.596,
+  "end": 342.056,
+  "text": "The clock fills in the rest:",
+  "words": [
+   {
+    "word": "The",
+    "start": 340.596,
+    "end": 340.696
+   },
+   {
+    "word": "clock",
+    "start": 340.696,
+    "end": 340.916
+   },
+   {
+    "word": "fills",
+    "start": 340.916,
+    "end": 341.316
+   },
+   {
+    "word": "in",
+    "start": 341.316,
+    "end": 341.556
+   },
+   {
+    "word": "the",
+    "start": 341.556,
+    "end": 341.676
+   },
+   {
+    "word": "rest:",
+    "start": 341.676,
+    "end": 342.056
+   }
+  ]
+ },
+ {
+  "start": 342.676,
+  "end": 345.596,
+  "text": "7.2 years in 1981,",
+  "words": [
+   {
+    "word": "7.2",
+    "start": 342.676,
+    "end": 343.536
+   },
+   {
+    "word": "years",
+    "start": 343.536,
+    "end": 343.916
+   },
+   {
+    "word": "in",
+    "start": 343.916,
+    "end": 344.276
+   },
+   {
+    "word": "1981,",
+    "start": 344.276,
+    "end": 345.596
+   }
+  ]
+ },
+ {
+  "start": 346.676,
+  "end": 349.116,
+  "text": "nine and a half in 2025.",
+  "words": [
+   {
+    "word": "nine",
+    "start": 346.676,
+    "end": 346.956
+   },
+   {
+    "word": "and",
+    "start": 346.956,
+    "end": 347.166
+   },
+   {
+    "word": "a",
+    "start": 347.166,
+    "end": 347.236
+   },
+   {
+    "word": "half",
+    "start": 347.236,
+    "end": 347.516
+   },
+   {
+    "word": "in",
+    "start": 347.516,
+    "end": 347.856
+   },
+   {
+    "word": "2025.",
+    "start": 347.856,
+    "end": 349.116
+   }
+  ]
+ },
+ {
+  "start": 350.417,
+  "end": 352.157,
+  "text": "Think of two walls every buyer",
+  "words": [
+   {
+    "word": "Think",
+    "start": 350.417,
+    "end": 350.537
+   },
+   {
+    "word": "of",
+    "start": 350.537,
+    "end": 350.697
+   },
+   {
+    "word": "two",
+    "start": 350.697,
+    "end": 350.937
+   },
+   {
+    "word": "walls",
+    "start": 350.937,
+    "end": 351.357
+   },
+   {
+    "word": "every",
+    "start": 351.357,
+    "end": 351.797
+   },
+   {
+    "word": "buyer",
+    "start": 351.797,
+    "end": 352.157
+   }
+  ]
+ },
+ {
+  "start": 352.157,
+  "end": 353.157,
+  "text": "has to get past:",
+  "words": [
+   {
+    "word": "has",
+    "start": 352.157,
+    "end": 352.397
+   },
+   {
+    "word": "to",
+    "start": 352.397,
+    "end": 352.557
+   },
+   {
+    "word": "get",
+    "start": 352.557,
+    "end": 352.757
+   },
+   {
+    "word": "past:",
+    "start": 352.757,
+    "end": 353.157
+   }
+  ]
+ },
+ {
+  "start": 353.737,
+  "end": 354.717,
+  "text": "the money to get in,",
+  "words": [
+   {
+    "word": "the",
+    "start": 353.737,
+    "end": 353.837
+   },
+   {
+    "word": "money",
+    "start": 353.837,
+    "end": 353.997
+   },
+   {
+    "word": "to",
+    "start": 353.997,
+    "end": 354.237
+   },
+   {
+    "word": "get",
+    "start": 354.237,
+    "end": 354.397
+   },
+   {
+    "word": "in,",
+    "start": 354.397,
+    "end": 354.717
+   }
+  ]
+ },
+ {
+  "start": 354.717,
+  "end": 356.357,
+  "text": "and the payment to stay in.",
+  "words": [
+   {
+    "word": "and",
+    "start": 354.717,
+    "end": 355.177
+   },
+   {
+    "word": "the",
+    "start": 355.177,
+    "end": 355.277
+   },
+   {
+    "word": "payment",
+    "start": 355.277,
+    "end": 355.517
+   },
+   {
+    "word": "to",
+    "start": 355.517,
+    "end": 355.797
+   },
+   {
+    "word": "stay",
+    "start": 355.797,
+    "end": 356.077
+   },
+   {
+    "word": "in.",
+    "start": 356.077,
+    "end": 356.357
+   }
+  ]
+ },
+ {
+  "start": 357.067,
+  "end": 358.967,
+  "text": "Compared with 2025,",
+  "words": [
+   {
+    "word": "Compared",
+    "start": 357.067,
+    "end": 357.447
+   },
+   {
+    "word": "with",
+    "start": 357.447,
+    "end": 357.707
+   },
+   {
+    "word": "2025,",
+    "start": 357.707,
+    "end": 358.967
+   }
+  ]
+ },
+ {
+  "start": 359.767,
+  "end": 363.027,
+  "text": "the 1981 buyer faced a higher",
+  "words": [
+   {
+    "word": "the",
+    "start": 359.767,
+    "end": 359.867
+   },
+   {
+    "word": "1981",
+    "start": 359.867,
+    "end": 360.807
+   },
+   {
+    "word": "buyer",
+    "start": 360.807,
+    "end": 361.947
+   },
+   {
+    "word": "faced",
+    "start": 361.947,
+    "end": 362.547
+   },
+   {
+    "word": "a",
+    "start": 362.547,
+    "end": 362.747
+   },
+   {
+    "word": "higher",
+    "start": 362.747,
+    "end": 363.027
+   }
+  ]
+ },
+ {
+  "start": 363.027,
+  "end": 365.647,
+  "text": "payment wall and a lower entry wall.",
+  "words": [
+   {
+    "word": "payment",
+    "start": 363.027,
+    "end": 363.447
+   },
+   {
+    "word": "wall",
+    "start": 363.447,
+    "end": 363.867
+   },
+   {
+    "word": "and",
+    "start": 363.867,
+    "end": 364.427
+   },
+   {
+    "word": "a",
+    "start": 364.427,
+    "end": 364.547
+   },
+   {
+    "word": "lower",
+    "start": 364.547,
+    "end": 364.807
+   },
+   {
+    "word": "entry",
+    "start": 364.807,
+    "end": 365.307
+   },
+   {
+    "word": "wall.",
+    "start": 365.307,
+    "end": 365.647
+   }
+  ]
+ },
+ {
+  "start": 366.352,
+  "end": 368.432,
+  "text": "By 2025,",
+  "words": [
+   {
+    "word": "By",
+    "start": 366.352,
+    "end": 366.492
+   },
+   {
+    "word": "2025,",
+    "start": 366.492,
+    "end": 368.432
+   }
+  ]
+ },
+ {
+  "start": 368.432,
+  "end": 369.612,
+  "text": "that had reversed.",
+  "words": [
+   {
+    "word": "that",
+    "start": 368.432,
+    "end": 369.052
+   },
+   {
+    "word": "had",
+    "start": 369.052,
+    "end": 369.192
+   },
+   {
+    "word": "reversed.",
+    "start": 369.192,
+    "end": 369.612
+   }
+  ]
+ },
+ {
+  "start": 370.476,
+  "end": 371.216,
+  "text": "One caution:",
+  "words": [
+   {
+    "word": "One",
+    "start": 370.476,
+    "end": 370.696
+   },
+   {
+    "word": "caution:",
+    "start": 370.696,
+    "end": 371.216
+   }
+  ]
+ },
+ {
+  "start": 371.916,
+  "end": 375.056,
+  "text": "rates before and after 2019 come",
+  "words": [
+   {
+    "word": "rates",
+    "start": 371.916,
+    "end": 372.056
+   },
+   {
+    "word": "before",
+    "start": 372.056,
+    "end": 372.556
+   },
+   {
+    "word": "and",
+    "start": 372.556,
+    "end": 372.776
+   },
+   {
+    "word": "after",
+    "start": 372.776,
+    "end": 373.016
+   },
+   {
+    "word": "2019",
+    "start": 373.016,
+    "end": 374.276
+   },
+   {
+    "word": "come",
+    "start": 374.796,
+    "end": 375.056
+   }
+  ]
+ },
+ {
+  "start": 375.056,
+  "end": 376.416,
+  "text": "from two federal series,",
+  "words": [
+   {
+    "word": "from",
+    "start": 375.056,
+    "end": 375.276
+   },
+   {
+    "word": "two",
+    "start": 375.276,
+    "end": 375.556
+   },
+   {
+    "word": "federal",
+    "start": 375.556,
+    "end": 375.876
+   },
+   {
+    "word": "series,",
+    "start": 375.876,
+    "end": 376.416
+   }
+  ]
+ },
+ {
+  "start": 376.816,
+  "end": 378.336,
+  "text": "and the newer one runs a",
+  "words": [
+   {
+    "word": "and",
+    "start": 376.816,
+    "end": 377.076
+   },
+   {
+    "word": "the",
+    "start": 377.076,
+    "end": 377.196
+   },
+   {
+    "word": "newer",
+    "start": 377.196,
+    "end": 377.416
+   },
+   {
+    "word": "one",
+    "start": 377.416,
+    "end": 377.776
+   },
+   {
+    "word": "runs",
+    "start": 377.776,
+    "end": 378.176
+   },
+   {
+    "word": "a",
+    "start": 378.176,
+    "end": 378.336
+   }
+  ]
+ },
+ {
+  "start": 378.336,
+  "end": 380.016,
+  "text": "few tenths of a point higher.",
+  "words": [
+   {
+    "word": "few",
+    "start": 378.336,
+    "end": 378.516
+   },
+   {
+    "word": "tenths",
+    "start": 378.516,
+    "end": 379.096
+   },
+   {
+    "word": "of",
+    "start": 379.096,
+    "end": 379.336
+   },
+   {
+    "word": "a",
+    "start": 379.336,
+    "end": 379.456
+   },
+   {
+    "word": "point",
+    "start": 379.456,
+    "end": 379.696
+   },
+   {
+    "word": "higher.",
+    "start": 379.696,
+    "end": 380.016
+   }
+  ]
+ },
+ {
+  "start": 380.801,
+  "end": 382.961,
+  "text": "Next to 14% against six,",
+  "words": [
+   {
+    "word": "Next",
+    "start": 380.801,
+    "end": 381.041
+   },
+   {
+    "word": "to",
+    "start": 381.041,
+    "end": 381.241
+   },
+   {
+    "word": "14%",
+    "start": 381.241,
+    "end": 382.041
+   },
+   {
+    "word": "against",
+    "start": 382.041,
+    "end": 382.461
+   },
+   {
+    "word": "six,",
+    "start": 382.461,
+    "end": 382.961
+   }
+  ]
+ },
+ {
+  "start": 383.321,
+  "end": 383.941,
+  "text": "that's small.",
+  "words": [
+   {
+    "word": "that's",
+    "start": 383.321,
+    "end": 383.641
+   },
+   {
+    "word": "small.",
+    "start": 383.641,
+    "end": 383.941
+   }
+  ]
+ },
+ {
+  "start": 387.235,
+  "end": 388.735,
+  "text": "Around 2020,",
+  "words": [
+   {
+    "word": "Around",
+    "start": 387.235,
+    "end": 387.575
+   },
+   {
+    "word": "2020,",
+    "start": 387.575,
+    "end": 388.735
+   }
+  ]
+ },
+ {
+  "start": 389.455,
+  "end": 390.655,
+  "text": "the payment wall dropped.",
+  "words": [
+   {
+    "word": "the",
+    "start": 389.455,
+    "end": 389.555
+   },
+   {
+    "word": "payment",
+    "start": 389.555,
+    "end": 389.815
+   },
+   {
+    "word": "wall",
+    "start": 389.815,
+    "end": 390.255
+   },
+   {
+    "word": "dropped.",
+    "start": 390.255,
+    "end": 390.655
+   }
+  ]
+ },
+ {
+  "start": 391.413,
+  "end": 392.653,
+  "text": "In the same illustration,",
+  "words": [
+   {
+    "word": "In",
+    "start": 391.413,
+    "end": 391.493
+   },
+   {
+    "word": "the",
+    "start": 391.493,
+    "end": 391.613
+   },
+   {
+    "word": "same",
+    "start": 391.613,
+    "end": 391.893
+   },
+   {
+    "word": "illustration,",
+    "start": 391.893,
+    "end": 392.653
+   }
+  ]
+ },
+ {
+  "start": 393.213,
+  "end": 395.873,
+  "text": "principal and interest took about 20",
+  "words": [
+   {
+    "word": "principal",
+    "start": 393.213,
+    "end": 393.513
+   },
+   {
+    "word": "and",
+    "start": 393.513,
+    "end": 393.873
+   },
+   {
+    "word": "interest",
+    "start": 393.873,
+    "end": 394.393
+   },
+   {
+    "word": "took",
+    "start": 394.633,
+    "end": 395.013
+   },
+   {
+    "word": "about",
+    "start": 395.013,
+    "end": 395.313
+   },
+   {
+    "word": "20",
+    "start": 395.313,
+    "end": 395.873
+   }
+  ]
+ },
+ {
+  "start": 395.873,
+  "end": 397.573,
+  "text": "and a half percent of household",
+  "words": [
+   {
+    "word": "and",
+    "start": 395.873,
+    "end": 396.173
+   },
+   {
+    "word": "a",
+    "start": 396.173,
+    "end": 396.253
+   },
+   {
+    "word": "half",
+    "start": 396.253,
+    "end": 396.513
+   },
+   {
+    "word": "percent",
+    "start": 396.513,
+    "end": 396.893
+   },
+   {
+    "word": "of",
+    "start": 396.893,
+    "end": 397.113
+   },
+   {
+    "word": "household",
+    "start": 397.113,
+    "end": 397.573
+   }
+  ]
+ },
+ {
+  "start": 397.573,
+  "end": 398.133,
+  "text": "income,",
+  "words": [
+   {
+    "word": "income,",
+    "start": 397.573,
+    "end": 398.133
+   }
+  ]
+ },
+ {
+  "start": 398.693,
+  "end": 401.413,
+  "text": "the lowest share since 1972.",
+  "words": [
+   {
+    "word": "the",
+    "start": 398.693,
+    "end": 398.833
+   },
+   {
+    "word": "lowest",
+    "start": 398.833,
+    "end": 399.113
+   },
+   {
+    "word": "share",
+    "start": 399.113,
+    "end": 399.593
+   },
+   {
+    "word": "since",
+    "start": 399.593,
+    "end": 400.053
+   },
+   {
+    "word": "1972.",
+    "start": 400.053,
+    "end": 401.413
+   }
+  ]
+ },
+ {
+  "start": 402.726,
+  "end": 404.106,
+  "text": "In 2021,",
+  "words": [
+   {
+    "word": "In",
+    "start": 402.726,
+    "end": 402.846
+   },
+   {
+    "word": "2021,",
+    "start": 402.846,
+    "end": 404.106
+   }
+  ]
+ },
+ {
+  "start": 404.946,
+  "end": 406.926,
+  "text": "the average purchase rate fell to",
+  "words": [
+   {
+    "word": "the",
+    "start": 404.946,
+    "end": 405.106
+   },
+   {
+    "word": "average",
+    "start": 405.106,
+    "end": 405.466
+   },
+   {
+    "word": "purchase",
+    "start": 405.466,
+    "end": 405.986
+   },
+   {
+    "word": "rate",
+    "start": 405.986,
+    "end": 406.326
+   },
+   {
+    "word": "fell",
+    "start": 406.326,
+    "end": 406.666
+   },
+   {
+    "word": "to",
+    "start": 406.666,
+    "end": 406.926
+   }
+  ]
+ },
+ {
+  "start": 406.926,
+  "end": 407.976,
+  "text": "about 3.1%.",
+  "words": [
+   {
+    "word": "about",
+    "start": 406.926,
+    "end": 407.206
+   },
+   {
+    "word": "3.1%.",
+    "start": 407.206,
+    "end": 407.976
+   }
+  ]
+ },
+ {
+  "start": 409.43,
+  "end": 411.43,
+  "text": "The other wall stayed where it was.",
+  "words": [
+   {
+    "word": "The",
+    "start": 409.43,
+    "end": 409.53
+   },
+   {
+    "word": "other",
+    "start": 409.53,
+    "end": 409.77
+   },
+   {
+    "word": "wall",
+    "start": 409.77,
+    "end": 410.13
+   },
+   {
+    "word": "stayed",
+    "start": 410.13,
+    "end": 410.53
+   },
+   {
+    "word": "where",
+    "start": 410.53,
+    "end": 410.99
+   },
+   {
+    "word": "it",
+    "start": 410.99,
+    "end": 411.13
+   },
+   {
+    "word": "was.",
+    "start": 411.13,
+    "end": 411.43
+   }
+  ]
+ },
+ {
+  "start": 412.208,
+  "end": 412.788,
+  "text": "Even then,",
+  "words": [
+   {
+    "word": "Even",
+    "start": 412.208,
+    "end": 412.428
+   },
+   {
+    "word": "then,",
+    "start": 412.428,
+    "end": 412.788
+   }
+  ]
+ },
+ {
+  "start": 413.088,
+  "end": 415.308,
+  "text": "the median new home cost almost",
+  "words": [
+   {
+    "word": "the",
+    "start": 413.088,
+    "end": 413.188
+   },
+   {
+    "word": "median",
+    "start": 413.188,
+    "end": 413.508
+   },
+   {
+    "word": "new",
+    "start": 413.508,
+    "end": 413.828
+   },
+   {
+    "word": "home",
+    "start": 413.828,
+    "end": 414.228
+   },
+   {
+    "word": "cost",
+    "start": 414.228,
+    "end": 414.608
+   },
+   {
+    "word": "almost",
+    "start": 414.608,
+    "end": 415.308
+   }
+  ]
+ },
+ {
+  "start": 415.308,
+  "end": 418.148,
+  "text": "4.9 years of household income,",
+  "words": [
+   {
+    "word": "4.9",
+    "start": 415.308,
+    "end": 416.388
+   },
+   {
+    "word": "years",
+    "start": 416.388,
+    "end": 416.788
+   },
+   {
+    "word": "of",
+    "start": 416.788,
+    "end": 417.148
+   },
+   {
+    "word": "household",
+    "start": 417.148,
+    "end": 417.568
+   },
+   {
+    "word": "income,",
+    "start": 417.568,
+    "end": 418.148
+   }
+  ]
+ },
+ {
+  "start": 418.588,
+  "end": 420.648,
+  "text": "about as much as in 2025.",
+  "words": [
+   {
+    "word": "about",
+    "start": 418.588,
+    "end": 418.888
+   },
+   {
+    "word": "as",
+    "start": 418.888,
+    "end": 419.028
+   },
+   {
+    "word": "much",
+    "start": 419.028,
+    "end": 419.248
+   },
+   {
+    "word": "as",
+    "start": 419.248,
+    "end": 419.428
+   },
+   {
+    "word": "in",
+    "start": 419.428,
+    "end": 419.608
+   },
+   {
+    "word": "2025.",
+    "start": 419.608,
+    "end": 420.648
+   }
+  ]
+ },
+ {
+  "start": 421.922,
+  "end": 423.782,
+  "text": "Then the payment wall came back.",
+  "words": [
+   {
+    "word": "Then",
+    "start": 421.922,
+    "end": 422.142
+   },
+   {
+    "word": "the",
+    "start": 422.142,
+    "end": 422.362
+   },
+   {
+    "word": "payment",
+    "start": 422.362,
+    "end": 422.662
+   },
+   {
+    "word": "wall",
+    "start": 422.662,
+    "end": 423.062
+   },
+   {
+    "word": "came",
+    "start": 423.062,
+    "end": 423.442
+   },
+   {
+    "word": "back.",
+    "start": 423.442,
+    "end": 423.782
+   }
+  ]
+ },
+ {
+  "start": 424.54,
+  "end": 426.0,
+  "text": "Home prices kept climbing:",
+  "words": [
+   {
+    "word": "Home",
+    "start": 424.54,
+    "end": 424.78
+   },
+   {
+    "word": "prices",
+    "start": 424.78,
+    "end": 425.18
+   },
+   {
+    "word": "kept",
+    "start": 425.18,
+    "end": 425.5
+   },
+   {
+    "word": "climbing:",
+    "start": 425.5,
+    "end": 426.0
+   }
+  ]
+ },
+ {
+  "start": 426.58,
+  "end": 428.32,
+  "text": "an index that follows the same",
+  "words": [
+   {
+    "word": "an",
+    "start": 426.58,
+    "end": 426.66
+   },
+   {
+    "word": "index",
+    "start": 426.66,
+    "end": 427.0
+   },
+   {
+    "word": "that",
+    "start": 427.0,
+    "end": 427.32
+   },
+   {
+    "word": "follows",
+    "start": 427.32,
+    "end": 427.68
+   },
+   {
+    "word": "the",
+    "start": 427.68,
+    "end": 427.98
+   },
+   {
+    "word": "same",
+    "start": 427.98,
+    "end": 428.32
+   }
+  ]
+ },
+ {
+  "start": 428.32,
+  "end": 431.2,
+  "text": "homes each time they resell rose",
+  "words": [
+   {
+    "word": "homes",
+    "start": 428.32,
+    "end": 428.84
+   },
+   {
+    "word": "each",
+    "start": 428.84,
+    "end": 429.4
+   },
+   {
+    "word": "time",
+    "start": 429.4,
+    "end": 429.76
+   },
+   {
+    "word": "they",
+    "start": 429.76,
+    "end": 430.02
+   },
+   {
+    "word": "resell",
+    "start": 430.02,
+    "end": 430.74
+   },
+   {
+    "word": "rose",
+    "start": 430.74,
+    "end": 431.2
+   }
+  ]
+ },
+ {
+  "start": 431.2,
+  "end": 435.96,
+  "text": "about 52% from 2020 to 2025.",
+  "words": [
+   {
+    "word": "about",
+    "start": 431.2,
+    "end": 431.58
+   },
+   {
+    "word": "52%",
+    "start": 431.58,
+    "end": 432.64
+   },
+   {
+    "word": "from",
+    "start": 432.64,
+    "end": 433.12
+   },
+   {
+    "word": "2020",
+    "start": 433.12,
+    "end": 434.32
+   },
+   {
+    "word": "to",
+    "start": 434.32,
+    "end": 435.14
+   },
+   {
+    "word": "2025.",
+    "start": 435.14,
+    "end": 435.96
+   }
+  ]
+ },
+ {
+  "start": 437.762,
+  "end": 438.642,
+  "text": "And rates doubled,",
+  "words": [
+   {
+    "word": "And",
+    "start": 437.762,
+    "end": 437.882
+   },
+   {
+    "word": "rates",
+    "start": 437.882,
+    "end": 438.182
+   },
+   {
+    "word": "doubled,",
+    "start": 438.182,
+    "end": 438.642
+   }
+  ]
+ },
+ {
+  "start": 438.642,
+  "end": 440.342,
+  "text": "to 6.3%.",
+  "words": [
+   {
+    "word": "to",
+    "start": 438.642,
+    "end": 439.142
+   },
+   {
+    "word": "6.3%.",
+    "start": 439.142,
+    "end": 440.342
+   }
+  ]
+ },
+ {
+  "start": 441.259,
+  "end": 443.399,
+  "text": "On the same loan at 2025",
+  "words": [
+   {
+    "word": "On",
+    "start": 441.259,
+    "end": 441.359
+   },
+   {
+    "word": "the",
+    "start": 441.359,
+    "end": 441.459
+   },
+   {
+    "word": "same",
+    "start": 441.459,
+    "end": 441.719
+   },
+   {
+    "word": "loan",
+    "start": 441.719,
+    "end": 442.019
+   },
+   {
+    "word": "at",
+    "start": 442.019,
+    "end": 442.279
+   },
+   {
+    "word": "2025",
+    "start": 442.279,
+    "end": 443.399
+   }
+  ]
+ },
+ {
+  "start": 443.399,
+  "end": 444.419,
+  "text": "prices,",
+  "words": [
+   {
+    "word": "prices,",
+    "start": 443.399,
+    "end": 444.419
+   }
+  ]
+ },
+ {
+  "start": 445.099,
+  "end": 447.779,
+  "text": "going from the 2020 average of",
+  "words": [
+   {
+    "word": "going",
+    "start": 445.099,
+    "end": 445.259
+   },
+   {
+    "word": "from",
+    "start": 445.259,
+    "end": 445.499
+   },
+   {
+    "word": "the",
+    "start": 445.499,
+    "end": 445.639
+   },
+   {
+    "word": "2020",
+    "start": 445.639,
+    "end": 446.459
+   },
+   {
+    "word": "average",
+    "start": 446.459,
+    "end": 447.419
+   },
+   {
+    "word": "of",
+    "start": 447.419,
+    "end": 447.779
+   }
+  ]
+ },
+ {
+  "start": 447.779,
+  "end": 452.259,
+  "text": "3.3% to 6.3% raises the monthly",
+  "words": [
+   {
+    "word": "3.3%",
+    "start": 447.779,
+    "end": 449.119
+   },
+   {
+    "word": "to",
+    "start": 449.119,
+    "end": 449.739
+   },
+   {
+    "word": "6.3%",
+    "start": 449.739,
+    "end": 451.659
+   },
+   {
+    "word": "raises",
+    "start": 451.659,
+    "end": 451.659
+   },
+   {
+    "word": "the",
+    "start": 451.659,
+    "end": 451.919
+   },
+   {
+    "word": "monthly",
+    "start": 451.919,
+    "end": 452.259
+   }
+  ]
+ },
+ {
+  "start": 452.259,
+  "end": 455.679,
+  "text": "principal and interest by about 41%.",
+  "words": [
+   {
+    "word": "principal",
+    "start": 452.259,
+    "end": 452.759
+   },
+   {
+    "word": "and",
+    "start": 452.759,
+    "end": 453.079
+   },
+   {
+    "word": "interest",
+    "start": 453.079,
+    "end": 453.559
+   },
+   {
+    "word": "by",
+    "start": 453.559,
+    "end": 454.239
+   },
+   {
+    "word": "about",
+    "start": 454.239,
+    "end": 454.539
+   },
+   {
+    "word": "41%.",
+    "start": 454.539,
+    "end": 455.679
+   }
+  ]
+ },
+ {
+  "start": 456.381,
+  "end": 457.201,
+  "text": "Of these years,",
+  "words": [
+   {
+    "word": "Of",
+    "start": 456.381,
+    "end": 456.481
+   },
+   {
+    "word": "these",
+    "start": 456.481,
+    "end": 456.721
+   },
+   {
+    "word": "years,",
+    "start": 456.721,
+    "end": 457.201
+   }
+  ]
+ },
+ {
+  "start": 457.561,
+  "end": 459.701,
+  "text": "the clock peaked in 2022,",
+  "words": [
+   {
+    "word": "the",
+    "start": 457.561,
+    "end": 457.701
+   },
+   {
+    "word": "clock",
+    "start": 457.701,
+    "end": 457.941
+   },
+   {
+    "word": "peaked",
+    "start": 457.941,
+    "end": 458.281
+   },
+   {
+    "word": "in",
+    "start": 458.281,
+    "end": 458.481
+   },
+   {
+    "word": "2022,",
+    "start": 458.481,
+    "end": 459.701
+   }
+  ]
+ },
+ {
+  "start": 460.461,
+  "end": 462.321,
+  "text": "briefly passing 11 and a half",
+  "words": [
+   {
+    "word": "briefly",
+    "start": 460.461,
+    "end": 460.701
+   },
+   {
+    "word": "passing",
+    "start": 460.701,
+    "end": 461.221
+   },
+   {
+    "word": "11",
+    "start": 461.221,
+    "end": 461.641
+   },
+   {
+    "word": "and",
+    "start": 461.641,
+    "end": 461.981
+   },
+   {
+    "word": "a",
+    "start": 461.981,
+    "end": 462.081
+   },
+   {
+    "word": "half",
+    "start": 462.081,
+    "end": 462.321
+   }
+  ]
+ },
+ {
+  "start": 462.321,
+  "end": 462.741,
+  "text": "years,",
+  "words": [
+   {
+    "word": "years,",
+    "start": 462.321,
+    "end": 462.741
+   }
+  ]
+ },
+ {
+  "start": 463.161,
+  "end": 466.041,
+  "text": "and the payment share in 2023.",
+  "words": [
+   {
+    "word": "and",
+    "start": 463.161,
+    "end": 463.341
+   },
+   {
+    "word": "the",
+    "start": 463.341,
+    "end": 463.461
+   },
+   {
+    "word": "payment",
+    "start": 463.461,
+    "end": 463.761
+   },
+   {
+    "word": "share",
+    "start": 463.761,
+    "end": 464.201
+   },
+   {
+    "word": "in",
+    "start": 464.201,
+    "end": 464.481
+   },
+   {
+    "word": "2023.",
+    "start": 464.481,
+    "end": 466.041
+   }
+  ]
+ },
+ {
+  "start": 466.874,
+  "end": 469.634,
+  "text": "2025 was a little better,",
+  "words": [
+   {
+    "word": "2025",
+    "start": 466.874,
+    "end": 468.094
+   },
+   {
+    "word": "was",
+    "start": 468.094,
+    "end": 468.854
+   },
+   {
+    "word": "a",
+    "start": 468.854,
+    "end": 469.014
+   },
+   {
+    "word": "little",
+    "start": 469.014,
+    "end": 469.214
+   },
+   {
+    "word": "better,",
+    "start": 469.214,
+    "end": 469.634
+   }
+  ]
+ },
+ {
+  "start": 470.054,
+  "end": 470.854,
+  "text": "but no relief.",
+  "words": [
+   {
+    "word": "but",
+    "start": 470.054,
+    "end": 470.234
+   },
+   {
+    "word": "no",
+    "start": 470.234,
+    "end": 470.514
+   },
+   {
+    "word": "relief.",
+    "start": 470.514,
+    "end": 470.854
+   }
+  ]
+ },
+ {
+  "start": 471.688,
+  "end": 473.248,
+  "text": "The cheap loans of that window",
+  "words": [
+   {
+    "word": "The",
+    "start": 471.688,
+    "end": 471.788
+   },
+   {
+    "word": "cheap",
+    "start": 471.788,
+    "end": 472.088
+   },
+   {
+    "word": "loans",
+    "start": 472.088,
+    "end": 472.448
+   },
+   {
+    "word": "of",
+    "start": 472.448,
+    "end": 472.668
+   },
+   {
+    "word": "that",
+    "start": 472.668,
+    "end": 472.828
+   },
+   {
+    "word": "window",
+    "start": 472.828,
+    "end": 473.248
+   }
+  ]
+ },
+ {
+  "start": 473.248,
+  "end": 474.548,
+  "text": "are still out there.",
+  "words": [
+   {
+    "word": "are",
+    "start": 473.248,
+    "end": 473.688
+   },
+   {
+    "word": "still",
+    "start": 473.688,
+    "end": 473.988
+   },
+   {
+    "word": "out",
+    "start": 473.988,
+    "end": 474.248
+   },
+   {
+    "word": "there.",
+    "start": 474.248,
+    "end": 474.548
+   }
+  ]
+ },
+ {
+  "start": 475.278,
+  "end": 477.038,
+  "text": "At the end of 2021,",
+  "words": [
+   {
+    "word": "At",
+    "start": 475.278,
+    "end": 475.398
+   },
+   {
+    "word": "the",
+    "start": 475.398,
+    "end": 475.478
+   },
+   {
+    "word": "end",
+    "start": 475.478,
+    "end": 475.718
+   },
+   {
+    "word": "of",
+    "start": 475.718,
+    "end": 475.858
+   },
+   {
+    "word": "2021,",
+    "start": 475.858,
+    "end": 477.038
+   }
+  ]
+ },
+ {
+  "start": 478.058,
+  "end": 481.078,
+  "text": "almost two-thirds of outstanding mortgages carried",
+  "words": [
+   {
+    "word": "almost",
+    "start": 478.058,
+    "end": 478.218
+   },
+   {
+    "word": "two-thirds",
+    "start": 478.218,
+    "end": 478.858
+   },
+   {
+    "word": "of",
+    "start": 478.858,
+    "end": 479.138
+   },
+   {
+    "word": "outstanding",
+    "start": 479.138,
+    "end": 479.738
+   },
+   {
+    "word": "mortgages",
+    "start": 479.738,
+    "end": 480.358
+   },
+   {
+    "word": "carried",
+    "start": 480.358,
+    "end": 481.078
+   }
+  ]
+ },
+ {
+  "start": 481.078,
+  "end": 482.798,
+  "text": "a rate under 4%.",
+  "words": [
+   {
+    "word": "a",
+    "start": 481.078,
+    "end": 481.238
+   },
+   {
+    "word": "rate",
+    "start": 481.238,
+    "end": 481.598
+   },
+   {
+    "word": "under",
+    "start": 481.598,
+    "end": 482.078
+   },
+   {
+    "word": "4%.",
+    "start": 482.078,
+    "end": 482.798
+   }
+  ]
+ },
+ {
+  "start": 483.564,
+  "end": 485.344,
+  "text": "By mid-2026,",
+  "words": [
+   {
+    "word": "By",
+    "start": 483.564,
+    "end": 483.684
+   },
+   {
+    "word": "mid-2026,",
+    "start": 483.684,
+    "end": 485.344
+   }
+  ]
+ },
+ {
+  "start": 485.964,
+  "end": 487.144,
+  "text": "about half still did,",
+  "words": [
+   {
+    "word": "about",
+    "start": 485.964,
+    "end": 486.084
+   },
+   {
+    "word": "half",
+    "start": 486.084,
+    "end": 486.384
+   },
+   {
+    "word": "still",
+    "start": 486.384,
+    "end": 486.724
+   },
+   {
+    "word": "did,",
+    "start": 486.724,
+    "end": 487.144
+   }
+  ]
+ },
+ {
+  "start": 487.484,
+  "end": 489.264,
+  "text": "while new purchase loans at the",
+  "words": [
+   {
+    "word": "while",
+    "start": 487.484,
+    "end": 487.704
+   },
+   {
+    "word": "new",
+    "start": 487.704,
+    "end": 487.924
+   },
+   {
+    "word": "purchase",
+    "start": 487.924,
+    "end": 488.364
+   },
+   {
+    "word": "loans",
+    "start": 488.364,
+    "end": 488.824
+   },
+   {
+    "word": "at",
+    "start": 488.824,
+    "end": 489.144
+   },
+   {
+    "word": "the",
+    "start": 489.144,
+    "end": 489.264
+   }
+  ]
+ },
+ {
+  "start": 489.264,
+  "end": 493.584,
+  "text": "end of 2025 averaged about 6.1.",
+  "words": [
+   {
+    "word": "end",
+    "start": 489.264,
+    "end": 489.504
+   },
+   {
+    "word": "of",
+    "start": 489.504,
+    "end": 489.624
+   },
+   {
+    "word": "2025",
+    "start": 489.624,
+    "end": 491.024
+   },
+   {
+    "word": "averaged",
+    "start": 491.024,
+    "end": 492.004
+   },
+   {
+    "word": "about",
+    "start": 492.004,
+    "end": 492.424
+   },
+   {
+    "word": "6.1.",
+    "start": 492.424,
+    "end": 493.584
+   }
+  ]
+ },
+ {
+  "start": 494.299,
+  "end": 496.039,
+  "text": "Trade a 3% loan for a",
+  "words": [
+   {
+    "word": "Trade",
+    "start": 494.299,
+    "end": 494.499
+   },
+   {
+    "word": "a",
+    "start": 494.499,
+    "end": 494.659
+   },
+   {
+    "word": "3%",
+    "start": 494.659,
+    "end": 495.319
+   },
+   {
+    "word": "loan",
+    "start": 495.319,
+    "end": 495.639
+   },
+   {
+    "word": "for",
+    "start": 495.639,
+    "end": 495.919
+   },
+   {
+    "word": "a",
+    "start": 495.919,
+    "end": 496.039
+   }
+  ]
+ },
+ {
+  "start": 496.039,
+  "end": 497.019,
+  "text": "6% one,",
+  "words": [
+   {
+    "word": "6%",
+    "start": 496.039,
+    "end": 496.699
+   },
+   {
+    "word": "one,",
+    "start": 496.699,
+    "end": 497.019
+   }
+  ]
+ },
+ {
+  "start": 497.439,
+  "end": 499.299,
+  "text": "and the same balance costs far",
+  "words": [
+   {
+    "word": "and",
+    "start": 497.439,
+    "end": 497.599
+   },
+   {
+    "word": "the",
+    "start": 497.599,
+    "end": 497.719
+   },
+   {
+    "word": "same",
+    "start": 497.719,
+    "end": 497.979
+   },
+   {
+    "word": "balance",
+    "start": 497.979,
+    "end": 498.459
+   },
+   {
+    "word": "costs",
+    "start": 498.459,
+    "end": 498.879
+   },
+   {
+    "word": "far",
+    "start": 498.879,
+    "end": 499.299
+   }
+  ]
+ },
+ {
+  "start": 499.299,
+  "end": 500.179,
+  "text": "more each month,",
+  "words": [
+   {
+    "word": "more",
+    "start": 499.299,
+    "end": 499.519
+   },
+   {
+    "word": "each",
+    "start": 499.519,
+    "end": 499.819
+   },
+   {
+    "word": "month,",
+    "start": 499.819,
+    "end": 500.179
+   }
+  ]
+ },
+ {
+  "start": 500.599,
+  "end": 501.979,
+  "text": "so some owners stay put.",
+  "words": [
+   {
+    "word": "so",
+    "start": 500.599,
+    "end": 500.799
+   },
+   {
+    "word": "some",
+    "start": 500.799,
+    "end": 500.979
+   },
+   {
+    "word": "owners",
+    "start": 500.979,
+    "end": 501.359
+   },
+   {
+    "word": "stay",
+    "start": 501.359,
+    "end": 501.699
+   },
+   {
+    "word": "put.",
+    "start": 501.699,
+    "end": 501.979
+   }
+  ]
+ },
+ {
+  "start": 502.7,
+  "end": 504.4,
+  "text": "Economists call it lock-in.",
+  "words": [
+   {
+    "word": "Economists",
+    "start": 502.7,
+    "end": 503.34
+   },
+   {
+    "word": "call",
+    "start": 503.34,
+    "end": 503.64
+   },
+   {
+    "word": "it",
+    "start": 503.64,
+    "end": 503.84
+   },
+   {
+    "word": "lock-in.",
+    "start": 503.84,
+    "end": 504.4
+   }
+  ]
+ },
+ {
+  "start": 505.134,
+  "end": 506.334,
+  "text": "When owners stay put,",
+  "words": [
+   {
+    "word": "When",
+    "start": 505.134,
+    "end": 505.254
+   },
+   {
+    "word": "owners",
+    "start": 505.254,
+    "end": 505.614
+   },
+   {
+    "word": "stay",
+    "start": 505.614,
+    "end": 505.914
+   },
+   {
+    "word": "put,",
+    "start": 505.914,
+    "end": 506.334
+   }
+  ]
+ },
+ {
+  "start": 506.814,
+  "end": 508.614,
+  "text": "fewer existing homes come up for",
+  "words": [
+   {
+    "word": "fewer",
+    "start": 506.814,
+    "end": 506.974
+   },
+   {
+    "word": "existing",
+    "start": 506.974,
+    "end": 507.554
+   },
+   {
+    "word": "homes",
+    "start": 507.554,
+    "end": 507.974
+   },
+   {
+    "word": "come",
+    "start": 507.974,
+    "end": 508.254
+   },
+   {
+    "word": "up",
+    "start": 508.254,
+    "end": 508.414
+   },
+   {
+    "word": "for",
+    "start": 508.414,
+    "end": 508.614
+   }
+  ]
+ },
+ {
+  "start": 508.614,
+  "end": 508.934,
+  "text": "sale,",
+  "words": [
+   {
+    "word": "sale,",
+    "start": 508.614,
+    "end": 508.934
+   }
+  ]
+ },
+ {
+  "start": 508.934,
+  "end": 511.154,
+  "text": "and buyers compete for fewer listings.",
+  "words": [
+   {
+    "word": "and",
+    "start": 508.934,
+    "end": 509.494
+   },
+   {
+    "word": "buyers",
+    "start": 509.494,
+    "end": 509.934
+   },
+   {
+    "word": "compete",
+    "start": 509.934,
+    "end": 510.354
+   },
+   {
+    "word": "for",
+    "start": 510.354,
+    "end": 510.594
+   },
+   {
+    "word": "fewer",
+    "start": 510.594,
+    "end": 510.834
+   },
+   {
+    "word": "listings.",
+    "start": 510.834,
+    "end": 511.154
+   }
+  ]
+ },
+ {
+  "start": 512.053,
+  "end": 513.473,
+  "text": "The rate gap is measured;",
+  "words": [
+   {
+    "word": "The",
+    "start": 512.053,
+    "end": 512.153
+   },
+   {
+    "word": "rate",
+    "start": 512.153,
+    "end": 512.373
+   },
+   {
+    "word": "gap",
+    "start": 512.373,
+    "end": 512.673
+   },
+   {
+    "word": "is",
+    "start": 512.673,
+    "end": 513.033
+   },
+   {
+    "word": "measured;",
+    "start": 513.033,
+    "end": 513.473
+   }
+  ]
+ },
+ {
+  "start": 513.893,
+  "end": 515.453,
+  "text": "how many homes it keeps off",
+  "words": [
+   {
+    "word": "how",
+    "start": 513.893,
+    "end": 514.093
+   },
+   {
+    "word": "many",
+    "start": 514.093,
+    "end": 514.313
+   },
+   {
+    "word": "homes",
+    "start": 514.313,
+    "end": 514.693
+   },
+   {
+    "word": "it",
+    "start": 514.693,
+    "end": 514.933
+   },
+   {
+    "word": "keeps",
+    "start": 514.933,
+    "end": 515.173
+   },
+   {
+    "word": "off",
+    "start": 515.173,
+    "end": 515.453
+   }
+  ]
+ },
+ {
+  "start": 515.453,
+  "end": 516.593,
+  "text": "the market is inferred.",
+  "words": [
+   {
+    "word": "the",
+    "start": 515.453,
+    "end": 515.633
+   },
+   {
+    "word": "market",
+    "start": 515.633,
+    "end": 515.953
+   },
+   {
+    "word": "is",
+    "start": 515.953,
+    "end": 516.193
+   },
+   {
+    "word": "inferred.",
+    "start": 516.193,
+    "end": 516.593
+   }
+  ]
+ },
+ {
+  "start": 517.447,
+  "end": 518.207,
+  "text": "It's loosening.",
+  "words": [
+   {
+    "word": "It's",
+    "start": 517.447,
+    "end": 517.687
+   },
+   {
+    "word": "loosening.",
+    "start": 517.687,
+    "end": 518.207
+   }
+  ]
+ },
+ {
+  "start": 519.047,
+  "end": 521.107,
+  "text": "The share of mortgages at 6%",
+  "words": [
+   {
+    "word": "The",
+    "start": 519.047,
+    "end": 519.167
+   },
+   {
+    "word": "share",
+    "start": 519.167,
+    "end": 519.367
+   },
+   {
+    "word": "of",
+    "start": 519.367,
+    "end": 519.587
+   },
+   {
+    "word": "mortgages",
+    "start": 519.587,
+    "end": 520.027
+   },
+   {
+    "word": "at",
+    "start": 520.027,
+    "end": 520.367
+   },
+   {
+    "word": "6%",
+    "start": 520.367,
+    "end": 521.107
+   }
+  ]
+ },
+ {
+  "start": 521.107,
+  "end": 523.427,
+  "text": "or more has nearly tripled since",
+  "words": [
+   {
+    "word": "or",
+    "start": 521.107,
+    "end": 521.387
+   },
+   {
+    "word": "more",
+    "start": 521.387,
+    "end": 521.807
+   },
+   {
+    "word": "has",
+    "start": 521.807,
+    "end": 522.227
+   },
+   {
+    "word": "nearly",
+    "start": 522.227,
+    "end": 522.527
+   },
+   {
+    "word": "tripled",
+    "start": 522.527,
+    "end": 522.887
+   },
+   {
+    "word": "since",
+    "start": 522.887,
+    "end": 523.427
+   }
+  ]
+ },
+ {
+  "start": 523.427,
+  "end": 524.507,
+  "text": "2021,",
+  "words": [
+   {
+    "word": "2021,",
+    "start": 523.427,
+    "end": 524.507
+   }
+  ]
+ },
+ {
+  "start": 524.507,
+  "end": 526.787,
+  "text": "to more than one in five.",
+  "words": [
+   {
+    "word": "to",
+    "start": 524.507,
+    "end": 525.447
+   },
+   {
+    "word": "more",
+    "start": 525.447,
+    "end": 525.667
+   },
+   {
+    "word": "than",
+    "start": 525.667,
+    "end": 525.907
+   },
+   {
+    "word": "one",
+    "start": 525.907,
+    "end": 526.167
+   },
+   {
+    "word": "in",
+    "start": 526.167,
+    "end": 526.467
+   },
+   {
+    "word": "five.",
+    "start": 526.467,
+    "end": 526.787
+   }
+  ]
+ },
+ {
+  "start": 527.567,
+  "end": 528.647,
+  "text": "To get back to a median",
+  "words": [
+   {
+    "word": "To",
+    "start": 527.567,
+    "end": 527.647
+   },
+   {
+    "word": "get",
+    "start": 527.647,
+    "end": 527.787
+   },
+   {
+    "word": "back",
+    "start": 527.787,
+    "end": 528.027
+   },
+   {
+    "word": "to",
+    "start": 528.027,
+    "end": 528.227
+   },
+   {
+    "word": "a",
+    "start": 528.227,
+    "end": 528.347
+   },
+   {
+    "word": "median",
+    "start": 528.347,
+    "end": 528.647
+   }
+  ]
+ },
+ {
+  "start": 528.647,
+  "end": 532.707,
+  "text": "full-time worker's 2020 payment share would",
+  "words": [
+   {
+    "word": "full-time",
+    "start": 528.647,
+    "end": 529.387
+   },
+   {
+    "word": "worker's",
+    "start": 529.387,
+    "end": 530.067
+   },
+   {
+    "word": "2020",
+    "start": 530.067,
+    "end": 530.927
+   },
+   {
+    "word": "payment",
+    "start": 530.927,
+    "end": 531.607
+   },
+   {
+    "word": "share",
+    "start": 531.607,
+    "end": 532.107
+   },
+   {
+    "word": "would",
+    "start": 532.107,
+    "end": 532.707
+   }
+  ]
+ },
+ {
+  "start": 532.707,
+  "end": 534.887,
+  "text": "take rates near 3%,",
+  "words": [
+   {
+    "word": "take",
+    "start": 532.707,
+    "end": 532.987
+   },
+   {
+    "word": "rates",
+    "start": 532.987,
+    "end": 533.447
+   },
+   {
+    "word": "near",
+    "start": 533.447,
+    "end": 533.827
+   },
+   {
+    "word": "3%,",
+    "start": 533.827,
+    "end": 534.887
+   }
+  ]
+ },
+ {
+  "start": 534.887,
+  "end": 537.427,
+  "text": "prices about 31% lower,",
+  "words": [
+   {
+    "word": "prices",
+    "start": 534.887,
+    "end": 535.567
+   },
+   {
+    "word": "about",
+    "start": 535.567,
+    "end": 535.987
+   },
+   {
+    "word": "31%",
+    "start": 535.987,
+    "end": 537.007
+   },
+   {
+    "word": "lower,",
+    "start": 537.007,
+    "end": 537.427
+   }
+  ]
+ },
+ {
+  "start": 537.967,
+  "end": 540.107,
+  "text": "or pay about 46% higher.",
+  "words": [
+   {
+    "word": "or",
+    "start": 537.967,
+    "end": 538.067
+   },
+   {
+    "word": "pay",
+    "start": 538.067,
+    "end": 538.267
+   },
+   {
+    "word": "about",
+    "start": 538.267,
+    "end": 538.607
+   },
+   {
+    "word": "46%",
+    "start": 538.607,
+    "end": 539.807
+   },
+   {
+    "word": "higher.",
+    "start": 539.807,
+    "end": 540.107
+   }
+  ]
+ },
+ {
+  "start": 540.866,
+  "end": 542.626,
+  "text": "None of those is a forecast.",
+  "words": [
+   {
+    "word": "None",
+    "start": 540.866,
+    "end": 541.066
+   },
+   {
+    "word": "of",
+    "start": 541.066,
+    "end": 541.266
+   },
+   {
+    "word": "those",
+    "start": 541.266,
+    "end": 541.666
+   },
+   {
+    "word": "is",
+    "start": 541.666,
+    "end": 542.066
+   },
+   {
+    "word": "a",
+    "start": 542.066,
+    "end": 542.246
+   },
+   {
+    "word": "forecast.",
+    "start": 542.246,
+    "end": 542.626
+   }
+  ]
+ },
+ {
+  "start": 543.579,
+  "end": 546.039,
+  "text": "They measure how far away 2020",
+  "words": [
+   {
+    "word": "They",
+    "start": 543.579,
+    "end": 543.719
+   },
+   {
+    "word": "measure",
+    "start": 543.719,
+    "end": 544.099
+   },
+   {
+    "word": "how",
+    "start": 544.099,
+    "end": 544.519
+   },
+   {
+    "word": "far",
+    "start": 544.519,
+    "end": 544.839
+   },
+   {
+    "word": "away",
+    "start": 544.839,
+    "end": 545.139
+   },
+   {
+    "word": "2020",
+    "start": 545.139,
+    "end": 546.039
+   }
+  ]
+ },
+ {
+  "start": 546.039,
+  "end": 547.499,
+  "text": "is now.",
+  "words": [
+   {
+    "word": "is",
+    "start": 546.039,
+    "end": 547.139
+   },
+   {
+    "word": "now.",
+    "start": 547.139,
+    "end": 547.499
+   }
+  ]
+ },
+ {
+  "start": 550.691,
+  "end": 550.971,
+  "text": "Now,",
+  "words": [
+   {
+    "word": "Now,",
+    "start": 550.691,
+    "end": 550.971
+   }
+  ]
+ },
+ {
+  "start": 550.971,
+  "end": 552.871,
+  "text": "the household with two paychecks.",
+  "words": [
+   {
+    "word": "the",
+    "start": 550.971,
+    "end": 551.231
+   },
+   {
+    "word": "household",
+    "start": 551.231,
+    "end": 551.711
+   },
+   {
+    "word": "with",
+    "start": 551.711,
+    "end": 552.111
+   },
+   {
+    "word": "two",
+    "start": 552.111,
+    "end": 552.351
+   },
+   {
+    "word": "paychecks.",
+    "start": 552.351,
+    "end": 552.871
+   }
+  ]
+ },
+ {
+  "start": 553.72,
+  "end": 556.08,
+  "text": "Census figures by number of earners",
+  "words": [
+   {
+    "word": "Census",
+    "start": 553.72,
+    "end": 554.06
+   },
+   {
+    "word": "figures",
+    "start": 554.06,
+    "end": 554.62
+   },
+   {
+    "word": "by",
+    "start": 554.62,
+    "end": 555.2
+   },
+   {
+    "word": "number",
+    "start": 555.2,
+    "end": 555.46
+   },
+   {
+    "word": "of",
+    "start": 555.46,
+    "end": 555.68
+   },
+   {
+    "word": "earners",
+    "start": 555.68,
+    "end": 556.08
+   }
+  ]
+ },
+ {
+  "start": 556.08,
+  "end": 558.02,
+  "text": "begin in 1987.",
+  "words": [
+   {
+    "word": "begin",
+    "start": 556.08,
+    "end": 556.68
+   },
+   {
+    "word": "in",
+    "start": 556.68,
+    "end": 557.1
+   },
+   {
+    "word": "1987.",
+    "start": 557.1,
+    "end": 558.02
+   }
+  ]
+ },
+ {
+  "start": 559.766,
+  "end": 560.226,
+  "text": "That year,",
+  "words": [
+   {
+    "word": "That",
+    "start": 559.766,
+    "end": 559.886
+   },
+   {
+    "word": "year,",
+    "start": 559.886,
+    "end": 560.226
+   }
+  ]
+ },
+ {
+  "start": 560.386,
+  "end": 561.986,
+  "text": "for households with two earners,",
+  "words": [
+   {
+    "word": "for",
+    "start": 560.386,
+    "end": 560.566
+   },
+   {
+    "word": "households",
+    "start": 560.566,
+    "end": 561.006
+   },
+   {
+    "word": "with",
+    "start": 561.006,
+    "end": 561.366
+   },
+   {
+    "word": "two",
+    "start": 561.366,
+    "end": 561.606
+   },
+   {
+    "word": "earners,",
+    "start": 561.606,
+    "end": 561.986
+   }
+  ]
+ },
+ {
+  "start": 562.526,
+  "end": 564.746,
+  "text": "the median new home cost about",
+  "words": [
+   {
+    "word": "the",
+    "start": 562.526,
+    "end": 562.626
+   },
+   {
+    "word": "median",
+    "start": 562.626,
+    "end": 562.946
+   },
+   {
+    "word": "new",
+    "start": 562.946,
+    "end": 563.306
+   },
+   {
+    "word": "home",
+    "start": 563.306,
+    "end": 563.626
+   },
+   {
+    "word": "cost",
+    "start": 563.626,
+    "end": 564.086
+   },
+   {
+    "word": "about",
+    "start": 564.086,
+    "end": 564.746
+   }
+  ]
+ },
+ {
+  "start": 564.746,
+  "end": 566.686,
+  "text": "2.9 years of income.",
+  "words": [
+   {
+    "word": "2.9",
+    "start": 564.746,
+    "end": 565.726
+   },
+   {
+    "word": "years",
+    "start": 565.726,
+    "end": 566.086
+   },
+   {
+    "word": "of",
+    "start": 566.086,
+    "end": 566.286
+   },
+   {
+    "word": "income.",
+    "start": 566.286,
+    "end": 566.686
+   }
+  ]
+ },
+ {
+  "start": 567.436,
+  "end": 568.836,
+  "text": "In 2025,",
+  "words": [
+   {
+    "word": "In",
+    "start": 567.436,
+    "end": 567.576
+   },
+   {
+    "word": "2025,",
+    "start": 567.576,
+    "end": 568.836
+   }
+  ]
+ },
+ {
+  "start": 569.696,
+  "end": 570.496,
+  "text": "it still did.",
+  "words": [
+   {
+    "word": "it",
+    "start": 569.696,
+    "end": 569.796
+   },
+   {
+    "word": "still",
+    "start": 569.796,
+    "end": 570.156
+   },
+   {
+    "word": "did.",
+    "start": 570.156,
+    "end": 570.496
+   }
+  ]
+ },
+ {
+  "start": 571.217,
+  "end": 573.877,
+  "text": "Their clock moved from 5.7 years",
+  "words": [
+   {
+    "word": "Their",
+    "start": 571.217,
+    "end": 571.377
+   },
+   {
+    "word": "clock",
+    "start": 571.377,
+    "end": 571.677
+   },
+   {
+    "word": "moved",
+    "start": 571.677,
+    "end": 572.157
+   },
+   {
+    "word": "from",
+    "start": 572.157,
+    "end": 572.417
+   },
+   {
+    "word": "5.7",
+    "start": 572.417,
+    "end": 573.517
+   },
+   {
+    "word": "years",
+    "start": 573.517,
+    "end": 573.877
+   }
+  ]
+ },
+ {
+  "start": 573.877,
+  "end": 575.437,
+  "text": "to 5.9.",
+  "words": [
+   {
+    "word": "to",
+    "start": 573.877,
+    "end": 574.437
+   },
+   {
+    "word": "5.9.",
+    "start": 574.437,
+    "end": 575.437
+   }
+  ]
+ },
+ {
+  "start": 576.223,
+  "end": 577.143,
+  "text": "In that one sense,",
+  "words": [
+   {
+    "word": "In",
+    "start": 576.223,
+    "end": 576.323
+   },
+   {
+    "word": "that",
+    "start": 576.323,
+    "end": 576.503
+   },
+   {
+    "word": "one",
+    "start": 576.503,
+    "end": 576.703
+   },
+   {
+    "word": "sense,",
+    "start": 576.703,
+    "end": 577.143
+   }
+  ]
+ },
+ {
+  "start": 577.463,
+  "end": 578.803,
+  "text": "two incomes kept pace.",
+  "words": [
+   {
+    "word": "two",
+    "start": 577.463,
+    "end": 577.663
+   },
+   {
+    "word": "incomes",
+    "start": 577.663,
+    "end": 578.123
+   },
+   {
+    "word": "kept",
+    "start": 578.123,
+    "end": 578.503
+   },
+   {
+    "word": "pace.",
+    "start": 578.503,
+    "end": 578.803
+   }
+  ]
+ },
+ {
+  "start": 579.654,
+  "end": 581.774,
+  "text": "Their monthly payment still rose with",
+  "words": [
+   {
+    "word": "Their",
+    "start": 579.654,
+    "end": 579.774
+   },
+   {
+    "word": "monthly",
+    "start": 579.774,
+    "end": 580.154
+   },
+   {
+    "word": "payment",
+    "start": 580.154,
+    "end": 580.634
+   },
+   {
+    "word": "still",
+    "start": 580.634,
+    "end": 581.114
+   },
+   {
+    "word": "rose",
+    "start": 581.114,
+    "end": 581.494
+   },
+   {
+    "word": "with",
+    "start": 581.494,
+    "end": 581.774
+   }
+  ]
+ },
+ {
+  "start": 581.774,
+  "end": 582.214,
+  "text": "rates,",
+  "words": [
+   {
+    "word": "rates,",
+    "start": 581.774,
+    "end": 582.214
+   }
+  ]
+ },
+ {
+  "start": 582.674,
+  "end": 585.094,
+  "text": "from about 14% of income in",
+  "words": [
+   {
+    "word": "from",
+    "start": 582.674,
+    "end": 582.854
+   },
+   {
+    "word": "about",
+    "start": 582.854,
+    "end": 583.174
+   },
+   {
+    "word": "14%",
+    "start": 583.174,
+    "end": 584.034
+   },
+   {
+    "word": "of",
+    "start": 584.034,
+    "end": 584.214
+   },
+   {
+    "word": "income",
+    "start": 584.214,
+    "end": 584.634
+   },
+   {
+    "word": "in",
+    "start": 584.634,
+    "end": 585.094
+   }
+  ]
+ },
+ {
+  "start": 585.094,
+  "end": 587.454,
+  "text": "2021 to 17,",
+  "words": [
+   {
+    "word": "2021",
+    "start": 585.094,
+    "end": 586.254
+   },
+   {
+    "word": "to",
+    "start": 586.254,
+    "end": 586.814
+   },
+   {
+    "word": "17,",
+    "start": 586.814,
+    "end": 587.454
+   }
+  ]
+ },
+ {
+  "start": 587.914,
+  "end": 589.874,
+  "text": "and a half in 2025.",
+  "words": [
+   {
+    "word": "and",
+    "start": 587.914,
+    "end": 588.094
+   },
+   {
+    "word": "a",
+    "start": 588.094,
+    "end": 588.194
+   },
+   {
+    "word": "half",
+    "start": 588.194,
+    "end": 588.554
+   },
+   {
+    "word": "in",
+    "start": 588.554,
+    "end": 588.874
+   },
+   {
+    "word": "2025.",
+    "start": 588.874,
+    "end": 589.874
+   }
+  ]
+ },
+ {
+  "start": 591.308,
+  "end": 593.188,
+  "text": "Households with one earner went the",
+  "words": [
+   {
+    "word": "Households",
+    "start": 591.308,
+    "end": 591.988
+   },
+   {
+    "word": "with",
+    "start": 591.988,
+    "end": 592.088
+   },
+   {
+    "word": "one",
+    "start": 592.088,
+    "end": 592.368
+   },
+   {
+    "word": "earner",
+    "start": 592.368,
+    "end": 592.788
+   },
+   {
+    "word": "went",
+    "start": 592.788,
+    "end": 593.008
+   },
+   {
+    "word": "the",
+    "start": 593.008,
+    "end": 593.188
+   }
+  ]
+ },
+ {
+  "start": 593.188,
+  "end": 593.848,
+  "text": "other way:",
+  "words": [
+   {
+    "word": "other",
+    "start": 593.188,
+    "end": 593.388
+   },
+   {
+    "word": "way:",
+    "start": 593.388,
+    "end": 593.848
+   }
+  ]
+ },
+ {
+  "start": 594.128,
+  "end": 596.648,
+  "text": "from about 4.8 years of income",
+  "words": [
+   {
+    "word": "from",
+    "start": 594.128,
+    "end": 594.388
+   },
+   {
+    "word": "about",
+    "start": 594.388,
+    "end": 594.688
+   },
+   {
+    "word": "4.8",
+    "start": 594.688,
+    "end": 595.668
+   },
+   {
+    "word": "years",
+    "start": 595.668,
+    "end": 596.008
+   },
+   {
+    "word": "of",
+    "start": 596.008,
+    "end": 596.228
+   },
+   {
+    "word": "income",
+    "start": 596.228,
+    "end": 596.648
+   }
+  ]
+ },
+ {
+  "start": 596.648,
+  "end": 602.788,
+  "text": "in 1987 to 5.8 in 2025,",
+  "words": [
+   {
+    "word": "in",
+    "start": 596.648,
+    "end": 597.068
+   },
+   {
+    "word": "1987",
+    "start": 597.068,
+    "end": 598.008
+   },
+   {
+    "word": "to",
+    "start": 599.028,
+    "end": 599.388
+   },
+   {
+    "word": "5.8",
+    "start": 599.388,
+    "end": 600.428
+   },
+   {
+    "word": "in",
+    "start": 600.428,
+    "end": 600.908
+   },
+   {
+    "word": "2025,",
+    "start": 600.908,
+    "end": 602.788
+   }
+  ]
+ },
+ {
+  "start": 602.788,
+  "end": 604.828,
+  "text": "with a clock of 11 and",
+  "words": [
+   {
+    "word": "with",
+    "start": 602.788,
+    "end": 603.488
+   },
+   {
+    "word": "a",
+    "start": 603.488,
+    "end": 603.628
+   },
+   {
+    "word": "clock",
+    "start": 603.628,
+    "end": 603.868
+   },
+   {
+    "word": "of",
+    "start": 603.868,
+    "end": 604.088
+   },
+   {
+    "word": "11",
+    "start": 604.088,
+    "end": 604.408
+   },
+   {
+    "word": "and",
+    "start": 604.408,
+    "end": 604.828
+   }
+  ]
+ },
+ {
+  "start": 604.828,
+  "end": 605.528,
+  "text": "a half years.",
+  "words": [
+   {
+    "word": "a",
+    "start": 604.828,
+    "end": 604.928
+   },
+   {
+    "word": "half",
+    "start": 604.928,
+    "end": 605.168
+   },
+   {
+    "word": "years.",
+    "start": 605.168,
+    "end": 605.528
+   }
+  ]
+ },
+ {
+  "start": 606.358,
+  "end": 608.438,
+  "text": "Among households headed by someone under",
+  "words": [
+   {
+    "word": "Among",
+    "start": 606.358,
+    "end": 606.518
+   },
+   {
+    "word": "households",
+    "start": 606.518,
+    "end": 607.078
+   },
+   {
+    "word": "headed",
+    "start": 607.078,
+    "end": 607.478
+   },
+   {
+    "word": "by",
+    "start": 607.478,
+    "end": 607.778
+   },
+   {
+    "word": "someone",
+    "start": 607.778,
+    "end": 608.158
+   },
+   {
+    "word": "under",
+    "start": 608.158,
+    "end": 608.438
+   }
+  ]
+ },
+ {
+  "start": 608.438,
+  "end": 609.198,
+  "text": "35,",
+  "words": [
+   {
+    "word": "35,",
+    "start": 608.438,
+    "end": 609.198
+   }
+  ]
+ },
+ {
+  "start": 609.918,
+  "end": 612.918,
+  "text": "the homeownership rate was about 41%",
+  "words": [
+   {
+    "word": "the",
+    "start": 609.918,
+    "end": 609.998
+   },
+   {
+    "word": "homeownership",
+    "start": 609.998,
+    "end": 610.518
+   },
+   {
+    "word": "rate",
+    "start": 610.518,
+    "end": 611.018
+   },
+   {
+    "word": "was",
+    "start": 611.018,
+    "end": 611.498
+   },
+   {
+    "word": "about",
+    "start": 611.498,
+    "end": 611.798
+   },
+   {
+    "word": "41%",
+    "start": 611.798,
+    "end": 612.918
+   }
+  ]
+ },
+ {
+  "start": 612.918,
+  "end": 614.638,
+  "text": "in 1982,",
+  "words": [
+   {
+    "word": "in",
+    "start": 612.918,
+    "end": 613.418
+   },
+   {
+    "word": "1982,",
+    "start": 613.418,
+    "end": 614.638
+   }
+  ]
+ },
+ {
+  "start": 615.298,
+  "end": 619.558,
+  "text": "and about 37% in 2025.",
+  "words": [
+   {
+    "word": "and",
+    "start": 615.298,
+    "end": 615.798
+   },
+   {
+    "word": "about",
+    "start": 615.798,
+    "end": 616.038
+   },
+   {
+    "word": "37%",
+    "start": 616.038,
+    "end": 617.378
+   },
+   {
+    "word": "in",
+    "start": 617.378,
+    "end": 617.738
+   },
+   {
+    "word": "2025.",
+    "start": 617.738,
+    "end": 619.558
+   }
+  ]
+ },
+ {
+  "start": 620.447,
+  "end": 622.447,
+  "text": "Where you live widens the split.",
+  "words": [
+   {
+    "word": "Where",
+    "start": 620.447,
+    "end": 620.607
+   },
+   {
+    "word": "you",
+    "start": 620.607,
+    "end": 620.787
+   },
+   {
+    "word": "live",
+    "start": 620.787,
+    "end": 621.087
+   },
+   {
+    "word": "widens",
+    "start": 621.087,
+    "end": 621.907
+   },
+   {
+    "word": "the",
+    "start": 621.907,
+    "end": 622.127
+   },
+   {
+    "word": "split.",
+    "start": 622.127,
+    "end": 622.447
+   }
+  ]
+ },
+ {
+  "start": 623.256,
+  "end": 624.636,
+  "text": "In 1975,",
+  "words": [
+   {
+    "word": "In",
+    "start": 623.256,
+    "end": 623.396
+   },
+   {
+    "word": "1975,",
+    "start": 623.396,
+    "end": 624.636
+   }
+  ]
+ },
+ {
+  "start": 625.476,
+  "end": 627.556,
+  "text": "every region sat between about three",
+  "words": [
+   {
+    "word": "every",
+    "start": 625.476,
+    "end": 625.816
+   },
+   {
+    "word": "region",
+    "start": 625.816,
+    "end": 626.176
+   },
+   {
+    "word": "sat",
+    "start": 626.176,
+    "end": 626.556
+   },
+   {
+    "word": "between",
+    "start": 626.556,
+    "end": 626.936
+   },
+   {
+    "word": "about",
+    "start": 626.936,
+    "end": 627.216
+   },
+   {
+    "word": "three",
+    "start": 627.216,
+    "end": 627.556
+   }
+  ]
+ },
+ {
+  "start": 627.556,
+  "end": 629.416,
+  "text": "and three and a half years",
+  "words": [
+   {
+    "word": "and",
+    "start": 627.556,
+    "end": 627.716
+   },
+   {
+    "word": "three",
+    "start": 627.716,
+    "end": 628.076
+   },
+   {
+    "word": "and",
+    "start": 628.076,
+    "end": 628.656
+   },
+   {
+    "word": "a",
+    "start": 628.656,
+    "end": 628.756
+   },
+   {
+    "word": "half",
+    "start": 628.756,
+    "end": 628.976
+   },
+   {
+    "word": "years",
+    "start": 628.976,
+    "end": 629.416
+   }
+  ]
+ },
+ {
+  "start": 629.416,
+  "end": 631.356,
+  "text": "of local household income.",
+  "words": [
+   {
+    "word": "of",
+    "start": 629.416,
+    "end": 629.976
+   },
+   {
+    "word": "local",
+    "start": 629.976,
+    "end": 630.316
+   },
+   {
+    "word": "household",
+    "start": 630.316,
+    "end": 630.836
+   },
+   {
+    "word": "income.",
+    "start": 630.836,
+    "end": 631.356
+   }
+  ]
+ },
+ {
+  "start": 632.131,
+  "end": 633.211,
+  "text": "By 2025,",
+  "words": [
+   {
+    "word": "By",
+    "start": 632.131,
+    "end": 632.271
+   },
+   {
+    "word": "2025,",
+    "start": 632.271,
+    "end": 633.211
+   }
+  ]
+ },
+ {
+  "start": 634.091,
+  "end": 635.191,
+  "text": "it was about four and a",
+  "words": [
+   {
+    "word": "it",
+    "start": 634.091,
+    "end": 634.251
+   },
+   {
+    "word": "was",
+    "start": 634.251,
+    "end": 634.351
+   },
+   {
+    "word": "about",
+    "start": 634.351,
+    "end": 634.651
+   },
+   {
+    "word": "four",
+    "start": 634.651,
+    "end": 635.011
+   },
+   {
+    "word": "and",
+    "start": 635.011,
+    "end": 635.111
+   },
+   {
+    "word": "a",
+    "start": 635.111,
+    "end": 635.191
+   }
+  ]
+ },
+ {
+  "start": 635.191,
+  "end": 636.531,
+  "text": "half in the Midwest and the",
+  "words": [
+   {
+    "word": "half",
+    "start": 635.191,
+    "end": 635.431
+   },
+   {
+    "word": "in",
+    "start": 635.431,
+    "end": 635.651
+   },
+   {
+    "word": "the",
+    "start": 635.651,
+    "end": 635.771
+   },
+   {
+    "word": "Midwest",
+    "start": 635.771,
+    "end": 636.091
+   },
+   {
+    "word": "and",
+    "start": 636.091,
+    "end": 636.391
+   },
+   {
+    "word": "the",
+    "start": 636.391,
+    "end": 636.531
+   }
+  ]
+ },
+ {
+  "start": 636.531,
+  "end": 636.911,
+  "text": "South,",
+  "words": [
+   {
+    "word": "South,",
+    "start": 636.531,
+    "end": 636.911
+   }
+  ]
+ },
+ {
+  "start": 637.471,
+  "end": 638.551,
+  "text": "five and a half in the",
+  "words": [
+   {
+    "word": "five",
+    "start": 637.471,
+    "end": 637.751
+   },
+   {
+    "word": "and",
+    "start": 637.751,
+    "end": 637.951
+   },
+   {
+    "word": "a",
+    "start": 637.951,
+    "end": 638.031
+   },
+   {
+    "word": "half",
+    "start": 638.031,
+    "end": 638.251
+   },
+   {
+    "word": "in",
+    "start": 638.251,
+    "end": 638.431
+   },
+   {
+    "word": "the",
+    "start": 638.431,
+    "end": 638.551
+   }
+  ]
+ },
+ {
+  "start": 638.551,
+  "end": 638.891,
+  "text": "West,",
+  "words": [
+   {
+    "word": "West,",
+    "start": 638.551,
+    "end": 638.891
+   }
+  ]
+ },
+ {
+  "start": 639.351,
+  "end": 640.911,
+  "text": "and nearly eight in the Northeast,",
+  "words": [
+   {
+    "word": "and",
+    "start": 639.351,
+    "end": 639.471
+   },
+   {
+    "word": "nearly",
+    "start": 639.471,
+    "end": 639.711
+   },
+   {
+    "word": "eight",
+    "start": 639.711,
+    "end": 640.071
+   },
+   {
+    "word": "in",
+    "start": 640.071,
+    "end": 640.331
+   },
+   {
+    "word": "the",
+    "start": 640.331,
+    "end": 640.471
+   },
+   {
+    "word": "Northeast,",
+    "start": 640.471,
+    "end": 640.911
+   }
+  ]
+ },
+ {
+  "start": 641.491,
+  "end": 643.411,
+  "text": "where few new homes sell and",
+  "words": [
+   {
+    "word": "where",
+    "start": 641.491,
+    "end": 641.611
+   },
+   {
+    "word": "few",
+    "start": 641.611,
+    "end": 641.891
+   },
+   {
+    "word": "new",
+    "start": 641.891,
+    "end": 642.131
+   },
+   {
+    "word": "homes",
+    "start": 642.131,
+    "end": 642.531
+   },
+   {
+    "word": "sell",
+    "start": 642.531,
+    "end": 642.871
+   },
+   {
+    "word": "and",
+    "start": 642.871,
+    "end": 643.411
+   }
+  ]
+ },
+ {
+  "start": 643.411,
+  "end": 644.811,
+  "text": "the figure is less precise.",
+  "words": [
+   {
+    "word": "the",
+    "start": 643.411,
+    "end": 643.531
+   },
+   {
+    "word": "figure",
+    "start": 643.531,
+    "end": 643.751
+   },
+   {
+    "word": "is",
+    "start": 643.751,
+    "end": 644.051
+   },
+   {
+    "word": "less",
+    "start": 644.051,
+    "end": 644.331
+   },
+   {
+    "word": "precise.",
+    "start": 644.331,
+    "end": 644.811
+   }
+  ]
+ },
+ {
+  "start": 648.189,
+  "end": 650.409,
+  "text": "Why did prices pull away from pay?",
+  "words": [
+   {
+    "word": "Why",
+    "start": 648.189,
+    "end": 648.389
+   },
+   {
+    "word": "did",
+    "start": 648.389,
+    "end": 648.609
+   },
+   {
+    "word": "prices",
+    "start": 648.609,
+    "end": 649.029
+   },
+   {
+    "word": "pull",
+    "start": 649.029,
+    "end": 649.549
+   },
+   {
+    "word": "away",
+    "start": 649.549,
+    "end": 649.849
+   },
+   {
+    "word": "from",
+    "start": 649.849,
+    "end": 650.109
+   },
+   {
+    "word": "pay?",
+    "start": 650.109,
+    "end": 650.409
+   }
+  ]
+ },
+ {
+  "start": 651.195,
+  "end": 652.575,
+  "text": "There's no single cause,",
+  "words": [
+   {
+    "word": "There's",
+    "start": 651.195,
+    "end": 651.415
+   },
+   {
+    "word": "no",
+    "start": 651.415,
+    "end": 651.595
+   },
+   {
+    "word": "single",
+    "start": 651.595,
+    "end": 652.035
+   },
+   {
+    "word": "cause,",
+    "start": 652.035,
+    "end": 652.575
+   }
+  ]
+ },
+ {
+  "start": 653.035,
+  "end": 655.035,
+  "text": "and some popular answers rest on",
+  "words": [
+   {
+    "word": "and",
+    "start": 653.035,
+    "end": 653.155
+   },
+   {
+    "word": "some",
+    "start": 653.155,
+    "end": 653.375
+   },
+   {
+    "word": "popular",
+    "start": 653.375,
+    "end": 653.815
+   },
+   {
+    "word": "answers",
+    "start": 653.815,
+    "end": 654.395
+   },
+   {
+    "word": "rest",
+    "start": 654.395,
+    "end": 654.795
+   },
+   {
+    "word": "on",
+    "start": 654.795,
+    "end": 655.035
+   }
+  ]
+ },
+ {
+  "start": 655.035,
+  "end": 657.315,
+  "text": "thinner evidence than you might expect.",
+  "words": [
+   {
+    "word": "thinner",
+    "start": 655.035,
+    "end": 655.435
+   },
+   {
+    "word": "evidence",
+    "start": 655.435,
+    "end": 655.995
+   },
+   {
+    "word": "than",
+    "start": 655.995,
+    "end": 656.535
+   },
+   {
+    "word": "you",
+    "start": 656.535,
+    "end": 656.675
+   },
+   {
+    "word": "might",
+    "start": 656.675,
+    "end": 656.855
+   },
+   {
+    "word": "expect.",
+    "start": 656.855,
+    "end": 657.315
+   }
+  ]
+ },
+ {
+  "start": 658.096,
+  "end": 659.116,
+  "text": "Start with the bust.",
+  "words": [
+   {
+    "word": "Start",
+    "start": 658.096,
+    "end": 658.416
+   },
+   {
+    "word": "with",
+    "start": 658.416,
+    "end": 658.676
+   },
+   {
+    "word": "the",
+    "start": 658.676,
+    "end": 658.816
+   },
+   {
+    "word": "bust.",
+    "start": 658.816,
+    "end": 659.116
+   }
+  ]
+ },
+ {
+  "start": 659.984,
+  "end": 661.364,
+  "text": "In 2005,",
+  "words": [
+   {
+    "word": "In",
+    "start": 659.984,
+    "end": 660.124
+   },
+   {
+    "word": "2005,",
+    "start": 660.124,
+    "end": 661.364
+   }
+  ]
+ },
+ {
+  "start": 662.084,
+  "end": 666.064,
+  "text": "builders started about 1.7 million single-family homes.",
+  "words": [
+   {
+    "word": "builders",
+    "start": 662.084,
+    "end": 662.204
+   },
+   {
+    "word": "started",
+    "start": 662.204,
+    "end": 662.704
+   },
+   {
+    "word": "about",
+    "start": 662.704,
+    "end": 663.104
+   },
+   {
+    "word": "1.7",
+    "start": 663.104,
+    "end": 664.284
+   },
+   {
+    "word": "million",
+    "start": 664.284,
+    "end": 664.684
+   },
+   {
+    "word": "single-family",
+    "start": 664.684,
+    "end": 665.544
+   },
+   {
+    "word": "homes.",
+    "start": 665.544,
+    "end": 666.064
+   }
+  ]
+ },
+ {
+  "start": 666.909,
+  "end": 668.129,
+  "text": "By 2011,",
+  "words": [
+   {
+    "word": "By",
+    "start": 666.909,
+    "end": 667.049
+   },
+   {
+    "word": "2011,",
+    "start": 667.049,
+    "end": 668.129
+   }
+  ]
+ },
+ {
+  "start": 668.669,
+  "end": 670.069,
+  "text": "after the housing crash,",
+  "words": [
+   {
+    "word": "after",
+    "start": 668.669,
+    "end": 668.929
+   },
+   {
+    "word": "the",
+    "start": 668.929,
+    "end": 669.089
+   },
+   {
+    "word": "housing",
+    "start": 669.089,
+    "end": 669.489
+   },
+   {
+    "word": "crash,",
+    "start": 669.489,
+    "end": 670.069
+   }
+  ]
+ },
+ {
+  "start": 670.689,
+  "end": 672.029,
+  "text": "starts were down three-quarters,",
+  "words": [
+   {
+    "word": "starts",
+    "start": 670.689,
+    "end": 670.729
+   },
+   {
+    "word": "were",
+    "start": 670.729,
+    "end": 670.989
+   },
+   {
+    "word": "down",
+    "start": 670.989,
+    "end": 671.289
+   },
+   {
+    "word": "three-quarters,",
+    "start": 671.289,
+    "end": 672.029
+   }
+  ]
+ },
+ {
+  "start": 672.029,
+  "end": 674.729,
+  "text": "to about 430,000.",
+  "words": [
+   {
+    "word": "to",
+    "start": 672.029,
+    "end": 672.729
+   },
+   {
+    "word": "about",
+    "start": 672.729,
+    "end": 673.029
+   },
+   {
+    "word": "430,000.",
+    "start": 673.029,
+    "end": 674.729
+   }
+  ]
+ },
+ {
+  "start": 675.445,
+  "end": 676.945,
+  "text": "In 2025,",
+  "words": [
+   {
+    "word": "In",
+    "start": 675.445,
+    "end": 675.585
+   },
+   {
+    "word": "2025,",
+    "start": 675.585,
+    "end": 676.945
+   }
+  ]
+ },
+ {
+  "start": 677.685,
+  "end": 680.125,
+  "text": "at about 940,000,",
+  "words": [
+   {
+    "word": "at",
+    "start": 677.685,
+    "end": 677.885
+   },
+   {
+    "word": "about",
+    "start": 677.885,
+    "end": 678.145
+   },
+   {
+    "word": "940,000,",
+    "start": 678.145,
+    "end": 680.125
+   }
+  ]
+ },
+ {
+  "start": 680.405,
+  "end": 683.165,
+  "text": "they were still 45% below that peak.",
+  "words": [
+   {
+    "word": "they",
+    "start": 680.405,
+    "end": 680.465
+   },
+   {
+    "word": "were",
+    "start": 680.465,
+    "end": 680.565
+   },
+   {
+    "word": "still",
+    "start": 680.565,
+    "end": 680.865
+   },
+   {
+    "word": "45%",
+    "start": 680.865,
+    "end": 682.125
+   },
+   {
+    "word": "below",
+    "start": 682.125,
+    "end": 682.645
+   },
+   {
+    "word": "that",
+    "start": 682.645,
+    "end": 682.925
+   },
+   {
+    "word": "peak.",
+    "start": 682.925,
+    "end": 683.165
+   }
+  ]
+ },
+ {
+  "start": 683.928,
+  "end": 685.948,
+  "text": "Those slow years show up in",
+  "words": [
+   {
+    "word": "Those",
+    "start": 683.928,
+    "end": 684.128
+   },
+   {
+    "word": "slow",
+    "start": 684.128,
+    "end": 684.508
+   },
+   {
+    "word": "years",
+    "start": 684.508,
+    "end": 685.028
+   },
+   {
+    "word": "show",
+    "start": 685.028,
+    "end": 685.468
+   },
+   {
+    "word": "up",
+    "start": 685.468,
+    "end": 685.728
+   },
+   {
+    "word": "in",
+    "start": 685.728,
+    "end": 685.948
+   }
+  ]
+ },
+ {
+  "start": 685.948,
+  "end": 686.848,
+  "text": "a simple ratio.",
+  "words": [
+   {
+    "word": "a",
+    "start": 685.948,
+    "end": 686.068
+   },
+   {
+    "word": "simple",
+    "start": 686.068,
+    "end": 686.388
+   },
+   {
+    "word": "ratio.",
+    "start": 686.388,
+    "end": 686.848
+   }
+  ]
+ },
+ {
+  "start": 687.752,
+  "end": 690.152,
+  "text": "Across the 2010s,",
+  "words": [
+   {
+    "word": "Across",
+    "start": 687.752,
+    "end": 688.012
+   },
+   {
+    "word": "the",
+    "start": 688.012,
+    "end": 688.232
+   },
+   {
+    "word": "2010s,",
+    "start": 688.232,
+    "end": 690.152
+   }
+  ]
+ },
+ {
+  "start": 690.452,
+  "end": 692.772,
+  "text": "the country completed about 84 new",
+  "words": [
+   {
+    "word": "the",
+    "start": 690.452,
+    "end": 690.532
+   },
+   {
+    "word": "country",
+    "start": 690.532,
+    "end": 690.852
+   },
+   {
+    "word": "completed",
+    "start": 690.852,
+    "end": 691.432
+   },
+   {
+    "word": "about",
+    "start": 691.432,
+    "end": 691.792
+   },
+   {
+    "word": "84",
+    "start": 691.792,
+    "end": 692.252
+   },
+   {
+    "word": "new",
+    "start": 692.252,
+    "end": 692.772
+   }
+  ]
+ },
+ {
+  "start": 692.772,
+  "end": 695.232,
+  "text": "homes for every hundred households it",
+  "words": [
+   {
+    "word": "homes",
+    "start": 692.772,
+    "end": 693.292
+   },
+   {
+    "word": "for",
+    "start": 693.292,
+    "end": 693.832
+   },
+   {
+    "word": "every",
+    "start": 693.832,
+    "end": 694.152
+   },
+   {
+    "word": "hundred",
+    "start": 694.152,
+    "end": 694.432
+   },
+   {
+    "word": "households",
+    "start": 694.432,
+    "end": 695.012
+   },
+   {
+    "word": "it",
+    "start": 695.012,
+    "end": 695.232
+   }
+  ]
+ },
+ {
+  "start": 695.232,
+  "end": 695.632,
+  "text": "added,",
+  "words": [
+   {
+    "word": "added,",
+    "start": 695.232,
+    "end": 695.632
+   }
+  ]
+ },
+ {
+  "start": 696.132,
+  "end": 698.432,
+  "text": "the lowest among the five decades shown.",
+  "words": [
+   {
+    "word": "the",
+    "start": 696.132,
+    "end": 696.232
+   },
+   {
+    "word": "lowest",
+    "start": 696.232,
+    "end": 696.572
+   },
+   {
+    "word": "among",
+    "start": 696.572,
+    "end": 697.052
+   },
+   {
+    "word": "the",
+    "start": 697.052,
+    "end": 697.252
+   },
+   {
+    "word": "five",
+    "start": 697.252,
+    "end": 697.532
+   },
+   {
+    "word": "decades",
+    "start": 697.532,
+    "end": 698.032
+   },
+   {
+    "word": "shown.",
+    "start": 698.032,
+    "end": 698.432
+   }
+  ]
+ },
+ {
+  "start": 699.204,
+  "end": 700.924,
+  "text": "When fewer homes are finished than",
+  "words": [
+   {
+    "word": "When",
+    "start": 699.204,
+    "end": 699.344
+   },
+   {
+    "word": "fewer",
+    "start": 699.344,
+    "end": 699.624
+   },
+   {
+    "word": "homes",
+    "start": 699.624,
+    "end": 700.024
+   },
+   {
+    "word": "are",
+    "start": 700.024,
+    "end": 700.284
+   },
+   {
+    "word": "finished",
+    "start": 700.284,
+    "end": 700.604
+   },
+   {
+    "word": "than",
+    "start": 700.604,
+    "end": 700.924
+   }
+  ]
+ },
+ {
+  "start": 700.924,
+  "end": 701.944,
+  "text": "households form,",
+  "words": [
+   {
+    "word": "households",
+    "start": 700.924,
+    "end": 701.404
+   },
+   {
+    "word": "form,",
+    "start": 701.404,
+    "end": 701.944
+   }
+  ]
+ },
+ {
+  "start": 702.544,
+  "end": 704.364,
+  "text": "more buyers and renters compete for",
+  "words": [
+   {
+    "word": "more",
+    "start": 702.544,
+    "end": 702.624
+   },
+   {
+    "word": "buyers",
+    "start": 702.624,
+    "end": 703.084
+   },
+   {
+    "word": "and",
+    "start": 703.084,
+    "end": 703.304
+   },
+   {
+    "word": "renters",
+    "start": 703.304,
+    "end": 703.664
+   },
+   {
+    "word": "compete",
+    "start": 703.664,
+    "end": 704.104
+   },
+   {
+    "word": "for",
+    "start": 704.104,
+    "end": 704.364
+   }
+  ]
+ },
+ {
+  "start": 704.364,
+  "end": 704.964,
+  "text": "each one,",
+  "words": [
+   {
+    "word": "each",
+    "start": 704.364,
+    "end": 704.544
+   },
+   {
+    "word": "one,",
+    "start": 704.544,
+    "end": 704.964
+   }
+  ]
+ },
+ {
+  "start": 704.964,
+  "end": 707.084,
+  "text": "and that can push prices and",
+  "words": [
+   {
+    "word": "and",
+    "start": 704.964,
+    "end": 705.404
+   },
+   {
+    "word": "that",
+    "start": 705.404,
+    "end": 705.524
+   },
+   {
+    "word": "can",
+    "start": 705.524,
+    "end": 705.704
+   },
+   {
+    "word": "push",
+    "start": 705.704,
+    "end": 705.944
+   },
+   {
+    "word": "prices",
+    "start": 705.944,
+    "end": 706.524
+   },
+   {
+    "word": "and",
+    "start": 706.524,
+    "end": 707.084
+   }
+  ]
+ },
+ {
+  "start": 707.084,
+  "end": 707.624,
+  "text": "rents up.",
+  "words": [
+   {
+    "word": "rents",
+    "start": 707.084,
+    "end": 707.344
+   },
+   {
+    "word": "up.",
+    "start": 707.344,
+    "end": 707.624
+   }
+  ]
+ },
+ {
+  "start": 708.304,
+  "end": 709.084,
+  "text": "It's a pointer,",
+  "words": [
+   {
+    "word": "It's",
+    "start": 708.304,
+    "end": 708.504
+   },
+   {
+    "word": "a",
+    "start": 708.504,
+    "end": 708.644
+   },
+   {
+    "word": "pointer,",
+    "start": 708.644,
+    "end": 709.084
+   }
+  ]
+ },
+ {
+  "start": 709.444,
+  "end": 710.544,
+  "text": "not a shortage count.",
+  "words": [
+   {
+    "word": "not",
+    "start": 709.444,
+    "end": 709.644
+   },
+   {
+    "word": "a",
+    "start": 709.644,
+    "end": 709.824
+   },
+   {
+    "word": "shortage",
+    "start": 709.824,
+    "end": 710.164
+   },
+   {
+    "word": "count.",
+    "start": 710.164,
+    "end": 710.544
+   }
+  ]
+ },
+ {
+  "start": 711.311,
+  "end": 713.771,
+  "text": "It leaves out demolitions and manufactured",
+  "words": [
+   {
+    "word": "It",
+    "start": 711.311,
+    "end": 711.391
+   },
+   {
+    "word": "leaves",
+    "start": 711.391,
+    "end": 711.671
+   },
+   {
+    "word": "out",
+    "start": 711.671,
+    "end": 711.891
+   },
+   {
+    "word": "demolitions",
+    "start": 711.891,
+    "end": 712.631
+   },
+   {
+    "word": "and",
+    "start": 712.631,
+    "end": 713.251
+   },
+   {
+    "word": "manufactured",
+    "start": 713.251,
+    "end": 713.771
+   }
+  ]
+ },
+ {
+  "start": 713.771,
+  "end": 714.471,
+  "text": "homes,",
+  "words": [
+   {
+    "word": "homes,",
+    "start": 713.771,
+    "end": 714.471
+   }
+  ]
+ },
+ {
+  "start": 714.891,
+  "end": 716.431,
+  "text": "and none of the published shortage",
+  "words": [
+   {
+    "word": "and",
+    "start": 714.891,
+    "end": 715.091
+   },
+   {
+    "word": "none",
+    "start": 715.091,
+    "end": 715.251
+   },
+   {
+    "word": "of",
+    "start": 715.251,
+    "end": 715.431
+   },
+   {
+    "word": "the",
+    "start": 715.431,
+    "end": 715.551
+   },
+   {
+    "word": "published",
+    "start": 715.551,
+    "end": 715.931
+   },
+   {
+    "word": "shortage",
+    "start": 715.931,
+    "end": 716.431
+   }
+  ]
+ },
+ {
+  "start": 716.431,
+  "end": 717.951,
+  "text": "estimates cleared our checks.",
+  "words": [
+   {
+    "word": "estimates",
+    "start": 716.431,
+    "end": 716.971
+   },
+   {
+    "word": "cleared",
+    "start": 716.971,
+    "end": 717.431
+   },
+   {
+    "word": "our",
+    "start": 717.431,
+    "end": 717.651
+   },
+   {
+    "word": "checks.",
+    "start": 717.651,
+    "end": 717.951
+   }
+  ]
+ },
+ {
+  "start": 718.784,
+  "end": 720.664,
+  "text": "Building also got more expensive:",
+  "words": [
+   {
+    "word": "Building",
+    "start": 718.784,
+    "end": 719.044
+   },
+   {
+    "word": "also",
+    "start": 719.044,
+    "end": 719.424
+   },
+   {
+    "word": "got",
+    "start": 719.424,
+    "end": 719.724
+   },
+   {
+    "word": "more",
+    "start": 719.724,
+    "end": 719.984
+   },
+   {
+    "word": "expensive:",
+    "start": 719.984,
+    "end": 720.664
+   }
+  ]
+ },
+ {
+  "start": 721.504,
+  "end": 724.584,
+  "text": "prices for residential construction materials rose",
+  "words": [
+   {
+    "word": "prices",
+    "start": 721.504,
+    "end": 721.624
+   },
+   {
+    "word": "for",
+    "start": 721.624,
+    "end": 721.984
+   },
+   {
+    "word": "residential",
+    "start": 721.984,
+    "end": 722.444
+   },
+   {
+    "word": "construction",
+    "start": 722.444,
+    "end": 723.144
+   },
+   {
+    "word": "materials",
+    "start": 723.144,
+    "end": 723.924
+   },
+   {
+    "word": "rose",
+    "start": 723.924,
+    "end": 724.584
+   }
+  ]
+ },
+ {
+  "start": 724.584,
+  "end": 729.824,
+  "text": "about 42% from 2020 to 2025.",
+  "words": [
+   {
+    "word": "about",
+    "start": 724.584,
+    "end": 724.964
+   },
+   {
+    "word": "42%",
+    "start": 724.964,
+    "end": 726.024
+   },
+   {
+    "word": "from",
+    "start": 726.024,
+    "end": 726.524
+   },
+   {
+    "word": "2020",
+    "start": 726.524,
+    "end": 727.464
+   },
+   {
+    "word": "to",
+    "start": 727.464,
+    "end": 728.584
+   },
+   {
+    "word": "2025.",
+    "start": 728.584,
+    "end": 729.824
+   }
+  ]
+ },
+ {
+  "start": 731.114,
+  "end": 733.314,
+  "text": "Higher costs raise the price a",
+  "words": [
+   {
+    "word": "Higher",
+    "start": 731.114,
+    "end": 731.374
+   },
+   {
+    "word": "costs",
+    "start": 731.374,
+    "end": 731.874
+   },
+   {
+    "word": "raise",
+    "start": 731.874,
+    "end": 732.234
+   },
+   {
+    "word": "the",
+    "start": 732.234,
+    "end": 732.514
+   },
+   {
+    "word": "price",
+    "start": 732.514,
+    "end": 732.894
+   },
+   {
+    "word": "a",
+    "start": 732.894,
+    "end": 733.314
+   }
+  ]
+ },
+ {
+  "start": 733.314,
+  "end": 734.774,
+  "text": "builder needs to break even,",
+  "words": [
+   {
+    "word": "builder",
+    "start": 733.314,
+    "end": 733.514
+   },
+   {
+    "word": "needs",
+    "start": 733.514,
+    "end": 733.794
+   },
+   {
+    "word": "to",
+    "start": 733.794,
+    "end": 734.034
+   },
+   {
+    "word": "break",
+    "start": 734.034,
+    "end": 734.274
+   },
+   {
+    "word": "even,",
+    "start": 734.274,
+    "end": 734.774
+   }
+  ]
+ },
+ {
+  "start": 734.994,
+  "end": 736.774,
+  "text": "and where buyers can't pay it,",
+  "words": [
+   {
+    "word": "and",
+    "start": 734.994,
+    "end": 735.354
+   },
+   {
+    "word": "where",
+    "start": 735.354,
+    "end": 735.514
+   },
+   {
+    "word": "buyers",
+    "start": 735.514,
+    "end": 735.934
+   },
+   {
+    "word": "can't",
+    "start": 735.934,
+    "end": 736.314
+   },
+   {
+    "word": "pay",
+    "start": 736.314,
+    "end": 736.494
+   },
+   {
+    "word": "it,",
+    "start": 736.494,
+    "end": 736.774
+   }
+  ]
+ },
+ {
+  "start": 737.094,
+  "end": 738.094,
+  "text": "projects can stall.",
+  "words": [
+   {
+    "word": "projects",
+    "start": 737.094,
+    "end": 737.374
+   },
+   {
+    "word": "can",
+    "start": 737.374,
+    "end": 737.734
+   },
+   {
+    "word": "stall.",
+    "start": 737.734,
+    "end": 738.094
+   }
+  ]
+ },
+ {
+  "start": 738.901,
+  "end": 741.321,
+  "text": "Researchers and officials also point to",
+  "words": [
+   {
+    "word": "Researchers",
+    "start": 738.901,
+    "end": 739.401
+   },
+   {
+    "word": "and",
+    "start": 739.401,
+    "end": 739.761
+   },
+   {
+    "word": "officials",
+    "start": 739.761,
+    "end": 740.201
+   },
+   {
+    "word": "also",
+    "start": 740.201,
+    "end": 740.781
+   },
+   {
+    "word": "point",
+    "start": 740.781,
+    "end": 741.121
+   },
+   {
+    "word": "to",
+    "start": 741.121,
+    "end": 741.321
+   }
+  ]
+ },
+ {
+  "start": 741.321,
+  "end": 742.381,
+  "text": "land and zoning:",
+  "words": [
+   {
+    "word": "land",
+    "start": 741.321,
+    "end": 741.641
+   },
+   {
+    "word": "and",
+    "start": 741.641,
+    "end": 742.001
+   },
+   {
+    "word": "zoning:",
+    "start": 742.001,
+    "end": 742.381
+   }
+  ]
+ },
+ {
+  "start": 742.981,
+  "end": 744.821,
+  "text": "where rules limit how many homes",
+  "words": [
+   {
+    "word": "where",
+    "start": 742.981,
+    "end": 743.221
+   },
+   {
+    "word": "rules",
+    "start": 743.221,
+    "end": 743.641
+   },
+   {
+    "word": "limit",
+    "start": 743.641,
+    "end": 743.941
+   },
+   {
+    "word": "how",
+    "start": 743.941,
+    "end": 744.221
+   },
+   {
+    "word": "many",
+    "start": 744.221,
+    "end": 744.401
+   },
+   {
+    "word": "homes",
+    "start": 744.401,
+    "end": 744.821
+   }
+  ]
+ },
+ {
+  "start": 744.821,
+  "end": 745.821,
+  "text": "can go on a lot,",
+  "words": [
+   {
+    "word": "can",
+    "start": 744.821,
+    "end": 745.101
+   },
+   {
+    "word": "go",
+    "start": 745.101,
+    "end": 745.281
+   },
+   {
+    "word": "on",
+    "start": 745.281,
+    "end": 745.421
+   },
+   {
+    "word": "a",
+    "start": 745.421,
+    "end": 745.541
+   },
+   {
+    "word": "lot,",
+    "start": 745.541,
+    "end": 745.821
+   }
+  ]
+ },
+ {
+  "start": 745.821,
+  "end": 747.761,
+  "text": "or approvals take years,",
+  "words": [
+   {
+    "word": "or",
+    "start": 745.821,
+    "end": 746.361
+   },
+   {
+    "word": "approvals",
+    "start": 746.361,
+    "end": 746.801
+   },
+   {
+    "word": "take",
+    "start": 746.801,
+    "end": 747.201
+   },
+   {
+    "word": "years,",
+    "start": 747.201,
+    "end": 747.761
+   }
+  ]
+ },
+ {
+  "start": 748.201,
+  "end": 750.061,
+  "text": "fewer homes can be built where",
+  "words": [
+   {
+    "word": "fewer",
+    "start": 748.201,
+    "end": 748.421
+   },
+   {
+    "word": "homes",
+    "start": 748.421,
+    "end": 748.901
+   },
+   {
+    "word": "can",
+    "start": 748.901,
+    "end": 749.181
+   },
+   {
+    "word": "be",
+    "start": 749.181,
+    "end": 749.341
+   },
+   {
+    "word": "built",
+    "start": 749.341,
+    "end": 749.621
+   },
+   {
+    "word": "where",
+    "start": 749.621,
+    "end": 750.061
+   }
+  ]
+ },
+ {
+  "start": 750.061,
+  "end": 751.341,
+  "text": "people most want to live.",
+  "words": [
+   {
+    "word": "people",
+    "start": 750.061,
+    "end": 750.361
+   },
+   {
+    "word": "most",
+    "start": 750.361,
+    "end": 750.701
+   },
+   {
+    "word": "want",
+    "start": 750.701,
+    "end": 750.941
+   },
+   {
+    "word": "to",
+    "start": 750.941,
+    "end": 751.101
+   },
+   {
+    "word": "live.",
+    "start": 751.101,
+    "end": 751.341
+   }
+  ]
+ },
+ {
+  "start": 752.058,
+  "end": 754.078,
+  "text": "Neither has a national measure we",
+  "words": [
+   {
+    "word": "Neither",
+    "start": 752.058,
+    "end": 752.298
+   },
+   {
+    "word": "has",
+    "start": 752.298,
+    "end": 752.618
+   },
+   {
+    "word": "a",
+    "start": 752.618,
+    "end": 752.798
+   },
+   {
+    "word": "national",
+    "start": 752.798,
+    "end": 753.158
+   },
+   {
+    "word": "measure",
+    "start": 753.158,
+    "end": 753.658
+   },
+   {
+    "word": "we",
+    "start": 753.658,
+    "end": 754.078
+   }
+  ]
+ },
+ {
+  "start": 754.078,
+  "end": 755.018,
+  "text": "can rely on,",
+  "words": [
+   {
+    "word": "can",
+    "start": 754.078,
+    "end": 754.258
+   },
+   {
+    "word": "rely",
+    "start": 754.258,
+    "end": 754.598
+   },
+   {
+    "word": "on,",
+    "start": 754.598,
+    "end": 755.018
+   }
+  ]
+ },
+ {
+  "start": 755.138,
+  "end": 756.498,
+  "text": "so we won't put a size",
+  "words": [
+   {
+    "word": "so",
+    "start": 755.138,
+    "end": 755.538
+   },
+   {
+    "word": "we",
+    "start": 755.538,
+    "end": 755.658
+   },
+   {
+    "word": "won't",
+    "start": 755.658,
+    "end": 755.918
+   },
+   {
+    "word": "put",
+    "start": 755.918,
+    "end": 756.018
+   },
+   {
+    "word": "a",
+    "start": 756.018,
+    "end": 756.138
+   },
+   {
+    "word": "size",
+    "start": 756.138,
+    "end": 756.498
+   }
+  ]
+ },
+ {
+  "start": 756.498,
+  "end": 757.018,
+  "text": "on them.",
+  "words": [
+   {
+    "word": "on",
+    "start": 756.498,
+    "end": 756.798
+   },
+   {
+    "word": "them.",
+    "start": 756.798,
+    "end": 757.018
+   }
+  ]
+ },
+ {
+  "start": 757.689,
+  "end": 759.629,
+  "text": "Then there are the large investors",
+  "words": [
+   {
+    "word": "Then",
+    "start": 757.689,
+    "end": 757.969
+   },
+   {
+    "word": "there",
+    "start": 757.969,
+    "end": 758.329
+   },
+   {
+    "word": "are",
+    "start": 758.329,
+    "end": 758.449
+   },
+   {
+    "word": "the",
+    "start": 758.449,
+    "end": 758.569
+   },
+   {
+    "word": "large",
+    "start": 758.569,
+    "end": 758.969
+   },
+   {
+    "word": "investors",
+    "start": 758.969,
+    "end": 759.629
+   }
+  ]
+ },
+ {
+  "start": 759.629,
+  "end": 762.229,
+  "text": "that own thousands of rental houses.",
+  "words": [
+   {
+    "word": "that",
+    "start": 759.629,
+    "end": 760.229
+   },
+   {
+    "word": "own",
+    "start": 760.229,
+    "end": 760.449
+   },
+   {
+    "word": "thousands",
+    "start": 760.449,
+    "end": 761.069
+   },
+   {
+    "word": "of",
+    "start": 761.069,
+    "end": 761.429
+   },
+   {
+    "word": "rental",
+    "start": 761.429,
+    "end": 761.729
+   },
+   {
+    "word": "houses.",
+    "start": 761.729,
+    "end": 762.229
+   }
+  ]
+ },
+ {
+  "start": 763.103,
+  "end": 765.683,
+  "text": "According to the Government Accountability Office,",
+  "words": [
+   {
+    "word": "According",
+    "start": 763.103,
+    "end": 763.443
+   },
+   {
+    "word": "to",
+    "start": 763.443,
+    "end": 763.743
+   },
+   {
+    "word": "the",
+    "start": 763.743,
+    "end": 763.863
+   },
+   {
+    "word": "Government",
+    "start": 763.863,
+    "end": 764.263
+   },
+   {
+    "word": "Accountability",
+    "start": 764.263,
+    "end": 764.943
+   },
+   {
+    "word": "Office,",
+    "start": 764.943,
+    "end": 765.683
+   }
+  ]
+ },
+ {
+  "start": 766.443,
+  "end": 768.063,
+  "text": "none owned more than a thousand",
+  "words": [
+   {
+    "word": "none",
+    "start": 766.443,
+    "end": 766.523
+   },
+   {
+    "word": "owned",
+    "start": 766.523,
+    "end": 767.003
+   },
+   {
+    "word": "more",
+    "start": 767.003,
+    "end": 767.303
+   },
+   {
+    "word": "than",
+    "start": 767.303,
+    "end": 767.503
+   },
+   {
+    "word": "a",
+    "start": 767.503,
+    "end": 767.565
+   },
+   {
+    "word": "thousand",
+    "start": 767.565,
+    "end": 768.063
+   }
+  ]
+ },
+ {
+  "start": 768.063,
+  "end": 770.423,
+  "text": "homes in late 2011.",
+  "words": [
+   {
+    "word": "homes",
+    "start": 768.063,
+    "end": 768.623
+   },
+   {
+    "word": "in",
+    "start": 768.623,
+    "end": 769.143
+   },
+   {
+    "word": "late",
+    "start": 769.143,
+    "end": 769.323
+   },
+   {
+    "word": "2011.",
+    "start": 769.323,
+    "end": 770.423
+   }
+  ]
+ },
+ {
+  "start": 771.574,
+  "end": 772.994,
+  "text": "They grew out of the foreclosure",
+  "words": [
+   {
+    "word": "They",
+    "start": 771.574,
+    "end": 771.714
+   },
+   {
+    "word": "grew",
+    "start": 771.714,
+    "end": 771.954
+   },
+   {
+    "word": "out",
+    "start": 771.954,
+    "end": 772.214
+   },
+   {
+    "word": "of",
+    "start": 772.214,
+    "end": 772.354
+   },
+   {
+    "word": "the",
+    "start": 772.354,
+    "end": 772.474
+   },
+   {
+    "word": "foreclosure",
+    "start": 772.474,
+    "end": 772.994
+   }
+  ]
+ },
+ {
+  "start": 772.994,
+  "end": 773.614,
+  "text": "crisis,",
+  "words": [
+   {
+    "word": "crisis,",
+    "start": 772.994,
+    "end": 773.614
+   }
+  ]
+ },
+ {
+  "start": 774.014,
+  "end": 775.914,
+  "text": "buying distressed homes in bulk.",
+  "words": [
+   {
+    "word": "buying",
+    "start": 774.014,
+    "end": 774.354
+   },
+   {
+    "word": "distressed",
+    "start": 774.354,
+    "end": 774.814
+   },
+   {
+    "word": "homes",
+    "start": 774.814,
+    "end": 775.334
+   },
+   {
+    "word": "in",
+    "start": 775.334,
+    "end": 775.674
+   },
+   {
+    "word": "bulk.",
+    "start": 775.674,
+    "end": 775.914
+   }
+  ]
+ },
+ {
+  "start": 776.672,
+  "end": 778.332,
+  "text": "By June 2022,",
+  "words": [
+   {
+    "word": "By",
+    "start": 776.672,
+    "end": 776.812
+   },
+   {
+    "word": "June",
+    "start": 776.812,
+    "end": 777.072
+   },
+   {
+    "word": "2022,",
+    "start": 777.072,
+    "end": 778.332
+   }
+  ]
+ },
+ {
+  "start": 779.132,
+  "end": 780.872,
+  "text": "the 32 with more than a",
+  "words": [
+   {
+    "word": "the",
+    "start": 779.132,
+    "end": 779.252
+   },
+   {
+    "word": "32",
+    "start": 779.252,
+    "end": 779.672
+   },
+   {
+    "word": "with",
+    "start": 779.672,
+    "end": 780.332
+   },
+   {
+    "word": "more",
+    "start": 780.332,
+    "end": 780.572
+   },
+   {
+    "word": "than",
+    "start": 780.572,
+    "end": 780.772
+   },
+   {
+    "word": "a",
+    "start": 780.772,
+    "end": 780.872
+   }
+  ]
+ },
+ {
+  "start": 780.872,
+  "end": 784.732,
+  "text": "thousand homes each held nearly 450,000",
+  "words": [
+   {
+    "word": "thousand",
+    "start": 780.872,
+    "end": 781.272
+   },
+   {
+    "word": "homes",
+    "start": 781.272,
+    "end": 781.892
+   },
+   {
+    "word": "each",
+    "start": 782.212,
+    "end": 782.472
+   },
+   {
+    "word": "held",
+    "start": 782.472,
+    "end": 782.772
+   },
+   {
+    "word": "nearly",
+    "start": 782.772,
+    "end": 783.132
+   },
+   {
+    "word": "450,000",
+    "start": 783.132,
+    "end": 784.732
+   }
+  ]
+ },
+ {
+  "start": 784.732,
+  "end": 785.332,
+  "text": "homes:",
+  "words": [
+   {
+    "word": "homes:",
+    "start": 784.732,
+    "end": 785.332
+   }
+  ]
+ },
+ {
+  "start": 785.952,
+  "end": 789.212,
+  "text": "about 3% of single-family rentals nationally.",
+  "words": [
+   {
+    "word": "about",
+    "start": 785.952,
+    "end": 786.192
+   },
+   {
+    "word": "3%",
+    "start": 786.192,
+    "end": 786.952
+   },
+   {
+    "word": "of",
+    "start": 786.952,
+    "end": 787.232
+   },
+   {
+    "word": "single-family",
+    "start": 787.232,
+    "end": 787.992
+   },
+   {
+    "word": "rentals",
+    "start": 787.992,
+    "end": 788.572
+   },
+   {
+    "word": "nationally.",
+    "start": 788.572,
+    "end": 789.212
+   }
+  ]
+ },
+ {
+  "start": 790.105,
+  "end": 790.885,
+  "text": "But they cluster.",
+  "words": [
+   {
+    "word": "But",
+    "start": 790.105,
+    "end": 790.225
+   },
+   {
+    "word": "they",
+    "start": 790.225,
+    "end": 790.465
+   },
+   {
+    "word": "cluster.",
+    "start": 790.465,
+    "end": 790.885
+   }
+  ]
+ },
+ {
+  "start": 791.869,
+  "end": 792.269,
+  "text": "In Atlanta,",
+  "words": [
+   {
+    "word": "In",
+    "start": 791.869,
+    "end": 791.969
+   },
+   {
+    "word": "Atlanta,",
+    "start": 791.969,
+    "end": 792.269
+   }
+  ]
+ },
+ {
+  "start": 792.849,
+  "end": 794.129,
+  "text": "they held about a quarter of",
+  "words": [
+   {
+    "word": "they",
+    "start": 792.849,
+    "end": 792.989
+   },
+   {
+    "word": "held",
+    "start": 792.989,
+    "end": 793.229
+   },
+   {
+    "word": "about",
+    "start": 793.229,
+    "end": 793.489
+   },
+   {
+    "word": "a",
+    "start": 793.489,
+    "end": 793.649
+   },
+   {
+    "word": "quarter",
+    "start": 793.649,
+    "end": 793.869
+   },
+   {
+    "word": "of",
+    "start": 793.869,
+    "end": 794.129
+   }
+  ]
+ },
+ {
+  "start": 794.129,
+  "end": 797.269,
+  "text": "single-family rentals in 2022,",
+  "words": [
+   {
+    "word": "single-family",
+    "start": 794.129,
+    "end": 794.889
+   },
+   {
+    "word": "rentals",
+    "start": 794.889,
+    "end": 795.389
+   },
+   {
+    "word": "in",
+    "start": 795.389,
+    "end": 796.029
+   },
+   {
+    "word": "2022,",
+    "start": 796.029,
+    "end": 797.269
+   }
+  ]
+ },
+ {
+  "start": 798.129,
+  "end": 801.049,
+  "text": "a figure GAO cautions may be overstated.",
+  "words": [
+   {
+    "word": "a",
+    "start": 798.129,
+    "end": 798.229
+   },
+   {
+    "word": "figure",
+    "start": 798.229,
+    "end": 798.529
+   },
+   {
+    "word": "GAO",
+    "start": 798.529,
+    "end": 799.169
+   },
+   {
+    "word": "cautions",
+    "start": 799.169,
+    "end": 799.689
+   },
+   {
+    "word": "may",
+    "start": 799.689,
+    "end": 800.289
+   },
+   {
+    "word": "be",
+    "start": 800.289,
+    "end": 800.449
+   },
+   {
+    "word": "overstated.",
+    "start": 800.449,
+    "end": 801.049
+   }
+  ]
+ },
+ {
+  "start": 801.902,
+  "end": 804.602,
+  "text": "In six metro areas GAO examined",
+  "words": [
+   {
+    "word": "In",
+    "start": 801.902,
+    "end": 802.022
+   },
+   {
+    "word": "six",
+    "start": 802.022,
+    "end": 802.302
+   },
+   {
+    "word": "metro",
+    "start": 802.302,
+    "end": 802.662
+   },
+   {
+    "word": "areas",
+    "start": 802.662,
+    "end": 803.182
+   },
+   {
+    "word": "GAO",
+    "start": 803.502,
+    "end": 803.982
+   },
+   {
+    "word": "examined",
+    "start": 804.242,
+    "end": 804.602
+   }
+  ]
+ },
+ {
+  "start": 804.602,
+  "end": 806.182,
+  "text": "in 2024,",
+  "words": [
+   {
+    "word": "in",
+    "start": 804.602,
+    "end": 804.922
+   },
+   {
+    "word": "2024,",
+    "start": 804.922,
+    "end": 806.182
+   }
+  ]
+ },
+ {
+  "start": 807.182,
+  "end": 809.842,
+  "text": "investors with 5,000 homes or more",
+  "words": [
+   {
+    "word": "investors",
+    "start": 807.182,
+    "end": 807.422
+   },
+   {
+    "word": "with",
+    "start": 807.422,
+    "end": 807.762
+   },
+   {
+    "word": "5,000",
+    "start": 807.762,
+    "end": 808.582
+   },
+   {
+    "word": "homes",
+    "start": 808.582,
+    "end": 809.062
+   },
+   {
+    "word": "or",
+    "start": 809.062,
+    "end": 809.582
+   },
+   {
+    "word": "more",
+    "start": 809.582,
+    "end": 809.842
+   }
+  ]
+ },
+ {
+  "start": 809.842,
+  "end": 812.122,
+  "text": "across at least five metro areas",
+  "words": [
+   {
+    "word": "across",
+    "start": 809.842,
+    "end": 810.282
+   },
+   {
+    "word": "at",
+    "start": 810.282,
+    "end": 810.462
+   },
+   {
+    "word": "least",
+    "start": 810.462,
+    "end": 810.642
+   },
+   {
+    "word": "five",
+    "start": 810.642,
+    "end": 811.102
+   },
+   {
+    "word": "metro",
+    "start": 811.102,
+    "end": 811.462
+   },
+   {
+    "word": "areas",
+    "start": 811.462,
+    "end": 812.122
+   }
+  ]
+ },
+ {
+  "start": 812.442,
+  "end": 815.162,
+  "text": "owned four to 22% of single-family",
+  "words": [
+   {
+    "word": "owned",
+    "start": 812.442,
+    "end": 812.722
+   },
+   {
+    "word": "four",
+    "start": 812.722,
+    "end": 813.122
+   },
+   {
+    "word": "to",
+    "start": 813.122,
+    "end": 813.282
+   },
+   {
+    "word": "22%",
+    "start": 813.282,
+    "end": 814.182
+   },
+   {
+    "word": "of",
+    "start": 814.182,
+    "end": 814.422
+   },
+   {
+    "word": "single-family",
+    "start": 814.422,
+    "end": 815.162
+   }
+  ]
+ },
+ {
+  "start": 815.162,
+  "end": 815.642,
+  "text": "rentals,",
+  "words": [
+   {
+    "word": "rentals,",
+    "start": 815.162,
+    "end": 815.642
+   }
+  ]
+ },
+ {
+  "start": 816.342,
+  "end": 818.322,
+  "text": "but no more than about 3%",
+  "words": [
+   {
+    "word": "but",
+    "start": 816.342,
+    "end": 816.482
+   },
+   {
+    "word": "no",
+    "start": 816.482,
+    "end": 816.682
+   },
+   {
+    "word": "more",
+    "start": 816.682,
+    "end": 816.942
+   },
+   {
+    "word": "than",
+    "start": 816.942,
+    "end": 817.322
+   },
+   {
+    "word": "about",
+    "start": 817.322,
+    "end": 817.562
+   },
+   {
+    "word": "3%",
+    "start": 817.562,
+    "end": 818.322
+   }
+  ]
+ },
+ {
+  "start": 818.322,
+  "end": 820.162,
+  "text": "of all single-family homes,",
+  "words": [
+   {
+    "word": "of",
+    "start": 818.322,
+    "end": 818.622
+   },
+   {
+    "word": "all",
+    "start": 818.622,
+    "end": 818.882
+   },
+   {
+    "word": "single-family",
+    "start": 818.882,
+    "end": 819.562
+   },
+   {
+    "word": "homes,",
+    "start": 819.562,
+    "end": 820.162
+   }
+  ]
+ },
+ {
+  "start": 820.402,
+  "end": 822.342,
+  "text": "and their holdings fell that year.",
+  "words": [
+   {
+    "word": "and",
+    "start": 820.402,
+    "end": 820.762
+   },
+   {
+    "word": "their",
+    "start": 820.762,
+    "end": 820.922
+   },
+   {
+    "word": "holdings",
+    "start": 820.922,
+    "end": 821.322
+   },
+   {
+    "word": "fell",
+    "start": 821.322,
+    "end": 821.762
+   },
+   {
+    "word": "that",
+    "start": 821.762,
+    "end": 822.022
+   },
+   {
+    "word": "year.",
+    "start": 822.022,
+    "end": 822.342
+   }
+  ]
+ },
+ {
+  "start": 823.016,
+  "end": 825.376,
+  "text": "The research GAO reviewed found they",
+  "words": [
+   {
+    "word": "The",
+    "start": 823.016,
+    "end": 823.116
+   },
+   {
+    "word": "research",
+    "start": 823.116,
+    "end": 823.496
+   },
+   {
+    "word": "GAO",
+    "start": 823.496,
+    "end": 824.296
+   },
+   {
+    "word": "reviewed",
+    "start": 824.296,
+    "end": 824.716
+   },
+   {
+    "word": "found",
+    "start": 824.716,
+    "end": 825.136
+   },
+   {
+    "word": "they",
+    "start": 825.136,
+    "end": 825.376
+   }
+  ]
+ },
+ {
+  "start": 825.376,
+  "end": 827.356,
+  "text": "may have contributed to higher prices",
+  "words": [
+   {
+    "word": "may",
+    "start": 825.376,
+    "end": 825.576
+   },
+   {
+    "word": "have",
+    "start": 825.576,
+    "end": 825.776
+   },
+   {
+    "word": "contributed",
+    "start": 825.776,
+    "end": 826.296
+   },
+   {
+    "word": "to",
+    "start": 826.296,
+    "end": 826.556
+   },
+   {
+    "word": "higher",
+    "start": 826.556,
+    "end": 826.836
+   },
+   {
+    "word": "prices",
+    "start": 826.836,
+    "end": 827.356
+   }
+  ]
+ },
+ {
+  "start": 827.356,
+  "end": 829.656,
+  "text": "and rents after the crisis,",
+  "words": [
+   {
+    "word": "and",
+    "start": 827.356,
+    "end": 827.976
+   },
+   {
+    "word": "rents",
+    "start": 827.976,
+    "end": 828.356
+   },
+   {
+    "word": "after",
+    "start": 828.356,
+    "end": 828.976
+   },
+   {
+    "word": "the",
+    "start": 828.976,
+    "end": 829.176
+   },
+   {
+    "word": "crisis,",
+    "start": 829.176,
+    "end": 829.656
+   }
+  ]
+ },
+ {
+  "start": 830.336,
+  "end": 831.896,
+  "text": "mostly where they concentrated,",
+  "words": [
+   {
+    "word": "mostly",
+    "start": 830.336,
+    "end": 830.636
+   },
+   {
+    "word": "where",
+    "start": 830.636,
+    "end": 830.956
+   },
+   {
+    "word": "they",
+    "start": 830.956,
+    "end": 831.176
+   },
+   {
+    "word": "concentrated,",
+    "start": 831.176,
+    "end": 831.896
+   }
+  ]
+ },
+ {
+  "start": 831.896,
+  "end": 835.536,
+  "text": "while also helping stabilize some struggling neighborhoods.",
+  "words": [
+   {
+    "word": "while",
+    "start": 831.896,
+    "end": 832.676
+   },
+   {
+    "word": "also",
+    "start": 832.676,
+    "end": 833.096
+   },
+   {
+    "word": "helping",
+    "start": 833.096,
+    "end": 833.536
+   },
+   {
+    "word": "stabilize",
+    "start": 833.536,
+    "end": 834.356
+   },
+   {
+    "word": "some",
+    "start": 834.356,
+    "end": 834.596
+   },
+   {
+    "word": "struggling",
+    "start": 834.596,
+    "end": 835.116
+   },
+   {
+    "word": "neighborhoods.",
+    "start": 835.116,
+    "end": 835.536
+   }
+  ]
+ },
+ {
+  "start": 836.525,
+  "end": 838.505,
+  "text": "It doesn't measure their effect on",
+  "words": [
+   {
+    "word": "It",
+    "start": 836.525,
+    "end": 836.645
+   },
+   {
+    "word": "doesn't",
+    "start": 836.645,
+    "end": 836.985
+   },
+   {
+    "word": "measure",
+    "start": 836.985,
+    "end": 837.325
+   },
+   {
+    "word": "their",
+    "start": 837.325,
+    "end": 837.845
+   },
+   {
+    "word": "effect",
+    "start": 837.845,
+    "end": 838.225
+   },
+   {
+    "word": "on",
+    "start": 838.225,
+    "end": 838.505
+   }
+  ]
+ },
+ {
+  "start": 838.505,
+  "end": 841.785,
+  "text": "affordability in the 2020s.",
+  "words": [
+   {
+    "word": "affordability",
+    "start": 838.505,
+    "end": 839.065
+   },
+   {
+    "word": "in",
+    "start": 839.065,
+    "end": 839.905
+   },
+   {
+    "word": "the",
+    "start": 839.905,
+    "end": 840.045
+   },
+   {
+    "word": "2020s.",
+    "start": 840.045,
+    "end": 841.785
+   }
+  ]
+ },
+ {
+  "start": 842.44,
+  "end": 843.52,
+  "text": "Where they concentrate,",
+  "words": [
+   {
+    "word": "Where",
+    "start": 842.44,
+    "end": 842.62
+   },
+   {
+    "word": "they",
+    "start": 842.62,
+    "end": 842.82
+   },
+   {
+    "word": "concentrate,",
+    "start": 842.82,
+    "end": 843.52
+   }
+  ]
+ },
+ {
+  "start": 843.92,
+  "end": 845.6,
+  "text": "they're part of the local story.",
+  "words": [
+   {
+    "word": "they're",
+    "start": 843.92,
+    "end": 844.26
+   },
+   {
+    "word": "part",
+    "start": 844.26,
+    "end": 844.46
+   },
+   {
+    "word": "of",
+    "start": 844.46,
+    "end": 844.72
+   },
+   {
+    "word": "the",
+    "start": 844.72,
+    "end": 844.84
+   },
+   {
+    "word": "local",
+    "start": 844.84,
+    "end": 845.12
+   },
+   {
+    "word": "story.",
+    "start": 845.12,
+    "end": 845.6
+   }
+  ]
+ },
+ {
+  "start": 846.367,
+  "end": 846.927,
+  "text": "Nationally,",
+  "words": [
+   {
+    "word": "Nationally,",
+    "start": 846.367,
+    "end": 846.927
+   }
+  ]
+ },
+ {
+  "start": 847.147,
+  "end": 848.907,
+  "text": "the gap was already wide before",
+  "words": [
+   {
+    "word": "the",
+    "start": 847.147,
+    "end": 847.227
+   },
+   {
+    "word": "gap",
+    "start": 847.227,
+    "end": 847.467
+   },
+   {
+    "word": "was",
+    "start": 847.467,
+    "end": 847.727
+   },
+   {
+    "word": "already",
+    "start": 847.727,
+    "end": 848.047
+   },
+   {
+    "word": "wide",
+    "start": 848.047,
+    "end": 848.527
+   },
+   {
+    "word": "before",
+    "start": 848.527,
+    "end": 848.907
+   }
+  ]
+ },
+ {
+  "start": 848.907,
+  "end": 849.587,
+  "text": "they appeared:",
+  "words": [
+   {
+    "word": "they",
+    "start": 848.907,
+    "end": 849.107
+   },
+   {
+    "word": "appeared:",
+    "start": 849.107,
+    "end": 849.587
+   }
+  ]
+ },
+ {
+  "start": 850.207,
+  "end": 851.287,
+  "text": "by 2008,",
+  "words": [
+   {
+    "word": "by",
+    "start": 850.207,
+    "end": 850.327
+   },
+   {
+    "word": "2008,",
+    "start": 850.327,
+    "end": 851.287
+   }
+  ]
+ },
+ {
+  "start": 851.907,
+  "end": 854.027,
+  "text": "the median new home cost about",
+  "words": [
+   {
+    "word": "the",
+    "start": 851.907,
+    "end": 851.987
+   },
+   {
+    "word": "median",
+    "start": 851.987,
+    "end": 852.287
+   },
+   {
+    "word": "new",
+    "start": 852.287,
+    "end": 852.627
+   },
+   {
+    "word": "home",
+    "start": 852.627,
+    "end": 852.927
+   },
+   {
+    "word": "cost",
+    "start": 852.927,
+    "end": 853.367
+   },
+   {
+    "word": "about",
+    "start": 853.367,
+    "end": 854.027
+   }
+  ]
+ },
+ {
+  "start": 854.027,
+  "end": 856.707,
+  "text": "4.6 years of household income.",
+  "words": [
+   {
+    "word": "4.6",
+    "start": 854.027,
+    "end": 855.067
+   },
+   {
+    "word": "years",
+    "start": 855.067,
+    "end": 855.467
+   },
+   {
+    "word": "of",
+    "start": 855.467,
+    "end": 855.807
+   },
+   {
+    "word": "household",
+    "start": 855.807,
+    "end": 856.227
+   },
+   {
+    "word": "income.",
+    "start": 856.227,
+    "end": 856.707
+   }
+  ]
+ },
+ {
+  "start": 859.99,
+  "end": 860.75,
+  "text": "Back to the clock:",
+  "words": [
+   {
+    "word": "Back",
+    "start": 859.99,
+    "end": 860.15
+   },
+   {
+    "word": "to",
+    "start": 860.15,
+    "end": 860.31
+   },
+   {
+    "word": "the",
+    "start": 860.31,
+    "end": 860.51
+   },
+   {
+    "word": "clock:",
+    "start": 860.51,
+    "end": 860.75
+   }
+  ]
+ },
+ {
+  "start": 861.41,
+  "end": 864.07,
+  "text": "5.4 years in 1970,",
+  "words": [
+   {
+    "word": "5.4",
+    "start": 861.41,
+    "end": 862.29
+   },
+   {
+    "word": "years",
+    "start": 862.29,
+    "end": 862.65
+   },
+   {
+    "word": "in",
+    "start": 862.65,
+    "end": 862.91
+   },
+   {
+    "word": "1970,",
+    "start": 862.91,
+    "end": 864.07
+   }
+  ]
+ },
+ {
+  "start": 865.05,
+  "end": 867.65,
+  "text": "7.2 in 1981,",
+  "words": [
+   {
+    "word": "7.2",
+    "start": 865.05,
+    "end": 866.01
+   },
+   {
+    "word": "in",
+    "start": 866.01,
+    "end": 866.27
+   },
+   {
+    "word": "1981,",
+    "start": 866.27,
+    "end": 867.65
+   }
+  ]
+ },
+ {
+  "start": 868.71,
+  "end": 871.27,
+  "text": "nine and a half in 2025.",
+  "words": [
+   {
+    "word": "nine",
+    "start": 868.71,
+    "end": 869.003
+   },
+   {
+    "word": "and",
+    "start": 869.003,
+    "end": 869.223
+   },
+   {
+    "word": "a",
+    "start": 869.223,
+    "end": 869.297
+   },
+   {
+    "word": "half",
+    "start": 869.297,
+    "end": 869.59
+   },
+   {
+    "word": "in",
+    "start": 869.59,
+    "end": 870.01
+   },
+   {
+    "word": "2025.",
+    "start": 870.01,
+    "end": 871.27
+   }
+  ]
+ },
+ {
+  "start": 872.46,
+  "end": 874.3,
+  "text": "And the down payment only gets",
+  "words": [
+   {
+    "word": "And",
+    "start": 872.46,
+    "end": 872.56
+   },
+   {
+    "word": "the",
+    "start": 872.56,
+    "end": 872.66
+   },
+   {
+    "word": "down",
+    "start": 872.66,
+    "end": 872.92
+   },
+   {
+    "word": "payment",
+    "start": 872.92,
+    "end": 873.38
+   },
+   {
+    "word": "only",
+    "start": 873.38,
+    "end": 873.98
+   },
+   {
+    "word": "gets",
+    "start": 873.98,
+    "end": 874.3
+   }
+  ]
+ },
+ {
+  "start": 874.3,
+  "end": 875.32,
+  "text": "you through the door.",
+  "words": [
+   {
+    "word": "you",
+    "start": 874.3,
+    "end": 874.58
+   },
+   {
+    "word": "through",
+    "start": 874.58,
+    "end": 874.84
+   },
+   {
+    "word": "the",
+    "start": 874.84,
+    "end": 875.04
+   },
+   {
+    "word": "door.",
+    "start": 875.04,
+    "end": 875.32
+   }
+  ]
+ },
+ {
+  "start": 876.059,
+  "end": 878.959,
+  "text": "We estimate the 2025 monthly cost",
+  "words": [
+   {
+    "word": "We",
+    "start": 876.059,
+    "end": 876.179
+   },
+   {
+    "word": "estimate",
+    "start": 876.179,
+    "end": 876.579
+   },
+   {
+    "word": "the",
+    "start": 876.579,
+    "end": 876.859
+   },
+   {
+    "word": "2025",
+    "start": 876.859,
+    "end": 877.839
+   },
+   {
+    "word": "monthly",
+    "start": 877.839,
+    "end": 878.639
+   },
+   {
+    "word": "cost",
+    "start": 878.639,
+    "end": 878.959
+   }
+  ]
+ },
+ {
+  "start": 878.959,
+  "end": 880.479,
+  "text": "of the median new home,",
+  "words": [
+   {
+    "word": "of",
+    "start": 878.959,
+    "end": 879.339
+   },
+   {
+    "word": "the",
+    "start": 879.339,
+    "end": 879.479
+   },
+   {
+    "word": "median",
+    "start": 879.479,
+    "end": 879.739
+   },
+   {
+    "word": "new",
+    "start": 879.739,
+    "end": 880.099
+   },
+   {
+    "word": "home,",
+    "start": 880.099,
+    "end": 880.479
+   }
+  ]
+ },
+ {
+  "start": 880.479,
+  "end": 882.299,
+  "text": "with 20% down,",
+  "words": [
+   {
+    "word": "with",
+    "start": 880.479,
+    "end": 881.159
+   },
+   {
+    "word": "20%",
+    "start": 881.159,
+    "end": 881.839
+   },
+   {
+    "word": "down,",
+    "start": 881.839,
+    "end": 882.299
+   }
+  ]
+ },
+ {
+  "start": 882.299,
+  "end": 885.479,
+  "text": "at about $2,500 for principal,",
+  "words": [
+   {
+    "word": "at",
+    "start": 882.299,
+    "end": 882.979
+   },
+   {
+    "word": "about",
+    "start": 882.979,
+    "end": 883.219
+   },
+   {
+    "word": "$2,500",
+    "start": 883.219,
+    "end": 884.179
+   },
+   {
+    "word": "for",
+    "start": 884.179,
+    "end": 885.059
+   },
+   {
+    "word": "principal,",
+    "start": 885.059,
+    "end": 885.479
+   }
+  ]
+ },
+ {
+  "start": 885.939,
+  "end": 886.459,
+  "text": "interest,",
+  "words": [
+   {
+    "word": "interest,",
+    "start": 885.939,
+    "end": 886.459
+   }
+  ]
+ },
+ {
+  "start": 886.999,
+  "end": 888.659,
+  "text": "property tax and insurance,",
+  "words": [
+   {
+    "word": "property",
+    "start": 886.999,
+    "end": 887.159
+   },
+   {
+    "word": "tax",
+    "start": 887.159,
+    "end": 887.619
+   },
+   {
+    "word": "and",
+    "start": 887.619,
+    "end": 888.039
+   },
+   {
+    "word": "insurance,",
+    "start": 888.039,
+    "end": 888.659
+   }
+  ]
+ },
+ {
+  "start": 888.659,
+  "end": 893.079,
+  "text": "using 2023 tax and insurance ratios",
+  "words": [
+   {
+    "word": "using",
+    "start": 888.659,
+    "end": 889.459
+   },
+   {
+    "word": "2023",
+    "start": 889.459,
+    "end": 890.939
+   },
+   {
+    "word": "tax",
+    "start": 890.939,
+    "end": 891.379
+   },
+   {
+    "word": "and",
+    "start": 891.379,
+    "end": 891.939
+   },
+   {
+    "word": "insurance",
+    "start": 891.939,
+    "end": 892.439
+   },
+   {
+    "word": "ratios",
+    "start": 892.439,
+    "end": 893.079
+   }
+  ]
+ },
+ {
+  "start": 893.079,
+  "end": 895.179,
+  "text": "from the American Housing Survey.",
+  "words": [
+   {
+    "word": "from",
+    "start": 893.079,
+    "end": 893.699
+   },
+   {
+    "word": "the",
+    "start": 893.699,
+    "end": 893.859
+   },
+   {
+    "word": "American",
+    "start": 893.859,
+    "end": 894.279
+   },
+   {
+    "word": "Housing",
+    "start": 894.279,
+    "end": 894.699
+   },
+   {
+    "word": "Survey.",
+    "start": 894.699,
+    "end": 895.179
+   }
+  ]
+ },
+ {
+  "start": 895.956,
+  "end": 898.676,
+  "text": "That's about 35% of median household",
+  "words": [
+   {
+    "word": "That's",
+    "start": 895.956,
+    "end": 896.156
+   },
+   {
+    "word": "about",
+    "start": 896.156,
+    "end": 896.376
+   },
+   {
+    "word": "35%",
+    "start": 896.376,
+    "end": 897.536
+   },
+   {
+    "word": "of",
+    "start": 897.536,
+    "end": 897.716
+   },
+   {
+    "word": "median",
+    "start": 897.716,
+    "end": 898.076
+   },
+   {
+    "word": "household",
+    "start": 898.076,
+    "end": 898.676
+   }
+  ]
+ },
+ {
+  "start": 898.676,
+  "end": 899.256,
+  "text": "income,",
+  "words": [
+   {
+    "word": "income,",
+    "start": 898.676,
+    "end": 899.256
+   }
+  ]
+ },
+ {
+  "start": 899.556,
+  "end": 900.636,
+  "text": "before repairs,",
+  "words": [
+   {
+    "word": "before",
+    "start": 899.556,
+    "end": 900.016
+   },
+   {
+    "word": "repairs,",
+    "start": 900.016,
+    "end": 900.636
+   }
+  ]
+ },
+ {
+  "start": 901.076,
+  "end": 902.476,
+  "text": "utilities or fees.",
+  "words": [
+   {
+    "word": "utilities",
+    "start": 901.076,
+    "end": 901.616
+   },
+   {
+    "word": "or",
+    "start": 902.136,
+    "end": 902.156
+   },
+   {
+    "word": "fees.",
+    "start": 902.156,
+    "end": 902.476
+   }
+  ]
+ },
+ {
+  "start": 903.352,
+  "end": 904.292,
+  "text": "The barrier moved.",
+  "words": [
+   {
+    "word": "The",
+    "start": 903.352,
+    "end": 903.452
+   },
+   {
+    "word": "barrier",
+    "start": 903.452,
+    "end": 903.832
+   },
+   {
+    "word": "moved.",
+    "start": 903.832,
+    "end": 904.292
+   }
+  ]
+ },
+ {
+  "start": 905.145,
+  "end": 906.685,
+  "text": "Compared with 1981,",
+  "words": [
+   {
+    "word": "Compared",
+    "start": 905.145,
+    "end": 905.485
+   },
+   {
+    "word": "with",
+    "start": 905.485,
+    "end": 905.745
+   },
+   {
+    "word": "1981,",
+    "start": 905.745,
+    "end": 906.685
+   }
+  ]
+ },
+ {
+  "start": 907.945,
+  "end": 909.665,
+  "text": "the monthly bill takes less of",
+  "words": [
+   {
+    "word": "the",
+    "start": 907.945,
+    "end": 908.105
+   },
+   {
+    "word": "monthly",
+    "start": 908.105,
+    "end": 908.405
+   },
+   {
+    "word": "bill",
+    "start": 908.405,
+    "end": 908.805
+   },
+   {
+    "word": "takes",
+    "start": 908.805,
+    "end": 909.205
+   },
+   {
+    "word": "less",
+    "start": 909.205,
+    "end": 909.485
+   },
+   {
+    "word": "of",
+    "start": 909.485,
+    "end": 909.665
+   }
+  ]
+ },
+ {
+  "start": 909.665,
+  "end": 912.125,
+  "text": "a median income in 2025,",
+  "words": [
+   {
+    "word": "a",
+    "start": 909.665,
+    "end": 909.765
+   },
+   {
+    "word": "median",
+    "start": 909.765,
+    "end": 910.025
+   },
+   {
+    "word": "income",
+    "start": 910.025,
+    "end": 910.645
+   },
+   {
+    "word": "in",
+    "start": 910.645,
+    "end": 911.065
+   },
+   {
+    "word": "2025,",
+    "start": 911.065,
+    "end": 912.125
+   }
+  ]
+ },
+ {
+  "start": 912.905,
+  "end": 914.405,
+  "text": "and getting in takes longer,",
+  "words": [
+   {
+    "word": "and",
+    "start": 912.905,
+    "end": 913.245
+   },
+   {
+    "word": "getting",
+    "start": 913.245,
+    "end": 913.505
+   },
+   {
+    "word": "in",
+    "start": 913.505,
+    "end": 913.631
+   },
+   {
+    "word": "takes",
+    "start": 913.631,
+    "end": 913.945
+   },
+   {
+    "word": "longer,",
+    "start": 913.945,
+    "end": 914.405
+   }
+  ]
+ },
+ {
+  "start": 914.405,
+  "end": 916.605,
+  "text": "against a price that has pulled",
+  "words": [
+   {
+    "word": "against",
+    "start": 914.405,
+    "end": 915.125
+   },
+   {
+    "word": "a",
+    "start": 915.125,
+    "end": 915.345
+   },
+   {
+    "word": "price",
+    "start": 915.345,
+    "end": 915.685
+   },
+   {
+    "word": "that",
+    "start": 915.685,
+    "end": 916.185
+   },
+   {
+    "word": "has",
+    "start": 916.185,
+    "end": 916.345
+   },
+   {
+    "word": "pulled",
+    "start": 916.345,
+    "end": 916.605
+   }
+  ]
+ },
+ {
+  "start": 916.605,
+  "end": 917.665,
+  "text": "away from income,",
+  "words": [
+   {
+    "word": "away",
+    "start": 916.605,
+    "end": 916.905
+   },
+   {
+    "word": "from",
+    "start": 916.905,
+    "end": 917.165
+   },
+   {
+    "word": "income,",
+    "start": 917.165,
+    "end": 917.665
+   }
+  ]
+ },
+ {
+  "start": 918.285,
+  "end": 919.585,
+  "text": "most of all from a single",
+  "words": [
+   {
+    "word": "most",
+    "start": 918.285,
+    "end": 918.505
+   },
+   {
+    "word": "of",
+    "start": 918.505,
+    "end": 918.665
+   },
+   {
+    "word": "all",
+    "start": 918.665,
+    "end": 918.885
+   },
+   {
+    "word": "from",
+    "start": 918.885,
+    "end": 919.105
+   },
+   {
+    "word": "a",
+    "start": 919.105,
+    "end": 919.245
+   },
+   {
+    "word": "single",
+    "start": 919.245,
+    "end": 919.585
+   }
+  ]
+ },
+ {
+  "start": 919.585,
+  "end": 920.085,
+  "text": "income,",
+  "words": [
+   {
+    "word": "income,",
+    "start": 919.585,
+    "end": 920.085
+   }
+  ]
+ },
+ {
+  "start": 920.405,
+  "end": 923.845,
+  "text": "with rates about double their 2021",
+  "words": [
+   {
+    "word": "with",
+    "start": 920.405,
+    "end": 920.745
+   },
+   {
+    "word": "rates",
+    "start": 920.745,
+    "end": 921.045
+   },
+   {
+    "word": "about",
+    "start": 921.045,
+    "end": 921.385
+   },
+   {
+    "word": "double",
+    "start": 921.385,
+    "end": 921.705
+   },
+   {
+    "word": "their",
+    "start": 921.705,
+    "end": 921.985
+   },
+   {
+    "word": "2021",
+    "start": 921.985,
+    "end": 923.845
+   }
+  ]
+ },
+ {
+  "start": 923.845,
+  "end": 925.065,
+  "text": "low on top.",
+  "words": [
+   {
+    "word": "low",
+    "start": 923.845,
+    "end": 924.485
+   },
+   {
+    "word": "on",
+    "start": 924.485,
+    "end": 924.825
+   },
+   {
+    "word": "top.",
+    "start": 924.825,
+    "end": 925.065
+   }
+  ]
+ },
+ {
+  "start": 925.796,
+  "end": 928.596,
+  "text": "It's highest for one-income households and",
+  "words": [
+   {
+    "word": "It's",
+    "start": 925.796,
+    "end": 925.936
+   },
+   {
+    "word": "highest",
+    "start": 925.936,
+    "end": 926.356
+   },
+   {
+    "word": "for",
+    "start": 926.356,
+    "end": 926.736
+   },
+   {
+    "word": "one-income",
+    "start": 926.736,
+    "end": 927.316
+   },
+   {
+    "word": "households",
+    "start": 927.316,
+    "end": 927.956
+   },
+   {
+    "word": "and",
+    "start": 928.256,
+    "end": 928.596
+   }
+  ]
+ },
+ {
+  "start": 928.596,
+  "end": 930.196,
+  "text": "in the most expensive regions.",
+  "words": [
+   {
+    "word": "in",
+    "start": 928.596,
+    "end": 928.716
+   },
+   {
+    "word": "the",
+    "start": 928.716,
+    "end": 928.816
+   },
+   {
+    "word": "most",
+    "start": 928.816,
+    "end": 929.036
+   },
+   {
+    "word": "expensive",
+    "start": 929.036,
+    "end": 929.656
+   },
+   {
+    "word": "regions.",
+    "start": 929.656,
+    "end": 930.196
+   }
+  ]
+ },
+ {
+  "start": 931.083,
+  "end": 932.383,
+  "text": "For two-income households,",
+  "words": [
+   {
+    "word": "For",
+    "start": 931.083,
+    "end": 931.203
+   },
+   {
+    "word": "two-income",
+    "start": 931.203,
+    "end": 931.763
+   },
+   {
+    "word": "households,",
+    "start": 931.763,
+    "end": 932.383
+   }
+  ]
+ },
+ {
+  "start": 933.003,
+  "end": 935.523,
+  "text": "the price-to-income ratio has barely changed",
+  "words": [
+   {
+    "word": "the",
+    "start": 933.003,
+    "end": 933.063
+   },
+   {
+    "word": "price-to-income",
+    "start": 933.063,
+    "end": 933.703
+   },
+   {
+    "word": "ratio",
+    "start": 933.703,
+    "end": 934.223
+   },
+   {
+    "word": "has",
+    "start": 934.223,
+    "end": 934.543
+   },
+   {
+    "word": "barely",
+    "start": 934.543,
+    "end": 934.923
+   },
+   {
+    "word": "changed",
+    "start": 934.923,
+    "end": 935.523
+   }
+  ]
+ },
+ {
+  "start": 935.523,
+  "end": 937.283,
+  "text": "in nearly 40 years.",
+  "words": [
+   {
+    "word": "in",
+    "start": 935.523,
+    "end": 936.083
+   },
+   {
+    "word": "nearly",
+    "start": 936.083,
+    "end": 936.383
+   },
+   {
+    "word": "40",
+    "start": 936.383,
+    "end": 936.783
+   },
+   {
+    "word": "years.",
+    "start": 936.783,
+    "end": 937.283
+   }
+  ]
+ },
+ {
+  "start": 938.05,
+  "end": 939.51,
+  "text": "And the clock is generous in",
+  "words": [
+   {
+    "word": "And",
+    "start": 938.05,
+    "end": 938.13
+   },
+   {
+    "word": "the",
+    "start": 938.13,
+    "end": 938.25
+   },
+   {
+    "word": "clock",
+    "start": 938.25,
+    "end": 938.45
+   },
+   {
+    "word": "is",
+    "start": 938.45,
+    "end": 938.69
+   },
+   {
+    "word": "generous",
+    "start": 938.69,
+    "end": 939.13
+   },
+   {
+    "word": "in",
+    "start": 939.13,
+    "end": 939.51
+   }
+  ]
+ },
+ {
+  "start": 939.51,
+  "end": 940.11,
+  "text": "one way:",
+  "words": [
+   {
+    "word": "one",
+    "start": 939.51,
+    "end": 939.73
+   },
+   {
+    "word": "way:",
+    "start": 939.73,
+    "end": 940.11
+   }
+  ]
+ },
+ {
+  "start": 940.53,
+  "end": 942.19,
+  "text": "it assumes that while you save,",
+  "words": [
+   {
+    "word": "it",
+    "start": 940.53,
+    "end": 940.63
+   },
+   {
+    "word": "assumes",
+    "start": 940.63,
+    "end": 941.03
+   },
+   {
+    "word": "that",
+    "start": 941.03,
+    "end": 941.39
+   },
+   {
+    "word": "while",
+    "start": 941.39,
+    "end": 941.57
+   },
+   {
+    "word": "you",
+    "start": 941.57,
+    "end": 941.77
+   },
+   {
+    "word": "save,",
+    "start": 941.77,
+    "end": 942.19
+   }
+  ]
+ },
+ {
+  "start": 942.59,
+  "end": 943.65,
+  "text": "prices wait for you.",
+  "words": [
+   {
+    "word": "prices",
+    "start": 942.59,
+    "end": 942.79
+   },
+   {
+    "word": "wait",
+    "start": 942.79,
+    "end": 943.15
+   },
+   {
+    "word": "for",
+    "start": 943.15,
+    "end": 943.41
+   },
+   {
+    "word": "you.",
+    "start": 943.41,
+    "end": 943.65
+   }
+  ]
+ },
+ {
+  "start": 944.319,
+  "end": 945.079,
+  "text": "They didn't.",
+  "words": [
+   {
+    "word": "They",
+    "start": 944.319,
+    "end": 944.479
+   },
+   {
+    "word": "didn't.",
+    "start": 944.479,
+    "end": 945.079
+   }
+  ]
+ },
+ {
+  "start": 945.802,
+  "end": 949.982,
+  "text": "Between 1970 and 2025,",
+  "words": [
+   {
+    "word": "Between",
+    "start": 945.802,
+    "end": 946.062
+   },
+   {
+    "word": "1970",
+    "start": 946.062,
+    "end": 946.942
+   },
+   {
+    "word": "and",
+    "start": 946.942,
+    "end": 948.022
+   },
+   {
+    "word": "2025,",
+    "start": 948.022,
+    "end": 949.982
+   }
+  ]
+ },
+ {
+  "start": 950.622,
+  "end": 953.682,
+  "text": "median household income rose about tenfold.",
+  "words": [
+   {
+    "word": "median",
+    "start": 950.622,
+    "end": 950.802
+   },
+   {
+    "word": "household",
+    "start": 950.802,
+    "end": 951.462
+   },
+   {
+    "word": "income",
+    "start": 951.462,
+    "end": 952.022
+   },
+   {
+    "word": "rose",
+    "start": 952.022,
+    "end": 952.742
+   },
+   {
+    "word": "about",
+    "start": 952.742,
+    "end": 953.142
+   },
+   {
+    "word": "tenfold.",
+    "start": 953.142,
+    "end": 953.682
+   }
+  ]
+ },
+ {
+  "start": 954.468,
+  "end": 956.108,
+  "text": "The price of the median new",
+  "words": [
+   {
+    "word": "The",
+    "start": 954.468,
+    "end": 954.568
+   },
+   {
+    "word": "price",
+    "start": 954.568,
+    "end": 954.808
+   },
+   {
+    "word": "of",
+    "start": 954.808,
+    "end": 955.028
+   },
+   {
+    "word": "the",
+    "start": 955.028,
+    "end": 955.148
+   },
+   {
+    "word": "median",
+    "start": 955.148,
+    "end": 955.548
+   },
+   {
+    "word": "new",
+    "start": 955.548,
+    "end": 956.108
+   }
+  ]
+ },
+ {
+  "start": 956.108,
+  "end": 959.028,
+  "text": "home rose almost 18 times over.",
+  "words": [
+   {
+    "word": "home",
+    "start": 956.108,
+    "end": 956.568
+   },
+   {
+    "word": "rose",
+    "start": 956.568,
+    "end": 957.268
+   },
+   {
+    "word": "almost",
+    "start": 957.268,
+    "end": 957.708
+   },
+   {
+    "word": "18",
+    "start": 957.708,
+    "end": 958.188
+   },
+   {
+    "word": "times",
+    "start": 958.188,
+    "end": 958.608
+   },
+   {
+    "word": "over.",
+    "start": 958.608,
+    "end": 959.028
+   }
+  ]
+ },
+ {
+  "start": 959.742,
+  "end": 960.182,
+  "text": "That gap,",
+  "words": [
+   {
+    "word": "That",
+    "start": 959.742,
+    "end": 959.882
+   },
+   {
+    "word": "gap,",
+    "start": 959.882,
+    "end": 960.182
+   }
+  ]
+ },
+ {
+  "start": 960.442,
+  "end": 961.462,
+  "text": "18 against 10,",
+  "words": [
+   {
+    "word": "18",
+    "start": 960.442,
+    "end": 960.722
+   },
+   {
+    "word": "against",
+    "start": 960.722,
+    "end": 961.062
+   },
+   {
+    "word": "10,",
+    "start": 961.062,
+    "end": 961.462
+   }
+  ]
+ },
+ {
+  "start": 961.882,
+  "end": 964.422,
+  "text": "is what turned 5.4 years into",
+  "words": [
+   {
+    "word": "is",
+    "start": 961.882,
+    "end": 962.082
+   },
+   {
+    "word": "what",
+    "start": 962.082,
+    "end": 962.282
+   },
+   {
+    "word": "turned",
+    "start": 962.282,
+    "end": 962.562
+   },
+   {
+    "word": "5.4",
+    "start": 962.562,
+    "end": 963.742
+   },
+   {
+    "word": "years",
+    "start": 963.742,
+    "end": 964.102
+   },
+   {
+    "word": "into",
+    "start": 964.102,
+    "end": 964.422
+   }
+  ]
+ },
+ {
+  "start": 964.422,
+  "end": 965.522,
+  "text": "nine and a half.",
+  "words": [
+   {
+    "word": "nine",
+    "start": 964.422,
+    "end": 964.76
+   },
+   {
+    "word": "and",
+    "start": 964.76,
+    "end": 965.014
+   },
+   {
+    "word": "a",
+    "start": 965.014,
+    "end": 965.099
+   },
+   {
+    "word": "half.",
+    "start": 965.099,
+    "end": 965.522
+   }
+  ]
+ }
+]

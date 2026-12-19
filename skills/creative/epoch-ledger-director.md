@@ -117,6 +117,29 @@ light left on.
 
   A cut alone is never progression.
 
+- **Environment by purpose (STANDARD §3F):**
+  - For each scene, choose the environment, background, light, palette, composition and camera from what the scene
+    must do, and write the choice down.
+  - Historical scenes are grounded in their period; financial explanations sit where their subject lives; emotional
+    scenes get intentional atmosphere.
+  - Dark backgrounds, navy gradients and golden light are never the default, but are allowed with a reason.
+  - Vary the worlds across an episode: continuity, not monotony.
+  - Type colour follows the image.
+
+- **The narration chooses the medium (STANDARD §3H):**
+  - Pick each passage's medium for what it must communicate and write the reason down; there are no quotas.
+  - Archival film, photographs and documents appear only where they strengthen the narration, authenticity, emotion
+    or credibility. Never a slideshow of stills, never a document as the main visual of a sequence.
+  - No repeated mechanisms, toy sets, rigid cartoon characters or generic 3D rooms. Develop at least three concepts
+    per explanatory sequence, critique them, and record the rejected ones. Existing concepts compete; they are not
+    the default.
+  - An approved register is a vocabulary, not a template. Give every sequence its own place, light, camera language
+    and central transformation; if two neighbours look interchangeable on a contact sheet, redesign one.
+  - The viewer should discover something: at least one moment per explanatory sequence where the picture reveals the
+    mechanism, a proportion or a consequence the words alone could not. Numbers on screen are never the whole idea.
+  - Test every metaphor at phone size on a first-time viewer's terms (about two seconds to read). If it needs
+    explaining or feels like a gimmick once rendered, replace it.
+
 ## 5. Choosing the medium (a reference, not a rule)
 
 | The idea is about… | Strong options |

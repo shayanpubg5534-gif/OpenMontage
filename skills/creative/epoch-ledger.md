@@ -4,12 +4,19 @@
 > Approved pilot: `epoch-ledger/episodes/how-banks-create-money/` (31.6 s, 1080p30)
 
 **What it is:** the locked production method for The Epoch Ledger channel — a warm editorial
-illustration look (hand-authored outlined SVG characters and sets, brass-and-ink palette,
-layered parallax, Three.js hero beats), Kokoro narration, Whisper word-synced captions, and a
+illustration look (Open Peeps 2.5D people: the artist's multicolour hand-drawn parts with locked identities, acting
+through faces, head motion, weight shifts and joints, lit and shadowed in painted sets; brass-and-ink palette,
+layered parallax, Three.js where 3D genuinely explains), Kokoro narration, Whisper word-synced captions, and a
 scene-cached render path. It is a **series kit, not a pipeline**: episodes run on the
 `animation` pipeline with `render_runtime: "hyperframes"` and atelier composition.
 
 Read `epoch-ledger/README.md` (series bible, layout, workflow, performance) before authoring.
+
+**Step 0 (mandatory):** `python3 epoch-ledger/scripts/restore_assets.py`, then
+`python3 epoch-ledger/scripts/preflight.py epoch-ledger/episodes/<slug> --tests`. The capability register
+`epoch-ledger/config/capabilities.json` is the single source for which implementation is approved; entries marked
+legacy (the custom rigs `kit/characters.py`, rig v1–v4) need an approved exception in the decision log. A missing
+approved asset or dependency stops the work; nothing falls back to an older implementation.
 For HyperFrames mechanics read `skills/core/hyperframes.md`; for motion principles see
 `skills/meta/bespoke-composition.md`.
 
@@ -100,18 +107,25 @@ Scenes, compositions, metaphors and the signature device are still authored fres
      (`--gate motion`) before animating. Every other sequence is still directed.
    - Creative quality is judged on the rendered frames (`QUALITY.md` director's review), not on fields or tests.
 5. **Brief + plan** → for each passage write `meaning` (what / why / consequence), the key moments and the shot
-   ideas with reasons, in `storyboard/scene_plan.json` (`"direction": 2` adds world, acting and transition_in per shot); `python -m kit.scene_plan` reports errors (objective
-   problems) and warnings (pacing — answer with a reason). Figures come from one `kit/finstate.Ledger`. Tools:
-   `kit/scene3d.js` + `kit/plates.py` (sets), `kit/lightfx.py`, `kit/rig3.py`/`rig3.js` (characters),
+   ideas with reasons, in the full-film `scene_plan.json` (`"direction": 2`: world, acting and transition_in per shot), then the
+   narration-to-visual map `visual_map.json` (`charlab/p11/visual_map.py check`) and `python -m kit.pacing plan`; `python -m kit.scene_plan` reports errors (objective
+   problems) and warnings (pacing — answer with a reason). Figures come from one `kit/finstate.Ledger` in
+   `production/figures.py`. The preflight refuses scene builds until all of these exist and pass. Tools:
+   `kit/scene3d.js` + `kit/plates.py` (sets), `kit/depth.js` (camera, parallax), `kit/lightfx.py`,
+   `kit/peeps.py` + `kit/peeps.js` (people), `kit/three_kit.js` (selective 3D),
    `kit/money.py`, `kit/explain.py` (charts), `kit/finmech.py`, `kit/diegetic.py`; stills via `scripts/still.mjs`
    for approval before motion when the look changes.
 6. **Narration** → `python epoch-ledger/scripts/narrate.py epoch-ledger/episodes/<slug>`
    (per-line TTS, trimmed, breaths, −16 LUFS, Whisper `small.en` words, caption pages, SRT).
 7. **Build** → `episodes/<slug>/build.py` using `kit.assemble.Scene`. Land each beat's **key moments** on the
    Whisper time of the words that name them (`W("semiconductor", "c05_02")` raises if a word is missing, so script
-   edits cannot silently desync); other motion may lead or follow (STANDARD §3). Characters use rig v3
-   (`kit/rig3.py`, `kit/rig3.js`); the older `kit/rig.py`/`rig.js` and `kit.characters` remain for the approved
-   pilot scenes. Reuse `kit/vault3d.js`, `kit/helpers.js` and `kit/motion.js` where they serve the scene.
+   edits cannot silently desync); other motion may lead or follow (STANDARD §3). People are Open Peeps 2.5D:
+   `peeps.Cast(BODIES, IDENTITIES)` locks each identity (head parts, skin, hair, wardrobe by role) and validates every
+   variant; `cast.add_js(...)` places a person in a shot with faces, blinks, nods, tilts, weight shifts, a path and
+   jointed limbs keyed to the narration (`kit/peeps.js`, behind the `ready_gate=["peeps"]` asset gate). The custom
+   rigs (`kit/rig3.py`/`rig4.py`, `kit/rig.py`, `kit.characters`) are legacy, kept for the pilot scenes and usable only
+   with an approved exception. Use `kit/motion.js`, `kit/helpers.js` and `kit/three_kit.js` where they serve the
+   scene (3D only where it improves understanding).
 8. **Check** → `npx --yes hyperframes@0.9.88 lint` (0 errors); `snapshot` contact sheets at the key moments;
    `node epoch-ledger/scripts/layout_check.mjs WS/index.html --start a --end b` (text);
    `node epoch-ledger/scripts/qc.mjs WS/index.html [--video OUT.mp4]` (determinism, black/flash/frozen frames,
@@ -184,9 +198,9 @@ Narration is an independent voice-over, not character dialogue.
 
 ## Known limits (say them up front)
 
-- Characters are clean flat-cartoon vector, not painterly; hands are simple shapes; the rig
-  has elbows/knees/neck but no fingers or facial morphs; mouths flap rather than lip-sync, and only on
-  scripted dialogue (see "Narration and dialogue").
+- People are the Open Peeps artist's drawings: they act through the artist's poses and expressions (face swaps),
+  head motion, weight shifts and the joints cut for a pose (`charlab/p10/rigs`); a new gesture needs a new rig cut
+  for that pose, and actions the drawing cannot perform use film-language inserts (hands, objects). No lip-sync.
 - 3D is low-poly procedural geometry (no downloaded models, no GPU): good lighting, shadows and
   camera work, but not photoreal.
 - No free music source in the cloud environment; no GPU, so CPU rendering ≈ 14 min per minute

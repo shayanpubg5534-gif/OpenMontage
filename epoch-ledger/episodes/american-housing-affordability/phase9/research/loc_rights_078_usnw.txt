@@ -1,0 +1,27 @@
+U.S. News & World Report Magazine Collection: Rights and Restrictions Information
+Prints and Photographs Division, Library of Congress
+URL (supplied by the producer): https://wwws.loc.gov/rr/print/res/078_usnw.html
+Retrieved 2026-12-17 with User-Agent OpenMontage-asset-check/1.0; 12,439 bytes;
+SHA-256 630ff9c5a3173be370c4fc08dbf4934d4aa67443cc7122773a8801d082f72906
+Page footer: "Prepared by: Prints and Photographs Division staff, March 22, 2005. Last revised: Nov. 2015."
+
+Quoted passages (verbatim, whitespace normalized):
+
+"There are no known restrictions on work taken by staff photographers. Other material may be restricted by copyright.
+In addition, the rights of privacy and publicity may apply."
+
+"Publication and other forms of distribution: Per the deed of gift, the U.S. News & World Report, Inc., dedicated to
+the public all rights it held for the photographs in this collection upon its donation to the Library. The majority of
+the photographs in this collection were done for hire by U.S. News & World Report staff photographers, primarily
+Warren K. Leffler, Thomas J. O'Halloran, Marion S. Trikosko, John Bledsoe, and Chick Harrity identified on photographic
+captions by their initials --WKL, TOH, MST, JTB, and CWH. [...] There are no known restrictions on their photographs."
+
+"Credit Line: Library of Congress, Prints & Photographs Division, U.S. News & World Report Magazine Collection,
+[reproduction number, e.g., LC-U9-15739, frame 18]."
+
+Application to Act 2:
+- A2-P1 "[Shoppers in check-out lines at a food store] / WKL." (Warren K. Leffler, staff, initials WKL in the title).
+- A2-P2 "[Paul Volcker ... Senate Committee on Banking, Housing, and Urban Affairs ...] / CWH." (Chick Harrity, staff,
+  initials CWH in the title).
+Both are staff work: no known restrictions. Privacy and publicity rights may still apply, so the shoppers are shown
+only as a dated period record, never as the modeled household, with no text that characterizes them.

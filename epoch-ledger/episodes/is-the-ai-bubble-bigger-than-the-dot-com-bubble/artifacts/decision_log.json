@@ -1,0 +1,458 @@
+{
+ "version": "1.0",
+ "project_id": "is-the-ai-bubble-bigger-than-the-dot-com-bubble",
+ "decisions": [
+  {
+   "decision_id": "d-001",
+   "stage": "proposal",
+   "category": "pipeline_selection",
+   "subject": "Pipeline",
+   "options_considered": [
+    {
+     "option_id": "animation",
+     "label": "animation pipeline + Epoch Ledger series kit",
+     "score": 1,
+     "reason": "Series standard"
+    },
+    {
+     "option_id": "documentary-montage",
+     "label": "documentary-montage",
+     "score": 0.2,
+     "reason": "Needs archival footage",
+     "rejected_because": "Series is illustrated/3D, not footage-led"
+    }
+   ],
+   "selected": "animation",
+   "reason": "Epoch Ledger runs on the animation pipeline (epoch-ledger/config/production.json).",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-002",
+   "stage": "proposal",
+   "category": "voice_selection",
+   "subject": "Narration TTS provider",
+   "options_considered": [
+    {
+     "option_id": "kokoro_bm_george",
+     "label": "Kokoro bm_george @ 0.95",
+     "score": 1,
+     "reason": "Pre-approved series voice; free, local; verified working 2026-12-03"
+    }
+   ],
+   "selected": "kokoro_bm_george",
+   "reason": "Pre-approved (epoch-ledger/config/production.json narration); user asked to preserve the voice.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-003",
+   "stage": "proposal",
+   "category": "composition_mode",
+   "subject": "Composition authoring mode",
+   "options_considered": [
+    {
+     "option_id": "atelier",
+     "label": "atelier (series kit engine, scenes authored for this film)",
+     "score": 1,
+     "reason": "Hero documentary"
+    },
+    {
+     "option_id": "templated",
+     "label": "templated scene types",
+     "score": 0.1,
+     "reason": "Fast",
+     "rejected_because": "Generic look; series standard requires atelier"
+    }
+   ],
+   "selected": "atelier",
+   "reason": "Pre-approved series decision.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-004",
+   "stage": "proposal",
+   "category": "playbook_override",
+   "subject": "Visual playbook",
+   "options_considered": [
+    {
+     "option_id": "epoch_ledger",
+     "label": "Epoch Ledger series look (palette, Fraunces/Inter, gold-highlight captions)",
+     "score": 1,
+     "reason": "Channel identity"
+    }
+   ],
+   "selected": "epoch_ledger",
+   "reason": "Pre-approved; preserve channel identity.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-005",
+   "stage": "proposal",
+   "category": "music_source",
+   "subject": "Music",
+   "options_considered": [
+    {
+     "option_id": "none",
+     "label": "No music",
+     "score": 1,
+     "reason": "Series standard (STANDARD §2.6)"
+    },
+    {
+     "option_id": "music_library",
+     "label": "Track from music_library/",
+     "score": 0,
+     "reason": "User-supplied",
+     "rejected_because": "music_library/ does not exist on this machine"
+    }
+   ],
+   "selected": "none",
+   "reason": "Pre-approved: no background music.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-006",
+   "stage": "proposal",
+   "category": "render_runtime_selection",
+   "subject": "Composition runtime",
+   "options_considered": [
+    {
+     "option_id": "hyperframes",
+     "label": "HyperFrames 0.9.88 + Three.js",
+     "score": 0.9,
+     "reason": "Series kit, scene cache, 3D; verified rendering 1080p30 on 2026-12-03"
+    },
+    {
+     "option_id": "remotion",
+     "label": "Remotion",
+     "score": 0.4,
+     "reason": "Available; used for the approved caption burn pass",
+     "rejected_because": "Series kit, scene cache and Three.js worlds are built on HyperFrames"
+    },
+    {
+     "option_id": "ffmpeg",
+     "label": "ffmpeg only",
+     "score": 0.0,
+     "reason": "Available",
+     "rejected_because": "No composition capability"
+    }
+   ],
+   "selected": "hyperframes",
+   "reason": "Pre-approved series runtime; re-presented to the user at this proposal per the hard rule.",
+   "user_approved": false
+  },
+  {
+   "decision_id": "d-007",
+   "stage": "proposal",
+   "category": "concept_selection",
+   "subject": "Creative concept",
+   "options_considered": [
+    {
+     "option_id": "A",
+     "label": "The Strand",
+     "score": 0.9,
+     "reason": "Continuity device (dark fibre → lit strand) and illustrative family"
+    },
+    {
+     "option_id": "B",
+     "label": "Colour-coded ledger",
+     "score": 0.7,
+     "reason": "Clear money grammar",
+     "rejected_because": "Adopted as colour grammar only, not as the concept"
+    },
+    {
+     "option_id": "C",
+     "label": "Documentary evidence",
+     "score": 0.7,
+     "reason": "Real filings and charts",
+     "rejected_because": "Adopted as evidence layer only, not as the concept"
+    }
+   ],
+   "selected": "A",
+   "reason": "User approved A with B's colour grammar (brass = expected/promised, green = earned cash, coral = debt) and C's documentary evidence. Family labelled illustrative and subordinate to the financial explanation.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-008",
+   "stage": "proposal",
+   "category": "render_runtime_selection",
+   "subject": "Composition runtime",
+   "options_considered": [
+    {
+     "option_id": "hyperframes",
+     "label": "HyperFrames 0.9.88 + Three.js",
+     "score": 0.9,
+     "reason": "Series kit, scene cache, 3D; verified rendering 1080p30 on 2026-12-03"
+    },
+    {
+     "option_id": "remotion",
+     "label": "Remotion",
+     "score": 0.4,
+     "reason": "Available; used for the approved caption burn pass",
+     "rejected_because": "Series kit, scene cache and Three.js worlds are built on HyperFrames"
+    },
+    {
+     "option_id": "ffmpeg",
+     "label": "ffmpeg only",
+     "score": 0.0,
+     "reason": "Available",
+     "rejected_because": "No composition capability"
+    }
+   ],
+   "selected": "hyperframes",
+   "reason": "Revision of d-006: user approved HyperFrames + Three.js.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-009",
+   "stage": "proposal",
+   "category": "provider_selection",
+   "subject": "Caption engine",
+   "options_considered": [
+    {
+     "option_id": "hyperframes",
+     "label": "Native HyperFrames captions",
+     "score": 0.85,
+     "reason": "One render pass; same gold-highlight look and Whisper sync"
+    },
+    {
+     "option_id": "remotion",
+     "label": "Remotion caption burn pass",
+     "score": 0.6,
+     "reason": "Previously approved pilot path",
+     "rejected_because": "Second full-length pass at 1440p"
+    }
+   ],
+   "selected": "hyperframes",
+   "reason": "User approved native HyperFrames captions provided look and sync match the approved style. config/production.json is changed at production, not now.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-010",
+   "stage": "proposal",
+   "category": "capability_extension",
+   "subject": "Output resolution",
+   "options_considered": [
+    {
+     "option_id": "native_1440p",
+     "label": "Native 2560×1440 @ 30 fps",
+     "score": 0.9,
+     "reason": "User requirement; no upscaling"
+    },
+    {
+     "option_id": "1080p_upscale",
+     "label": "1080p rendered, upscaled",
+     "score": 0.2,
+     "reason": "Faster",
+     "rejected_because": "User forbids upscaling"
+    }
+   ],
+   "selected": "native_1440p",
+   "reason": "User approved native 1440p final with low-res previews. Render time, resources, session limits, caching, checkpointing and resumability must be confirmed with a measured benchmark before the final render.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-011",
+   "stage": "script",
+   "category": "capability_extension",
+   "subject": "Optional historical additions",
+   "options_considered": [
+    {
+     "option_id": "S10",
+     "label": "Telecom vendor financing (Lucent)",
+     "score": 0.85,
+     "reason": "Verified in Lucent's FY2002 annual report on SEC EDGAR"
+    },
+    {
+     "option_id": "S9",
+     "label": "Panic of 1873",
+     "score": 0.3,
+     "reason": "Interesting precedent",
+     "rejected_because": "Only secondary sources reached; would distract from AI vs dot-com"
+    }
+   ],
+   "selected": "S10",
+   "reason": "User prioritised S10 if verified (it is) and S9 only if verified and valuable (it is not, for narration). Northern Pacific 2.24% kept only as a qualified comparison bar.",
+   "user_approved": false
+  },
+  {
+   "decision_id": "d-012",
+   "stage": "script",
+   "category": "approval_policy",
+   "subject": "Script revision",
+   "options_considered": [
+    {
+     "option_id": "revised",
+     "label": "script_revised.json, 2,737 words, ≈25 min",
+     "score": 0.85,
+     "reason": "Applies every accuracy refinement; keeps S2, S4, S6 and the full c05_07–11 mechanism"
+    },
+    {
+     "option_id": "original",
+     "label": "script.json, 1,986 words, ≈18 min",
+     "score": 0.4,
+     "reason": "Preserved unchanged",
+     "rejected_because": "Lacks the required financial distinctions"
+    }
+   ],
+   "selected": "revised",
+   "reason": "Awaiting user approval at the explanation-design and revised-script review stage. Original preserved (sha256 b6c1fc2f…, identical to the archive).",
+   "user_approved": false
+  },
+  {
+   "decision_id": "d-013",
+   "stage": "script",
+   "category": "approval_policy",
+   "subject": "Script revision",
+   "options_considered": [
+    {
+     "option_id": "final",
+     "label": "script_final.json, 2,679 words, ≈24.7 min",
+     "score": 0.9,
+     "reason": "Reviewer's final editorial pass: repetition removed in ch 5–7, accuracy refinements on revenue recognition, chip life, depreciation, the ECB $4T, debt comparison and Lucent's guarantees"
+    },
+    {
+     "option_id": "revised",
+     "label": "script_revised.json, 2,737 words",
+     "score": 0.6,
+     "reason": "Approved structure",
+     "rejected_because": "Superseded by the final pass; preserved unchanged"
+    }
+   ],
+   "selected": "final",
+   "reason": "Revision of d-012 after the user approved structure, concept and explanation design subject to one final pass. Awaiting final script approval.",
+   "user_approved": false
+  },
+  {
+   "decision_id": "d-014",
+   "stage": "script",
+   "category": "visual_accuracy_check",
+   "subject": "Northern Pacific comparison bar",
+   "options_considered": [
+    {
+     "option_id": "drop",
+     "label": "Drop the bar",
+     "score": 0.8,
+     "reason": "Single-company project vs industry-wide booms"
+    },
+    {
+     "option_id": "keep",
+     "label": "Keep with label",
+     "score": 0.3,
+     "reason": "ECB gives the figure",
+     "rejected_because": "Scope not comparable"
+    }
+   ],
+   "selected": "drop",
+   "reason": "User: keep only if measurement and scope are clear and comparable; they are not.",
+   "user_approved": false
+  },
+  {
+   "decision_id": "d-015",
+   "stage": "storyboard",
+   "category": "approval",
+   "subject": "Creative treatment and 20 hero storyboards",
+   "options_considered": [
+    {
+     "option_id": "approve",
+     "label": "Approve as the creative and compositional foundation",
+     "score": 1.0,
+     "reason": "User approval, 2026-12-03"
+    }
+   ],
+   "selected": "approve",
+   "reason": "User approved the treatment, the Strand, the two-generation narrative, the eight environments, mechanisms, motifs and financial evidence safeguards; production quality must exceed the storyboard stills without redesigning them.",
+   "user_approved": true
+  },
+  {
+   "decision_id": "d-016",
+   "stage": "production",
+   "category": "render_storage",
+   "subject": "Persistent storage for unpublished rendered scenes",
+   "options_considered": [
+    {
+     "option_id": "draft_release",
+     "label": "Draft GitHub release assets on the fork (user's preference)",
+     "score": 0.9,
+     "reason": "Drafts are visible only to people with push access; authenticated recovery via gh api",
+     "rejected_because": "This session type may not create or edit releases (HTTP 403, re-checked 2026-12-03); upload cannot be tested from here"
+    },
+    {
+     "option_id": "private_repo",
+     "label": "Separate private renders repository attached to the session",
+     "score": 0.8,
+     "reason": "Normal git, per-chunk files < 100 MB, private"
+    },
+    {
+     "option_id": "public_branch",
+     "label": "Commit clips to the public fork",
+     "score": 0.0,
+     "reason": "",
+     "rejected_because": "Would publicly expose the unpublished film"
+    },
+    {
+     "option_id": "git_lfs",
+     "label": "Git LFS on the working branch",
+     "score": 0.0,
+     "reason": "",
+     "rejected_because": "User chose release assets over LFS; the fork is public"
+    }
+   ],
+   "selected": "pending_user",
+   "reason": "Manifest, validation and recovery are implemented with interchangeable stores (release / private git / folder); the real cross-session store needs the user's action.",
+   "user_approved": false
+  },
+  {
+   "decision_id": "d-017",
+   "stage": "production",
+   "category": "render_storage",
+   "subject": "Private store adopted",
+   "decision": "Private repository openmontage-renders (branch claude/pensive-darwin-9kc9yq, folder ep1/) is the persistent store for chunks, narration and segment audio; verified private, round-trip push/clone, 400 SHA-256 checksums, and recovery of all 15 q01/q02/q11 chunks + narration into a fresh clone (byte-identical, planner reuses 5,011 frames).",
+   "approved_by": "user (repository created 2026-12-03)"
+  },
+  {
+   "decision_id": "d-018",
+   "stage": "production",
+   "category": "characters",
+   "subject": "Episode-specific character designs",
+   "decision": "Cast redesigned with new optional rig4 look parameters (face shape, eye shape, nose, brows, freckles, stubble, moustache, curls, cap, hi-vis); no artwork or looks copied from the previous episode. Shared rig/animation infrastructure only. pack2 changed from long hair to cropped to avoid resembling the previous episode's Maya. Cast sheet: production/castsheet.py."
+  },
+  {
+   "decision_id": "d-019",
+   "stage": "production",
+   "category": "creative",
+   "subject": "Opening restructured: one subject per narration beat",
+   "decision": "q01-q02 rebuilt (packing floor, ledger chart, dark floor, kitchen, trench, rack, industries, cutaway, split, return); the fibre strand links beats instead of standing in for them. q11 kept its explanatory approach; labels, hierarchy and environment fixed."
+  },
+  {
+   "decision_id": "d-020",
+   "stage": "production",
+   "category": "narration",
+   "subject": "Pronunciation: 'processors' (c01_07)",
+   "decision": "User approved the proposed correction. Pronunciation-only tts override on c01_07; caption text unchanged; only that line re-voiced (Kokoro bm_george 0.95); +0.155 s shift after it; total 1394.75 s. Other four items retained as user directed.",
+   "approved_by": "user 2026-12-03"
+  },
+  {
+   "decision_id": "d-021",
+   "stage": "production",
+   "category": "preflight-exception",
+   "subject": "Style-frame validation build vs. pacing findings in the old episode plan",
+   "decision": "User approved an exception for the style-frame build only (styleframes_build.py): the 13 high pacing findings listed below, all in the rejected opening plan or later sequences awaiting replanning, do not block it. Every other preflight check still runs, and any NEW high finding still blocks. The episode build (build.py) is not covered: it stays blocked until the opening is replanned and these findings are fixed.",
+   "scope": "styleframes",
+   "accepted_findings": [
+    "q07c 324.9s",
+    "q08b 358.3s",
+    "q13b 647.4s",
+    "q16c 867.1s",
+    "q17b 947.5s",
+    "q17c 979.4s",
+    "q17d 1024.5s",
+    "q18b 1081.4s",
+    "k_s02e_beneath",
+    "k_s02f_humanity",
+    "k_s02g_travel",
+    "k_q08b_physical",
+    "k_q19c_possible"
+   ],
+   "approved_by": "user 2026-12-03"
+  }
+ ]
+}

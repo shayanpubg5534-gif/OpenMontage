@@ -1,0 +1,1688 @@
+1
+00:00:00,100 --> 00:00:01,480
+Nine and a half years.
+
+2
+00:00:02,340 --> 00:00:03,660
+Not to pay off a house.
+
+3
+00:00:04,453 --> 00:00:06,373
+Just to save the down payment.
+
+4
+00:00:07,273 --> 00:00:07,813
+That's a model,
+
+5
+00:00:08,073 --> 00:00:09,193
+not real savings:
+
+6
+00:00:09,913 --> 00:00:11,893
+a tenth of median household income
+
+7
+00:00:11,893 --> 00:00:12,453
+a year,
+
+8
+00:00:12,453 --> 00:00:15,093
+put toward 20% down on the
+
+9
+00:00:15,093 --> 00:00:16,153
+median new home,
+
+10
+00:00:16,153 --> 00:00:17,893
+in 2025.
+
+11
+00:00:19,188 --> 00:00:20,408
+For 1970,
+
+12
+00:00:21,228 --> 00:00:24,028
+the same model gives 5.4 years.
+
+13
+00:00:24,794 --> 00:00:28,014
+Yet the math for 1981 gives
+
+14
+00:00:28,014 --> 00:00:30,294
+a heavier monthly payment than in
+
+15
+00:00:30,294 --> 00:00:31,574
+2025,
+
+16
+00:00:31,574 --> 00:00:34,514
+as a share of household income.
+
+17
+00:00:35,314 --> 00:00:38,434
+Mortgage rates averaged more than 14%.
+
+18
+00:00:39,232 --> 00:00:40,812
+But the house itself cost those
+
+19
+00:00:40,812 --> 00:00:42,452
+buyers less of their income,
+
+20
+00:00:42,872 --> 00:00:43,692
+and in the model,
+
+21
+00:00:44,112 --> 00:00:46,072
+their down payment came more than
+
+22
+00:00:46,072 --> 00:00:46,972
+two years sooner.
+
+23
+00:00:47,735 --> 00:00:48,375
+Since then,
+
+24
+00:00:48,575 --> 00:00:49,695
+the barrier has shifted,
+
+25
+00:00:49,695 --> 00:00:51,895
+from the monthly payment toward the
+
+26
+00:00:51,895 --> 00:00:52,515
+door itself:
+
+27
+00:00:53,175 --> 00:00:54,555
+the money it takes to get in.
+
+28
+00:00:55,245 --> 00:00:56,485
+And for one kind of household,
+
+29
+00:00:56,985 --> 00:00:59,025
+that door has hardly moved in
+
+30
+00:00:59,025 --> 00:01:00,205
+nearly 40 years.
+
+31
+00:01:03,514 --> 00:01:05,174
+Call it the down-payment clock.
+
+32
+00:01:05,912 --> 00:01:07,972
+It doesn't measure how long people
+
+33
+00:01:07,972 --> 00:01:08,932
+actually saved.
+
+34
+00:01:09,756 --> 00:01:11,256
+It asks how long the saving
+
+35
+00:01:11,256 --> 00:01:13,456
+would take if nothing else changed.
+
+36
+00:01:14,326 --> 00:01:17,246
+Household income here means everyone in
+
+37
+00:01:17,246 --> 00:01:18,286
+the household combined.
+
+38
+00:01:19,198 --> 00:01:20,958
+The savings earn no interest,
+
+39
+00:01:20,958 --> 00:01:23,258
+and prices and pay hold still
+
+40
+00:01:23,258 --> 00:01:24,058
+while you save.
+
+41
+00:01:24,874 --> 00:01:26,214
+In 1970,
+
+42
+00:01:27,034 --> 00:01:28,994
+the median new home sold for
+
+43
+00:01:28,994 --> 00:01:30,574
+about $23,000,
+
+44
+00:01:31,114 --> 00:01:33,454
+and the median household earned under
+
+45
+00:01:33,454 --> 00:01:34,794
+9,000 a year.
+
+46
+00:01:35,499 --> 00:01:36,779
+Save a tenth of that each
+
+47
+00:01:36,779 --> 00:01:37,199
+year,
+
+48
+00:01:37,479 --> 00:01:40,139
+and the clock reads 5.4 years.
+
+49
+00:01:40,952 --> 00:01:42,392
+In 2025,
+
+50
+00:01:43,232 --> 00:01:45,192
+the median new home sold for
+
+51
+00:01:45,192 --> 00:01:47,912
+about $417,000,
+
+52
+00:01:47,912 --> 00:01:51,972
+against a household income of about 87,000.
+
+53
+00:01:52,682 --> 00:01:54,522
+The clock reads nine and a
+
+54
+00:01:54,522 --> 00:01:55,082
+half years.
+
+55
+00:01:55,906 --> 00:01:57,026
+It isn't the same house,
+
+56
+00:01:57,026 --> 00:01:59,006
+or built in the same places.
+
+57
+00:01:59,866 --> 00:02:01,835
+New homes grew from about fifteen
+
+58
+00:02:01,835 --> 00:02:04,466
+hundred and sixty square feet in
+
+59
+00:02:04,466 --> 00:02:10,106
+1981 to over 2,500 by 2014.
+
+60
+00:02:11,083 --> 00:02:12,423
+They've been shrinking since,
+
+61
+00:02:12,783 --> 00:02:17,263
+yet from 2020 to 2025 the
+
+62
+00:02:17,263 --> 00:02:19,643
+median price per square foot still
+
+63
+00:02:19,643 --> 00:02:21,523
+rose nearly 38%.
+
+64
+00:02:22,264 --> 00:02:22,924
+Beyond size,
+
+65
+00:02:23,404 --> 00:02:25,404
+a new home's price reflects what
+
+66
+00:02:25,404 --> 00:02:26,464
+it costs to build,
+
+67
+00:02:26,984 --> 00:02:28,544
+what the land under it costs,
+
+68
+00:02:29,004 --> 00:02:30,704
+and how many buyers are competing
+
+69
+00:02:30,704 --> 00:02:31,924
+for the homes available.
+
+70
+00:02:32,793 --> 00:02:34,173
+Any of those can push the
+
+71
+00:02:34,173 --> 00:02:34,793
+price up,
+
+72
+00:02:34,793 --> 00:02:36,793
+and the film comes back to each.
+
+73
+00:02:37,580 --> 00:02:38,480
+In years of pay,
+
+74
+00:02:38,960 --> 00:02:41,040
+the median new home cost about
+
+75
+00:02:41,040 --> 00:02:44,220
+2.7 years of household income in
+
+76
+00:02:44,220 --> 00:02:45,460
+1970,
+
+77
+00:02:45,460 --> 00:02:49,320
+and 4.8 in 2025.
+
+78
+00:02:50,607 --> 00:02:51,647
+On a single paycheck,
+
+79
+00:02:52,167 --> 00:02:53,327
+the clock looks harsher.
+
+80
+00:02:54,221 --> 00:02:55,581
+For a man earning the median
+
+81
+00:02:55,581 --> 00:02:56,641
+full-time pay,
+
+82
+00:02:57,041 --> 00:02:57,921
+it more than doubled,
+
+83
+00:02:57,921 --> 00:03:00,921
+from 5.2 years to 11 and
+
+84
+00:03:00,921 --> 00:03:01,281
+a half.
+
+85
+00:03:02,045 --> 00:03:03,265
+For a woman on her own
+
+86
+00:03:03,265 --> 00:03:04,245
+full-time pay,
+
+87
+00:03:04,705 --> 00:03:07,365
+it was already 8.8 years in
+
+88
+00:03:07,365 --> 00:03:08,645
+1970,
+
+89
+00:03:09,255 --> 00:03:12,045
+and nearly 14 by 2025.
+
+90
+00:03:13,337 --> 00:03:15,157
+So the number of paychecks under
+
+91
+00:03:15,157 --> 00:03:17,217
+one roof changes the answer,
+
+92
+00:03:17,557 --> 00:03:19,237
+and that is where the household
+
+93
+00:03:19,237 --> 00:03:20,857
+from the opening comes in.
+
+94
+00:03:21,564 --> 00:03:22,324
+It has two.
+
+95
+00:03:23,176 --> 00:03:24,136
+On price alone,
+
+96
+00:03:24,636 --> 00:03:26,236
+the early eighties look like an
+
+97
+00:03:26,236 --> 00:03:29,036
+easier time to buy than 2025.
+
+98
+00:03:30,369 --> 00:03:31,629
+In 1981,
+
+99
+00:03:32,609 --> 00:03:34,849
+the median new home cost about
+
+100
+00:03:34,849 --> 00:03:37,609
+3.6 years of household income.
+
+101
+00:03:40,865 --> 00:03:42,845
+The expensive part was the money.
+
+102
+00:03:43,704 --> 00:03:44,844
+In 1981,
+
+103
+00:03:45,724 --> 00:03:47,884
+the average rate on conventional purchase
+
+104
+00:03:47,884 --> 00:03:50,684
+mortgages was 14.1%,
+
+105
+00:03:50,684 --> 00:03:53,024
+and fourteen and a half in
+
+106
+00:03:53,024 --> 00:03:54,404
+1982:
+
+107
+00:03:55,444 --> 00:03:58,344
+averages that mix fixed and adjustable loans.
+
+108
+00:03:59,205 --> 00:04:01,225
+Behind those rates was inflation.
+
+109
+00:04:02,240 --> 00:04:05,140
+Consumer prices rose more than 10%
+
+110
+00:04:05,140 --> 00:04:10,220
+a year from 1979 through 1981.
+
+111
+00:04:11,547 --> 00:04:13,447
+In October 1979,
+
+112
+00:04:14,367 --> 00:04:15,287
+the Federal Reserve,
+
+113
+00:04:15,607 --> 00:04:17,027
+chaired by Paul Volcker,
+
+114
+00:04:17,467 --> 00:04:19,867
+changed how it ran monetary policy,
+
+115
+00:04:19,867 --> 00:04:22,707
+with bringing inflation down as the aim.
+
+116
+00:04:23,440 --> 00:04:24,440
+When inflation fell,
+
+117
+00:04:24,440 --> 00:04:27,580
+to about 3% by 1983,
+
+118
+00:04:28,600 --> 00:04:29,700
+mortgage rates followed,
+
+119
+00:04:29,700 --> 00:04:30,580
+slowly:
+
+120
+00:04:31,080 --> 00:04:33,560
+under 10% by 1986.
+
+121
+00:04:34,817 --> 00:04:36,077
+Now an illustration.
+
+122
+00:04:37,109 --> 00:04:39,309
+With 20% down on a thirty-year
+
+123
+00:04:39,309 --> 00:04:41,489
+loan at those early-eighties rates,
+
+124
+00:04:42,089 --> 00:04:44,369
+principal and interest would have taken
+
+125
+00:04:44,369 --> 00:04:47,949
+about 41% of median household income.
+
+126
+00:04:48,712 --> 00:04:52,672
+The same illustration for 2025 gives
+
+127
+00:04:52,672 --> 00:04:53,552
+about 28.
+
+128
+00:04:54,459 --> 00:04:56,099
+So if your parents bought in
+
+129
+00:04:56,099 --> 00:04:57,339
+1981,
+
+130
+00:04:58,339 --> 00:05:00,939
+the illustration suggests a typical payment
+
+131
+00:05:01,379 --> 00:05:02,839
+then took more of a median
+
+132
+00:05:02,839 --> 00:05:06,919
+income than a 2025 payment does.
+
+133
+00:05:07,707 --> 00:05:09,427
+If they bought in 1970,
+
+134
+00:05:10,587 --> 00:05:12,767
+the same math shows both advantages:
+
+135
+00:05:13,567 --> 00:05:15,167
+a price under three years of
+
+136
+00:05:15,167 --> 00:05:15,607
+income,
+
+137
+00:05:15,607 --> 00:05:17,687
+rates a little over 8%,
+
+138
+00:05:18,087 --> 00:05:20,327
+and a payment of about 19%
+
+139
+00:05:20,327 --> 00:05:20,967
+of income,
+
+140
+00:05:21,287 --> 00:05:23,167
+among the lowest in this data.
+
+141
+00:05:23,976 --> 00:05:25,896
+Whether your parents had it easier
+
+142
+00:05:25,896 --> 00:05:28,036
+depends on the year they signed.
+
+143
+00:05:28,847 --> 00:05:30,487
+It also depended on who they
+
+144
+00:05:30,487 --> 00:05:31,007
+were:
+
+145
+00:05:31,467 --> 00:05:33,507
+access to homes and mortgage credit
+
+146
+00:05:33,507 --> 00:05:35,507
+has not always been equal for
+
+147
+00:05:35,507 --> 00:05:36,307
+every American,
+
+148
+00:05:36,667 --> 00:05:38,147
+and a model of the median
+
+149
+00:05:38,147 --> 00:05:39,907
+household can't show that.
+
+150
+00:05:40,596 --> 00:05:42,056
+The clock fills in the rest:
+
+151
+00:05:42,676 --> 00:05:45,596
+7.2 years in 1981,
+
+152
+00:05:46,676 --> 00:05:49,116
+nine and a half in 2025.
+
+153
+00:05:50,417 --> 00:05:52,157
+Think of two walls every buyer
+
+154
+00:05:52,157 --> 00:05:53,157
+has to get past:
+
+155
+00:05:53,737 --> 00:05:54,717
+the money to get in,
+
+156
+00:05:54,717 --> 00:05:56,357
+and the payment to stay in.
+
+157
+00:05:57,067 --> 00:05:58,967
+Compared with 2025,
+
+158
+00:05:59,767 --> 00:06:03,027
+the 1981 buyer faced a higher
+
+159
+00:06:03,027 --> 00:06:05,647
+payment wall and a lower entry wall.
+
+160
+00:06:06,352 --> 00:06:08,432
+By 2025,
+
+161
+00:06:08,432 --> 00:06:09,612
+that had reversed.
+
+162
+00:06:10,476 --> 00:06:11,216
+One caution:
+
+163
+00:06:11,916 --> 00:06:15,056
+rates before and after 2019 come
+
+164
+00:06:15,056 --> 00:06:16,416
+from two federal series,
+
+165
+00:06:16,816 --> 00:06:18,336
+and the newer one runs a
+
+166
+00:06:18,336 --> 00:06:20,016
+few tenths of a point higher.
+
+167
+00:06:20,801 --> 00:06:22,961
+Next to 14% against six,
+
+168
+00:06:23,321 --> 00:06:23,941
+that's small.
+
+169
+00:06:27,235 --> 00:06:28,735
+Around 2020,
+
+170
+00:06:29,455 --> 00:06:30,655
+the payment wall dropped.
+
+171
+00:06:31,413 --> 00:06:32,653
+In the same illustration,
+
+172
+00:06:33,213 --> 00:06:35,873
+principal and interest took about 20
+
+173
+00:06:35,873 --> 00:06:37,573
+and a half percent of household
+
+174
+00:06:37,573 --> 00:06:38,133
+income,
+
+175
+00:06:38,693 --> 00:06:41,413
+the lowest share since 1972.
+
+176
+00:06:42,726 --> 00:06:44,106
+In 2021,
+
+177
+00:06:44,946 --> 00:06:46,926
+the average purchase rate fell to
+
+178
+00:06:46,926 --> 00:06:47,976
+about 3.1%.
+
+179
+00:06:49,430 --> 00:06:51,430
+The other wall stayed where it was.
+
+180
+00:06:52,208 --> 00:06:52,788
+Even then,
+
+181
+00:06:53,088 --> 00:06:55,308
+the median new home cost almost
+
+182
+00:06:55,308 --> 00:06:58,148
+4.9 years of household income,
+
+183
+00:06:58,588 --> 00:07:00,648
+about as much as in 2025.
+
+184
+00:07:01,922 --> 00:07:03,782
+Then the payment wall came back.
+
+185
+00:07:04,540 --> 00:07:06,000
+Home prices kept climbing:
+
+186
+00:07:06,580 --> 00:07:08,320
+an index that follows the same
+
+187
+00:07:08,320 --> 00:07:11,200
+homes each time they resell rose
+
+188
+00:07:11,200 --> 00:07:15,960
+about 52% from 2020 to 2025.
+
+189
+00:07:17,762 --> 00:07:18,642
+And rates doubled,
+
+190
+00:07:18,642 --> 00:07:20,342
+to 6.3%.
+
+191
+00:07:21,259 --> 00:07:23,399
+On the same loan at 2025
+
+192
+00:07:23,399 --> 00:07:24,419
+prices,
+
+193
+00:07:25,099 --> 00:07:27,779
+going from the 2020 average of
+
+194
+00:07:27,779 --> 00:07:32,259
+3.3% to 6.3% raises the monthly
+
+195
+00:07:32,259 --> 00:07:35,679
+principal and interest by about 41%.
+
+196
+00:07:36,381 --> 00:07:37,201
+Of these years,
+
+197
+00:07:37,561 --> 00:07:39,701
+the clock peaked in 2022,
+
+198
+00:07:40,461 --> 00:07:42,321
+briefly passing 11 and a half
+
+199
+00:07:42,321 --> 00:07:42,741
+years,
+
+200
+00:07:43,161 --> 00:07:46,041
+and the payment share in 2023.
+
+201
+00:07:46,874 --> 00:07:49,634
+2025 was a little better,
+
+202
+00:07:50,054 --> 00:07:50,854
+but no relief.
+
+203
+00:07:51,688 --> 00:07:53,248
+The cheap loans of that window
+
+204
+00:07:53,248 --> 00:07:54,548
+are still out there.
+
+205
+00:07:55,278 --> 00:07:57,038
+At the end of 2021,
+
+206
+00:07:58,058 --> 00:08:01,078
+almost two-thirds of outstanding mortgages carried
+
+207
+00:08:01,078 --> 00:08:02,798
+a rate under 4%.
+
+208
+00:08:03,564 --> 00:08:05,344
+By mid-2026,
+
+209
+00:08:05,964 --> 00:08:07,144
+about half still did,
+
+210
+00:08:07,484 --> 00:08:09,264
+while new purchase loans at the
+
+211
+00:08:09,264 --> 00:08:13,584
+end of 2025 averaged about 6.1.
+
+212
+00:08:14,299 --> 00:08:16,039
+Trade a 3% loan for a
+
+213
+00:08:16,039 --> 00:08:17,019
+6% one,
+
+214
+00:08:17,439 --> 00:08:19,299
+and the same balance costs far
+
+215
+00:08:19,299 --> 00:08:20,179
+more each month,
+
+216
+00:08:20,599 --> 00:08:21,979
+so some owners stay put.
+
+217
+00:08:22,700 --> 00:08:24,400
+Economists call it lock-in.
+
+218
+00:08:25,134 --> 00:08:26,334
+When owners stay put,
+
+219
+00:08:26,814 --> 00:08:28,614
+fewer existing homes come up for
+
+220
+00:08:28,614 --> 00:08:28,934
+sale,
+
+221
+00:08:28,934 --> 00:08:31,154
+and buyers compete for fewer listings.
+
+222
+00:08:32,053 --> 00:08:33,473
+The rate gap is measured;
+
+223
+00:08:33,893 --> 00:08:35,453
+how many homes it keeps off
+
+224
+00:08:35,453 --> 00:08:36,593
+the market is inferred.
+
+225
+00:08:37,447 --> 00:08:38,207
+It's loosening.
+
+226
+00:08:39,047 --> 00:08:41,107
+The share of mortgages at 6%
+
+227
+00:08:41,107 --> 00:08:43,427
+or more has nearly tripled since
+
+228
+00:08:43,427 --> 00:08:44,507
+2021,
+
+229
+00:08:44,507 --> 00:08:46,787
+to more than one in five.
+
+230
+00:08:47,567 --> 00:08:48,647
+To get back to a median
+
+231
+00:08:48,647 --> 00:08:52,707
+full-time worker's 2020 payment share would
+
+232
+00:08:52,707 --> 00:08:54,887
+take rates near 3%,
+
+233
+00:08:54,887 --> 00:08:57,427
+prices about 31% lower,
+
+234
+00:08:57,967 --> 00:09:00,107
+or pay about 46% higher.
+
+235
+00:09:00,866 --> 00:09:02,626
+None of those is a forecast.
+
+236
+00:09:03,579 --> 00:09:06,039
+They measure how far away 2020
+
+237
+00:09:06,039 --> 00:09:07,499
+is now.
+
+238
+00:09:10,691 --> 00:09:10,971
+Now,
+
+239
+00:09:10,971 --> 00:09:12,871
+the household with two paychecks.
+
+240
+00:09:13,720 --> 00:09:16,080
+Census figures by number of earners
+
+241
+00:09:16,080 --> 00:09:18,020
+begin in 1987.
+
+242
+00:09:19,766 --> 00:09:20,226
+That year,
+
+243
+00:09:20,386 --> 00:09:21,986
+for households with two earners,
+
+244
+00:09:22,526 --> 00:09:24,746
+the median new home cost about
+
+245
+00:09:24,746 --> 00:09:26,686
+2.9 years of income.
+
+246
+00:09:27,436 --> 00:09:28,836
+In 2025,
+
+247
+00:09:29,696 --> 00:09:30,496
+it still did.
+
+248
+00:09:31,217 --> 00:09:33,877
+Their clock moved from 5.7 years
+
+249
+00:09:33,877 --> 00:09:35,437
+to 5.9.
+
+250
+00:09:36,223 --> 00:09:37,143
+In that one sense,
+
+251
+00:09:37,463 --> 00:09:38,803
+two incomes kept pace.
+
+252
+00:09:39,654 --> 00:09:41,774
+Their monthly payment still rose with
+
+253
+00:09:41,774 --> 00:09:42,214
+rates,
+
+254
+00:09:42,674 --> 00:09:45,094
+from about 14% of income in
+
+255
+00:09:45,094 --> 00:09:47,454
+2021 to 17,
+
+256
+00:09:47,914 --> 00:09:49,874
+and a half in 2025.
+
+257
+00:09:51,308 --> 00:09:53,188
+Households with one earner went the
+
+258
+00:09:53,188 --> 00:09:53,848
+other way:
+
+259
+00:09:54,128 --> 00:09:56,648
+from about 4.8 years of income
+
+260
+00:09:56,648 --> 00:10:02,788
+in 1987 to 5.8 in 2025,
+
+261
+00:10:02,788 --> 00:10:04,828
+with a clock of 11 and
+
+262
+00:10:04,828 --> 00:10:05,528
+a half years.
+
+263
+00:10:06,358 --> 00:10:08,438
+Among households headed by someone under
+
+264
+00:10:08,438 --> 00:10:09,198
+35,
+
+265
+00:10:09,918 --> 00:10:12,918
+the homeownership rate was about 41%
+
+266
+00:10:12,918 --> 00:10:14,638
+in 1982,
+
+267
+00:10:15,298 --> 00:10:19,558
+and about 37% in 2025.
+
+268
+00:10:20,447 --> 00:10:22,447
+Where you live widens the split.
+
+269
+00:10:23,256 --> 00:10:24,636
+In 1975,
+
+270
+00:10:25,476 --> 00:10:27,556
+every region sat between about three
+
+271
+00:10:27,556 --> 00:10:29,416
+and three and a half years
+
+272
+00:10:29,416 --> 00:10:31,356
+of local household income.
+
+273
+00:10:32,131 --> 00:10:33,211
+By 2025,
+
+274
+00:10:34,091 --> 00:10:35,191
+it was about four and a
+
+275
+00:10:35,191 --> 00:10:36,531
+half in the Midwest and the
+
+276
+00:10:36,531 --> 00:10:36,911
+South,
+
+277
+00:10:37,471 --> 00:10:38,551
+five and a half in the
+
+278
+00:10:38,551 --> 00:10:38,891
+West,
+
+279
+00:10:39,351 --> 00:10:40,911
+and nearly eight in the Northeast,
+
+280
+00:10:41,491 --> 00:10:43,411
+where few new homes sell and
+
+281
+00:10:43,411 --> 00:10:44,811
+the figure is less precise.
+
+282
+00:10:48,189 --> 00:10:50,409
+Why did prices pull away from pay?
+
+283
+00:10:51,195 --> 00:10:52,575
+There's no single cause,
+
+284
+00:10:53,035 --> 00:10:55,035
+and some popular answers rest on
+
+285
+00:10:55,035 --> 00:10:57,315
+thinner evidence than you might expect.
+
+286
+00:10:58,096 --> 00:10:59,116
+Start with the bust.
+
+287
+00:10:59,984 --> 00:11:01,364
+In 2005,
+
+288
+00:11:02,084 --> 00:11:06,064
+builders started about 1.7 million single-family homes.
+
+289
+00:11:06,909 --> 00:11:08,129
+By 2011,
+
+290
+00:11:08,669 --> 00:11:10,069
+after the housing crash,
+
+291
+00:11:10,689 --> 00:11:12,029
+starts were down three-quarters,
+
+292
+00:11:12,029 --> 00:11:14,729
+to about 430,000.
+
+293
+00:11:15,445 --> 00:11:16,945
+In 2025,
+
+294
+00:11:17,685 --> 00:11:20,125
+at about 940,000,
+
+295
+00:11:20,405 --> 00:11:23,165
+they were still 45% below that peak.
+
+296
+00:11:23,928 --> 00:11:25,948
+Those slow years show up in
+
+297
+00:11:25,948 --> 00:11:26,848
+a simple ratio.
+
+298
+00:11:27,752 --> 00:11:30,152
+Across the 2010s,
+
+299
+00:11:30,452 --> 00:11:32,772
+the country completed about 84 new
+
+300
+00:11:32,772 --> 00:11:35,232
+homes for every hundred households it
+
+301
+00:11:35,232 --> 00:11:35,612
+added,
+
+302
+00:11:36,152 --> 00:11:38,232
+the lowest of any decade since
+
+303
+00:11:38,232 --> 00:11:40,252
+the 1970s.
+
+304
+00:11:40,946 --> 00:11:42,666
+When fewer homes are finished than
+
+305
+00:11:42,666 --> 00:11:43,686
+households form,
+
+306
+00:11:44,286 --> 00:11:46,106
+more buyers and renters compete for
+
+307
+00:11:46,106 --> 00:11:46,706
+each one,
+
+308
+00:11:46,706 --> 00:11:48,826
+and that can push prices and
+
+309
+00:11:48,826 --> 00:11:49,366
+rents up.
+
+310
+00:11:50,046 --> 00:11:50,826
+It's a pointer,
+
+311
+00:11:51,186 --> 00:11:52,286
+not a shortage count.
+
+312
+00:11:53,053 --> 00:11:55,513
+It leaves out demolitions and manufactured
+
+313
+00:11:55,513 --> 00:11:56,213
+homes,
+
+314
+00:11:56,633 --> 00:11:58,173
+and none of the published shortage
+
+315
+00:11:58,173 --> 00:11:59,693
+estimates cleared our checks.
+
+316
+00:12:00,526 --> 00:12:02,406
+Building also got more expensive:
+
+317
+00:12:03,246 --> 00:12:06,326
+prices for residential construction materials rose
+
+318
+00:12:06,326 --> 00:12:11,566
+about 42% from 2020 to 2025.
+
+319
+00:12:12,857 --> 00:12:15,057
+Higher costs raise the price a
+
+320
+00:12:15,057 --> 00:12:16,517
+builder needs to break even,
+
+321
+00:12:16,737 --> 00:12:18,517
+and where buyers can't pay it,
+
+322
+00:12:18,837 --> 00:12:19,837
+projects can stall.
+
+323
+00:12:20,643 --> 00:12:23,063
+Researchers and officials also point to
+
+324
+00:12:23,063 --> 00:12:24,123
+land and zoning:
+
+325
+00:12:24,723 --> 00:12:26,563
+where rules limit how many homes
+
+326
+00:12:26,563 --> 00:12:27,563
+can go on a lot,
+
+327
+00:12:27,563 --> 00:12:29,503
+or approvals take years,
+
+328
+00:12:29,943 --> 00:12:31,803
+fewer homes can be built where
+
+329
+00:12:31,803 --> 00:12:33,083
+people most want to live.
+
+330
+00:12:33,800 --> 00:12:35,820
+Neither has a national measure we
+
+331
+00:12:35,820 --> 00:12:36,760
+can rely on,
+
+332
+00:12:36,880 --> 00:12:38,240
+so we won't put a size
+
+333
+00:12:38,240 --> 00:12:38,760
+on them.
+
+334
+00:12:39,431 --> 00:12:41,371
+Then there are the large investors
+
+335
+00:12:41,371 --> 00:12:43,971
+that own thousands of rental houses.
+
+336
+00:12:44,845 --> 00:12:47,425
+According to the Government Accountability Office,
+
+337
+00:12:48,185 --> 00:12:49,805
+none owned more than a thousand
+
+338
+00:12:49,805 --> 00:12:52,165
+homes in late 2011.
+
+339
+00:12:53,316 --> 00:12:54,736
+They grew out of the foreclosure
+
+340
+00:12:54,736 --> 00:12:55,356
+crisis,
+
+341
+00:12:55,756 --> 00:12:57,656
+buying distressed homes in bulk.
+
+342
+00:12:58,414 --> 00:13:00,074
+By June 2022,
+
+343
+00:13:00,874 --> 00:13:02,614
+the 32 with more than a
+
+344
+00:13:02,614 --> 00:13:06,474
+thousand homes each held nearly 450,000
+
+345
+00:13:06,474 --> 00:13:07,074
+homes:
+
+346
+00:13:07,694 --> 00:13:10,954
+about 3% of single-family rentals nationally.
+
+347
+00:13:11,847 --> 00:13:12,627
+But they cluster.
+
+348
+00:13:13,611 --> 00:13:14,011
+In Atlanta,
+
+349
+00:13:14,591 --> 00:13:15,871
+they held about a quarter of
+
+350
+00:13:15,871 --> 00:13:19,011
+single-family rentals in 2022,
+
+351
+00:13:19,871 --> 00:13:22,791
+a figure GAO cautions may be overstated.
+
+352
+00:13:23,645 --> 00:13:26,345
+In six metro areas GAO examined
+
+353
+00:13:26,345 --> 00:13:27,925
+in 2024,
+
+354
+00:13:28,925 --> 00:13:31,585
+investors with 5,000 homes or more
+
+355
+00:13:31,585 --> 00:13:33,865
+across at least five metro areas
+
+356
+00:13:34,185 --> 00:13:36,905
+owned four to 22% of single-family
+
+357
+00:13:36,905 --> 00:13:37,385
+rentals,
+
+358
+00:13:38,085 --> 00:13:40,065
+but no more than about 3%
+
+359
+00:13:40,065 --> 00:13:41,905
+of all single-family homes,
+
+360
+00:13:42,145 --> 00:13:44,085
+and their holdings fell that year.
+
+361
+00:13:44,758 --> 00:13:47,118
+The research GAO reviewed found they
+
+362
+00:13:47,118 --> 00:13:49,098
+may have contributed to higher prices
+
+363
+00:13:49,098 --> 00:13:51,398
+and rents after the crisis,
+
+364
+00:13:52,078 --> 00:13:53,638
+mostly where they concentrated,
+
+365
+00:13:53,638 --> 00:13:57,278
+while also helping stabilize some struggling neighborhoods.
+
+366
+00:13:58,267 --> 00:14:00,247
+It doesn't measure their effect on
+
+367
+00:14:00,247 --> 00:14:03,527
+affordability in the 2020s.
+
+368
+00:14:04,182 --> 00:14:05,262
+Where they concentrate,
+
+369
+00:14:05,662 --> 00:14:07,342
+they're part of the local story.
+
+370
+00:14:08,110 --> 00:14:08,670
+Nationally,
+
+371
+00:14:08,890 --> 00:14:10,650
+the gap was already wide before
+
+372
+00:14:10,650 --> 00:14:11,330
+they appeared:
+
+373
+00:14:11,950 --> 00:14:13,030
+by 2008,
+
+374
+00:14:13,650 --> 00:14:15,770
+the median new home cost about
+
+375
+00:14:15,770 --> 00:14:18,450
+4.6 years of household income.
+
+376
+00:14:21,732 --> 00:14:22,492
+Back to the clock:
+
+377
+00:14:23,152 --> 00:14:25,812
+5.4 years in 1970,
+
+378
+00:14:26,792 --> 00:14:29,392
+7.2 in 1981,
+
+379
+00:14:30,452 --> 00:14:33,012
+nine and a half in 2025.
+
+380
+00:14:34,202 --> 00:14:36,042
+And the down payment only gets
+
+381
+00:14:36,042 --> 00:14:37,062
+you through the door.
+
+382
+00:14:37,802 --> 00:14:40,702
+We estimate the 2025 monthly cost
+
+383
+00:14:40,702 --> 00:14:42,222
+of the median new home,
+
+384
+00:14:42,222 --> 00:14:44,042
+with 20% down,
+
+385
+00:14:44,042 --> 00:14:47,222
+at about $2,500 for principal,
+
+386
+00:14:47,682 --> 00:14:48,202
+interest,
+
+387
+00:14:48,742 --> 00:14:50,402
+property tax and insurance,
+
+388
+00:14:50,402 --> 00:14:54,822
+using 2023 tax and insurance ratios
+
+389
+00:14:54,822 --> 00:14:56,922
+from the American Housing Survey.
+
+390
+00:14:57,699 --> 00:15:00,419
+That's about 35% of median household
+
+391
+00:15:00,419 --> 00:15:00,999
+income,
+
+392
+00:15:01,299 --> 00:15:02,379
+before repairs,
+
+393
+00:15:02,819 --> 00:15:04,219
+utilities or fees.
+
+394
+00:15:05,094 --> 00:15:06,034
+The barrier moved.
+
+395
+00:15:06,888 --> 00:15:08,428
+Compared with 1981,
+
+396
+00:15:09,688 --> 00:15:11,408
+the monthly bill takes less of
+
+397
+00:15:11,408 --> 00:15:13,868
+a median income in 2025,
+
+398
+00:15:14,648 --> 00:15:16,148
+and getting in takes longer,
+
+399
+00:15:16,148 --> 00:15:18,348
+against a price that has pulled
+
+400
+00:15:18,348 --> 00:15:19,408
+away from income,
+
+401
+00:15:20,028 --> 00:15:21,328
+most of all from a single
+
+402
+00:15:21,328 --> 00:15:21,828
+income,
+
+403
+00:15:22,148 --> 00:15:25,588
+with rates about double their 2021
+
+404
+00:15:25,588 --> 00:15:26,808
+low on top.
+
+405
+00:15:27,538 --> 00:15:30,338
+It's highest for one-income households and
+
+406
+00:15:30,338 --> 00:15:31,938
+in the most expensive regions.
+
+407
+00:15:32,825 --> 00:15:34,125
+For two-income households,
+
+408
+00:15:34,745 --> 00:15:37,265
+the price-to-income ratio has barely changed
+
+409
+00:15:37,265 --> 00:15:39,025
+in nearly 40 years.
+
+410
+00:15:39,792 --> 00:15:41,252
+And the clock is generous in
+
+411
+00:15:41,252 --> 00:15:41,852
+one way:
+
+412
+00:15:42,272 --> 00:15:43,932
+it assumes that while you save,
+
+413
+00:15:44,332 --> 00:15:45,392
+prices wait for you.
+
+414
+00:15:46,061 --> 00:15:46,821
+They didn't.
+
+415
+00:15:47,544 --> 00:15:51,724
+Between 1970 and 2025,
+
+416
+00:15:52,364 --> 00:15:55,424
+median household income rose about tenfold.
+
+417
+00:15:56,211 --> 00:15:57,851
+The price of the median new
+
+418
+00:15:57,851 --> 00:16:00,771
+home rose almost 18 times over.
+
+419
+00:16:01,484 --> 00:16:01,924
+That gap,
+
+420
+00:16:02,184 --> 00:16:03,204
+18 against 10,
+
+421
+00:16:03,624 --> 00:16:06,164
+is what turned 5.4 years into
+
+422
+00:16:06,164 --> 00:16:07,264
+nine and a half.
+

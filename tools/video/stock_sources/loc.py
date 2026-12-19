@@ -145,6 +145,8 @@ class LibraryOfCongressSource:
             if not isinstance(res, dict):
                 continue
             files = res.get("files", []) or []
+            if not isinstance(files, list):   # search results now give a file COUNT here; fall back to image_url
+                continue
             for file_group in files:
                 if not isinstance(file_group, list):
                     continue

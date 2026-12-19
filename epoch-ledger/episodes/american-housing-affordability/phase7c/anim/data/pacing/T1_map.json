@@ -1,0 +1,126 @@
+{
+ "episode": "american-housing-affordability",
+ "test": "T1",
+ "phase": "7C",
+ "t0": 0.0,
+ "t1": 47.6,
+ "duration": 47.6,
+ "shots": [
+  {
+   "id": "h01_rule_hook",
+   "t0": 0,
+   "t1": 2.24,
+   "pace": "hook"
+  },
+  {
+   "id": "p01_springville_photo",
+   "t0": 2.24,
+   "t1": 4.1,
+   "pace": "hook"
+  },
+  {
+   "id": "k02_print_crane_back",
+   "t0": 4.1,
+   "t1": 7.153,
+   "pace": "hook"
+  },
+  {
+   "id": "k03_first_leaf_model",
+   "t0": 7.153,
+   "t1": 12.913,
+   "pace": "explain"
+  },
+  {
+   "id": "k04_track_to_mark",
+   "t0": 12.913,
+   "t1": 13.863,
+   "pace": "explain"
+  },
+  {
+   "id": "k05_mark_goal",
+   "t0": 13.863,
+   "t1": 16.893,
+   "pace": "explain"
+  },
+  {
+   "id": "k06_rise_whole_rule",
+   "t0": 16.893,
+   "t1": 19.208,
+   "pace": "explain"
+  },
+  {
+   "id": "k07_front_1970",
+   "t0": 19.208,
+   "t1": 24.774,
+   "pace": "compare"
+  },
+  {
+   "id": "p02_heritage_photo",
+   "t0": 24.774,
+   "t1": 27.35,
+   "pace": "hook"
+  },
+  {
+   "id": "d01_desk_payment",
+   "t0": 27.35,
+   "t1": 38.684,
+   "pace": "explain"
+  },
+  {
+   "id": "d02_house_price",
+   "t0": 38.684,
+   "t1": 42.662,
+   "pace": "explain"
+  },
+  {
+   "id": "d03_rule_1981",
+   "t0": 42.662,
+   "t1": 47.6,
+   "pace": "compare"
+  }
+ ],
+ "text": [
+  {
+   "text": "9.5 years on the rule (hook)",
+   "t0": 0.0,
+   "t1": 2.24,
+   "role": "key"
+  },
+  {
+   "text": "MODEL, not real savings, not an observed average; 1 leaf = 1 year of saving 10% of median household income",
+   "t0": 7.553,
+   "t1": 12.913,
+   "role": "key"
+  },
+  {
+   "text": "9.5 years, 2025, goal: 20% down on the median new home",
+   "t0": 13.863,
+   "t1": 17.893,
+   "role": "key"
+  },
+  {
+   "text": "whole rule with the fine print: no interest, prices and pay held still",
+   "t0": 18.193,
+   "t1": 19.208,
+   "role": "key"
+  },
+  {
+   "text": "5.4 years, same model, 1970 prices and pay; 2025 ghost at 9.5",
+   "t0": 22.648,
+   "t1": 24.774,
+   "role": "key"
+  },
+  {
+   "text": "1981 payment share 41% vs 28%, illustration",
+   "t0": 28.214,
+   "t1": 34.514,
+   "role": "key"
+  },
+  {
+   "text": "7.2 years (1981) vs 9.5 years (2025), more than 2 years sooner",
+   "t0": 45.792,
+   "t1": 47.6,
+   "role": "key"
+  }
+ ]
+}

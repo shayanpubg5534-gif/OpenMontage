@@ -458,15 +458,31 @@ def slot_env(k: int) -> dict:
 def isolated_html(html: str, comp: Composition, t0: float, t1: float) -> str:
     """The document minus top-level clips and marker regions that do not overlap [t0, t1), and minus audio (narration
     is muxed after rendering). Exactly the parts the chunk's cache key hashes."""
-    doc = html
+    doc, removed = html, []
     for c in comp.clips:
         if c.tag == "audio" or not (c.start < t1 and c.end > t0):
-            doc = doc.replace(c.text, "", 1)
+            doc = doc.replace(c.text, "", 1); removed.append(c.text)
     for r in comp.regions:
         spans = comp.deps.get("region:" + r.id)
         if spans and not any(s0 < t1 and e0 > t0 for s0, e0 in spans):
-            doc = doc.replace(r.text, "", 1)
-    return doc
+            doc = doc.replace(r.text, "", 1); removed.append(r.text)
+    return _prune_ready_gate(doc, "".join(removed))
+
+
+_GATE = re.compile(r"(const need = new Set\()(\[[^\]]*\])(\);)")
+
+
+def _prune_ready_gate(doc: str, removed: str) -> str:
+    """kit/assemble.py ready_gate waits for every named asset layer. A layer whose only reporter
+    (__elReady('x') / __elPending.push('x')) was in a removed scene can never report in the reduced document, so the
+    gate would never open and the chunk would be captured before its scene scripts ran. Drop exactly those names."""
+    m = _GATE.search(doc)
+    if not m:
+        return doc
+    names = json.loads(m.group(2))
+    rx = lambda n: re.compile(r"""(__elReady\(|push\()\s*['"]%s['"]""" % re.escape(n))
+    keep = [n for n in names if not (rx(n).search(removed) and not rx(n).search(doc))]
+    return doc if keep == names else doc[:m.start(2)] + json.dumps(keep) + doc[m.end(2):]
 
 
 def _link(src: Path, dst: Path) -> None:

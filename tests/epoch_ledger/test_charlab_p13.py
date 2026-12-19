@@ -19,6 +19,7 @@ REPO = Path(__file__).resolve().parents[2]
 P13 = REPO / "epoch-ledger/charlab/p13"
 sys.path[:0] = [str(P13), str(REPO / "epoch-ledger/charlab/p12"), str(REPO / "epoch-ledger")]
 from kit import treatment  # noqa: E402
+from tests.epoch_ledger.pilot import needs_pilot_narration
 
 T = json.loads((P13 / "treatment.json").read_text())
 
@@ -88,6 +89,7 @@ def test_devices_are_logged():
 
 # ── P13 pilot (animated): plan, accuracy rules, formats, and the automatic creative-direction workflow ────────────
 
+@needs_pilot_narration("p12")
 def test_pilot_map_checks_and_covers_every_clause():
     sys.path.insert(0, str(REPO / "epoch-ledger/charlab/p11"))
     import visual_map as VM

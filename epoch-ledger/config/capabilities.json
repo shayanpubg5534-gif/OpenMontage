@@ -1,0 +1,126 @@
+{
+ "_doc": "The single capability register for Epoch Ledger production (PRODUCTION_AUDIT.md action A3). Entry points (the /epoch-ledger command, skills/creative/epoch-ledger.md, COMPONENTS.md, the episode template, handovers) cite this file instead of naming implementations themselves. scripts/preflight.py reads it: every capability an episode needs must have status 'production', its implementation files present, its assets restored (scripts/assets_register.json names) and its tests passing. 'legacy' implementations stay in the repository and are never deleted, but may only be used with an approved exception recorded in the episode's decision log (artifacts/decision_log.json, kind 'legacy-exception'). Nothing falls back silently: a missing asset or implementation stops the build and is named.",
+ "version": 1,
+ "capabilities": {
+  "characters": {
+   "name": "People: Open Peeps 2.5D (multicolour hand-drawn, the artist's own parts)",
+   "status": "production",
+   "approved": "P10 foundation (joints, faces, blinks, light, shadows) + P12 continuity (identity and wardrobe by role); promoted under audit A1",
+   "implementation": ["kit/peeps.py", "kit/peeps.js", "charlab/p8/peeps_compose.py", "charlab/p8/figdecode.py", "charlab/p10/rigs"],
+   "tests": ["tests/epoch_ledger/test_peeps.py", "tests/epoch_ledger/test_charlab_p8.py", "tests/epoch_ledger/test_charlab_p10.py", "tests/epoch_ledger/test_charlab_p12.py"],
+   "assets": ["open-peeps.fig"],
+   "workspace_vendor": ["peeps.js"],
+   "legacy": {
+    "kit/characters.py": "hand-authored vector characters (pilot era)",
+    "kit/rig.py, kit/rig.js": "rig v1/v2",
+    "kit/rig3.py, kit/rig3.js": "rig v3 custom vector rig",
+    "kit/rig4.py, kit/rig4.js": "rig v4 custom vector rig (Maya, Daniel, Okafor and the rejected redesign)"
+   }
+  },
+  "acting": {
+   "name": "Expressions, gestures and physical interaction",
+   "status": "production",
+   "implementation": ["kit/peeps.js (faces, blinks, nods, tilts, shifts, joints, path)", "charlab/p10/rigs"],
+   "tests": ["tests/epoch_ledger/test_peeps.py"],
+   "rule": "act through Open Peeps poses, face swaps, head motion, weight shifts and joints; film-language inserts (hands, objects) where the drawing cannot perform (director's guide §3)"
+  },
+  "camera_depth": {
+   "name": "Cinematic camera, depth, parallax, lighting and shadows",
+   "status": "production",
+   "implementation": ["kit/depth.js", "kit/depth.py", "kit/scene3d.js", "kit/lightfx.py", "kit/camera3d.py", "kit/peeps.js (window light, contact and cast shadow)"],
+   "tests": ["tests/epoch_ledger/test_depth.py", "tests/epoch_ledger/test_art_upgrade.py"],
+   "workspace_vendor": ["depth.js", "scene3d.js"]
+  },
+  "three_selective": {
+   "name": "Three.js and selective 3D",
+   "status": "production",
+   "implementation": ["kit/three_kit.js"],
+   "tests": ["tests/epoch_ledger/test_motion_kit.py"],
+   "assets": ["three-0.160.0.min.js"],
+   "workspace_vendor": ["three.min.js"],
+   "rule": "use 3D only where it improves comprehension, spatial understanding or cinematic storytelling; never forced",
+   "experimental": {
+    "charlab/p12/three_shot.mjs": "selective-3D video shots with three r0.186.1 (assets three-0.186.1.tgz)",
+    "charlab/shot_render.mjs": "P5 cinematic 3D sets with Poly Haven textures (assets textures/*)"
+   }
+  },
+  "motion_craft": {
+   "name": "Motion-craft skill and library",
+   "status": "production",
+   "implementation": ["kit/motion.js", "kit/motion.py", "kit/helpers.js", "scripts/layout_check.mjs", "../skills/creative/epoch-ledger-motion-craft.md"],
+   "tests": ["tests/epoch_ledger/test_motion_kit.py"]
+  },
+  "creative_direction": {
+   "name": "Director skill, treatment and storyboard gate (STANDARD §3A)",
+   "status": "production",
+   "implementation": ["kit/treatment.py", "../skills/creative/epoch-ledger-director.md"],
+   "tests": ["tests/epoch_ledger/test_creative_direction.py"],
+   "episode_files": ["treatment.json"]
+  },
+  "pacing": {
+   "name": "Adaptive pacing (STANDARD §3B) and the full-film scene plan",
+   "status": "production",
+   "implementation": ["kit/pacing.py", "kit/scene_plan.py"],
+   "tests": ["tests/epoch_ledger/test_pacing.py"],
+   "episode_files": ["scene_plan.json"]
+  },
+  "storytelling": {
+   "name": "Storytelling through action (STANDARD §3C)",
+   "status": "production",
+   "implementation": ["kit/treatment.py (beats)", "scripts/quality_gates.py"],
+   "tests": ["tests/epoch_ledger/test_storytelling.py"]
+  },
+  "explanation": {
+   "name": "Explanatory intelligence (STANDARD §3D)",
+   "status": "production",
+   "implementation": ["kit/explain.py", "kit/diegetic.py"],
+   "tests": ["tests/epoch_ledger/test_explanation.py"]
+  },
+  "visual_sync": {
+   "name": "Narration-to-visual map (word-anchored)",
+   "status": "production",
+   "implementation": ["charlab/p11/visual_map.py"],
+   "tests": ["tests/epoch_ledger/test_charlab_p11.py"],
+   "episode_files": ["visual_map.json"]
+  },
+  "figures": {
+   "name": "Financial figures from one Ledger; animated financial diagrams",
+   "status": "production",
+   "implementation": ["kit/finstate.py", "kit/explain.py", "kit/diegetic.py", "kit/money.py", "kit/finmotion.js", "scripts/figure_check.mjs"],
+   "tests": ["tests/epoch_ledger/test_epoch_ledger_kit.py", "tests/epoch_ledger/test_gate_manifests.py"],
+   "episode_files": ["production/figures.py"]
+  },
+  "quality": {
+   "name": "The four creative standards on rendered content; layout, figure, contact and QC checks",
+   "status": "production",
+   "implementation": ["scripts/quality_gates.py", "scripts/layout_check.mjs", "scripts/figure_check.mjs", "scripts/contact_check.mjs", "scripts/qc.mjs", "scripts/review_sheets.py"],
+   "tests": ["tests/epoch_ledger/test_quality_gates.py"]
+  },
+  "captions": {
+   "name": "Native HyperFrames gold-highlight captions",
+   "status": "production",
+   "implementation": ["kit/captions.py"],
+   "tests": ["tests/epoch_ledger/test_epoch_ledger_kit.py"]
+  },
+  "narration": {
+   "name": "Kokoro narration and Whisper word timings",
+   "status": "production",
+   "implementation": ["scripts/narrate.py"],
+   "tests": ["tests/epoch_ledger/test_narrate.py", "tests/epoch_ledger/test_narration_standard.py"],
+   "runtime": [".venv/bin/python with kokoro_onnx and faster_whisper"]
+  },
+  "render": {
+   "name": "Scene-cached render, native 1440p 30 fps, asset gate",
+   "status": "production",
+   "implementation": ["scripts/render.py", "kit/assemble.py"],
+   "tests": ["tests/epoch_ledger/test_asset_gate.py"],
+   "workspace_vendor": ["gsap.min.js"]
+  },
+  "assets": {
+   "name": "Third-party asset restore from the private repository",
+   "status": "production",
+   "implementation": ["scripts/restore_assets.py", "scripts/assets_register.json"],
+   "tests": []
+  }
+ }
+}

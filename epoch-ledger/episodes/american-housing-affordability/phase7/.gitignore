@@ -1,0 +1,5 @@
+# media stays in the private renders repo
+*.png
+*.jpg
+*.mp4
+*.wav

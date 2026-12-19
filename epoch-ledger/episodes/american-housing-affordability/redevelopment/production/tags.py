@@ -1,0 +1,92 @@
+"""What kind of image is on screen, and where it comes from: one small tag at the top left of the frame.
+
+Approved December 19, 2026: evidence and source labels move to the top left, so the caption owns the bottom of the
+frame. The tag word (RECORD, MODEL, ILLUSTRATION) is 28 px semibold, tracked, with a short rule in its grade's
+colour; the source line under it is 21 px. A soft shade in the corner keeps both readable on any picture.
+
+    TAGS: [(from, to, tag, note)] in film seconds; each fades in and out over FADE seconds.
+"""
+import os
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(os.path.dirname(HERE), 'fonts')
+F_TAG = os.path.join(FONTS, 'Inter-SemiBold.otf')
+F_NOTE = os.path.join(FONTS, 'Inter-Medium.otf')
+FADE = 0.35
+GRADE = {'RECORD': (236, 226, 204), 'MEASURED': (236, 226, 204), 'MODEL': (242, 198, 109), 'ILLUSTRATION': (132, 214, 204)}
+
+SPRINGVILLE = 'Springville, Utah, 2022  ·  Carol M. Highsmith  ·  Library of Congress'
+HERITAGE = 'Heritage Savings and Loan, Winchester, Virginia, 1982  ·  John Margolies  ·  Library of Congress  ·  Rate: FHFA'
+TAGS = [
+    (0.45, 2.24, 'MODEL', '2025  ·  Census'),
+    (2.40, 7.45, 'RECORD', SPRINGVILLE),
+    (7.55, 8.80, 'MODEL', 'Not real savings: one fixed rule, applied to every year'),
+    (9.10, 13.10, 'MODEL', 'Median household income: the household in the middle  ·  Census'),
+    (13.25, 16.95, 'MODEL', 'Median new home: the new home in the middle  ·  Census'),
+    (17.10, 24.75, 'MODEL', 'A tenth of median household income a year, toward 20% down on the median new home  ·  Census'),
+    (24.95, 35.15, 'ILLUSTRATION', 'Monthly payment on a 30-year loan with 20% down, as a share of median household income  ·  Census, FHFA'),
+    (35.30, 38.55, 'RECORD', HERITAGE),
+    (38.75, 54.50, 'MODEL', 'Down-payment model and payment illustration, median household income  ·  Census, FHFA'),
+    (54.70, 60.30, 'MODEL', 'The same model, for one kind of household; the people are illustrative  ·  Census'),
+    (63.70, 84.70, 'MODEL', 'How the down-payment clock works'),
+    # chapter 1, section A (December 19, 2026)
+    (85.00, 115.75, 'MODEL', 'Median new-home price and median household income  ·  Census'),
+    (116.00, 130.95, 'MEASURED', 'Median floor area of new single-family homes sold  ·  Census  ·  room layouts are illustrative'),
+    (131.10, 142.10, 'MEASURED', 'Median price per square foot of new homes sold, 2020 to 2025  ·  Census'),
+    (142.40, 157.40, 'ILLUSTRATION', 'What a new home\u2019s price reflects'),
+    (157.70, 170.40, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
+    (170.75, 193.20, 'MODEL', 'One full-time earner at median full-time pay; the people are illustrative  ·  Census'),
+    (193.50, 203.00, 'MODEL', 'Households by number of paychecks; the people are illustrative'),
+    (203.30, 217.45, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
+]
+
+_F = {}
+
+
+def _font(path, px):
+    if (path, px) not in _F:
+        _F[(path, px)] = ImageFont.truetype(path, px)
+    return _F[(path, px)]
+
+
+def active(t):
+    """[(tag, note, alpha)] at film second t."""
+    out = []
+    for a, b, tag, note in TAGS:
+        if a <= t < b:
+            al = min(1.0, (t - a) / FADE, (b - t) / FADE)
+            if al > 0.004:
+                out.append((tag, note, al))
+    return out
+
+
+def draw(arr, t):
+    act = active(t)
+    if not act:
+        return arr
+    im = Image.fromarray(arr).convert('RGBA')
+    W, H = im.size
+    k = W / 1920.0
+    for tag, note, al in act:
+        ft, fn = _font(F_TAG, int(round(28 * k))), _font(F_NOTE, int(round(21 * k)))
+        x0, y0 = int(56 * k), int(46 * k)
+        tw = sum(ft.getlength(ch) for ch in tag) + 3.2 * k * (len(tag) - 1)
+        nw = fn.getlength(note)
+        sh = Image.new('L', im.size, 0)
+        ImageDraw.Draw(sh).rounded_rectangle((x0 - 30 * k, y0 - 26 * k, x0 + max(tw + 40 * k, nw) + 34 * k, y0 + 86 * k), radius=int(30 * k), fill=int(150 * al))
+        sh = sh.filter(ImageFilter.GaussianBlur(26 * k))
+        im = Image.composite(Image.new('RGBA', im.size, (8, 7, 6, 255)), im, Image.fromarray((np.asarray(sh) * 0.62).astype(np.uint8)))
+        ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        g = GRADE.get(tag, (236, 226, 204))
+        d.rounded_rectangle((x0, y0 + 9 * k, x0 + 24 * k, y0 + 13 * k), radius=int(2 * k), fill=g + (int(255 * al),))
+        x = x0 + 36 * k
+        for ch in tag:
+            d.text((x, y0), ch, font=ft, fill=(248, 244, 234, int(255 * 0.95 * al)))
+            x += ft.getlength(ch) + 3.2 * k
+        d.text((x0, y0 + 44 * k), note, font=fn, fill=(246, 238, 222, int(255 * 0.80 * al)))
+        im = Image.alpha_composite(im, ov)
+    return np.asarray(im.convert('RGB'))

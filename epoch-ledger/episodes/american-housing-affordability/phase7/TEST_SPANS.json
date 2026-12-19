@@ -1,0 +1,50 @@
+{
+ "T1": {
+  "f0": 0,
+  "f1": 1428,
+  "t0": 0.0,
+  "t1": 47.6,
+  "seconds": 47.6,
+  "what": "Cold open, c0_01.1 to c0_05.1 (s01a to s03e)"
+ },
+ "T7": {
+  "f0": 5100,
+  "f1": 6092,
+  "t0": 170.0,
+  "t1": 203.067,
+  "seconds": 33.07,
+  "what": "One paycheck, then two, c1_08.1 to c1_09.2 (s07b to s07e)"
+ },
+ "T2": {
+  "f0": 10495,
+  "f1": 11111,
+  "t0": 349.833,
+  "t1": 370.367,
+  "seconds": 20.53,
+  "what": "The two walls, c2_09.1 to c2_09.3 (s10a to s10b)"
+ },
+ "T3": {
+  "f0": 14133,
+  "f1": 15823,
+  "t0": 471.1,
+  "t1": 527.433,
+  "seconds": 56.33,
+  "what": "Lock-in street, c3_06.1 to c3_08.2 (s12a to s12g)"
+ },
+ "T4": {
+  "f0": 19725,
+  "f1": 20514,
+  "t0": 657.5,
+  "t1": 683.8,
+  "seconds": 26.3,
+  "what": "Construction time-lapse, c5_02.1 to c5_02.4 (s15b)"
+ },
+ "T5": {
+  "f0": 28176,
+  "f1": 29108,
+  "t0": 939.2,
+  "t1": 970.267,
+  "seconds": 31.07,
+  "what": "Ending, c6_05.1 to c6_06.4 (s18i) and the final hold"
+ }
+}
