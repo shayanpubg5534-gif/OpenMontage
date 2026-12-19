@@ -22,6 +22,7 @@ new files' objects are stored locally. GitHub refuses files over 100 MiB, so fil
 Manifest: ep006-housing/redevelopment/finalA/MANIFEST.json in the renders repository (and a local copy in
 /dev/shm/w/vault_manifest.json). A future session reads it to restore verified files instead of re-rendering them.
 """
+import fcntl
 import hashlib
 import json
 import os
@@ -136,8 +137,26 @@ def remote_entry(commit, path, cache):
             return e['sha'], e.get('size')
 
 
+class Lock:
+    """One vault operation at a time on the clone (the dispatcher's chunk backups and manual backups share it)."""
+    def __enter__(self):
+        os.makedirs(TMP, exist_ok=True)
+        self.f = open(os.path.join(TMP, 'vault.lock'), 'w')
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *a):
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
 def put(pairs, message, meta=None):
     ensure_clone()
+    with Lock():
+        return _put(pairs, message, meta)
+
+
+def _put(pairs, message, meta=None):
     staged = []
     for local, rel in pairs:
         size = os.path.getsize(local)
@@ -172,7 +191,7 @@ def put(pairs, message, meta=None):
         git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (msha, MANIFEST), extra=ex)
         tree = git('write-tree', '--missing-ok', extra=ex).stdout.decode().strip()
         commit = git('commit-tree', tree, '-p', tip, input=(message + TRAILER).encode()).stdout.decode().strip()
-        r = git('push', '-q', '--no-verify', 'origin', '%s:refs/heads/%s' % (commit, BRANCH), check=False)
+        r = git('push', '-q', '--no-verify', '--no-thin', 'origin', '%s:refs/heads/%s' % (commit, BRANCH), check=False)
         if r.returncode == 0:
             break
         time.sleep(2 ** attempt * 2)
@@ -214,7 +233,7 @@ def _commit_manifest(man, message):
         git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (msha, MANIFEST), extra=ex)
         tree = git('write-tree', '--missing-ok', extra=ex).stdout.decode().strip()
         commit = git('commit-tree', tree, '-p', tip, input=(message + TRAILER).encode()).stdout.decode().strip()
-        r = git('push', '-q', '--no-verify', 'origin', '%s:refs/heads/%s' % (commit, BRANCH), check=False)
+        r = git('push', '-q', '--no-verify', '--no-thin', 'origin', '%s:refs/heads/%s' % (commit, BRANCH), check=False)
         if r.returncode == 0:
             open(LOCAL_MANIFEST, 'wb').write(mj)
             got = remote_entry(commit, MANIFEST, {})
