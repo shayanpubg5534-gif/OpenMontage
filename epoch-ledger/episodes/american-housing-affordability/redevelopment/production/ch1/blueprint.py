@@ -200,6 +200,9 @@ EXT_81 = [(14, 11), (26, 11), (26, 3), (78, 3), (78, 33), (14, 33)]
 EXT_14 = [(0, 12), (22, 12), (22, 0), (92, 0), (92, 36), (0, 36)]
 SHRINK_K = (0.966, 0.955)                    # "shrinking since": a little, about the middle; no figure is shown
 TILE = (40.0, 29.0)                          # the square foot that lifts (world feet; a free patch of living-room floor)
+HOLE_T = (0.40, 0.40, 0.38)                  # the bare glass seen through the hole, as the lamp gets through
+HOLE_HAIRS = [(s, p, l, k) for s, p, l, k in zip((0, 0, 1, 1, 2, 2, 2, 3, 3, 0), (0.18, 0.66, 0.30, 0.81, 0.12, 0.47, 0.88, 0.40, 0.72, 0.90),
+              (0.08, 0.05, 0.07, 0.10, 0.06, 0.09, 0.05, 0.07, 0.06, 0.04), (0.03, -0.02, 0.02, -0.03, 0.02, -0.01, 0.03, -0.02, 0.01, 0.02))]
 WI, WE = 0.40, 0.72                          # wall thickness, interior and exterior
 DOOR = 3.0                                   # every door is the same person-sized three feet
 
@@ -1199,7 +1202,8 @@ class Scene:
     def corner_pins(self):
         x0, y0, x1, y1 = SHEET
         d = PIN_IN
-        return [(x0 + d, y0 + d, -10.0), (x0 + d, y1 - d, -10.0), (x1 - d, y0 + d, PINS_R[0]), (x1 - d, y1 - d, PINS_R[1])]
+        # (the top left one a little lower, clear of the tag)
+        return [(x0 + d + 4, y0 + d + 18, -10.0), (x0 + d, y1 - d, -10.0), (x1 - d, y0 + d, PINS_R[0]), (x1 - d, y1 - d, PINS_R[1])]
 
     def draw_sheet(self, c, t, mode, st):
         kit = self.kit
@@ -1284,8 +1288,35 @@ class Scene:
                 px, py = qx, qy
             c.drawPath(pth, P.line(1.0, 0.07))
         if st['lift'] > 0.0:
-            tx, ty = TILE                                        # the hole: bare glass
-            c.drawRect(skia.Rect.MakeLTRB(tx, ty, tx + 1, ty + 1), kit.glass if T else _fill(skia.Color4f(0.02, 0.02, 0.02, 1)))
+            # the hole, exactly the square's footprint: the lit glass below, the cut edge round it (the paper's white
+            # core), the paper's thickness shading the glass just inside two sides, torn fibres standing into it
+            tx, ty = TILE
+            hole = skia.Rect.MakeLTRB(tx, ty, tx + 1, ty + 1)
+            # (the glass is the lamp's hot core here: a little less of it, so that it is not burnt out to a white tile)
+            c.drawRect(hole, kit.paper(tuple(_e(v) for v in HOLE_T), 300, None, 0.8) if T else _fill(skia.Color4f(0.02, 0.02, 0.02, 1)))
+            c.save()
+            c.clipRect(hole)
+            sh_ = 0.20                                           # the paper's cut wall shades the glass inside two sides
+            for (gx0, gy0, gx1, gy1) in ((tx, ty, tx + 1, ty + sh_), (tx, ty, tx + sh_, ty + 1)):
+                gp = skia.Paint(AntiAlias=True)
+                pts = [(gx0, gy0), (gx0, gy1)] if gx1 - gx0 > gy1 - gy0 else [(gx0, gy0), (gx1, gy0)]
+                gp.setShader(skia.GradientShader.MakeLinear(pts, [skia.Color4f(0, 0, 0, 0.62 if T else 0.5), skia.Color4f(0, 0, 0, 0.0)], [0.0, 1.0]))
+                c.drawRect(skia.Rect.MakeLTRB(gx0, gy0, gx1, gy1), gp)
+            c.restore()
+            # the cut wall facing the room light, bright, on the other two sides
+            c.drawLine(tx + 1 - 0.03, ty + 0.06, tx + 1 - 0.03, ty + 1, P.line(0.95, 0.06))
+            c.drawLine(tx + 0.06, ty + 1 - 0.03, tx + 1, ty + 1 - 0.03, P.line(0.95, 0.06))
+            hair = _stroke(skia.Color4f(0, 0, 0, 0.7) if T else _c4lin(LINE_C, 0.8), 0.014)
+            for (side_, pos, ln, sk) in HOLE_HAIRS:
+                if side_ == 0:
+                    a, b = (tx + pos, ty), (tx + pos + sk, ty + ln)
+                elif side_ == 1:
+                    a, b = (tx + 1, ty + pos), (tx + 1 - ln, ty + pos + sk)
+                elif side_ == 2:
+                    a, b = (tx + pos, ty + 1), (tx + pos + sk, ty + 1 - ln)
+                else:
+                    a, b = (tx, ty + pos), (tx + ln, ty + pos + sk)
+                c.drawLine(a[0], a[1], b[0], b[1], hair)
         c.restore()
         c.restore()
         # pin holes in the paper (the map card's are on the card)
@@ -1603,8 +1634,41 @@ class Scene:
         sp = eout(clamp((t - STRIP[0]) / (STRIP[1] - STRIP[0])), 2.4)
         x0 = sx + side * 0.5 + 34.0
         y0 = sy - side * 0.5 - 6.0
+        # it tips a little as it comes up, as a square of paper lifted by one corner would, and keeps a slight tilt
+        tilt = 13.0 * e + 7.0 * math.sin(math.pi * n['u'])
+        if t > LIFT[1]:
+            tilt += 1.2 * math.sin(2 * math.pi * 0.27 * (t - LIFT[1]))
         return {'g': (gx, gy), 's': (sx, sy), 'side': side, 'gside': PF * cam[2], 'ang': ang, 'sh': sh, 'h': h,
-                'L0': L0, 'L': L0 * (1.0 + 0.375 * gr), 'gr': gr, 'sp': sp, 'strip': (x0, y0, 124.0)}
+                'tilt': tilt, 'L0': L0, 'L': L0 * (1.0 + 0.375 * gr), 'gr': gr, 'sp': sp, 'strip': (x0, y0, 124.0)}
+
+    @staticmethod
+    def tile_faces(G):
+        """Screen corners of the lifted square's top face and of its underside (clockwise from the top left). The
+        square is tipped by G['tilt'] degrees about a diagonal-ish axis and seen in a little perspective; its
+        underside is a paper's thickness farther from the lens, so it shows towards the middle of the frame."""
+        sx, sy = G['s']
+        side, ang, th = G['side'], math.radians(G['ang']), math.radians(G['tilt'])
+        kx, ky = math.cos(math.radians(35.0)), math.sin(math.radians(35.0))
+        ct, st_ = math.cos(th), math.sin(th)
+        ca, sa = math.cos(ang), math.sin(ang)
+        f = 2.6
+
+        def proj(x, y, z):
+            kv = kx * x + ky * y
+            rx = x * ct + (ky * z) * st_ + kx * kv * (1 - ct)
+            ry = y * ct + (-kx * z) * st_ + ky * kv * (1 - ct)
+            rz = z * ct + (kx * y - ky * x) * st_
+            q = f / (f - rz)
+            px, py = rx * q, ry * q
+            return sx + side * (px * ca - py * sa), sy + side * (px * sa + py * ca)
+        corners = ((-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5))
+        top = [proj(x, y, 0.0) for x, y in corners]
+        bot = [proj(x, y, -0.03) for x, y in corners]
+        dx, dy = 960.0 - sx, 540.0 - sy
+        dl = math.hypot(dx, dy) + 1e-6
+        rev = side * 0.075 * G['h']
+        bot = [(x + dx / dl * rev, y + dy / dl * rev) for x, y in bot]
+        return top, bot
 
     def draw_near(self, c, t, mode, st):
         """The square foot, its price strip and the label, drawn with the screen's own matrix (1920 x 1080 units)."""
@@ -1618,17 +1682,23 @@ class Scene:
         shx, shy = G['sh']
         paper = kit.paper(tuple(_e(v) for v in (CARD_T if T else CARD_C)), 260, None, 0.5)
         ink = _fill(skia.Color4f(0, 0, 0, 0.88)) if T else _fill(_c4lin(INK_C, 0.95))
-        # shadows first, all on the plan below
+        # shadows first, all on the plan below. The square's own falls beside the hole it came out of: wider and
+        # softer the higher it goes. It is cast by the room light, so it does not dim the lamp shining up the hole.
         shade = (0.50 if not T else 0.40) * (1.0 - 0.25 * h)
+        gx, gy = G['g']
+        gs = G['gside']
         c.save()
-        c.translate(sx + shx, sy + shy)
-        c.rotate(G['ang'])
-        c.drawRect(skia.Rect.MakeLTRB(-side * 0.47, -side * 0.47, side * 0.47, side * 0.47), _soft(skia.Color4f(0, 0, 0, shade), 5.0 + 18.0 * h))
+        if T:
+            c.clipRect(skia.Rect.MakeXYWH(gx - gs / 2, gy - gs / 2, gs, gs), skia.ClipOp.kDifference)
+        c.translate(gx + gs * (0.12 + 0.30 * h), gy + gs * (0.18 + 0.42 * h))
+        c.rotate(G['ang'] * 0.6)
+        q = gs * (0.50 + 0.55 * h)
+        c.drawRect(skia.Rect.MakeLTRB(-q, -q, q, q), _soft(skia.Color4f(0, 0, 0, (0.58 if not T else 0.28) * (1.0 - 0.40 * h)), 2.0 + 0.50 * gs * h))
         c.restore()
         x0, y0, hg = G['strip']
         vis = G['L'] * G['sp']
         if G['sp'] > 0:
-            c.drawRect(skia.Rect.MakeLTRB(x0 + shx, y0 + shy, x0 + vis + shx, y0 + hg + shy), _soft(skia.Color4f(0, 0, 0, shade * 0.9), 6.0 + 16.0 * h))
+            c.drawRect(skia.Rect.MakeLTRB(x0 + shx, y0 + shy, x0 + vis + shx, y0 + hg + shy), _soft(skia.Color4f(0, 0, 0, shade * 0.7), 8.0 + 24.0 * h))
         la = clamp((t - LAB38[0]) / (LAB38[1] - LAB38[0]))
         lab = None
         if la > 0:
@@ -1675,12 +1745,24 @@ class Scene:
             thr.moveTo(cx_, cy_)
             thr.quadTo((cx_ + x0 + 26) / 2, max(cy_, y0 + hg / 2) + 22, x0 + 26, y0 + hg / 2)
             c.drawPath(thr, _stroke(skia.Color4f(0, 0, 0, 0.85) if T else _c4lin((0.62, 0.50, 0.34)), 2.2))
-        # the square foot: a piece of the blueprint with its share of the grid, its cut edges catching the light
+        # the square foot: a piece of the blueprint with its share of the grid. First its cut sides, the paper's
+        # white core, where they show (towards the middle of the frame), lit or shaded by the room light.
+        top, bot = self.tile_faces(G)
+        mx_, my_ = sum(p[0] for p in top) / 4, sum(p[1] for p in top) / 4
+        for i in range(4):
+            a, b = top[i], top[(i + 1) % 4]
+            quad = _poly([a, b, bot[(i + 1) % 4], bot[i]])
+            if T:
+                c.drawPath(quad, _fill(skia.Color4f(0, 0, 0, 1)))
+                continue
+            nx_, ny_ = (a[0] + b[0]) / 2 - mx_, (a[1] + b[1]) / 2 - my_
+            nl = math.hypot(nx_, ny_) + 1e-6
+            lit = clamp(0.5 + 0.5 * (-(nx_ * 0.6 + ny_ * 0.8) / nl))
+            c.drawPath(quad, _fill(_c4lin(_mix((0.30, 0.31, 0.33), (0.86, 0.87, 0.86), lit))))
+        m = skia.Matrix()
+        m.setPolyToPoly([skia.Point(0, 0), skia.Point(PF, 0), skia.Point(PF, PF), skia.Point(0, PF)], [skia.Point(*p) for p in top])
         c.save()
-        c.translate(sx, sy)
-        c.rotate(G['ang'])
-        c.translate(-side / 2, -side / 2)
-        c.scale(side / PF, side / PF)
+        c.concat(m)
         base = tuple(v * (0.80 if T else 1.0) for v in (BP_T if T else BP_C))
         c.drawRect(skia.Rect.MakeLTRB(0, 0, PF, PF), kit.paper(tuple(_e(v) for v in base), 340, None, 1.0))
         P = self.pens[mode]
@@ -1727,15 +1809,11 @@ class Scene:
         gx, gy = G['g']
         gs = G['gside']
         a = clamp(st['near']['u'] * 4)
-        c.drawRect(skia.Rect.MakeXYWH(gx - gs / 2, gy - gs / 2, gs, gs), _soft(skia.Color4f(1, 1, 1, 0.40 * a), 8.0))
-        c.drawRect(skia.Rect.MakeXYWH(gx - gs * 0.9, gy - gs * 0.9, gs * 1.8, gs * 1.8), _soft(skia.Color4f(1, 1, 1, 0.10 * a), 22.0))
-        sx, sy = G['s']
-        side = G['side']
-        c.save()
-        c.translate(sx, sy)
-        c.rotate(G['ang'])
-        c.drawRect(skia.Rect.MakeLTRB(-side / 2, -side / 2, side / 2, side / 2), _stroke(skia.Color4f(1, 1, 1, 0.30 * a), 2.0))
-        c.restore()
+        # the lamp, seen straight through the hole: exactly the square's footprint, a little light spilling round it
+        c.drawRect(skia.Rect.MakeXYWH(gx - gs / 2 + gs * 0.2, gy - gs / 2 + gs * 0.2, gs * 0.8 - 1.5, gs * 0.8 - 1.5), _fill(skia.Color4f(1, 1, 1, 0.05 * a)))
+        c.drawRect(skia.Rect.MakeXYWH(gx - gs / 2, gy - gs / 2, gs, gs), _soft(skia.Color4f(1, 1, 1, 0.07 * a), 9.0))
+        top, bot = self.tile_faces(G)
+        c.drawPath(_poly(top), _stroke(skia.Color4f(1, 1, 1, 0.26 * a), 1.8))
 
     # ---- one instant ----------------------------------------------------------------------------------------------
     def state(self, t):
@@ -1755,7 +1833,7 @@ class Scene:
         M = kit.mat(*cam)
         Ms = kit.mat(960.0, 540.0, 1.0)
         # rack focus: once the square foot is near the lens, the plan below goes a little soft
-        soft = 7.0 * ss(ramp(t, LIFT[0] + 0.15, LIFT[1] + 0.1)) * kit.k
+        soft = 4.0 * ss(ramp(t, LIFT[0] + 0.15, LIFT[1] + 0.1)) * kit.k
         layers = {}
         for mode, surf in (('T', kit.sT), ('C', kit.sC)):
             c = surf.getCanvas()
