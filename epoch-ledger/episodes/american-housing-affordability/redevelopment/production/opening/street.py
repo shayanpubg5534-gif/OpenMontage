@@ -735,18 +735,22 @@ class Street:
         th.lamp(letters, skia.Rect.MakeXYWH(px - pw / 2, py - ph / 2, pw, ph), lamp, gain=gain, soft=12.0, softgain=0.34)
 
     def median_tag(self, t, pos, up, named):
-        """The median new home's price tag, as median.py hung it over the home: last fifth cut free, the torn tenth laid
-        on it, 20% DOWN beside it; named: with the MEDIAN NEW HOME card on its other side."""
+        """The median new home's price tag, as median.py hung it over the home, with the fifth of its price strip that
+        was cut free (the torn tenth laid on it) hanging under it and 20% DOWN beside that; named: with the MEDIAN NEW HOME
+        card beside the house."""
         th = self.th
         md = self.median()
         cx, cy, z = pos
         md.e = self.ep(*th.proj(cx, cy, z))
-        w, h = 5.6, 2.52
+        w, h = 4.6, 2.15
         sw = 0.03 * math.sin(2.3 * t + 0.4)
         if up < 9.5:
-            md.draw_tag(cx, cy + up, z, w, h, cut=1.0, got=True, light=0.62, rot=sw)
-            md.card(cx + w / 2 + 0.55 + 2.25, cy + 0.05, z - 0.05, None, 1.30, [('20% DOWN', 'BigShouldersStencil-VF.ttf', 0.80, 1.05, 0.04, 1.0)], y_off=up, style='dark',
-                    lamp=TEAL, gain=1.6, light=0.9)
+            sl_w, sl_h = 1.90, 0.78                             # the cut fifth, in the tag's proportions as median.py drew them
+            sy = cy - h / 2 - 0.25 - sl_h / 2
+            md.draw_slice(cx, sy + up, z + 0.02, sl_w, sl_h, top=cy + up - h / 2 + 0.10, rot=0.5 * sw)
+            md.draw_tag(cx, cy + up, z, w, h, light=0.62, rot=sw, ruled=False, pcap=0.40)
+            md.card(cx + sl_w / 2 + 0.40 + 2.25, sy + 0.10, z - 0.05, None, 1.30, [('20% DOWN', 'BigShouldersStencil-VF.ttf', 0.80, 1.05, 0.04, 1.0)], y_off=up,
+                    style='dark', lamp=TEAL, gain=1.6, light=0.9)
             if named:                                           # beside the house it names, at the eaves
                 md.card(10.9, 3.95, ZD - 0.6, None, 1.30, [('MEDIAN NEW HOME', 'Inter-SemiBold.otf', 0.74, 0.99, 0.07, 1.0)], y_off=up,
                         style='cream', light=1.0)

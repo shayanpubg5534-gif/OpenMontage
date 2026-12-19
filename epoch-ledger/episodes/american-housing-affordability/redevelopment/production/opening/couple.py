@@ -4,21 +4,22 @@ street. "And for one kind of household, that door has hardly moved in nearly 40 
 
 The house next door from the street (the same cream clapboard, dark roof, blue-green door, two front windows with
 shutters), seen close and low, as if from the foot of its walk. Dusk, 2025 teal; the porch lamp is on, both windows
-are dark.
+are dark. The mailbox on the lawn at the right carries a name board: TWO EARNERS.
 
-    54.6   cut in. She is already walking in from the left along the sidewalk, a pay envelope in her hand.
-    55.8   she stops at the foot of the walk ("one kind"), lifts her envelope a little: the left window comes on.
-           She glances up at it.
-    55.3   he walks in from the right, envelope in hand, passing behind the mailbox (TWO EARNERS).
-    56.5   he stops ("household,"): the right window comes on. Two lamps in one house.
-    56.6   they turn to each other: eyes meet, both smile, each lifts the envelope a little.
-    57.15  "door": both look up at their door. A second, older door frame slides out of the door a hand's breadth
-           in front of it, and two tabs drop over the door on threads, one above the other: DOOR IN 1987 (cream,
-           threaded to the old frame) and DOOR IN 2025 (teal, threaded to the door itself). The frames almost touch.
-    58.6   "in nearly 40 years": they look back at each other; she leans in, he nods. Cut to the title at 60.4.
+    54.6   cut in. She walks in from the left along the sidewalk (in frame about 54.85), a pay envelope in her hand;
+           he walks in from the right a beat behind her, envelope in hand.
+    55.70  she stops at the foot of the walk ("one kind"): the left window comes on; she lifts her envelope and
+           glances up at it.
+    56.47  he stops ("household,"): the right window comes on. Two lamps in one house.
+    56.55  they turn to each other: eyes meet, both smile, each lifts the envelope a little. The camera starts a
+           slow push in (56.55 to 58.75) from the whole house to the couple and their door.
+    57.15  "door": both look up at their door. A slim dark 1987 door frame slides out beside the door, and the
+           door gets a teal outline; the frames almost touch. Two paper tabs unfold on threads over the door, one
+           above the other: DOOR IN 1987 (cream, 57.30, threaded to the old frame) and DOOR IN 2025 (teal, 57.60,
+           threaded to the door itself).
+    59.0   "in nearly 40 years": they look back at each other; she leans in, he nods (59.33). Ends at 60.4.
 
-No numbers on screen. The camera holds still for the arrivals and then leans in a little towards the door and the
-couple while the tabs land (57.0 to 60.4), to put the comparison in the middle of the frame.
+No numbers on screen.
 
     couple.py still T[,T...] OUT_%.jpg [W H]
 """
@@ -112,9 +113,16 @@ class House:
     def H(self, th, x, y, z=None):
         return th.proj(self.X + x, y, self.ZH if z is None else z)
 
-    def back(self, th, light, cut=None, porch=True):
-        """Roof, chimney, wall, windows (dark), door, trim, shrubs. cut: (x0, x1, y0, y1, lift) a panel of the front
-        lifted away (the dollhouse), drawn by the caller."""
+    def cut_path(self, th, cut, lift_px=0.0):
+        x0, x1, y0, y1 = cut
+        a, b = self.H(th, x0, y1), self.H(th, x1, y0)
+        p = skia.Path()
+        p.addRect(skia.Rect.MakeLTRB(a[0], a[1] - lift_px, b[0], b[1] - lift_px))
+        return p
+
+    def back(self, th, light, cut=None, porch=True, panel=False, lift_px=0.0):
+        """Roof, chimney, wall, windows (dark), door, trim. cut: (x0, x1, y0, y1) in metres on the front, a panel cut
+        out of the wall (the dollhouse). panel=True draws only that panel, raised by lift_px (it flies out)."""
         k = th.k
         Hs = lambda x, y: self.H(th, x, y)
         s = th.scale(self.ZH)
@@ -182,15 +190,31 @@ class House:
             # step under the door
             c.drawPath(poly([Hs(-1.15, 0.0), Hs(1.15, 0.0), Hs(1.15, 0.26), Hs(-1.15, 0.26)]), th.paper((150, 160, 152)))
         bx = bounds([Hs(-hw - 0.6, -0.1), Hs(hw + 0.6, 5.6)])
-        th.sheet(body, shadow=(0, 10 * k, 14 * k, 0.5), light=light, box=bx)
-        if porch:
-            self.porch(th, light)
+        draw = body
+        if cut is not None:
+            hole = self.cut_path(th, cut)
 
-    def porch(self, th, light):
-        """Two posts and the gable over the door, standing in front of the wall."""
+            def draw(c):
+                c.save()
+                if panel:
+                    c.translate(0, -lift_px)
+                    c.clipPath(hole, skia.ClipOp.kIntersect, True)
+                else:
+                    c.clipPath(hole, skia.ClipOp.kDifference, True)
+                body(c)
+                c.restore()
+            if panel:
+                hb = hole.getBounds()
+                bx = skia.Rect.MakeLTRB(hb.left() - 30 * k, hb.top() - lift_px - 30 * k, hb.right() + 30 * k, hb.bottom() - lift_px + 40 * k)
+        th.sheet(draw, shadow=(0, 10 * k, 14 * k, 0.5), light=light, box=bx)
+        if porch:
+            self.porch(th, light, lift_px if panel else 0.0)
+
+    def porch(self, th, light, lift_px=0.0):
+        """Two posts and the gable over the door, standing in front of the wall (raised by lift_px as it flies out)."""
         k = th.k
         z = ZPORCH if self.ZH == ZH else self.ZH - 0.85
-        Hp = lambda x, y: th.proj(self.X + x, y, z)
+        Hp = lambda x, y: (lambda q: (q[0], q[1] - lift_px))(th.proj(self.X + x, y, z))
         gable = poly([Hp(-2.10, 2.78), Hp(2.10, 2.78), Hp(0, 4.30)])
         face = poly([Hp(-1.80, 2.80), Hp(1.80, 2.80), Hp(0, 4.08)])
         beam = poly([Hp(-1.95, 2.62), Hp(1.95, 2.62), Hp(1.95, 2.84), Hp(-1.95, 2.84)])
