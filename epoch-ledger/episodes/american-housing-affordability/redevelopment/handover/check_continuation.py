@@ -4,6 +4,8 @@ large inputs that are not in the code repository from the private renders reposi
 
     python3 check_continuation.py            report only (nothing is written)
     python3 check_continuation.py --restore  also restore missing narration and photographs from the renders repo
+    python3 check_continuation.py --quick    skip the two large backup verifications (use in a fresh session with a
+                                             partial clone of the renders repo, where they would download gigabytes)
 
 Nothing is ever deleted or overwritten: a file that exists is only checked.
 """
@@ -39,7 +41,7 @@ TRACKED = [
     RD + '/pilot/common.py', RD + '/pilot/opening/street.py', RD + '/pilot/opening/theater.py', RD + '/pilot/opening/table_shots.py',
     RD + '/pilot/sheet/scene.py', RD + '/pilot/sheet/anim.py', RD + '/pilot/sound/synth.py', RD + '/pilot/qc.py', RD + '/pilot/assemble.py',
     RD + '/pilot/backup_pilot.py', RD + '/pilot/PILOT_ASSESSMENT.md', RD + '/handover/HANDOVER.md', RD + '/handover/captions.py',
-    RD + '/handover/env/egl_stub.c', RD + '/handover/tools/review_open.py', EP + '/phase8/ACT1_R2_LOCK.sha256',
+    RD + '/handover/env/egl_stub.c', RD + '/handover/env/setup_fresh_session.sh', RD + '/handover/OPENING_BRIEF.md', RD + '/handover/tools/review_open.py', EP + '/phase8/ACT1_R2_LOCK.sha256',
 ]
 TOOLS = [
     ('ffmpeg', ['ffmpeg', '-version']),
@@ -92,16 +94,23 @@ def main():
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=120)
             out = (r.stdout or r.stderr).strip().splitlines()
-            print('  %-7s %s: %s' % ('ok' if r.returncode == 0 else 'MISSING', name, out[0][:60] if out else ''))
-            bad += r.returncode != 0
+            optional = 'Blender' in name and r.returncode != 0
+            print('  %-7s %s: %s' % ('ok' if r.returncode == 0 else 'absent' if optional else 'MISSING', name,
+                                     'needed only for path-traced paper (setup_fresh_session.sh --blender)' if optional
+                                     else out[0][:60] if out else ''))
+            bad += r.returncode != 0 and not optional
         except (OSError, subprocess.TimeoutExpired) as e:
+            if 'Blender' in name:
+                print('  absent  %s: needed only for path-traced paper (setup_fresh_session.sh --blender)' % name)
+                continue
             print('  MISSING %s: %s' % (name, e))
             bad += 1
     print('  %-7s caption font %s' % ('ok' if os.path.isfile(FONT) else 'MISSING', FONT))
     bad += not os.path.isfile(FONT)
     print('Backups in the renders repository')
     if os.path.isdir(RR):
-        for script in (RD + '/pilot/backup_pilot.py', RD + '/backup_rd.py', EP + '/phase9/anim/backup9.py'):
+        scripts = [RD + '/pilot/backup_pilot.py'] + ([] if '--quick' in sys.argv else [RD + '/backup_rd.py', EP + '/phase9/anim/backup9.py'])
+        for script in scripts:
             r = subprocess.run(['python3', script, '--verify'], capture_output=True, text=True)
             last = (r.stdout.strip().splitlines() or ['no output'])[-1]
             print('  %-7s %s: %s' % ('ok' if r.returncode == 0 else 'FAILED', os.path.relpath(script, EP), last))

@@ -8,14 +8,14 @@ Everything here is a foundation. The production director has the same complete c
 
 | Item | State |
 |---|---|
-| Creative direction ("The Light Table") | Approved by the user as a direction with "real potential". Full production is not approved. |
-| Pilot A, the opening (0 to 63.3 s) | Finished with sound, checked, delivered, backed up. |
-| Pilot B, the sheet of one hundred (film 274.3 to 294.3 s) | Finished with sound, checked, delivered, backed up. |
-| User's response to the pilots | Push creative quality further; viewer engagement and understanding come first; restore synchronized word-highlight captions; some moments felt static (characters, overhead views). |
-| Captions | A working prototype exists (`captions.py`) and has been tested on pilot frames. Nothing has been burned into a delivery file. |
-| Next gate | The user approves (or changes) the recommendations in sections 6 to 8 before any production or expensive rendering. |
+| Creative direction ("The Light Table") | Approved, with the recommendations in sections 6 to 8 (December 19, 2026). |
+| Pilot A, the opening (0 to 63.3 s) | Finished with sound, checked, delivered, backed up. Superseded by the revised opening. |
+| Pilot B, the sheet of one hundred (film 274.3 to 294.3 s) | Finished with sound, checked, delivered, backed up. To be restaged from a low angle when production reaches it. |
+| Captions | Approved at 52 px with the prototype's styling, word highlight and underline (`captions.py`). |
+| Current task | The revised opening, film 0 to about 88 s, with animation, captions, sound and an original score sample, built in a fresh session from `OPENING_BRIEF.md`. |
+| Next gate | Deliver the revised opening and stop. The rest of the film waits for the user's review of it. |
 
-Do not begin full production until the user approves. Do not restart finished renders.
+Beyond the revised opening, do not begin production until the user approves. Do not restart finished renders.
 
 ## 2. Rules that bind every session
 
@@ -204,7 +204,7 @@ The narration's length is fixed, so pacing is made with pictures. Give each anch
 - Code: `/home/user/OpenMontage`, branch `claude/pensive-darwin-9kc9yq` (remote shayanpubg5534-gif/OpenMontage). Episode folder `epoch-ledger/episodes/american-housing-affordability/` (EP). This redevelopment: `EP/redevelopment/` (RD). Pilot code: `RD/pilot/`. This handover: `RD/handover/`.
 - Renders (private): `/home/user/openmontage-renders`, same branch name (remote shayanpubg5534-gif/openmontage-renders). Sparse checkout excludes `*.mp4`, `*.wav`, `*.tif`, `*.flac`, `*.zip`, `*.tgz`, `*.m4a`; those are staged with `git hash-object -w --stdin`, `git update-index --cacheinfo` and `--skip-worktree` (see `RD/pilot/backup_pilot.py`). Never use `git add --sparse`. Never commit `AI_Bubble_Proposal_Review.zip`. Pilot backup: `ep006-housing/redevelopment/pilot/`; this handover: `ep006-housing/redevelopment/handover/`.
 - Finished outputs (git-ignored): `/home/user/OpenMontage/projects/american-housing-affordability/redevelopment/pilot/` (the two MP4s, `qc/`, `work/sheet_chunks/`).
-- In a fresh cloud session the renders repository has to be attached again (add_repo for shayanpubg5534-gif/openmontage-renders), and `projects/` and the tool installs below will not exist. Run `python3 RD/handover/check_continuation.py --restore` after attaching to restore the narration, the two photographs and the pilot files from the renders backup, each checked against its SHA-256.
+- In a fresh cloud session the renders repository has to be attached again (add_repo for shayanpubg5534-gif/openmontage-renders), and `projects/` and the tool installs below will not exist. The renders repository holds about 14 GB: clone it partially at `/home/user/openmontage-renders` (exact commands in `OPENING_BRIEF.md` section 10), run `bash RD/handover/env/setup_fresh_session.sh`, then `python3 RD/handover/check_continuation.py --restore --quick` to restore the narration, the two photographs and the pilot files, each checked against its SHA-256.
 
 ### Tools (installed outside the repositories)
 
@@ -272,19 +272,21 @@ Savings that keep quality: animate path-traced paper on twos; reuse identical pi
 
 From the pilots: the high view hides stones 1 and 2; the light turns teal three seconds before the clock flips to 2025; the black card rests for a second before moving; three bare frames before the title card; the Heritage photograph is tinted by the amber lamp; small labels are fine print at phone width; the sheet's torn edges are too clean, strips have no flutter and no hand moves them; sideways lettering and an off-screen first strip in the macro shot; a "1%" in focus while "twenty percent down" is spoken; card flips in four pictures; empty lower quarter of the wide shot. From the caption test: street compositions occupy the caption band; footer and caption crowd the bottom.
 
-## 13. Decisions that need the user
+## 13. Decisions made by the user (December 19, 2026)
 
-1. Approve the creative recommendations in section 7 (or change them), especially the recasting (7.2) and the chapter questions (7.1).
-2. Caption size: keep the approved 46 px, or move to 52 px for phone viewers.
-3. Tag position: move MODEL / RECORD / ILLUSTRATION tags from the footer to the top left so captions own the bottom.
-4. Music: approve a locally made original score (a short sketch first), or keep the film to sound design alone.
-5. Restage the sheet from a low angle (about 1.7 machine hours), or keep the pilot's frames.
-6. Order of production (suggested below) and the review rhythm (one chapter at a time).
+1. The creative recommendations in section 7 are approved, including the recasting, chapter questions, visual explanations, storytelling and cinematic direction.
+2. Captions at 52 px with the prototype's styling, spoken-word highlight and underline.
+3. Evidence and source labels move to the top left; the caption area stays clear.
+4. An original, locally composed cinematic score, starting with a sample. The narration must stay clear and emotionally engaging.
+5. The paper sheet is restaged from a lower cinematic angle when production reaches it.
+6. Production starts with the revised 90-second opening in a fresh session.
 
-## 14. Suggested order once approved
+The user also gave the production session complete creative freedom, including freedom to depart from these recommendations when something better appears, and to keep what already works. Their full message is quoted in `OPENING_BRIEF.md`.
 
-1. Fresh session; attach the renders repo; `check_continuation.py --restore`; rebuild tools; check passes.
-2. A 90-second "vertical slice" before anything else: the revised opening with captions, the recast couple, tags at the top, and a music sketch, so the user can judge the whole new grammar at once. Cost: under an hour of rendering.
+## 14. Order of production
+
+1. Fresh session; attach the renders repo (partial clone); `env/setup_fresh_session.sh`; `check_continuation.py --restore --quick`; check passes.
+2. The revised opening (`OPENING_BRIEF.md`) before anything else: the revised opening with captions, the recast couple, tags at the top, and a music sketch, so the user can judge the whole new grammar at once. Cost: under an hour of rendering.
 3. Animatic of the whole film at low resolution (stills on the narration, captions burned) to judge pacing and the chapter questions.
 4. Chapters in order, each delivered, checked (`qc.py`, held picture, phone strip, loudness) and backed up before the next.
 5. Final assembly, full QC, protection checks, delivery, then stop at the user's gate.
