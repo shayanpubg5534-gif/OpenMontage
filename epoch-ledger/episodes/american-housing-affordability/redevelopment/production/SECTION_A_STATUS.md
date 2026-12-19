@@ -1,10 +1,18 @@
 # Section A: status and how to resume (for a fresh session)
 
-Updated December 19, 2026, 11:05 UTC. Read with `SECTION_A_PLAN.md`, `SECTION_A_WORKFLOW.md` and
+Updated December 19, 2026, 12:20 UTC. Read with `SECTION_A_PLAN.md`, `SECTION_A_WORKFLOW.md` and
 `USER_NOTES_2026-12-19_final.md`.
 
-## Where the work stands
+## Where the work stands (12:20 UTC)
 
+- Approved by the director after stills review: the median and street (A, with the price strips ruled in fifths), the
+  blueprint (D, after five fixes), the people (B), the light-table craft, stacks and chapter card (C), the first score and
+  effects pass (S).
+- Open: C's nine light-table fixes (caption band clear of the clock's landing, large 5.4 and 9.5 tabs, one $417,000 vs
+  $87,000 comparison, paper buyers, a bigger PRICE tag, the 1970 ghost sector gold over teal, frames 3475 to 3476);
+  B's three people fixes (the dollhouse "It has two" held close on the envelopes, the man's lips and hair, the kettle).
+- Next: integration stills across every shot boundary, one `EVENTS` list from all modules for S to re-time the score and
+  effects, the 1080p render, QC, backup, delivery, then the stop for the user's review.
 - Plan, user notes, evidence tags (`tags.py`) and the builders' workflow are committed.
 - Five builders were briefed in parallel in the parent session (in-process subagents):
   - A, opening street: the median demonstration (8.83 to 17.0 s), the restored crane (38.6 to 41.9), rule 4 flips in
@@ -35,7 +43,10 @@ measured 40.9 dB PSNR against its master.
 
 ## Environment after a container restart (/dev/shm is wiped)
 
-- Work only in /dev/shm (the disk under / is full). Re-clone sparsely: the code branch `claude/pensive-darwin-9kc9yq`
+- Work only in /dev/shm (the disk under / is full, 0 MB free, and nothing there may be deleted without the user's
+  approval). With / full, the harness loses every Bash command's printed output: redirect output to a file under
+  /dev/shm/w and read that file. Git's commit signing writes to /tmp, so `export TMPDIR=/dev/shm/w/tmp` before
+  `git commit`. Re-clone sparsely: the code branch `claude/pensive-darwin-9kc9yq`
   (sparse paths: the redevelopment folder and `phase8/narration_r52/`), and the renders repository (sparse path
   `ep006-housing/redevelopment/finalA/`). In the code clone, link
   `projects/american-housing-affordability/phase7/hyperframes_r52/narration.wav` and `.../phase7b/work/use` to the
