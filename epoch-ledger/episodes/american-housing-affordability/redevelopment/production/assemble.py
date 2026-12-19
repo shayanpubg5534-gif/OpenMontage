@@ -30,6 +30,19 @@ def count(p):
     return int(s['nb_read_packets']), s['width'], s['height'], s['r_frame_rate']
 
 
+def finish(pic, mbit=12.0):
+    """The viewing copy: the captioned picture in two passes at a fixed bit rate, with the mix."""
+    out = os.path.join(common.OUT, 'EP006_opening_r1.mp4')
+    log = os.path.join(W, 'x264_2pass')
+    v = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % round(mbit * 1000), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', '60',
+         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-passlogfile', log]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pic, *v, '-pass', '1', '-an', '-f', 'null', '/dev/null'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pic, '-i', MIX, '-map', '0:v:0', '-map', '1:a:0', *v, '-pass', '2', '-c:a', 'aac', '-b:a', '256k',
+                    '-ar', '48000', '-shortest', '-movflags', '+faststart', '-metadata', 'title=The Epoch Ledger, Episode 006: the revised opening (0:00 to 1:28)',
+                    out + '.part.mp4'], check=True)
+    os.replace(out + '.part.mp4', out)
+
+
 def main():
     chunks = ['chunk_%04d.mp4' % a for a in range(0, common.NFRAMES, 120)]
     lst = os.path.join(W, 'chunks.txt')
@@ -47,14 +60,16 @@ def main():
                     '-ar', '48000', '-shortest', '-movflags', '+faststart', '-metadata', 'title=EP006 revised opening (caption-free master)', clean], check=True)
     pic = os.path.join(W, 'captioned_picture.mp4')
     assert overlay.main(master, pic, 17) == common.NFRAMES
-    out = os.path.join(common.OUT, 'EP006_opening_r1.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pic, '-i', MIX, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k',
-                    '-ar', '48000', '-shortest', '-movflags', '+faststart', '-metadata', 'title=The Epoch Ledger, Episode 006: the revised opening (0:00 to 1:28)', out], check=True)
-    for p in (clean, out):
+    finish(pic)
+    for p in (clean, os.path.join(common.OUT, 'EP006_opening_r1.mp4')):
         n, w, h, fps = count(p)
         print('%s  %d frames  %dx%d  %s  %.1f MB' % (os.path.basename(p), n, w, h, fps, os.path.getsize(p) / 1e6))
         assert n == common.NFRAMES
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['finish']:
+        finish(os.path.join(W, 'captioned_picture.mp4'))
+        print(count(os.path.join(common.OUT, 'EP006_opening_r1.mp4')))
+    else:
+        main()

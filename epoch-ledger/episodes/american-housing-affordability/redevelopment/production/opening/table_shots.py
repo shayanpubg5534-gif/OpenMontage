@@ -895,7 +895,7 @@ def _tag_occluders(kit, cam, t):
             h = ein((t - l_) / (g_ - l_), 1.8)
         sz = 1.0 + 0.55 * h
         bl = 1.5 + 12.0 * h
-        drift = (90.0 * h if t >= l_ else 40.0 * h, -70.0 * h if t >= l_ else -30.0 * h)
+        drift = (430.0 * h ** 1.4, -330.0 * h ** 1.4)               # in from beyond the top right of the frame, and back out
 
         def stamp(c, p, sz=sz, drift=drift):
             c.translate(pose[0], pose[1])

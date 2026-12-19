@@ -704,7 +704,7 @@ class Street:
         cw, chh, cellw, cellh = 6.2, 1.16, 1.24, 1.22
         drop = 6.5 * (1 - eout((t - 9.50) / 0.95)) + 9.0 * ein((t - 17.95) / 0.85, 2.2)
         swing = 0.22 * math.sin(2.4 * (t - 9.5)) * math.exp(-(t - 9.5) * 0.9)
-        cx, cy = -8.44 + swing, 5.72 + drop
+        cx, cy = -8.10 + swing, 4.95 + drop           # production: lower than the pilot, clear of the tag at the top left
         top = cy + (chh + 2 * cellh) / 2
         X = lambda u: th.proj(cx - cw / 2 + u, 0, z)[0]
         Y = lambda v: th.proj(0, top - v, z)[1]

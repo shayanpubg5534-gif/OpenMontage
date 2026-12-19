@@ -7,7 +7,6 @@ copies, never moves. Re-run it after every finished pass; files already backed u
     sound/*.flac                 narration cut, effects, music and mix (48 kHz, lossless); score stems and MIDI
     sound/report.json            levels, masking, every cue with its time
     EP006_opening_r1.mp4         the delivery: captions, tags, sound (split if over 95 MB)
-    EP006_opening_r1_clean.mp4   the caption-free, tag-free master joined, with sound
     qc/                          checks, contact sheets, phone strips
     REVIEW_NOTE.md, ASSETS.md    as committed in the code repository
     REASSEMBLED.sha256, SHA256SUMS
@@ -32,12 +31,12 @@ SPLIT = 95 * 1024 * 1024
 
 def media():
     """(source, name in the backup) for every media file that exists now."""
-    out = [(p, 'chunks/' + p.name) for p in sorted((PJ / 'work' / '1920x1080').glob('chunk_*.mp4'))]
+    out = [(p, 'chunks/' + p.name) for p in sorted((PJ / 'work' / '1920x1080').glob('chunk_*.mp4')) if '.part' not in p.name]
     for n in ('narration', 'effects', 'music', 'mix'):
         out.append((SND / (n + '.flac'), 'sound/%s.flac' % n))
     for p in sorted(SND.glob('score_*_wet.wav')):
         out.append((p.with_suffix('.flac'), 'sound/' + p.with_suffix('.flac').name))
-    out += [(PJ / 'EP006_opening_r1.mp4', None), (PJ / 'EP006_opening_r1_clean.mp4', None)]
+    out += [(PJ / 'EP006_opening_r1.mp4', None)]          # the clean master is the chunks above, joined by stream copy
     return out
 
 
