@@ -22,6 +22,7 @@ generator. Each is modelled on what physically makes the sound, and kept short:
       an event is (t, 'action') or (t, 'action', {'sound': name, 'gain_db': x, 'pan': p, 'dur': d, ...}).
       -> OUT_DIR/effects_raw.wav (before the mix's levelling) and OUT_DIR/fx_cues.json (what was placed where)
     fx_a.py --list   prints the sound names and the words that select them.
+    fx_a.py --plan EVENTS_FILE ...   prints which sound each event gets (no rendering): check a new list with this.
 """
 import json
 import math
@@ -719,6 +720,12 @@ def main(argv):
     if argv and argv[0] == '--list':
         for pat, name, g, pan, wet in RULES:
             print('%-14s %+4d dB  %s' % (name, g, pat))
+        return
+    if argv and argv[0] == '--plan':                     # show which sound each event gets, without rendering
+        for f in argv[1:]:
+            e, _ = load(f)
+            for (t, name, opt, gain, pan, wet, action) in plan(e):
+                print('%8.3f  %-12s %+6.1f dB  %s' % (t, name or '(none)', gain, action))
         return
     dur = DUR
     beds_on = True

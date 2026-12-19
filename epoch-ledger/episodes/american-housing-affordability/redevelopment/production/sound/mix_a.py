@@ -176,10 +176,10 @@ def main(out, score_dir=None, fx_path=None, events=None):
     print('AAC 192k   I = %6.1f LUFS   LRA = %4.1f LU   true peak = %5.1f dBTP' % tuple(m_aac.values()))
     # the decoded AAC against the mix: same length, no dropout, small error
     m = min(len(dec), len(mix))
-    lag = 0
+    from scipy.signal import correlate
     seg = slice(int(10 * SR), int(20 * SR))
-    xc = np.correlate(dec[seg, 0][::4], mix[seg, 0][::4], 'full')
-    lag = (int(np.argmax(xc)) - (len(mix[seg, 0][::4]) - 1)) * 4
+    xc = correlate(dec[seg, 0], mix[seg, 0], mode='full', method='fft')
+    lag = int(np.argmax(xc)) - (len(mix[seg, 0]) - 1)
     d0 = dec[max(0, lag):m + min(0, lag)]
     m0 = mix[max(0, -lag):max(0, -lag) + len(d0)]
     err = d0 - m0[:len(d0)]
