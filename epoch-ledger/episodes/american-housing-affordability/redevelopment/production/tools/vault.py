@@ -26,6 +26,7 @@ import fcntl
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -156,7 +157,28 @@ def put(pairs, message, meta=None):
         return _put(pairs, message, meta)
 
 
+def opdir_env(tag):
+    """A fresh object directory for one operation: the new blobs, trees and commit are written there (reading the
+    clone's own objects through alternates), so once GitHub has verified them and the manifest records it, the whole
+    folder, the only local temporary copy, can be removed without touching the clone itself."""
+    d = os.path.join(TMP, 'vaultops', '%s_%d_%d' % (tag, os.getpid(), int(time.time() * 1000)))
+    os.makedirs(os.path.join(d, 'info'), exist_ok=True)
+    os.makedirs(os.path.join(d, 'pack'), exist_ok=True)
+    return d, {'GIT_OBJECT_DIRECTORY': d, 'GIT_ALTERNATE_OBJECT_DIRECTORIES': os.path.join(RR, '.git', 'objects')}
+
+
+def remove_verified_copy(d, what):
+    """Remove an operation's temporary object folder: only called after remote verification and the manifest record
+    (user's standing authorization of Dec 19: local temporary backup copies, once verified by checksum and size and
+    recorded in the manifest). Logged."""
+    n = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(d) for f in fs)
+    shutil.rmtree(d)
+    with open(os.path.join(TMP, 'vault_cleanup.log'), 'a') as f:
+        f.write('%s  removed local temporary copy %s (%d MB): %s\n' % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), os.path.basename(d), n >> 20, what))
+
+
 def _put(pairs, message, meta=None):
+    od, oex = opdir_env('put')
     staged = []
     for local, rel in pairs:
         size = os.path.getsize(local)
@@ -169,7 +191,7 @@ def _put(pairs, message, meta=None):
                 if not data and k > 0:
                     break
                 path = rel if size <= PART else '%s.part%03d' % (rel, k + 1)
-                sha = git('hash-object', '-w', '--stdin', input=data, allow_growth=len(data)).stdout.decode().strip()
+                sha = git('hash-object', '-w', '--stdin', input=data, extra=oex).stdout.decode().strip()
                 parts.append({'path': path, 'bytes': len(data), 'git_sha1': sha})
                 k += 1
                 if size <= PART:
@@ -179,7 +201,7 @@ def _put(pairs, message, meta=None):
         tip = remote_tip()
         man = read_manifest(tip)
         idx = os.path.join(TMP, 'vault_index_%d' % os.getpid())
-        ex = {'GIT_INDEX_FILE': idx}
+        ex = dict(oex, GIT_INDEX_FILE=idx)
         git('read-tree', tip, extra=ex)
         for rel, ent in staged:
             for p in ent['parts']:
@@ -187,11 +209,11 @@ def _put(pairs, message, meta=None):
         for rel, ent in staged:
             man['files'][rel] = dict(ent, verified=None)
         mj = json.dumps(man, indent=1, sort_keys=True).encode()
-        msha = git('hash-object', '-w', '--stdin', input=mj).stdout.decode().strip()
+        msha = git('hash-object', '-w', '--stdin', input=mj, extra=oex).stdout.decode().strip()
         git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (msha, MANIFEST), extra=ex)
         tree = git('write-tree', '--missing-ok', extra=ex).stdout.decode().strip()
-        commit = git('commit-tree', tree, '-p', tip, input=(message + TRAILER).encode()).stdout.decode().strip()
-        r = git('push', '-q', '--no-verify', '--no-thin', 'origin', '%s:refs/heads/%s' % (commit, BRANCH), check=False)
+        commit = git('commit-tree', tree, '-p', tip, input=(message + TRAILER).encode(), extra=oex).stdout.decode().strip()
+        r = git('push', '-q', '--no-verify', '--no-thin', 'origin', '%s:refs/heads/%s' % (commit, BRANCH), check=False, extra=oex)
         if r.returncode == 0:
             break
         time.sleep(2 ** attempt * 2)
@@ -213,6 +235,7 @@ def _put(pairs, message, meta=None):
         man['files'][rel]['verified'] = stamp
         man['files'][rel]['commit'] = commit
     _commit_manifest(man, 'vault: verified %s' % ', '.join(rel.split('/')[-1] for rel, _ in staged))
+    remove_verified_copy(od, ', '.join(rel for rel, _ in staged))
     for rel, ent in staged:
         print('verified %s  %d bytes  sha256 %s  %d part(s)  commit %s' % (rel, ent['bytes'], ent['sha256'][:16], len(ent['parts']), commit[:10]))
     return commit
@@ -226,21 +249,42 @@ def _commit_manifest(man, message):
             if v.get('verified') or k not in cur['files']:
                 cur['files'][k] = v
         mj = json.dumps(cur, indent=1, sort_keys=True).encode()
-        msha = git('hash-object', '-w', '--stdin', input=mj).stdout.decode().strip()
+        od, oex = opdir_env('manifest')
+        msha = git('hash-object', '-w', '--stdin', input=mj, extra=oex).stdout.decode().strip()
         idx = os.path.join(TMP, 'vault_index_%d' % os.getpid())
-        ex = {'GIT_INDEX_FILE': idx}
+        ex = dict(oex, GIT_INDEX_FILE=idx)
         git('read-tree', tip, extra=ex)
         git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (msha, MANIFEST), extra=ex)
         tree = git('write-tree', '--missing-ok', extra=ex).stdout.decode().strip()
-        commit = git('commit-tree', tree, '-p', tip, input=(message + TRAILER).encode()).stdout.decode().strip()
-        r = git('push', '-q', '--no-verify', '--no-thin', 'origin', '%s:refs/heads/%s' % (commit, BRANCH), check=False)
+        commit = git('commit-tree', tree, '-p', tip, input=(message + TRAILER).encode(), extra=oex).stdout.decode().strip()
+        r = git('push', '-q', '--no-verify', '--no-thin', 'origin', '%s:refs/heads/%s' % (commit, BRANCH), check=False, extra=oex)
         if r.returncode == 0:
             open(LOCAL_MANIFEST, 'wb').write(mj)
             got = remote_entry(commit, MANIFEST, {})
             assert got is not None and got[0] == msha
+            remove_verified_copy(od, 'manifest ' + message)
             return commit
         time.sleep(2 ** attempt * 2)
     raise RuntimeError('manifest push failed')
+
+
+def prune_local():
+    """Remove loose objects in the clone that are local temporary copies of verified manifest parts (left by backups made
+    before per-operation folders). Only exact blob ids listed as verified; nothing else in the clone is touched."""
+    man = manifest()
+    n, b = 0, 0
+    for rel, ent in man['files'].items():
+        if not ent.get('verified'):
+            continue
+        for p in ent['parts']:
+            f = os.path.join(RR, '.git', 'objects', p['git_sha1'][:2], p['git_sha1'][2:])
+            if os.path.exists(f):
+                b += os.path.getsize(f)
+                os.remove(f)
+                n += 1
+    with open(os.path.join(TMP, 'vault_cleanup.log'), 'a') as f:
+        f.write('%s  pruned %d loose objects (%d MB), all verified manifest parts\n' % (time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), n, b >> 20))
+    print('pruned %d verified local copies, %d MB' % (n, b >> 20))
 
 
 def manifest():
@@ -306,6 +350,9 @@ if __name__ == '__main__':
         for rel, ent in sorted(m['files'].items()):
             if not a or rel.startswith(a[0]):
                 print('%-70s %11d  %s  %s' % (rel, ent['bytes'], ent['sha256'][:12], ent.get('verified')))
+    elif cmd == 'prune-local':
+        with Lock():
+            prune_local()
     elif cmd == 'has':
         e = manifest()['files'].get(a[0])
         sys.exit(0 if e and e.get('verified') else 1)

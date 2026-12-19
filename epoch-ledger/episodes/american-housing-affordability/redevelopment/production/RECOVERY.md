@@ -47,8 +47,16 @@ temporary storage. Do not recreate the obsolete 1080p master.
    restore, back up and render; then run it without `--plan`.
 4. The mix: restore `.../finalA/sound/mix.wav` (or regenerate with the sound scripts and compare its SHA-256).
 
-## Local storage
+## Local storage (user's standing authorization, Dec 19)
 
-Rendering keeps two local copies of each chunk while it waits (the file and the clone's object used for the push), so
-plan /dev/shm per section. Local working copies are removed only with the user's approval and only after their backup
-is verified and restorable; remote copies and the manifest are never removed or rewritten.
+"I authorize the removal of local temporary backup copies once their remote GitHub backups have been successfully
+verified by checksum and size and recorded in the recovery manifest. Keep the original working chunks required for
+assembly. Never delete remote backups, recovery manifests, protected files or unverified work. Apply this storage
+management procedure throughout the remaining documentary production without requiring repeated approval."
+
+How it is applied: each `vault.py put` writes its blobs, trees and commit into its own folder under
+`/dev/shm/w/tmp/vaultops/` (git's object directory for that operation, reading the clone through alternates). After the
+push is verified (branch at the commit, every part's blob SHA-1 and size on GitHub) and the manifest records it, that
+folder, the only local temporary copy, is removed and logged in `/dev/shm/w/tmp/vault_cleanup.log`. A failed or
+unverified operation's folder is left in place. `vault.py prune-local` removes loose objects left by older backups, only
+exact blob ids the manifest lists as verified. The working chunks, masters and mix stay until the section is delivered.
