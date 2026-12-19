@@ -514,7 +514,8 @@ def ik2(a, t, l1, l2, bend):
 KINDS = {
     # the two-paycheck couple (the same coats as the approved opening's porch couple, so they are recognised again)
     'man': dict(h=1.80, build='m', coat=(66, 80, 96), coat2=(50, 62, 76), legs=(44, 48, 58), shoe=(34, 26, 24), skin=(196, 146, 112),
-                hair=(44, 32, 26), shirt=(226, 226, 216), tie=(132, 44, 38), style='suit', hairdo='short'),
+                hair=(44, 32, 26), shirt=(226, 226, 216), tie=(132, 44, 38), style='suit', hairdo='short', cut='side',
+                mouth=(136, 90, 72), mouth_in=(60, 32, 26), lip_lo=(178, 120, 96)),
     'woman': dict(h=1.68, build='f', coat=(184, 62, 46), coat2=(146, 46, 34), legs=(52, 40, 46), shoe=(62, 32, 28), skin=(150, 102, 76),
                   hair=(36, 25, 22), shirt=(236, 214, 186), tie=None, style='coat', hairdo='bob', lips=(150, 52, 52)),
     # one paycheck (chapter 1): a man in a work jacket, a woman in a plum coat
@@ -964,9 +965,13 @@ class Puppet:
         return [palm, thumb]
 
     # ---- hair that reads as hair ------------------------------------------------------------------------------------
-    def _tousled(self, pts, hl, top, Fp, sY, hdir, rx, ry, k, cap_scale, cap_up):
+    def _tousled(self, pts, hl, top, Fp, sY, hdir, rx, ry, k, cap_scale, cap_up, variant=None):
         """A short crop cut from paper: a tufted outline, a few locks over the forehead and the ear, combed strands
-        (darker cuts) and a sheen on the crown. -> [cap path, ('ink', path, rgb, a), ...] in head coordinates."""
+        (darker cuts) and a sheen on the crown. -> [cap path, ('ink', path, rgb, a), ...] in head coordinates.
+        variant 'side': a neater cut for dark hair, parted on one side and swept across, with a lift over the forehead,
+        an uneven edge, a pale parting line, combed highlights and a sheen along the sweep."""
+        if variant == 'side':
+            return self._side_cut(pts, hl, top, Fp, sY, hdir, rx, ry, k, cap_scale, cap_up)
         hair = self.c['hair']
         # the outline: the head grown a little, with tufts along the top and the back
         out = []
@@ -1033,6 +1038,83 @@ class Puppet:
             sh_ = ribbon((part[0] + a0 * rx, part[1] - 0.12 * ry), (part[0] + (a0 + a1) / 2 * rx, part[1] - 0.02 * ry), (part[0] + a1 * rx, part[1] - 0.16 * ry),
                          0.0065 * k, 0.0025 * k)
             items.append(('ink', op(sh_, cap, skia.PathOp.kIntersect_PathOp), light_, 0.30))
+        return items
+
+    def _side_cut(self, pts, hl, top, Fp, sY, hdir, rx, ry, k, cap_scale, cap_up):
+        hair, skin = self.c['hair'], self.c['skin']
+        Y = math.asin(max(-1.0, min(1.0, sY)))
+        sw = -1                                             # the sweep runs from the parting towards screen left
+        TP = 0.95                                           # the parting, on the sphere (radians from the front)
+        # the outline: the head grown a little; an uneven edge, and a lift over the forehead on the sweep side
+        out = []
+        n = 34
+        amp = (0.016, 0.004, 0.030, 0.0, 0.012, 0.024, 0.002, 0.010, 0.034, 0.006, 0.0)
+        for i in range(n):
+            ph = 2 * math.pi * i / n
+            x, y = math.cos(ph), math.sin(ph)
+            if y < 0:
+                x *= 1 - 0.11 * (-y) ** 2.4
+            if x * hdir < 0:
+                x *= 1 + 0.14 * abs(sY)
+            r = cap_scale
+            if y > -0.20:
+                r += amp[i % len(amp)] * min(1.0, (y + 0.20) / 0.5)
+            r += 0.060 * max(0.0, sw * x + 0.15) * max(0.0, y - 0.25)          # the swept lift
+            out.append((x * rx * r, y * ry * r + cap_up * ry))
+        crop = smooth(out, tension=0.95)
+        cap = op(top, crop, skia.PathOp.kIntersect_PathOp)
+        # two short locks where the sweep turns down at the front, and a flick over the temple
+        locks = []
+        for (th0, v0, drop, lean) in ((-0.12, 0.62, 0.026, 0.9), (-0.42, 0.58, 0.036, 1.1), (-0.80, 0.42, 0.024, 0.7)):
+            (ax, ay), fa = Fp(th0 - 0.12, v0 + 0.06)
+            (bx, by), fb = Fp(th0 + 0.12, v0 + 0.06)
+            if min(fa, fb) < 0.15:
+                continue
+            tipx, tipy = (ax + bx) / 2 + sw * lean * 0.022 * k, (ay + by) / 2 - drop * k
+            locks.append(smooth([(ax, ay), ((ax + tipx) / 2 - 0.004 * k, (ay + tipy) / 2), (tipx, tipy), ((bx + tipx) / 2 + 0.006 * k, (by + tipy) / 2 + 0.010 * k),
+                                 (bx, by), ((ax + bx) / 2, max(ay, by) + 0.02 * k)], tension=0.75))
+        for L_ in locks:
+            cap = op(cap, L_, skia.PathOp.kUnion_PathOp)
+        items = [cap]
+
+        def ribbon(p0, p1, p2, w0, w1, steps=10):
+            left, right = [], []
+            for i in range(steps + 1):
+                u = i / steps
+                bx = (1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0]
+                by = (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1]
+                tx = 2 * (1 - u) * (p1[0] - p0[0]) + 2 * u * (p2[0] - p1[0])
+                ty = 2 * (1 - u) * (p1[1] - p0[1]) + 2 * u * (p2[1] - p1[1])
+                tl = math.hypot(tx, ty) or 1e-6
+                nx, ny = -ty / tl, tx / tl
+                w = (w0 + (w1 - w0) * u) * (0.35 + 0.65 * math.sin(math.pi * min(1.0, u * 1.15 + 0.08)))
+                left.append((bx + nx * w, by + ny * w))
+                right.append((bx - nx * w, by - ny * w))
+            return polyp(left + right[::-1])
+        a = TP + Y
+        xp = rx * 0.93 * math.sin(max(-1.45, min(1.45, a)))
+        top_y = ry * 1.04 + cap_up * ry
+        part = (xp, top_y)
+        light_ = tuple(min(255, int(v + (255 - v) * 0.42)) for v in hair)
+        # combed highlights: from the parting across the top to the hairline on the sweep side, short ones down the other
+        ends = [p for p in hl if abs(p[0]) < 0.97 * rx]
+        for j, (ex, ey) in enumerate(ends[1::2]):
+            cx = (part[0] + ex) / 2 + (ex - part[0]) * 0.10
+            cy = max(part[1], ey) + 0.06 * ry
+            st = ribbon((part[0] + 0.03 * rx * (j % 3 - 1), part[1] - 0.04 * ry), (cx, cy), (ex, ey + 0.016 * k), 0.0036 * k, 0.0012 * k)
+            items.append(('ink', op(st, cap, skia.PathOp.kIntersect_PathOp), light_, 0.16 + 0.05 * (j % 2)))
+        # the parting: a pale line of scalp from the crown down towards the hairline
+        if math.cos(a) > -0.2:
+            (lx, ly), _ = Fp(TP + 0.06, 0.74, clampit=True)
+            pt = ribbon((part[0], part[1] + 0.03 * ry), ((part[0] + lx) / 2, (part[1] + ly) / 2 + 0.02 * ry), (lx, ly), 0.0034 * k, 0.0014 * k)
+            items.append(('ink', op(pt, cap, skia.PathOp.kIntersect_PathOp), tuple(int(v * 0.86) for v in skin), 0.70))
+        # a sheen along the sweep, beside the parting
+        for (a0, a1, w_, al) in ((0.10, 0.70, 0.0075, 0.30), (0.30, 0.95, 0.0045, 0.20)):
+            p0 = (part[0] + sw * a0 * rx, part[1] - 0.10 * ry)
+            p2 = (part[0] + sw * a1 * rx, part[1] - 0.30 * ry)
+            p1 = ((p0[0] + p2[0]) / 2, part[1] - 0.06 * ry)
+            sh_ = ribbon(p0, p1, p2, w_ * k, 0.0025 * k)
+            items.append(('ink', op(sh_, cap, skia.PathOp.kIntersect_PathOp), light_, al))
         return items
 
     # ---- the head and the face ----------------------------------------------------------------------------------------
@@ -1248,8 +1330,8 @@ class Puppet:
             capo = []
             for (x, y) in pts:
                 capo.append((x * cap_scale, y * cap_scale + cap_up * ry))
-            if hd_ == 'short2':
-                cap = self._tousled(pts, hl, top, Fp, sY, hdir, rx, ry, k, cap_scale, cap_up)
+            if hd_ == 'short2' or c_.get('cut'):
+                cap = self._tousled(pts, hl, top, Fp, sY, hdir, rx, ry, k, cap_scale, cap_up, variant=c_.get('cut'))
                 front.extend(R(p) if not isinstance(p, tuple) else (p[0], R(p[1])) + tuple(p[2:]) for p in cap)
             else:
                 cap = op(top, smooth(capo), skia.PathOp.kIntersect_PathOp)
