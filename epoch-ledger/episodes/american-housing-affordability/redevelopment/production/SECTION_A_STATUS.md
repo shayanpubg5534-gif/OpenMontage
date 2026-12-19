@@ -1,0 +1,49 @@
+# Section A: status and how to resume (for a fresh session)
+
+Updated December 19, 2026, 11:05 UTC. Read with `SECTION_A_PLAN.md`, `SECTION_A_WORKFLOW.md` and
+`USER_NOTES_2026-12-19_final.md`.
+
+## Where the work stands
+
+- Plan, user notes, evidence tags (`tags.py`) and the builders' workflow are committed.
+- Five builders were briefed in parallel in the parent session (in-process subagents):
+  - A, opening street: the median demonstration (8.83 to 17.0 s), the restored crane (38.6 to 41.9), rule 4 flips in
+    the street; files `opening/street.py`, `opening/theater.py`, maybe `opening/median.py`.
+  - B, people: upgraded puppets (`opening/people.py`), the couple (`opening/couple.py`, 54.6 to 60.4), one paycheck
+    (`ch1/single_pay.py`, 170.61 to 193.34), the dollhouse (`ch1/dollhouse.py`, 193.34 to 203.18).
+  - C, light table: craft upgrades (`opening/craft.py`, `opening/table_shots.py`, `opening/clock.py`) and every chapter 1
+    low-table beat (`ch1/lowtable.py`: 84.87 to 115.91, 142.26 to 170.61, 203.18 to 220.87).
+  - D, blueprint: `ch1/blueprint.py` (115.91 to 142.26).
+  - S, sound: score with MuseScore General, an effects engine fed by each module's `EVENTS`, the mix (files in `sound/`).
+- Integration: `section_a.py` (which shot holds each frame, parallel chunk renderer), `assemble_a.py` (join, FLAC master,
+  captions and tags, phone review copy), `tools/strips_a.py` (contact sheet and 412 px phone strips).
+- Not yet done: review of the builders' stills, integration, the 1080p render, QC, backup to the renders repository
+  (`ep006-housing/redevelopment/finalA/`), delivery, then the stop for the user's review.
+
+## Commands
+
+    cd <clone>/epoch-ledger/episodes/american-housing-affordability/redevelopment/production
+    export LD_LIBRARY_PATH=/home/user/el_lab/showcase_lib/eglshim PYTHONPATH=/home/user/el_lab/showcase_lib
+    python3 section_a.py still 12.6,105 /dev/shm/w/st/a_%.jpg 960 540
+    python3 section_a.py chunks 960 540 --step 3 --jobs 4        # quick whole-section preview
+    python3 section_a.py chunks --jobs 4                         # the 1080p master chunks (CRF 12)
+    python3 assemble_a.py master && python3 assemble_a.py captioned && python3 assemble_a.py review 2850
+    python3 tools/strips_a.py <OUT>/EP006_sectionA_review.mp4 <OUT>/qc
+
+The review copy at 2,850 kbps (two-pass H.264, AAC 192k) is about 84 MB for 220.87 s; a test on the approved opening
+measured 40.9 dB PSNR against its master.
+
+## Environment after a container restart (/dev/shm is wiped)
+
+- Work only in /dev/shm (the disk under / is full). Re-clone sparsely: the code branch `claude/pensive-darwin-9kc9yq`
+  (sparse paths: the redevelopment folder and `phase8/narration_r52/`), and the renders repository (sparse path
+  `ep006-housing/redevelopment/finalA/`). In the code clone, link
+  `projects/american-housing-affordability/phase7/hyperframes_r52/narration.wav` and `.../phase7b/work/use` to the
+  copies under /home/user/OpenMontage/projects.
+- fluidsynth and the soundfont (Ubuntu packages, unpacked, not installed): with apt lists kept in /dev/shm
+  (`-o Dir::State::Lists=/dev/shm/apt/lists -o Dir::Cache=/dev/shm/apt/cache -o Debug::NoLocking=1`), `apt-get download`
+  fluidsynth, libfluidsynth3, libinstpatch-1.0-2, libpipewire-0.3-0t64, libspa-0.2-modules and
+  musescore-general-soundfont-lossless into /dev/shm/apt/debs, then `dpkg -x` each into /dev/shm/apt/root. Run with
+  `LD_LIBRARY_PATH=/dev/shm/apt/root/usr/lib/x86_64-linux-gnu /dev/shm/apt/root/usr/bin/fluidsynth`.
+- Python extras for sound: `pip install --target /dev/shm/pylib mido pyloudnorm scipy` and add /dev/shm/pylib to
+  PYTHONPATH.
