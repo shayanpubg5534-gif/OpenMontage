@@ -1,0 +1,3131 @@
+{
+ "duration_s": 220.87,
+ "narration_cut_s": 220.8,
+ "bed_ceiling_dbfs": -4.6,
+ "bed_held_share": 0.01963,
+ "levels": {
+  "narration": {
+   "integrated_lufs": -16.1,
+   "loudness_range_lu": 1.6,
+   "true_peak_dbtp": -4.5
+  },
+  "effects": {
+   "integrated_lufs": -34.2,
+   "loudness_range_lu": 7.8,
+   "true_peak_dbtp": -11.7
+  },
+  "music": {
+   "integrated_lufs": -34.1,
+   "loudness_range_lu": 9.5,
+   "true_peak_dbtp": -6.9
+  },
+  "mix": {
+   "integrated_lufs": -16.2,
+   "loudness_range_lu": 1.5,
+   "true_peak_dbtp": -4.5
+  },
+  "mix_aac192": {
+   "integrated_lufs": -16.2,
+   "loudness_range_lu": 1.5,
+   "true_peak_dbtp": -4.3
+  }
+ },
+ "aac_check": {
+  "decoded_seconds": 220.885,
+  "encoder_delay_samples": 0,
+  "error_vs_mix_db": -34.0,
+  "silent_100ms_windows_where_mix_sounds": 0
+ },
+ "music_under_voice_db": {
+  "median": 31.3,
+  "p5": 20.0,
+  "min": 20.0,
+  "windows_under_18": 0,
+  "windows_under_16": 0,
+  "speech_windows": 1781
+ },
+ "effects_under_voice_db": {
+  "median": 21.9,
+  "p5": 12.4,
+  "min": 12.0,
+  "windows_under_18": 419,
+  "windows_under_16": 282,
+  "speech_windows": 1781
+ },
+ "music_in_pauses_dbfs_rms": {
+  "p50": -51.8,
+  "p95": -24.7
+ },
+ "effects_band_hold": {
+  "windows_cut": 346,
+  "windows_cut_over_6db": 172,
+  "windows_at_floor": 1,
+  "median_cut_db_where_cut": -5.9
+ },
+ "music_band_hold": {
+  "windows_cut": 19,
+  "windows_cut_over_6db": 9,
+  "windows_at_floor": 6,
+  "median_cut_db_where_cut": -4.7
+ },
+ "flips_tabs_level_change_db": {
+  "count": 46,
+  "median": -0.7,
+  "largest_drops": [
+   [
+    57.295,
+    -3.9
+   ],
+   [
+    105.0,
+    -3.6
+   ],
+   [
+    57.595,
+    -3.3
+   ],
+   [
+    13.27,
+    -3.1
+   ],
+   [
+    13.19,
+    -3.0
+   ],
+   [
+    44.1,
+    -3.0
+   ]
+  ]
+ },
+ "music_pauses_lifted_s": [
+  [
+   69.2,
+   69.7,
+   6.0
+  ],
+  [
+   73.7,
+   74.3,
+   6.0
+  ],
+  [
+   84.3,
+   84.8,
+   6.0
+  ]
+ ],
+ "music_speech_band_under_voice_db": {
+  "median": 33.8,
+  "p5": 16.1,
+  "min": 4.1,
+  "windows_under_12": 46,
+  "windows_under_6": 12,
+  "windows_under_0": 0,
+  "speech_windows": 1781,
+  "worst_windows_s": [
+   [
+    22.0,
+    4.1
+   ],
+   [
+    43.7,
+    4.4
+   ],
+   [
+    163.8,
+    4.8
+   ],
+   [
+    161.4,
+    5.1
+   ],
+   [
+    202.5,
+    5.6
+   ]
+  ]
+ },
+ "effects_speech_band_under_voice_db": {
+  "median": 23.3,
+  "p5": 8.7,
+  "min": -1.5,
+  "windows_under_12": 311,
+  "windows_under_6": 13,
+  "windows_under_0": 1,
+  "speech_windows": 1781,
+  "worst_windows_s": [
+   [
+    119.8,
+    -1.5
+   ],
+   [
+    14.2,
+    3.3
+   ],
+   [
+    149.6,
+    3.4
+   ],
+   [
+    22.0,
+    4.8
+   ],
+   [
+    46.0,
+    4.9
+   ]
+  ]
+ },
+ "music_at_dbfs_rms": {
+  "pause_69.0_69.8": -52.6,
+  "pause_73.5_74.3": -40.7,
+  "bloom_84.5_84.87": -43.4,
+  "strings_68_72": -48.6
+ },
+ "mix_file": {
+  "samplerate": 48000,
+  "channels": 2,
+  "frames": 10601760,
+  "seconds": 220.87,
+  "subtype": "PCM_24"
+ },
+ "fx_cues": [
+  {
+   "t": 0.02,
+   "action": "switch click",
+   "sound": "switch",
+   "gain_db": -16.0,
+   "pan": -0.06,
+   "dur": 0.05
+  },
+  {
+   "t": 0.1,
+   "action": "lamp blip",
+   "sound": "flicker",
+   "gain_db": -20.0,
+   "pan": 0.01,
+   "dur": 0.08
+  },
+  {
+   "t": 0.233,
+   "action": "lamp blip",
+   "sound": "flicker",
+   "gain_db": -20.0,
+   "pan": 0.06,
+   "dur": 0.08
+  },
+  {
+   "t": 0.4,
+   "action": "lamp catches",
+   "sound": "lamp_on",
+   "gain_db": -14.0,
+   "pan": -0.08,
+   "dur": 1.0
+  },
+  {
+   "t": 0.533,
+   "action": "lamp dip",
+   "sound": "flicker",
+   "gain_db": -20.0,
+   "pan": 0.05,
+   "dur": 0.08
+  },
+  {
+   "t": 1.75,
+   "action": "9.5 card slide start",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.01,
+   "dur": 1.17
+  },
+  {
+   "t": 4.52,
+   "action": "price tag slide start",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.05,
+   "dur": 0.72
+  },
+  {
+   "t": 5.3,
+   "action": "scissors open",
+   "sound": "scissors_open",
+   "gain_db": -20.0,
+   "pan": 0.45,
+   "dur": 0.3
+  },
+  {
+   "t": 5.86,
+   "action": "snip: the down payment is cut from the price",
+   "sound": "snip",
+   "gain_db": -9.0,
+   "pan": 0.34,
+   "dur": 0.35
+  },
+  {
+   "t": 6.0,
+   "action": "the slice is drawn away: slide start",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.06,
+   "dur": 0.74
+  },
+  {
+   "t": 7.53,
+   "action": "stamp: MODEL",
+   "sound": "stamp",
+   "gain_db": -8.0,
+   "pan": 0.03,
+   "dur": 0.51
+  },
+  {
+   "t": 7.76,
+   "action": "stamp lifts",
+   "sound": "stamp_lift",
+   "gain_db": -20.0,
+   "pan": 0.02,
+   "dur": 0.06
+  },
+  {
+   "t": 8.6,
+   "action": "lamp flicker",
+   "sound": "flicker",
+   "gain_db": -20.0,
+   "pan": -0.04,
+   "dur": 0.08
+  },
+  {
+   "t": 8.667,
+   "action": "lamp flicker",
+   "sound": "flicker",
+   "gain_db": -20.0,
+   "pan": 0.03,
+   "dur": 0.08
+  },
+  {
+   "t": 8.7,
+   "action": "lamp goes out",
+   "sound": "lamp_off",
+   "gain_db": -16.0,
+   "pan": -0.05,
+   "dur": 0.05
+  },
+  {
+   "t": 8.833,
+   "action": "median: cut in: nine lit houses hanging on threads; stage lights come up",
+   "sound": "relay",
+   "gain_db": -22,
+   "pan": -0.04,
+   "dur": 0.04
+  },
+  {
+   "t": 8.853,
+   "action": "median: the households slide along the rail into order of pay (paper on threads, a soft rattle of the rail)",
+   "sound": "slide",
+   "gain_db": -16,
+   "pan": -0.4,
+   "dur": 0.867
+  },
+  {
+   "t": 8.853,
+   "action": "median: the households slide along the rail into order of pay (paper on threads, a soft rattle of the rail) (the rail)",
+   "sound": "zip",
+   "gain_db": -28,
+   "pan": 0.01,
+   "dur": 0.867
+  },
+  {
+   "t": 8.913,
+   "action": "median: the households slide along the rail into order of pay (paper on threads, a soft rattle of the rail)",
+   "sound": "slide",
+   "gain_db": -18,
+   "pan": 0.34,
+   "dur": 0.807
+  },
+  {
+   "t": 8.973,
+   "action": "median: the households slide along the rail into order of pay (paper on threads, a soft rattle of the rail)",
+   "sound": "slide",
+   "gain_db": -19,
+   "pan": -0.1,
+   "dur": 0.747
+  },
+  {
+   "t": 9.46,
+   "action": "median: LOWEST PAY and HIGHEST PAY cards come down on threads",
+   "sound": "zip",
+   "gain_db": -23.0,
+   "pan": -0.6,
+   "dur": 0.28
+  },
+  {
+   "t": 9.47,
+   "action": "median: LOWEST PAY and HIGHEST PAY cards come down on threads",
+   "sound": "zip",
+   "gain_db": -23.0,
+   "pan": 0.67,
+   "dur": 0.28
+  },
+  {
+   "t": 9.72,
+   "action": "median: they settle; the pay strips swing and still",
+   "sound": "tap",
+   "gain_db": -22,
+   "pan": -0.04,
+   "dur": 0.2
+  },
+  {
+   "t": 9.74,
+   "action": "median: LOWEST PAY and HIGHEST PAY cards come down on threads (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -23.0,
+   "pan": -0.64,
+   "dur": 0.2
+  },
+  {
+   "t": 9.75,
+   "action": "median: LOWEST PAY and HIGHEST PAY cards come down on threads (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -23.0,
+   "pan": 0.65,
+   "dur": 0.2
+  },
+  {
+   "t": 9.8,
+   "action": "median: two windows click off, one at each end (pair 1 of 4)",
+   "sound": "window_off",
+   "gain_db": -20,
+   "pan": -0.82,
+   "dur": 0.5
+  },
+  {
+   "t": 9.812,
+   "action": "median: two windows click off, one at each end (pair 1 of 4)",
+   "sound": "window_off",
+   "gain_db": -20,
+   "pan": 0.82,
+   "dur": 0.5
+  },
+  {
+   "t": 10.0,
+   "action": "median: two windows click off, one at each end (pair 2 of 4)",
+   "sound": "window_off",
+   "gain_db": -20,
+   "pan": -0.57,
+   "dur": 0.5
+  },
+  {
+   "t": 10.012,
+   "action": "median: two windows click off, one at each end (pair 2 of 4)",
+   "sound": "window_off",
+   "gain_db": -20,
+   "pan": 0.62,
+   "dur": 0.5
+  },
+  {
+   "t": 10.2,
+   "action": "median: two windows click off, one at each end (pair 3 of 4)",
+   "sound": "window_off",
+   "gain_db": -20,
+   "pan": -0.46,
+   "dur": 0.5
+  },
+  {
+   "t": 10.212,
+   "action": "median: two windows click off, one at each end (pair 3 of 4)",
+   "sound": "window_off",
+   "gain_db": -20,
+   "pan": 0.52,
+   "dur": 0.5
+  },
+  {
+   "t": 10.393,
+   "action": "median: two windows click off, one at each end (pair 4 of 4)",
+   "sound": "window_off",
+   "gain_db": -20,
+   "pan": -0.34,
+   "dur": 0.5
+  },
+  {
+   "t": 10.405,
+   "action": "median: two windows click off, one at each end (pair 4 of 4)",
+   "sound": "window_off",
+   "gain_db": -20,
+   "pan": 0.27,
+   "dur": 0.5
+  },
+  {
+   "t": 10.413,
+   "action": "median: the middle window brightens: the household in the middle",
+   "sound": "window_on",
+   "gain_db": -20,
+   "pan": 0.02,
+   "dur": 0.6
+  },
+  {
+   "t": 10.413,
+   "action": "median: card THE HOUSEHOLD IN THE MIDDLE comes down and bounces on its threads",
+   "sound": "zip",
+   "gain_db": -23.0,
+   "pan": -0.02,
+   "dur": 0.26
+  },
+  {
+   "t": 10.673,
+   "action": "median: card THE HOUSEHOLD IN THE MIDDLE comes down and bounces on its threads (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -23.0,
+   "pan": -0.02,
+   "dur": 0.2
+  },
+  {
+   "t": 10.813,
+   "action": "median: card THE HOUSEHOLD IN THE MIDDLE comes down and bounces on its threads (a small bounce)",
+   "sound": "tap",
+   "gain_db": -31,
+   "pan": 0.04,
+   "dur": 0.2
+  },
+  {
+   "t": 12.033,
+   "action": "median: the bottom tenth of its pay strip tears along the perforation (paper tear)",
+   "sound": "tear",
+   "gain_db": -14.0,
+   "pan": 0.03,
+   "dur": 0.25
+  },
+  {
+   "t": 12.223,
+   "action": "median: the torn tenth comes free and flutters down",
+   "sound": "rustle",
+   "gain_db": -26,
+   "pan": -0.04,
+   "dur": 0.55
+  },
+  {
+   "t": 12.36,
+   "action": "median: the camera cranes down with it",
+   "sound": "whoosh",
+   "gain_db": -32,
+   "pan": 0.06,
+   "dur": 1.06
+  },
+  {
+   "t": 12.95,
+   "action": "median: five new homes stand up from the stage floor, left to right (paper flats hinging up, light knocks); their PRICE tags drop in on threads, each with its price strip hanging under it (home 3)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": -0.02,
+   "dur": 0.2
+  },
+  {
+   "t": 13.03,
+   "action": "median: five new homes stand up from the stage floor, left to right (paper flats hinging up, light knocks); their PRICE tags drop in on threads, each with its price strip hanging under it (home 5)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": 0.66,
+   "dur": 0.2
+  },
+  {
+   "t": 13.1,
+   "action": "median: five new homes stand up from the stage floor, left to right (paper flats hinging up, light knocks); their PRICE tags drop in on threads, each with its price strip hanging under it (the PRICE tags drop in)",
+   "sound": "zip",
+   "gain_db": -28,
+   "pan": 0.05,
+   "dur": 0.45
+  },
+  {
+   "t": 13.11,
+   "action": "median: five new homes stand up from the stage floor, left to right (paper flats hinging up, light knocks); their PRICE tags drop in on threads, each with its price strip hanging under it (home 1)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": -0.62,
+   "dur": 0.2
+  },
+  {
+   "t": 13.19,
+   "action": "median: five new homes stand up from the stage floor, left to right (paper flats hinging up, light knocks); their PRICE tags drop in on threads, each with its price strip hanging under it (home 4)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": 0.3,
+   "dur": 0.2
+  },
+  {
+   "t": 13.27,
+   "action": "median: five new homes stand up from the stage floor, left to right (paper flats hinging up, light knocks); their PRICE tags drop in on threads, each with its price strip hanging under it (home 2)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": -0.29,
+   "dur": 0.2
+  },
+  {
+   "t": 13.32,
+   "action": "median: the new homes slide along the floor into order of price, crossing (paper sliding; tags and strips swing)",
+   "sound": "slide",
+   "gain_db": -16,
+   "pan": -0.31,
+   "dur": 0.6
+  },
+  {
+   "t": 13.36,
+   "action": "median: the new homes slide along the floor into order of price, crossing (paper sliding; tags and strips swing)",
+   "sound": "slide",
+   "gain_db": -18,
+   "pan": 0.31,
+   "dur": 0.56
+  },
+  {
+   "t": 13.74,
+   "action": "median: LOWER PRICE and HIGHER PRICE cards come down at the two ends",
+   "sound": "zip",
+   "gain_db": -23.0,
+   "pan": -0.68,
+   "dur": 0.28
+  },
+  {
+   "t": 13.75,
+   "action": "median: LOWER PRICE and HIGHER PRICE cards come down at the two ends",
+   "sound": "zip",
+   "gain_db": -23.0,
+   "pan": 0.59,
+   "dur": 0.28
+  },
+  {
+   "t": 13.92,
+   "action": "median: they settle in order, shortest price strip at the left, longest at the right",
+   "sound": "tap",
+   "gain_db": -23,
+   "pan": -0.03,
+   "dur": 0.2
+  },
+  {
+   "t": 13.98,
+   "action": "median: the tenth lands on the bottom fifth of the middle home price strip (soft paper tap)",
+   "sound": "tap",
+   "gain_db": -20,
+   "pan": 0.02,
+   "dur": 0.2
+  },
+  {
+   "t": 14.02,
+   "action": "median: LOWER PRICE and HIGHER PRICE cards come down at the two ends (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -23.0,
+   "pan": -0.64,
+   "dur": 0.2
+  },
+  {
+   "t": 14.03,
+   "action": "median: LOWER PRICE and HIGHER PRICE cards come down at the two ends (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -23.0,
+   "pan": 0.69,
+   "dur": 0.2
+  },
+  {
+   "t": 14.113,
+   "action": "median: that fifth is cut free (snip) and drops a little on two threads",
+   "sound": "snip",
+   "gain_db": -13,
+   "pan": 0.45,
+   "dur": 0.35
+  },
+  {
+   "t": 14.133,
+   "action": "median: that fifth is cut free (snip) and drops a little on two threads (drops on two threads)",
+   "sound": "zip",
+   "gain_db": -30,
+   "pan": -0.0,
+   "dur": 0.15
+  },
+  {
+   "t": 14.153,
+   "action": "median: 20% DOWN card comes down under it",
+   "sound": "zip",
+   "gain_db": -23.0,
+   "pan": -0.04,
+   "dur": 0.28
+  },
+  {
+   "t": 14.433,
+   "action": "median: 20% DOWN card comes down under it (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -23.0,
+   "pan": -0.05,
+   "dur": 0.2
+  },
+  {
+   "t": 15.093,
+   "action": "median: the other homes go dark; the porch lamp of the middle one comes on",
+   "sound": "window_off",
+   "gain_db": -22,
+   "pan": -0.0,
+   "dur": 0.5
+  },
+  {
+   "t": 15.113,
+   "action": "median: the other homes go dark; the porch lamp of the middle one comes on (the porch lamp)",
+   "sound": "window_on",
+   "gain_db": -22,
+   "pan": -0.05,
+   "dur": 0.6
+  },
+  {
+   "t": 15.113,
+   "action": "median: card MEDIAN NEW HOME comes down",
+   "sound": "zip",
+   "gain_db": -23.0,
+   "pan": 0.01,
+   "dur": 0.28
+  },
+  {
+   "t": 15.393,
+   "action": "median: card MEDIAN NEW HOME comes down (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -23.0,
+   "pan": -0.01,
+   "dur": 0.2
+  },
+  {
+   "t": 15.4,
+   "action": "median: the camera pushes in to the median new home",
+   "sound": "whoosh",
+   "gain_db": -34,
+   "pan": 0.05,
+   "dur": 0.567
+  },
+  {
+   "t": 15.717,
+   "action": "median: a branch passes the lens (leaves brushing, 0.5 s); the front yard of the street comes in behind it",
+   "sound": "leaves",
+   "gain_db": -18.0,
+   "pan": -0.04,
+   "dur": 0.5
+  },
+  {
+   "t": 16.1,
+   "action": "street: slip 1 drops onto stone 1 of the walk (paper tap on landing at 16.10)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": -0.15,
+   "dur": 0.2
+  },
+  {
+   "t": 16.15,
+   "action": "street: slip 2 drops onto stone 2 of the walk (paper tap on landing at 16.15)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": -0.14,
+   "dur": 0.2
+  },
+  {
+   "t": 16.153,
+   "action": "street: the windows of the median new home come on",
+   "sound": "window_on",
+   "gain_db": -22,
+   "pan": -0.04,
+   "dur": 0.6
+  },
+  {
+   "t": 16.2,
+   "action": "street: slip 3 drops onto stone 3 of the walk (paper tap on landing at 16.20)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": -0.06,
+   "dur": 0.2
+  },
+  {
+   "t": 16.25,
+   "action": "street: slip 4 drops onto stone 4 of the walk (paper tap on landing at 16.25)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": -0.07,
+   "dur": 0.2
+  },
+  {
+   "t": 16.3,
+   "action": "street: slip 5 drops onto stone 5 of the walk (paper tap on landing at 16.30)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": 0.03,
+   "dur": 0.2
+  },
+  {
+   "t": 16.35,
+   "action": "street: slip 6 drops onto stone 6 of the walk (paper tap on landing at 16.35)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": 0.0,
+   "dur": 0.2
+  },
+  {
+   "t": 16.4,
+   "action": "street: slip 7 drops onto stone 7 of the walk (paper tap on landing at 16.40)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": 0.11,
+   "dur": 0.2
+  },
+  {
+   "t": 16.45,
+   "action": "street: slip 8 drops onto stone 8 of the walk (paper tap on landing at 16.45)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": 0.13,
+   "dur": 0.2
+  },
+  {
+   "t": 16.5,
+   "action": "street: slip 9 drops onto stone 9 of the walk (paper tap on landing at 16.50)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": 0.16,
+   "dur": 0.2
+  },
+  {
+   "t": 16.55,
+   "action": "street: slip 10 drops onto stone 10 of the walk (paper tap on landing at 16.55)",
+   "sound": "tap",
+   "gain_db": -24,
+   "pan": 0.16,
+   "dur": 0.2
+  },
+  {
+   "t": 16.7,
+   "action": "street: the down-payment clock flaps clatter twice (to blank, then to the new reading) and it reads 9.5 YEARS, 2025 at frame 501, on \"2025.\" (c0_02.1)",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.24,
+   "dur": 0.34
+  },
+  {
+   "t": 18.1,
+   "action": "street: the price tag with 20% DOWN and the MEDIAN NEW HOME card fly up out of frame",
+   "sound": "zip",
+   "gain_db": -20.0,
+   "pan": 0.01,
+   "dur": 0.8
+  },
+  {
+   "t": 18.2,
+   "action": "street: the price tag with 20% DOWN and the MEDIAN NEW HOME card fly up out of frame",
+   "sound": "zip",
+   "gain_db": -23,
+   "pan": -0.04,
+   "dur": 0.7
+  },
+  {
+   "t": 18.85,
+   "action": "street: the light sweeps over the street from 2025 (teal) to 1970 (olive gold), until 20.35",
+   "sound": "whoosh",
+   "gain_db": -28,
+   "pan": 0.06,
+   "dur": 1.5
+  },
+  {
+   "t": 20.4,
+   "action": "street: slip on stone 10 lifts off and flies away (the walk shortens to five and a half stones)",
+   "sound": "lift",
+   "gain_db": -18.0,
+   "pan": 0.26,
+   "dur": 0.25
+  },
+  {
+   "t": 20.53,
+   "action": "street: slip on stone 9 lifts off and flies away (the walk shortens to five and a half stones)",
+   "sound": "lift",
+   "gain_db": -18.0,
+   "pan": 0.19,
+   "dur": 0.25
+  },
+  {
+   "t": 20.6,
+   "action": "street: the door of 1970 slides down the walk to stone 5.4 (lands 22.40)",
+   "sound": "door_slide",
+   "gain_db": -15.0,
+   "pan": -0.01,
+   "dur": 2.15
+  },
+  {
+   "t": 20.66,
+   "action": "street: slip on stone 8 lifts off and flies away (the walk shortens to five and a half stones)",
+   "sound": "lift",
+   "gain_db": -18.0,
+   "pan": 0.14,
+   "dur": 0.25
+  },
+  {
+   "t": 20.79,
+   "action": "street: slip on stone 7 lifts off and flies away (the walk shortens to five and a half stones)",
+   "sound": "lift",
+   "gain_db": -18.0,
+   "pan": 0.15,
+   "dur": 0.25
+  },
+  {
+   "t": 22.35,
+   "action": "street: placard 1970 / 5.4 YEARS comes down on threads; goes up at 24.20",
+   "sound": "zip",
+   "gain_db": -20,
+   "pan": 0.01,
+   "dur": 0.6
+  },
+  {
+   "t": 22.4,
+   "action": "street: the door of 1970 slides down the walk to stone 5.4 (lands 22.40) (lands)",
+   "sound": "heavy",
+   "gain_db": -24,
+   "pan": -0.03,
+   "dur": 0.25
+  },
+  {
+   "t": 22.433,
+   "action": "street: the down-payment clock flaps clatter twice (to blank, then to the new reading) and it reads 5.4 YEARS, 1970 at frame 673, on \"5.4\" (c0_03.1)",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.23,
+   "dur": 0.34
+  },
+  {
+   "t": 22.95,
+   "action": "street: placard 1970 / 5.4 YEARS comes down on threads; goes up at 24.20 (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -20,
+   "pan": -0.03,
+   "dur": 0.2
+  },
+  {
+   "t": 24.2,
+   "action": "street: placard 1970 / 5.4 YEARS comes down on threads; goes up at 24.20 (goes up)",
+   "sound": "zip",
+   "gain_db": -20.0,
+   "pan": -0.05,
+   "dur": 0.55
+  },
+  {
+   "t": 24.95,
+   "action": "street: the light sweeps from 1970 to 1981 (amber), until 26.35",
+   "sound": "whoosh",
+   "gain_db": -28,
+   "pan": -0.03,
+   "dur": 1.4
+  },
+  {
+   "t": 26.941,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 1)",
+   "sound": "course",
+   "gain_db": -23.9,
+   "pan": 0.31,
+   "dur": 0.04
+  },
+  {
+   "t": 26.983,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 2)",
+   "sound": "course",
+   "gain_db": -23.8,
+   "pan": 0.3,
+   "dur": 0.04
+  },
+  {
+   "t": 27.025,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 3)",
+   "sound": "course",
+   "gain_db": -23.7,
+   "pan": 0.33,
+   "dur": 0.04
+  },
+  {
+   "t": 27.068,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 4)",
+   "sound": "course",
+   "gain_db": -23.6,
+   "pan": 0.26,
+   "dur": 0.04
+  },
+  {
+   "t": 27.111,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 5)",
+   "sound": "course",
+   "gain_db": -23.5,
+   "pan": 0.27,
+   "dur": 0.04
+  },
+  {
+   "t": 27.154,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 6)",
+   "sound": "course",
+   "gain_db": -23.4,
+   "pan": 0.3,
+   "dur": 0.04
+  },
+  {
+   "t": 27.198,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 7)",
+   "sound": "course",
+   "gain_db": -23.3,
+   "pan": 0.26,
+   "dur": 0.04
+  },
+  {
+   "t": 27.242,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 8)",
+   "sound": "course",
+   "gain_db": -23.2,
+   "pan": 0.25,
+   "dur": 0.04
+  },
+  {
+   "t": 27.287,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 9)",
+   "sound": "course",
+   "gain_db": -23.1,
+   "pan": 0.32,
+   "dur": 0.04
+  },
+  {
+   "t": 27.333,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 10)",
+   "sound": "course",
+   "gain_db": -23.0,
+   "pan": 0.28,
+   "dur": 0.04
+  },
+  {
+   "t": 27.379,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 11)",
+   "sound": "course",
+   "gain_db": -22.9,
+   "pan": 0.25,
+   "dur": 0.04
+  },
+  {
+   "t": 27.425,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 12)",
+   "sound": "course",
+   "gain_db": -22.8,
+   "pan": 0.24,
+   "dur": 0.04
+  },
+  {
+   "t": 27.473,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 13)",
+   "sound": "course",
+   "gain_db": -22.7,
+   "pan": 0.33,
+   "dur": 0.04
+  },
+  {
+   "t": 27.52,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 14)",
+   "sound": "course",
+   "gain_db": -22.6,
+   "pan": 0.33,
+   "dur": 0.04
+  },
+  {
+   "t": 27.569,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 15)",
+   "sound": "course",
+   "gain_db": -22.5,
+   "pan": 0.25,
+   "dur": 0.04
+  },
+  {
+   "t": 27.618,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 16)",
+   "sound": "course",
+   "gain_db": -22.4,
+   "pan": 0.35,
+   "dur": 0.04
+  },
+  {
+   "t": 27.668,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 17)",
+   "sound": "course",
+   "gain_db": -22.3,
+   "pan": 0.31,
+   "dur": 0.04
+  },
+  {
+   "t": 27.719,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 18)",
+   "sound": "course",
+   "gain_db": -22.2,
+   "pan": 0.28,
+   "dur": 0.04
+  },
+  {
+   "t": 27.77,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 19)",
+   "sound": "course",
+   "gain_db": -22.1,
+   "pan": 0.3,
+   "dur": 0.04
+  },
+  {
+   "t": 27.823,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 20)",
+   "sound": "course",
+   "gain_db": -22.0,
+   "pan": 0.3,
+   "dur": 0.04
+  },
+  {
+   "t": 27.876,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 21)",
+   "sound": "course",
+   "gain_db": -21.9,
+   "pan": 0.31,
+   "dur": 0.04
+  },
+  {
+   "t": 27.93,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 22)",
+   "sound": "course",
+   "gain_db": -21.8,
+   "pan": 0.31,
+   "dur": 0.04
+  },
+  {
+   "t": 27.986,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 23)",
+   "sound": "course",
+   "gain_db": -21.7,
+   "pan": 0.25,
+   "dur": 0.04
+  },
+  {
+   "t": 28.043,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 24)",
+   "sound": "course",
+   "gain_db": -21.6,
+   "pan": 0.27,
+   "dur": 0.04
+  },
+  {
+   "t": 28.101,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 25)",
+   "sound": "course",
+   "gain_db": -21.5,
+   "pan": 0.28,
+   "dur": 0.04
+  },
+  {
+   "t": 28.16,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 26)",
+   "sound": "course",
+   "gain_db": -21.4,
+   "pan": 0.28,
+   "dur": 0.04
+  },
+  {
+   "t": 28.221,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 27)",
+   "sound": "course",
+   "gain_db": -21.3,
+   "pan": 0.28,
+   "dur": 0.04
+  },
+  {
+   "t": 28.283,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 28)",
+   "sound": "course",
+   "gain_db": -21.2,
+   "pan": 0.26,
+   "dur": 0.04
+  },
+  {
+   "t": 28.347,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 29)",
+   "sound": "course",
+   "gain_db": -21.1,
+   "pan": 0.26,
+   "dur": 0.04
+  },
+  {
+   "t": 28.414,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 30)",
+   "sound": "course",
+   "gain_db": -21.0,
+   "pan": 0.28,
+   "dur": 0.04
+  },
+  {
+   "t": 28.482,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 31)",
+   "sound": "course",
+   "gain_db": -20.9,
+   "pan": 0.33,
+   "dur": 0.04
+  },
+  {
+   "t": 28.553,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 32)",
+   "sound": "course",
+   "gain_db": -20.8,
+   "pan": 0.35,
+   "dur": 0.04
+  },
+  {
+   "t": 28.628,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 33)",
+   "sound": "course",
+   "gain_db": -20.7,
+   "pan": 0.25,
+   "dur": 0.04
+  },
+  {
+   "t": 28.706,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 34)",
+   "sound": "course",
+   "gain_db": -20.6,
+   "pan": 0.27,
+   "dur": 0.04
+  },
+  {
+   "t": 28.788,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 35)",
+   "sound": "course",
+   "gain_db": -20.5,
+   "pan": 0.29,
+   "dur": 0.04
+  },
+  {
+   "t": 28.875,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 36)",
+   "sound": "course",
+   "gain_db": -20.4,
+   "pan": 0.24,
+   "dur": 0.04
+  },
+  {
+   "t": 28.97,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 37)",
+   "sound": "course",
+   "gain_db": -20.3,
+   "pan": 0.33,
+   "dur": 0.04
+  },
+  {
+   "t": 29.073,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 38)",
+   "sound": "course",
+   "gain_db": -20.2,
+   "pan": 0.27,
+   "dur": 0.04
+  },
+  {
+   "t": 29.191,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 39)",
+   "sound": "course",
+   "gain_db": -20.1,
+   "pan": 0.35,
+   "dur": 0.04
+  },
+  {
+   "t": 29.335,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 40)",
+   "sound": "course",
+   "gain_db": -20.0,
+   "pan": 0.33,
+   "dur": 0.04
+  },
+  {
+   "t": 29.6,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (course 41)",
+   "sound": "course",
+   "gain_db": -19.9,
+   "pan": 0.32,
+   "dur": 0.04
+  },
+  {
+   "t": 29.62,
+   "action": "street: the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60) (the wall is complete)",
+   "sound": "heavy",
+   "gain_db": -16.0,
+   "pan": 0.0,
+   "dur": 0.25
+  },
+  {
+   "t": 29.65,
+   "action": "street: a teal thread marks the 2025 height; tabs 1981 (29.70) and 2025 (30.15) pop on (the thread)",
+   "sound": "zip",
+   "gain_db": -28,
+   "pan": 0.02,
+   "dur": 0.3
+  },
+  {
+   "t": 29.7,
+   "action": "street: a teal thread marks the 2025 height; tabs 1981 (29.70) and 2025 (30.15) pop on (tab 1981)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": 0.38,
+   "dur": 0.2
+  },
+  {
+   "t": 30.15,
+   "action": "street: a teal thread marks the 2025 height; tabs 1981 (29.70) and 2025 (30.15) pop on (tab 2025)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": 0.44,
+   "dur": 0.2
+  },
+  {
+   "t": 31.45,
+   "action": "street: AS A SHARE OF HOUSEHOLD INCOME lights on the wall",
+   "sound": "window_on",
+   "gain_db": -24,
+   "pan": 0.03,
+   "dur": 0.6
+  },
+  {
+   "t": 35.2,
+   "action": "Heritage photograph laid in",
+   "sound": "tap",
+   "gain_db": -19,
+   "pan": -0.02,
+   "dur": 0.2
+  },
+  {
+   "t": 36.79,
+   "action": "rate slip slide start",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": -0.03,
+   "dur": 0.83
+  },
+  {
+   "t": 38.6,
+   "action": "street: the camera cranes up over the wall into the yard, until 42.40",
+   "sound": "whoosh",
+   "gain_db": -26.0,
+   "pan": -0.01,
+   "dur": 3.8
+  },
+  {
+   "t": 44.052,
+   "action": "street: placard 1981 / 7.2 YEARS comes down on threads (with the clock reading 7.2, 1981)",
+   "sound": "zip",
+   "gain_db": -20,
+   "pan": 0.04,
+   "dur": 0.6
+  },
+  {
+   "t": 44.1,
+   "action": "street: the down-payment clock flaps clatter twice (to blank, then to the new reading) and it reads 7.2 YEARS, 1981 at frame 1323, on \"their\" (c0_05.1, \"in the model, their down payment\")",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.19,
+   "dur": 0.34
+  },
+  {
+   "t": 44.652,
+   "action": "street: placard 1981 / 7.2 YEARS comes down on threads (with the clock reading 7.2, 1981) (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -20,
+   "pan": 0.03,
+   "dur": 0.2
+  },
+  {
+   "t": 45.45,
+   "action": "street: an amber ribbon unrolls from the 1981 door to the 2025 door",
+   "sound": "receipt",
+   "gain_db": -15.0,
+   "pan": 0.02,
+   "dur": 0.97
+  },
+  {
+   "t": 45.55,
+   "action": "street: placard MORE THAN 2 YEARS SOONER comes down; goes up at 51.15",
+   "sound": "zip",
+   "gain_db": -20,
+   "pan": 0.0,
+   "dur": 0.6
+  },
+  {
+   "t": 46.15,
+   "action": "street: placard MORE THAN 2 YEARS SOONER comes down; goes up at 51.15 (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -20,
+   "pan": -0.0,
+   "dur": 0.2
+  },
+  {
+   "t": 47.75,
+   "action": "street: the light sweeps from 1981 to 2025 (teal), until 49.45",
+   "sound": "whoosh",
+   "gain_db": -28,
+   "pan": 0.02,
+   "dur": 1.7
+  },
+  {
+   "t": 50.487,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 40 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.31,
+   "dur": 0.04
+  },
+  {
+   "t": 50.573,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 39 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.25,
+   "dur": 0.04
+  },
+  {
+   "t": 50.643,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 38 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.31,
+   "dur": 0.04
+  },
+  {
+   "t": 50.706,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 37 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.34,
+   "dur": 0.04
+  },
+  {
+   "t": 50.765,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 36 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.3,
+   "dur": 0.04
+  },
+  {
+   "t": 50.822,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 35 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.27,
+   "dur": 0.04
+  },
+  {
+   "t": 50.878,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 34 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.35,
+   "dur": 0.04
+  },
+  {
+   "t": 50.935,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 33 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.29,
+   "dur": 0.04
+  },
+  {
+   "t": 50.994,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 32 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.36,
+   "dur": 0.04
+  },
+  {
+   "t": 51.057,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 31 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.29,
+   "dur": 0.04
+  },
+  {
+   "t": 51.127,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 30 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.29,
+   "dur": 0.04
+  },
+  {
+   "t": 51.15,
+   "action": "street: placard MORE THAN 2 YEARS SOONER comes down; goes up at 51.15 (goes up)",
+   "sound": "zip",
+   "gain_db": -20.0,
+   "pan": 0.02,
+   "dur": 0.55
+  },
+  {
+   "t": 51.2,
+   "action": "street: placard 1981 / 7.2 YEARS goes up",
+   "sound": "zip",
+   "gain_db": -23,
+   "pan": 0.01,
+   "dur": 0.55
+  },
+  {
+   "t": 51.213,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 29 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.34,
+   "dur": 0.04
+  },
+  {
+   "t": 51.25,
+   "action": "street: the door of 1981 slides back up the walk to the door of 2025, landing on \"itself:\" at 52.09",
+   "sound": "door_slide",
+   "gain_db": -15.0,
+   "pan": -0.02,
+   "dur": 1.19
+  },
+  {
+   "t": 51.4,
+   "action": "street: the wall sinks from 41 to 28 courses, until 51.40 (course 28 off)",
+   "sound": "course",
+   "gain_db": -23,
+   "pan": 0.33,
+   "dur": 0.04
+  },
+  {
+   "t": 52.09,
+   "action": "street: the door of 1981 slides back up the walk to the door of 2025, landing on \"itself:\" at 52.09 (home)",
+   "sound": "heavy",
+   "gain_db": -26,
+   "pan": 0.04,
+   "dur": 0.25
+  },
+  {
+   "t": 52.1,
+   "action": "street: the down-payment clock flaps clatter twice (to blank, then to the new reading) and it reads 9.5 YEARS, 2025 at frame 1563, on \"itself:\" (c0_06.1, \"toward the door itself\")",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.16,
+   "dur": 0.34
+  },
+  {
+   "t": 53.055,
+   "action": "street: the price tag with its cut 20% DOWN comes back down beside the door (\"the money it takes to get in\")",
+   "sound": "zip",
+   "gain_db": -20,
+   "pan": 0.03,
+   "dur": 0.85
+  },
+  {
+   "t": 53.905,
+   "action": "street: the price tag with its cut 20% DOWN comes back down beside the door (\"the money it takes to get in\") (lands on its threads)",
+   "sound": "tap",
+   "gain_db": -20,
+   "pan": -0.05,
+   "dur": 0.2
+  },
+  {
+   "t": 54.726,
+   "action": "couple: footstep, his (on the sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": 0.35,
+   "dur": 0.345
+  },
+  {
+   "t": 54.882,
+   "action": "couple: footstep, her (on the sidewalk)",
+   "sound": "footstep",
+   "gain_db": -17,
+   "pan": -0.24,
+   "dur": 0.334
+  },
+  {
+   "t": 55.162,
+   "action": "couple: footstep, his (on the sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": 0.3,
+   "dur": 0.333
+  },
+  {
+   "t": 55.282,
+   "action": "couple: footstep, her (on the sidewalk)",
+   "sound": "footstep",
+   "gain_db": -17,
+   "pan": -0.36,
+   "dur": 0.329
+  },
+  {
+   "t": 55.582,
+   "action": "couple: footstep, his (on the sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": 0.27,
+   "dur": 0.327
+  },
+  {
+   "t": 55.702,
+   "action": "couple: the left window lights (a lamp switched on inside)",
+   "sound": "window_on",
+   "gain_db": -20.0,
+   "pan": -0.36,
+   "dur": 0.6
+  },
+  {
+   "t": 55.752,
+   "action": "couple: footstep, her (on the sidewalk)",
+   "sound": "footstep",
+   "gain_db": -17,
+   "pan": -0.28,
+   "dur": 0.345
+  },
+  {
+   "t": 55.802,
+   "action": "couple: her envelope lifts (paper)",
+   "sound": "rustle",
+   "gain_db": -22,
+   "pan": -0.33,
+   "dur": 0.3
+  },
+  {
+   "t": 56.002,
+   "action": "couple: footstep, his (on the sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": 0.31,
+   "dur": 0.329
+  },
+  {
+   "t": 56.466,
+   "action": "couple: the right window lights (a second lamp)",
+   "sound": "window_on",
+   "gain_db": -20.0,
+   "pan": 0.39,
+   "dur": 0.6
+  },
+  {
+   "t": 56.496,
+   "action": "couple: footstep, his (on the sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": 0.32,
+   "dur": 0.34
+  },
+  {
+   "t": 56.546,
+   "action": "couple: his envelope lifts (paper)",
+   "sound": "rustle",
+   "gain_db": -22,
+   "pan": 0.26,
+   "dur": 0.3
+  },
+  {
+   "t": 56.55,
+   "action": "couple: both turn to each other; envelopes lifted (paper rustle)",
+   "sound": "cloth",
+   "gain_db": -26.0,
+   "pan": -0.03,
+   "dur": 0.45
+  },
+  {
+   "t": 56.6,
+   "action": "couple: both turn to each other; envelopes lifted (paper rustle)",
+   "sound": "rustle",
+   "gain_db": -23,
+   "pan": -0.05,
+   "dur": 0.35
+  },
+  {
+   "t": 57.195,
+   "action": "couple: the 1987 door frame slides out of the door (card on wood)",
+   "sound": "slide",
+   "gain_db": -15,
+   "pan": 0.02,
+   "dur": 0.87
+  },
+  {
+   "t": 57.295,
+   "action": "couple: tab DOOR IN 1987 falls open on its threads (card flap)",
+   "sound": "tab_flap",
+   "gain_db": -17.0,
+   "pan": 0.15,
+   "dur": 0.55
+  },
+  {
+   "t": 57.595,
+   "action": "couple: tab DOOR IN 2025 falls open on its threads (card flap)",
+   "sound": "tab_flap",
+   "gain_db": -17.0,
+   "pan": 0.09,
+   "dur": 0.55
+  },
+  {
+   "t": 59.325,
+   "action": "couple: he nods; envelopes lifted a little (paper)",
+   "sound": "rustle",
+   "gain_db": -25,
+   "pan": 0.0,
+   "dur": 0.25
+  },
+  {
+   "t": 59.325,
+   "action": "couple: he nods; envelopes lifted a little (paper)",
+   "sound": "cloth",
+   "gain_db": -30,
+   "pan": -0.04,
+   "dur": 0.3
+  },
+  {
+   "t": 60.4,
+   "action": "table_shots: cut in: table lamp; card slide start (in from up and left, fast then settling)",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": -0.04,
+   "dur": 0.95
+  },
+  {
+   "t": 61.3,
+   "action": "table_shots: cut in: table lamp; card slide start (in from up and left, fast then settling) (the card settles)",
+   "sound": "tap",
+   "gain_db": -17.0,
+   "pan": 0.05,
+   "dur": 0.2
+  },
+  {
+   "t": 61.3,
+   "action": "table_shots: cut in: table lamp; card slide start (in from up and left, fast then settling) (the card settles)",
+   "sound": "heavy",
+   "gain_db": -22,
+   "pan": -0.02,
+   "dur": 0.25
+  },
+  {
+   "t": 61.55,
+   "action": "title: the chapter one question card is laid on the title card (table_shots.Q_IN, no EVENT)",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.01,
+   "dur": 0.67
+  },
+  {
+   "t": 63.5,
+   "action": "clock: dial lands",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.01,
+   "dur": 0.75
+  },
+  {
+   "t": 64.13,
+   "action": "clock: dial lands",
+   "sound": "tap",
+   "gain_db": -15,
+   "pan": -0.04,
+   "dur": 0.2
+  },
+  {
+   "t": 66.3,
+   "action": "clock: chalk frame starts",
+   "sound": "chalk",
+   "gain_db": -20.0,
+   "pan": -0.4,
+   "dur": 1.25
+  },
+  {
+   "t": 67.7,
+   "action": "clock: slip lands",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": -0.18,
+   "dur": 0.67
+  },
+  {
+   "t": 72.4,
+   "action": "clock: stamp",
+   "sound": "stamp",
+   "gain_db": -8.0,
+   "pan": -0.03,
+   "dur": 0.51
+  },
+  {
+   "t": 72.62,
+   "action": "clock: stamp (lifts)",
+   "sound": "stamp_lift",
+   "gain_db": -20.0,
+   "pan": 0.03,
+   "dur": 0.06
+  },
+  {
+   "t": 74.75,
+   "action": "clock: pay slip 1",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.65,
+   "dur": 0.62
+  },
+  {
+   "t": 75.55,
+   "action": "clock: pay slip 2",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.23,
+   "dur": 0.59
+  },
+  {
+   "t": 76.35,
+   "action": "clock: pay slip 3",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.49,
+   "dur": 0.59
+  },
+  {
+   "t": 77.45,
+   "action": "clock: slips join",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.33,
+   "dur": 0.53
+  },
+  {
+   "t": 77.95,
+   "action": "clock: band",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.35,
+   "dur": 0.62
+  },
+  {
+   "t": 79.4,
+   "action": "clock: interest offered",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.54,
+   "dur": 0.64
+  },
+  {
+   "t": 80.24,
+   "action": "clock: interest taken away",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.69,
+   "dur": 0.58
+  },
+  {
+   "t": 81.66,
+   "action": "clock: pin tag",
+   "sound": "pin",
+   "gain_db": -11.0,
+   "pan": -0.39,
+   "dur": 0.12
+  },
+  {
+   "t": 82.4,
+   "action": "clock: pin pay",
+   "sound": "pin",
+   "gain_db": -11.0,
+   "pan": 0.42,
+   "dur": 0.12
+  },
+  {
+   "t": 83.22,
+   "action": "clock: domed glass set on the brass bezel (glass on brass, small) (lowered)",
+   "sound": "whoosh",
+   "gain_db": -34,
+   "pan": 0.05,
+   "dur": 0.58
+  },
+  {
+   "t": 83.8,
+   "action": "clock: domed glass set on the brass bezel (glass on brass, small)",
+   "sound": "glass_set",
+   "gain_db": -16.0,
+   "pan": 0.02,
+   "dur": 0.7
+  },
+  {
+   "t": 84.6,
+   "action": "clock: tick",
+   "sound": "tick",
+   "gain_db": -12.0,
+   "pan": -0.02,
+   "dur": 0.3
+  },
+  {
+   "t": 84.87,
+   "action": "lowtable: lamp dips; comes back gold (1970)",
+   "sound": "dip",
+   "gain_db": -20.0,
+   "pan": 0.0,
+   "dur": 0.3
+  },
+  {
+   "t": 87.15,
+   "action": "lowtable: five paper houses slide in, in order of price (paper slide x5) (house 1)",
+   "sound": "slide",
+   "gain_db": -16,
+   "pan": -0.69,
+   "dur": 0.57
+  },
+  {
+   "t": 87.25,
+   "action": "lowtable: five paper houses slide in, in order of price (paper slide x5) (house 2)",
+   "sound": "slide",
+   "gain_db": -17,
+   "pan": -0.53,
+   "dur": 0.57
+  },
+  {
+   "t": 87.35,
+   "action": "lowtable: five paper houses slide in, in order of price (paper slide x5) (house 3)",
+   "sound": "slide",
+   "gain_db": -16,
+   "pan": -0.39,
+   "dur": 0.57
+  },
+  {
+   "t": 87.45,
+   "action": "lowtable: five paper houses slide in, in order of price (paper slide x5) (house 4)",
+   "sound": "slide",
+   "gain_db": -17,
+   "pan": -0.34,
+   "dur": 0.57
+  },
+  {
+   "t": 87.55,
+   "action": "lowtable: five paper houses slide in, in order of price (paper slide x5) (house 5)",
+   "sound": "slide",
+   "gain_db": -16,
+   "pan": -0.3,
+   "dur": 0.57
+  },
+  {
+   "t": 88.7,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": -0.41,
+   "dur": 0.2
+  },
+  {
+   "t": 89.25,
+   "action": "lowtable: flip: ABOUT $23,000 / MEDIAN NEW HOME, 1970",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": -0.5,
+   "dur": 0.34
+  },
+  {
+   "t": 91.55,
+   "action": "lowtable: tab laid face down (card tap)",
+   "sound": "fold",
+   "gain_db": -21.0,
+   "pan": -0.48,
+   "dur": 0.52
+  },
+  {
+   "t": 91.89,
+   "action": "lowtable: five pay strips slide in (paper slide x5) (strip 1)",
+   "sound": "slide",
+   "gain_db": -17,
+   "pan": 0.2,
+   "dur": 0.54
+  },
+  {
+   "t": 91.98,
+   "action": "lowtable: five pay strips slide in (paper slide x5) (strip 2)",
+   "sound": "slide",
+   "gain_db": -18,
+   "pan": 0.24,
+   "dur": 0.54
+  },
+  {
+   "t": 92.07,
+   "action": "lowtable: five pay strips slide in (paper slide x5) (strip 3)",
+   "sound": "slide",
+   "gain_db": -17,
+   "pan": 0.3,
+   "dur": 0.54
+  },
+  {
+   "t": 92.16,
+   "action": "lowtable: five pay strips slide in (paper slide x5) (strip 4)",
+   "sound": "slide",
+   "gain_db": -18,
+   "pan": 0.46,
+   "dur": 0.54
+  },
+  {
+   "t": 92.25,
+   "action": "lowtable: five pay strips slide in (paper slide x5) (strip 5)",
+   "sound": "slide",
+   "gain_db": -17,
+   "pan": 0.48,
+   "dur": 0.54
+  },
+  {
+   "t": 92.9,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": 0.41,
+   "dur": 0.2
+  },
+  {
+   "t": 93.2,
+   "action": "lowtable: brass pin into the median pay strip",
+   "sound": "pin",
+   "gain_db": -11.0,
+   "pan": 0.4,
+   "dur": 0.12
+  },
+  {
+   "t": 93.45,
+   "action": "lowtable: flip: UNDER $9,000 A YEAR / MEDIAN HOUSEHOLD, 1970",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.36,
+   "dur": 0.34
+  },
+  {
+   "t": 95.25,
+   "action": "lowtable: tab laid face down (card tap)",
+   "sound": "fold",
+   "gain_db": -21.0,
+   "pan": 0.32,
+   "dur": 0.52
+  },
+  {
+   "t": 95.9,
+   "action": "lowtable: tear: a tenth torn off the pay strip",
+   "sound": "tear",
+   "gain_db": -14.0,
+   "pan": 0.4,
+   "dur": 0.46
+  },
+  {
+   "t": 96.05,
+   "action": "lowtable: the tenth slips into the savings envelope",
+   "sound": "slide",
+   "gain_db": -19,
+   "pan": 0.46,
+   "dur": 0.65
+  },
+  {
+   "t": 96.7,
+   "action": "lowtable: the tenth slips into the savings envelope",
+   "sound": "tap",
+   "gain_db": -20,
+   "pan": 0.56,
+   "dur": 0.2
+  },
+  {
+   "t": 97.25,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -15,
+   "pan": 0.32,
+   "dur": 0.3
+  },
+  {
+   "t": 97.478,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -15,
+   "pan": 0.31,
+   "dur": 0.3
+  },
+  {
+   "t": 97.707,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -15,
+   "pan": 0.28,
+   "dur": 0.3
+  },
+  {
+   "t": 97.87,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": 0.37,
+   "dur": 0.2
+  },
+  {
+   "t": 97.935,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -15,
+   "pan": 0.31,
+   "dur": 0.3
+  },
+  {
+   "t": 98.163,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -15,
+   "pan": 0.26,
+   "dur": 0.3
+  },
+  {
+   "t": 98.392,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -15,
+   "pan": 0.32,
+   "dur": 0.3
+  },
+  {
+   "t": 98.62,
+   "action": "lowtable: flip: 5.4 \u00b7 1970",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.36,
+   "dur": 0.34
+  },
+  {
+   "t": 100.95,
+   "action": "lowtable: lamp dips; comes back teal (2025); the other houses and strips are gone",
+   "sound": "dip",
+   "gain_db": -20.0,
+   "pan": 0.01,
+   "dur": 0.3
+  },
+  {
+   "t": 104.55,
+   "action": "lowtable: receipt starts unrolling towards the lens (paper roll)",
+   "sound": "receipt",
+   "gain_db": -15.0,
+   "pan": -0.44,
+   "dur": 1.02
+  },
+  {
+   "t": 105.0,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": -0.58,
+   "dur": 0.2
+  },
+  {
+   "t": 105.45,
+   "action": "lowtable: flip: ABOUT $417,000 / MEDIAN NEW HOME, 2025",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": -0.57,
+   "dur": 0.34
+  },
+  {
+   "t": 107.95,
+   "action": "lowtable: tab laid face down (card tap)",
+   "sound": "fold",
+   "gain_db": -21.0,
+   "pan": -0.59,
+   "dur": 0.52
+  },
+  {
+   "t": 108.75,
+   "action": "lowtable: side view: the $417,000 label stands up under the receipt, already showing (card)",
+   "sound": "stand",
+   "gain_db": -23,
+   "pan": -0.54,
+   "dur": 0.2
+  },
+  {
+   "t": 109.55,
+   "action": "lowtable: pay strip unrolls (paper roll, shorter)",
+   "sound": "receipt",
+   "gain_db": -18,
+   "pan": -0.28,
+   "dur": 1.22
+  },
+  {
+   "t": 110.2,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": -0.32,
+   "dur": 0.2
+  },
+  {
+   "t": 110.65,
+   "action": "lowtable: flip: ABOUT $87,000 A YEAR / MEDIAN HOUSEHOLD, 2025",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": -0.26,
+   "dur": 0.34
+  },
+  {
+   "t": 111.95,
+   "action": "lowtable: both labels laid face down (card tap x2)",
+   "sound": "fold",
+   "gain_db": -21.0,
+   "pan": -0.57,
+   "dur": 0.52
+  },
+  {
+   "t": 111.98,
+   "action": "lowtable: both labels laid face down (card tap x2)",
+   "sound": "fold",
+   "gain_db": -22,
+   "pan": -0.32,
+   "dur": 0.52
+  },
+  {
+   "t": 112.55,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -15,
+   "pan": 0.28,
+   "dur": 0.3
+  },
+  {
+   "t": 112.645,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.25,
+   "dur": 0.3
+  },
+  {
+   "t": 112.74,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.25,
+   "dur": 0.3
+  },
+  {
+   "t": 112.75,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": 0.37,
+   "dur": 0.2
+  },
+  {
+   "t": 112.835,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.27,
+   "dur": 0.3
+  },
+  {
+   "t": 112.93,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.29,
+   "dur": 0.3
+  },
+  {
+   "t": 113.025,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.28,
+   "dur": 0.3
+  },
+  {
+   "t": 113.12,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.3,
+   "dur": 0.3
+  },
+  {
+   "t": 113.215,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.35,
+   "dur": 0.3
+  },
+  {
+   "t": 113.31,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.25,
+   "dur": 0.3
+  },
+  {
+   "t": 113.405,
+   "action": "lowtable: clock hand steps one year (tick)",
+   "sound": "tick",
+   "gain_db": -18,
+   "pan": 0.32,
+   "dur": 0.3
+  },
+  {
+   "t": 113.5,
+   "action": "lowtable: flip: 9.5 \u00b7 2025",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.41,
+   "dur": 0.34
+  },
+  {
+   "t": 115.9,
+   "action": "blueprint: cut in: overhead on the glass; the blueprint roll is already running out over it (paper unrolling on glass)",
+   "sound": "receipt",
+   "gain_db": -17,
+   "pan": 0.02,
+   "dur": 0.5
+  },
+  {
+   "t": 116.4,
+   "action": "blueprint: the roll runs out; the free edge drops flat on the glass (soft paper slap)",
+   "sound": "tap",
+   "gain_db": -17.0,
+   "pan": 0.03,
+   "dur": 0.2
+  },
+  {
+   "t": 116.4,
+   "action": "blueprint: the roll runs out; the free edge drops flat on the glass (soft paper slap)",
+   "sound": "heavy",
+   "gain_db": -30,
+   "pan": 0.04,
+   "dur": 0.25
+  },
+  {
+   "t": 116.5,
+   "action": "blueprint: brass pin pressed through the paper into the board (top right)",
+   "sound": "pin",
+   "gain_db": -11,
+   "pan": 0.46,
+   "dur": 0.12
+  },
+  {
+   "t": 116.5,
+   "action": "blueprint: the lamp turns amber (LAMP_81, no EVENT)",
+   "sound": "relay",
+   "gain_db": -24.0,
+   "pan": -0.03,
+   "dur": 0.04
+  },
+  {
+   "t": 116.68,
+   "action": "blueprint: brass pin pressed in (bottom right)",
+   "sound": "pin",
+   "gain_db": -13,
+   "pan": 0.49,
+   "dur": 0.12
+  },
+  {
+   "t": 116.826,
+   "action": "blueprint: map card slides in over the blueprint (card on paper)",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.48,
+   "dur": 0.58
+  },
+  {
+   "t": 117.526,
+   "action": "blueprint: map pin pulled out of the card (small pluck)",
+   "sound": "pin_pull",
+   "gain_db": -16.0,
+   "pan": 0.46,
+   "dur": 0.12
+  },
+  {
+   "t": 118.396,
+   "action": "blueprint: map pin pressed into another block (small push)",
+   "sound": "pin",
+   "gain_db": -16,
+   "pan": 0.44,
+   "dur": 0.12
+  },
+  {
+   "t": 119.466,
+   "action": "blueprint: map card drawn away to the right",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.68,
+   "dur": 0.5
+  },
+  {
+   "t": 121.226,
+   "action": "blueprint: the size label lands on the blueprint (card tap): ABOUT 1,560 SQ FT | 1981",
+   "sound": "slide",
+   "gain_db": -19,
+   "pan": 0.02,
+   "dur": 0.3
+  },
+  {
+   "t": 121.526,
+   "action": "blueprint: the size label lands on the blueprint (card tap): ABOUT 1,560 SQ FT | 1981",
+   "sound": "tap",
+   "gain_db": -17.0,
+   "pan": -0.01,
+   "dur": 0.2
+  },
+  {
+   "t": 122.926,
+   "action": "blueprint: one-foot grid sweeps across the floor (very light chalk or a shimmer)",
+   "sound": "shimmer",
+   "gain_db": -30.0,
+   "pan": -0.04,
+   "dur": 0.95
+  },
+  {
+   "t": 126.886,
+   "action": "blueprint: the lamp turns white (LAMP_14, no EVENT)",
+   "sound": "relay",
+   "gain_db": -24.0,
+   "pan": -0.01,
+   "dur": 0.04
+  },
+  {
+   "t": 126.906,
+   "action": "blueprint: walls slide out (paper slides, a wooden rule) to the 2014 plan",
+   "sound": "slide",
+   "gain_db": -15,
+   "pan": -0.42,
+   "dur": 0.92
+  },
+  {
+   "t": 126.936,
+   "action": "blueprint: walls slide out (paper slides, a wooden rule) to the 2014 plan",
+   "sound": "slide",
+   "gain_db": -17,
+   "pan": 0.39,
+   "dur": 0.89
+  },
+  {
+   "t": 127.376,
+   "action": "blueprint: split-flap: value and year flip together (clack), landing at 127.38: OVER 2,500 SQ FT | 2014",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.29,
+   "dur": 0.39
+  },
+  {
+   "t": 127.526,
+   "action": "blueprint: second car rolls into the new garage bay (tiny, soft)",
+   "sound": "toy_car",
+   "gain_db": -24.0,
+   "pan": 0.35,
+   "dur": 1.01
+  },
+  {
+   "t": 127.826,
+   "action": "blueprint: walls settle",
+   "sound": "tap",
+   "gain_db": -19,
+   "pan": 0.04,
+   "dur": 0.2
+  },
+  {
+   "t": 127.836,
+   "action": "blueprint: walls settle (the wooden rule)",
+   "sound": "knock",
+   "gain_db": -24,
+   "pan": 0.05,
+   "dur": 0.08
+  },
+  {
+   "t": 131.403,
+   "action": "blueprint: walls pull in a little (short paper slide)",
+   "sound": "slide",
+   "gain_db": -17,
+   "pan": -0.01,
+   "dur": 0.7
+  },
+  {
+   "t": 131.473,
+   "action": "blueprint: the size label is pulled up and off the top edge",
+   "sound": "lift",
+   "gain_db": -18.0,
+   "pan": -0.01,
+   "dur": 0.25
+  },
+  {
+   "t": 131.523,
+   "action": "blueprint: the size label is pulled up and off the top edge",
+   "sound": "slide",
+   "gain_db": -18,
+   "pan": -0.02,
+   "dur": 0.85
+  },
+  {
+   "t": 133.203,
+   "action": "blueprint: the lamp turns teal (LAMP_25, no EVENT)",
+   "sound": "relay",
+   "gain_db": -24.0,
+   "pan": 0.01,
+   "dur": 0.04
+  },
+  {
+   "t": 133.353,
+   "action": "blueprint: one square foot scored round with a blade (fine scratch, 0.9 s)",
+   "sound": "blade_score",
+   "gain_db": -20.0,
+   "pan": 0.0,
+   "dur": 0.95
+  },
+  {
+   "t": 137.543,
+   "action": "blueprint: the square foot lifts off the plan (paper peel, then air)",
+   "sound": "lift",
+   "gain_db": -18.0,
+   "pan": -0.01,
+   "dur": 0.25
+  },
+  {
+   "t": 137.643,
+   "action": "blueprint: the square foot lifts off the plan (paper peel, then air) (towards the lens)",
+   "sound": "whoosh",
+   "gain_db": -24,
+   "pan": 0.01,
+   "dur": 1.08
+  },
+  {
+   "t": 138.353,
+   "action": "blueprint: price strip slides out from under it (paper slide)",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.03,
+   "dur": 0.62
+  },
+  {
+   "t": 139.643,
+   "action": "blueprint: price strip grows by nearly 38% (paper pulled, ratchet)",
+   "sound": "ratchet",
+   "gain_db": -18.0,
+   "pan": 0.04,
+   "dur": 0.81
+  },
+  {
+   "t": 140.483,
+   "action": "blueprint: label lands on \"38%\": NEARLY +38% | 2020 TO 2025 (card tap)",
+   "sound": "tap",
+   "gain_db": -17.0,
+   "pan": -0.06,
+   "dur": 0.2
+  },
+  {
+   "t": 146.16,
+   "action": "lowtable: lumber set down (wood on glass, three boards)",
+   "sound": "lumber",
+   "gain_db": -12.0,
+   "pan": -0.28,
+   "dur": 0.33
+  },
+  {
+   "t": 146.94,
+   "action": "lowtable: land parcel slides in; four survey stakes tapped in (x4, 0.09 s apart)",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": -0.33,
+   "dur": 0.4
+  },
+  {
+   "t": 147.24,
+   "action": "lowtable: land parcel slides in; four survey stakes tapped in (x4, 0.09 s apart) (stake 1)",
+   "sound": "knock",
+   "gain_db": -18,
+   "pan": -0.5,
+   "dur": 0.08
+  },
+  {
+   "t": 147.33,
+   "action": "lowtable: land parcel slides in; four survey stakes tapped in (x4, 0.09 s apart) (stake 2)",
+   "sound": "knock",
+   "gain_db": -20,
+   "pan": -0.3,
+   "dur": 0.08
+  },
+  {
+   "t": 147.42,
+   "action": "lowtable: land parcel slides in; four survey stakes tapped in (x4, 0.09 s apart) (stake 3)",
+   "sound": "knock",
+   "gain_db": -18,
+   "pan": -0.26,
+   "dur": 0.08
+  },
+  {
+   "t": 147.51,
+   "action": "lowtable: land parcel slides in; four survey stakes tapped in (x4, 0.09 s apart) (stake 4)",
+   "sound": "knock",
+   "gain_db": -20,
+   "pan": -0.12,
+   "dur": 0.08
+  },
+  {
+   "t": 149.58,
+   "action": "lowtable: three paper buyers stand up (paper, x3) (buyer 1)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": 0.19,
+   "dur": 0.2
+  },
+  {
+   "t": 149.7,
+   "action": "lowtable: three paper buyers stand up (paper, x3) (buyer 2)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": 0.31,
+   "dur": 0.2
+  },
+  {
+   "t": 149.82,
+   "action": "lowtable: three paper buyers stand up (paper, x3) (buyer 3)",
+   "sound": "stand",
+   "gain_db": -22,
+   "pan": 0.4,
+   "dur": 0.2
+  },
+  {
+   "t": 153.71,
+   "action": "lowtable: price tag lifted a notch (thread, small brass click)",
+   "sound": "notch",
+   "gain_db": -16.0,
+   "pan": -0.33,
+   "dur": 0.28
+  },
+  {
+   "t": 154.17,
+   "action": "lowtable: price tag lifted a notch (thread, small brass click)",
+   "sound": "notch",
+   "gain_db": -16.0,
+   "pan": -0.32,
+   "dur": 0.28
+  },
+  {
+   "t": 154.45,
+   "action": "lowtable: price tag lifted a notch (thread, small brass click)",
+   "sound": "notch",
+   "gain_db": -16.0,
+   "pan": -0.27,
+   "dur": 0.28
+  },
+  {
+   "t": 155.7,
+   "action": "lowtable: index tab clipped to the table edge (binder clip snap)",
+   "sound": "clip",
+   "gain_db": -14.0,
+   "pan": 0.44,
+   "dur": 0.25
+  },
+  {
+   "t": 156.05,
+   "action": "lowtable: index tab clipped to the table edge (binder clip snap)",
+   "sound": "clip",
+   "gain_db": -14.0,
+   "pan": 0.45,
+   "dur": 0.25
+  },
+  {
+   "t": 156.45,
+   "action": "lowtable: index tab clipped to the table edge (binder clip snap)",
+   "sound": "clip",
+   "gain_db": -14.0,
+   "pan": 0.53,
+   "dur": 0.25
+  },
+  {
+   "t": 159.84,
+   "action": "lowtable: the lamp warms to 1970 gold (era_mix, no EVENT)",
+   "sound": "relay",
+   "gain_db": -24.0,
+   "pan": -0.01,
+   "dur": 0.04
+  },
+  {
+   "t": 160.14,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": -0.3,
+   "dur": 0.2
+  },
+  {
+   "t": 160.44,
+   "action": "lowtable: bundle of pay lands on the stack (1970)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": -0.31,
+   "dur": 0.33
+  },
+  {
+   "t": 160.74,
+   "action": "lowtable: bundle of pay lands on the stack (1970)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": -0.34,
+   "dur": 0.33
+  },
+  {
+   "t": 161.04,
+   "action": "lowtable: bundle of pay lands on the stack (1970)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": -0.31,
+   "dur": 0.33
+  },
+  {
+   "t": 161.04,
+   "action": "lowtable: flip: 2.7 \u00b7 1970",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": -0.32,
+   "dur": 0.34
+  },
+  {
+   "t": 165.12,
+   "action": "lowtable: the lamp turns 2025 teal (era_mix, no EVENT)",
+   "sound": "relay",
+   "gain_db": -24.0,
+   "pan": 0.0,
+   "dur": 0.04
+  },
+  {
+   "t": 165.32,
+   "action": "lowtable: bundle of pay lands on the stack (2025)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": 0.34,
+   "dur": 0.33
+  },
+  {
+   "t": 165.62,
+   "action": "lowtable: bundle of pay lands on the stack (2025)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": 0.31,
+   "dur": 0.33
+  },
+  {
+   "t": 165.62,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": 0.29,
+   "dur": 0.2
+  },
+  {
+   "t": 165.92,
+   "action": "lowtable: bundle of pay lands on the stack (2025)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": 0.3,
+   "dur": 0.33
+  },
+  {
+   "t": 166.22,
+   "action": "lowtable: bundle of pay lands on the stack (2025)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": 0.28,
+   "dur": 0.33
+  },
+  {
+   "t": 166.52,
+   "action": "lowtable: bundle of pay lands on the stack (2025)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": 0.25,
+   "dur": 0.33
+  },
+  {
+   "t": 166.52,
+   "action": "lowtable: flip: 4.8 \u00b7 2025",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.35,
+   "dur": 0.34
+  },
+  {
+   "t": 171.384,
+   "action": "single_pay: footstep, his (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": -0.5,
+   "dur": 0.348
+  },
+  {
+   "t": 171.861,
+   "action": "single_pay: footstep, his (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": -0.36,
+   "dur": 0.33
+  },
+  {
+   "t": 172.402,
+   "action": "single_pay: footstep, his (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": -0.22,
+   "dur": 0.338
+  },
+  {
+   "t": 174.511,
+   "action": "single_pay: he lifts his pay envelope (paper)",
+   "sound": "rustle",
+   "gain_db": -22,
+   "pan": -0.17,
+   "dur": 0.35
+  },
+  {
+   "t": 177.041,
+   "action": "single_pay: stone numerals light one by one, 1 to 5 (soft ticks, every 0.27 s)",
+   "sound": "light_ticks",
+   "gain_db": -24.0,
+   "pan": 0.06,
+   "dur": 1.75
+  },
+  {
+   "t": 178.567,
+   "action": "single_pay: sign flaps turn (two turns), landing 5.2 . 1970 at 178.567",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.39,
+   "dur": 0.413
+  },
+  {
+   "t": 179.561,
+   "action": "single_pay: light turns from gold to teal",
+   "sound": "relay",
+   "gain_db": -22,
+   "pan": 0.04,
+   "dur": 0.04
+  },
+  {
+   "t": 179.75,
+   "action": "single_pay: the house slides away up the walk (paper on paper, 1.35 s); stones laid under it",
+   "sound": "slide_track",
+   "gain_db": -15.0,
+   "pan": 0.01,
+   "dur": 1.7
+  },
+  {
+   "t": 180.3,
+   "action": "single_pay: sign flaps turn, landing 11.5 . 2025 at 180.300",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.36,
+   "dur": 0.406
+  },
+  {
+   "t": 181.101,
+   "action": "single_pay: the house settles at eleven and a half (soft thud)",
+   "sound": "heavy",
+   "gain_db": -24,
+   "pan": -0.02,
+   "dur": 0.25
+  },
+  {
+   "t": 181.12,
+   "action": "single_pay: he lowers the envelope (paper)",
+   "sound": "rustle",
+   "gain_db": -23,
+   "pan": -0.17,
+   "dur": 0.3
+  },
+  {
+   "t": 182.05,
+   "action": "single_pay: he turns and walks off",
+   "sound": "cloth",
+   "gain_db": -28,
+   "pan": -0.23,
+   "dur": 0.4
+  },
+  {
+   "t": 182.2,
+   "action": "single_pay: light back to gold",
+   "sound": "relay",
+   "gain_db": -22,
+   "pan": -0.05,
+   "dur": 0.04
+  },
+  {
+   "t": 182.3,
+   "action": "single_pay: sign flaps turn to blank",
+   "sound": "flip",
+   "gain_db": -16,
+   "pan": 0.36,
+   "dur": 0.407
+  },
+  {
+   "t": 182.3,
+   "action": "single_pay: the house slides back down the walk to 8.8 (1.1 s)",
+   "sound": "slide_track",
+   "gain_db": -15.0,
+   "pan": -0.0,
+   "dur": 1.45
+  },
+  {
+   "t": 182.753,
+   "action": "single_pay: footstep, his (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": -0.14,
+   "dur": 0.36
+  },
+  {
+   "t": 183.25,
+   "action": "single_pay: footstep, his (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": -0.31,
+   "dur": 0.36
+  },
+  {
+   "t": 183.365,
+   "action": "single_pay: footstep, her (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -17,
+   "pan": -0.56,
+   "dur": 0.355
+  },
+  {
+   "t": 183.73,
+   "action": "single_pay: footstep, his (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": -0.31,
+   "dur": 0.36
+  },
+  {
+   "t": 183.821,
+   "action": "single_pay: footstep, her (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -17,
+   "pan": -0.34,
+   "dur": 0.348
+  },
+  {
+   "t": 184.21,
+   "action": "single_pay: footstep, his (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": -0.46,
+   "dur": 0.353
+  },
+  {
+   "t": 184.339,
+   "action": "single_pay: footstep, her (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -17,
+   "pan": -0.24,
+   "dur": 0.34
+  },
+  {
+   "t": 184.385,
+   "action": "single_pay: stone numerals light 1 to 8 (soft ticks, every 0.10 s)",
+   "sound": "light_ticks",
+   "gain_db": -24.0,
+   "pan": 0.05,
+   "dur": 1.2
+  },
+  {
+   "t": 184.389,
+   "action": "single_pay: she lifts her pay envelope (paper)",
+   "sound": "rustle",
+   "gain_db": -22,
+   "pan": -0.15,
+   "dur": 0.35
+  },
+  {
+   "t": 184.775,
+   "action": "single_pay: footstep, his (sidewalk)",
+   "sound": "footstep",
+   "gain_db": -16,
+   "pan": -0.55,
+   "dur": 0.331
+  },
+  {
+   "t": 185.333,
+   "action": "single_pay: sign flaps turn, landing 8.8 . 1970 at 185.333",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.37,
+   "dur": 0.415
+  },
+  {
+   "t": 189.255,
+   "action": "single_pay: light turns from gold to teal",
+   "sound": "relay",
+   "gain_db": -22,
+   "pan": -0.01,
+   "dur": 0.04
+  },
+  {
+   "t": 189.4,
+   "action": "single_pay: the house slides up the walk and out of the top of the frame (1.2 s)",
+   "sound": "slide_track",
+   "gain_db": -15.0,
+   "pan": -0.03,
+   "dur": 1.55
+  },
+  {
+   "t": 189.6,
+   "action": "single_pay: sign flaps turn, landing NEARLY 14 . 2025 at 189.600",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": 0.39,
+   "dur": 0.402
+  },
+  {
+   "t": 190.62,
+   "action": "single_pay: she steps back (one footstep, scuff)",
+   "sound": "scuff",
+   "gain_db": -19.0,
+   "pan": -0.22,
+   "dur": 0.22
+  },
+  {
+   "t": 190.95,
+   "action": "single_pay: footstep, hers (the step back lands)",
+   "sound": "footstep",
+   "gain_db": -17,
+   "pan": -0.15,
+   "dur": 0.335
+  },
+  {
+   "t": 194.597,
+   "action": "dollhouse: the middle of the house front lifts and flies up and out (card, a soft whoosh)",
+   "sound": "lift",
+   "gain_db": -18.0,
+   "pan": 0.01,
+   "dur": 0.25
+  },
+  {
+   "t": 194.647,
+   "action": "dollhouse: the middle of the house front lifts and flies up and out (card, a soft whoosh)",
+   "sound": "whoosh",
+   "gain_db": -24,
+   "pan": 0.0,
+   "dur": 0.7
+  },
+  {
+   "t": 195.187,
+   "action": "dollhouse: the roof line glows (\"roof\")",
+   "sound": "window_on",
+   "gain_db": -24,
+   "pan": 0.05,
+   "dur": 0.6
+  },
+  {
+   "t": 196.337,
+   "action": "dollhouse: they look up at each other",
+   "sound": "cloth",
+   "gain_db": -29,
+   "pan": -0.05,
+   "dur": 0.35
+  },
+  {
+   "t": 201.504,
+   "action": "dollhouse: both reach to the middle of the table, envelopes in hand (paper)",
+   "sound": "cloth",
+   "gain_db": -30,
+   "pan": 0.03,
+   "dur": 0.3
+  },
+  {
+   "t": 201.554,
+   "action": "dollhouse: both reach to the middle of the table, envelopes in hand (paper)",
+   "sound": "rustle",
+   "gain_db": -24,
+   "pan": -0.04,
+   "dur": 0.3
+  },
+  {
+   "t": 201.844,
+   "action": "dollhouse: two envelopes laid flat side by side on the table (two soft taps, 0.03 s apart)",
+   "sound": "envelope",
+   "gain_db": -13.0,
+   "pan": -0.2,
+   "dur": 0.33
+  },
+  {
+   "t": 201.874,
+   "action": "dollhouse: two envelopes laid flat side by side on the table (two soft taps, 0.03 s apart)",
+   "sound": "envelope",
+   "gain_db": -14,
+   "pan": 0.14,
+   "dur": 0.33
+  },
+  {
+   "t": 202.1,
+   "action": "dollhouse: the left front window lights",
+   "sound": "window_on",
+   "gain_db": -20.0,
+   "pan": -0.3,
+   "dur": 0.6
+  },
+  {
+   "t": 202.2,
+   "action": "dollhouse: the right front window lights",
+   "sound": "window_on",
+   "gain_db": -20.0,
+   "pan": 0.28,
+   "dur": 0.6
+  },
+  {
+   "t": 210.37,
+   "action": "lowtable: lamp warms to amber (1981)",
+   "sound": "relay",
+   "gain_db": -22,
+   "pan": 0.06,
+   "dur": 0.04
+  },
+  {
+   "t": 213.95,
+   "action": "lowtable: bundle of pay lands on the stack (1981)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": 0.02,
+   "dur": 0.33
+  },
+  {
+   "t": 213.95,
+   "action": "lowtable: flip tab stands up (blank)",
+   "sound": "stand",
+   "gain_db": -20.0,
+   "pan": 0.04,
+   "dur": 0.2
+  },
+  {
+   "t": 214.25,
+   "action": "lowtable: bundle of pay lands on the stack (1981)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": -0.03,
+   "dur": 0.33
+  },
+  {
+   "t": 214.55,
+   "action": "lowtable: bundle of pay lands on the stack (1981)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": -0.0,
+   "dur": 0.33
+  },
+  {
+   "t": 214.85,
+   "action": "lowtable: bundle of pay lands on the stack (1981)",
+   "sound": "bundle",
+   "gain_db": -12.0,
+   "pan": -0.04,
+   "dur": 0.33
+  },
+  {
+   "t": 214.85,
+   "action": "lowtable: flip: 3.6 \u00b7 1981",
+   "sound": "flip",
+   "gain_db": -12.0,
+   "pan": -0.05,
+   "dur": 0.34
+  },
+  {
+   "t": 217.61,
+   "action": "lowtable: chapter two card slides onto the glass (paper slide)",
+   "sound": "slide",
+   "gain_db": -13.0,
+   "pan": 0.03,
+   "dur": 0.67
+  }
+ ]
+}

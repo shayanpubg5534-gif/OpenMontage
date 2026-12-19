@@ -16,10 +16,15 @@ stack an F major chord and then lift the price tag a notch at a time), gravity f
 basses, the wall's half steps, darker and lower for the woman), warmth for the couple (two piano voices in thirds),
 and a pause and a short open phrase under the chapter card.
 
-Picture cues the score follows are in CUES (film seconds); the narration's word times come from common.word. Give a
-JSON file {cue name: seconds or [seconds, ...]} with --cues to re-cue to the picture's real EVENTS.
+Picture cues the score follows are in CUES (film seconds). By default they are read live from the picture modules
+(events_a.score_cues(): the module EVENTS and timing constants), so a re-run follows any later fix to the picture; a
+cue the picture does not give keeps its default here (the narration's word times, from common.word). A JSON file
+{cue name: seconds or [seconds, ...]} given with --cues overrides both; --no-live uses the defaults alone.
+TRIM (dB, by film time) rebalances a stem against the approved opening through its channel volume (CC7).
 
-    PYTHONPATH=/dev/shm/pylib python3 score_a.py OUT_DIR [--cues cues.json]
+    LD_LIBRARY_PATH=/home/user/el_lab/showcase_lib/eglshim PYTHONPATH=/home/user/el_lab/showcase_lib:/dev/shm/pylib \
+        python3 score_a.py OUT_DIR [--cues cues.json] [--no-live] [--stems a,b]
+    python3 score_a.py calibrate OUT_DIR      (stem gains against the approved stems; the harp against the blueprint's bed)
       -> score_<stem>.mid (and score_all.mid), score_<stem>_dry.flac, score_<stem>_wet.flac, score.wav, score_report.json
 """
 import json
@@ -100,6 +105,21 @@ CUES = {
     'card2': 218.10,                                    # CHAPTER TWO slides onto the glass
 }
 
+# ---- the rebalance against the approved opening (dB by film time, through each channel's volume, CC7) -------------------
+# strings: 66 to 82 s sat 2 to 6 dB over the approved stem (68 to 72 the most); the wall cello (26.9 to 38.6) 4 to 5 dB
+# under it, and 4 dB over it where the couple's shot begins.
+TRIM = {
+    'strings': [(65.8, 0), (66.6, -2), (67.8, -2), (68.2, -5.5), (71.8, -5.5), (72.2, -4), (73.8, -4), (74.2, -3), (75.8, -3),
+                (76.2, -2), (77.8, -2), (78.3, 0), (79.7, 0), (80.2, -3), (81.8, -3), (82.3, 0)],
+    'cello': [(28.8, 0), (29.8, 4.2), (38.5, 4.2), (39.0, 0), (53.2, 0), (53.7, -4), (55.6, -4), (56.0, 0)],
+}
+
+
+def upper_db(note):
+    """The piano's upper register, 3 to 5 dB down (the Mellow Grand speaks brighter up there than the approved piano);
+    its C5 sample a further 3 dB (measured note by note against the approved stem over the opening)."""
+    return float(np.interp(note, [64, 69, 74], [0.0, -3.0, -5.0])) - (3.0 if note == 72 else 0.0)
+
 # ---- instruments -------------------------------------------------------------------------------------------------------
 # stem -> list of channels: (bank, program, lowest note, highest note, pan, volume CC7, expressive)
 # expressive presets (MuseScore General's "Expr." banks) take their dynamics from CC2; the others from CC11.
@@ -150,22 +170,21 @@ def opening(C):
         return crane(t) if 38.6 <= t <= 45.43 else t
     for stem in approved.STEMS:
         for (t, d, note, vel) in approved.NOTES[stem]:
-            if t >= 84.55 and stem in ('strings', 'cello', 'piano'):
-                continue                                    # the first tick's chord is re-voiced below
             if 55.2 <= t < 60.35 and stem in ('strings', 'piano', 'celesta'):
                 continue                                    # the door chord on the couple is re-cued below
             t2 = moved(t)
             d2 = moved(t + d) - t2 if 38.6 <= t <= 45.43 else d
-            if 60.5 <= t < 63.5:
-                vel = min(127, vel + 8)                     # the title: the new instruments speak ~3 dB softer here
+            if 60.5 <= t < 63.5 and stem == 'piano':
+                vel = min(127, vel + 8)                     # the title: the new piano speaks ~3 dB softer here
+            if stem == 'piano' and vel <= 31:
+                vel = vel * 0.6                             # the approved piano's soft layer (below velocity 32) sat ~9 dB
+                                                            # under its next; the Mellow Grand's does not: the echoes stay soft
             NOTES[stem].append((t2, d2, note, vel))
         for (t, v) in approved.EXPR[stem]:
-            if stem in ('strings', 'cello') and t >= 84.5:
-                continue
+            if stem in ('strings', 'cello') and t >= 87.9:
+                continue                                    # the bloom hands over to chapter 1 (see chapter1)
             if stem == 'strings' and 55.2 <= t <= 60.4:
                 continue
-            if stem == 'strings' and 60.5 <= t < 63.5:
-                v = min(127, v * 1.15)
             EXPR[stem].append((moved(t), v))
 
     # the median (8.83 to 17.0): the windows go dark in pairs from both ends; the notes close in from both registers
@@ -184,19 +203,16 @@ def opening(C):
     # the couple (54.6 to 60.4): her window lights the door chord's lower half, his the upper half; the full chord
     # blooms when they look at their door, and the celesta answers the tabs DOOR IN 1987 / DOOR IN 2025.
     w1, w2, dr, tb = C['couple_win1'], C['couple_win2'], C['couple_door'], C['couple_tabs']
-    add('piano', w1, 4.6, 'Bb2 F3 A3', 40, roll=0.09)
-    add('piano', w2, 3.4, 'C4 E4', 38, roll=0.11)
+    tb = list(tb) if isinstance(tb, (list, tuple)) else [tb]
+    add('piano', w1, 4.6, 'Bb2 F3 A3', 37, roll=0.09)
+    add('piano', w2, 3.4, 'C4 E4', 35, roll=0.11)
     add('strings', w1 + 0.05, 60.40 - w1, 'Bb2 F3', 46)
     add('strings', w2 + 0.05, 60.40 - w2, 'A3 C4 E4', 46)
     swell('strings', [(w1 - 0.2, 14), (w2, 48), (dr + 0.4, 76), (59.6, 68), (60.4, 30)])
-    add('celesta', tb, 1.9, 'E6', 24)
+    for i, t in enumerate(tb):                               # DOOR IN 1987, then DOOR IN 2025: E, then C under it
+        add('celesta', t, 1.9 - 0.3 * i, ('E6', 'C6')[i % 2], 24 - 3 * i)
 
-    # the first tick (84.6): the approved resolved chord, now short, because the narration goes on at 84.87
-    add('piano', 84.62, 2.4, 'D2 A2 D3 F3 A3 E4', 44, roll=0.06, human=False)
-    add('strings', 84.62, 1.9, 'D3 A3 D4 F4 A4', 46, human=False)
-    swell('strings', [(84.55, 30), (85.25, 50), (86.3, 28)])
-    add('cello', 84.62, 1.9, 'D2', 44, human=False)
-    swell('cello', [(84.50, 40), (85.30, 56), (86.40, 26)])
+    # the first tick (84.6): the approved bloom, kept whole (the approved notes and swells above), handed to chapter 1
 
 
 # ---- chapter 1 -----------------------------------------------------------------------------------------------------------
@@ -219,8 +235,8 @@ def clock(arrive, steps, landing, gap=0.45, last_gap=None, vel=(32, 40), short=N
 def chapter1(C):
     # ---- 1970 (84.87 to 100.95): gold, F major; the middle is A4; the 1970 clock figure lands on "5.4" ------------------
     g = C['c1_gold'] + 0.85
-    swell('strings', [(g - 0.3, 22), (g + 1.6, 40), (C['c1_clock_54'] - 3.4, 36), (C['c1_clock_54'] + 0.6, 48), (100.4, 40), (101.0, 26)])
-    swell('cello', [(g - 0.3, 24), (g + 1.8, 46), (99.5, 40), (101.0, 20)])
+    swell('strings', [(max(g + 1.6, 86.9), 40), (C['c1_clock_54'] - 3.4, 36), (C['c1_clock_54'] + 0.6, 48), (100.4, 40), (101.0, 26)])
+    swell('cello', [(max(g + 1.8, 87.0), 46), (99.5, 40), (101.0, 20)])
     h70, p70, k54 = C['c1_house_70'], C['c1_pin_70'], C['c1_clock_54']
     for a, b, ch in ((g, h70, 'F3 C4 A4'), (h70, h70 + 2.25, 'F3 Bb3 D4'), (h70 + 2.25, p70, 'F3 C4 A4'), (p70, k54 - 3.05, 'E3 C4 G4'),
                      (k54 - 3.05, k54, 'F3 Bb3 D4'), (k54, 101.0, 'F3 C4 A4')):
@@ -469,6 +485,14 @@ def midi_events(stem):
         ev.append((0.0, 0, mido.Message('control_change', control=0, value=bank, channel=ch)))
         ev.append((0.0, 0, mido.Message('program_change', program=prog, channel=ch)))
         ev.append((0.0, 0, mido.Message('control_change', control=7, value=vol, channel=ch)))
+        if TRIM.get(stem):                                     # the rebalance: channel volume ~ 40 log10(CC7/127) dB
+            pts = TRIM[stem]
+            last = vol
+            for t in np.arange(pts[0][0], pts[-1][0] + 0.05, 0.05):
+                v = int(round(min(127, max(1, vol * 10 ** (np.interp(t, [a for a, _ in pts], [b for _, b in pts]) / 40)))))
+                if v != last:
+                    ev.append((float(t), 1, mido.Message('control_change', control=7, value=v, channel=ch)))
+                    last = v
         ev.append((0.0, 0, mido.Message('control_change', control=10, value=int(64 + 63 * pan), channel=ch)))
         ev.append((0.0, 0, mido.Message('control_change', control=64, value=0, channel=ch)))
         if expr:
@@ -512,6 +536,7 @@ def midi_events(stem):
         ch = channel_of(stem, note)
         if stem == 'piano':                                    # the Mellow Grand's upper register speaks louder than
             vel = vel * (0.80 if note >= 72 else 0.92 if note >= 60 else 1.0 if note >= 48 else 1.15)   # the GM piano's
+            vel = vel * 10 ** (upper_db(note) / 40)
         per.setdefault((ch, note), []).append([t, min(t + d, DUR), max(1, min(127, int(round(vel))))])
     for (ch, note), lst in per.items():
         for a, b in zip(lst, lst[1:]):
@@ -560,11 +585,32 @@ def write_all_midi(path):
     mid.save(path)
 
 
+def hall_ir(seed, rt60=2.4):
+    """score.hall's impulse response, built exactly as score.hall builds it (applied here by overlap-add)."""
+    rng = np.random.default_rng(seed)
+    n = int(3.6 * SR)
+    t = np.arange(n) / SR
+    lo = synth.band(rng.standard_normal(n), 120, 1400) * np.exp(-t * 6.91 / rt60)
+    hi = synth.band(rng.standard_normal(n), 1400, 7000) * np.exp(-t * 6.91 / (0.55 * rt60))
+    ir = np.concatenate([np.zeros(int(0.028 * SR)), (lo + 0.7 * hi) * synth.smooth(t / 0.06)])
+    return ir / np.sqrt((ir ** 2).sum())
+
+
+def lowpass(x, fc):
+    """score.lowpass, a channel at a time (in place)."""
+    f = np.fft.rfftfreq(len(x), 1.0 / SR)
+    g = 1.0 / np.sqrt(1.0 + (f / fc) ** 4)
+    for c in range(x.shape[1]):
+        x[:, c] = np.fft.irfft(np.fft.rfft(x[:, c]) * g, len(x))
+    return x
+
+
 def fluid(mid_path, wav_path):
     env = dict(os.environ, LD_LIBRARY_PATH=FLUID_LIB)
     subprocess.run([FLUID, '-ni', '-q', '-g', '0.5', '-R', '0', '-C', '0', '-r', str(SR), '-o', 'audio.file.format=float', '-F', wav_path, SF2, mid_path],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
     a, sr = sf.read(wav_path, always_2d=True)
+    open(wav_path, 'w').close()                                # the scratch render is emptied once read
     assert sr == SR
     out = np.zeros((int(round(DUR * SR)), 2))
     m = min(len(a), len(out))
@@ -578,8 +624,26 @@ GAIN = {'piano': 1.0, 'celesta': 0.55, 'strings': 0.85, 'cello': 0.95, 'pizz': 0
 GAIN_FILE = os.path.join(HERE, 'score_a_gains.json')
 
 
-def load_cues(path):
+LIVE = {}
+
+
+def live_cues(out_dir):
+    """The cues the picture gives (events_a.score_cues()), read in a separate process (the picture modules are large)
+    and kept in OUT_DIR/cues_from_picture.json; {} if the picture modules cannot be imported."""
+    path = os.path.join(out_dir or '.', 'cues_from_picture.json')
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'events_a.py'), 'cues', path], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if r.returncode != 0 or not os.path.exists(path):
+        print('score_a: live cues unavailable (%s); using the defaults' % r.stderr.strip().splitlines()[-1:])
+        return {}
+    return {k: v for k, v in json.load(open(path)).items() if k in CUES}
+
+
+def load_cues(path, live=True, out_dir=None):
     C = dict(CUES)
+    LIVE.clear()
+    if live:
+        LIVE.update(live_cues(out_dir))
+        C.update(LIVE)
     if path:
         for k, v in json.load(open(path)).items():
             if k not in C:
@@ -588,22 +652,22 @@ def load_cues(path):
     return C
 
 
-def compose(cues_path=None):
+def compose(cues_path=None, live=True, out_dir=None):
     for d in (NOTES, EXPR):
         for k in d:
             d[k].clear()
     for k in approved.NOTES:
         approved.NOTES[k].clear()
         approved.EXPR[k].clear()
-    C = load_cues(cues_path)
+    C = load_cues(cues_path, live, out_dir)
     opening(C)
     chapter1(C)
     return C
 
 
-def build(out_dir, cues_path=None, stems=None):
+def build(out_dir, cues_path=None, stems=None, live=True):
     os.makedirs(out_dir, exist_ok=True)
-    C = compose(cues_path)
+    C = compose(cues_path, live, out_dir)
     gains = dict(GAIN)
     if os.path.exists(GAIN_FILE):
         gains.update(json.load(open(GAIN_FILE)))
@@ -629,39 +693,66 @@ def build(out_dir, cues_path=None, stems=None):
         mp = os.path.join(out_dir, 'score_%s.mid' % stem)
         write_midi(stem, mp)
         raw = fluid(mp, os.path.join(out_dir, '_fluid_%s.wav' % stem))
-        dry = approved.lowpass(raw, TONE[stem])
-        rev = np.stack([approved.hall(dry[:, 0], 40 + 2 * i), approved.hall(dry[:, 1], 41 + 2 * i)], axis=1)[:len(dry)]
+        from scipy.signal import oaconvolve
+        dry = lowpass(raw, TONE[stem])
+        rev = np.stack([oaconvolve(dry[:, 0], hall_ir(40 + 2 * i))[:len(dry)], oaconvolve(dry[:, 1], hall_ir(41 + 2 * i))[:len(dry)]], axis=1)
         rev *= np.sqrt(np.mean(dry ** 2) / (np.mean(rev ** 2) + 1e-12))
         s = (dry * (1 - WET[stem]) + rev * WET[stem]) * gains[stem] * tail
+        del rev
         sf.write(os.path.join(out_dir, 'score_%s_dry.flac' % stem), np.clip(dry * gains[stem] * tail, -1, 1), SR, subtype='PCM_24')
         sf.write(os.path.join(out_dir, 'score_%s_wet.flac' % stem), np.clip(s, -1, 1), SR, subtype='PCM_24')
         mix += s
         info[stem] = {'notes': len(NOTES[stem]), 'peak_dbfs': round(float(20 * np.log10(np.abs(s).max() + 1e-12)), 1), 'gain': gains[stem]}
     sf.write(os.path.join(out_dir, 'score.wav'), mix.astype(np.float32), SR, subtype='FLOAT')
-    json.dump({'cues': C, 'stems': info, 'soundfont': SF2}, open(os.path.join(out_dir, 'score_report.json'), 'w'), indent=1)
+    json.dump({'cues': C, 'cues_from_picture': sorted(LIVE), 'cues_default': sorted(k for k in C if k not in LIVE), 'trim_db': TRIM,
+               'stems': info, 'soundfont': SF2}, open(os.path.join(out_dir, 'score_report.json'), 'w'), indent=1)
     return mix
 
 
 def calibrate(out_dir, ref_dir='/dev/shm/w/sound_a/ref'):
-    """Match each stem's loudness over 0 to 84.5 s to the approved stem's (ref score_<stem>_wet.flac), as RMS over
-    the windows where the approved stem sounds. Writes score_a_gains.json next to this file."""
+    """Match each stem's loudness over 0 to 84.5 s to the approved stem's (ref score_<stem>_wet.flac): the median of the
+    level differences in 2 s windows where the approved stem sounds (what is heard: a passage, not a decaying tail; and
+    no single passage decides). Writes score_a_gains.json next to this file."""
     gains = {}
+    used = json.load(open(os.path.join(out_dir, 'score_report.json')))['stems']        # the gains the renders carry
     for stem in ('piano', 'strings', 'cello', 'pizz', 'celesta'):
         ref, _ = sf.read(os.path.join(ref_dir, 'score_%s_wet.flac' % stem), always_2d=True)
         new, _ = sf.read(os.path.join(out_dir, 'score_%s_wet.flac' % stem), always_2d=True)
         m = int(84.5 * SR)
-        win = SR // 10
+        win = 2 * SR
         r = np.sqrt((ref[:m].mean(1)[:m // win * win].reshape(-1, win) ** 2).mean(1))
         x = np.sqrt((new[:m].mean(1)[:m // win * win].reshape(-1, win) ** 2).mean(1))
         act = (r > r.max() * 10 ** (-40 / 20)) & (x > 1e-7)
-        cur = json.load(open(GAIN_FILE)).get(stem, GAIN[stem]) if os.path.exists(GAIN_FILE) else GAIN[stem]
-        # the mean of the level differences in dB, window by window: no single loud chord decides the stem's level
-        ratio = 10 ** (np.mean(20 * np.log10(r[act] / x[act])) / 20)
+        cur = used[stem]['gain']
+        ratio = 10 ** (np.median(20 * np.log10(r[act] / x[act])) / 20)
         gains[stem] = round(float(cur * ratio), 4)
         print('%-8s approved %.1f dB, new %.1f dB -> gain %.3f' % (stem, 20 * np.log10(np.sqrt((r[act] ** 2).mean())), 20 * np.log10(np.sqrt((x[act] ** 2).mean())), gains[stem]))
+    gains['harp'] = calibrate_harp(out_dir)
     old = json.load(open(GAIN_FILE)) if os.path.exists(GAIN_FILE) else {}
     old.update(gains)
     json.dump(old, open(GAIN_FILE, 'w'), indent=1)
+
+
+def calibrate_harp(out_dir, lift_db=3.0):
+    """The harp has no approved stem. Its two chords (the blueprint unrolled; "2,500") are accents: each chord's loudest
+    half second sits lift_db over the blueprint's bed (strings, cello, pizzicato: their median half-second level over
+    the same shot) -> the harp's gain."""
+    win = SR // 2
+    a, b = int(115.9 * SR), int(142.2 * SR)
+
+    def lv(x):
+        x = x[a:b].mean(1)
+        k = len(x) // win
+        return np.sqrt((x[:k * win].reshape(k, win) ** 2).mean(1)) + 1e-12
+    bed = sum(sf.read(os.path.join(out_dir, 'score_%s_wet.flac' % s), always_2d=True)[0] for s in ('strings', 'cello', 'pizz'))
+    harp, _ = sf.read(os.path.join(out_dir, 'score_harp_wet.flac'), always_2d=True)
+    hb, hh = lv(bed), lv(harp)
+    target = 20 * np.log10(np.median(hb)) + lift_db
+    peaks = np.sort(hh)[-2:]                                   # the two chords
+    cur = json.load(open(os.path.join(out_dir, 'score_report.json')))['stems']['harp']['gain']
+    g = round(float(cur * 10 ** ((target - 20 * np.log10(peaks.mean())) / 20)), 4)
+    print('harp     bed %.1f dB, chords %.1f dB -> gain %.3f (chords %.0f dB over the bed)' % (20 * np.log10(np.median(hb)), 20 * np.log10(peaks.mean()), g, lift_db))
+    return g
 
 
 if __name__ == '__main__':
@@ -671,6 +762,9 @@ if __name__ == '__main__':
         i = args.index('--cues')
         cues = args[i + 1]
         del args[i:i + 2]
+    live = '--no-live' not in args
+    if not live:
+        args.remove('--no-live')
     stems = None
     if '--stems' in args:
         i = args.index('--stems')
@@ -679,5 +773,5 @@ if __name__ == '__main__':
     if args and args[0] == 'calibrate':
         calibrate(args[1])
     else:
-        m = build(args[0], cues, stems)
+        m = build(args[0], cues, stems, live)
         print('score peak %.1f dBFS' % (20 * np.log10(np.abs(m).max() + 1e-12)))
