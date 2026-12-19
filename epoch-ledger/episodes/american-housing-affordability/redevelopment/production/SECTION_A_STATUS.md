@@ -28,6 +28,18 @@ Updated December 19, 2026, 12:20 UTC. Read with `SECTION_A_PLAN.md`, `SECTION_A_
 - Not yet done: review of the builders' stills, integration, the 1080p render, QC, backup to the renders repository
   (`ep006-housing/redevelopment/finalA/`), delivery, then the stop for the user's review.
 
+## Native 1440p and the memory ceiling (17:45 UTC)
+
+- The user's correction (`USER_NOTES_2026-12-19_1440p.md`): final masters are native 2560 x 1440, 30 fps. The 1080p render
+  of section A (6.9 GB in `section_a/work/1920x1080`, `work/master_clean.mp4`, `work/captioned_picture.mp4.part.mp4`,
+  `EP006_sectionA_master.mkv`) is superseded; deleting it is waiting for the user's approval.
+- The shell's memory cgroup (v1, `/sys/fs/cgroup/memory/process_api/<id>/claude-code-bash`) is limited to 13.35 GiB, and
+  files written to /dev/shm from the shell count against it as shmem. A 1440p render process holds 1.4 to 2.4 GB; 1440p
+  chunks are about 90 MB each (4.5 GB for section A); the captioned master will be about 3.5 to 4 GB. Guard renders on
+  `memory.usage_in_bytes` against `memory.limit_in_bytes` there, not on /proc/meminfo (that guard missed two OOM kills).
+- 1440p chunks done: 0, 120, 240, 360 and 3360 to 5759 (24 of 56). To do: chunks 4 to 27 and 48 to 55.
+- Next section: plan the work area per section (render, assemble, back up, then clear that section's intermediates).
+
 ## Commands
 
     cd <clone>/epoch-ledger/episodes/american-housing-affordability/redevelopment/production
