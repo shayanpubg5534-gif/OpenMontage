@@ -319,7 +319,7 @@ def cluster(b, t, ctx):
 
 def two_sides(b, t, ctx):
     """823.02 to 842.44: what research found is a single sheet with two sides: one side (may have contributed to higher
-    prices and rents, mostly where they concentrated), turned over (helped stabilize some struggling neighbourhoods).
+    prices and rents, mostly where they concentrated), turned over (helped stabilize some struggling neighborhoods).
     The 2020s: a blank sheet, dashed: not measured."""
     t0 = 823.02
     c = b.begin((960, 520, 1.0))
@@ -337,7 +337,7 @@ def two_sides(b, t, ctx):
         K.text(c, 'mostly where they concentrated', 0, 56, 26, K.INK, 1, K.F_CRIMSON, 'center')
     else:
         K.text(c, 'ALSO HELPED STABILIZE', 0, -40, 34, K.INK, 1, K.F_INTER_B, 'center', 2)
-        K.text(c, 'some struggling neighbourhoods', 0, 20, 26, K.INK, 1, K.F_CRIMSON, 'center')
+        K.text(c, 'some struggling neighborhoods', 0, 20, 26, K.INK, 1, K.F_CRIMSON, 'center')
     c.restore()
     c.restore()
     K.label_card(c, 760, 200, ['THE RESEARCH GAO REVIEWED'], 26, rot=-1)

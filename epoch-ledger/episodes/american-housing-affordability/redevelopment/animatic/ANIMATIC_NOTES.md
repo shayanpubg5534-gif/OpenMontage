@@ -6,13 +6,13 @@ The user's message is in `USER_MESSAGE_2026-12-19.md`.
 
 ## What you are looking at
 
-- **Two kinds of picture, labelled in the bottom-right corner of every frame.**
+- **Two kinds of picture, labeled in the bottom-right corner of every frame.**
   - *APPROVED OPENING, low-res*: the approved opening's own production code, rendered at the animatic size, wherever its staging stays (17 to 35 s, 41.9 to 54.6 s, 63.5 to 84.9 s, and the three table shots once their photographs are restored).
   - *BOARD*: a staging board for everything new: the drawing kit in `kit.py` (Skia, cut paper on a light table, era light, soft shadows). Boards fix what each object does, when, and where the eye goes. They are deliberately simpler than the final pictures: flat cut paper, simple puppets, little texture.
 - **Captions**: the approved 52 px captions (`production/captions.py`), scaled with the frame (26 px at 540p), on every frame, with the spoken word in gold and the growing underline. Nothing is re-timed.
 - **Tags**: top left, one per passage (RECORD, MEASURED, MODEL, ILLUSTRATION, INFERRED, NO NATIONAL MEASURE), with source.
 - **Sound**: the locked narration throughout. The approved opening's score and effects stems for 0 to 88 s, faded out under chapter 1 from 84.5 s. After that, narration only: the score for chapters 1 to 6 is not composed yet, and a temp track would misrepresent it.
-- **Archival photographs**: where a record goes (1980 check-out line, Volcker, GAO report, and the two opening photographs if not restored) a neutral print stands in, labelled with what will be placed there. No image is invented.
+- **Archival photographs**: where a record goes (1980 check-out line, Volcker, GAO report, and the two opening photographs if not restored) a neutral print stands in, labeled with what will be placed there. No image is invented.
 
 ## The chapters
 
@@ -28,13 +28,30 @@ The user's message is in `USER_MESSAGE_2026-12-19.md`.
 
 ## How the seven points are handled
 
-1. **The median, slower and visible.** The narration's first "median" is at 10.4 s. From 8.8 s nine households, each a small house with its year's pay hanging under it as a strip, slide into order from lowest to highest income (labelled at both ends), and are counted off in pairs from both ends until the middle one is left lit, with a card "THE HOUSEHOLD IN THE MIDDLE: half earn less, half earn more", held 2.8 s before its tenth is torn off. The same grammar then picks the median new home from a row ordered by price (13.2 to 17 s), and the 20% slice from the opening's price tag reappears on it. Chapter 1 repeats it slower on the table (85 to 95 s): homes by price, pay strips by length, a brass pin pressed into the middle one.
+1. **The median, slower and visible.** The narration's first "median" is at 10.4 s. From 8.8 s nine households, each a small house with its year's pay hanging under it as a strip, slide into order from lowest to highest income (labeled at both ends), and are counted off in pairs from both ends until the middle one is left lit, with a card "THE HOUSEHOLD IN THE MIDDLE: half earn less, half earn more", held 2.8 s before its tenth is torn off. The same grammar then picks the median new home from a row ordered by price (13.2 to 17 s), and the 20% slice from the opening's price tag reappears on it. Chapter 1 repeats it slower on the table (85 to 95 s): homes by price, pay strips by length, a brass pin pressed into the middle one.
 2. **The caption overlap at 0:40.** Confirmed in the approved render: the 1981 wall's tabs and lettering pass under the caption from about 39.8 to 41.3 s during the crane. The animatic cuts straight to the high setup the crane reached and settles slowly instead of climbing; nothing important enters the band. For the final, the same fix in `street.py` (start the crane above the band or move the lettering to the top of the wall). Captions are 52 px everywhere.
 3. **Characters and labels.** Every person has a face large enough to read on a phone (eyes, brows, mouth: smile, thinking, worried, surprised), breathes on holds, turns to the other, looks at what matters, and acts: the couple come home one after the other, each lighting a window and carrying a pay envelope; the single earners step back as their walk stretches; the owner sets down his moving box; the couple frown at their payment strip. To prevent confusion: the median household is never a pair of people (a house; a buyer's shadow on the final walk); the couple only appear at their own house with the blue door, always with two lit windows and two envelopes; year labels say what they are ("DOOR IN 1987", "PEAK · 2022", "PERCENT · 1982", "4.8 · 2025") and never stand alone where they could be read as a house number or a height.
-4. **Craft of the objects.** Shown in the boards as intentions (the stamp now has a turned walnut handle, a brass ferrule, a block with an inked rubber edge and a broken-ink impression; pins are domed brass with a specular highlight and a cast shadow; the clock has a brass bezel and a domed-glass reflection; paper has fibre, raking light and contact shadows; the light table has a hot core, a diffuser texture and a glass sheen). The animatic cannot show final finish. For the final: in `clock.py` and `table_shots.py`, stamp and pins built as lit solids (bevel, occlusion, specular), the table's glass given a visible edge glow and diffuser, not a white desk.
-5. **Score.** Kept: the approved opening's stems carry 0 to 88 s. Instrument improvement is a final-stage task: same notes (`production/sound/score.py`), a better free soundfont where its licence allows, with thinner orchestration; music stays at least 18 dB under the voice. Not done in this animatic.
+4. **Craft of the objects.** Shown in the boards as intentions (the stamp now has a turned walnut handle, a brass ferrule, a block with an inked rubber edge and a broken-ink impression; pins are domed brass with a specular highlight and a cast shadow; the clock has a brass bezel and a domed-glass reflection; paper has fiber, raking light and contact shadows; the light table has a hot core, a diffuser texture and a glass sheen). The animatic cannot show final finish. For the final: in `clock.py` and `table_shots.py`, stamp and pins built as lit solids (bevel, occlusion, specular), the table's glass given a visible edge glow and diffuser, not a white desk.
+5. **Score.** Kept: the approved opening's stems carry 0 to 88 s. Instrument improvement is a final-stage task: same notes (`production/sound/score.py`), a better free soundfont where its license allows, with thinner orchestration; music stays at least 18 dB under the voice. Not done in this animatic.
 6. **Variety and restraint.** Registers change every passage (street, table, blueprint, album, night town, porch, road map, pop-up book, dollhouse, map, kitchen); no composition is held over about 20 s without a change; each figure label appears only while spoken and at most two at once; camera moves are push-ins on a reveal, pull-backs on a comparison, or none. Every return to the street adds something: the 1981 wall (ch 0), single earners (ch 1), two walls swapping (ch 2), the wall sinking in white light (ch 3), the couple's house cut open (ch 4), through the door (ch 6).
 7. **Question, explanation, revelation, transition.** The table above. Each pause between chapters holds a card with the chapter's question, set on the glass by the keeper's hand; the last line of each chapter asks or sets up that question.
+
+## Changes made while assembling (parent session, December 19)
+
+The animatic session finished the picture but could not reach the private renders backup for the narration, so the
+parent session re-rendered the same code, assembled the sound and made the backup. Before that, four small fixes:
+
+- 54.6 to 60.4 s: the tabs DOOR IN 1987 and DOOR IN 2025 now hang one above the other over the door itself, threaded to
+  their two frames. Before, each tab sat above one of the two people and could be read as her year and his year.
+  The mailbox carries a tab TWO EARNERS from "one kind of household", and the two stand a little closer to their door
+  and to each other (point 3).
+- 13.2 to 17 s: "TALLER = DEARER" reads "TALLER = PRICIER".
+- About 117 s and 823 to 842 s: two on-screen words use American spelling (center, neighborhoods), matching the
+  locked captions.
+- Sound: the narration is the locked recording (SHA-256 4422df67...). From 0 to 88 s the approved opening's score and
+  effects stems (opening_r1/sound, checksums verified) play at their approved levels and fade out from 84.5 s. Their
+  effects were timed to the approved opening, so in the three restaged passages (8.8 to 17 s, 38.6 to 41.9 s,
+  54.6 to 60.4 s) the paper and light sounds land near, not exactly on, the new actions.
 
 ## What changes in the opening (against opening_r1)
 
@@ -46,7 +63,7 @@ The user's message is in `USER_MESSAGE_2026-12-19.md`.
 
 ## Known weaknesses
 
-- The boards are flat and simple next to the approved opening; the jump in finish at each cut between APPROVED and BOARD is an artefact of the animatic, not a proposal.
+- The boards are flat and simple next to the approved opening; the jump in finish at each cut between APPROVED and BOARD is an artifact of the animatic, not a proposal.
 - Archival photographs are placeholders; the Federal Reserve quotation slip shows a placeholder for the exact typeset words, which must come from the verified research file.
 - No score after 88 s, so the chapter cards and payoffs land in silence here; the final film needs the clock, wall and door motifs there.
 - Chapter 5 is still the densest stretch (209 s, many qualifiers). The open loop (the envelope) and the base-change shot help; it may still feel long.

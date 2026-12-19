@@ -99,7 +99,7 @@ def median_homes(b, t, ctx):
     tp = W('c0_02.1', 'median', 1)
     Z.homes_row(c, t, tp, n=7, y=420, era=era, t_in=t0)
     if t < tp:
-        K.text(c, 'NEW HOMES SOLD, IN ORDER OF PRICE (TALLER = DEARER)', 960, 240, 30, Z.CREAM, K.ramp(t, t0 + 0.2, t0 + 0.6), K.F_INTER_SB, 'center', 2)
+        K.text(c, 'NEW HOMES SOLD, IN ORDER OF PRICE (TALLER = PRICIER)', 960, 240, 30, Z.CREAM, K.ramp(t, t0 + 0.2, t0 + 0.6), K.F_INTER_SB, 'center', 2)
     a = K.ramp(t, tp, tp + 0.4)
     if a > 0:
         K.label_card(c, 1280, 260, ['THE MEDIAN NEW HOME', 'the one in the middle'], 30, a=a, rot=1)
@@ -155,20 +155,23 @@ def couple(b, t, ctx):
             if e == '1987':
                 p.setPathEffect(skia.DashPathEffect.Make([18, 10], 0))
             c.drawRect(skia.Rect.MakeXYWH(960 - 78 + dx, 760 - 240, 156, 240), p)
-        K.label_card(c, 700, 470, ['DOOR IN 1987'], 24, rgb=(30, 30, 36), ink=K.ERA['1987'], a=fa, rot=-2)
-        K.thread(c, 760, 486, 880, 560, 0.5 * fa)
-        K.label_card(c, 1220, 470, ['DOOR IN 2025'], 24, rgb=(30, 30, 36), ink=Z.TEAL, a=fa * K.ramp(t, t_door + 0.4, t_door + 0.8), rot=2)
-        K.thread(c, 1160, 486, 1040, 560, 0.5 * fa)
+        # both tabs hang over the door itself, one above the other, so neither can be read as a person's year
+        K.label_card(c, 960, 396, ['DOOR IN 1987'], 24, rgb=(30, 30, 36), ink=K.ERA['1987'], a=fa, rot=-1.5)
+        K.thread(c, 920, 412, 960 - 78 - 16 + 20, 520, 0.6 * fa)
+        f25 = fa * K.ramp(t, t_door + 0.4, t_door + 0.8)
+        K.label_card(c, 960, 466, ['DOOR IN 2025'], 24, rgb=(30, 30, 36), ink=Z.TEAL, a=f25, rot=1.5)
+        K.thread(c, 1000, 482, 960 + 78 + 10 - 20, 520, 0.6 * f25)
     # mailbox with the household's post: two pay envelopes
     c.drawRect(skia.Rect.MakeXYWH(1460, 640, 14, 160), K.paint((60, 50, 40)))
     c.drawRoundRect(skia.Rect.MakeXYWH(1410, 600, 110, 56), 20, 20, K.paint((70, 80, 96)))
+    K.label_card(c, 1465, 690, ['TWO EARNERS'], 20, rgb=(244, 236, 212), ink=(30, 30, 36), a=K.ramp(t, t_one - 0.2, t_one + 0.2), rot=-2)
     for i in range(2):
         if (w1, w2)[i] > 0.5:
             K.card(c, 1440 + i * 30, 594 - i * 6, 54, 34, (244, 236, 212), -8 + i * 12, 3)
             c.restore()
     # she arrives first, he after her; each holds a pay envelope; they turn to each other, then to the door, then to us
-    xa = K.lerp(-160, 780, K.eout(K.ramp(t, t0 + 0.1, t_one + 0.6), 2))
-    xb = K.lerp(2080, 1140, K.eout(K.ramp(t, t_one + 0.8, t_one + 1.9), 2))
+    xa = K.lerp(-160, 805, K.eout(K.ramp(t, t0 + 0.1, t_one + 0.6), 2))
+    xb = K.lerp(2080, 1115, K.eout(K.ramp(t, t_one + 0.8, t_one + 1.9), 2))
     walk_a = 1.0 - K.ramp(t, t_one + 0.4, t_one + 0.6)
     walk_b = 1.0 - K.ramp(t, t_one + 1.7, t_one + 1.9)
     import math

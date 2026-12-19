@@ -128,13 +128,13 @@ def blueprint(b, t, ctx):
         c.drawLine(x, 150, x, 910, gp)
     for y in range(150, 911, 40):
         c.drawLine(260, y, 1660, y, gp)
-    # "or built in the same places": a small locator moves outward from a town centre in the corner
+    # "or built in the same places": a small locator moves outward from a town center in the corner
     if t < 119.9:
         u = K.ss(K.ramp(t, t0 + 1.2, 119.0))
         c.drawCircle(1500, 260, 60, K.paint((200, 230, 255), 0.6, stroke=2))
         c.drawCircle(1500, 260, 8, K.paint((240, 250, 255), 0.9))
         K.pin(c, 1500 + 70 * u, 260 + 50 * u, a=1.0)
-        K.text(c, 'farther from the centre', 1500, 360, 24, (220, 236, 255), K.ramp(t, t0 + 1.5, t0 + 2), K.F_CRIMSON_I, 'center')
+        K.text(c, 'farther from the center', 1500, 360, 24, (220, 236, 255), K.ramp(t, t0 + 1.5, t0 + 2), K.F_CRIMSON_I, 'center')
     line = K.paint((236, 246, 255), 0.95, stroke=4)
     s81 = 1.0
     t81 = W('c1_05.2', '1981')
