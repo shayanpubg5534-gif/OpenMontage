@@ -13,11 +13,12 @@ under the one roof, is the kitchen: the two of them at the table under a pendant
            glows for a moment on "roof".
     195.90 the camera moves in to the table (to 199.6). "changes the answer": they look up from their envelopes at
            each other; she smiles, he nods ("the household from the opening").
-    201.40 the camera starts to draw back (to 202.40) so both front windows come into the frame.
-    201.56 "It has two": each leans over the table and lays an envelope in the middle, side by side (set down at
-           201.86, on "two"); the hands come back to rest beside them.
-    202.02 the left front window glows, 202.12 the right: two lamps under one roof, lit by the two envelopes.
-           They smile at each other. Cut at 203.18.
+    200.80 they look down at their envelopes; the camera rises and closes in over the table (to 201.40): a high
+           close, their faces above, the table top below, so what is laid on it reads as lying flat.
+    201.50 "It has two": each leans over the table and lays an envelope flat in the middle, side by side (down at
+           201.84, just before "two"); the hands come back to rest beside them. The close holds to 202.00.
+    202.00 the camera draws back (settled at 202.50) to the table and both front windows; the left window glows at
+           202.10, the right at 202.20: two lamps under one roof. They smile at each other. Held to the cut at 203.18.
 
     dollhouse.py still T[,T...] OUT_%.jpg [W H]
     dollhouse.py events
@@ -36,7 +37,7 @@ for _p in (HERE, PROD, os.path.join(PROD, 'opening')):
         sys.path.insert(0, _p)
 import common                                                                    # noqa: E402
 import people as P                                                               # noqa: E402
-from people import Theater, poly, grad, radial, ss, ramp, eout, ein, lerp, clamp, bump, bounds, blink_at, draw_envelope   # noqa: E402
+from people import Theater, poly, grad, radial, ss, ramp, eout, ein, lerp, clamp, bump, bounds, blink_at, smooth   # noqa: E402
 import couple as C                                                               # noqa: E402  (the house of the opening)
 from dio import Rng, tree_on                                                     # noqa: E402
 
@@ -67,8 +68,10 @@ FLOOR = 0.27
 
 CAM_W = ((0.0, 1.70, ZH - 9.6), 0.80, 0.572, 0.0)    # the house front
 CAM_C = ((0.0, 1.44, ZT - 1.95), 0.80, 0.318, 0.0)   # at the table: the two faces either side, the envelopes between
+CAM_T = ((0.0, 2.05, ZT - 1.40), 0.80, -0.285, 0.0)  # high and close over the table: faces above, the envelopes laid flat between
 CAM_M = ((0.0, 1.55, ZH - 5.6), 0.80, 0.455, 0.0)    # the table and both front windows
-MOVES = [(195.90, 199.60, CAM_W, CAM_C), (201.40, 202.40, CAM_C, CAM_M)]
+MOVES = [(195.90, 199.60, CAM_W, CAM_C), (200.80, 201.40, CAM_C, CAM_T), (202.00, 202.50, CAM_T, CAM_M)]
+HELD = ['wide', 'close', 'table', 'mid']
 LIFT0, LIFT1 = T_UNDER, T_UNDER + 1.05
 
 
@@ -77,19 +80,13 @@ def _lerp_cam(a, b, u):
 
 
 def camera(t):
-    if t < MOVES[0][0]:
-        return CAM_W, 'wide'
-    if t < MOVES[0][1]:
-        a, b, ca, cb = MOVES[0]
-        u = (t - a) / (b - a)
-        return _lerp_cam(ca, cb, u * u * (3 - 2 * u)), None
-    if t < MOVES[1][0]:
-        return CAM_C, 'close'
-    if t < MOVES[1][1]:
-        a, b, ca, cb = MOVES[1]
-        u = (t - a) / (b - a)
-        return _lerp_cam(ca, cb, u * u * (3 - 2 * u)), None
-    return CAM_M, 'mid'
+    for i, (a, b, ca, cb) in enumerate(MOVES):
+        if t < a:
+            return ca, HELD[i]
+        if t < b:
+            u = (t - a) / (b - a)
+            return _lerp_cam(ca, cb, u * u * (3 - 2 * u)), None
+    return MOVES[-1][3], HELD[-1]
 
 
 def lift_m(t):
@@ -98,15 +95,18 @@ def lift_m(t):
     return 7.5 * (0.15 * u * u + 0.85 * ein(u, 2.6)) - 0.05 * bump(t, LIFT0 - 0.12, LIFT0 + 0.10)
 
 
+WIN_A, WIN_B = 202.10, 202.20         # the left window, then the right, as the pull-back brings them into the frame
+
+
 def win_glow(t):
-    a = ramp(t, T_TWO + 0.12, T_TWO + 0.20)          # as the pull-back brings them into frame
-    b = ramp(t, T_TWO + 0.22, T_TWO + 0.30)
-    fa = 0.6 if 0.04 < t - (T_TWO + 0.12) < 0.08 else 1.0
+    a = ramp(t, WIN_A, WIN_A + 0.08)
+    b = ramp(t, WIN_B, WIN_B + 0.08)
+    fa = 0.6 if 0.04 < t - WIN_A < 0.08 else 1.0
     return a * fa, b
 
 
 # ---- the two at the table ----------------------------------------------------------------------------------------------
-LAY0, LAY1 = T_IT, T_IT + 0.30       # the reach and the set-down
+LAY0, LAY1 = T_IT - 0.06, T_IT + 0.28   # the reach and the set-down (201.50 to 201.84, down just before "two")
 REL = LAY1                           # the envelope leaves the hand
 
 
@@ -127,30 +127,34 @@ class Couple:
         return po
 
     def hold(self, pp, po, t, sgn, who):
-        """The near hand and its envelope: held up over the table end, reached to the middle and set down."""
+        """The near hand and its envelope: held up over the table end, reached to the middle and laid down flat.
+        -> the envelope as a card (cx, bottom y, in-plane angle, tilt back from upright, half width, half height)."""
         k = pp.k
         d = -sgn
-        ew = 0.17 * k
-        off = 0.0 if sgn < 0 else -0.10 * k - 0.05 * k     # his envelope sits to the left of his hand
+        W_, H_ = 0.22 * k / 2, 0.12 * k / 2                                  # pay envelopes, a size up so they read
         u_reach = ss((t - LAY0) / (LAY1 - LAY0))
-        u_back = ss((t - (REL + 0.04)) / 0.40)
+        u_back = ss((t - (REL + 0.05)) / 0.42)
         look = ramp(t, T_IT - 0.9, T_IT - 0.5)
-        place = (sgn * (ew / 2 + 0.012), TY + 0.049 * k + 0.004)           # the envelope's centre when set down
+        place_x, place_y = sgn * (W_ + 0.010), TY + 0.004                   # laid flat, the two side by side
         held = (sgn * 0.40 - d * 0.02 * math.sin(t * 1.3), TY + 0.13 + 0.015 * math.sin(t * 1.7 + sgn))
         held = (lerp(held[0], sgn * 0.44, look), lerp(held[1], TY + 0.08, look))
         ang_h = 0.30 * d
         if t < REL:
-            cen = (lerp(held[0], place[0], u_reach), lerp(held[1], place[1], u_reach) + 0.05 * math.sin(math.pi * u_reach))
+            cx = lerp(held[0], place_x, u_reach)
+            by = lerp(held[1] - H_, place_y, u_reach) + 0.05 * math.sin(math.pi * u_reach)
+            tilt = 0.5 * math.pi * ss((u_reach - 0.10) / 0.80)                  # it tips back to lie flat as it comes down
             ea = lerp(ang_h, 0.0, u_reach)
-            self._grip(pp, po, cen, ea, off)
-            return None
-        # set down; the hand comes back to rest on the table edge
-        rest = (sgn * 0.28, TY + 0.045)
-        grip = self._hand_for(place, 0.0, off, k)
-        tgt = (lerp(grip[0], rest[0], u_back), lerp(grip[1], rest[1], u_back) + 0.04 * math.sin(math.pi * u_back))
+            hand = (cx + sgn * (W_ + 0.016) * math.cos(ea), by + 0.022 * math.cos(tilt) + 0.006)
+            self._target(pp, po, hand)
+            po['arms']['near']['hold'] = None
+            return (cx, by, ea, tilt, W_, H_)
+        # laid down; the hand comes back to rest on the table beside it
+        rest = (sgn * 0.30, TY + 0.040)
+        grip = (place_x + sgn * (W_ + 0.016), place_y + 0.006)
+        tgt = (lerp(grip[0], rest[0], u_back), lerp(grip[1], rest[1], u_back) + 0.035 * math.sin(math.pi * u_back))
         self._target(pp, po, tgt)
         po['arms']['near']['hold'] = None
-        return place
+        return (place_x, place_y, 0.0, 0.5 * math.pi, W_, H_)
 
     @staticmethod
     def _hand_for(cen, ea, off, k):
@@ -214,6 +218,68 @@ class Couple:
         placed = self.hold(pp, po, t, sgn, who)
         po['shrug'] = 0.15 * bump(t, LAY0 - 0.1, LAY1 + 0.2)
         return po, placed
+
+
+# ---- an envelope as a card in perspective --------------------------------------------------------------------------
+def draw_card(th, card, z, light, edge=(255, 238, 214)):
+    """card: (cx, bottom y, in-plane angle, tilt, half width, half height). Upright (tilt 0) it faces the lens in the
+    plane z; tilted by pi/2 it lies flat on the table, its bottom edge on the line z, its flap edge away from the lens."""
+    cx, by, ea, tilt, W_, H_ = card
+    ct, st_ = math.cos(tilt), math.sin(tilt)
+
+    def X(u, v):                                   # local (u across, v up from the centre) -> world -> screen
+        vv = v + H_
+        return th.proj(cx + u, by + vv * ct, z + vv * st_)
+    src = [(-W_, -H_), (W_, -H_), (W_, H_), (-W_, H_)]
+    dst = [X(u, v) for (u, v) in src]
+    M = skia.Matrix()
+    M.setPolyToPoly([skia.Point(u, v) for (u, v) in src], [skia.Point(*q) for q in dst])
+    items = P.envelope_parts((0.0, 0.0), ea, 1.0, 1, w=2 * W_, h=2 * H_)
+    sc = th.scale(z) * (0.55 + 0.45 * ct)
+    box = bounds(dst, 12)
+
+    def dr(cv):
+        for it in items:
+            if it[0] == 'brad':
+                q = M.mapXY(it[1][0], it[1][1])
+                P.brad(cv, th, (q.x(), q.y()), it[2] * sc)
+            elif it[0] == 'ink':
+                p = skia.Paint(AntiAlias=True)
+                rgb, a_ = it[2], it[3]
+                p.setColor4f(skia.Color4f(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, a_))
+                cv.drawPath(P.tpath(it[1], M), p)
+            else:
+                pth, rgb, ea_ = it[0], it[1], it[2]
+                sp_ = P.tpath(pth, M)
+                cv.drawPath(sp_, th.paper(rgb, tile_px=150, seed=5))
+                th.edge(cv, sp_, rgb255=edge, width=max(1.0, 0.55 * th.k), a=ea_)
+    s_ = max(1.0, 0.012 * th.scale(z))
+    lift = max(0.0, by - TY) / 0.10
+    sh = (0.4 * s_, (0.6 + 2.0 * min(1.0, lift)) * s_, (1.0 + 2.5 * min(1.0, lift)) * s_, 0.55)
+    th.sheet(dr, shadow=sh, light=light, box=box)
+    return box
+
+
+def kettle(c, th, x, y, z):
+    """A red enamel kettle on the counter: body, lid and knob, spout, handle."""
+    kp = th.proj(x, y, z)
+    sk = th.scale(z)
+    K = lambda u, v: (kp[0] + u * sk, kp[1] - v * sk)
+    body = smooth([K(-0.125, 0.004), K(0.0, 0.0), K(0.125, 0.004), K(0.118, 0.065), K(0.085, 0.140), K(0.0, 0.152), K(-0.085, 0.140), K(-0.118, 0.065)], tension=0.55)
+    spout = poly([K(0.100, 0.035), K(0.112, 0.085), K(0.205, 0.170), K(0.228, 0.168), K(0.232, 0.155), K(0.150, 0.052)])
+    handle = smooth([K(-0.088, 0.128), K(-0.080, 0.205), K(0.0, 0.252), K(0.080, 0.205), K(0.088, 0.128), K(0.062, 0.135), K(0.056, 0.190), K(0.0, 0.225),
+                     K(-0.056, 0.190), K(-0.062, 0.135)], tension=0.45)
+    lid = poly([K(-0.062, 0.146), K(0.062, 0.146), K(0.045, 0.166), K(-0.045, 0.166)])
+    red, dark_ = (176, 60, 44), (44, 36, 32)
+    c.drawPath(handle, th.paper(dark_))
+    c.drawPath(spout, th.paper((150, 48, 36)))
+    c.drawPath(body, th.paper(red, tile_px=160))
+    th.edge(c, body, rgb255=(255, 214, 180), a=0.6)
+    c.drawPath(lid, th.paper((150, 48, 36)))
+    c.drawCircle(*K(0.0, 0.178), 0.016 * sk, th.paper(dark_))
+    hl = skia.Paint(AntiAlias=True)
+    hl.setColor4f(skia.Color4f(1.0, 0.92, 0.85, 0.30))
+    c.drawPath(smooth([K(-0.085, 0.045), K(-0.070, 0.115), K(-0.045, 0.125), K(-0.062, 0.050)], tension=0.6), hl)
 
 
 # ---- the scene ---------------------------------------------------------------------------------------------------------
@@ -316,9 +382,8 @@ class Scene:
                 c.drawPath(cu, th.paper((168, 70, 52)))
             c.drawLine(*th.proj(0, 1.31, ZB - 0.01), *th.proj(0, 2.04, ZB - 0.01), th.flat((0.85, 0.83, 0.78), 1, stroke=2.0 * k))
             # a kettle and a plant on the counter
-            kp = th.proj(-1.20, 1.17, ZB - 0.35)
+            kettle(c, th, -1.50, 1.17, ZB - 0.35)               # clear of the tag corner in the close
             sk = th.scale(ZB - 0.35)
-            c.drawOval(skia.Rect.MakeXYWH(kp[0] - 0.13 * sk, kp[1] - 0.22 * sk, 0.26 * sk, 0.22 * sk), th.paper((176, 60, 44)))
             pp_ = th.proj(1.15, 1.17, ZB - 0.35)
             c.drawPath(poly([(pp_[0] - 0.08 * sk, pp_[1]), (pp_[0] + 0.08 * sk, pp_[1]), (pp_[0] + 0.10 * sk, pp_[1] - 0.14 * sk), (pp_[0] - 0.10 * sk, pp_[1] - 0.14 * sk)]), th.paper((160, 92, 60)))
             for j in range(5):
@@ -383,15 +448,25 @@ class Scene:
         Lp = tuple(float(v) for v in WARM * 0.92)
         rim_w = (1.5 * k, 1.2 * k, (255, 214, 160), 0.45)
         rim_m = (-1.5 * k, 1.2 * k, (255, 214, 160), 0.45)
-        # their bodies, then the table over their laps and knees, then the near arms and hands over the table
-        cp.w.draw(th, pw, ZT, light=Lp, rim=rim_w, contact=0.35, layers=('back', 'body', 'hair'))
-        cp.m.draw(th, pm, ZT, light=Lp, rim=rim_m, contact=0.35, layers=('back', 'body', 'hair'))
+        # the far half of the table top, their bodies, the near half over their laps and knees, the envelopes,
+        # then the near arms and hands over the table
         Q = th.quad
+        top = Q([(-0.50, TY, ZT - 0.42), (0.50, TY, ZT - 0.42), (0.50, TY, ZT + 0.42), (-0.50, TY, ZT + 0.42)])
+        far_half = Q([(-0.6, TY, ZT), (0.6, TY, ZT), (0.6, TY, ZT + 0.5), (-0.6, TY, ZT + 0.5)])
+        near_half = Q([(-0.6, TY, ZT - 0.5), (0.6, TY, ZT - 0.5), (0.6, TY, ZT), (-0.6, TY, ZT)])
 
-        def table_front(c):
-            top = Q([(-0.50, TY, ZT - 0.42), (0.50, TY, ZT - 0.42), (0.50, TY, ZT + 0.42), (-0.50, TY, ZT + 0.42)])
+        def table_top(c, half):
+            c.save()
+            c.clipPath(half, doAntiAlias=True)
             c.drawPath(top, th.paper((150, 98, 60), tile_px=240, seed=11))
             th.edge(c, top, rgb255=(255, 226, 180), a=0.45)
+            c.restore()
+        th.sheet(lambda c: table_top(c, far_half), shadow=(0, 3 * k, 5 * k, 0.35), light=Lp, box=bounds([th.proj(-0.6, TY, ZT + 0.45), th.proj(0.6, TY, ZT - 0.05)], 8))
+        cp.w.draw(th, pw, ZT, light=Lp, rim=rim_w, contact=0.35, layers=('back', 'body', 'hair'))
+        cp.m.draw(th, pm, ZT, light=Lp, rim=rim_m, contact=0.35, layers=('back', 'body', 'hair'))
+
+        def table_front(c):
+            table_top(c, near_half)
             for sx in (-1, 1):
                 c.drawPath(Q([(sx * 0.44 - 0.035, FLOOR, ZT - 0.38), (sx * 0.44 + 0.035, FLOOR, ZT - 0.38), (sx * 0.44 + 0.035, TY - 0.05, ZT - 0.38), (sx * 0.44 - 0.035, TY - 0.05, ZT - 0.38)]), th.paper((104, 66, 40)))
             ap = Q([(-0.47, TY - 0.13, ZT - 0.40), (0.47, TY - 0.13, ZT - 0.40), (0.47, TY - 0.04, ZT - 0.40), (-0.47, TY - 0.04, ZT - 0.40)])
@@ -400,11 +475,10 @@ class Scene:
             c.drawPath(ed, th.paper((132, 86, 52)))
             th.edge(c, ed, rgb255=(255, 226, 180), a=0.6)
         th.sheet(table_front, shadow=(0, 4 * k, 6 * k, 0.4), light=Lp)
+        for card in (ew_, em_):
+            draw_card(th, card, ZT, Lp)
         cp.w.draw(th, pw, ZT, light=Lp, rim=rim_w, contact=0.0, layers=('front',))
         cp.m.draw(th, pm, ZT, light=Lp, rim=rim_m, contact=0.0, layers=('front',))
-        for placed in (ew_, em_):
-            if placed is not None:
-                draw_envelope(th, placed, 0.0, ZT, light=Lp, k=cp.w.k)
         th.group('front', [('2025', 1.0)], self.g_front, keep=view is not None)
         w1, w2 = win_glow(t)
         self.house.windows(th, w1, w2, t)
@@ -431,11 +505,12 @@ def _events():
           (round(T_ROOF - 0.25, 3), 'the roof line glows ("roof")'),
           (round(T_ANSWER - 0.4, 3), 'they look up at each other'),
           (round(LAY0, 3), 'both reach to the middle of the table, envelopes in hand (paper)'),
-          (round(REL, 3), 'two envelopes set down side by side on the table (two soft taps, 0.03 s apart)'),
-          (round(T_TWO + 0.12, 3), 'the left front window lights'),
-          (round(T_TWO + 0.22, 3), 'the right front window lights'),
+          (round(REL, 3), 'two envelopes laid flat side by side on the table (two soft taps, 0.03 s apart)'),
+          (WIN_A, 'the left front window lights'),
+          (WIN_B, 'the right front window lights'),
           (MOVES[0][0], 'camera moves in to the table (to %.2f)' % MOVES[0][1]),
-          (MOVES[1][0], 'camera draws back to the windows (to %.2f)' % MOVES[1][1])]
+          (MOVES[1][0], 'camera rises and closes in over the table (to %.2f)' % MOVES[1][1]),
+          (MOVES[2][0], 'camera draws back to the table and both windows (to %.2f)' % MOVES[2][1])]
     return sorted(ev)
 
 

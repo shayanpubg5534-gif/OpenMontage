@@ -518,8 +518,9 @@ KINDS = {
     'woman': dict(h=1.68, build='f', coat=(184, 62, 46), coat2=(146, 46, 34), legs=(52, 40, 46), shoe=(62, 32, 28), skin=(150, 102, 76),
                   hair=(36, 25, 22), shirt=(236, 214, 186), tie=None, style='coat', hairdo='bob', lips=(150, 52, 52)),
     # one paycheck (chapter 1): a man in a work jacket, a woman in a plum coat
-    'single_m': dict(h=1.78, build='m', coat=(74, 106, 136), coat2=(58, 84, 110), legs=(158, 140, 104), shoe=(82, 54, 36), skin=(224, 178, 142),
-                     hair=(118, 84, 56), shirt=(212, 200, 178), tie=None, style='jacket', hairdo='short2'),
+    'single_m': dict(h=1.78, build='m', coat=(74, 106, 136), coat2=(58, 84, 110), legs=(158, 140, 104), shoe=(82, 54, 36), skin=(238, 204, 178),
+                     hair=(112, 78, 50), shirt=(212, 200, 178), tie=None, style='jacket', hairdo='short2',
+                     mouth=(132, 84, 74), mouth_in=(66, 34, 30), lip_lo=(206, 150, 134)),
     'single_w': dict(h=1.66, build='f', coat=(118, 78, 134), coat2=(92, 58, 106), legs=(48, 42, 52), shoe=(44, 30, 32), skin=(192, 138, 104),
                      hair=(96, 44, 32), shirt=(226, 214, 200), tie=None, style='coat', hairdo='bun', lips=(160, 70, 70)),
 }
@@ -799,7 +800,10 @@ class Puppet:
         for item in face_parts:
             layers_['body'].append(item)
         for pth in hair_front:
-            add('hair', pth, c_['hair'], 0.45, rimmed=True)
+            if isinstance(pth, tuple):
+                layers_['hair'].append(pth)
+            else:
+                add('hair', pth, c_['hair'], 0.45, rimmed=True)
 
         # ---- arms and hands ----
         holds = dict(held or {})
@@ -958,6 +962,78 @@ class Puppet:
         tdx, tdy = ux * math.cos(ta) + nx * math.sin(ta), uy * math.cos(ta) + ny * math.sin(ta)
         thumb = capsule(tb, (tb[0] + tdx * tl, tb[1] + tdy * tl), 0.024 * k, 0.019 * k)
         return [palm, thumb]
+
+    # ---- hair that reads as hair ------------------------------------------------------------------------------------
+    def _tousled(self, pts, hl, top, Fp, sY, hdir, rx, ry, k, cap_scale, cap_up):
+        """A short crop cut from paper: a tufted outline, a few locks over the forehead and the ear, combed strands
+        (darker cuts) and a sheen on the crown. -> [cap path, ('ink', path, rgb, a), ...] in head coordinates."""
+        hair = self.c['hair']
+        # the outline: the head grown a little, with tufts along the top and the back
+        out = []
+        n = 30
+        amp = (0.040, 0.0, 0.026, 0.0, 0.048, 0.0, 0.018, 0.0, 0.036, 0.0)
+        for i in range(n):
+            ph = 2 * math.pi * i / n
+            x, y = math.cos(ph), math.sin(ph)
+            if y < 0:
+                x *= 1 - 0.11 * (-y) ** 2.4
+            if x * hdir < 0:
+                x *= 1 + 0.14 * abs(sY)
+            r = cap_scale
+            if y > -0.20:                                   # a few soft tufts along the top and the back, not a crust
+                r += amp[i % len(amp)] * min(1.0, (y + 0.20) / 0.5)
+            out.append((x * rx * r, y * ry * r + cap_up * ry))
+        crop = smooth(out, tension=0.95)
+        xs = [p[0] for p in hl]
+        top2 = polyp(hl + [(max(xs) * 1.4 + 0.02, ry * 1.8), (min(xs) * 1.4 - 0.02, ry * 1.8)])
+        cap = op(top2, crop, skia.PathOp.kIntersect_PathOp)
+        # a fringe: a few locks that fall over the hairline onto the forehead, the longest towards the turn
+        locks = []
+        for (th0, v0, drop, lean) in ((-0.42, 0.60, 0.050, -0.3), (-0.05, 0.56, 0.065, 0.2), (0.30, 0.60, 0.080, 0.6), (0.62, 0.50, 0.055, 0.8)):
+            (ax, ay), fa = Fp(th0 - 0.13, v0 + 0.06)
+            (bx, by), fb = Fp(th0 + 0.13, v0 + 0.06)
+            if min(fa, fb) < 0.15:
+                continue
+            tipx, tipy = (ax + bx) / 2 + lean * 0.020 * k * hdir, (ay + by) / 2 - drop * k
+            locks.append(smooth([(ax, ay), ((ax + tipx) / 2 - 0.004 * k, (ay + tipy) / 2), (tipx, tipy), ((bx + tipx) / 2 + 0.006 * k, (by + tipy) / 2 + 0.010 * k),
+                                 (bx, by), ((ax + bx) / 2, max(ay, by) + 0.02 * k)], tension=0.75))
+        for L_ in locks:
+            cap = op(cap, L_, skia.PathOp.kUnion_PathOp)
+        items = [cap]
+
+        def ribbon(p0, p1, p2, w0, w1, steps=10):
+            left, right = [], []
+            for i in range(steps + 1):
+                u = i / steps
+                bx = (1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0]
+                by = (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1]
+                tx = 2 * (1 - u) * (p1[0] - p0[0]) + 2 * u * (p2[0] - p1[0])
+                ty = 2 * (1 - u) * (p1[1] - p0[1]) + 2 * u * (p2[1] - p1[1])
+                tl = math.hypot(tx, ty) or 1e-6
+                nx, ny = -ty / tl, tx / tl
+                w = (w0 + (w1 - w0) * u) * (0.35 + 0.65 * math.sin(math.pi * min(1.0, u * 1.15 + 0.08)))
+                left.append((bx + nx * w, by + ny * w))
+                right.append((bx - nx * w, by - ny * w))
+            return polyp(left + right[::-1])
+        # combed strands: from the parting on the crown down to the hairline and the temples
+        part = (-hdir * 0.10 * rx - 0.30 * rx * sY, ry * 1.02 + cap_up * ry)
+        dark_ = tuple(max(0, int(v * 0.58)) for v in hair)
+        light_ = tuple(min(255, int(v + (255 - v) * 0.38)) for v in hair)
+        ends = [p for p in hl if abs(p[0]) < 0.97 * rx][::2]
+        ends = [(edge * 0.98, -0.05 * ry) for edge in (-rx * 1.05, rx * 1.05)] + ends
+        for j, (ex, ey) in enumerate(ends):
+            cx = (part[0] + ex) / 2 + (ex - part[0]) * 0.18
+            cy = max(part[1], ey) + 0.10 * ry
+            st = ribbon((part[0] + 0.02 * rx * (j % 3 - 1), part[1] - 0.02 * ry), (cx, cy), (ex, ey + 0.012 * k), 0.0042 * k, 0.0016 * k)
+            items.append(('ink', op(st, cap, skia.PathOp.kIntersect_PathOp), dark_, 0.55))
+        # the parting itself and a sheen across the crown
+        pt = ribbon((part[0], part[1] + 0.02 * ry), (part[0] + hdir * 0.02 * rx, part[1] - 0.10 * ry), (part[0] + hdir * 0.05 * rx, part[1] - 0.24 * ry), 0.0035 * k, 0.0012 * k)
+        items.append(('ink', op(pt, cap, skia.PathOp.kIntersect_PathOp), dark_, 0.65))
+        for (a0, a1) in ((-0.55, 0.05), (0.15, 0.55)):
+            sh_ = ribbon((part[0] + a0 * rx, part[1] - 0.12 * ry), (part[0] + (a0 + a1) / 2 * rx, part[1] - 0.02 * ry), (part[0] + a1 * rx, part[1] - 0.16 * ry),
+                         0.0065 * k, 0.0025 * k)
+            items.append(('ink', op(sh_, cap, skia.PathOp.kIntersect_PathOp), light_, 0.30))
+        return items
 
     # ---- the head and the face ----------------------------------------------------------------------------------------
     def _head(self, hc, yaw_h, hd, fem):
@@ -1126,9 +1202,13 @@ class Puppet:
                 lcx = max(lcx, mx - mw * 0.6)
         top_y = my + 0.010 * k - 0.004 * k * smile
         bot_y = my - 0.010 * k - 0.030 * k * max(0.0, smile) - 0.050 * k * op_ + 0.012 * k * max(0.0, -smile)
+        if 'mouth_in' in c_ and smile < 0.30 and (smile > 0.15 or op_ > 0.08):     # a small open mouth, not a pair of lips
+            sh_ = 0.38 * (1 - clamp(smile / 0.30))
+            lcx, rcx = mx + (lcx - mx) * (1 - sh_), mx + (rcx - mx) * (1 - sh_)
+            top_y, bot_y = my + 0.006 * k, my - 0.006 * k - 0.040 * k * op_
         if smile > 0.15 or op_ > 0.08:
             mp = smooth([(lcx, lcy), (mx, top_y), (rcx, rcy), (mx, bot_y)], tension=0.9)
-            face.append(('ink', R(mp), (78, 28, 26), 1.0))
+            face.append(('ink', R(mp), c_.get('mouth_in', (78, 28, 26)), 1.0))
             if smile > 0.35 and op_ < 0.6:                       # a line of teeth
                 teeth = op(mp, polyp([(lcx - 0.02 * k, top_y + 0.02 * k), (rcx + 0.02 * k, top_y + 0.02 * k), (rcx + 0.02 * k, top_y - 0.009 * k), (lcx - 0.02 * k, top_y - 0.009 * k)]),
                            skia.PathOp.kIntersect_PathOp)
@@ -1138,7 +1218,10 @@ class Puppet:
             t_ = 0.0075 * k
             mp = smooth([(lcx, lcy + t_ * 0.3), (mx, mid + t_ * 0.7 - 0.010 * k * smile), (rcx, rcy + t_ * 0.3), (rcx + 0.002 * k, rcy - t_ * 0.3),
                          (mx, mid - t_ * 0.7 - 0.010 * k * smile), (lcx - 0.002 * k, lcy - t_ * 0.3)], tension=0.8)
-            face.append(('ink', R(mp), (88, 34, 30), 1.0))
+            face.append(('ink', R(mp), c_.get('mouth', (88, 34, 30)), 0.92 if 'mouth' in c_ else 1.0))
+        if not fem and 'lip_lo' in c_:                           # a soft lower lip, no colour line
+            lo = smooth([(lcx + 0.010 * k, lcy - 0.006 * k), (mx, bot_y - 0.012 * k), (rcx - 0.010 * k, rcy - 0.006 * k), (mx, bot_y - 0.004 * k)], tension=0.9)
+            face.insert(len(face), ('soft', R(lo), c_['lip_lo'], 0.45, 0.004 * k))
         if fem and 'lips' in c_:
             lip = smooth([(lcx + 0.006 * k, min(lcy, bot_y + 0.004 * k) - 0.002 * k), (mx, bot_y - 0.013 * k), (rcx - 0.006 * k, min(rcy, bot_y + 0.004 * k) - 0.002 * k),
                           (mx, bot_y - 0.002 * k)], tension=0.9)
@@ -1165,12 +1248,12 @@ class Puppet:
             capo = []
             for (x, y) in pts:
                 capo.append((x * cap_scale, y * cap_scale + cap_up * ry))
-            cap = op(top, smooth(capo), skia.PathOp.kIntersect_PathOp)
-            front.append(R(cap))
-            if hd_ == 'short2':                                  # a lock that falls forward
-                (qa, qb), fq = Fp(0.15, 0.62)
-                if fq > 0:
-                    front.append(R(smooth([(qa - 0.03 * k, qb + 0.01 * k), (qa + 0.045 * k * hdir, qb - 0.02 * k), (qa + 0.02 * k, qb + 0.035 * k)], tension=0.8)))
+            if hd_ == 'short2':
+                cap = self._tousled(pts, hl, top, Fp, sY, hdir, rx, ry, k, cap_scale, cap_up)
+                front.extend(R(p) if not isinstance(p, tuple) else (p[0], R(p[1])) + tuple(p[2:]) for p in cap)
+            else:
+                cap = op(top, smooth(capo), skia.PathOp.kIntersect_PathOp)
+                front.append(R(cap))
         elif hd_ == 'bob':
             line = [(-2.9, -1.10), (-2.2, -1.05), (-1.62, -0.90), (-1.35, -0.30), (-1.15, 0.18), (-0.80, 0.40), (-0.35, 0.44), (0.10, 0.36), (0.45, 0.50), (0.85, 0.46),
                     (1.15, 0.22), (1.35, -0.30), (1.62, -0.90), (2.2, -1.05), (2.9, -1.10)]
