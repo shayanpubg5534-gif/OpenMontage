@@ -24,8 +24,9 @@ import common                      # noqa: E402
 JOBS = {
     'opening': {
         'dir': '/dev/shm/pl_open',
-        # (file, frames in the file, first and last of its frames to use), in film order
-        'passes': [('table_lamp.mp4', 133, 0, 132), ('street2_0133_0440.mp4', 308, 0, 307), ('street2_0441_0748.mp4', 308, 0, 307),
+        # (file, frames in the file, first and last of its frames to use), in film order. Frames 743 to 748 were rendered
+        # again after the shutter was kept from straddling the cut at frame 743, so the long pass is used up to 742.
+        'passes': [('table_lamp.mp4', 133, 0, 132), ('street2_0133_0440.mp4', 308, 0, 307), ('street2_0441_0748.mp4', 308, 0, 301), ('street2_0743_0748.mp4', 6, 0, 5),
                    ('street2_0749_1055.mp4', 307, 0, 306), ('table_heritage.mp4', 102, 0, 101), ('street2_1158_1484.mp4', 327, 0, 326),
                    ('street2_1485_1811.mp4', 327, 0, 326), ('table_title.mp4', 88, 0, 87)],
         'frames': 1900, 'sound': '/dev/shm/pl_snd/opening/mix.wav', 'out': 'EP006_pilot_A_opening_60s.mp4', 'mbit': 13.5,

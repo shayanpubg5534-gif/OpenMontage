@@ -1140,7 +1140,12 @@ class Street:
         self.view, self.vname = view, view or ('A' if t < T_B else 'B' if t < T_CR1 else 'C' if t < T_TR1 else 'D')
         if view is None:
             dt = 0.25 / FPS
-            th.set_shutter((camera(t - dt)[0], camera(t + dt)[0]))
+            a, b = t - dt, t + dt
+            if a < T_B <= t:                       # the shutter may not straddle the cut to the buyers' backs
+                a = t
+            if t < T_B <= b:
+                b = t
+            th.set_shutter((camera(a)[0], camera(b)[0]))
         else:
             th.set_shutter(None)
         th.start(view)
