@@ -14,6 +14,11 @@ model's saving, so the distance to the door is the down-payment clock. A wall of
 its height is the monthly payment as a share of income (41 courses for 1981, 28 for 2025). The light of each year
 (teal 2025, olive gold 1970, amber 1981) sweeps over the street when the narration changes year.
 
+Production, December 19: frame(st, f) is the entry for film frames 265 to 1637 (8.83 to 54.57 s). Frames 265 to 471 are
+the median demonstration (median.py, built lazily by Street.median()); 472 to 486 composite both sets along a leafy
+branch crossing the lens (the cut, frame 479); from 487 on, the front yard. The couple's shot next door (from 54.6) is
+figures.py's. EVENTS lists the sound events from the cut on; median.EVENTS those before it.
+
     street.py still T OUT.jpg [W H]      one frame at film second T
 """
 import math
@@ -35,6 +40,7 @@ from figures import figure_front                                 # noqa: E402
 FPS = common.FPS
 F0 = 265                                   # first frame of the street
 T_IN = F0 / FPS
+T_YARD = 479 / FPS                         # 15.97: the front yard; before it, median.py (the median demonstration)
 T_B = 743 / FPS                            # cut to the view behind the buyers
 T_OUT = 1812 / FPS                         # the title card takes over
 
@@ -61,6 +67,10 @@ WALL_H = 2.2
 COURSE = WALL_H / COURSES_81
 
 STONES = [(i, Z0 + i * P + 0.14, Z0 + (i + 1) * P - 0.14, str(i + 1)) for i in range(9)] + [(9, Z0 + 9 * P + 0.14, ZD - 0.20, '½')]
+# production: the slips are laid up the walk as the front yard comes in, one a year, gate first; the last (the half) lands
+# just before the clock reads 9.5 on "2025"
+SLIP_FALL = 0.30
+SLIP_LAND = [16.10 + 0.050 * i for i in range(10)]
 STONES2 = [(i, Z0 + i * P + 0.14, Z0 + (i + 1) * P - 0.14, str(i + 1)) for i in range(5)] + [(5, Z0 + 5 * P + 0.14, ZD2 - 0.20, '')]
 HW = 0.80
 
@@ -72,8 +82,14 @@ CAM_B = ((-0.2, 1.45, -5.0), 0.85, 0.66, 373.0)
 CAM_C = ((-6.0, 12.5, -15.5), 0.80, -0.28, -500.0)
 CAM_D = ((16.0, 6.5, -4.0), 1.00, 0.02, -300.0)       # low at the porch next door, then a slow push in on the couple
 CAM_D2 = ((17.0, 5.0, -2.0), 1.05, 0.12, -200.0)
-T_A = 11.60                                # the opening move settles
+T_A = 11.60                                # the opening move settles (r1; the drift of setup A is still measured from T_IN)
+T_AY = 16.85                               # production: the settle into the front yard after the cut from median.py
+CAM_Y0 = ((-4.95, 4.55, -14.4), 0.80, 0.285, -380.0)
 T_CR0, T_CR1 = 38.60, 42.40                # crane up over the wall
+T_P81 = common.word('c0_05.1', 15) - 0.06  # the 1981 placard (1981 · 7.2 YEARS) comes down with the clock's 7.2 · 1981, on "their"
+T_DOOR0 = 51.25                            # the door of 1981 slides back to the door of 2025 ...
+T_DOOR1 = common.word('c0_06.1', 13)       # ... and lands on "itself:" (52.09), with the clock's 9.5 · 2025
+T_TAG2 = common.word('c0_06.1', 14) - 0.12 # the price tag comes back on "the money it takes to get in"
 T_TR0, T_TR1 = 54.60, 57.00                # truck to the house next door
 
 SWEEPS = [(18.85, 20.35, '2025', '1970'), (24.95, 26.35, '1970', '1981'), (47.75, 49.45, '1981', '2025')]
@@ -188,11 +204,47 @@ def held(name, t):
     return ((e[0] + off, e[1], e[2]), cam[1], cam[2], cam[3] + comp)
 
 
+LIM_Y = 872.0 / 1080.0                     # lettering stays above this (the caption band starts at 880 px at 1080p)
+
+
+def _soft_pos(v, eps=10.0 / 1080.0):
+    return 0.5 * (v + math.sqrt(v * v + eps * eps))
+
+
+def _guard(cam, t):
+    """Keep the lowest lettering of the payment wall (and of the clock, while it is in the frame) above the caption band.
+
+    The lens is shifted down (a tilt) by exactly as much as it takes, smoothly: a no-op wherever the lettering is
+    already high enough, so it only acts in the buyers' view of the wall and in the rise over it. Works in frame
+    heights, so it is the same at every resolution."""
+    if t < T_B or t >= T_TR0:                  # the wall stands from the buyers' view on; the couple's shot is not this module's
+        return cam
+    (ex, ey, ez), f, hz, sh = cam
+    a = 16.0 / 9.0
+    zw = ZF + 0.02
+    xw = 0.5 + sh / 2560.0 + f * (0.43 - ex) / (zw - ez)
+    need = ss((1.15 - xw) / 0.1) * ss((xw + 0.15) / 0.1) * _soft_pos(hz - f * a * (0.765 - ey) / (zw - ez) - LIM_Y)   # "AS A SHARE OF HOUSEHOLD INCOME"
+    U = 1.52
+    d = ZS - ez
+    xl = 0.5 + sh / 2560.0 + f * ((3.80 - 0.95 * U) - ex) / d              # the clock's left edge, in frame widths
+    on = ss((1.02 - xl) / 0.08)
+    if on > 0.0:
+        y_lab = hz - f * a * ((3.80 - 1.26 * U) - ey) / d - 0.085 * U * f * a / d
+        n2 = on * _soft_pos(y_lab - LIM_Y)
+        need = 0.5 * (need + n2 + math.sqrt((need - n2) ** 2 + (6.0 / 1080.0) ** 2))
+    return ((ex, ey, ez), f, hz - need, sh)
+
+
 def camera(t):
     """(camera, view). view would name a camera that stands still; with the creep there is none, so it is always None
     and every frame is drawn afresh."""
-    if t < T_A:
-        return lerp_cam(CAM_A0, held('A', t), eout((t - T_IN) / (T_A - T_IN), 2.6)), None
+    c, v = _camera(t)
+    return _guard(c, t), v
+
+
+def _camera(t):
+    if t < T_AY:                               # the front yard, after the branch: a short settle into the approved setup
+        return lerp_cam(CAM_Y0, held('A', t), eout((t - T_YARD) / (T_AY - T_YARD), 2.2)), None
     if t < T_B:
         return held('A', t), None
     if t < T_CR0:
@@ -214,9 +266,11 @@ def camera(t):
     return lerp_cam(CAM_D, CAM_D2, ss((t - T_TR1) / (T_OUT - T_TR1))), None
 
 
-# On "median" (10.39 s) the street's windows come on from both ends of the row towards the middle; the blue house,
-# the household in the middle, comes on last and brightest. Next door's first window is part of the row.
-WINDOW_ON = {57.0: 10.30, -42.0: 10.40, 45.0: 10.50, -29.5: 10.60, 33.0: 10.70, -17.0: 10.80, X2: 10.90, 0.0: 11.05}
+# Production: the street is first seen at the cut from the median demonstration (T_YARD), its neighbours' windows
+# already lit (households). The blue house is the median new home: it lights up on "in" (16.15 s), as the walk to it
+# is laid, the home the household is saving towards.
+T_HOME_ON = common.word('c0_02.1', 23)
+WINDOW_ON = {57.0: 0.0, -42.0: 0.0, 45.0: 0.0, -29.5: 0.0, 33.0: 0.0, -17.0: 0.0, X2: 0.0, 0.0: T_HOME_ON}
 
 
 def window_on(x0, t):
@@ -250,6 +304,13 @@ class Street:
                      (Tree(28.4, 9.0, 13, spread=1.0, leaf=0.24, density=2.4), ZD2 + 4.5)]
         self.t = 0.0
         self.sw = None
+        self._median = None
+
+    def median(self):
+        if self._median is None:
+            import median
+            self._median = median.Median(self)
+        return self._median
 
     # ---- the light of the year -----------------------------------------------------------------------------------
     def _sweep(self, t):
@@ -518,7 +579,7 @@ class Street:
             fan.arcTo(skia.Rect.MakeLTRB(cx - 0.47 * s, cy - 0.24 * s, cx + 0.47 * s, cy + 0.24 * s), 180, 180, False)
             fan.close()
             c.drawPath(fan, p)
-            if kind == 0:                                  # someone at home: a shadow on the curtain, now and then
+            if False:                                      # (r1: a shadow on the curtain; the blue house is now the median new home)
                 u = ((self.t - 12.0) % 9.0) / 9.0
                 if 0.0 < u < 0.55:
                     v = u / 0.55
@@ -562,7 +623,7 @@ class Street:
     def cover(self, i, t):
         """How much of stone i lies under a slip (0 to 1, from the gate side)."""
         if t < T_B + 5.2:                                       # the first street and the start of the second
-            land = 12.12 if i == 0 else 12.75 + 0.20 * (i - 1)
+            land = SLIP_LAND[i]
             if t < land:
                 return 0.0
             if i >= 6 and t >= self.lift(i):
@@ -574,7 +635,15 @@ class Street:
             return 1.0 if i <= 6 else 0.2 if i == 7 else 0.0
         if i <= 6:
             return 1.0
-        return {7: lerp(0.2, 1.0, ramp(t, 51.45, 51.85)), 8: ramp(t, 51.95, 52.35), 9: ramp(t, 52.40, 52.80)}[i]
+        # the door of 1981 slides back to the door of 2025 and the walk is laid behind it as it goes
+        n, za, zb, lab = STONES[i]
+        zdoor = self.door81_z(t)
+        c = clamp((zdoor - za) / (zb - za))
+        return max(0.2, c) if i == 7 else c
+
+    @staticmethod
+    def door81_z(t):
+        return lerp(Z81, ZD - 0.06, ss((t - T_DOOR0) / (T_DOOR1 - T_DOOR0)))
 
     @staticmethod
     def lift(i):
@@ -665,6 +734,23 @@ class Street:
                 c.drawPath(tp, th.flat((1, 1, 1)))
         th.lamp(letters, skia.Rect.MakeXYWH(px - pw / 2, py - ph / 2, pw, ph), lamp, gain=gain, soft=12.0, softgain=0.34)
 
+    def median_tag(self, t, pos, up, named):
+        """The median new home's price tag, as median.py hung it over the home: last fifth cut free, the torn tenth laid
+        on it, 20% DOWN beside it; named: with the MEDIAN NEW HOME card on its other side."""
+        th = self.th
+        md = self.median()
+        cx, cy, z = pos
+        md.e = self.ep(*th.proj(cx, cy, z))
+        w, h = 5.6, 2.52
+        sw = 0.03 * math.sin(2.3 * t + 0.4)
+        if up < 9.5:
+            md.draw_tag(cx, cy + up, z, w, h, cut=1.0, got=True, light=0.62, rot=sw)
+            md.card(cx + w / 2 + 0.55 + 2.25, cy + 0.05, z - 0.05, None, 1.30, [('20% DOWN', 'BigShouldersStencil-VF.ttf', 0.80, 1.05, 0.04, 1.0)], y_off=up, style='dark',
+                    lamp=TEAL, gain=1.6, light=0.9)
+            if named:                                           # beside the house it names, at the eaves
+                md.card(10.9, 3.95, ZD - 0.6, None, 1.30, [('MEDIAN NEW HOME', 'Inter-SemiBold.otf', 0.74, 0.99, 0.07, 1.0)], y_off=up,
+                        style='cream', light=1.0)
+
     def doorframe(self, x, z, lamp, paper, e, y_off=0.0, alpha=1.0, foot=True):
         """A card door frame standing on the walk: where the door of another year stood."""
         th = self.th
@@ -694,8 +780,9 @@ class Street:
         th.lamp(lambda c: c.drawPath(fr_i, th.flat((1, 1, 1), 1, stroke=2.6 * k)), bx, lamp, gain=1.3 * alpha, soft=12.0, softgain=0.38)
 
     def income_card(self, t):
-        """One year of income, in ten parts, lowered on threads; one part tears off and goes to the first stone."""
-        if t < 9.50 or t > 18.9:
+        """r1: one year of income, in ten parts, lowered on threads. Production: replaced by the household's pay strip in
+        median.py, so never drawn."""
+        if True:
             return
         th = self.th
         k = th.k
@@ -750,7 +837,7 @@ class Street:
         th = self.th
         k = th.k
         jobs = []                                                 # (centre, half width, half length, pitch, roll, shadow drop)
-        if 10.75 <= t < 12.12 and getattr(self, '_card_cell', None):
+        if False:                                                 # r1: the torn tenth from the income card (now in median.py)
             (px, py, pz), cw_, ch_ = self._card_cell
             n, za, zb, lab = STONES[0]
             u = ss((t - 11.20) / 0.92)
@@ -761,16 +848,16 @@ class Street:
             c_ = (c_[0], c_[1] + 1.3 * math.sin(math.pi * u) * (1 - u) * 0.6, c_[2])
             pitch = (math.pi / 2) * ss(u * 1.05) + 0.35 * math.sin(7 * u) * (1 - u) * u * 4
             jobs.append((c_, 0.62, lerp(ch_ / 2, 0.61, u), pitch, 0.10 * tear * (1 - u) + 0.5 * math.sin(5 * u) * u * (1 - u), 1 - u, 0))
-        for i in range(1, 10):
-            land = 12.75 + 0.20 * (i - 1)
+        for i in range(0, 10):
+            land = SLIP_LAND[i]
             n, za, zb, lab = STONES[i]
             hl = (zb - za) / 2 - (0.10 if i < 9 else 0.05)
-            if land - 0.95 <= t < land:
-                u = (t - (land - 0.95)) / 0.95
-                v = u * u * (3 - 2 * u)
-                c_ = (0.9 * math.sin(4.2 * u + i) * (1 - v), 0.03 + 11.5 * (1 - v) ** 1.5, (za + zb) / 2)
-                pitch = math.pi / 2 - 1.25 * math.cos(6.5 * u + i * 1.7) * (1 - v)
-                jobs.append((c_, 0.62, hl, pitch, 0.5 * math.sin(5.2 * u + i) * (1 - v), 1 - v, i))
+            if land - SLIP_FALL <= t < land:                     # one slip a year drops onto its stone, gate first
+                u = (t - (land - SLIP_FALL)) / SLIP_FALL
+                v = u * u
+                c_ = (0.5 * math.sin(4.2 * u + i) * (1 - v), 0.03 + 4.2 * (1 - v), (za + zb) / 2)
+                pitch = math.pi / 2 - 1.1 * math.cos(5.0 * u + i * 1.7) * (1 - v)
+                jobs.append((c_, 0.62, hl, pitch, 0.45 * math.sin(5.2 * u + i) * (1 - v), 1 - v, i))
             if i >= 6 and self.lift(i) <= t < self.lift(i) + 0.9 and t < T_B:
                 u = (t - self.lift(i)) / 0.9
                 v = u * u
@@ -797,20 +884,14 @@ class Street:
         th = self.th
         k = th.k
         view = self.vname
-        # the tag over the door: twenty percent down
-        a20 = None
-        if 13.20 <= t < 19.0:
-            a20 = 7.5 * (1 - eout((t - 13.20) / 0.85)) + 9.0 * ein((t - 18.10) / 0.75, 2.2)
-            pos = (0.3, 7.10, ZD - 1.0, 5.5, 2.40)
-        elif t >= 53.05:
-            a20 = 7.5 * (1 - eout((t - 53.05) / 0.85)) + 10.0 * ein((t - 54.75) / 0.8, 2.2)
-            pos = (6.75, 2.25, ZD - 1.0, 5.5, 2.40)
-        if a20 is not None and a20 < 9.9:
-            cx, cy, z, w, h = pos
-            e = self.ep(*th.proj(cx, cy, z))
-            lead = th.proj(0.0, 2.86, ZD) if a20 < 0.4 else None
-            self.placard(cx, cy, z, w, h, [('20% DOWN', 'BigShouldersStencil-VF.ttf', 0.92, 0.22, 0.03), ('ON THE MEDIAN NEW HOME', 'Inter-SemiBold.otf', 0.225, 0.82, 0.10)],
-                         e.lamp, e, y_off=a20, lead=lead)
+        # the median new home's price tag, its last fifth cut and marked 20% DOWN (the same tag as in median.py), hung over
+        # the house as the yard comes in; it goes up before 1970. It comes back beside the door on "the money it takes to get in".
+        if WIPE0 <= t < 19.0:
+            up = 9.0 * ein((t - 18.10) / 0.75, 2.2)
+            self.median_tag(t, (0.0, 7.0, ZD - 1.0), up, named=True)
+        elif t >= T_TAG2:
+            up = 7.5 * (1 - eout((t - T_TAG2) / 0.85)) + 10.0 * ein((t - 54.75) / 0.8, 2.2)
+            self.median_tag(t, (6.1, 2.55, ZD - 1.0), up, named=False)
         # the door of 1970
         if 20.60 <= t < 26.0:
             z = lerp(ZD - 0.06, Z70, ss((t - 20.60) / 1.80))
@@ -822,11 +903,11 @@ class Street:
                 self.placard(5.9, 3.55, Z70, 4.7, 1.95, [('1970', 'Fraunces-600.ttf', 0.56, -0.10, 0.0), ('5.4 YEARS', 'Inter-SemiBold.otf', 0.40, 0.66, 0.10)],
                              GOLD, e, y_off=drop, lead=th.proj(0.70, 2.20, Z70) if drop < 0.3 else None)
         # the door of 1981
-        if t >= T_B + 5.2 and t < 52.95:
-            g = ss((t - 51.30) / 1.50)
-            z = lerp(Z81, ZD - 0.06, g)
+        if t >= T_B + 5.2 and t < T_DOOR1 + 0.4:
+            g = ss((t - T_DOOR0) / (T_DOOR1 - T_DOOR0))
+            z = self.door81_z(t)
             e = self.ep(*th.proj(0, 1.2, z))
-            fade = 1 - ramp(t, 52.60, 52.95)
+            fade = 1 - ramp(t, T_DOOR1 - 0.05, T_DOOR1 + 0.35)
             # the ribbon between that door and this one
             if t >= 45.45 and g < 0.98:
                 r1 = lerp(z, ZD - 0.25, ramp(t, 45.45, 46.30))
@@ -839,8 +920,8 @@ class Street:
                     self.placard(6.85, 0.74, lerp(Z81, ZD, 0.5), 10.7, 1.56, [('MORE THAN 2 YEARS SOONER', 'BigShouldersStencil-VF.ttf', 0.72, 0.37, 0.03)], AMBER, e, y_off=up,
                                  lead=th.proj(1.26, 0.05, lerp(Z81, ZD, 0.5)) if up < 0.3 else None)
             self.doorframe(0.0, z, AMBER, (176, 104, 44), e, alpha=fade)
-            if t >= 44.05 and t < 53.3:
-                drop = 7.0 * (1 - eout((t - 44.05) / 0.60)) + 9.0 * ein((t - 51.20) / 0.8, 2.0)
+            if t >= T_P81 and t < 53.3:
+                drop = 7.0 * (1 - eout((t - T_P81) / 0.60)) + 9.0 * ein((t - 51.20) / 0.8, 2.0)
                 self.placard(6.9, 3.75, Z81, 5.0, 2.05, [('1981', 'Fraunces-600.ttf', 0.60, -0.10, 0.0), ('7.2 YEARS', 'Inter-SemiBold.otf', 0.42, 0.70, 0.10)],
                              AMBER, e, y_off=drop, lead=th.proj(0.70, 2.20, Z81) if drop < 0.3 else None)
         self.income_card(t)
@@ -997,7 +1078,7 @@ class Street:
         top = Pw(0, h)[1]
 
         xm, cap1, base1, base2 = 0.43, 0.255, 0.96, 0.765
-        small = 0.082 * s >= 12.5
+        small = 0.082 * s >= 12.5 * th.W / 1920.0              # the same at every resolution
 
         def letters(c):
             c.save()
@@ -1070,8 +1151,29 @@ class Street:
             th.sheet(fig, shadow=(6 * k, 4 * k, 8 * k, 0.5), light=lit, box=bx, blur=th.mb(zf))
 
     # ---- the clock: a yard sign at the gate -----------------------------------------------------------------------------
-    SIGN = [(-1e9, '   ', 'YEARS  ·  2025'), (16.70, '9.5', 'YEARS  ·  2025'), (22.42, '5.4', 'YEARS  ·  1970'), (T_B + 5.2, '   ', 'YEARS  ·  1981'),
-            (44.12, '7.2', 'YEARS  ·  1981'), (52.70, '9.5', 'YEARS  ·  2025')]
+    # Rule 4 (production): a reading is a value and its year, and they change together. At each change all four flaps (the
+    # three digits and the year tab) turn together, twice, over FLIP frames: first to blank, then to the new reading, so
+    # the new value and its year appear together and land on the same frame, the frame of the word. No in-between value is
+    # ever shown beside a year. (landing frame, value, year, the word)
+    FLIP = 6
+    SIGN = [(-10 ** 9, '   ', '    ', ''),
+            (int(round(common.word('c0_02.1', 24) * FPS)), '9.5', '2025', '"2025." (c0_02.1)'),
+            (int(round(common.word('c0_03.1', 6) * FPS)), '5.4', '1970', '"5.4" (c0_03.1)'),
+            (750, '   ', '    ', 'cleared off screen, after the cut to the buyers\' view'),
+            (int(round(common.word('c0_05.1', 15) * FPS)), '7.2', '1981', '"their" (c0_05.1, "in the model, their down payment")'),
+            (int(round(common.word('c0_06.1', 13) * FPS)), '9.5', '2025', '"itself:" (c0_06.1, "toward the door itself")')]
+
+    def sign_state(self, t):
+        """(value now, value before, year now, year before, flap progress 0..1, landing time of the current entry).
+        Progress counts whole frames: over the first half every flap (the three digits and the year tab) turns to blank,
+        over the second half every flap turns to the new value, so value and year land together."""
+        f = int(round(t * FPS))
+        S_ = self.SIGN
+        i = max(j for j in range(len(S_)) if f >= S_[j][0] - self.FLIP)
+        land, val, yr, _ = S_[i]
+        pval, pyr = (S_[i - 1][1], S_[i - 1][2]) if i > 0 else ('   ', '    ')
+        u = min(1.0, max(0.0, (f - (land - self.FLIP)) / float(self.FLIP)))
+        return val, pval, yr, pyr, u, land / FPS
 
     def sign(self, t):
         th = self.th
@@ -1093,6 +1195,16 @@ class Street:
             fw = (0.50 if i != 1 else 0.20) * sc
             fx = (bx0 + bx1) / 2 + [-0.66, -0.10, 0.16][i] * sc
             rects.append(skia.Rect.MakeXYWH(fx, by0 + 0.25 * sc, fw, 0.64 * sc))
+        # the label row: YEARS, a dot, and the year on its own small flap
+        cap = 0.135 * sc
+        yb = by1 - 0.085 * sc
+        f_lab = dict(font='Inter-SemiBold.otf', wght=None, track=0.12)
+        full_w = th.text('YEARS  ·  2025', 0, 0, cap, **f_lab)[1]
+        left_w = th.text('YEARS  ·  ', 0, 0, cap, **f_lab)[1]
+        lx0 = (bx0 + bx1) / 2 - full_w / 2
+        yr_x = lx0 + left_w + cap * 0.12
+        yr_w = full_w - left_w - cap * 0.12
+        ytab = skia.Rect.MakeLTRB(yr_x - 0.20 * cap, yb - 1.28 * cap, yr_x + yr_w + 0.20 * cap, yb + 0.30 * cap)
 
         def clock(c):
             pst = th.paper((150, 172, 166), tile_px=300)
@@ -1107,62 +1219,69 @@ class Street:
                 c.drawLine(*Cs(cx0 + sx * U, top + 0.24), *Cs(cx0 + sx * U, top), ch_)
             c.drawPath(board, th.paper((44, 54, 56), tile_px=260))
             th.edge(c, board, rgb255=edge, a=0.55)
-            for r in rects:
+            for r in rects + [ytab]:
                 fp = skia.Path()
                 fp.addRoundRect(r, 4 * k, 4 * k)
                 c.drawPath(fp, th.paper((10, 12, 13)))
+                th.edge(c, fp, rgb255=(120, 130, 128), width=0.8, a=0.35)        # the flap's cut edge catches the lamp
         box = bounds([Cs(cx0 - 0.95 * U - 0.2, -0.05), Cs(cx0 + 0.95 * U + 0.35, top + 0.5)])
         th.sheet(clock, shadow=(0, 14 * k, 12 * k, 0.5), light=0.34 * e.tint, box=box, blur=th.mb(ZS))
 
-        # which digits, and where each flap is in its turn
-        idx = max(i for i, s_ in enumerate(self.SIGN) if t >= s_[0])
-        ts, now, label = self.SIGN[idx]
-        prev = self.SIGN[idx - 1][1] if idx > 0 else '   '
-        plabel = self.SIGN[idx - 1][2] if idx > 0 else label
+        now, prev, year, pyear, u, t_land = self.sign_state(t)
+        # two turns of every flap: to blank, then to the new value (the year tab turns with the digits)
+        if u < 0.5:
+            uu, a_dig, b_dig, a_yr, b_yr = 2 * u, prev, '   ', pyear, '    '
+        else:
+            uu, a_dig, b_dig, a_yr, b_yr = 2 * u - 1, '   ', now, '    ', year
 
         def glyph(ch, r):
             if ch == ' ':
                 return None
             return th.text(ch, r.centerX(), r.centerY() + 0.215 * sc, 0.43 * sc)[0]
 
-        def lamps(c):
-            wp = th.flat((1, 1, 1))
-            for j, r in enumerate(rects):
-                u = clamp((t - ts - 0.07 * j) / 0.26)
-                old, new = glyph(prev[j], r), glyph(now[j], r)
-                mid_y = r.centerY()
-                up_r = skia.Rect.MakeLTRB(r.left() - 2, r.top() - 2, r.right() + 2, mid_y)
-                lo_r = skia.Rect.MakeLTRB(r.left() - 2, mid_y, r.right() + 2, r.bottom() + 2)
-                black = th.flat((0.0, 0.0, 0.0))
-                fall = (old, up_r, math.cos(u * math.pi)) if u < 0.5 else (new, lo_r, -math.cos(u * math.pi))
-                for n_, (g, clip, sy) in enumerate(((new if u > 0 else old, up_r, 1.0), (old if u < 1 else new, lo_r, 1.0), fall)):
-                    if sy <= 0.02 or (n_ == 2 and (u <= 0.0 or u >= 1.0)):
-                        continue
-                    c.save()
-                    c.translate(0, mid_y)
-                    c.scale(1, sy)
-                    c.translate(0, -mid_y)
-                    c.clipRect(clip)
-                    if n_ == 2:
-                        c.drawRect(clip, black)                    # the falling flap hides what is behind it
-                    if g is not None:
-                        c.drawPath(g, wp)
-                    c.restore()
-                c.drawLine(r.left(), mid_y, r.right(), mid_y, th.flat((0.0, 0.0, 0.0), 1, stroke=2.2 * k))
-        moving = (t - ts) < 0.26 + 0.07 * 2 + 0.02 or self.view is None
-        col = e.lamp
-        th.lamp(lamps, box, col, gain=1.25, soft=12.0, softgain=0.30, key=None if moving else ('flaps', idx))
-        lu = clamp((t - ts) / 0.30) if label != plabel else 1.0
-        pulse = 1.0 + 0.9 * math.exp(-((t - 16.75) / 0.30) ** 2)
+        def year_glyph(s_):
+            if not s_.strip():
+                return None
+            return th.text(s_, yr_x, yb, cap, align='l', **f_lab)[0]
 
-        def labels(c, which=label):
+        def flap(c, r, old, new, mid_y, line=True):
+            """One split flap at turn progress uu: the top half of the new face drops over the old one."""
+            wp = th.flat((1, 1, 1))
+            black = th.flat((0.0, 0.0, 0.0))
+            up_r = skia.Rect.MakeLTRB(r.left() - 2, r.top() - 2, r.right() + 2, mid_y)
+            lo_r = skia.Rect.MakeLTRB(r.left() - 2, mid_y, r.right() + 2, r.bottom() + 2)
+            fall = (old, up_r, math.cos(uu * math.pi)) if uu < 0.5 else (new, lo_r, -math.cos(uu * math.pi))
+            for n_, (g, clip, sy) in enumerate(((new if uu > 0 else old, up_r, 1.0), (old if uu < 1 else new, lo_r, 1.0), fall)):
+                if sy <= 0.02 or (n_ == 2 and (uu <= 0.0 or uu >= 1.0)):
+                    continue
+                c.save()
+                c.translate(0, mid_y)
+                c.scale(1, sy)
+                c.translate(0, -mid_y)
+                c.clipRect(clip)
+                if n_ == 2:
+                    c.drawRect(clip, black)                        # the falling flap hides what is behind it
+                if g is not None:
+                    c.drawPath(g, wp)
+                c.restore()
+            if line:
+                c.drawLine(r.left(), mid_y, r.right(), mid_y, th.flat((0.0, 0.0, 0.0), 1, stroke=(2.2 if line is True else 1.4) * k))
+
+        def lamps(c):
+            for j, r in enumerate(rects):                         # all three flaps turn together
+                flap(c, r, glyph(a_dig[j], r), glyph(b_dig[j], r), r.centerY())
+        shown = (year if u >= 0.5 else pyear).strip()                # the reading glows in the light of its own year
+        col = ERA[shown].lamp if shown in ERA else e.lamp
+        land_pulse = 1.0 + 0.8 * math.exp(-((t - t_land) / 0.22) ** 2) if t >= t_land else 1.0
+        th.lamp(lamps, box, col, gain=1.25 * land_pulse, soft=12.0, softgain=0.30)
+
+        def labels(c):
             t1, _ = th.text('DOWN-PAYMENT CLOCK', (bx0 + bx1) / 2, by0 + 0.165 * sc, 0.080 * sc, font='Inter-SemiBold.otf', wght=None, track=0.14)
             c.drawPath(t1, th.flat((0.55, 0.55, 0.55)))
-            t2, _ = th.text(which, (bx0 + bx1) / 2, by1 - 0.085 * sc, 0.135 * sc, font='Inter-SemiBold.otf', wght=None, track=0.12)
+            t2, _ = th.text('YEARS  ·', lx0, yb, cap, align='l', **f_lab)
             c.drawPath(t2, th.flat((1, 1, 1)))
-        if lu < 1.0:
-            th.lamp(lambda c: labels(c, plabel), box, col, gain=1.25 * (1 - lu), soft=12.0, softgain=0.30)
-        th.lamp(labels, box, col, gain=1.25 * lu * pulse, soft=12.0, softgain=0.30, key=None if (lu < 1.0 or self.view is None) else ('label', idx))
+            flap(c, ytab, year_glyph(a_yr), year_glyph(b_yr), yb - 0.5 * cap, line='thin')
+        th.lamp(labels, box, col, gain=1.25 * land_pulse, soft=12.0, softgain=0.30)
 
     def g_branch(self, th, name):
         k = th.k
@@ -1197,6 +1316,8 @@ class Street:
             a, b = t - dt, t + dt
             if a < T_B <= t:                       # the shutter may not straddle the cut to the buyers' backs
                 a = t
+            if a < T_YARD <= t:                    # nor the cut from the median demonstration
+                a = t
             if t < T_B <= b:
                 b = t
             th.set_shutter((camera(a)[0], camera(b)[0]))
@@ -1218,17 +1339,143 @@ class Street:
         self.sign(t)
         if t < T_B:
             if view is None:
-                u = eout((t - T_IN) / (T_A - T_IN), 2.6)
+                u = eout((t - T_YARD) / (T_AY - T_YARD), 2.2)       # production: the branch settles with the yard's camera
                 self._branch_off = (-(1 - u) * 300 * th.k, -(1 - u) * 190 * th.k)
             else:
                 self._branch_off = (0.0, 0.0)
             th.group('branch', [('x', 1.0)], self.g_branch, keep)
+        wipe(th, t)
         return th.develop(bloom=0.70, thresh=0.78, grain=0.014, exposure=1.55 * self.exposure(t), frame=frame)
 
 
+WIPE0, WIPE1 = T_YARD - 0.25, T_YARD + 0.25           # the branch crosses the lens; both sets are rendered meanwhile
+
+
+def _wipe_geom(t, W, H):
+    """Where the branch is at film second t: (lead, width, D) along the diagonal from the lower right corner towards
+    the upper left, in pixels, or None outside the crossing."""
+    u = (t - WIPE0) / (WIPE1 - WIPE0)
+    if u <= 0.0 or u >= 1.0:
+        return None
+    D = math.hypot(W, H)
+    width = 0.50 * D
+    lead = lerp(-0.14 * D, D + width + 0.16 * D, u * 0.72 + ss(u) * 0.28)
+    return lead, width, D
+
+
+def wipe(th, t):
+    """A leafy branch passes right in front of the lens, from the lower right to the upper left, at the cut from the
+    median demonstration into the front yard (T_YARD). The cut travels with it: ahead of the branch the median new home,
+    behind it the yard (frame() composites the two sets along the middle of the branch). Drawn on both sets, last,
+    before the lens, so the seam lies under the same leaves in both."""
+    g = _wipe_geom(t, th.W, th.H)
+    if g is None:
+        return
+    lead, width, D = g
+    W, H, k = th.W, th.H, th.k
+    ux, uy = -W / D, -H / D                                    # the direction it travels (towards the upper left)
+    vx, vy = -uy, ux
+    ox, oy = W, H                                              # it starts at the lower right corner
+
+    def to(a, b):
+        return ox + ux * a + vx * b, oy + uy * a + vy * b
+
+    def leaves(c, p, rng, n, spread, r_lo, r_hi):
+        for edge_a, sgn in ((lead, 1), (lead - width, -1)):
+            for i in range(n):
+                b = -1.25 * D + 2.5 * D * i / (n - 1) + rng.n(0.02 * D)
+                a = edge_a - sgn * rng.u(0.0, spread) * D
+                r1 = rng.u(r_lo, r_hi) * D
+                r2 = r1 * rng.u(0.36, 0.48)
+                c.save()
+                c.translate(*to(a, b))
+                c.rotate(rng.u(-70, 70) + 45)
+                c.drawPath(poly([(-r1, 0), (-0.2 * r1, -r2), (r1, 0), (-0.2 * r1, r2)]), p)
+                c.restore()
+
+    def branch(c):
+        p = th.paper((30, 52, 43), tile_px=420, seed=5)
+        c.drawPath(poly([to(lead - 0.12 * D, -1.3 * D), to(lead - 0.12 * D, 1.3 * D), to(lead - width + 0.12 * D, 1.3 * D),
+                         to(lead - width + 0.12 * D, -1.3 * D)]), p)
+        leaves(c, p, Rng(77), 46, 0.15, 0.05, 0.10)
+    th.sheet(branch, blur=(14 * k, 14 * k), light=0.30 * TEAL + 0.08)
+
+    def lit(c):                                                # a few leaves near the middle catch the porch light
+        p = th.paper((70, 104, 80), tile_px=420, seed=6)
+        rng = Rng(91)
+        for i in range(16):
+            a = lead - rng.u(0.16, width / D - 0.16) * D
+            b = rng.u(-0.55, 0.55) * D
+            r1 = rng.u(0.04, 0.07) * D
+            c.save()
+            c.translate(*to(a, b))
+            c.rotate(rng.u(0, 360))
+            c.drawPath(poly([(-r1, 0), (-0.2 * r1, -0.42 * r1), (r1, 0), (-0.2 * r1, 0.42 * r1)]), p)
+            c.restore()
+    th.sheet(lit, blur=(18 * k, 18 * k), light=0.26 * TEAL + 0.06)
+
+
+def wipe_mask(t, W, H):
+    """(H, W, 1) float32 weight of the front yard while the branch crosses (0 ahead of it, 1 behind it)."""
+    g = _wipe_geom(t, W, H)
+    if g is None:
+        return None
+    lead, width, D = g
+    edge = lead - 0.5 * width                                  # under the branch's solid middle
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    a = ((W - x) * W + (H - y) * H) / D
+    u = np.clip((edge - a) / (0.10 * D) + 0.5, 0.0, 1.0)
+    return (u * u * (3 - 2 * u))[..., None]
+
+
 def frame(st, f):
-    """Frame f of the opening's street, caption-free and tag-free (tags.py and the caption pass add those)."""
-    return st.render(f / FPS, frame=f)
+    """Frame f of the opening's street, caption-free and tag-free (tags.py and the caption pass add those). Frames
+    before the cut into the front yard (8.83 to T_YARD) are the median demonstration (median.py)."""
+    t = f / FPS
+    if WIPE0 < t < WIPE1:                                      # the branch crosses the lens: the cut travels with it
+        a = st.median().render(t, frame=f)
+        b = st.render(t, frame=f)
+        m = wipe_mask(t, b.shape[1], b.shape[0])
+        return (a * (1.0 - m) + b * m + 0.5).astype(np.uint8)
+    if t < T_YARD:
+        return st.median().render(t, frame=f)
+    return st.render(t, frame=f)
+
+
+def _events():
+    """(film seconds, what happens) for the sound designer, from the cut into the front yard to the end of this shot
+    (54.6; the couple next door is figures.py's). Before the cut: median.EVENTS."""
+    ev = [(WIPE0, 'a leafy branch brushes past the lens; the cut into the front yard travels with it'),
+          (T_YARD, 'the front yard (2025, teal); the camera settles until %.2f' % T_AY)]
+    ev += [(t_ - SLIP_FALL, 'slip %d drops onto stone %d of the walk (paper tap on landing at %.2f)' % (i + 1, i + 1, t_)) for i, t_ in enumerate(SLIP_LAND)]
+    ev.append((T_HOME_ON, 'the windows of the median new home come on'))
+    for land, val, yr, word in Street.SIGN[1:]:
+        what = ('reads %s YEARS, %s' % (val, yr)) if val.strip() else 'goes blank'
+        ev.append(((land - Street.FLIP) / FPS, 'the down-payment clock flaps clatter twice (to blank, then to the new reading) and it %s at frame %d, on %s' % (what, land, word)))
+    ev += [(18.10, 'the price tag with 20% DOWN and the MEDIAN NEW HOME card fly up out of frame'),
+           (SWEEPS[0][0], 'the light sweeps over the street from 2025 (teal) to 1970 (olive gold), until %.2f' % SWEEPS[0][1])]
+    ev += [(Street.lift(i), 'slip on stone %d lifts off and flies away (the walk shortens to five and a half stones)' % (i + 1)) for i in (9, 8, 7, 6)]
+    ev += [(20.60, 'the door of 1970 slides down the walk to stone 5.4 (lands 22.40)'),
+           (22.35, 'placard 1970 / 5.4 YEARS comes down on threads; goes up at 24.20'),
+           (T_B, 'cut to the view behind the buyers'),
+           (SWEEPS[1][0], 'the light sweeps from 1970 to 1981 (amber), until %.2f' % SWEEPS[1][1]),
+           (26.90, 'the wall of payment coupons rises in the gate, course by course (41 courses, until 29.60)'),
+           (29.65, 'a teal thread marks the 2025 height; tabs 1981 (29.70) and 2025 (30.15) pop on'),
+           (31.45, 'AS A SHARE OF HOUSEHOLD INCOME lights on the wall'),
+           (T_CR0, 'the camera cranes up over the wall into the yard, until %.2f' % T_CR1),
+           (T_P81, 'placard 1981 / 7.2 YEARS comes down on threads (with the clock reading 7.2, 1981)'),
+           (45.45, 'an amber ribbon unrolls from the 1981 door to the 2025 door'),
+           (45.55, 'placard MORE THAN 2 YEARS SOONER comes down; goes up at 51.15'),
+           (SWEEPS[2][0], 'the light sweeps from 1981 to 2025 (teal), until %.2f' % SWEEPS[2][1]),
+           (50.30, 'the wall sinks from 41 to 28 courses, until 51.40'),
+           (51.20, 'placard 1981 / 7.2 YEARS goes up'),
+           (T_DOOR0, 'the door of 1981 slides back up the walk to the door of 2025, landing on "itself:" at %.2f' % T_DOOR1),
+           (T_TAG2, 'the price tag with its cut 20% DOWN comes back down beside the door ("the money it takes to get in")'),
+           (54.60, 'end of this shot (the truck to the house next door is the couple\'s shot)')]
+    return sorted(ev)
+
+
+EVENTS = _events()
 
 
 if __name__ == '__main__':

@@ -60,6 +60,7 @@ for _p in (RD, PILOT):
 import lightbox as lb                      # noqa: E402
 import rd                                  # noqa: E402
 import common                              # noqa: E402
+import craft                               # noqa: E402
 
 lb.FONTS = rd.FONTS
 FPS = common.FPS
@@ -231,11 +232,7 @@ class _Kit:
         self.paints = {}
         self.memo = {}
         self.built = {}
-        m = skia.Matrix()
-        m.setScale(640 / 256.0, 640 / 256.0)
-        gp = skia.Paint()
-        gp.setShader(_glass_image().makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, skia.SamplingOptions(skia.FilterMode.kLinear), m))
-        self.glass = gp
+        self.glass = craft.image_paint(craft.diffuser_image(), 640.0)          # the opal diffuser of the low table
 
     def mat(self, cx, cy, s):
         z = self.k * s
@@ -335,6 +332,43 @@ def _dust(seed, area, n, hairs, big=2.0, avoid=None, tone=0.0, alpha=(0.25, 0.7)
 
 
 # ---- light ------------------------------------------------------------------------------------------------------
+UNIT = 2.3                                   # table units per millimetre in the overhead shots
+SKY = ('z', 2400.0, (1000.0, 1900.0), (-420.0, 660.0), None)       # a skylight up and to the right (mm), mirrored in the glass
+PRINTS_SV = [(985.0, 470.0, 30.0), (1185.0, 700.0, -20.0), (760.0, 650.0, 110.0), (1310.0, 415.0, 60.0), (600.0, 300.0, -40.0),
+             (1420.0, 830.0, 150.0), (880.0, 820.0, 75.0)]
+PRINTS_HE = [(1000.0, 250.0, 20.0), (1250.0, 900.0, -30.0), (420.0, 960.0, 100.0), (1420.0, 520.0, 170.0)]
+
+
+def _over_glass(kit, name, area, prints):
+    """Dust and fingerprints on the glass as the light from above catches them (the back pass)."""
+    key = ('over', name)
+    if key not in kit.built:
+        dust = craft.dust_picture(31, area, 520, 46, big=0.9, tone=0.80, alpha=(0.15, 0.45), unit=UNIT)
+        fp, _ = craft.fingerprint_picture(prints, UNIT, tone=0.92, seed=11)
+        kit.built[key] = (dust, fp)
+    return kit.built[key]
+
+
+def _draw_over_glass(kit, c, name, area, prints):
+    dust, fp = _over_glass(kit, name, area, prints)
+    c.drawPicture(dust)
+    c.saveLayer(None, _fill(skia.Color4f(0, 0, 0, 0.10)))
+    c.drawPicture(fp)
+    c.restore()
+
+
+def _sheen(kit, cam, C=None, keep=None):
+    """The skylight mirrored in the glass for this camera (linear), less where paper or the card covers it."""
+    cx, cy, s = cam
+    S = craft.sheen_map(craft.Cam.overhead(kit.W, kit.H, cx, cy, kit.k * s), window=0.9, win_at=SKY, unit=UNIT,
+                        room=(0.004, 0.0035, 0.003), step=4, blur=90.0 * kit.k)
+    if C is not None:
+        S *= np.clip(1.0 - 9.0 * C.mean(axis=2), 0.0, 1.0)[..., None]
+    if keep is not None:
+        S *= keep[..., None]
+    return S
+
+
 def _fall(kit, cam, centre, r0):
     """Fall-off of the lamp under the glass: brightest over the lamp, darker towards the edges of the table."""
     cx, cy, s = cam
@@ -545,6 +579,7 @@ def _sv_table(kit, cam, slip=True, t=None):
         c.drawLine(-sw / 2 + 24, -sh / 2 + 62, sw / 2 - 24, -sh / 2 + 62, _stroke(_b4(rd.RULE_RED, 0.55), 0.9))
         c.drawPath(b['slip_ink'], _fill(_b4((36, 34, 33), 0.94)))
         c.restore()
+    _draw_over_glass(kit, c, 'sv', (0.0, -100.0, 2300.0, 1200.0), PRINTS_SV)
     if t is not None:
         _tag_draw(kit, c, t, False)
     C = _read(kit.sC)
@@ -608,16 +643,23 @@ def _shot_lamp(kit, t, tn):
             n = int(clamp(math.ceil(travel / 1.2), 1, 96))
             A, K = _card(kit, card, cam, [_lamp_card_mat(lerp(e, e2, (j + 0.5) / n)) for j in range(n)] if n > 1 else [_lamp_card_mat(e)], travel)
         fall = _fall(kit, cam, SV_LAMP[:2], SV_LAMP[2])
+        keep = None
         if A is not None:
             keep = 1.0 - A
             fall *= keep
             C *= keep[..., None]
             C += K
+        skey = tuple(round(x, 3) for x in cam)
+        if kit.memo.get('skey') == skey and keep is None and tagt is None:
+            S = kit.memo['S']
+        else:
+            S = _sheen(kit, cam, C, keep)
         T *= fall[..., None]
-        kit.memo = {'key': key, 'T': T, 'C': C}
+        kit.memo = {'key': key, 'T': T, 'C': C, 'S': S, 'skey': skey}
     m = kit.memo
     L = m['T'] * (_lamp_rgb(rd.TABLE_GLOW_LIN, v) * np.float32(g))
     L += m['C'] * (np.asarray(AMB, np.float32) * np.float32(0.40 * g * min(1.0, v)))
+    L += m['S'] * np.float32(g * min(1.0, v))
     if tagt is not None:
         gl = _slice_glow(kit, t)
         if gl is not None:
@@ -718,24 +760,20 @@ def _tag_draw(kit, c, t, through):
         return
     b = _tag_build(kit)
     x, y, d = pose
-    rect_sh = _soft(skia.Color4f(0, 0, 0, 0.36 if through else 0.46), 7.0)
     if through:
-        paper = kit.paper((_e(0.110), _e(0.090), _e(0.060)), 300, None, 0.5)
+        stock = (_e(0.110), _e(0.090), _e(0.060))
         ink = _fill(skia.Color4f(0, 0, 0, 0.82))
-        red = _fill(skia.Color4f(0.30, 0.0, 0.0, 0.0))
     else:
-        paper = kit.paper((rd.LEDGER[0] / 255.0, rd.LEDGER[1] / 255.0, rd.LEDGER[2] / 255.0), 300, None, 0.45)
+        stock = (rd.LEDGER[0] / 255.0, rd.LEDGER[1] / 255.0, rd.LEDGER[2] / 255.0)
         ink = _fill(_b4(rd.GRAPHITE, 0.95))
+    lift = 0.0 if t >= TAG_IN[1] else 6.0 * (1.0 - eout(clamp((t - TAG_IN[0]) / (TAG_IN[1] - TAG_IN[0])), 3.2))
     c.save()
     c.translate(x, y)
     c.rotate(d)
     c.drawPath(b['string'], _stroke(skia.Color4f(0, 0, 0, 0.55) if through else _b4((150, 128, 96), 0.9), 1.6))
-    # the body
-    c.save()
-    c.translate(4, 6)
-    c.drawPath(b['body'], rect_sh)
-    c.restore()
-    c.drawPath(b['body'], paper)
+    # the body: card stock, its cut edges glowing against the lamp, the far end lifting a little
+    craft.paper(c, kit, b['body'], through, stock, unit=UNIT * 0.7, tile=300, grain=0.5, seed=3, curl=((-1.0, -0.3), 0.7),
+                shadow=0.46, lift=lift)
     c.drawPath(b['price'], ink)
     c.drawPath(b['house'], ink)
     dash = _stroke(skia.Color4f(0, 0, 0, 0.55) if through else _b4(rd.GRAPHITE, 0.55), 1.1)
@@ -743,20 +781,23 @@ def _tag_draw(kit, c, t, through):
     for i in range(1, 4):                                               # the fifths, so the slice reads as one of five
         xi = -TAG_W / 2 + TAG_W * i / 5
         c.drawLine(xi, -TAG_H / 2 + 6, xi, TAG_H / 2 - 6, dash)
-    if not through:
-        c.drawPath(b['body'], _stroke(skia.Color4f(1, 1, 1, 0.35), 1.2))
-    # the stamp's ink
+    # the stamp's ink: broken where the rubber did not take, heavier on the side pressed harder
     if t >= STAMP[1]:
         c.save()
         c.translate(-14.0, 30.0)
         c.rotate(-5.0)
         c.scale(0.86, 0.86)
-        inkc = skia.Color4f(0.34, 0.02, 0.0, 0.92) if through else _b4(rd.VERMILION, 0.90)
-        c.saveLayer(None, None)
-        c.drawPath(b['stamp_frame'], _fill(inkc))
-        c.drawPath(b['stamp_word'], _fill(inkc))
-        c.drawPath(b['stamp_gaps'], _fill(skia.Color4f(1, 1, 1, 1), skia.BlendMode.kDstOut))
+        inkc = skia.Color4f(0.34, 0.02, 0.0, 0.92) if through else _b4(rd.VERMILION, 0.92)
+        craft.impression(c, [b['stamp_frame'], b['stamp_word']], inkc, seed=5, pressure=0.80, bounds=(-62, -24, 62, 24), double=0.9)
         c.restore()
+    # the stamp's shadow from the light above, closing in on the tag as it comes down (the back pass only)
+    if not through and STAMP[0] <= t < STAMP[3]:
+        h = _stamp_height(t)
+        c.save()
+        c.translate(-14.0 + 0.30 * _stamp_drift(h)[0] - 40.0 * h, 30.0 + 0.30 * _stamp_drift(h)[1] + 30.0 * h)
+        c.rotate(-5.0)
+        r = skia.Rect.MakeLTRB(-60, -26, 60, 26)
+        c.drawRRect(skia.RRect.MakeRectXY(r, 8, 8), _soft(skia.Color4f(0, 0, 0, 0.62 * (1.0 - h) ** 1.5), 3.0 + 30.0 * h))
         c.restore()
     # the slice: still part of the tag until the blades meet, then drawn away
     ox, oy, od = _slice_pose(t) if t >= SNIP else (0.0, 0.0, 0.0)
@@ -765,18 +806,14 @@ def _tag_draw(kit, c, t, through):
     c.translate(pv[0] + ox, pv[1] + oy)
     c.rotate(od)
     c.translate(-pv[0], -pv[1])
-    c.save()
-    c.translate(4, 6)
-    c.drawPath(b['slice'], rect_sh)
-    c.restore()
-    c.drawPath(b['slice'], paper)
+    craft.paper(c, kit, b['slice'], through, stock, unit=UNIT * 0.7, tile=300, grain=0.5, seed=4,
+                curl=((1.0, 0.6), 0.9) if t >= SNIP else None, shadow=0.46, lift=lift + (3.0 * ramp(t, SNIP, SNIP + 0.3) if t >= SNIP else 0.0),
+                edge=1.0 if t < SNIP else 1.6)
     c.drawPath(b['stub'], ink)
     if t < SNIP:
         cut = _stroke(skia.Color4f(0, 0, 0, 0.6) if through else _b4(rd.GRAPHITE, 0.7), 1.2)
         cut.setPathEffect(skia.DashPathEffect.Make([4.0, 4.0], 0))
         c.drawLine(b['xc'], -TAG_H / 2 + 6, b['xc'], TAG_H / 2 - 6, cut)
-    elif not through:
-        c.drawPath(b['slice'], _stroke(skia.Color4f(1, 1, 1, 0.35), 1.2))
     c.restore()
     c.restore()
 
@@ -861,62 +898,129 @@ def _occluder(kit, cam, draw, blur):
     return a, K
 
 
+def _stamp_height(t):
+    """Height of the stamp above the paper, 1 = high (out of frame), 0 = on the paper."""
+    d_, c_, l_, g_ = STAMP
+    if t < c_:
+        return 1.0 - eout((t - d_) / (c_ - d_), 2.0)
+    if t < l_:
+        return 0.0
+    return ein((t - l_) / (g_ - l_), 1.8)
+
+
+def _stamp_drift(h):
+    return 430.0 * h ** 1.4, -330.0 * h ** 1.4            # in from beyond the top right of the frame, and back out
+
+
+def _overhead_light(kit, cam, lamp=1.0):
+    """The room above the overhead table, for things held over it: the skylight, a dim room, the lamp's glass below."""
+    glow = np.asarray(rd.TABLE_GLOW_LIN, np.float32) * np.float32(0.9 * lamp)
+    env = craft.Env((-4000.0, -4000.0, 6000.0, 5000.0), lambda X, Y: np.tile(glow, (len(X), 1)), unit=UNIT, window=0.35,
+                    room=(0.006, 0.005, 0.004), win_at=SKY)
+    return craft.Light(env, key_dir=(0.55, -0.10, 0.83), key_rgb=(0.10, 0.085, 0.07), room=(0.008, 0.007, 0.006))
+
+
+def _layer_read(kit, sigma=0.0):
+    """(A, K) of what was drawn into kit.sK, defocused by a gaussian of sigma pixels (only around what is there)."""
+    K, A = craft.read_lin(kit.sK)
+    if sigma > 0.4:
+        ys, xs = np.nonzero(A > 0.002)
+        if len(xs):
+            m = int(3 * sigma + 2)
+            y0, y1 = max(0, ys.min() - m), min(kit.H, ys.max() + m + 1)
+            x0, x1 = max(0, xs.min() - m), min(kit.W, xs.max() + m + 1)
+            A[y0:y1, x0:x1] = craft._gblur(A[y0:y1, x0:x1], sigma, wrap=False)
+            for i in range(3):
+                K[y0:y1, x0:x1, i] = craft._gblur(np.ascontiguousarray(K[y0:y1, x0:x1, i]), sigma, wrap=False)
+    return A, K
+
+
+def _scissors_layer(kit, cam, pose, sc):
+    """Steel blades with a sheen that runs along them as they close, a pivot screw, black lacquered bows; soft because
+    they are near the lens. Returns (A, K) in linear light."""
+    px, py, op, bl, sz = sc
+    blade, half = _scissors_path()
+    z = kit.k * cam[2]
+    c = kit.sK.getCanvas()
+    c.resetMatrix()
+    c.clear(skia.Color4f(0, 0, 0, 0))
+    sig = bl * z * sz
+    c.save()
+    c.setMatrix(kit.mat(*cam))
+    c.translate(pose[0], pose[1])
+    c.rotate(pose[2])
+    c.translate(px, py)
+    c.scale(sz, sz)
+    dark, mid = _c4(0.020, 0.021, 0.024), _c4(0.075, 0.078, 0.085)
+    edge = []
+    for sgn in (-1, 1):
+        c.save()
+        c.rotate(sgn * op)
+        if sgn > 0:
+            c.scale(-1, 1)
+        ph = 0.52 + 0.30 * math.sin(math.radians(op) * 7.0 + (1.1 if sgn > 0 else 0.0))      # the sheen slides as the blade turns
+        hi = _c4(0.55, 0.57, 0.62) if sgn < 0 else _c4(0.34, 0.35, 0.38)
+        g = skia.Paint(AntiAlias=True)
+        g.setShader(skia.GradientShader.MakeLinear([(-5.0, -60.0), (9.0, -50.0)], [dark, mid, hi, mid, dark],
+                                                   [0.0, max(0.05, ph - 0.24), ph, min(0.95, ph + 0.16), 1.0]))
+        c.drawPath(blade, g)
+        bev = skia.Path()                                                            # the ground bevel of the cutting edge
+        bev.moveTo(-1.2, 12.0)
+        bev.lineTo(-3.6, -40.0)
+        bev.lineTo(-1.2, -114.0)
+        c.drawPath(bev, _stroke(_c4(0.30, 0.31, 0.34, 0.9), 0.9))
+        c.drawPath(half, _fill(_c4(0.010, 0.009, 0.009)))                          # the bow, black lacquer
+        hl = _stroke(_c4(0.16, 0.15, 0.14, 0.8), 1.6)
+        hl.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 0.8))
+        c.save()
+        c.clipRect(skia.Rect.MakeLTRB(-10, 40, 14, 96))
+        c.drawOval(skia.Rect.MakeLTRB(-4.0, 46.0, 32.0, 90.0), hl)
+        c.restore()
+        c.restore()
+    c.drawCircle(0, 0, 5.2, _fill(_c4(0.20, 0.20, 0.22)))                          # the pivot screw
+    c.drawCircle(-0.8, -0.9, 3.2, _fill(_c4(0.42, 0.43, 0.46, 0.8)))
+    c.save()
+    c.rotate(35.0)
+    c.drawRect(skia.Rect.MakeLTRB(-4.6, -0.6, 4.6, 0.6), _fill(_c4(0.01, 0.01, 0.01)))
+    c.restore()
+    c.restore()
+    return _layer_read(kit, sig)
+
+
+def _stamp_layer(kit, cam, pose, t):
+    """The rubber stamp seen from straight above: walnut handle, brass ferrule, maple block, in perspective as it
+    comes down out of the lens and goes back. Returns (A, K) in linear light."""
+    h = _stamp_height(t)
+    dx, dy = _stamp_drift(h)
+    lx, ly = -14.0 + dx, 30.0 + dy
+    a = math.radians(pose[2])
+    wx = pose[0] + lx * math.cos(a) - ly * math.sin(a)
+    wy = pose[1] + lx * math.sin(a) + ly * math.cos(a)
+    z = kit.k * cam[2]
+    ocam = craft.Cam.overhead(kit.W, kit.H, cam[0], cam[1], z)
+    it = craft.stamp_item(ocam, wx, wy, 255.0 * h, deg=pose[2] - 5.0, scale=1.0)
+    c = kit.sK.getCanvas()
+    c.resetMatrix()
+    c.clear(skia.Color4f(0, 0, 0, 0))
+    it.draw(c, ocam, _overhead_light(kit, ocam))
+    return _layer_read(kit, (0.6 + 8.0 * h) * z)
+
+
 def _tag_occluders(kit, cam, t):
-    """The scissors and the stamp, as one (A, K), or (None, None)."""
-    jobs = []
+    """The scissors and the stamp over the tag, as one (A, K) in linear light, or (None, None)."""
+    out = []
     pose = _tag_pose(t)
     sc = _scissors_state(t)
     if sc is not None and pose is not None:
-        px, py, op, bl, sz = sc
-        blade, half = _scissors_path()
-
-        def scissors(c, p, px=px, py=py, op=op, sz=sz):
-            c.translate(pose[0], pose[1])
-            c.rotate(pose[2])
-            c.translate(px, py)
-            c.scale(sz, sz)
-            for sgn in (-1, 1):
-                c.save()
-                c.rotate(sgn * op)
-                if sgn > 0:
-                    c.scale(-1, 1)
-                c.drawPath(blade, p)
-                c.drawPath(half, p)
-                c.restore()
-            c.drawCircle(0, 0, 4.0, p)
-        jobs.append((scissors, bl))
+        out.append(_scissors_layer(kit, cam, pose, sc))
     if pose is not None and STAMP[0] <= t < STAMP[3]:
-        d_, c_, l_, g_ = STAMP
-        if t < c_:
-            h = 1.0 - eout((t - d_) / (c_ - d_), 2.0)                    # height above the paper, 1 = high
-        elif t < l_:
-            h = 0.0
-        else:
-            h = ein((t - l_) / (g_ - l_), 1.8)
-        sz = 1.0 + 0.55 * h
-        bl = 1.5 + 12.0 * h
-        drift = (430.0 * h ** 1.4, -330.0 * h ** 1.4)               # in from beyond the top right of the frame, and back out
-
-        def stamp(c, p, sz=sz, drift=drift):
-            c.translate(pose[0], pose[1])
-            c.rotate(pose[2])
-            c.translate(-14.0 + drift[0], 30.0 + drift[1])
-            c.rotate(-5.0)
-            c.scale(sz * 0.86, sz * 0.86)
-            c.drawRRect(_rr((-66, -28, 66, 28), 7), p)                  # the block
-            c.drawCircle(0, 0, 30.0, p)                                  # the knob, nearer the lens
-            c.drawRect(skia.Rect.MakeLTRB(-12, -30, 12, 30), p)
-        jobs.append((stamp, bl))
-    if not jobs:
+        out.append(_stamp_layer(kit, cam, pose, t))
+    if not out:
         return None, None
-    A = K = None
-    for draw, bl in jobs:
-        a, k_ = _occluder(kit, cam, draw, bl)
-        if A is None:
-            A, K = a, k_
-        else:
-            K = K * (1 - a[..., None]) + k_
-            A = 1 - (1 - A) * (1 - a)
+    A, K = out[0]
+    for a, k_ in out[1:]:
+        K = K * (1 - a[..., None]) + k_
+        A = 1 - (1 - A) * (1 - a)
     return A, K
 
 # ---- title ----------------------------------------------------------------------------------------------------
@@ -969,7 +1073,8 @@ def _question_layer(kit, cam, t, mid):
     c.rotate(d)
     r = skia.Rect.MakeLTRB(-Q_W / 2, -Q_H / 2, Q_W / 2, Q_H / 2)
     c.drawRect(r.makeOffset(7, 10), _soft(skia.Color4f(0, 0, 0, 0.55), 12.0))
-    c.drawRect(r, kit.paper((rd.CARD[0] / 255.0, rd.CARD[1] / 255.0, rd.CARD[2] / 255.0), 300, None, 0.4))
+    craft.paper(c, kit, craft.rect_path(r.left(), r.top(), r.right(), r.bottom()), False, (rd.CARD[0] / 255.0, rd.CARD[1] / 255.0, rd.CARD[2] / 255.0),
+                unit=UNIT * 0.7, tile=300, grain=0.4, seed=8, curl=((1.0, -1.0), 0.6), shadow=0.0)
     c.drawLine(-Q_W / 2 + 30, -Q_H / 2 + 70, Q_W / 2 - 30, -Q_H / 2 + 70, _stroke(_b4(rd.RULE_RED, 0.6), 1.4))
     for i in range(1, 3):
         yy = -Q_H / 2 + 70 + i * 64
@@ -1001,6 +1106,7 @@ def _shot_title(kit, t, tn):
     dim = 1.0 - 0.10 * clamp(tn * FPS - 1900.0, 0.0, 4.0)        # the last four frames dim before the cut to the clock
     v = (1.0 + 0.006 * math.sin(2 * math.pi * 7.3 * tn)) * dim
     L = _compose(kit, T, C, cam, SV_LAMP, _lamp_rgb(rd.TABLE_GLOW_LIN, 1.0) * np.float32(v * g), np.asarray(AMB, np.float32) * np.float32(0.40 * g * dim), A, K)
+    L += _sheen(kit, cam, C, 1.0 - A) * np.float32(g * dim)
     qa, qk = _question_layer(kit, cam, t, mid)
     if qa is not None:
         L *= (1.0 - qa)[..., None]
@@ -1203,11 +1309,14 @@ def _shot_heritage(kit, t, tn):
     c.drawRRect(ap, _stroke(skia.Color4f(1, 1, 1, 0.30), 3.0))                    # the cut edge of the opening
     c.drawRRect(_rr(HE_MOUNT, 34), _stroke(skia.Color4f(1, 1, 1, 0.22), 2.4))
     c.restore()
+    _draw_over_glass(kit, c, 'he', (HE_MOUNT[0] - 300.0, HE_MOUNT[1] - 300.0, HE_MOUNT[2] + 900.0, HE_MOUNT[3] + 300.0), PRINTS_HE)
     slips(c, False)
     C = _read(kit.sC)
 
     v = 1.0 + 0.010 * math.sin(2 * math.pi * 9.3 * tn) + 0.006 * math.sin(2 * math.pi * 23.1 * tn + 1.0)
-    return _compose(kit, T, C, cam, HE_LAMP, np.asarray(HE_LAMP_RGB, np.float32) * np.float32(HE_LAMP_V * v), np.asarray(HE_AMB, np.float32) * np.float32(HE_AMB_V), A, K)
+    L = _compose(kit, T, C, cam, HE_LAMP, np.asarray(HE_LAMP_RGB, np.float32) * np.float32(HE_LAMP_V * v), np.asarray(HE_AMB, np.float32) * np.float32(HE_AMB_V), A, K)
+    L += _sheen(kit, cam, C, None if A is None else 1.0 - A) * np.float32(0.8)
+    return L
 
 
 # =====================================================================================================================

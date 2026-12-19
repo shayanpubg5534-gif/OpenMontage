@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 import table_shots as ts                   # noqa: E402  (the kit: paper paints, type, photographs)
+import craft                               # noqa: E402  (the glass, paper, brass: shared physical objects)
 import lightbox as lb                      # noqa: E402
 import rd                                  # noqa: E402
 import common                              # noqa: E402
@@ -39,7 +40,7 @@ ss, ramp, lerp, clamp, eout, ein = lb.ss, lb.ramp, lb.lerp, lb.clamp, lb.eout, l
 _e, _b4, _fill, _stroke, _soft, _rr, _SRGB = ts._e, ts._b4, ts._fill, ts._stroke, ts._soft, ts._rr, ts._SRGB
 F_CUT, F_FIG, F_LABB, F_BODY_I = ts.F_CUT, ts.F_FIG, ts.F_LABB, ts.F_BODY_I
 
-GLASS = (-780.0, -460.0, 780.0, 500.0)      # the lit glass; beyond it the table's dark wooden frame
+GLASS = (-780.0, -460.0, 780.0, 500.0)      # the lit glass; beyond it the table's dark wooden frame (craft.GLASS_LOW)
 R = 200.0                                    # the dial
 YEARS = 12                                   # the dial goes round once in twelve years
 LAMP = (1.00, 0.90, 0.76)
@@ -57,11 +58,13 @@ INTEREST = (79.40, 79.92, 80.24, 80.70)     # offered, waits, "no": taken away
 PIN_TAG = 81.66                             # "prices"
 PIN_PAY = 82.40                             # "pay"
 TICK = 84.60                                # the clock's first tick
+DOME = (83.22, 83.80)                       # "while you save": the domed glass is lowered onto the bezel
 DARK = (86.60, 88.00)
 
 EVENTS = [(DIAL_IN[1], 'dial lands'), (FRAME_DRAW[0], 'chalk frame starts'), (FRAME_SLIP[1], 'slip lands'), (STAMP[1], 'stamp'),
           (SLIPS[0][1], 'pay slip 1'), (SLIPS[1][1], 'pay slip 2'), (SLIPS[2][1], 'pay slip 3'), (JOIN[1], 'slips join'), (BAND[1], 'band'),
-          (INTEREST[1], 'interest offered'), (INTEREST[2], 'interest taken away'), (PIN_TAG, 'pin tag'), (PIN_PAY, 'pin pay'), (TICK, 'tick')]
+          (INTEREST[1], 'interest offered'), (INTEREST[2], 'interest taken away'), (PIN_TAG, 'pin tag'), (PIN_PAY, 'pin pay'),
+          (DOME[1], 'domed glass set on the brass bezel (glass on brass, small)'), (TICK, 'tick')]
 
 # placements on the table: centre (x, y), turn in degrees
 TAG = (-370.0, 235.0, 9.0, 1.30)
@@ -145,10 +148,13 @@ class Cam:
 
 
 class Clock:
+    """The down-payment clock on the light table. The table, the glass and the lens are craft.LowTable's."""
+
     def __init__(self, W=1920, H=1080):
         self.W, self.H = W, H
-        self.st = lb.Stage(W, H)
-        self.kit = ts._kit(self.st)
+        self.lt = craft.LowTable(W, H, GLASS)
+        self.st = self.lt.st
+        self.kit = self.lt.kit
         self.b = self._build()
 
     # ---- what is made once --------------------------------------------------------------------------------------
@@ -181,6 +187,9 @@ class Clock:
             hand.moveTo(x, y) if i == 0 else hand.lineTo(x, y)
         hand.close()
         b['hand'] = hand
+        disc = skia.Path()
+        disc.addCircle(0, 0, R)
+        b['disc'] = disc
         # the frame nobody measured
         fx, fy, fw, fh = FRAME
         b['frame'] = skia.Rect.MakeLTRB(fx - fw / 2, fy - fh / 2, fx + fw / 2, fy + fh / 2)
@@ -198,7 +207,6 @@ class Clock:
         b['pay'] = [kit.text('PAY', -L / 2 + 30, 7, 13.0, F_CUT, 800, 'c', 0.2)[0] for L in SLIP_L]
         b['band'], _ = kit.text('HOUSEHOLD INCOME', 0, 6, 11.0, F_LABB, None, 'c', 0.22)
         b['tag'] = ts._tag_build(kit)
-        b['dust'] = ts._dust(77, (GLASS[0], GLASS[1], GLASS[2], GLASS[3]), 300, 30, big=1.4, alpha=(0.15, 0.5))
         return b
 
     # ---- the state of things at time t ------------------------------------------------------------------------
@@ -218,24 +226,16 @@ class Clock:
         u = (t - TICK) / 0.16
         return 7.5 * (1.0 + 0.22 * math.exp(-u * 1.3) * math.sin(u * 5.5)) if u < 6 else 7.5
 
+    def dial_pose(self, t):
+        v = eout(clamp((t - DIAL_IN[0]) / (DIAL_IN[1] - DIAL_IN[0])), 2.6)
+        return -330 * (1 - v), -260 * (1 - v), -14 * (1 - v)
+
     # ---- drawing the table ------------------------------------------------------------------------------------
+    def ink(self, through, rgb, a=0.95):
+        return craft.fill(skia.Color4f(0, 0, 0, 0.88 * a)) if through else craft.ink_paint(_b4(rgb, a), 36.0)
+
     def draw_table(self, c, t, through):
         kit, b = self.kit, self.b
-        if through:
-            c.drawPaint(kit.glass)
-        else:
-            c.drawPaint(_fill(skia.Color4f(0.0, 0.0, 0.0, 1.0)))
-        # the wooden frame of the table, around the glass
-        out = skia.Path()
-        out.addRect(skia.Rect.MakeLTRB(-6000, -9000, 6000, 3000))
-        g = skia.Path()
-        g.addRect(skia.Rect.MakeLTRB(*GLASS))
-        wood = skia.Op(out, g, skia.PathOp.kDifference_PathOp)
-        c.drawPath(wood, _fill(skia.Color4f(0, 0, 0, 1)) if through else kit.paper((_e(0.030), _e(0.020), _e(0.013)), 900, None, 0.6))
-        if not through:
-            c.drawRect(skia.Rect.MakeLTRB(*GLASS), _stroke(skia.Color4f(0.30, 0.26, 0.20, 0.8), 3.0))
-        c.drawPicture(b['dust'])
-
         # the empty dashed frame, drawn in chalk, and the slip under it
         u = clamp((t - FRAME_DRAW[0]) / (FRAME_DRAW[1] - FRAME_DRAW[0]))
         if u > 0:
@@ -246,31 +246,19 @@ class Clock:
             meas = skia.PathMeasure(p, False)
             seg = skia.Path()
             meas.getSegment(0, per * ss(u), seg, True)
-            ch = _stroke(skia.Color4f(0.0, 0.0, 0.0, 0.45) if through else skia.Color4f(0.92, 0.90, 0.84, 0.95), 3.2)
-            ch.setPathEffect(skia.DashPathEffect.Make([16.0, 11.0], 0))
+            ch = _stroke(skia.Color4f(0.0, 0.0, 0.0, 0.40) if through else skia.Color4f(0.92, 0.90, 0.84, 0.92), 3.2)
+            ch.setPathEffect(skia.PathEffect.MakeCompose(skia.DashPathEffect.Make([16.0, 11.0], 0), skia.DiscretePathEffect.Make(3.0, 0.7, 5)))
             c.drawPath(seg, ch)
         if t >= FRAME_SLIP[0]:
             v = eout(clamp((t - FRAME_SLIP[0]) / (FRAME_SLIP[1] - FRAME_SLIP[0])), 3.0)
             fx, fy, fw, fh = FRAME
             self._slip(c, fx + 260 * (1 - v), fy + fh / 2 + 52, -2.0 + 6 * (1 - v), 300.0, 62.0, through,
-                       [(b['fslip1'], (36, 34, 33)), (b['fslip2'], (60, 56, 52))], ledger=False)
+                       [(b['fslip1'], (36, 34, 33)), (b['fslip2'], (60, 56, 52))], ledger=False, seed=31)
 
         # the envelope of savings, and the interest that is offered and taken away
-        ex, ey, ed = ENV
-        c.save()
-        c.translate(ex, ey)
-        c.rotate(ed)
-        r = skia.Rect.MakeLTRB(-95, -60, 95, 60)
-        c.drawRect(r.makeOffset(5, 8), _soft(skia.Color4f(0, 0, 0, 0.4), 8))
-        c.drawRect(r, kit.paper((_e(0.060), _e(0.040), _e(0.020)), 300, None, 0.5) if through else kit.paper((rd.KRAFT[0] / 255, rd.KRAFT[1] / 255, rd.KRAFT[2] / 255), 300, None, 0.6))
-        flap = skia.Path()
-        flap.moveTo(-95, -60)
-        flap.lineTo(0, 4)
-        flap.lineTo(95, -60)
-        c.drawPath(flap, _stroke(skia.Color4f(0, 0, 0, 0.5 if through else 0.35), 1.6))
-        c.drawPath(b['env_word'], _fill(skia.Color4f(0, 0, 0, 0.8)) if through else _fill(_b4((52, 36, 22), 0.9)))
-        c.restore()
+        self._envelope(c, ENV, through)
         if INTEREST[0] <= t < INTEREST[3]:
+            ex, ey, ed = ENV
             if t < INTEREST[1]:
                 v = eout((t - INTEREST[0]) / (INTEREST[1] - INTEREST[0]), 3.0)
                 off = 300 * (1 - v)
@@ -282,9 +270,10 @@ class Clock:
             c.save()
             c.translate(cx, cy)
             c.scale(1.35, 1.35)
-            c.drawCircle(4, 6, 34, _soft(skia.Color4f(0, 0, 0, 0.4), 6))
-            c.drawCircle(0, 0, 34, kit.paper((_e(0.13), _e(0.11), _e(0.05)), 200, None, 0.5) if through else kit.paper((0.86, 0.72, 0.40), 200, None, 0.5))
-            inkp = _fill(skia.Color4f(0, 0, 0, 0.8)) if through else _fill(_b4((70, 48, 16), 0.95))
+            disc = skia.Path()
+            disc.addCircle(0, 0, 34)
+            craft.paper(c, kit, disc, through, (_e(0.13), _e(0.11), _e(0.05)) if through else (0.86, 0.72, 0.40), unit=0.75, tile=200, grain=0.7, seed=4)
+            inkp = self.ink(through, (70, 48, 16))
             c.drawPath(b['int_plus'], inkp)
             c.drawPath(b['int_word'], inkp)
             c.restore()
@@ -292,7 +281,7 @@ class Clock:
         # the price tag of the opening, its slice beside it
         tx, ty, td, tsz = TAG
         fa, fy_, _ = self.flutter(t, 0.7, PIN_TAG)
-        self._tag(c, tx + fy_, ty, td + fa, tsz, through, slice_=False)
+        self._tag(c, tx + fy_, ty, td + fa, tsz, through, slice_=False, curl=0.6 * (1 - self.flutter(t, 0.7, PIN_TAG)[2]) + 0.25)
         sx_, sy_, sd_, _ = SLICE
         fa2, fy2, _ = self.flutter(t, 2.1, PIN_TAG)
         self._tag(c, sx_ + fy2 * 0.6, sy_, sd_ + fa2 * 1.3, tsz, through, slice_=True)
@@ -302,85 +291,98 @@ class Clock:
 
         # the dial
         if t >= DIAL_IN[0]:
-            v = eout(clamp((t - DIAL_IN[0]) / (DIAL_IN[1] - DIAL_IN[0])), 2.6)
-            dx, dy, dd = -330 * (1 - v), -260 * (1 - v), -14 * (1 - v)
+            dx, dy, dd = self.dial_pose(t)
             c.save()
             c.translate(dx, dy)
             c.rotate(dd)
-            c.drawCircle(6, 10, R + 4, _soft(skia.Color4f(0, 0, 0, 0.5), 12))
             if through:
-                c.drawCircle(0, 0, R, kit.paper((_e(0.62), _e(0.55), _e(0.44)), 360, None, 0.35))       # backlit paper: it glows
-                ink = _fill(skia.Color4f(0, 0, 0, 0.9))
+                craft.paper(c, kit, b['disc'], True, (_e(0.62), _e(0.55), _e(0.44)), tile=360, grain=0.55, seed=9, shadow=0.0)
             else:
-                c.drawCircle(0, 0, R, kit.paper((rd.LEDGER[0] / 255, rd.LEDGER[1] / 255, rd.LEDGER[2] / 255), 360, None, 0.45))
-                ink = _fill(_b4((40, 36, 32), 0.95))
-            c.drawCircle(0, 0, R - 4, _stroke(ink.getColor4f(), 2.2))
-            c.drawPath(b['ticks_major'], _stroke(ink.getColor4f(), 2.6))
-            c.drawPath(b['ticks_minor'], _stroke(ink.getColor4f(), 1.2))
-            c.drawPath(b['nums'], ink)
-            c.drawPath(b['name'], ink)
-            c.drawPath(b['unit'], ink)
-            if t >= STAMP[1]:
-                c.save()
-                c.translate(0, 128)
-                c.rotate(-5)
-                c.scale(0.80, 0.80)
-                inkc = skia.Color4f(0.34, 0.02, 0.0, 0.92) if through else _b4(rd.VERMILION, 0.92)
-                c.saveLayer(None, None)
-                c.drawPath(b['tag']['stamp_frame'], _fill(inkc))
-                c.drawPath(b['tag']['stamp_word'], _fill(inkc))
-                c.drawPath(b['tag']['stamp_gaps'], _fill(skia.Color4f(1, 1, 1, 1), skia.BlendMode.kDstOut))
-                c.restore()
-                c.restore()
-            # the hand: black card on a brass rivet
-            c.save()
-            c.rotate(self.hand_angle(t))
-            hs = skia.Path()
-            b['hand'].offset(3, 5, hs)
-            c.drawPath(hs, _soft(skia.Color4f(0, 0, 0, 0.35), 3))
-            c.drawPath(b['hand'], _fill(skia.Color4f(0, 0, 0, 1)) if through else kit.card_paint())
-            c.restore()
-            c.drawCircle(0, 0, 11, _fill(skia.Color4f(0, 0, 0, 1)) if through else _fill(_b4((176, 140, 74))))
-            if not through:
-                c.drawCircle(-2.5, -2.5, 4, _fill(_b4((236, 214, 150), 0.9)))
+                craft.paper(c, kit, b['disc'], False, (rd.LEDGER[0] / 255, rd.LEDGER[1] / 255, rd.LEDGER[2] / 255), tile=360, grain=0.6, seed=9, shadow=0.0)
+            self.dial_print(c, t, through)
             c.restore()
 
-    def _slip(self, c, x, y, d, w, h, through, lines, ledger=True):
+    def dial_print(self, c, t, through):
+        """The print on the dial, its MODEL stamp and the hand (dial coordinates)."""
+        b = self.b
+        ink = self.ink(through, (40, 36, 32))
+        col = skia.Color4f(0, 0, 0, 0.85) if through else _b4((40, 36, 32), 0.92)
+        c.drawCircle(0, 0, R - 4, _stroke(col, 2.2))
+        c.drawPath(b['ticks_major'], _stroke(col, 2.6))
+        c.drawPath(b['ticks_minor'], _stroke(col, 1.2))
+        c.drawPath(b['nums'], ink)
+        c.drawPath(b['name'], ink)
+        c.drawPath(b['unit'], ink)
+        if t >= STAMP[1]:
+            self.stamp_mark(c, through, 0, 128, -5, 0.80, seed=3, pressure=0.80)
+        # the hand: black card on the rivet
+        c.save()
+        c.rotate(self.hand_angle(t))
+        hs = skia.Path()
+        b['hand'].offset(3, 5, hs)
+        c.drawPath(hs, _soft(skia.Color4f(0, 0, 0, 0.35), 3))
+        c.drawPath(b['hand'], _fill(skia.Color4f(0, 0, 0, 1)) if through else kit_card(self.kit))
+        if not through:
+            c.drawPath(b['hand'], _stroke(skia.Color4f(0.5, 0.45, 0.4, 0.5), 0.9))
+        c.restore()
+
+    def stamp_mark(self, c, through, x, y, deg, sc, seed, pressure):
+        tb = self.b['tag']
+        c.save()
+        c.translate(x, y)
+        c.rotate(deg)
+        c.scale(sc, sc)
+        inkc = skia.Color4f(0.34, 0.02, 0.0, 0.92) if through else _b4(rd.VERMILION, 0.92)
+        craft.impression(c, [tb['stamp_frame'], tb['stamp_word']], inkc, seed, pressure, (-64, -26, 64, 26), double=0.6)
+        c.restore()
+
+    def _envelope(self, c, at, through):
+        kit, b = self.kit, self.b
+        ex, ey, ed = at
+        c.save()
+        c.translate(ex, ey)
+        c.rotate(ed)
+        r = craft.rect_path(-95, -60, 95, 60, 1.5)
+        craft.paper(c, kit, r, through, (_e(0.060), _e(0.040), _e(0.020)) if through else (rd.KRAFT[0] / 255, rd.KRAFT[1] / 255, rd.KRAFT[2] / 255), tile=300, grain=0.7, seed=12, curl=((0.0, -1.0), 0.6))
+        flap = skia.Path()
+        flap.moveTo(-95, -60)
+        flap.lineTo(0, 4)
+        flap.lineTo(95, -60)
+        c.drawPath(flap, _stroke(skia.Color4f(0, 0, 0, 0.5 if through else 0.30), 1.6))
+        if not through:
+            c.save()
+            c.translate(0, 1.4)
+            c.drawPath(flap, _stroke(skia.Color4f(1, 0.95, 0.85, 0.25), 1.0))
+            c.restore()
+        c.drawPath(b['env_word'], self.ink(through, (52, 36, 22), 0.9))
+        c.restore()
+
+    def _slip(self, c, x, y, d, w, h, through, lines, ledger=True, seed=1):
         kit = self.kit
         c.save()
         c.translate(x, y)
         c.rotate(d)
-        r = skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, h / 2)
-        c.drawRect(r.makeOffset(4, 7), _soft(skia.Color4f(0, 0, 0, 0.4), 7))
-        if through:
-            c.drawRect(r, kit.paper((_e(0.10), _e(0.085), _e(0.06)), 300, None, 0.5))
-        else:
-            col = rd.LEDGER if ledger else rd.CARD
-            c.drawRect(r, kit.paper((col[0] / 255, col[1] / 255, col[2] / 255), 300, None, 0.45))
+        r = craft.rect_path(-w / 2, -h / 2, w / 2, h / 2)
+        col = rd.LEDGER if ledger else rd.CARD
+        craft.paper(c, kit, r, through, (_e(0.10), _e(0.085), _e(0.06)) if through else (col[0] / 255, col[1] / 255, col[2] / 255), tile=300, grain=0.65, seed=seed, deckle=0.5, curl=((1.0, 0.0), 0.5))
         for p, colr in lines:
-            c.drawPath(p, _fill(skia.Color4f(0, 0, 0, 0.8)) if through else _fill(_b4(colr, 0.95)))
+            c.drawPath(p, self.ink(through, colr))
         c.restore()
 
-    def _tag(self, c, x, y, d, sz, through, slice_):
+    def _tag(self, c, x, y, d, sz, through, slice_, curl=0.3):
         kit, tb = self.kit, self.b['tag']
         c.save()
         c.translate(x, y)
         c.rotate(d)
         c.scale(sz, sz)
-        paper = kit.paper((_e(0.110), _e(0.090), _e(0.060)), 300, None, 0.5) if through else kit.paper((rd.LEDGER[0] / 255, rd.LEDGER[1] / 255, rd.LEDGER[2] / 255), 300, None, 0.45)
-        ink = _fill(skia.Color4f(0, 0, 0, 0.82)) if through else _fill(_b4(rd.GRAPHITE, 0.95))
+        stock = (_e(0.110), _e(0.090), _e(0.060)) if through else (rd.LEDGER[0] / 255, rd.LEDGER[1] / 255, rd.LEDGER[2] / 255)
+        ink = self.ink(through, rd.GRAPHITE)
         if slice_:
             c.translate(-(tb['xc'] + ts.TAG_W / 2) / 2, 0)
-            sh = skia.Path()
-            tb['slice'].offset(4, 6, sh)
-            c.drawPath(sh, _soft(skia.Color4f(0, 0, 0, 0.4), 6))
-            c.drawPath(tb['slice'], paper)
+            craft.paper(c, kit, tb['slice'], through, stock, unit=1 / sz, tile=300, grain=0.65, seed=6)
             c.drawPath(tb['stub'], ink)
         else:
-            sh = skia.Path()
-            tb['body'].offset(4, 6, sh)
-            c.drawPath(sh, _soft(skia.Color4f(0, 0, 0, 0.4), 6))
-            c.drawPath(tb['body'], paper)
+            craft.paper(c, kit, tb['body'], through, stock, unit=1 / sz, tile=300, grain=0.65, seed=5, curl=((1.0, 0.2), curl))
             c.drawPath(tb['price'], ink)
             c.drawPath(tb['house'], ink)
             dash = _stroke(skia.Color4f(0, 0, 0, 0.55) if through else _b4(rd.GRAPHITE, 0.55), 1.1)
@@ -393,11 +395,7 @@ class Clock:
             c.rotate(-5.0)
             c.scale(0.86, 0.86)
             inkc = skia.Color4f(0.34, 0.02, 0.0, 0.92) if through else _b4(rd.VERMILION, 0.90)
-            c.saveLayer(None, None)
-            c.drawPath(tb['stamp_frame'], _fill(inkc))
-            c.drawPath(tb['stamp_word'], _fill(inkc))
-            c.drawPath(tb['stamp_gaps'], _fill(skia.Color4f(1, 1, 1, 1), skia.BlendMode.kDstOut))
-            c.restore()
+            craft.impression(c, [tb['stamp_frame'], tb['stamp_word']], inkc, 1, 0.86, (-64, -26, 64, 26), double=0.4)
             c.restore()
         c.restore()
 
@@ -435,10 +433,9 @@ class Clock:
             c.save()
             c.translate(x, y)
             c.rotate(d)
-            r = skia.Rect.MakeLTRB(-L / 2, -26, L / 2, 26)
-            c.drawRect(r.makeOffset(4, 7), _soft(skia.Color4f(0, 0, 0, 0.4), 7))
-            c.drawRect(r, kit.paper((_e(0.09), _e(0.10), _e(0.07)), 260, None, 0.5) if through else kit.paper((0.80, 0.86, 0.74), 260, None, 0.5))
-            ink = _fill(skia.Color4f(0, 0, 0, 0.8)) if through else _fill(_b4((38, 60, 44), 0.95))
+            r = craft.rect_path(-L / 2, -26, L / 2, 26)
+            craft.paper(c, kit, r, through, (_e(0.09), _e(0.10), _e(0.07)) if through else (0.80, 0.86, 0.74), tile=260, grain=0.65, seed=20 + i, deckle=0.4)
+            ink = self.ink(through, (38, 60, 44))
             c.drawPath(b['pay'][i], ink)
             per = _stroke(skia.Color4f(0, 0, 0, 0.4) if through else _b4((38, 60, 44), 0.5), 1.0)
             per.setPathEffect(skia.DashPathEffect.Make([3.0, 3.0], 0))
@@ -449,51 +446,22 @@ class Clock:
         if t >= BAND[0]:
             v = eout(clamp((t - BAND[0]) / (BAND[1] - BAND[0])), 3.0)
             fa, fy, _ = self.flutter(t, 4.0, PIN_PAY)
-            self._slip(c, STRIP[0] + 10, STRIP[1] + 58 + 200 * (1 - v), STRIP[2] + 0.6 * fa, 236.0, 40.0, through, [(b['band'], (38, 60, 44))])
+            self._slip(c, STRIP[0] + 10, STRIP[1] + 58 + 200 * (1 - v), STRIP[2] + 0.6 * fa, 236.0, 40.0, through, [(b['band'], (38, 60, 44))], seed=24)
 
     # ---- things that stand up from the glass -------------------------------------------------------------------
-    def standing(self, cam, t):
-        """[(screen path, colour (encoded), through)] for the pins and the stamp, back to front."""
-        out = []
-        # pins: (where on the table, when pressed, head colour)
+    def pins(self):
         tx, ty, td, tsz = TAG
         a = math.radians(td)
         hole = (-ts.TAG_W / 2 + 19) * tsz
-        pins = [((tx + hole * math.cos(a), ty + hole * math.sin(a)), PIN_TAG, (0.66, 0.12, 0.08)),
-                ((STRIP[0] - (sum(SLIP_L) + 6) / 2 + 22, STRIP[1]), PIN_PAY, (0.80, 0.62, 0.22))]
-        for (px, py), tp, col in pins:
+        return [((tx + hole * math.cos(a), ty + hole * math.sin(a)), PIN_TAG), ((STRIP[0] - (sum(SLIP_L) + 6) / 2 + 22, STRIP[1]), PIN_PAY)]
+
+    def standing(self, cam, t):
+        out = []
+        for (px, py), tp in self.pins():
             if t < tp - 0.28:
                 continue
             h = 140.0 * ein(clamp((tp - t) / 0.28), 1.6) if t < tp else 0.0
-            # the needle, then the head: a short cylinder seen from the side, its top an ellipse
-            base = cam.proj(px, py, h)
-            top = cam.proj(px, py, h + 12)
-            needle = skia.Path()
-            nb = cam.proj(px, py, max(0.0, h - 14))
-            needle.moveTo(nb[0], nb[1])
-            needle.lineTo(base[0], base[1])
-            out.append((needle, (0.55, 0.55, 0.55), 'stroke'))
-            hp = skia.Path()
-            pts = []
-            for k in range(24):
-                th = 2 * math.pi * k / 24
-                pts.append(cam.proj(px + 17 * math.cos(th), py + 17 * math.sin(th), h + 6))
-            for k in range(24):
-                th = 2 * math.pi * (23 - k) / 24
-                pts.append(cam.proj(px + 20 * math.cos(th), py + 20 * math.sin(th), h + 24))
-            hull = _hull([(p[0], p[1]) for p in pts])
-            for k, (x, y) in enumerate(hull):
-                hp.moveTo(x, y) if k == 0 else hp.lineTo(x, y)
-            hp.close()
-            out.append((hp, col, 'fill'))
-            cap = skia.Path()
-            for k in range(24):
-                th = 2 * math.pi * k / 24
-                q = cam.proj(px + 20 * math.cos(th), py + 20 * math.sin(th), h + 24)
-                cap.moveTo(q[0], q[1]) if k == 0 else cap.lineTo(q[0], q[1])
-            cap.close()
-            out.append((cap, tuple(min(1.0, v * 1.45 + 0.08) for v in col), 'fill'))
-        # the stamp, coming down on the dial
+            out.append(craft.pin_item(cam, px, py, h, scale=1.25))
         if STAMP[0] <= t < STAMP[3]:
             d_, c_, l_, g_ = STAMP
             if t < c_:
@@ -502,99 +470,43 @@ class Clock:
                 h = 0.0
             else:
                 h = 190.0 * ein((t - l_) / (g_ - l_), 1.8)
-            cx, cy = 0.0, 128.0
-            for (w2, d2, z0, z1, col) in ((56, 24, h + 2, h + 22, (0.20, 0.13, 0.08)), (9, 9, h + 22, h + 62, (0.30, 0.20, 0.11)), (20, 20, h + 62, h + 88, (0.36, 0.24, 0.13))):
-                pts = [cam.proj(cx + sx * w2, cy + sy * d2, z) for sx in (-1, 1) for sy in (-1, 1) for z in (z0, z1)]
-                hull = _hull([(p[0], p[1]) for p in pts])
-                pp = skia.Path()
-                for k, (x, y) in enumerate(hull):
-                    pp.moveTo(x, y) if k == 0 else pp.lineTo(x, y)
-                pp.close()
-                out.append((pp, col, 'fill'))
-                # its top catches the light from above; the face towards the lens is a little lighter than the sides
-                top = [cam.proj(cx + sx * w2, cy + sy * d2, z1) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-                tp = skia.Path()
-                for k, q in enumerate(top):
-                    tp.moveTo(q[0], q[1]) if k == 0 else tp.lineTo(q[0], q[1])
-                tp.close()
-                out.append((tp, tuple(min(1.0, v * 1.9 + 0.05) for v in col), 'fill'))
-                fr = [cam.proj(cx + sx * w2, cy + d2, z) for sx, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))]
-                fp = skia.Path()
-                for k, q in enumerate(fr):
-                    fp.moveTo(q[0], q[1]) if k == 0 else fp.lineTo(q[0], q[1])
-                fp.close()
-                out.append((fp, tuple(v * 1.3 for v in col), 'fill'))
+            out.append(craft.stamp_item(cam, 0.0, 128.0, h, -5.0, 0.80))
+        if t >= DIAL_IN[0]:
+            dx, dy, dd = self.dial_pose(t)
+            out.append(self.clock_item(cam, t, dx, dy))
         return out
 
+    def dome_h(self, t):
+        """The domed glass is lowered onto the bezel once the rules are pinned ("while you save")."""
+        return 260.0 * (1.0 - eout(clamp((t - DOME[0]) / (DOME[1] - DOME[0])), 2.2)) if t < DOME[1] else 0.0
+
+    def clock_item(self, cam, t, dx=0.0, dy=0.0, cx=0.0, cy=0.0):
+        it = craft.clock_items(cam, cx, cy, R, dx=dx, dy=dy, dome=(t >= DOME[0]), dome_h=self.dome_h(t))
+        return it
+
     # ---- one frame ------------------------------------------------------------------------------------------------
-    def light(self, t):
-        kit, W, H = self.kit, self.W, self.H
-        eye, target, lens = cam_at(t)
-        cam = Cam(W, H, eye, target, lens)
-        M = cam.matrix()
-        stand = self.standing(cam, t)
-        surfaces = []
-        for through, surf in ((True, kit.sT), (False, kit.sC)):
-            c = surf.getCanvas()
-            c.resetMatrix()
-            c.clear(skia.ColorWHITE if through else skia.ColorBLACK)
-            c.setMatrix(M)
-            self.draw_table(c, t, through)
-            c.resetMatrix()
-            for path, col, kind in stand:
-                if kind == 'stroke':
-                    p = _stroke(skia.Color4f(0, 0, 0, 1) if through else skia.Color4f(*col, 1), max(1.2, 1.8 * W / 1920))
-                else:
-                    p = _fill(skia.Color4f(0, 0, 0, 1) if through else skia.Color4f(*col, 1))
-                c.drawPath(path, p)
-            surfaces.append(ts._read(surf))
-        T, C = surfaces
-        X, Y, Z, far = cam.plane(1)
-        r = np.hypot(X - 20.0, (Y - 40.0) * 1.15)
-        fall = 1.0 / (1.0 + (r / 560.0) ** 4) ** 0.85
-        fall[far] = 0.0
-        # the lamp is never quite steady until the pins go in
+    def look(self, t):
         steady = 1.0 - ramp(t, PIN_PAY, PIN_PAY + 0.3)
         v = 1.0 + steady * (0.012 * math.sin(2 * math.pi * 7.3 * t) + 0.007 * math.sin(2 * math.pi * 17.9 * t + 0.4))
         dark = 1.0 - ss((t - DARK[0]) / (DARK[1] - DARK[0]))
         tick_glow = 1.0 + 0.10 * math.exp(-max(0.0, t - TICK) / 0.25) * (t >= TICK)
-        L = T * (fall[..., None] * np.asarray(LAMP, np.float32) * np.float32(0.72 * v * dark * tick_glow))
-        # the light from above rakes in from the left
-        rake = (0.30 + 0.30 * np.clip((X + 900.0) / 1800.0, 0, 1) * (1 - np.clip((X - 600) / 900, 0, 1)))
-        rake = np.where(far, 0.08, rake).astype(np.float32)
-        L += C * (rake[..., None] * np.asarray(AMB, np.float32) * np.float32(0.62 * dark))
-        # the room behind: a faint warm haze where the lens sees past the table
-        if far.any():
-            yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
-            L += (far * (0.010 + 0.012 * (1 - yy)))[..., None] * np.asarray((1.0, 0.8, 0.6), np.float32) * np.float32(dark)
-        self._Z, self._focus = Z, self._focus_dist(cam, target)
-        return L
+        return craft.Look(lamp=LAMP, gain=0.90 * v * tick_glow, dark=dark, amb=AMB)
 
-    def _focus_dist(self, cam, target):
-        d = np.array((target[0], target[1], 0.0)) - cam.E
-        return float(d @ cam.f)
+    def light(self, t):
+        eye, target, lens = cam_at(t)
+        cam = craft.Cam.look(self.W, self.H, eye, target, lens)
+        self._cam, self._target = cam, target
+        L = self.lt.light(cam, lambda c, th: self.draw_table(c, t, th), self.standing(cam, t), self.look(t))
+        return L
 
     def frame(self, f):
         t = f / FPS
         L = self.light(t)
-        self.st.bloom(L, 0.60, 0.80)
-        img = self.st.develop(L, frame=f, grain=0.014, exposure=1.55)
-        return self.dof(img)
+        return self.lt.finish(L, f, craft.focus_dist(self._cam, self._target))
 
-    def dof(self, img):
-        """Shallow focus: blur grows with the distance in front of or behind the focused plane."""
-        Z, fz = self._Z, self._focus
-        coc = np.abs(1.0 / np.maximum(Z, 1.0) - 1.0 / fz) * fz          # 0 at focus
-        k = self.W / 1920.0
-        s1 = np.clip(coc / 0.35, 0, 1)
-        s2 = np.clip((coc - 0.35) / 0.65, 0, 1)
-        im = Image.fromarray(img)
-        b1 = np.asarray(im.filter(ImageFilter.GaussianBlur(3.0 * k)), np.float32)
-        b2 = np.asarray(im.filter(ImageFilter.GaussianBlur(9.0 * k)), np.float32)
-        a = img.astype(np.float32)
-        out = a + (b1 - a) * s1[..., None]
-        out = out + (b2 - out) * s2[..., None]
-        return (out + 0.5).astype(np.uint8)
+
+def kit_card(kit):
+    return kit.card_paint()
 
 
 def _hull(pts):
