@@ -1,0 +1,400 @@
+{
+ "clip": [
+  274.3,
+  294.3
+ ],
+ "fps": 30,
+ "frames": 600,
+ "note": "Film seconds on the locked narration (Rev 5.2). t is the first frame that shows the event (cut sound to it); frame is its index in the clip; t_model is the event in the animation function. Paper moves on twos, so t is within 1/30 s of t_model; light is per frame.",
+ "counts": {
+  "1981": 41,
+  "2025": 28,
+  "of": 100
+ },
+ "events": [
+  {
+   "t": 274.3,
+   "frame": 0,
+   "t_model": 274.3,
+   "what": "cut: B1 wide, amber zone"
+  },
+  {
+   "t": 274.567,
+   "frame": 8,
+   "t_model": 274.58,
+   "what": "1981 sheet starts sliding in on the glass"
+  },
+  {
+   "t": 274.767,
+   "frame": 14,
+   "t_model": 274.75,
+   "what": "footer line starts to fade in (0.5 s)"
+  },
+  {
+   "t": 275.233,
+   "frame": 28,
+   "t_model": 275.237,
+   "what": "1981 sheet nearly stopped (paper hiss dies away)"
+  },
+  {
+   "t": 275.633,
+   "frame": 40,
+   "t_model": 275.64,
+   "what": "1981 sheet at rest"
+  },
+  {
+   "t": 276.967,
+   "frame": 80,
+   "t_model": 276.967,
+   "what": "cut: B2 macro on the perforation"
+  },
+  {
+   "t": 277.167,
+   "frame": 86,
+   "t_model": 277.16,
+   "what": "1981 row9 (10 coupons): corner pinched and lifted"
+  },
+  {
+   "t": 277.567,
+   "frame": 98,
+   "t_model": 277.54,
+   "what": "1981 row9 (10 coupons): tear starts, running right to left"
+  },
+  {
+   "t": 281.033,
+   "frame": 202,
+   "t_model": 281.02,
+   "what": "1981 row9 (10 coupons): last bridge parts, strip free"
+  },
+  {
+   "t": 281.567,
+   "frame": 218,
+   "t_model": 281.56,
+   "what": "1981 row9 (10 coupons): set down in the block (10 of 100 torn off and lying in the block) [off screen: the macro shot does not show the block]"
+  },
+  {
+   "t": 281.9,
+   "frame": 228,
+   "t_model": 281.9,
+   "what": "cut: B3 high view, amber zone"
+  },
+  {
+   "t": 281.967,
+   "frame": 230,
+   "t_model": 281.96,
+   "what": "1981 row8 (10 coupons): corner pinched and lifted"
+  },
+  {
+   "t": 282.1,
+   "frame": 234,
+   "t_model": 282.1,
+   "what": "1981 row8 (10 coupons): tear starts, running left to right"
+  },
+  {
+   "t": 282.633,
+   "frame": 250,
+   "t_model": 282.64,
+   "what": "1981 row7 (10 coupons): corner pinched and lifted"
+  },
+  {
+   "t": 282.633,
+   "frame": 250,
+   "t_model": 282.66,
+   "what": "1981 row8 (10 coupons): last bridge parts, strip free"
+  },
+  {
+   "t": 282.767,
+   "frame": 254,
+   "t_model": 282.76,
+   "what": "1981 row7 (10 coupons): tear starts, running right to left"
+  },
+  {
+   "t": 283.033,
+   "frame": 262,
+   "t_model": 283.04,
+   "what": "1981 row8 (10 coupons): set down in the block (20 of 100 torn off and lying in the block)"
+  },
+  {
+   "t": 283.233,
+   "frame": 268,
+   "t_model": 283.26,
+   "what": "1981 row6 (10 coupons): corner pinched and lifted"
+  },
+  {
+   "t": 283.3,
+   "frame": 270,
+   "t_model": 283.28,
+   "what": "1981 row7 (10 coupons): last bridge parts, strip free"
+  },
+  {
+   "t": 283.367,
+   "frame": 272,
+   "t_model": 283.38,
+   "what": "1981 row6 (10 coupons): tear starts, running left to right"
+  },
+  {
+   "t": 283.633,
+   "frame": 280,
+   "t_model": 283.66,
+   "what": "1981 row7 (10 coupons): set down in the block (30 of 100 torn off and lying in the block)"
+  },
+  {
+   "t": 283.833,
+   "frame": 286,
+   "t_model": 283.86,
+   "what": "1981 part (1 coupon): corner pinched and lifted"
+  },
+  {
+   "t": 283.9,
+   "frame": 288,
+   "t_model": 283.88,
+   "what": "1981 row6 (10 coupons): last bridge parts, strip free"
+  },
+  {
+   "t": 283.967,
+   "frame": 290,
+   "t_model": 283.98,
+   "what": "1981 part (1 coupon): tear starts, running right to left"
+  },
+  {
+   "t": 284.233,
+   "frame": 298,
+   "t_model": 284.22,
+   "what": "1981 part (1 coupon): last bridge parts, strip free"
+  },
+  {
+   "t": 284.233,
+   "frame": 298,
+   "t_model": 284.26,
+   "what": "1981 row6 (10 coupons): set down in the block (40 of 100 torn off and lying in the block)"
+  },
+  {
+   "t": 284.5,
+   "frame": 306,
+   "t_model": 284.47,
+   "what": "1981 card starts to turn over"
+  },
+  {
+   "t": 284.567,
+   "frame": 308,
+   "t_model": 284.54,
+   "what": "1981 part (1 coupon): set down in the block (41 of 100 torn off and lying in the block)"
+  },
+  {
+   "t": 284.767,
+   "frame": 314,
+   "t_model": 284.75,
+   "what": "1981 card lands face up: \"about 41%\""
+  },
+  {
+   "t": 288.3,
+   "frame": 420,
+   "t_model": 288.3,
+   "what": "cut: B4 wide, both zones"
+  },
+  {
+   "t": 288.767,
+   "frame": 434,
+   "t_model": 288.767,
+   "what": "teal lamp flickers up (level 0.40)"
+  },
+  {
+   "t": 289.033,
+   "frame": 442,
+   "t_model": 289.033,
+   "what": "teal lamp flickers up (level 0.58)"
+  },
+  {
+   "t": 289.167,
+   "frame": 446,
+   "t_model": 289.167,
+   "what": "teal lamp flickers up (level 0.72)"
+  },
+  {
+   "t": 289.367,
+   "frame": 452,
+   "t_model": 289.367,
+   "what": "teal lamp flickers up (level 1.10)"
+  },
+  {
+   "t": 289.5,
+   "frame": 456,
+   "t_model": 289.52,
+   "what": "2025 sheet starts sliding in on the glass"
+  },
+  {
+   "t": 289.567,
+   "frame": 458,
+   "t_model": 289.567,
+   "what": "teal lamp steady"
+  },
+  {
+   "t": 290.1,
+   "frame": 474,
+   "t_model": 290.103,
+   "what": "2025 sheet nearly stopped (paper hiss dies away)"
+  },
+  {
+   "t": 290.433,
+   "frame": 484,
+   "t_model": 290.46,
+   "what": "2025 sheet at rest"
+  },
+  {
+   "t": 290.633,
+   "frame": 490,
+   "t_model": 290.62,
+   "what": "2025 row9 (10 coupons): corner pinched and lifted"
+  },
+  {
+   "t": 290.767,
+   "frame": 494,
+   "t_model": 290.75,
+   "what": "2025 row9 (10 coupons): tear starts, running right to left"
+  },
+  {
+   "t": 291.167,
+   "frame": 506,
+   "t_model": 291.2,
+   "what": "2025 row8 (10 coupons): corner pinched and lifted"
+  },
+  {
+   "t": 291.233,
+   "frame": 508,
+   "t_model": 291.22,
+   "what": "2025 row9 (10 coupons): last bridge parts, strip free"
+  },
+  {
+   "t": 291.3,
+   "frame": 510,
+   "t_model": 291.3,
+   "what": "2025 row8 (10 coupons): tear starts, running left to right"
+  },
+  {
+   "t": 291.567,
+   "frame": 518,
+   "t_model": 291.58,
+   "what": "2025 row9 (10 coupons): set down in the block (10 of 100 torn off and lying in the block)"
+  },
+  {
+   "t": 291.7,
+   "frame": 522,
+   "t_model": 291.73,
+   "what": "2025 part (8 coupons): corner pinched and lifted"
+  },
+  {
+   "t": 291.767,
+   "frame": 524,
+   "t_model": 291.75,
+   "what": "2025 row8 (10 coupons): last bridge parts, strip free"
+  },
+  {
+   "t": 291.833,
+   "frame": 526,
+   "t_model": 291.83,
+   "what": "2025 part (8 coupons): tear starts, running right to left"
+  },
+  {
+   "t": 292.1,
+   "frame": 534,
+   "t_model": 292.11,
+   "what": "2025 row8 (10 coupons): set down in the block (20 of 100 torn off and lying in the block)"
+  },
+  {
+   "t": 292.233,
+   "frame": 538,
+   "t_model": 292.25,
+   "what": "2025 part (8 coupons): last bridge parts, strip free"
+  },
+  {
+   "t": 292.633,
+   "frame": 550,
+   "t_model": 292.62,
+   "what": "2025 part (8 coupons): set down in the block (28 of 100 torn off and lying in the block)"
+  },
+  {
+   "t": 292.833,
+   "frame": 556,
+   "t_model": 292.862,
+   "what": "2025 card starts to turn over"
+  },
+  {
+   "t": 293.1,
+   "frame": 564,
+   "t_model": 293.1,
+   "what": "2025 card lands face up: \"about 28%\""
+  }
+ ],
+ "teal_lamp_levels": [
+  {
+   "t": 288.7,
+   "frame": 432,
+   "level": 0.0
+  },
+  {
+   "t": 288.767,
+   "frame": 434,
+   "level": 0.4
+  },
+  {
+   "t": 288.833,
+   "frame": 436,
+   "level": 0.05
+  },
+  {
+   "t": 288.9,
+   "frame": 438,
+   "level": 0.0
+  },
+  {
+   "t": 288.967,
+   "frame": 440,
+   "level": 0.0
+  },
+  {
+   "t": 289.033,
+   "frame": 442,
+   "level": 0.58
+  },
+  {
+   "t": 289.1,
+   "frame": 444,
+   "level": 0.2
+  },
+  {
+   "t": 289.167,
+   "frame": 446,
+   "level": 0.72
+  },
+  {
+   "t": 289.233,
+   "frame": 448,
+   "level": 0.96
+  },
+  {
+   "t": 289.3,
+   "frame": 450,
+   "level": 0.5
+  },
+  {
+   "t": 289.367,
+   "frame": 452,
+   "level": 1.1
+  },
+  {
+   "t": 289.433,
+   "frame": 454,
+   "level": 0.92
+  },
+  {
+   "t": 289.5,
+   "frame": 456,
+   "level": 1.03
+  },
+  {
+   "t": 289.567,
+   "frame": 458,
+   "level": 1.0
+  }
+ ]
+}
