@@ -68,8 +68,33 @@ def chunk_list():
     return lst
 
 
+GiB = 1 << 30
+
+
+def headroom():
+    """Memory the shell's cgroup can still use: limit minus (RSS + shmem). Files in /dev/shm count as shmem, so the
+    growing master counts against it too. None where there is no cgroup v1 memory controller."""
+    try:
+        rel = [l.split(':')[2].strip() for l in open('/proc/self/cgroup') if ':memory:' in l][0]
+        cg = '/sys/fs/cgroup/memory' + rel
+        lim = int(open(cg + '/memory.limit_in_bytes').read())
+        st = dict(l.split() for l in open(cg + '/memory.stat'))
+        return lim - int(st['total_rss']) - int(st['total_shmem'])
+    except (OSError, IndexError, KeyError, ValueError):
+        return None
+
+
 def captioned():
     lst = chunk_list()
+    # preflight: the master (about 0.8 x the chunks at CRF 14 slow; 0.85 assumed), the encoder (1.14 GB peak measured
+    # at 1440p slow), decoder and drawing (about 0.9 GB together), and a 1.5 GiB safety margin must fit in the headroom
+    chunks = sum(os.path.getsize(os.path.join(CH, 'chunk_%04d.mp4' % a)) for a in range(0, N, section_a.CHUNK))
+    need = 0.85 * chunks + 2.0 * GiB + 1.5 * GiB
+    room = headroom()
+    print('preflight: chunks %.2f GiB, projected master %.2f GiB, need %.2f GiB with margin, headroom %s' %
+          (chunks / GiB, 0.85 * chunks / GiB, need / GiB, 'unknown' if room is None else '%.2f GiB' % (room / GiB)), flush=True)
+    if room is not None and room < need:
+        raise SystemExit('not enough memory headroom for the captioned master: stopped before starting')
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                            stdout=subprocess.PIPE)
     part = MASTER + '.part.mkv'
@@ -87,8 +112,15 @@ def captioned():
         a = captions.draw(tags.draw(a, t), t, CAP_PX)
         enc.stdin.write(np.ascontiguousarray(a).tobytes())
         n += 1
+        if n % 60 == 0:
+            room = headroom()
+            if room is not None and room < 0.6 * GiB:     # stop cleanly rather than be killed by the OOM killer
+                dec.kill()
+                enc.kill()
+                raise SystemExit('memory headroom fell to %.2f GiB at frame %d: captioned pass stopped' % (room / GiB, n))
         if n % 600 == 0:
-            print('  %d / %d frames, %.0f s' % (n, N, time.time() - t0), flush=True)
+            room = headroom()
+            print('  %d / %d frames, %.0f s, headroom %s' % (n, N, time.time() - t0, 'unknown' if room is None else '%.2f GiB' % (room / GiB)), flush=True)
     dec.wait()
     enc.stdin.close()
     rc = enc.wait()

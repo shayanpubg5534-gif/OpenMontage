@@ -203,7 +203,7 @@ def _put(pairs, message, meta=None):
     for attempt in range(5):
         tip = remote_tip()
         man = read_manifest(tip)
-        idx = os.path.join(TMP, 'vault_index_%d' % os.getpid())
+        idx = os.path.join(od, 'index')            # inside the operation folder, removed with it
         ex = dict(oex, GIT_INDEX_FILE=idx)
         git('read-tree', tip, extra=ex)
         for rel, ent in staged:
@@ -285,7 +285,7 @@ def _put_big(local, rel, message, meta, batch):
             data = None
             for attempt in range(5):
                 tip = remote_tip()
-                idx = os.path.join(TMP, 'vault_index_%d' % os.getpid())
+                idx = os.path.join(od, 'index')            # inside the operation folder, removed with it
                 ex = dict(oex, GIT_INDEX_FILE=idx)
                 git('read-tree', tip, extra=ex)
                 for p in new:
@@ -336,7 +336,7 @@ def _commit_manifest(man, message, force=()):
         mj = json.dumps(cur, indent=1, sort_keys=True).encode()
         od, oex = opdir_env('manifest')
         msha = git('hash-object', '-w', '--stdin', input=mj, extra=oex).stdout.decode().strip()
-        idx = os.path.join(TMP, 'vault_index_%d' % os.getpid())
+        idx = os.path.join(od, 'index')            # inside the operation folder, removed with it
         ex = dict(oex, GIT_INDEX_FILE=idx)
         git('read-tree', tip, extra=ex)
         git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (msha, MANIFEST), extra=ex)
