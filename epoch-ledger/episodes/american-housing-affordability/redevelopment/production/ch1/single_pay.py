@@ -85,7 +85,7 @@ P_YR = 1.7                           # metres of walk per year of saving (as on 
 HW = 0.55                            # half the width of the walk
 GAPS = 0.09                          # the gap between stones
 XM, XWO = -1.21, -1.15               # where he stands, where she stands
-XS, ZS = 2.60, 2.9                   # the gate sign
+XS, ZS = 2.50, 2.9                   # the gate sign
 PERP = (0.957, -0.290)               # across the walk, in the ground plane (x, z)
 
 
@@ -582,18 +582,18 @@ class Scene:
         k = th.k
         Cs = lambda x, y: th.proj(XS + x, y, ZS)
         s = th.scale(ZS)
-        bw, bh, top = 1.24, 1.02, 1.80
+        bw, bh, top = 1.40, 1.02, 1.80
         bx0, by0 = Cs(-bw / 2, top)
         bx1, by1 = Cs(bw / 2, top - bh)
         board = skia.Path()
         board.addRoundRect(skia.Rect.MakeLTRB(bx0, by0, bx1, by1), 7 * k, 7 * k)
         cxm = (bx0 + bx1) / 2
         vr = skia.Rect.MakeLTRB(bx0 + 0.06 * s, by0 + (0.17 if SIGN_HEADER else 0.10) * s, bx1 - 0.06 * s, by0 + (0.69 if SIGN_HEADER else 0.62) * s)
-        cap_y = 0.105 * s
+        cap_y = 0.095 * s
         yb = by1 - 0.10 * s
         f_lab = dict(font='Inter-SemiBold.otf', wght=None, track=0.12)
-        full_w = th.text('YEARS  ·  2025', 0, 0, cap_y, **f_lab)[1]
-        left_w = th.text('YEARS  ·  ', 0, 0, cap_y, **f_lab)[1]
+        full_w = th.text('YEARS · 2025', 0, 0, cap_y, **f_lab)[1]
+        left_w = th.text('YEARS · ', 0, 0, cap_y, **f_lab)[1]
         lx0 = cxm - full_w / 2
         yr_x = lx0 + left_w + cap_y * 0.12
         yr_w = full_w - left_w - cap_y * 0.12
@@ -627,13 +627,13 @@ class Scene:
                 return None
             cy = vr.centerY()
             if v.startswith('NEARLY'):
-                big = th.text(v.split()[1], 0, 0, 0.30 * s, font='Fraunces-600.ttf', wght=None)
-                sm = th.text('NEARLY', 0, 0, 0.115 * s, font='Inter-SemiBold.otf', wght=None, track=0.10)
-                gap = 0.06 * s
+                big = th.text(v.split()[1], 0, 0, 0.28 * s, font='Fraunces-600.ttf', wght=None)
+                sm = th.text('NEARLY', 0, 0, 0.10 * s, font='Inter-SemiBold.otf', wght=None, track=0.10)
+                gap = 0.05 * s
                 tot = sm[1] + gap + big[1]
                 x0 = vr.centerX() - tot / 2
-                p1, _ = th.text('NEARLY', x0, cy + 0.15 * s, 0.115 * s, align='l', font='Inter-SemiBold.otf', wght=None, track=0.10)
-                p2, _ = th.text(v.split()[1], x0 + sm[1] + gap, cy + 0.15 * s, 0.30 * s, align='l', font='Fraunces-600.ttf', wght=None)
+                p1, _ = th.text('NEARLY', x0, cy + 0.14 * s, 0.10 * s, align='l', font='Inter-SemiBold.otf', wght=None, track=0.10)
+                p2, _ = th.text(v.split()[1], x0 + sm[1] + gap, cy + 0.14 * s, 0.28 * s, align='l', font='Fraunces-600.ttf', wght=None)
                 p1.addPath(p2)
                 return p1
             return th.text(v, vr.centerX(), cy + 0.15 * s, 0.30 * s, font='Fraunces-600.ttf', wght=None)[0]
@@ -677,7 +677,7 @@ class Scene:
             if SIGN_HEADER:
                 t1, _ = th.text(SIGN_HEADER, cxm, by0 + 0.125 * s, 0.075 * s, font='Inter-SemiBold.otf', wght=None, track=0.16)
                 c.drawPath(t1, th.flat((0.62, 0.62, 0.60)))
-            t2, _ = th.text('YEARS  ·', lx0, yb, cap_y, align='l', **f_lab)
+            t2, _ = th.text('YEARS ·', lx0, yb, cap_y, align='l', **f_lab)
             c.drawPath(t2, th.flat((0.85, 0.85, 0.85)))
         th.lamp(labels, box, col, gain=1.0, soft=10.0, softgain=0.25)
 

@@ -37,7 +37,7 @@ import rd                                  # noqa: E402
 import common                              # noqa: E402
 
 FPS = common.FPS
-RANGES = [(2546, 3474), (4268, 5118), (6095, 6625)]          # film frames, inclusive
+RANGES = [(2546, 3476), (4268, 5117), (6095, 6625)]          # film frames, inclusive
 ss, ramp, lerp, clamp, eout, ein = lb.ss, lb.ramp, lb.lerp, lb.clamp, lb.eout, lb.ein
 _e = ts._e
 F_CUT, F_FIG, F_LABB = ts.F_CUT, ts.F_FIG, ts.F_LABB
@@ -60,11 +60,11 @@ PIN70 = 93.20                    # the median strip is pinned
 PAY70 = 93.45                    # "9,000"
 TEAR = 95.90                     # "tenth": the tenth tears off
 INTO_ENV = (96.05, 96.70)        # and slides into the savings envelope
-SWEEP70 = (97.05, 98.62)         # the hand steps out the years; "5.4" lands
+SWEEP70 = (97.25, 98.62)         # the hand steps out the years; "5.4" lands
 DIP25 = 100.95                   # "In 2025": the lamp dips and comes back teal
 RECEIPT = (104.55, 105.45)       # the median's tag unrolls towards the lens; "$417,000"
 GROW25 = (109.55, 110.65)        # the pay strip grows; "87,000"
-SWEEP25 = (111.95, 113.50)       # the teal sector; "nine"
+SWEEP25 = (112.55, 113.50)       # the teal sector; "nine"
 
 BUILD, LAND, BUYERS = 146.16, 147.34, 149.58
 LIFTS = (153.71, 154.17, 154.45)         # "push the price up": a notch for each
@@ -83,15 +83,17 @@ STRIPS = [(240.0, 50.0), (320.0, 70.0), (400.0, 88.0), (480.0, 115.0), (560.0, 1
 STRIP_Y0 = -420.0
 STRIP_W = 30.0
 MED = 2
-ENVELOPE = (680.0, -335.0, -6.0)
+ENVELOPE = (690.0, -215.0, -6.0)
 TAB_HOUSE = (-480.0, -55.0, 0.0)            # stands where the median's tag ends; the 2025 receipt runs under its foot
 TAB_PAY70 = (400.0, -185.0, 0.0)
-TAB_PAY25 = TAB_PAY70
-TAB_CLOCK = (0.0, -292.0, 0.0)            # just behind the clock: it reads above the dial
+TAB_REC25 = (-650.0, -170.0, -45.0)       # beside the receipt
+TAB_PAY25 = (-190.0, -250.0, -50.0)         # beside the end of the 2025 pay strip
+TAB_READ = (430.0, 30.0, 62.0)          # the clock's reading, beside the dial where the eye already is
+STRIP25_X = -330.0                        # in 2025 the pay strip lies beside the receipt
 
 HOUSE2 = (-420.0, -210.0)        # the house of the ingredients and of the bundles
 POST = (-255.0, -175.0)
-NOTCH = (110.0, 40.0)            # the tag's first notch height, and the step
+NOTCH = (150.0, 40.0)            # the post's first peg, and the step between pegs
 LUMBER = (-575.0, 150.0, 9.0)
 PARCEL = (-255.0, 215.0, -4.0)
 BUYERS_AT = [(-120.0, 178.0, -8.0, 96.0), (-50.0, 208.0, 4.0, 88.0), (20.0, 172.0, 12.0, 102.0)]
@@ -99,6 +101,7 @@ INDEX = [('COST TO BUILD', -575.0), ('LAND', -255.0), ('BUYERS', -50.0)]
 STACKS = {'1970': (0.0, -280.0, 2.7, STACK70), '1981': (190.0, -280.0, 3.6, STACK81), '2025': (380.0, -280.0, 4.8, STACK25)}
 BUNDLE = (150.0, 70.0, 45.0)     # one year of household income: footprint and height
 CARD2_AT = (350.0, 262.0, -2.0)
+GOODS_OFF = 157.58               # the lumber, the land, the buyers and the index tabs are gone when the pay comes in
 
 
 def _ease_spring(u, k=0.18):
@@ -445,8 +448,8 @@ def bundle_item(cam, kit, x, y, z, frac, deg, light_seed=0, size=None, wood=Fals
         ('left', corner(-1, -1, h), uy, np.array((0, 0, -1.0)), d, h, -ux),
     ]
     centre = C0 + np.array((0, 0, h / 2))
-    slip = (0.62, 0.42, 0.22) if wood else (0.64, 0.75, 0.56)
-    string = (0.62, 0.50, 0.34)
+    slip = (0.62, 0.42, 0.22) if wood else (0.26, 0.34, 0.27)
+    string = (0.62, 0.50, 0.34) if wood else (0.96, 0.90, 0.74)
 
     def draw(c, cam, light):
         vis = [f for f in faces if _visible(cam, f[1], f[6])]
@@ -457,7 +460,7 @@ def bundle_item(cam, kit, x, y, z, frac, deg, light_seed=0, size=None, wood=Fals
             _face(c, cam, O, U, V, path, rgb, kit, tile=200.0, edge=0.6)
             c.save()
             c.setMatrix(cam.plane_matrix(O, U, V))
-            st = stroke(lin4(*(np.asarray(string) * rgb * 1.3)), 1.6)
+            st = stroke(lin4(*np.clip(np.asarray(string) * float(np.mean(rgb)) * (1.3 if wood else 3.4), 0, 1.3)), 1.6 if wood else 2.6)
             if wood:
                 gl = stroke(lin4(*(rgb * 0.62), 0.7), 0.6)
                 n = max(3, int(fh / 3.0))
@@ -494,9 +497,10 @@ def bundle_item(cam, kit, x, y, z, frac, deg, light_seed=0, size=None, wood=Fals
         c.translate(x, y)
         c.rotate(deg)
         if through:
-            c.drawRect(skia.Rect.MakeLTRB(-w / 2, -d / 2, w / 2, d / 2), fill(skia.Color4f(0, 0, 0, 0.92)))
+            c.drawRect(skia.Rect.MakeLTRB(-w / 2 - 3, -d / 2 - 3, w / 2 + 3, d / 2 + 3), soft(skia.Color4f(0, 0, 0, 0.96), 2.5))
         else:
-            c.drawRect(skia.Rect.MakeLTRB(-w / 2 + 4, -d / 2 + 6, w / 2 + 16, d / 2 + 14), soft(skia.Color4f(0, 0, 0, 0.45), 9.0))
+            c.drawRect(skia.Rect.MakeLTRB(-w / 2 + 4, -d / 2 + 6, w / 2 + 22, d / 2 + 20), soft(skia.Color4f(0, 0, 0, 0.62), 12.0))
+            c.drawRect(skia.Rect.MakeLTRB(-w / 2 - 1, -d / 2 - 1, w / 2 + 2, d / 2 + 2), soft(skia.Color4f(0, 0, 0, 0.88), 1.6))
         c.restore()
     return craft.Item(float(np.linalg.norm(centre - cam.E)), draw, depth, shadow)
 
@@ -505,12 +509,16 @@ def bundle_item(cam, kit, x, y, z, frac, deg, light_seed=0, size=None, wood=Fals
 _M = {}
 
 
+POST_H = NOTCH[0] + 3 * NOTCH[1] + 45.0
+
+
 def _post_meshes():
     if 'post' not in _M:
-        dowel = craft.lathe([(9.0, 0.0), (6.0, 2.0), (6.0, 250.0), (5.0, 258.0), (0.0, 260.0)], 18, craft.MAPLE)
-        base = craft.lathe([(26.0, 0.0), (26.0, 7.0), (22.0, 10.0), (0.0, 10.0)], 28, craft.WALNUT)
-        rings = [craft.lathe([(6.2, z - 1.6), (6.9, z), (6.2, z + 1.6)], 18, craft.BRASS) for z in (NOTCH[0] + NOTCH[1] * i for i in range(4))]
-        _M['post'] = [base, dowel] + rings
+        upright = craft.box(-11.0, -7.0, 0.0, 11.0, 7.0, POST_H, craft.MAPLE, bevel=1.5)
+        base = craft.box(-42.0, -30.0, 0.0, 42.0, 30.0, 12.0, craft.WALNUT, bevel=2.0)
+        notches = [craft.box(-11.6, 4.0, z - 2.2, 11.6, 7.6, z + 2.2, craft.WALNUT_DARK) for z in (NOTCH[0] + NOTCH[1] * i - 14.0 for i in range(4))]
+        pegs = [craft.box(-4.0, 7.0, z - 3.0, 4.0, 24.0, z + 3.0, craft.BRASS, bevel=0.8) for z in (NOTCH[0] + NOTCH[1] * i for i in range(4))]
+        _M['post'] = [base, upright] + notches + pegs
     return _M['post']
 
 
@@ -561,41 +569,40 @@ def _keys(t, keys):
             u = (t - a[0]) / (b[0] - a[0])
             u = u * u * u * (u * (u * 6 - 15) + 10)
             e = tuple(lerp(p, q, u) for p, q in zip(a[1], b[1]))
-            g = tuple(lerp(p, q, u) for p, q in zip(a[2], b[2]))
+            ga, gb = tuple(a[2]) + (0.0,) * (3 - len(a[2])), tuple(b[2]) + (0.0,) * (3 - len(b[2]))
+            g = tuple(lerp(p, q, u) for p, q in zip(ga, gb))
             return e, g, lerp(a[3], b[3], u)
     k = keys[-1]
     return k[1], k[2], k[3]
 
 
 CAM1 = [(85.07, (-300.0, 560.0, 440.0), (-440.0, -170.0), 1.05),
-        (87.00, (-330.0, 545.0, 440.0), (-450.0, -200.0), 1.05),
-        (88.35, (-470.0, 420.0, 440.0), (-480.0, -300.0), 1.05),
-        (90.90, (-465.0, 410.0, 435.0), (-480.0, -295.0), 1.06),
-        (92.00, (400.0, 380.0, 360.0), (400.0, -300.0), 1.22),
-        (94.80, (405.0, 370.0, 355.0), (405.0, -295.0), 1.23),
-        (95.55, (480.0, 230.0, 420.0), (500.0, -330.0), 1.18),
-        (96.75, (485.0, 235.0, 420.0), (505.0, -325.0), 1.18),
-        (97.55, (30.0, 640.0, 520.0), (10.0, -40.0), 1.10),
-        (100.90, (25.0, 630.0, 515.0), (10.0, -40.0), 1.11),
-        (101.12, (-470.0, 420.0, 440.0), (-480.0, -300.0), 1.05),
-        (104.30, (-465.0, 410.0, 435.0), (-480.0, -295.0), 1.06),
-        (105.35, (-500.0, 560.0, 380.0), (-480.0, -110.0), 1.08),
-        (108.20, (-505.0, 565.0, 382.0), (-480.0, -105.0), 1.08),
-        (109.10, (360.0, 420.0, 370.0), (400.0, -120.0), 1.12),
-        (111.30, (362.0, 425.0, 372.0), (400.0, -115.0), 1.12),
-        (112.10, (30.0, 640.0, 520.0), (10.0, -40.0), 1.10),
-        (115.91, (20.0, 620.0, 510.0), (10.0, -40.0), 1.12)]
+        (86.40, (-470.0, 340.0, 440.0), (-480.0, -228.0), 0.84),
+        (88.35, (-470.0, 330.0, 430.0), (-480.0, -228.0), 0.84),
+        (90.90, (-465.0, 325.0, 425.0), (-480.0, -226.0), 0.845),
+        (92.00, (400.0, 300.0, 380.0), (400.0, -270.0), 1.15),
+        (94.80, (405.0, 295.0, 378.0), (405.0, -268.0), 1.16),
+        (95.55, (560.0, 350.0, 520.0), (590.0, -240.0), 1.05),
+        (96.70, (562.0, 352.0, 520.0), (592.0, -238.0), 1.05),
+        (97.22, (-600.0, 450.0, 850.0), (40.0, -20.0), 0.74),          # the reading: dial and tab above the captions
+        (101.09, (-605.0, 455.0, 852.0), (40.0, -20.0), 0.745),
+        (101.11, (-650.0, 600.0, 600.0), (-650.0, -150.0), 0.95),      # cut in the dark of the dip
+        (104.30, (-648.0, 595.0, 598.0), (-650.0, -150.0), 0.95),
+        (105.35, (-655.0, 610.0, 610.0), (-650.0, -140.0), 0.95),
+        (108.20, (-655.0, 612.0, 612.0), (-650.0, -138.0), 0.95),
+        (109.10, (300.0, 450.0, 950.0), (-380.0, 40.0), 0.85),         # the comparison: receipt and strip side by side
+        (112.00, (305.0, 455.0, 955.0), (-380.0, 40.0), 0.85),
+        (112.52, (-600.0, 450.0, 850.0), (40.0, -20.0), 0.74),
+        (115.91, (-605.0, 455.0, 852.0), (40.0, -20.0), 0.745)]
 
-CAM2 = [(142.26, (-300.0, 720.0, 520.0), (-310.0, -120.0), 0.92),
-        (145.50, (-310.0, 700.0, 510.0), (-320.0, -110.0), 0.94),
-        (146.05, (-500.0, 620.0, 640.0), (-470.0, -80.0), 0.86),
-        (147.15, (-280.0, 620.0, 780.0), (-280.0, 30.0), 0.92),
-        (149.25, (-90.0, 640.0, 770.0), (-150.0, 20.0), 0.92),
-        (151.80, (-95.0, 645.0, 772.0), (-155.0, 25.0), 0.92),
-        (152.90, (-260.0, 820.0, 560.0), (-260.0, 0.0), 0.95),
-        (154.90, (-262.0, 830.0, 562.0), (-260.0, 5.0), 0.95),
-        (155.55, (-325.0, 1150.0, 400.0), (-325.0, 250.0), 0.92),
-        (157.40, (-328.0, 1155.0, 402.0), (-325.0, 245.0), 0.92),
+CAM2 = [(142.26, (-380.0, 700.0, 560.0), (-420.0, -40.0, 80.0), 0.82),
+        (145.50, (-385.0, 705.0, 562.0), (-420.0, -38.0, 80.0), 0.83),
+        (146.05, (-330.0, 1000.0, 820.0), (-330.0, 368.0, 0.0), 1.0),
+        (151.80, (-326.0, 1004.0, 822.0), (-328.0, 370.0, 0.0), 1.0),
+        (152.90, (-490.0, 420.0, 260.0), (-440.0, -150.0, 125.0), 0.80),     # the post and its tag, big
+        (154.90, (-492.0, 425.0, 262.0), (-440.0, -150.0, 125.0), 0.80),
+        (155.55, (-330.0, 1000.0, 820.0), (-330.0, 368.0, 0.0), 1.0),
+        (157.40, (-326.0, 1004.0, 822.0), (-328.0, 370.0, 0.0), 1.0),
         (158.80, (-50.0, 620.0, 470.0), (-50.0, -230.0), 0.95),
         (159.90, (-40.0, 610.0, 465.0), (-40.0, -230.0), 0.96),
         (160.90, (130.0, 540.0, 420.0), (60.0, -230.0), 1.12),
@@ -625,12 +632,12 @@ class Scene:
         def two(v, cap):
             return [(v, cap_v, F_CUT, 800, tr), (cap, cap_c, F_LABB, None, 0.10)]
         self.tabs = [
-            Tab(kit, two('ABOUT $23,000', 'MEDIAN NEW HOME, 1970'), TAB_HOUSE, '1970', 88.30, TAG70, gone=DIP25 + 0.17, fold=91.55),
-            Tab(kit, two('UNDER $9,000 A YEAR', 'MEDIAN HOUSEHOLD, 1970'), TAB_PAY70, '1970', 92.55, PAY70, gone=DIP25 + 0.17, fold=96.85),
-            Tab(kit, [('5.4' + DOT + '1970', 22.0, F_CUT, 800, 0.08)], TAB_CLOCK, '1970', 97.20, SWEEP70[1], gone=DIP25 + 0.17),
-            Tab(kit, two('ABOUT $417,000', 'MEDIAN NEW HOME, 2025'), TAB_HOUSE, '2025', DIP25 + 0.17, RECEIPT[1], fold=108.45),
-            Tab(kit, two('ABOUT $87,000 A YEAR', 'MEDIAN HOUSEHOLD, 2025'), TAB_PAY25, '2025', 108.70, GROW25[1], fold=111.75),
-            Tab(kit, [('9.5' + DOT + '2025', 22.0, F_CUT, 800, 0.08)], TAB_CLOCK, '2025', DIP25 + 0.17, SWEEP25[1]),
+            Tab(kit, two('ABOUT $23,000', 'MEDIAN NEW HOME, 1970'), TAB_HOUSE, '1970', TAG70 - 0.55, TAG70, gone=DIP25 + 0.17, fold=91.55),
+            Tab(kit, two('UNDER $9,000 A YEAR', 'MEDIAN HOUSEHOLD, 1970'), TAB_PAY70, '1970', PAY70 - 0.55, PAY70, gone=DIP25 + 0.17, fold=95.25),
+            Tab(kit, [('5.4' + DOT + '1970', 50.0, F_CUT, 800, 0.08)], TAB_READ, '1970', SWEEP70[1] - 0.75, SWEEP70[1], gone=DIP25 + 0.17, lean=50.0),
+            Tab(kit, two('ABOUT $417,000', 'MEDIAN NEW HOME, 2025'), TAB_REC25, '2025', RECEIPT[1] - 0.45, RECEIPT[1], fold=112.25),
+            Tab(kit, two('ABOUT $87,000 A YEAR', 'MEDIAN HOUSEHOLD, 2025'), TAB_PAY25, '2025', GROW25[1] - 0.45, GROW25[1], fold=112.25),
+            Tab(kit, [('9.5' + DOT + '2025', 50.0, F_CUT, 800, 0.08)], TAB_READ, '2025', SWEEP25[1] - 0.75, SWEEP25[1], lean=50.0),
         ]
         self.stack_tabs = {}
         for era, (sx, sy, yrs, land) in STACKS.items():
@@ -754,7 +761,7 @@ class Scene:
             Lt = self.tag_len(i, t)
             if i == MED and not y70 and Lt > L + 0.5:
                 y1 = TAG_Y0 + Lt
-                craft.paper(c, kit, craft.rect_path(x - 12, TAG_Y0, x + 12, min(y1, 2600.0), 0.5), through, rec_stock, tile=200, grain=0.35, seed=41)
+                craft.paper(c, kit, craft.rect_path(x - 12, TAG_Y0, x + 12, min(y1, self._cam.E[1] - 150.0), 0.5), through, rec_stock, tile=200, grain=0.35, seed=41)
                 c.save()
                 c.clipRect(skia.Rect.MakeLTRB(x - 14, TAG_Y0, x + 14, y1))
                 c.translate(x, TAG_Y0)
@@ -778,6 +785,8 @@ class Scene:
             stock = (_e(0.09), _e(0.10), _e(0.07)) if through else (0.80, 0.86, 0.74)
             if i == MED and y70 and t >= TEAR:
                 self._strip(c, x, STRIP_Y0, L, STRIP_W, through, stock, (38, 60, 44), segs=10, seed=50 + i, show=(0.0, 0.9))
+            elif not y70:
+                self._strip(c, STRIP25_X, STRIP_Y0, Ls, STRIP_W, through, stock, (38, 60, 44), segs=0, seed=50 + i)
             else:
                 self._strip(c, x + s, STRIP_Y0, Ls, STRIP_W, through, stock, (38, 60, 44), segs=10 if Ls < 200 else 0, seed=50 + i)
         # the savings envelope, and the tenth going into it
@@ -823,25 +832,31 @@ class Scene:
                 else:
                     c.drawPath(g, fill(ts._b4(rd.INK_1970 if hasattr(rd, 'INK_1970') else (122, 104, 20), 0.22)))
         else:
-            ghost = wedge(5.4)
-            gp = stroke(skia.Color4f(*GEL['1970'], 1.0) if not through else skia.Color4f(0.35, 0.25, 0.0, 0.9), 2.2)
-            gp.setPathEffect(skia.DashPathEffect.Make([7.0, 5.0], 0))
-            if through:
-                c.drawPath(ghost, fill(skia.Color4f(1.0, 0.90, 0.70, 1.0), skia.BlendMode.kModulate))
-            c.drawPath(ghost, gp)
             if y > 0.01:
                 g = wedge(y)
                 if through:
                     c.drawPath(g, fill(skia.Color4f(*GEL['2025'], 1.0), skia.BlendMode.kModulate))
                 else:
                     c.drawPath(g, fill(ts._b4((10, 118, 120), 0.22)))
+            # the 1970 ghost, drawn over the teal in gold ink: a hatch and an outline (they block the lamp, so the
+            # gold is the ink's own colour under the light from above, never gold through teal)
+            ghost = wedge(5.4)
+            gold = skia.Color4f(0.02, 0.012, 0.0, 0.92) if through else skia.Color4f(1.0, 0.66, 0.10, 1.0)
+            c.save()
+            c.clipPath(ghost, skia.ClipOp.kIntersect, True)
+            hp = stroke(gold, 2.6)
+            for k in range(-18, 19):
+                o = k * 14.0
+                c.drawLine(o - 280.0, -280.0, o + 280.0, 280.0, hp)
+            c.restore()
+            c.drawPath(ghost, stroke(gold, 3.6))
         self.ck.years = self.years
         self.ck.dial_print(c, t, through)
 
     def flat_ch2(self, c, t, through):
         kit = self.kit
         # the land parcel: a surveyed piece of paper
-        if t >= LAND - 0.40:
+        if LAND - 0.40 <= t < GOODS_OFF:
             u = eout(clamp((t - (LAND - 0.40)) / 0.40), 3.0)
             x, y, d = PARCEL
             c.save()
@@ -922,10 +937,10 @@ class Scene:
             h = 140.0 * ein(clamp((PIN70 - t) / 0.28), 1.6) if t < PIN70 else 0.0
             out.append(craft.pin_item(cam, x, STRIP_Y0 + 8.0, h, scale=1.25))
         if not y70:
-            x, L = STRIPS[MED]
+            x = STRIP25_X
             out.append(craft.pin_item(cam, x, STRIP_Y0 + 8.0, 0.0, scale=1.25))
             Lt = self.tag_len(MED, t)
-            if RECEIPT[0] <= t and TAG_Y0 + Lt < 2400:
+            if RECEIPT[0] <= t and TAG_Y0 + Lt < cam.E[1] - 300.0:
                 out.append(roll_item(cam, HOUSES[MED][0], TAG_Y0 + Lt + 15.0, r=15.0, width=26.0))
             Ls = self.strip_len(MED, t)
             if GROW25[0] <= t < GROW25[1] + 0.4:
@@ -947,6 +962,9 @@ class Scene:
         zn = NOTCH[0] + NOTCH[1] * lifts
         sway = 2.5 * math.sin(2 * math.pi * 0.7 * t) * math.exp(-max(0.0, t - LIFTS[-1]) / 2.0) if t > LIFTS[0] else 0.8 * math.sin(2 * math.pi * 0.5 * t)
         out.append(self.hang_tag(cam, px + 2.0, py + 8.0, zn, sway))
+        if t >= GOODS_OFF:
+            out += self.stack_items(cam, t, ('1970', '2025'))
+            return out
         # lumber, stakes, buyers
         if t >= BUILD - 0.45:
             u = eout(clamp((t - (BUILD - 0.45)) / 0.45), 2.6)
@@ -1018,48 +1036,52 @@ class Scene:
         return out
 
     def hang_tag(self, cam, x, y, zn, sway):
-        """The price tag hanging on its thread from a notch of the post."""
+        """The price tag hanging from a peg of the post by a V of thread, big enough to read: each lift is a peg."""
         kit, tb = self.kit, self._tag_paths
-        sc = 0.48
+        sc = 0.85
         w, h = ts.TAG_W * sc, ts.TAG_H * sc
-        a = math.radians(-90.0 + sway)
-        top = np.array((x, y, zn - 30.0))
-        Uv = np.array((1.0, 0.0, 0.0))
-        Vv = np.array((0.0, 0.0, -1.0))
-        Rz = craft.rot_y(sway)
-        Uv, Vv = Rz @ Uv, Rz @ Vv
-        O = top - Uv * (w * 0.08) - Vv * 0.0
+        peg = np.array((x, y + 22.0, zn))
+        drop = 30.0
+        a = math.radians(sway)
+        Uv = np.array((math.cos(a), 0.0, math.sin(a)))
+        Vv = np.array((math.sin(a), 0.0, -math.cos(a)))
+        top_c = peg + Vv * drop + np.array((0.0, 2.0, 0.0))
+        O = top_c - Uv * w / 2
         N = np.array((0.0, 1.0, 0.0))
         centre = O + Uv * w / 2 + Vv * h / 2
-        thread0 = np.array((x - 1.0, y - 7.0, zn))
+        k = self.W / 1920.0
 
         def draw(c, cam, light):
-            rgb = _face_rgb(cam, light, centre, N, (rd.LEDGER[0] / 255.0 * 0.9, rd.LEDGER[1] / 255.0 * 0.9, rd.LEDGER[2] / 255.0 * 0.9))
-            p0, p1 = cam.proj(*thread0), cam.proj(*(O + Uv * 0.0 + Vv * 0.0))
-            c.drawLine(p0[0], p0[1], p1[0], p1[1], stroke(lin4(0.30, 0.24, 0.16), 1.2 * self.W / 1920.0))
+            rgb = _face_rgb(cam, light, centre, N, (rd.LEDGER[0] / 255.0 * 0.92, rd.LEDGER[1] / 255.0 * 0.92, rd.LEDGER[2] / 255.0 * 0.92))
+            p0 = cam.proj(*peg)
+            th = stroke(lin4(0.36, 0.30, 0.20), 1.6 * k)
+            for e in (O + Uv * 0.16 * w, O + Uv * 0.84 * w):
+                p1 = cam.proj(*e)
+                c.drawLine(p0[0], p0[1], p1[0], p1[1], th)
             c.save()
-            # the tag hangs from its hole: the long side down
-            M = cam.plane_matrix(O, Vv, -Uv)
-            c.setMatrix(M)
+            c.setMatrix(cam.plane_matrix(O, Uv, Vv))
             c.scale(sc, sc)
-            c.translate(ts.TAG_W / 2 - 19, 0)
+            c.translate(ts.TAG_W / 2, ts.TAG_H / 2)
             c.drawPath(tb['body'], kit.paper(tuple(craft.enc(float(v)) for v in rgb), 300, None, 0.6))
-            ink = fill(lin4(*(np.asarray((0.23, 0.22, 0.21)) * rgb * 1.4)))
+            c.drawPath(tb['body'], stroke(lin4(*np.clip(rgb * 1.3, 0, 1.2), 0.6), 1.2))
+            ink = fill(lin4(*(np.asarray((0.16, 0.15, 0.14)) * rgb * 1.2)))
             c.drawPath(tb['price'], ink)
             c.drawPath(tb['house'], ink)
+            for e in (-ts.TAG_W * 0.34, ts.TAG_W * 0.34):
+                c.drawCircle(e, -ts.TAG_H / 2 + 9.0, 3.2, fill(lin4(*(rgb * 0.25))))
             c.restore()
 
         def depth(c, cam, code):
             c.save()
-            c.setMatrix(cam.plane_matrix(O, Vv, -Uv))
+            c.setMatrix(cam.plane_matrix(O, Uv, Vv))
             c.scale(sc, sc)
-            c.translate(ts.TAG_W / 2 - 19, 0)
+            c.translate(ts.TAG_W / 2, ts.TAG_H / 2)
             c.drawPath(tb['body'], fill(craft.argb4(code)))
             c.restore()
 
         def shadow(c, through):
             if not through:
-                c.drawOval(skia.Rect.MakeLTRB(x - 30, y + 10, x + 50, y + 40), soft(skia.Color4f(0, 0, 0, 0.18), 12.0))
+                c.drawOval(skia.Rect.MakeLTRB(x - w / 2 + 20, y + 18, x + w / 2 + 40, y + 60), soft(skia.Color4f(0, 0, 0, 0.20), 16.0))
         return craft.Item(float(np.linalg.norm(centre - cam.E)), draw, depth, shadow)
 
     def flag_item(self, cam, x, y, z):
@@ -1079,20 +1101,56 @@ class Scene:
         return craft.Item(float(np.linalg.norm(O - cam.E)), draw, None, None)
 
     def buyer_item(self, cam, x, y, deg, h, rise, k):
-        """A paper buyer: a cut-out figure standing on the glass."""
-        w = h * 0.46
+        """A paper buyer: a cut-out figure (head, shoulders, a coat; one with a hat, one with a bag) in dark card."""
+        w = h * 0.56
+        cx = w / 2
+        hr = h * 0.085
+        hy = h * 0.14
         p = skia.Path()
-        hr = w * 0.30
-        p.addCircle(w / 2, hr + 1.0, hr)
-        body = skia.Path()
-        body.moveTo(w * 0.08, h)
-        body.lineTo(w * 0.14, hr * 2 + 10)
-        body.quadTo(w * 0.5, hr * 2 - 2, w * 0.86, hr * 2 + 10)
-        body.lineTo(w * 0.92, h)
-        body.close()
-        p = skia.Op(p, body, skia.PathOp.kUnion_PathOp)
-        alb = [(0.30, 0.42, 0.62), (0.70, 0.34, 0.20), (0.72, 0.55, 0.22)][k % 3]
-        return card_item(cam, self.kit, (x, y - rise * 0.0), deg, w, h, p, alb, lean=lerp(0.0, 80.0, rise / 80.0))
+        p.addCircle(cx, hy, hr)
+        coat = skia.Path()
+        coat.moveTo(cx - hr * 0.55, hy + hr * 0.9)                 # neck
+        coat.lineTo(cx - h * 0.17, hy + hr * 1.55)                 # shoulder
+        coat.quadTo(cx - h * 0.21, hy + hr * 1.8, cx - h * 0.20, hy + hr * 3.0)
+        coat.lineTo(cx - h * 0.21, h * 0.76)                       # the hem of the coat
+        coat.lineTo(cx - h * 0.075, h * 0.76)
+        coat.lineTo(cx - h * 0.07, h)                              # legs
+        coat.lineTo(cx - h * 0.015, h)
+        coat.lineTo(cx, h * 0.80)
+        coat.lineTo(cx + h * 0.015, h)
+        coat.lineTo(cx + h * 0.07, h)
+        coat.lineTo(cx + h * 0.075, h * 0.76)
+        coat.lineTo(cx + h * 0.21, h * 0.76)
+        coat.lineTo(cx + h * 0.20, hy + hr * 3.0)
+        coat.quadTo(cx + h * 0.21, hy + hr * 1.8, cx + h * 0.17, hy + hr * 1.55)
+        coat.lineTo(cx + hr * 0.55, hy + hr * 0.9)
+        coat.close()
+        p = skia.Op(p, coat, skia.PathOp.kUnion_PathOp)
+        if k == 0:                                                   # a hat
+            hat = skia.Path()
+            hat.addRect(skia.Rect.MakeLTRB(cx - hr * 1.75, hy - hr * 0.55, cx + hr * 1.75, hy - hr * 0.25))
+            hat.addRect(skia.Rect.MakeLTRB(cx - hr * 1.0, hy - hr * 1.55, cx + hr * 1.0, hy - hr * 0.4))
+            p = skia.Op(p, hat, skia.PathOp.kUnion_PathOp)
+        if k == 1:                                                   # a bag on its strap
+            bag = skia.Path()
+            bag.addRect(skia.Rect.MakeLTRB(cx + h * 0.20, h * 0.50, cx + h * 0.34, h * 0.66))
+            strap = skia.Path()
+            strap.addRect(skia.Rect.MakeLTRB(cx + h * 0.16, hy + hr * 1.6, cx + h * 0.20, h * 0.52))
+            p = skia.Op(p, skia.Op(bag, strap, skia.PathOp.kUnion_PathOp), skia.PathOp.kUnion_PathOp)
+        alb = [(0.20, 0.17, 0.14), (0.14, 0.16, 0.20), (0.24, 0.15, 0.12)][k % 3]
+        seam = skia.Path()                                           # the coat's front edge and a collar, scored in the card
+        seam.moveTo(cx, hy + hr * 1.3)
+        seam.lineTo(cx, h * 0.74)
+        seam.moveTo(cx - hr * 0.9, hy + hr * 1.4)
+        seam.lineTo(cx, hy + hr * 2.4)
+        seam.lineTo(cx + hr * 0.9, hy + hr * 1.4)
+
+        def ink_fn(c, rgb, p=p, seam=seam):
+            c.drawPath(seam, stroke(lin4(*(rgb * 0.45)), 0.9))
+            e = stroke(lin4(*np.clip(rgb * 2.6 + 0.06, 0, 1.0), 0.85), 1.0)   # the cut edge catches the light
+            e.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 0.4))
+            c.drawPath(p, e)
+        return card_item(cam, self.kit, (x, y), deg, w, h, p, alb, lean=lerp(0.0, 80.0, rise / 80.0), ink_fn=ink_fn)
 
     def index_item(self, cam, x, p, w, u):
         """An index tab clipped to the table's front edge, standing up off it."""
@@ -1130,7 +1188,7 @@ class Scene:
 
     def light(self, t):
         eye, target, lens = self.cam_at(t)
-        cam = craft.Cam.look(self.W, self.H, eye, target, lens)
+        cam = craft.Cam.look(self.W, self.H, eye, target[:2], lens, target[2] if len(target) > 2 else 0.0)
         self._cam, self._target = cam, target
         if t < DIP70 + 5 / 30.0:                     # the clock shot's table, as the lamp goes down
             self.ck.years = None
@@ -1148,7 +1206,9 @@ class Scene:
             raise ValueError('lowtable: frame %d is outside %s' % (f, RANGES))
         t = f / FPS
         L = self.light(t)
-        return self.lt.finish(L, f, craft.focus_dist(self._cam, self._target))
+        tg = self._target
+        fz = float((np.array((tg[0], tg[1], tg[2] if len(tg) > 2 else 0.0)) - self._cam.E) @ self._cam.f)
+        return self.lt.finish(L, f, fz)
 
 
 def _events():
