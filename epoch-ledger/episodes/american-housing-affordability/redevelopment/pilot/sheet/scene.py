@@ -33,6 +33,11 @@ import layout as Y
 SCRATCH = '/tmp/claude-0/-home-user-OpenMontage/92250858-2334-5f2c-a5f5-e0f89b5b6510/scratchpad/pl/sheet'
 RAM = '/dev/shm/pl_sheet'                        # the disk is nearly full: every render intermediate and chunk lives in memory
 VIDEO = os.path.join(RAM, 'sheet_video.mp4')     # the one finished file: 1920x1080, 30 fps, 600 frames, video only
+# Memory is lost when the machine restarts (it happened once, with every chunk in it). Finished chunks are therefore
+# written to disk, already at the viewing copy's bit rate, and the viewing copy is made by joining them without
+# encoding again (pilot/assemble.py).
+KEEP = '/home/user/OpenMontage/projects/american-housing-affordability/redevelopment/pilot/work/sheet_chunks'
+MBIT = 13.5
 GROUPS = ('amber', 'teal', 'key')
 CHUNK = 30
 
@@ -584,6 +589,17 @@ class Encoder:
         return self.p.wait()
 
 
+def encode_chunk(frames, path, w, h, tag, fps=30):
+    """One chunk's frames (uint8 arrays) to H.264 at the viewing copy's bit rate, in two passes, one key frame a chunk."""
+    raw = b''.join(np.ascontiguousarray(f).tobytes() for f in frames)
+    base = ['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (w, h), '-r', str(fps), '-i', '-',
+            '-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % round(MBIT * 1000), '-g', str(len(frames)), '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+            '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
+            '-passlogfile', os.path.join(RAM, 'x264_' + tag)]
+    subprocess.run(base + ['-pass', '1', '-an', '-f', 'null', '/dev/null'], input=raw, check=True)
+    subprocess.run(base + ['-pass', '2', '-an', path], input=raw, check=True)
+
+
 def save(arr, path):
     h, w = arr.shape[:2]
     p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (w, h), '-i', '-', '-frames:v', '1', '-q:v', '2', path], stdin=subprocess.PIPE)
@@ -635,14 +651,15 @@ def main():
     # final: chunks of CHUNK pictures, each its own file in memory; a finished chunk is never rendered again
     t0, n, secs = time.time(), 0, 0.0
     chunks = range(0, (A.PICS + CHUNK - 1) // CHUNK)
-    paths = [os.path.join(RAM, 'sheet_%02d.mp4' % c) for c in chunks]
+    os.makedirs(KEEP, exist_ok=True)
+    paths = [os.path.join(KEEP, 'sheet_%02d.mp4' % c) for c in chunks]
     for c in (chunks if a.chunks is None else a.chunks):
         path = paths[c]
         if os.path.exists(path):
             print('chunk %02d exists, skipped' % c, flush=True)
             continue
-        part = os.path.join(RAM, 'sheet_%02d.part.mp4' % c if a.chunks is None else 'sheet_%02d.w%d.part.mp4' % (c, os.getpid()))
-        enc = Encoder(part, w, h, crf=15, preset='slow')
+        part = os.path.join(KEEP, 'sheet_%02d.part.mp4' % c)       # workers are given different chunks, so the name is theirs alone
+        out = []
         for p in range(c * CHUNK, min((c + 1) * CHUNK, A.PICS)):
             passes, dt = sc.render(p, a.spp)
             if dt > 0:
@@ -650,11 +667,10 @@ def main():
                 secs += dt
                 print('picture %3d (%s): %5.1f s   [%d rendered, mean %.1f s, %.0f min elapsed]' % (p, A.shot(p), dt, n, secs / n, (time.time() - t0) / 60), flush=True)
             for f in (2 * p, 2 * p + 1):
-                enc.write(frame(passes, p, f))
-        if enc.close() != 0:
-            raise SystemExit('encoder failed on chunk %02d' % c)
+                out.append(frame(passes, p, f))
+        encode_chunk(out, part, w, h, 'c%02d' % c)
         os.replace(part, path)
-        print('chunk %02d written: %s' % (c, path), flush=True)
+        print('chunk %02d written: %s (%.1f MB)' % (c, path, os.path.getsize(path) / 1e6), flush=True)
     if a.chunks is not None:
         print('worker done: chunks %s, %d pictures rendered in %.0f min' % (a.chunks, n, (time.time() - t0) / 60), flush=True)
         return

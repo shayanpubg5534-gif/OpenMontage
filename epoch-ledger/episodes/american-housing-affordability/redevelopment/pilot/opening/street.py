@@ -152,19 +152,27 @@ def join(*rects):
     return r
 
 
-# A held camera never quite stops. Each setup creeps to the right while it is on screen, so the sheets keep sliding past
-# each other and no frame of the street is a still; the creep is the same slow travel that ends in the truck to the
-# house next door. (how far the eye travels sideways, from, to): the creep runs on under the move that follows it.
-DRIFT = {'A': (0.42, T_IN, T_B), 'B': (0.12, T_B, T_CR0), 'C': (0.40, T_CR0, T_TR0), 'D': (0.30, T_TR0, T_OUT)}
+# A held camera never quite stops. Each setup travels slowly to the right while it is on screen, and its lens shifts the
+# other way by just enough to keep one plane of the set standing still in the frame (the card, the wall, the middle of
+# the path). So the composition and every label hold their place while the sheets in front of that plane slide one way
+# and the sheets behind it the other: the eye reads depth and no frame of the street is a still. The first try moved
+# the eye alone and only a little, one to two pixels a second, which is too slow to see.
+#   setup: (how far the eye travels, from, to, distance from the lens of the plane that stays put or None, centred)
+# A, B and C are centred: the designed frame is the middle of the travel. D carries on from the truck that brings it.
+DRIFT = {'A': (2.4, T_IN, T_B, 16.0, True), 'B': (0.8, T_B, T_CR0, 6.52, True), 'C': (2.4, T_CR0, T_TR0, 18.5, True),
+         'D': (0.30, T_TR0, T_OUT, None, False)}
 HELD = {'A': CAM_A, 'B': CAM_B, 'C': CAM_C, 'D': CAM_D}
 
 
 def held(name, t):
-    """The camera of a setup at film second t, with its creep."""
+    """The camera of a setup at film second t, with its travel."""
     cam = HELD[name]
-    dx, t0, t1 = DRIFT[name]
+    dx, t0, t1, d_ref, centred = DRIFT[name]
+    off = dx * ((t - t0) / (t1 - t0) - (0.5 if centred else 0.0))
     e = cam[0]
-    return ((e[0] + dx * (t - t0) / (t1 - t0), e[1], e[2]), cam[1], cam[2], cam[3])
+    # screen x = W/2 + shift * W/2560 + f * W * (x - eye x) / distance, so this shift cancels the travel at d_ref
+    comp = cam[1] * 2560.0 * off / d_ref if d_ref else 0.0
+    return ((e[0] + off, e[1], e[2]), cam[1], cam[2], cam[3] + comp)
 
 
 def camera(t):
