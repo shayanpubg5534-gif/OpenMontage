@@ -30,6 +30,17 @@ temporary storage. Do not recreate the obsolete 1080p master.
   each finished chunk at once, and marks it complete only after verification. On start it restores verified chunks that
   are missing locally instead of re-rendering them. Progress: `/dev/shm/w/progress_A_1440p.json` and its log.
 
+- `vault.py put-big LOCAL REMOTE -m MSG [--meta JSON] [--batch 6]` for files over GitHub's 2 GB per-push limit (a
+  1440p master): pushes 90 MiB parts in batches of 6 (about 540 MB per push), verifies each batch on GitHub (branch tip,
+  every part's blob SHA-1 and size), records it in the manifest as partial, removes that batch's local temporary copy,
+  and resumes from the last verified batch if interrupted. The entry is marked verified only after every part is
+  re-checked at the final tip. Tested with an interruption and resume: restored byte-identical.
+- `assemble_a.py captioned` refuses to start unless memory headroom covers the projected master (0.85 x the chunks),
+  the encoders (2.0 GiB) and a 1.5 GiB margin, and stops the encode cleanly if headroom falls under 0.6 GiB.
+- `tools/finish_a.sh` runs after the render: checks all chunks are verified, records memory and storage, builds the
+  captioned master and the phone review copy, verifies native resolution, runs the motion and loudness audits, and makes
+  the contact sheet, phone strips and native frames.
+
 ## Proof (Dec 19, 20:12 to 20:21 UTC)
 
 - Small file: pushed, verified, restored byte-identical (18.5 s); the clone stayed at 556 KB.
@@ -60,3 +71,12 @@ push is verified (branch at the commit, every part's blob SHA-1 and size on GitH
 folder, the only local temporary copy, is removed and logged in `/dev/shm/w/tmp/vault_cleanup.log`. A failed or
 unverified operation's folder is left in place. `vault.py prune-local` removes loose objects left by older backups, only
 exact blob ids the manifest lists as verified. The working chunks, masters and mix stay until the section is delivered.
+
+## Section A completed (Dec 20, 01:20 UTC)
+
+- Render: 56 of 56 chunks verified in the vault (00:08 UTC; 13,618 s from the restart, up to 2 processes).
+- Master: `.../finalA/1440p/EP006_sectionA_1440p_master.mkv`, 2,731,176,584 bytes, SHA-256 15496f4e...8717, 29 parts in
+  5 commits. Restore check (qc/master_restore_check.txt): every part downloaded through the API, checked, streamed
+  through SHA-256: identical to the manifest and the local file.
+- Review copy, QC images and reports: `.../finalA/1440p/` and `.../finalA/1440p/qc/`, all verified.
+- Measured before assembly: headroom 7.70 GiB against 6.43 GiB needed; lowest during the encode 3.78 GiB.

@@ -1,5 +1,15 @@
 # Section A: status and how to resume (for a fresh session)
 
+## Delivered for review (Dec 20, 2026, about 01:30 UTC)
+
+- Native 1440p production of 0:00 to 3:40.87 is complete: captioned master (2560 x 1440, 30 fps, 6,626 frames, verified
+  native), 1080p review copy (84.5 MB), motion and loudness audits, contact sheet, phone strips, native frames, all
+  backed up and verified in the renders repository (RECOVERY.md, "Section A completed").
+- Review note with the honest assessment: `REVIEW_NOTE_A.md`. The user's stop rule applies: wait for their evaluation
+  before any further section. Fix list proposed in the note (empty glass at 2:38, the recap stacks at 3:23, the tag
+  crossing at 0:12.6, the 2025 table and house lift at 1:41 to 1:52, TWO EARNERS crop).
+- Open question for the user: where later chapters' backups go (the renders repository is about 18.7 GB).
+
 Updated December 19, 2026, 12:20 UTC. Read with `SECTION_A_PLAN.md`, `SECTION_A_WORKFLOW.md` and
 `USER_NOTES_2026-12-19_final.md`.
 
