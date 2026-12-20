@@ -683,10 +683,12 @@ CAM2 = [(142.26, (-380.0, 700.0, 560.0), (-420.0, -40.0, 80.0), 0.82),
         (146.05, (-520.0, 1211.0, 381.0), (-520.0, 330.0, 25.0), 1.05),
         (150.40, (-20.0, 1221.0, 396.0), (-20.0, 340.0, 40.0), 1.05),
         (151.45, (-235.0, 1230.0, 560.0), (-235.0, 300.0, 30.0), 0.86),
-        (152.40, (-231.0, 1226.0, 558.0), (-234.0, 300.0, 30.0), 0.865),
-        (152.90, (-490.0, 420.0, 260.0), (-440.0, -150.0, 125.0), 0.80),     # the post and its tag, big
-        (154.90, (-492.0, 425.0, 262.0), (-440.0, -150.0, 125.0), 0.80),
-        (155.55, (-235.0, 1230.0, 560.0), (-235.0, 300.0, 30.0), 0.86),
+        (152.78, (-231.0, 1226.0, 558.0), (-234.0, 300.0, 30.0), 0.865),
+        # r2 (motion review): cut on "Any" to the post and its tag, a slow push while it rises a notch a word, and cut
+        # back to the wide on "and the film" (the 0.5 s swoop flew through the buyers' queue)
+        (152.80, (-478.0, 470.0, 286.0), (-440.0, -150.0, 125.0), 0.80),     # the post and its tag, big
+        (155.18, (-492.0, 425.0, 262.0), (-440.0, -150.0, 125.0), 0.80),
+        (155.20, (-235.0, 1230.0, 560.0), (-235.0, 300.0, 30.0), 0.86),
         (157.56, (-231.0, 1226.0, 558.0), (-234.0, 300.0, 30.0), 0.865),
         # r2: cut on "In years of pay" to the house, its price and the first year of pay; no empty glass
         (157.58, (-120.0, 780.0, 420.0), (-40.0, -300.0, 95.0), 0.86),
@@ -1089,7 +1091,7 @@ class Scene:
             if era == '1981':                # r2: amber comes into the empty place on "early eighties", full on "In 1981"
                 if t < EIGHTIES:
                     continue
-                a = 0.55 * ramp(t, EIGHTIES, EIGHTIES + 1.1) + 0.45 * ramp(t, LAMP81, LAMP81 + 0.9)
+                a = 0.8 * ramp(t, EIGHTIES, EIGHTIES + 1.1) + 0.2 * ramp(t, LAMP81, LAMP81 + 0.9)    # (0.55 was too faint on a phone)
                 if t < STACK81 - 0.6:
                     self._place(c, sx, sy, t, through)
             elif t < land - 1.0:

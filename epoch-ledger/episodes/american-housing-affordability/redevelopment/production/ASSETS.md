@@ -19,13 +19,15 @@ on the porch are labelled illustrative.
 
 ## Section A's sound (0 to 220.87 s: `sound/events_a.py`, `sound/fx_a.py`, `sound/score_a.py`, `sound/mix_a.py`)
 
-The effects are synthesized in `sound/fx_a.py` and `sound/synth.py` (no recorded or library samples); the score's notes
+The effects are synthesized in `sound/fx_a.py` and `sound/synth.py`, except the footsteps and two door landings, which
+since r2 (Dec 20) are the CC0 recordings in the table below; the score's notes
 are composed in `sound/score_a.py` and only played by the soundfont below. The narration is the locked Rev 5.2
 recording, unchanged, cut at 220.80 s with a short fade.
 
 | Item | Where it is used | Source and licence |
 |---|---|---|
 | MuseScore General soundfont, `MuseScore_General_Full.sf2` (Debian/Ubuntu package `musescore-general-soundfont-lossless` 0.2.1), S. Christian Collins | The score of 0 to 220.87 s: piano (bank 8 program 0, Mellow Grand), strings, celli, basses and pizzicato (the VSCO 2 expressive banks), celesta and harp | MIT, with parts public domain or CC0 (stated in `/usr/share/doc/musescore-general-soundfont-lossless/copyright`): the piano is the "Splendid Grand" for AKAI S5000 (verified public domain, edited by S. Christian Collins); the strings are Versilian Studios Chamber Orchestra 2 Community Edition samples (CC0, Sam Gossner, Simon Dalzell, Elan Hickler/Soundemote); the celesta and harp carry no separate sample credit in the package's sample-source list, so they fall under the soundfont's own MIT licence (MuseScore General builds on Fluid (R3) Mono GM, MIT, Frank Wen, mono version Michael Cowgill). Adaptation © 2018-2021 S. Christian Collins |
+| Kenney "RPG Audio" pack, Kenney Vleugels (kenney.nl/assets/rpg-audio), 16 files in `sound/samples/kenney/` (checksums and per-file use in its README.md) | Section A r2: every footstep (the couple at 0:55, the one-paycheck man and woman at 2:51 to 3:11) and the two street doors coming to rest (0:22.4, 0:52.1) | Creative Commons Zero (CC0 1.0), the pack's `License.txt` (copied as `License_RPG_Audio.txt`): "You may use these assets in personal and commercial projects"; credit not required. Unchanged files; fx_a.py only levels them and varies speed (up to 4 %) and level (up to 1.5 dB) |
 | fluidsynth 2.3.4 (package `fluidsynth` 2.3.4-1build3; `libfluidsynth3`, `libinstpatch-1.0-2`) | Renders the score's MIDI to audio | LGPL 2.1 or later, used as a tool; nothing of it is distributed in the film |
 | FFmpeg 6.1.1 (Ubuntu build, GPL configuration) | Decodes the narration, measures loudness and true peak (`ebur128`), encodes the AAC 192k check | LGPL 2.1 or later / GPL 2 or later as built, used as a tool; nothing of it is distributed in the film |
 | Python: mido 1.3.3, pyloudnorm 0.2.0, NumPy 2.5.5, SciPy 1.18.1, python-soundfile 0.14.0 with libsndfile 1.2.2 | MIDI writing, loudness, signal processing, reading and writing audio | mido and pyloudnorm MIT; NumPy BSD-3-Clause (with 0BSD, MIT, Zlib, CC0 parts); SciPy BSD-3-Clause; python-soundfile BSD-3-Clause; libsndfile LGPL 2.1 or later; all used as tools |

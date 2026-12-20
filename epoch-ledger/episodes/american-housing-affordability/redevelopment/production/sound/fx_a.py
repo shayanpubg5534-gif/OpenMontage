@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Section A's effects engine: EVENTS lists [(film seconds, 'action'), ...] in, one stereo effects stem out.
 
-Every sound is made here from noise and decaying resonances (modal synthesis): no recording, no sample library, no
-generator. Each is modelled on what physically makes the sound, and kept short:
+Every sound is made here from noise and decaying resonances (modal synthesis), except the footsteps and the door's
+open and close, which since r2 are real recordings (Kenney "RPG Audio", CC0, vendored in samples/kenney/). No
+generator is used. Each is modelled on what physically makes the sound, and kept short:
   paper slide   friction hiss whose brightness follows the speed, plus the stick-slip grain of fibres on glass;
   paper tear    fibres breaking (a crackle whose density follows the tear) over the sheet's own rip;
   scissors      blades shearing (a metallic hiss with blade modes), the paper cut (a crackle), the blades meeting;
@@ -11,8 +12,8 @@ generator. Each is modelled on what physically makes the sound, and kept short:
   split-flap    each leaf a plastic click and a housing knock, a run of leaves landing on the event's time;
   string tie    the string drawn round the bundle (a friction zip with a faint tone), two tugs, the knot settling;
   envelope      the cushion of air, the paper's slap, the contents' soft thump, a settle;
-  footsteps     heel strike (an edge click, the paper stone's hollow knock, the body's weight) then the ball of the foot;
-  door          the latch, the hinge's stick-slip creak, the frame's knock; or a paper door sliding on its track;
+  footsteps     recorded steps (r2; the r1 synthesis is kept as footstep_synth);
+  door          recorded open and close (r2; door_synth kept); or a paper door sliding on its track (synthesized);
   window light  a distant switch, the filament's tick and a brief electrical bloom (or its decay when it goes dark);
   receipt       a paper roll unwinding: a tick a turn, friction, the free end's flutter, the end laid flat;
   lamp hum      a bed per lamp colour (gold, amber, teal, white) cross-faded at each change, with the relay's click.
@@ -30,6 +31,7 @@ import os
 import re
 import runpy
 import sys
+import zlib
 
 import numpy as np
 import soundfile as sf
@@ -311,8 +313,8 @@ def bundle_down(rng, weight=1.0):
 FOOT_PRE = 0.10                    # a footstep's sound starts this long before its heel strike (the leg's swing)
 
 
-def footstep(rng, weight=1.0, heel=True, scuff=0.5, shoe='leather'):
-    """One step of a person (a paper puppet on a paper sidewalk over the stage floor), heel to toe:
+def footstep_synth(rng, weight=1.0, heel=True, scuff=0.5, shoe='leather'):
+    """(r1, kept for reference; r2 uses the recorded steps in footstep() below.) One step of a person (a paper puppet on a paper sidewalk over the stage floor), heel to toe:
       the swing   the trouser or skirt brushing (a faint cloth swish) as the leg comes forward;
       the heel    the sole's edge meeting the paving: a short click shaped by the shoe (a harder, brighter heel for
                   'heel', a duller leather sole for 'leather'), the slab's knock, the body's weight arriving (a low
@@ -347,8 +349,83 @@ def footstep(rng, weight=1.0, heel=True, scuff=0.5, shoe='leather'):
     return norm(layer(*parts)) * rng.uniform(0.84, 1.0), pre
 
 
+
+# ---- recorded steps and doors (r2) ------------------------------------------------------------------------------------
+# The user found the synthesized footsteps and door artificial. These are real recordings from Kenney's "RPG Audio"
+# pack (CC0, kenney.nl; samples/kenney/License_RPG_Audio.txt): ten footsteps of a shoe on a hard floor (heel, then
+# the ball of the foot) and four door closes and two door opens. Each step is the recording, chosen so the same one
+# never plays twice running for a walker, its speed varied by up to 4 % and its level by up to 1.5 dB.
+SAMPLES = os.path.join(HERE, 'samples', 'kenney')
+FOOT_HIS = ['footstep00', 'footstep01', 'footstep02', 'footstep04', 'footstep06', 'footstep08', 'footstep09']   # duller
+FOOT_HER = ['footstep03', 'footstep05', 'footstep07', 'footstep08']                                            # brighter
+_SMP, _LAST = {}, {}
+FOOT_GAIN = 10 ** (3.4 / 20)          # the recorded steps at the r1 steps' loudness (measured: 3.4 dB quieter at 1.0)
+
+
+def smp(name):
+    """A vendored recording, mono at SR, at a common loudness (the RMS of its loudest 20 ms is 0.25)."""
+    if name not in _SMP:
+        x, sr = sf.read(os.path.join(SAMPLES, name + '.ogg'), always_2d=True)
+        x = x.mean(1)
+        if sr != SR:
+            from scipy.signal import resample_poly
+            g = math.gcd(SR, sr)
+            x = resample_poly(x, SR // g, sr // g)
+        w = N(0.02)
+        e = np.sqrt(np.convolve(x * x, np.ones(w) / w, 'same'))
+        _SMP[name] = x * 0.25 / max(1e-9, e.max())
+    return _SMP[name]
+
+
+def onset(x, frac=0.1):
+    """The first sample above frac of the peak (where the heel or the door meets the frame)."""
+    return int(np.argmax(np.abs(x) > frac * np.abs(x).max()))
+
+
+def vary(rng, x, speed):
+    """Played speed x faster (pitch and length together, as a tape would)."""
+    i = np.arange(0, len(x) - 1, speed)
+    return np.interp(i, np.arange(len(x)), x)
+
+
+def footstep(rng, weight=1.0, heel=True, scuff=0.5, shoe='leather'):
+    """One recorded step. weight scales the level (a light step is a little quicker and higher); heel=False is a
+    softer step (the ball of the foot first). Returns (sound, pre): the heel's contact lands on the event's time."""
+    pool = FOOT_HER if shoe == 'heel' else FOOT_HIS
+    pick = [p for p in pool if p != _LAST.get(shoe)]
+    name = pick[int(rng.integers(len(pick)))]
+    _LAST[shoe] = name
+    x = vary(rng, smp(name), rng.uniform(0.96, 1.04) * (1.03 if weight < 0.9 else 1.0))
+    x = x * FOOT_GAIN * 10 ** (rng.uniform(-1.5, 0.0) / 20.0) * min(1.0, weight) ** 0.5 * (1.0 if heel else 0.6)
+    k = N(0.006)
+    x[:k] *= np.linspace(0.0, 1.0, k) if onset(x) > k else 1.0
+    tail = N(0.04)
+    x[-tail:] *= np.linspace(1.0, 0.0, tail)
+    return x, onset(x) / SR
+
+
+DOOR_CLOSE = ['doorClose_1', 'doorClose_3', 'doorClose_4', 'doorClose_2']
+DOOR_OPEN = ['doorOpen_1', 'doorOpen_2']
+_DOORS = {'open': 0, 'close': 0}
+
+
 def door(rng, kind='open'):
-    """A small wooden door in a paper house. open: the latch, then the hinge's creak (stick-slip pulses through the
+    """A door. open and close (r2): the recordings above, taken in turn, returning (sound, pre) with pre the time to
+    the loudest moment (the door meeting its frame), which lands on the event's time. slide: a paper door on its
+    track (made here, returns the sound alone)."""
+    if kind in ('open', 'close'):
+        pool = DOOR_OPEN if kind == 'open' else DOOR_CLOSE
+        name = pool[_DOORS[kind] % len(pool)]
+        _DOORS[kind] += 1
+        x = vary(rng, smp(name), rng.uniform(0.98, 1.02))
+        w = N(0.01)
+        e = np.convolve(np.abs(x), np.ones(w) / w, 'same')
+        return x, int(np.argmax(e)) / SR
+    return door_synth(rng, kind)
+
+
+def door_synth(rng, kind='open'):
+    """(r1) A small wooden door in a paper house. open: the latch, then the hinge's creak (stick-slip pulses through the
     door's resonances), a breath of air. close: the frame's knock and the latch. slide: a paper door on its track."""
     if kind == 'slide':
         return norm(layer(paper_slide(rng, 1.0, 'in_out', 1.6, 0.6, 0.6, False), 0.3 * band(rng.standard_normal(N(1.0)), 50, 220) * bell(N(1.0), 0.5)))
@@ -885,7 +962,7 @@ def make(name, rng, opt):
     if name == 'door_slide':                            # a paper door on its track, over the walk's stones
         return slide_track(rng, d or 1.0, opt.get('stones', 3), opt.get('weight', 1.6), opt.get('land', True), opt.get('leave', False)), 0.0
     if name in ('door_open', 'door_close'):
-        return door(rng, name.split('_')[1]), 0.0
+        return door(rng, name.split('_')[1])
     if name in ('window_on', 'window_off'):
         return window(rng, name == 'window_on'), 0.0
     if name == 'receipt':
@@ -1086,8 +1163,9 @@ def render(events, beds=(), dur=DUR, seed=1970, t0=0.0):
         if name is None:
             log.append({'t': round(t + t0, 3), 'action': action, 'sound': None})
             continue
-        sig, pre = make(name, rng, opt)
-        p = float(np.clip(pan + rng.uniform(-0.06, 0.06), -0.9, 0.9))
+        erng = np.random.default_rng([seed, int(round((t + t0) * 1000)), zlib.crc32(name.encode())])   # r2: per event
+        sig, pre = make(name, erng, opt)
+        p = float(np.clip(pan + erng.uniform(-0.06, 0.06), -0.9, 0.9))
         D.add(t - pre, sig, 10 ** (gain / 20.0), p, wet)
         log.append({'t': round(t + t0, 3), 'action': action, 'sound': name, 'gain_db': round(gain, 1), 'pan': round(p, 2), 'dur': round(len(sig) / SR, 3)})
     if beds:

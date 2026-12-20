@@ -135,6 +135,21 @@ HERITAGE = [(35.20, 'Heritage photograph laid in', {'gain_db': -2}), (36.79, 'ra
 
 # ---- the translations, module by module ------------------------------------------------------------------------------------
 def tr_median(t, x, evs):
+    # r2: the 10% and 20% portions (the two measures kept apart)
+    if re.search(r'^the bottom (tenth|fifth) of .* lights (gold|teal)', x):
+        return [S(t, 'window_on', x, gain_db=-7, pan=0.0)]
+    if x.startswith('card 10% OF INCOME'):
+        return card_down(t, x, -0.1, 0.26) + [S(t + 0.40, 'tap', x + ' (a small bounce)', weight=0.3, gain_db=-14)]
+    if x.startswith('card 20% OF THE PRICE'):
+        return card_down(t, x, 0.1)
+    if x.startswith('the torn tenth comes free and drops'):
+        return [S(t, 'rustle', x, dur=0.18, weight=0.35, gain_db=-8)]
+    if x.startswith('the tenth drops into the brass clip'):
+        return [S(t, 'clip', x, gain_db=-6)]
+    if x.startswith('the 10% card is lowered on its threads'):
+        return [S(t, 'zip', x, dur=max(0.4, K('median', 'T_LOW1', 13.80) - t), gain_db=-9)]
+    if x.startswith('the 10% card settles'):
+        return [S(t, 'tap', x, weight=0.45, pan=-0.2, gain_db=-6)]
     if x.startswith('cut in'):
         return [S(t, 'relay', x, gain_db=2)]
     if 'households slide along the rail' in x:
@@ -211,7 +226,7 @@ def tr_street(t, x, evs):
     m = re.search(r'door of 1970 slides down the walk.*\(lands ([\d.]+)\)', x)
     if m:
         land = float(m.group(1))
-        return [S(t, 'door_slide', x, dur=land - t, stones=4), S(land, 'heavy', x + ' (lands)', gain_db=-8)]
+        return [S(t, 'door_slide', x, dur=land - t, stones=4), S(land, 'door_close', x + ' (lands: a recorded door close, r2)', gain_db=-6)]
     m = re.search(r'^placard .*comes down(?: on threads)?(?:; goes up at ([\d.]+))?', x)
     if m:
         out = card_down(t, x, 0.0, 0.6, g=3)
@@ -243,7 +258,7 @@ def tr_street(t, x, evs):
     m = re.search(r'door of 1981 slides back .* at ([\d.]+)', x)
     if m:
         land = float(m.group(1))
-        return [S(t, 'door_slide', x, dur=land - t, stones=2), S(land, 'heavy', x + ' (home)', gain_db=-10)]
+        return [S(t, 'door_slide', x, dur=land - t, stones=2), S(land, 'door_close', x + ' (home: a recorded door close, r2)', gain_db=-8)]
     if re.search(r'price tag .*comes back down', x):
         return card_down(t, x, 0.0, 0.85, g=3)
     return None
@@ -371,8 +386,26 @@ def tr_lowtable(t, x, evs):
     if x.startswith('pay strip unrolls'):
         a, b = K('lowtable', 'GROW25', (109.55, 110.65))
         return [S(t, 'receipt', x, dur=b - a, pan=-0.3, gain_db=-3)]
-    if x.startswith('cut from'):
+    if x.startswith('cut from') or x.startswith('cut on'):
         return []
+    # r2: the factors track (index tabs, five buyers, binder clips) and the stacks' heading card
+    if x.startswith('index tab stands up') or x.startswith('binder clip snaps onto the index tab'):
+        key = 'index tab stands up' if x.startswith('index') else 'binder clip snaps'
+        k = sum(1 for te, xe in evs if te < t and xe.startswith(key))
+        pan = (-0.45, -0.2, 0.1)[min(k, 2)]
+        if key == 'binder clip snaps':
+            return [S(t, 'clip', x, pan=pan, gain_db=-2)]
+        return [S(t, 'stand', x, weight=0.5, pan=pan, gain_db=-3)]
+    m = re.search(r'^five paper buyers stand up.*x(\d), ([\d.]+) s apart', x)
+    if m:
+        n, gap = int(m.group(1)), float(m.group(2))
+        return [S(t + gap * k, 'stand', x + ' (buyer %d)' % (k + 1), weight=0.45, pan=0.25 - 0.06 * k, gain_db=-3 - (k % 2)) for k in range(n)]
+    if x.startswith('the queue of buyers leans in'):
+        return [S(t, 'rustle', x, dur=0.5, weight=0.4, pan=0.15, gain_db=-6)]
+    if x.startswith('heading card stands up'):
+        return [S(t, 'stand', x, weight=0.8, pan=0.05, gain_db=-2)]
+    if x.startswith('amber begins to come into the empty place of 1981'):
+        return [S(t, 'relay', x, gain_db=-2)]
     if x.startswith('lumber set down'):
         return [S(t, 'lumber', x, pan=-0.3)]
     m = re.search(r'land parcel slides in; four survey stakes .*\(x(\d), ([\d.]+) s apart\)', x)
@@ -413,9 +446,9 @@ def tr_blueprint(t, x, evs):
         return [S(t, 'pin_pull', x, pan=0.5)]
     if x.startswith('map pin pressed into'):
         return [S(t, 'pin', x, pan=0.5, gain_db=-5)]
-    if x.startswith('map card drawn away'):
+    if x.startswith('map card drawn away'):                       # r2: 4 dB softer (the user's note on 1:59.8)
         a, b = K('blueprint', 'MAP_OUT', (t, t + 0.5))
-        return [slide(t, b - a, x, pan=0.65, settle=False, kind='ease_in')]
+        return [slide(t, b - a, x, pan=0.65, settle=False, kind='ease_in', gain_db=-4)]
     if x.startswith('the size label lands'):
         a, b = K('blueprint', 'CARD_IN', (t - 0.3, t))
         return [slide(t - (b - a), b - a, x, settle=False, gain_db=-6), S(t, 'tap', x, weight=0.8)]
@@ -464,6 +497,10 @@ def tr_blueprint(t, x, evs):
 
 
 def tr_single(t, x, evs):
+    if x.startswith('turn step, his'):                                   # r2: the two steps of his turn, soft
+        return [S(t, 'footstep', x, shoe='leather', weight=0.6, heel=False, pan=-0.15, gain_db=-3)]
+    if x.startswith('he sighs'):
+        return [S(t, 'cloth', x, dur=0.5, gain_db=-5, pan=-0.2)]
     if x.startswith('footstep, hers (the step back lands)'):
         return [S(t, 'footstep', x, shoe='heel', weight=0.7, scuff=0.2, pan=-0.2, gain_db=-2)]
     m = re.search(r'^footstep, (his|her)', x)
@@ -475,8 +512,9 @@ def tr_single(t, x, evs):
         u = (t - min(grp)) / max(1e-6, max(grp) - min(grp)) if len(grp) > 1 else 0.0
         pan = (-0.15 - 0.45 * u) if off else (-0.55 + 0.35 * u)
         k = sum(1 for te in grp if te < t)
+        g = (-1 - 6 * u if off else -1) if his else -2                   # r2: his steps fade as he leaves the frame
         return [S(t, 'footstep', x, shoe='leather' if his else 'heel', weight=1.0 if his else 0.8, scuff=0.35 + 0.25 * (k % 2), pan=pan,
-                  gain_db=-1 if his else -2)]
+                  gain_db=g)]
     if re.search(r'^(he|she) lifts (his|her) pay envelope', x):
         return [S(t, 'rustle', x, dur=0.35, weight=0.7, pan=-0.2, gain_db=-2)]
     m = re.search(r'stone numerals light.*1 to (\d+).*every ([\d.]+) s', x)
