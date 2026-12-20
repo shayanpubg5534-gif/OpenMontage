@@ -5,6 +5,9 @@
 # loudness checks, the number-sync audit, and make the review images. Nothing of r1 is overwritten: every output has
 # r2 in its name (assemble_a.py with SECTION_A_REV=r2). Logs to /dev/shm/w/finish_a_r2.log; stops on any failure.
 #
+# Used for the first r2 assembly (Dec 20, 06:37 to 07:43 UTC). After the final check the review copy is built with
+# assemble_a.py review-direct and review-audio, and the master with tools/master_a_r2.sh.
+#
 #     nohup setsid bash tools/finish_a_r2.sh [DISPATCHER_PID] > /dev/shm/w/finish_a_r2.out 2>&1 < /dev/null &
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
