@@ -39,11 +39,69 @@ _P = None
 
 LAST = 84.50          # the revised opening cuts the narration here: no page that starts later is shown
 
+# Section A r2 (user notes of 2026-12-20): the locked pages are regrouped so a number stays with its unit or year and a
+# page does not end on "the" or "in", and the two incomes get their dollar signs like every other amount in the film.
+# Only the grouping and those two spellings change; every word keeps its locked start and end time.
+# (first page, last page, the new pages that replace them, word for word)
+REBREAK = [
+    (6, 9, ['a year,', 'put toward 20% down', 'on the median new home,', 'in 2025.']),
+    (12, 14, ['Yet the math for 1981 gives', 'a heavier monthly payment', 'than in 2025,']),
+    (17, 18, ['But the house itself cost', 'those buyers less of their income,']),
+    (20, 21, ['their down payment came', 'more than two years sooner.']),
+    (24, 25, ['from the monthly payment', 'toward the door itself:']),
+    (28, 29, ['that door has hardly moved', 'in nearly 40 years.']),
+    (31, 32, ["It doesn't measure how long", 'people actually saved.']),
+    (35, 36, ['Household income here means', 'everyone in the household combined.']),
+    (43, 44, ['and the median household earned', 'under $9,000 a year.']),
+    (45, 46, ['Save a tenth of that each year,']),
+    (51, 51, ['against a household income of about $87,000.']),
+    (52, 53, ['The clock reads nine and a half years.']),
+    (56, 58, ['New homes grew from about', 'fifteen hundred and sixty square feet', 'in 1981 to over 2,500 by 2014.']),
+    (60, 62, ['yet from 2020 to 2025', 'the median price per square foot', 'still rose nearly 38%.']),
+    (64, 65, ["a new home's price reflects", 'what it costs to build,']),
+    (69, 70, ['Any of those can push the price up,']),
+    (74, 75, ['2.7 years of household income', 'in 1970,']),
+    (79, 80, ['For a man earning', 'the median full-time pay,']),
+    (81, 83, ['it more than doubled, from 5.2 years', 'to 11 and a half.']),
+    (86, 87, ['it was already 8.8 years', 'in 1970,']),
+    (89, 90, ['So the number of paychecks', 'under one roof changes the answer,']),
+    (91, 92, ['and that is where', 'the household from the opening comes in.']),
+    (95, 96, ['the early eighties look like', 'an easier time to buy than 2025.']),
+]
+RESPELL = {'9,000': '$9,000', '87,000.': '$87,000.'}
+
+
+def rebreak(P):
+    """The locked pages with REBREAK applied. A new page starts at its first word (never before the page it follows) and
+    holds until 30 ms before the next one; the last page of a group keeps the group's original end."""
+    out, done = [], 0
+    for i0, i1, texts in REBREAK:
+        out += P[done:i0]
+        words = [list(w) for p in P[i0:i1 + 1] for w in p['w']]
+        end = P[i1]['s'] + P[i1]['d']
+        toks = [t for x in texts for t in x.split(' ')]
+        assert len(toks) == len(words), (i0, texts)
+        for w, t in zip(words, toks):
+            assert t == w[2] or RESPELL.get(w[2]) == t, (i0, w[2], t)
+            w[2] = t
+        new, k = [], 0
+        for x in texts:
+            n = len(x.split(' '))
+            s = P[i0]['s'] if not new else max(words[k][0] / 1000.0, new[-1]['s'] + 0.05)
+            new.append({'s': round(s, 3), 'w': words[k:k + n]})
+            k += n
+        for a, b in zip(new, new[1:]):
+            a['d'] = round(b['s'] - 0.03 - a['s'], 3)
+        new[-1]['d'] = round(end - new[-1]['s'], 3)
+        out += new
+        done = i1 + 1
+    return out + P[done:]
+
 
 def pages():
     global _P
     if _P is None:
-        _P = [p for p in json.load(open(CAPS)) if p['s'] < LAST]
+        _P = [p for p in rebreak(json.load(open(CAPS))) if p['s'] < LAST]
     return _P
 
 

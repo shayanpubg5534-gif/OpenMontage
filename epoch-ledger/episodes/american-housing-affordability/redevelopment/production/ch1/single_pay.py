@@ -16,15 +16,18 @@ the number: a big split flap for the value and a small one for the year, turned 
     178.56 "5.2": the sign flips to 5.2 . 1970. He glances at it.
     179.56 "years": the light turns teal; the house slides away up the walk, new stones under it.
     180.30 "11": the sign flips to 11.5 . 2025; the door settles at eleven and a half on "half".
-    181.1  he lowers the envelope, his shoulders drop. 182.05 "For a woman": he turns and goes.
+    181.1  he lowers the envelope, his shoulders drop; 181.62 a sigh; 181.92 he turns, head first, stepping round;
+           182.42 he walks off left, tired and unhurried (r2).
     182.2  reset: the light goes back to gold, the sign turns to blank flaps, the house slides back to 8.8.
-    182.95 a woman walks in with one envelope; lifts it as she stops.
+    183.15 a woman walks in with one envelope, once he is out of frame (r2); lifts it as she stops.
     184.4  "already": the numerals light 1 to 8 and most of a ninth. 185.33 "8.8": 8.8 . 1970.
     189.25 "and": teal; the house slides up the walk and out of the top of the frame.
     189.61 "nearly": the sign flips to NEARLY 14 . 2025. 190.65 she steps back. Hold to the cut at 193.34.
 
 The sign never shows a value beside the wrong year: value and year flaps turn together, through blank, landing on
 the first frame of the spoken number. The stones stay countable; the sign carries the number.
+The sign is headed DOWN-PAYMENT CLOCK / ONE PAYCHECK (r2), so these years are never read as the home price in
+years of income shown on the table just before.
 
     single_pay.py still T[,T...] OUT_%.jpg [W H]
     single_pay.py events
@@ -73,6 +76,7 @@ T_2025 = W_('c1_08.3', 19)           # 190.87 "2025"
 GOLD = np.array(rd.LAMP_1970_LIN, np.float32)
 TEAL = np.array(rd.LAMP_2025_LIN, np.float32)
 SIGN_HEADER = 'ONE PAYCHECK'         # a label from the animatic board; set to '' to leave the header off
+SIGN_KIND = 'DOWN-PAYMENT CLOCK'      # r2 (Dec 20): above it, which measure this is, so 11.5 is never read as years of income
 
 # ---- the set (metres) ------------------------------------------------------------------------------------------------
 CAM = ((0.0, 0.90, -3.6), 0.90, 0.526, 0.0)
@@ -105,6 +109,7 @@ def era25(t):
 
 
 D_52, D_115, D_88, D_14 = 5.2, 11.5, 8.8, 13.9
+M_SIGH, M_TURN, M_GO = 181.62, 181.92, 182.42      # r2: he sighs, turns, and walks off
 
 
 def door_years(t):
@@ -182,8 +187,9 @@ class People:
         self.m = P.Puppet('single_m')
         self.w = P.Puppet('single_w')
         self.m_in = P.Walk(self.m, -2.55, XM, 170.95, step=0.60, tstep=0.46, first='far')
-        self.m_out = P.Walk(self.m, XM - 0.05, -3.10, 182.30, step=0.58, tstep=0.48, first='near')
-        self.w_in = P.Walk(self.w, -2.60, XWO, 182.95, step=0.56, tstep=0.44, first='far')
+        # r2 (Dec 20): he sighs, turns over half a second (head first, then the body, stepping round), and goes
+        self.m_out = P.Walk(self.m, XM - 0.03, -3.10, M_GO, step=0.58, tstep=0.48, first='near')
+        self.w_in = P.Walk(self.w, -2.60, XWO, 183.15, step=0.56, tstep=0.44, first='far')   # r2: 0.2 s later, clear of him
 
     @staticmethod
     def settle(pp, wk, t, x1, yaw_walk, yaw_stand, seed):
@@ -206,7 +212,7 @@ class People:
         pp = self.m
         if t < self.m_in.t0 - 0.3 or t > self.m_out.t_end + 0.2:
             return None
-        t_turn = 182.05
+        t_turn = M_TURN
         if t < t_turn:
             po = self.settle(pp, self.m_in, t, XM, 0.88, 0.42, 3.0)
             te = self.m_in.t_end
@@ -231,16 +237,22 @@ class People:
             else:
                 po['arms']['near']['hold'] = ('envelope', 1.30)
             po['slump'] = 0.55 * low
-            po['shrug'] = 0.25 * bump(t, T_52, T_52 + 0.7) - 0.15 * low
+            po['shrug'] = 0.25 * bump(t, T_52, T_52 + 0.7) - 0.15 * low + 0.20 * bump(t, M_SIGH, M_SIGH + 0.50)   # r2: a sigh
             return po
         # he turns away and goes, the envelope hanging at his side
         if t < self.m_out.t0:
-            st = pp.stand(XM, 0.42, breath=0.5)
-            u = ss((t - t_turn) / (self.m_out.t0 - t_turn))
-            po = _mix(st, pp.stand(XM - 0.03, -0.80, breath=0.5), u)
-            po['yaw'] = lerp(0.42, -0.85, u)
+            po = self.turn(pp, t, t_turn, self.m_out.t0, self.m_out)
         else:
-            po = self.m_out.pose(t, -0.88)
+            po = self.m_out.pose(t, -0.88, lean=0.075)
+            t0 = self.m_out.t0
+            ah = pp.ankle_h
+            for side in ('near', 'far'):              # r2: a tired gait: the swinging foot stays low (r1 marched)
+                lg = po['legs'][side]
+                if lg.get('planted', 1.0) < 1.0:
+                    lg['ankle'] = (lg['ankle'][0], ah + 0.55 * (lg['ankle'][1] - ah))
+                    lg['foot'] = 0.6 * lg.get('foot', 0.0)
+            if t < t0 + 0.24:                          # r2: ease out of the turn into the first lift (no one-frame jump)
+                po = _mix(self.turn(pp, t0, t_turn, t0, self.m_out), po, ss((t - t0) / 0.24))
         hd = po['head']
         hd['pitch'] = -0.28
         hd['gaze'] = (-0.2, -0.6)
@@ -248,8 +260,40 @@ class People:
         hd['worry'] = 0.5
         hd['smile'] = -0.35
         hd['blink'] = blink_at(t, 3.1, 3.3)
+        u = ss((t - t_turn) / 0.40)                    # r2: his face carries over from the gate instead of snapping
+        if u < 1:
+            h0 = self.man(t_turn - 1e-3)['head']
+            for key in ('pitch', 'lid', 'worry', 'smile', 'brow'):
+                hd[key] = lerp(h0.get(key, 0.0), hd.get(key, 0.0), u)
+            hd['gaze'] = tuple(lerp(p_, q_, u) for p_, q_ in zip(h0['gaze'], hd['gaze']))
+            if t < self.m_out.t0:
+                hd['yaw'] = lerp(h0['yaw'], po['head']['yaw'], ss(clamp((t - t_turn) / 0.30)))
         po['slump'] = 0.45
         po['arms']['near']['hold'] = ('envelope', 1.30)
+        return po
+
+    @staticmethod
+    def turn(pp, t, t0, t1, walk):
+        """r2: from facing the house to facing away, stepping round: the head leads, the body follows, the near foot
+        and then the far foot lift and come down in the new stance (r1 slid both feet in a quarter of a second)."""
+        k = pp.k
+        u = clamp((t - t0) / (t1 - t0))
+        a = pp.stand(XM, 0.42, breath=0.5)
+        b = pp.stand(XM - 0.03, -0.80, breath=0.5)
+        w0 = walk.pose(t1 - 1e-3, -0.88)            # it ends in the walk's own first stance
+        b['legs'], b['pelvis'] = w0['legs'], w0['pelvis']
+        ub = ss(clamp((u - 0.12) / 0.88))
+        po = _mix(a, b, ub)
+        po['yaw'] = lerp(0.42, -0.85, ub)
+        for side, (u0, u1), hgt in (('near', (0.18, 0.62), 0.055), ('far', (0.50, 0.95), 0.045)):
+            uf = ss(clamp((u - u0) / (u1 - u0)))
+            fa, fb = a['legs'][side]['ankle'], b['legs'][side]['ankle']
+            po['legs'][side] = dict(ankle=(lerp(fa[0], fb[0], uf), fa[1] + hgt * k * math.sin(math.pi * uf)),
+                                    foot=-0.18 * math.sin(math.pi * uf), planted=0.0 if 0 < uf < 1 else 1.0)
+        px, py = po['pelvis']
+        po['pelvis'] = (px, py - 0.014 * k * math.sin(math.pi * u))      # the weight drops onto each foot in turn
+        po['lean'] = 0.02 + 0.012 * ss(u)
+        po['head']['yaw'] = lerp(0.42, -0.85, ss(clamp(u / 0.70)))
         return po
 
     def woman(self, t):
@@ -582,13 +626,14 @@ class Scene:
         k = th.k
         Cs = lambda x, y: th.proj(XS + x, y, ZS)
         s = th.scale(ZS)
-        bw, bh, top = 1.40, 1.02, 1.80
+        hd2 = 0.13 if SIGN_KIND else 0.0                   # r2: the board grows upwards for the second header line
+        bw, bh, top = 1.40, 1.02 + hd2, 1.80 + hd2
         bx0, by0 = Cs(-bw / 2, top)
         bx1, by1 = Cs(bw / 2, top - bh)
         board = skia.Path()
         board.addRoundRect(skia.Rect.MakeLTRB(bx0, by0, bx1, by1), 7 * k, 7 * k)
         cxm = (bx0 + bx1) / 2
-        vr = skia.Rect.MakeLTRB(bx0 + 0.06 * s, by0 + (0.17 if SIGN_HEADER else 0.10) * s, bx1 - 0.06 * s, by0 + (0.69 if SIGN_HEADER else 0.62) * s)
+        vr = skia.Rect.MakeLTRB(bx0 + 0.06 * s, by0 + ((0.17 if SIGN_HEADER else 0.10) + hd2) * s, bx1 - 0.06 * s, by0 + ((0.69 if SIGN_HEADER else 0.62) + hd2) * s)
         cap_y = 0.095 * s
         yb = by1 - 0.10 * s
         f_lab = dict(font='Inter-SemiBold.otf', wght=None, track=0.12)
@@ -674,9 +719,12 @@ class Scene:
         th.lamp(lamps, box, col, gain=1.3 * land_pulse, soft=12.0, softgain=0.30)
 
         def labels(c):
+            if SIGN_KIND:
+                t0_, _ = th.text(SIGN_KIND, cxm, by0 + 0.115 * s, 0.056 * s, font='Inter-SemiBold.otf', wght=None, track=0.16)
+                c.drawPath(t0_, th.flat((0.58, 0.58, 0.56)))
             if SIGN_HEADER:
-                t1, _ = th.text(SIGN_HEADER, cxm, by0 + 0.125 * s, 0.075 * s, font='Inter-SemiBold.otf', wght=None, track=0.16)
-                c.drawPath(t1, th.flat((0.62, 0.62, 0.60)))
+                t1, _ = th.text(SIGN_HEADER, cxm, by0 + (0.125 + hd2) * s, 0.075 * s, font='Inter-SemiBold.otf', wght=None, track=0.16)
+                c.drawPath(t1, th.flat((0.80, 0.80, 0.78)))
             t2, _ = th.text('YEARS ·', lx0, yb, cap_y, align='l', **f_lab)
             c.drawPath(t2, th.flat((0.85, 0.85, 0.85)))
         th.lamp(labels, box, col, gain=1.0, soft=10.0, softgain=0.25)

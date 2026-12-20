@@ -40,7 +40,7 @@ TAGS = [
     (131.10, 142.10, 'MEASURED', 'Median price per square foot of new homes sold, 2020 to 2025  ·  Census'),
     (142.40, 157.40, 'ILLUSTRATION', 'What a new home\u2019s price reflects'),
     (157.70, 170.40, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
-    (170.75, 193.20, 'MODEL', 'One full-time earner at median full-time pay; the people are illustrative  ·  Census'),
+    (170.75, 193.20, 'MODEL', 'The down-payment clock for one full-time earner at median full-time pay; the people are illustrative  ·  Census'),
     (193.50, 203.00, 'MODEL', 'Households by number of paychecks; the people are illustrative'),
     (203.30, 217.45, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
 ]
