@@ -11,7 +11,10 @@ Dec 19. One chunk per process; another process starts only if the cgroup has roo
 process is stopped and its chunk requeued. Backups run one at a time beside the renders.
 
     python3 tools/render_dispatch.py [--size 2560x1440] [--max 2] [--only 4,5] [--log FILE] [--chunk-dir DIR] [--plan]
-                                     [--vault-dir REL] [--progress FILE] [--label TEXT]
+                                     [--vault-dir REL] [--progress FILE] [--label TEXT] [--section b] [--drop-local 1]
+
+--section b renders section_b.py (chapters 2 to 6) instead of section_a.py. --drop-local 1 removes each local chunk once
+its backup is verified in the manifest (and does not restore verified chunks); assembly then restores them just in time.
 
 --vault-dir picks where in the renders repository the chunks are backed up and looked for (default: r1's
 finalA/1440p/chunks). A revision renders its changed chunks into a new folder (r2: finalA/1440p_r2/chunks), so no backup
@@ -28,7 +31,9 @@ import time
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'tools'))
-import section_a                                  # noqa: E402
+import importlib                                  # noqa: E402
+_SEC = 'section_b' if '--section' in sys.argv and sys.argv[sys.argv.index('--section') + 1] == 'b' else 'section_a'
+section_a = importlib.import_module(_SEC)         # noqa: E402  (the section being rendered; the name is kept)
 import vault                                      # noqa: E402
 
 GiB = 1 << 30
@@ -57,6 +62,7 @@ def headroom(cg):
 def main(argv):
     global VAULT_DIR, PROGRESS
     size, mx, only, logp, cdir, plan, label = '2560x1440', 2, None, None, None, False, ''
+    drop_local = False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -77,6 +83,10 @@ def main(argv):
             VAULT_DIR = v.rstrip('/')
         elif a == '--progress':
             PROGRESS = v
+        elif a == '--section':
+            pass
+        elif a == '--drop-local':
+            drop_local = v == '1'
         elif a == '--label':
             label = v + ' '
         else:
@@ -102,7 +112,7 @@ def main(argv):
 
     man = vault.manifest()['files']
     verified = {c for c in chunks if man.get(rel(c), {}).get('verified')}
-    restore = [c for c in chunks if c in verified and not os.path.exists(local(c))]
+    restore = [] if drop_local else [c for c in chunks if c in verified and not os.path.exists(local(c))]
     backup = [c for c in chunks if c not in verified and os.path.exists(local(c))]
     render = [c for c in chunks if c not in verified and not os.path.exists(local(c))]
     say('vault folder %s' % VAULT_DIR)
@@ -133,6 +143,8 @@ def main(argv):
             if p.returncode == 0:
                 state[c] = 'verified'
                 say('chunk %d BACKED UP and verified (%d of %d verified)' % (c, sum(v == 'verified' for v in state.values()), len(chunks)))
+                if drop_local and vault.manifest()['files'].get(rel(c), {}).get('verified'):
+                    os.remove(local(c))   # standing authorization: local temporary copy removed once its backup is verified
             else:
                 btries[c] = btries.get(c, 0) + 1
                 state[c] = 'rendered, backup failed'
@@ -145,7 +157,7 @@ def main(argv):
             meta = json.dumps({'render_code': src, 'size': size, 'frames': min(section_a.CHUNK, section_a.N - c * section_a.CHUNK),
                                'first_frame': c * section_a.CHUNK})
             p = subprocess.Popen([sys.executable, os.path.join(HERE, 'tools', 'vault.py'), 'put', local(c), rel(c), '-m',
-                                  'EP006 section A %s1440p: chunk_%04d (native %s, CRF 12)' % (label, c * section_a.CHUNK, size), '--meta', meta],
+                                  'EP006 %s %s1440p: chunk_%04d (native %s, CRF %d)' % (_SEC, label, c * section_a.CHUNK, size, getattr(section_a, 'CRF', 12)), '--meta', meta],
                                  cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
             bproc = (p, c)
             state[c] = 'backing up'
@@ -179,7 +191,7 @@ def main(argv):
             cap, cooldown = mx, 0.0
         if todo and len(running) < cap and room > START_NEED:
             c = todo.pop(0)
-            p = subprocess.Popen([sys.executable, os.path.join(HERE, 'section_a.py'), 'chunks', str(W), str(H), '--only', str(c), '--jobs', '1'],
+            p = subprocess.Popen([sys.executable, os.path.join(HERE, _SEC + '.py'), 'chunks', str(W), str(H), '--only', str(c), '--jobs', '1'],
                                  cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
             running.append((p, c, time.time()))
             state[c] = 'rendering'
