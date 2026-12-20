@@ -1,5 +1,20 @@
 # Section A: status and how to resume (for a fresh session)
 
+## Revision 2 after the final check (Dec 20, 2026, from 08:00 UTC)
+
+- The final frame check of the first r2 assembly found two one-frame flashes at table cuts (101.1 and 157.567) and two
+  tag collisions (132.8 to 134, 158.5 to 161); fixed in 308bfc8. Chunks 25 and 39 were rendered again and backed up in
+  `finalA/1440p_r2/chunks_fix/` (their first versions stay in `1440p_r2/chunks/`); `tools/chunks_r2.py check` checks
+  them against the fix copies. The sound got two softer effects (85d4e53): the r2 mix is now `sound_r2b`, vaulted.
+- The review copy is built straight from the chunks (`assemble_a.py review-direct`, then `review-audio` for the
+  sound_r2b mix), because the first r2 master (assembled before the final check, never backed up, superseded) still
+  sits in OUT and memory cannot hold two masters. Its first-pass review copy and QC were moved aside, not deleted:
+  `OUT/firstpass_r2/`, `/dev/shm/w/qc_a_r2_firstpass/`, `production/qc/r2_firstpass/`.
+- Removing the first r2 master waits for the user's approval (asked Dec 20). After it: `bash tools/master_a_r2.sh`
+  (refuses to start while a master is on disk) builds, verifies, audits, backs up and restore-checks the r2 master.
+  Then fill the master row of `RECOVERY_INDEX.md` and vault it at `ep006-housing/RECOVERY_INDEX.md`.
+- Review note: `REVIEW_NOTE_A_R2.md`. Stop rule: no chapter 2 until the user has evaluated section A r2.
+
 ## Revision 2 in progress (Dec 20, 2026, from 03:51 UTC)
 
 - User's brief: `USER_NOTES_2026-12-20_polish.md`; plan: `SECTION_A_R2_PLAN.md`. Picture, captions, tags and sound
