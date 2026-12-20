@@ -736,24 +736,23 @@ class Street:
 
     def median_tag(self, t, pos, up, named):
         """The median new home's price tag, as median.py hung it over the home, with the fifth of its price strip that
-        was cut free (the torn tenth laid on it) hanging under it and 20% DOWN beside that; named: with the MEDIAN NEW HOME
-        card beside the house."""
+        was cut free hanging under it and its card under that: one column, nothing overlapping (r2, Dec 20; r1 hung
+        20% DOWN beside the fifth and MEDIAN NEW HOME beside the house, a chain that crossed the clock's arm). named is
+        kept for the callers; the yard no longer repeats MEDIAN NEW HOME (the floor named it a second earlier)."""
         th = self.th
         md = self.median()
         cx, cy, z = pos
         md.e = self.ep(*th.proj(cx, cy, z))
-        w, h = 4.6, 2.15
+        w, h = 3.8, 1.75
         sw = 0.03 * math.sin(2.3 * t + 0.4)
         if up < 9.5:
-            sl_w, sl_h = 1.90, 0.78                             # the cut fifth, in the tag's proportions as median.py drew them
+            sl_w, sl_h = 1.60, 0.66                             # the cut fifth, in the tag's proportions as median.py drew them
             sy = cy - h / 2 - 0.25 - sl_h / 2
             md.draw_slice(cx, sy + up, z + 0.02, sl_w, sl_h, top=cy + up - h / 2 + 0.10, rot=0.5 * sw)
             md.draw_tag(cx, cy + up, z, w, h, light=0.62, rot=sw, ruled=False, pcap=0.40)
-            md.card(cx + sl_w / 2 + 0.40 + 2.25, sy + 0.10, z - 0.05, None, 1.30, [('20% DOWN', 'BigShouldersStencil-VF.ttf', 0.80, 1.05, 0.04, 1.0)], y_off=up,
-                    style='dark', lamp=TEAL, gain=1.6, light=0.9)
-            if named:                                           # beside the house it names, at the eaves
-                md.card(10.9, 3.95, ZD - 0.6, None, 1.30, [('MEDIAN NEW HOME', 'Inter-SemiBold.otf', 0.74, 0.99, 0.07, 1.0)], y_off=up,
-                        style='cream', light=1.0)
+            ch = 1.62
+            ln = [('20% OF THE PRICE', 'Inter-SemiBold.otf', 0.46, 0.66, 0.05, 1.0), ('the down payment', 'CrimsonPro-Italic.ttf', 0.50, 1.36, 0.01, 0.92)]
+            md.card(cx, sy - sl_h / 2 - 0.14 - ch / 2, z - 0.05, None, ch, ln, y_off=up, style='dark', lamp=TEAL, gain=1.7, light=0.9, rot=0.4 * sw)
 
     def doorframe(self, x, z, lamp, paper, e, y_off=0.0, alpha=1.0, foot=True):
         """A card door frame standing on the walk: where the door of another year stood."""
@@ -892,10 +891,10 @@ class Street:
         # the house as the yard comes in; it goes up before 1970. It comes back beside the door on "the money it takes to get in".
         if WIPE0 <= t < 19.0:
             up = 9.0 * ein((t - 18.10) / 0.75, 2.2)
-            self.median_tag(t, (0.0, 7.0, ZD - 1.0), up, named=True)
+            self.median_tag(t, (0.0, 8.40, ZD - 1.0), up, named=True)
         elif t >= T_TAG2:
             up = 7.5 * (1 - eout((t - T_TAG2) / 0.85)) + 10.0 * ein((t - 54.75) / 0.8, 2.2)
-            self.median_tag(t, (6.1, 2.55, ZD - 1.0), up, named=False)
+            self.median_tag(t, (8.3, 2.55, ZD - 1.0), up, named=False)
         # the door of 1970
         if 20.60 <= t < 26.0:
             z = lerp(ZD - 0.06, Z70, ss((t - 20.60) / 1.80))
@@ -1081,24 +1080,25 @@ class Street:
         th.sheet(draw, shadow=(0, 10 * k, 10 * k, 0.5), light=lit * e.tint, box=bx, blur=th.mb(z))
         top = Pw(0, h)[1]
 
-        xm, cap1, base1, base2 = 0.43, 0.255, 0.96, 0.765
-        small = 0.082 * s >= 12.5 * th.W / 1920.0              # the same at every resolution
+        # r2 (Dec 20): the lettering is printed in dark ink on the coupons, with the year's light glowing behind it. r1 lit the
+        # letters themselves, light on cream, which read faintly up close and not at all in the wide views; the subline
+        # is larger now too. Its baseline stays at 0.765, the line _guard keeps above the caption band.
+        xm, cap1, base1, base2, cap2 = 0.30, 0.255, 0.96, 0.765, 0.098
+        small = cap2 * s >= 12.5 * th.W / 1920.0              # the same at every resolution
+        sub_a = ramp(t, 31.45, 31.95) if (t >= 31.45 and small) else 0.0
 
-        def letters(c):
+        def letters(c, ink=None):
             c.save()
             c.clipRect(skia.Rect.MakeLTRB(0, top, th.W, th.H))
             t1, _ = th.text('MONTHLY PAYMENT', Pw(xm, 0)[0], Pw(0, base1)[1], cap1 * s, track=0.04)
-            c.drawPath(t1, th.flat((1, 1, 1)))
-            if t >= 31.45 and small:
-                t2, _ = th.text('AS A SHARE OF HOUSEHOLD INCOME', Pw(xm, 0)[0], Pw(0, base2)[1], 0.082 * s, font='Inter-SemiBold.otf', wght=None, track=0.10)
-                c.drawPath(t2, th.flat((1, 1, 1), ramp(t, 31.45, 31.95)))
+            c.drawPath(t1, ink if ink is not None else th.flat((1, 1, 1)))
+            if sub_a > 0:
+                t2, _ = th.text('AS A SHARE OF HOUSEHOLD INCOME', Pw(xm, 0)[0], Pw(0, base2)[1], cap2 * s, font='Inter-SemiBold.otf', wght=None, track=0.02)
+                c.drawPath(t2, th.flat((0.05, 0.035, 0.02), sub_a) if ink is not None else th.flat((1, 1, 1), sub_a))
             c.restore()
-        # the stencil is cut through the card: the light of the year comes through it
-        dark = th.flat((0.02, 0.015, 0.01), 0.88)
-        th.sheet(lambda c: (c.save(), c.clipRect(skia.Rect.MakeLTRB(0, top, th.W, th.H)),
-                            c.drawPath(th.text('MONTHLY PAYMENT', Pw(xm, 0)[0], Pw(0, base1)[1], cap1 * s, track=0.04)[0], dark), c.restore()),
-                 light=1.0, box=bounds([Pw(-1.2, 0.9), Pw(1.75, 1.4)]))
-        th.lamp(letters, bounds([Pw(-1.2, 0.6), Pw(1.75, 1.4)]), e.lamp, gain=1.15, soft=10.0, softgain=0.30)
+        lbox = bounds([Pw(-1.75, 0.6), Pw(1.75, 1.4)])
+        th.lamp(letters, lbox, e.lamp, gain=0.55, sharp=2.5, soft=9.0, softgain=0.9)   # the glow, under the ink
+        th.sheet(lambda c: letters(c, th.flat((0.05, 0.035, 0.02), 1.0)), light=1.0, box=lbox)
         # the height of 2025, marked with a thread
         if t >= 29.65:
             y25 = COURSES_25 * COURSE

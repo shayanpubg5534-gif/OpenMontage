@@ -9,11 +9,14 @@ toward 20% down on the median new home, in 2025."
   year's pay hanging under it as a paper strip ruled in tenths. They slide along the rail into order of pay (LOWEST PAY
   and HIGHEST PAY hang at the two ends). Their windows go dark in pairs from both ends; the middle one is left lit on
   "median", and a card comes down over it: THE HOUSEHOLD IN THE MIDDLE, "half earn less, half earn more".
-- On "a year" the bottom tenth of its strip tears off along the perforation and falls; the camera cranes down with it
-  ("put toward") to the stage floor, where five new homes for sale stand up where they happen to be: unlit, each under
-  the same PRICE tag with its price hanging under the tag as a paper strip ruled in fifths (longer strip, higher price),
-  the households' language. They slide into order of price (LOWER PRICE and HIGHER PRICE hang at the two ends); the
-  tenth lands on the bottom fifth of the middle one's strip; on "down" that fifth is cut free and marked 20% DOWN.
+- On "income" the bottom tenth of its strip lights gold and a dark card comes down under it: 10% OF INCOME / saved
+  each year. On "a year" that tenth tears off along the perforation and drops into a clip on the card's top edge, and
+  the card rides down with the camera ("put toward") to the stage floor, where it settles at the left. There five new
+  homes for sale stand up where they happen to be: unlit, each under the same PRICE tag with its price hanging under
+  the tag as a paper strip ruled in fifths (longer strip, higher price), the households' language. They slide into
+  order of price; the middle one's bottom fifth lights teal, and on "down" that fifth is cut free and a card comes down
+  under it: 20% OF THE PRICE / the down payment. The two cards stay apart: a year's tenth of income is not the
+  fifth of the price (r2, Dec 20; r1 laid the tenth on the fifth, which read as if one year paid the down payment).
   On "median new home" the other homes go dark and a card names it.
 - On "home" the camera pushes in to it; a branch passes the lens and the street (street.py) takes over in that
   house's front yard, where the clock reads 9.5 on "2025".
@@ -72,9 +75,15 @@ T_CARD = T_MEDIAN + 0.02             # THE HOUSEHOLD IN THE MIDDLE comes down
 T_TEAR0, T_TEAR1 = T_YEAR - 0.06, T_YEAR + 0.13      # the tenth peels and comes free
 T_CR0, T_CR1 = 12.36, 13.42          # the crane down to the stage floor
 T_HS0, T_HS1 = 13.32, 13.92          # the new homes slide into order of price
-T_ENDS_H = 13.74                     # LOWER PRICE and HIGHER PRICE come down
-T_LAND = 13.98                       # the tenth lands on the bottom fifth of the middle home's price strip
+T_ENDS_H = 13.74                     # r1: LOWER PRICE and HIGHER PRICE came down (r2: not drawn; the order reads)
+T_LAND = 13.98                       # r1: the tenth landed on the bottom fifth (r2: it stays on its own card)
 T_PUSH0, T_PUSH1 = 15.40, T_CUT + 0.10                  # push in to the median new home
+# r2 (Dec 20): the two shares are named where they are cut, and kept apart
+T_GLOW10 = T_INCOME                  # "income": the middle household's bottom tenth lights gold
+T_CARD10 = T_INCOME + 0.10           # and its card comes down under it: 10% OF INCOME / saved each year
+T_CLIP = T_TEAR1 + 0.17              # the torn tenth drops into the clip on top of that card
+T_LOW0, T_LOW1 = T_CLIP + 0.05, 13.80                   # the card is lowered on its threads with the crane, to the floor
+T_GLOW20 = 13.95                     # the bottom fifth of the median home's price strip lights teal
 
 # ---- the set ------------------------------------------------------------------------------------------------------
 ZF = 10.0                            # the rail the households hang from
@@ -86,6 +95,11 @@ STRIP_M = 2.10                       # metres of strip for the middle household'
 STRIP_W = 0.56
 START = [5, 8, 1, 6, 0, 3, 7, 2, 4]  # where each household (by rank of pay) hangs before the sort
 ZR = 13.0                            # the floor line of the new homes
+CARD10_FLOOR = (-5.72, 2.62, ZR + 1.30)
+CARD10_H = 1.30
+CARD20_LINES = [('20% OF THE PRICE', 'Inter-SemiBold.otf', 0.29, 0.43, 0.05, 1.0), ('the down payment', 'CrimsonPro-Italic.ttf', 0.32, 0.86, 0.01, 0.92)]
+CARD20_H = 1.04                  # where the 10% card hangs on the floor, left of the median home
+GOLD10 = np.array((1.0, 0.70, 0.34), np.float32)       # the income share's lamp; the price share's is the year's teal
 HPITCH = 3.0
 PRICE = [0.55, 0.76, 1.00, 1.32, 1.80]                         # illustrative, relative to the middle one; no figure is shown
 HS = 0.85                            # the new homes' size (smaller than the yard's house, so their prices have room above)
@@ -478,37 +492,86 @@ class Median:
         th.sheet(draw, shadow=(4 * k, 7 * k, 7 * k, 0.45), light=(lit * 1.02 + 0.10 * pick) * e.tint, box=bx, blur=th.mb(z))
         q = [at(-0.55, -0.02), at(0.55, -0.02), at(0.55, 0.035), at(-0.55, 0.035)]
         th.glow(lambda c: c.drawLine(*q[0], *q[1], th.flat((1.0, 0.86, 0.55), 1, stroke=1.2 * k)), blur=0.6 * k, gain=0.6 * lit, box=bounds(q, 4))
+        if mid and torn < 1 and t >= T_GLOW10:                     # r2: "income": this tenth lights gold
+            g10 = ramp(t, T_GLOW10, T_GLOW10 + 0.22)
+            tp = poly([at(-1, 0.9), at(1, 0.9), at(1, 1.0), at(-1, 1.0)])
+            th.lamp(lambda c: c.drawPath(tp, th.flat((1, 1, 1), 1, stroke=2.4 * k)), bounds([at(-1.2, 0.88), at(1.2, 1.02)], 6), GOLD10,
+                    gain=2.6 * g10, soft=12.0, softgain=0.8)
         return at, Ls
 
     # ---- the tenth that tears off --------------------------------------------------------------------------------------
+    def card10_place(self, t):
+        """The 10% card: (x, y, z, sway). It comes down under the middle household's strip on "income", takes the torn tenth
+        in the clip on its top, and is lowered on its threads (the fly rail travels back and to the left) with the crane,
+        to hang left of the median new home on the floor."""
+        x4 = self.hh_state(4, t)[0]
+        Ls = STRIP_M * PAY[4]
+        top = YB - 0.03 - Ls - 0.10
+        p0 = (x4, top - CARD10_H / 2, ZF - 0.35)
+        if t < T_LOW0:
+            sw = 0.025 * math.sin(2.6 * (t - T_CARD10)) * math.exp(-max(0.0, t - T_CARD10) * 1.2)
+            if t >= T_CLIP:                                         # the tenth's weight dips it a little
+                sw += 0.0
+            return p0[0], p0[1] + drop_in(t, T_CARD10, 0.32, 3.4) - 0.03 * math.sin(math.pi * clamp((t - T_CLIP) / 0.25)), p0[2], sw
+        u = clamp((t - T_LOW0) / (T_LOW1 - T_LOW0))
+        v = s5(u)
+        x = lerp(p0[0], CARD10_FLOOR[0], ss(clamp((u - 0.10) / 0.90)))
+        y = lerp(p0[1], CARD10_FLOOR[1], v)
+        z = lerp(p0[2], CARD10_FLOOR[2], ss(min(1.0, 1.5 * u)))     # it goes back early, so it never looms over the floor
+        # it swings a little as the rail starts and stops, and settles on its threads
+        sw = 0.035 * math.sin(math.pi * u) * math.sin(5.0 * u) - (0.03 * math.exp(-(t - T_LOW1) * 4.0) * math.sin((t - T_LOW1) * 11.0) if t > T_LOW1 else 0.0)
+        bob = (-0.05 * math.exp(-(t - T_LOW1) * 6.0) * math.sin((t - T_LOW1) * 14.0)) if t > T_LOW1 else 0.0
+        return x, y + bob, z, sw
+
+    def clip_point(self, t):
+        """The world point of the clip on top of the 10% card, where the tenth sits."""
+        x, y, z, sw = self.card10_place(t)
+        return x, y + CARD10_H / 2 + 0.08, z - 0.02, sw
+
     def tenth_world(self, t):
-        """Where the torn tenth is after it comes free: (x, y, z), spin, roll."""
+        """Where the torn tenth is while it drops from the strip into the card's clip: (x, y, z), spin, roll, u."""
         x, z, tilt, ang, g, lit = self.hh_state(4, t)
         Ls = STRIP_M * PAY[4]
         p0 = (x, YB - 0.03 - 0.95 * Ls, z)
-        p1 = self.slice_world()
-        u = clamp((t - T_TEAR1) / (T_LAND - T_TEAR1))
-        v = s5(u) if u < 1 else 1.0
-        # it falls and drifts back towards the floor of the stage, fluttering; the drift slows as it settles
-        xx = lerp(p0[0], p1[0], v) + 0.28 * math.sin(7.0 * u + 0.6) * (1 - v) * min(1.0, 4 * u)
-        yy = lerp(p0[1], p1[1], v) + 0.25 * math.sin(math.pi * u) * (1 - u)
-        zz = lerp(p0[2], p1[2], v ** 0.8)
-        spin = 9.0 * u * (1 - 0.5 * u) if u < 1 else 0.0
-        roll = 0.55 * math.sin(5.0 * u + 1.0) * (1 - v)
-        return (xx, yy, zz), spin, roll, u
+        p1 = self.clip_point(t)[:3]
+        u = clamp((t - T_TEAR1) / (T_CLIP - T_TEAR1))
+        v = u * u
+        xx = lerp(p0[0], p1[0], v) + 0.04 * math.sin(9.0 * u) * (1 - u)
+        yy = lerp(p0[1], p1[1], v)
+        zz = lerp(p0[2], p1[2], u)
+        return (xx, yy, zz), 0.0, 0.35 * math.sin(6.0 * u + 0.4) * (1 - u), u
 
-    def slice_world(self):
-        """The middle of the middle home's bottom fifth (after the sort), where the tenth comes to rest."""
-        return (0.0, TAG_Y - TAG_H / 2 + 0.03 - 0.9 * PSTRIP_M * PRICE[2], ZR - 0.35 - 0.02)
+    def tenth_quad(self, cx, cy, cz, roll, lift=1.0):
+        th = self.th
+        s = th.scale(cz)
+        px, py = th.proj(cx, cy, cz)
+        hw_, hh_ = STRIP_W / 2 * s, STRIP_M * PAY[4] / 20 * s
+        pts = []
+        for (a_, b_) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            lx, ly = a_ * hw_, b_ * hh_
+            pts.append((px + lx * math.cos(roll) - ly * math.sin(roll), py + lx * math.sin(roll) + ly * math.cos(roll)))
+        return pts
 
-    def tenth(self, t):
+    def draw_tenth(self, pts, glow):
         th = self.th
         k = th.k
-        if t < T_TEAR0 or t >= T_LAND + 0.01:
+        e = self.e
+        sp = poly(pts)
+
+        def draw(c):
+            c.drawPath(sp, th.paper((246, 230, 190), tile_px=200, seed=9))
+            th.edge(c, sp, rgb255=(255, 246, 220), a=0.85)
+        th.sheet(draw, shadow=(3 * k, 6 * k, 6 * k, 0.45), light=0.95 * e.tint, box=bounds(pts, 3))
+        if glow > 0.01:
+            th.lamp(lambda c: c.drawPath(sp, th.flat((1, 1, 1), 1, stroke=2.6 * k)), bounds(pts, 6), GOLD10, gain=2.4 * glow, soft=12.0, softgain=0.8)
+
+    def tenth(self, t):
+        """The bottom tenth of the middle household's pay: it peels along the perforation on "a year" and drops into the
+        clip on the 10% card (after that the card draws it)."""
+        th = self.th
+        k = th.k
+        if t < T_TEAR0 or t >= T_CLIP:
             return
-        Ls = STRIP_M * PAY[4]
-        wpx = STRIP_W
-        hpx = Ls / 10
         if t < T_TEAR1:                                             # still hanging by one corner, peeling
             x, z, tilt, ang, g, lit = self.hh_state(4, t)
             at, _, s = self.strip_geom(4, x, z, ang)
@@ -520,28 +583,28 @@ class Median:
                 q = at(cu, cv)
                 dx, dy = q[0] - pv[0], q[1] - pv[1]
                 pts.append((pv[0] + dx * math.cos(a) - dy * math.sin(a), pv[1] + dx * math.sin(a) + dy * math.cos(a) + 3 * k * u))
-            glow = u
         else:
             (cx, cy, cz), spin, roll, u = self.tenth_world(t)
-            s = th.scale(cz)
-            px, py = th.proj(cx, cy, cz)
-            sx = abs(math.cos(spin)) * 0.85 + 0.15
-            hw_, hh_ = wpx / 2 * s * sx, hpx / 2 * s
-            land = ss((u - 0.86) / 0.14)
-            ang = roll * (1 - land) + 0.0 * land
-            pts = []
-            for (a_, b_) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-                lx, ly = a_ * hw_, b_ * hh_
-                pts.append((px + lx * math.cos(ang) - ly * math.sin(ang), py + lx * math.sin(ang) + ly * math.cos(ang)))
-            glow = 1.0 - 0.6 * land
-        sp = poly(pts)
-        e = self.e
+            pts = self.tenth_quad(cx, cy, cz, roll)
+        self.draw_tenth(pts, 1.0)
 
-        def draw(c):
-            c.drawPath(sp, th.paper((246, 230, 190), tile_px=200, seed=9))
-            th.edge(c, sp, rgb255=(255, 246, 220), a=0.85)
-        th.sheet(draw, shadow=(3 * k, 6 * k, 6 * k, 0.45), light=0.95 * e.tint, box=bounds(pts, 3))
-        th.glow(lambda c: c.drawPath(sp, th.flat((1, 1, 1), 1, stroke=2.0 * k)), blur=7 * k, gain=0.55 * glow * np.asarray((1.0, 0.82, 0.48)), box=bounds(pts, 3))
+    def card10(self, t):
+        """10% OF INCOME / saved each year, with the torn tenth standing in the clip on its top."""
+        if t < T_CARD10:
+            return
+        th = self.th
+        k = th.k
+        x, y, z, sw = self.card10_place(t)
+        ln = [('10% OF INCOME', 'Inter-SemiBold.otf', 0.37, 0.54, 0.05, 1.0), ('saved each year', 'CrimsonPro-Italic.ttf', 0.40, 1.08, 0.01, 0.92)]
+        self.card(x, y, z, None, CARD10_H, ln, style='dark', lamp=GOLD10, gain=1.7, light=0.95, rot=sw)
+        if t >= T_CLIP:                                             # the tenth, standing in a brass clip on the card's top edge
+            cx, cy, cz, _ = self.clip_point(t)
+            pts = self.tenth_quad(cx, cy, cz, sw)
+            self.draw_tenth(pts, 1.0 - 0.25 * ramp(t, T_LOW1, T_LOW1 + 0.8))
+            s = th.scale(cz)
+            px, py = th.proj(x, y + CARD10_H / 2, z - 0.03)
+            q = poly([(px - 0.13 * s, py - 0.05 * s), (px + 0.13 * s, py - 0.05 * s), (px + 0.13 * s, py + 0.06 * s), (px - 0.13 * s, py + 0.06 * s)])
+            th.sheet(lambda c: c.drawPath(q, th.paper((150, 118, 60), tile_px=120)), shadow=(2 * k, 3 * k, 3 * k, 0.4), light=0.9 * self.e.tint, box=bounds([(px - 0.2 * s, py - 0.1 * s), (px + 0.2 * s, py + 0.1 * s)], 4))
 
     # ---- hung cards ------------------------------------------------------------------------------------------------------
     def card(self, cx, cy, z, w, h, lines, y_off=0.0, style='cream', lamp=None, light=1.0, rot=0.0, gain=1.3, threads=True, alpha=1.0):
@@ -707,19 +770,16 @@ class Median:
         y_off = drop_in(t, T_POP[j] - 0.05, 0.40, 3.6)
         dimv = 1.0 - 0.6 * ramp(t, T_MEDIAN2, T_MEDIAN2 + 0.35) if j != 2 else 1.0
         cut = ramp(t, T_DOWN - 0.04, T_DOWN + 0.20) if j == 2 else 0.0
-        got = j == 2 and t >= T_LAND
+        got = False                                                 # r2: the tenth stays on its own card
         pop_sw = 0.04 * math.sin(3.1 * (t - T_POP[j]) + j) * math.exp(-(t - T_POP[j]) * 0.9)
         top = cy + y_off - TAG_H / 2 + 0.03
         sl = self.pstrip(j, t, cx, top, z + 0.01, ang + pop_sw, 0.62 * dimv, cut, got)
         self.draw_tag(cx, cy + y_off, z, TAG_W, TAG_H, light=0.62 * dimv, rot=0.35 * ang + pop_sw, ruled=False, pcap=0.40)
         if j == 2 and t >= T_DOWN - 0.02:
-            # the slice's label, hung under it
-            cap = 0.31
-            s_ = th.scale(z - 0.05)
-            wid = th.text('20% DOWN', 0, 0, cap * s_, font='BigShouldersStencil-VF.ttf', wght=800, track=0.04)[1] / s_ + 2.4 * cap
+            # r2: the slice's label, hung under it: what this share is
             yo = drop_in(t, T_DOWN, 0.30, 1.8)
-            self.card(cx, sl[1] - 0.2 * PSTRIP_M * PRICE[2] / 2 - 0.08 - 0.22, z - 0.05, wid, 0.44, [('20% DOWN', 'BigShouldersStencil-VF.ttf', cap, 0.375, 0.04, 1.0)],
-                      y_off=yo, style='dark', lamp=TEAL, gain=1.6, light=0.9)
+            self.card(cx, sl[1] - 0.2 * PSTRIP_M * PRICE[2] / 2 - 0.08 - CARD20_H / 2, z - 0.05, None, CARD20_H, CARD20_LINES,
+                      y_off=yo, style='dark', lamp=TEAL, gain=1.7, light=0.9)
 
     def pstrip(self, j, t, x, ytop, z, ang, lit, cut=0.0, got=False):
         """Home j's price, a paper strip ruled in fifths hung from a clip under its tag, swinging by ang. For the middle
@@ -772,8 +832,12 @@ class Median:
         q = [at(-0.55, -0.02), at(0.55, -0.02)]
         th.glow(lambda c: c.drawLine(*q[0], *q[1], th.flat((1.0, 0.86, 0.55), 1, stroke=1.2 * k)), blur=0.6 * k, gain=0.6 * lit, box=bounds(q, 4))
         if cutting and cut > 0.01:                                  # the cut fifth is lit from behind in the year's lamp
-            th.lamp(lambda c: c.drawPath(sl, th.flat((1, 1, 1), 1, stroke=2.4 * k)), bounds([at(-1, 0.8 + dv), at(1, 1.0 + dv)], 4), TEAL,
-                    gain=1.5 * cut, soft=10.0, softgain=0.5)
+            th.lamp(lambda c: c.drawPath(sl, th.flat((1, 1, 1), 1, stroke=2.6 * k)), bounds([at(-1, 0.8 + dv), at(1, 1.0 + dv)], 4), TEAL,
+                    gain=2.4 * cut, soft=12.0, softgain=0.8)
+        elif mid and t >= T_GLOW20:                                 # r2: "20% down": the fifth lights before it is cut
+            fp = poly([at(-1, 0.8), at(1, 0.8), at(1, 1.0), at(-1, 1.0)])
+            th.lamp(lambda c: c.drawPath(fp, th.flat((1, 1, 1), 1, stroke=2.4 * k)), bounds([at(-1.2, 0.78), at(1.2, 1.02)], 4), TEAL,
+                    gain=2.4 * ramp(t, T_GLOW20, T_GLOW20 + 0.15), soft=12.0, softgain=0.8)
         if got:
             g = 1 - ramp(t, T_LAND, T_LAND + 0.6)
             if g > 0.01:
@@ -781,7 +845,7 @@ class Median:
                 th.glow(lambda c: c.drawRect(r_, th.flat((1.0, 0.82, 0.48), 1, stroke=2.0 * k)), blur=8 * k, gain=0.5 * g, box=r_)
         return x, ytop - (0.9 + dv) * Ls
 
-    def draw_slice(self, cx, cy, z, w, h, top=None, light=0.62, rot=0.0):
+    def draw_slice(self, cx, cy, z, w, h, top=None, light=0.62, rot=0.0, tenth=False):
         """The cut fifth of the median new home's price strip on its own, the torn tenth laid on it, lit at its edge in
         the year's lamp (street.py hangs it under the tag in the front yard). top: the world y its two threads go up to."""
         th = self.th
@@ -804,8 +868,9 @@ class Median:
             c.drawPath(sl, th.paper((244, 222, 170), tile_px=200, seed=6))
             curl_shade(c, th, sl, (x0, y0, x1, y1), 0.12)
             th.edge(c, sl, rgb255=(255, 250, 236), a=0.85)
-            c.drawPath(gp, th.paper((246, 230, 190), tile_px=200, seed=9))
-            th.edge(c, gp, rgb255=(255, 246, 220), a=0.85)
+            if tenth:                                               # r1 laid the torn tenth on it; r2 keeps it apart
+                c.drawPath(gp, th.paper((246, 230, 190), tile_px=200, seed=9))
+                th.edge(c, gp, rgb255=(255, 246, 220), a=0.85)
             c.restore()
         tint = self.e.tint if hasattr(self, 'e') else np.ones(3, np.float32)
         th.sheet(draw, shadow=(4 * k, 7 * k, 7 * k, 0.45), light=light * tint, box=bounds([(x0, ty), (x1, y1)], 14 * k), blur=th.mb(z))
@@ -927,13 +992,7 @@ class Median:
                 self.home(j, t)
             for j in order:
                 self.price_tag(j, t)
-            # LOWER PRICE and HIGHER PRICE at the two ends
-            for (j, txt) in ((0, 'LOWER PRICE'), (4, 'HIGHER PRICE')):
-                if t >= T_ENDS_H:
-                    yo = drop_in(t, T_ENDS_H + (0.06 if j == 4 else 0.0), 0.32, 3.0)
-                    dim = 1.0 - 0.40 * ramp(t, T_MEDIAN2, T_MEDIAN2 + 0.4)
-                    self.card(-5.2 if j == 0 else 5.2, LAB_Y, ZR - 0.6, None, 0.56, [(txt, 'Inter-SemiBold.otf', 0.33, 0.445, 0.07, 1.0)], y_off=yo,
-                              style='dark', gain=1.35 * dim, light=0.9)
+            # r2: LOWER PRICE and HIGHER PRICE removed (the households taught the order; they crowded the tag)
         # the households, hung from the flies; the ones further back first
         hh = sorted(range(9), key=lambda r: -self.hh_state(r, t)[1])
         torn = 1.0 if t >= T_TEAR1 else 0.0
@@ -967,6 +1026,7 @@ class Median:
                 self.card(x4, YB + 2.35, ZF - 0.35, None, 1.16, [('THE HOUSEHOLD IN THE MIDDLE', 'Inter-SemiBold.otf', 0.36, 0.52, 0.06, 1.0),
                                                                  ('half earn less, half earn more', 'CrimsonPro-Italic.ttf', 0.37, 0.97, 0.01, 0.88)],
                           y_off=yo, style='cream', light=1.05)
+        self.card10(t)
         self.tenth(t)
         if t >= T_MEDIAN2:                                                    # the median new home is named
             yo = drop_in(t, T_MEDIAN2 + 0.02, 0.28, 3.0)
@@ -999,17 +1059,21 @@ def _events():
         ev.append((t0, 'two windows click off, one at each end (pair %d of 4)' % (i + 1)))
     ev += [(T_MEDIAN + 0.02, 'the middle window brightens: the household in the middle'),
            (T_CARD, 'card THE HOUSEHOLD IN THE MIDDLE comes down and bounces on its threads'),
+           (T_GLOW10, 'the bottom tenth of its pay strip lights gold'),
+           (T_CARD10, 'card 10% OF INCOME / saved each year comes down under it and bounces on its threads'),
            (T_TEAR0, 'the bottom tenth of its pay strip tears along the perforation (paper tear)'),
-           (T_TEAR1, 'the torn tenth comes free and flutters down'),
+           (T_TEAR1, 'the torn tenth comes free and drops'),
+           (T_CLIP, 'the tenth drops into the brass clip on top of the 10% card (small paper tap)'),
+           (T_LOW0, 'the 10% card is lowered on its threads with the crane (pulley, threads running)'),
+           (T_LOW1, 'the 10% card settles left of the median new home'),
            (T_CR0, 'the camera cranes down with it'),
            (min(T_POP), 'five new homes stand up from the stage floor, left to right (paper flats hinging up, light knocks); '
                         'their PRICE tags drop in on threads, each with its price strip hanging under it'),
            (T_HS0, 'the new homes slide along the floor into order of price, crossing (paper sliding; tags and strips swing)'),
-           (T_ENDS_H, 'LOWER PRICE and HIGHER PRICE cards come down at the two ends'),
            (T_HS1, 'they settle in order, shortest price strip at the left, longest at the right'),
-           (T_LAND, 'the tenth lands on the bottom fifth of the middle home price strip (soft paper tap)'),
+           (T_GLOW20, 'the bottom fifth of the median home price strip lights teal'),
            (T_DOWN - 0.04, 'that fifth is cut free (snip) and drops a little on two threads'),
-           (T_DOWN, '20% DOWN card comes down under it'),
+           (T_DOWN, 'card 20% OF THE PRICE / the down payment comes down under it'),
            (T_MEDIAN2, 'the other homes go dark; the porch lamp of the middle one comes on'),
            (T_MEDIAN2 + 0.02, 'card MEDIAN NEW HOME comes down'),
            (T_PUSH0, 'the camera pushes in to the median new home'),

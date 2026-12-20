@@ -24,9 +24,11 @@ TAGS = [
     (0.45, 2.24, 'MODEL', '2025  ·  Census'),
     (2.40, 7.45, 'RECORD', SPRINGVILLE),
     (7.55, 8.80, 'MODEL', 'Not real savings: one fixed rule, applied to every year'),
-    (9.10, 13.10, 'MODEL', 'Median household income: the household in the middle  ·  Census'),
-    (13.25, 16.95, 'MODEL', 'Median new home: the new home in the middle  ·  Census'),
-    (17.10, 24.75, 'MODEL', 'A tenth of median household income a year, toward 20% down on the median new home  ·  Census'),
+    # r2 (Dec 20): no tag while cards move through the top of the frame (the crane, the cards dropping in, the yard's
+    # labels going up), so its text never crosses one
+    (9.10, 12.25, 'MODEL', 'Median household income: the household in the middle  ·  Census'),
+    (14.45, 16.95, 'MODEL', 'Median new home, 2025  ·  Census'),
+    (18.95, 24.75, 'MODEL', 'A tenth of median household income a year, toward 20% down on the median new home  ·  Census'),
     (24.95, 35.15, 'ILLUSTRATION', 'Monthly payment on a 30-year loan with 20% down, as a share of median household income  ·  Census, FHFA'),
     (35.30, 38.55, 'RECORD', HERITAGE),
     (38.75, 54.50, 'MODEL', 'Down-payment model and payment illustration, median household income  ·  Census, FHFA'),

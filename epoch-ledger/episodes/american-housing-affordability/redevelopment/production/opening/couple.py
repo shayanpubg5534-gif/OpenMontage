@@ -11,8 +11,8 @@ are dark. The mailbox on the lawn at the right carries a name board: TWO EARNERS
     55.70  she stops at the foot of the walk ("one kind"): the left window comes on; she lifts her envelope and
            glances up at it.
     56.47  he stops ("household,"): the right window comes on. Two lamps in one house.
-    56.55  they turn to each other: eyes meet, both smile, each lifts the envelope a little. The camera starts a
-           slow push in (56.55 to 58.75) from the whole house to the couple and their door.
+    56.55  they turn to each other: eyes meet, both smile, each lifts the envelope a little. Cut in on the turn to the
+           couple and their door (r2; the mailbox stays in the wide shot), then a slow push lands by 58.75.
     57.15  "door": both look up at their door. A slim dark 1987 door frame slides out beside the door, and the
            door gets a teal outline; the frames almost touch. Two paper tabs unfold on threads over the door, one
            above the other: DOOR IN 1987 (cream, 57.30, threaded to the old frame) and DOOR IN 2025 (teal, 57.60,
@@ -75,7 +75,7 @@ ZP = 2.70                    # the sidewalk the two walk along and stand on
 ZPORCH = ZH - 0.85           # porch posts and the gable over the door
 Z87 = ZH - 0.22              # the door frame of 1987, a hand's breadth in front of the door
 ZMB = ZP + 1.00              # the mailbox on the lawn, just behind the sidewalk, right of the right window
-X_MB = 2.95
+X_MB = 2.775                 # r2: 2.95 put the board's last letter on the frame edge; now it sits whole in CAM0
 X_W, X_M = -0.75, 1.15       # where she and he stop
 WIN_X = 2.92
 
@@ -84,13 +84,20 @@ CAM1 = ((0.20, 0.65, 0.18), 0.92, 0.843, 0.0)         # the two from the knees u
 T_PUSH0, T_PUSH1 = 56.55, 58.75                        # leans in as they turn to each other, lands as the tabs settle
 
 
+# r2 (Dec 20): a cut in on their turn, then the last fifth of the push. r1 pushed all the way from CAM0, and the push carried
+# the TWO EARNERS board out across the frame edge (cut in half at 57.0). No place on the house stays clear of the couple,
+# the door and its tabs in CAM1, so the board is read whole in the wide shot ("for one kind of household") and the cut
+# lands past it: at U_CUT of the old push the whole mailbox is already outside the frame.
+U_CUT = 0.88
+
+
 def camera(t):
     if t < T_PUSH0:
         return CAM0, 'still'
     if t >= T_PUSH1:
         return CAM1, 'still1'
     u = (t - T_PUSH0) / (T_PUSH1 - T_PUSH0)
-    u = u * u * (3 - 2 * u) * 0.65 + 0.35 * (1 - (1 - u) ** 3)
+    u = U_CUT + (1 - U_CUT) * (0.5 * u * u * (3 - 2 * u) + 0.5 * (1 - (1 - u) ** 2))
     a, b = CAM0, CAM1
     return (tuple(lerp(p, q, u) for p, q in zip(a[0], b[0])), lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u)), None
 
@@ -415,9 +422,9 @@ def mailbox(th, x, z, label_a, light):
     flag = poly([M(0.20, 1.10), M(0.23, 1.10), M(0.23, 1.44), M(0.20, 1.44)])
     flag2 = poly([M(0.23, 1.34), M(0.36, 1.34), M(0.36, 1.44), M(0.23, 1.44)])
     plate = skia.Path()
-    cap = 0.096 * s
-    tp, tw = th.text('TWO EARNERS', 0, 0, cap, font='Inter-SemiBold.otf', wght=None, track=0.08)
-    pw, ph = tw + 0.16 * s, 0.21 * s
+    cap = 0.078 * s                                   # r2: 0.096; the board is narrower so it fits whole in the wide shot
+    tp, tw = th.text('TWO EARNERS', 0, 0, cap, font='Inter-SemiBold.otf', wght=None, track=0.05)
+    pw, ph = tw + 0.13 * s, 0.185 * s
     pcx, pcy = M(0.0, 0.53)
     plate.addRoundRect(skia.Rect.MakeXYWH(pcx - pw / 2, pcy - ph / 2, pw, ph), 5 * k, 5 * k)
     pins = [(pcx - 0.36 * pw, pcy - 0.30 * ph), (pcx + 0.36 * pw, pcy - 0.30 * ph)]
@@ -433,7 +440,7 @@ def mailbox(th, x, z, label_a, light):
         c.drawPath(plate, th.paper((236, 226, 202), tile_px=200))
         th.edge(c, plate, rgb255=(255, 250, 236), a=0.7)
         if label_a > 0.01:
-            tp, _ = th.text('TWO EARNERS', pcx, pcy + 0.5 * cap * 0.98, cap, font='Inter-SemiBold.otf', wght=None, track=0.08)
+            tp, _ = th.text('TWO EARNERS', pcx, pcy + 0.5 * cap * 0.98, cap, font='Inter-SemiBold.otf', wght=None, track=0.05)
             c.drawPath(tp, th.flat((0.025, 0.02, 0.015), 0.92 * label_a))
         for (qx, qy) in pins:
             brad(c, th, (qx, qy), 0.012 * s)
