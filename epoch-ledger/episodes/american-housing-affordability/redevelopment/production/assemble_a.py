@@ -10,6 +10,8 @@ never upscaled. Captions (52 px at 1920, so 69 px here) and tags scale with the 
                                      EP006_sectionA_1440p_clean_master.mkv (optional; the chunks are already this picture)
     assemble_a.py review [KBPS]      the phone copy from the master: Lanczos to 1920 x 1080, two-pass H.264, AAC 192k, under 90 MB:
                                      EP006_sectionA_review_1080p.mp4
+    assemble_a.py review-direct [KBPS]  the same phone copy drawn straight from the chunks (tags and captions at 1440p, then
+                                     Lanczos to 1920 x 1080, same encoder settings), when the master is not on disk
     assemble_a.py verify             ffprobe the master and the review copy (size, rate, frames, duration, audio) -> qc/master_verify.txt
 
 Chunks: OUT/work/2560x1440/chunk_NNNN.mp4 (section_a.py chunks 2560 1440, CRF 12). OUT is projects/.../redevelopment/section_a/.
@@ -163,6 +165,50 @@ def review(kbps=2850):
     assert n[0] == N and n[1:3] == (1920, 1080) and mb < 90.0
 
 
+def review_direct(kbps=2850):
+    """The review copy straight from the verified chunks, without the 1440p master: each frame decoded at 2560 x 1440,
+    tags and captions drawn on it exactly as for the master, then the same Lanczos scale to 1920 x 1080 and the same
+    two-pass x264 settings as review(); sound from the mix (AAC 192k), as review() takes it from the master's FLAC copy
+    of that mix. One generation of compression fewer than review(). Used for r2 when the master could not be rebuilt
+    yet (Dec 20: memory could not hold the superseded first r2 master and its replacement at once)."""
+    lst = chunk_list()
+    log = os.path.join(WK, 'x264_review_1080p_direct' + TAG)
+    v = ['-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'film', '-b:v', '%dk' % kbps,
+         '-maxrate', '%dk' % int(kbps * 2.2), '-bufsize', '%dk' % int(kbps * 4), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.1',
+         '-g', '60', *COLOR, '-passlogfile', log]
+    raw = ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(common.FPS), '-i', '-']
+    part = REVIEW + '.part.mp4'
+    passes = [['ffmpeg', '-v', 'error', '-y', *raw, '-map', '0:v:0', *v, '-pass', '1', '-an', '-f', 'null', '/dev/null'],
+              ['ffmpeg', '-v', 'error', '-y', *raw, '-i', MIX, '-map', '0:v:0', '-map', '1:a:0', *v, '-pass', '2', '-c:a', 'aac',
+               '-b:a', '192k', '-ar', '48000', '-t', '%.4f' % DUR, '-movflags', '+faststart', '-metadata', 'title=' + TITLE, part]]
+    for k, cmd in enumerate(passes, 1):
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                               stdout=subprocess.PIPE)
+        enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        n, t0, fb = 0, time.time(), W * H * 3
+        while True:
+            buf = dec.stdout.read(fb)
+            if len(buf) < fb:
+                break
+            t = n / common.FPS
+            a = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+            a = captions.draw(tags.draw(a, t), t, CAP_PX)
+            enc.stdin.write(np.ascontiguousarray(a).tobytes())
+            n += 1
+            if n % 1200 == 0:
+                print('  pass %d: %d / %d frames, %.0f s' % (k, n, N, time.time() - t0), flush=True)
+        dec.wait()
+        enc.stdin.close()
+        rc = enc.wait()
+        assert rc == 0 and n == N, (k, rc, n)
+        print('pass %d done, %.0f s' % (k, time.time() - t0), flush=True)
+    os.replace(part, REVIEW)
+    n = vcount(REVIEW)
+    mb = os.path.getsize(REVIEW) / 1e6
+    print('review (direct from the chunks)', n, '%.2f MB' % mb)
+    assert n[0] == N and n[1:3] == (1920, 1080) and mb < 90.0
+
+
 def verify():
     lines = []
     for p in (MASTER, CLEAN, REVIEW):
@@ -195,6 +241,8 @@ if __name__ == '__main__':
         clean()
     elif cmd == 'review':
         review(int(sys.argv[2]) if len(sys.argv) > 2 else 2850)
+    elif cmd == 'review-direct':
+        review_direct(int(sys.argv[2]) if len(sys.argv) > 2 else 2850)
     elif cmd == 'verify':
         verify()
     else:

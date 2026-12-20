@@ -30,13 +30,14 @@ KEY = [(3.0, 'the lamp, 9.5 years'), (6.0, 'snip: the down payment'), (8.0, 'sta
 # the moments revision 2 changed (the user's notes of Dec 20, by time)
 CHANGES = [(11.6, 'r2: 10% OF INCOME card under the tenth'), (12.6, 'r2: the tag clear of the cards'),
            (15.6, 'r2: 20% OF THE PRICE, no crossing labels'), (30.6, 'r2: wall lettering in dark ink'),
-           (57.0, 'r2: TWO EARNERS on the porch post'), (101.5, 'r2: 2025, no empty glass'),
+           (55.4, 'r2: TWO EARNERS whole; cut in at 56.6'), (101.5, 'r2: 2025, no empty glass'),
            (108.0, 'r2: price and pay strips from one bar'), (111.5, 'r2: the two strips compared'),
-           (148.0, 'r2: cost to build, land, buyers'), (151.0, 'r2: the buyers'), (153.5, 'r2: the price post and its tag'),
-           (158.0, 'r2: HOME PRICE IN YEARS OF INCOME'), (165.0, 'r2: the stacks under their heading'),
+           (148.0, 'r2: cost to build, land, buyers'), (151.0, 'r2: the buyers'), (153.5, 'r2: the price post and its tag'), (133.4, 'r2: no tag while FLOOR PLAN passes'),
+           (158.0, 'r2: house and price stay, no empty glass'), (160.0, 'r2: heading; tag note clear of it'), (165.0, 'r2: the stacks under their heading'),
            (176.0, 'r2: DOWN-PAYMENT CLOCK sign'), (182.1, 'r2: he turns'), (182.9, 'r2: he walks off'),
            (204.5, 'r2: amber starts between the stacks'), (208.5, 'r2: the empty 1981 place'),
            (214.9, 'r2: 3.6 lands on its cue'), (219.8, 'chapter two card (unchanged)')]
+CHANGES.sort()
 PHONE = [6.0, 12.6, 15.0, 17.6, 40.0, 52.9, 59.6, 98.6, 105.0, 124.5, 129.0, 140.5, 156.5, 169.0, 180.5, 191.5, 202.2, 216.5]
 
 

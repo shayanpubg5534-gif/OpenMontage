@@ -1,0 +1,241 @@
+{
+ "file": "EP006_sectionA_r2_1440p_master.mkv",
+ "probe": {
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 2560,
+    "height": 1440,
+    "r_frame_rate": "30/1"
+   },
+   {
+    "codec_name": "flac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "r_frame_rate": "0/0"
+   }
+  ],
+  "format": {
+   "duration": "220.867000",
+   "size": "2654661518",
+   "bit_rate": "96154211"
+  }
+ },
+ "frames_decoded": 6626,
+ "seconds": 220.86666666666667,
+ "on_twos": false,
+ "frame_difference": {
+  "median": 0.6698958277702332,
+  "grain_floor_p10": 0.3416944444179535,
+  "max": 148.1016082763672
+ },
+ "identical_pairs": {
+  "count": 0,
+  "frames": []
+ },
+ "nearly_identical_pairs": 0,
+ "cuts_found": [
+  {
+   "frame": 3,
+   "t": 0.1
+  },
+  {
+   "frame": 7,
+   "t": 0.233
+  },
+  {
+   "frame": 12,
+   "t": 0.4
+  },
+  {
+   "frame": 265,
+   "t": 8.833
+  },
+  {
+   "frame": 743,
+   "t": 24.767
+  },
+  {
+   "frame": 1056,
+   "t": 35.2
+  },
+  {
+   "frame": 1158,
+   "t": 38.6
+  },
+  {
+   "frame": 1638,
+   "t": 54.6
+  },
+  {
+   "frame": 1697,
+   "t": 56.567
+  },
+  {
+   "frame": 1812,
+   "t": 60.4
+  },
+  {
+   "frame": 1905,
+   "t": 63.5
+  },
+  {
+   "frame": 2549,
+   "t": 84.967
+  },
+  {
+   "frame": 2550,
+   "t": 85.0
+  },
+  {
+   "frame": 3032,
+   "t": 101.067
+  },
+  {
+   "frame": 3376,
+   "t": 112.533
+  },
+  {
+   "frame": 3477,
+   "t": 115.9
+  },
+  {
+   "frame": 4268,
+   "t": 142.267
+  },
+  {
+   "frame": 4584,
+   "t": 152.8
+  },
+  {
+   "frame": 4656,
+   "t": 155.2
+  },
+  {
+   "frame": 4727,
+   "t": 157.567
+  },
+  {
+   "frame": 4728,
+   "t": 157.6
+  },
+  {
+   "frame": 5118,
+   "t": 170.6
+  },
+  {
+   "frame": 5800,
+   "t": 193.333
+  },
+  {
+   "frame": 6095,
+   "t": 203.167
+  }
+ ],
+ "cuts_intended": [],
+ "cuts_match": null,
+ "black_frames": [
+  0,
+  1,
+  2
+ ],
+ "longest_still_runs": [
+  {
+   "from_frame": 4997,
+   "to_frame": 5097,
+   "seconds": 3.37
+  },
+  {
+   "from_frame": 3846,
+   "to_frame": 3918,
+   "seconds": 2.43
+  },
+  {
+   "from_frame": 3406,
+   "to_frame": 3473,
+   "seconds": 2.27
+  },
+  {
+   "from_frame": 6447,
+   "to_frame": 6513,
+   "seconds": 2.23
+  },
+  {
+   "from_frame": 2960,
+   "to_frame": 3024,
+   "seconds": 2.17
+  },
+  {
+   "from_frame": 4841,
+   "to_frame": 4896,
+   "seconds": 1.87
+  },
+  {
+   "from_frame": 6096,
+   "to_frame": 6138,
+   "seconds": 1.43
+  },
+  {
+   "from_frame": 3774,
+   "to_frame": 3807,
+   "seconds": 1.13
+  }
+ ],
+ "held_picture": {
+  "threshold": 0.3,
+  "seconds": 8.87,
+  "share": 0.0402,
+  "half_second_change": {
+   "p5": 0.325,
+   "median": 3.855
+  },
+  "longest": [
+   {
+    "from_t": 187.37,
+    "to_t": 189.3,
+    "seconds": 1.93
+   },
+   {
+    "from_t": 191.3,
+    "to_t": 192.67,
+    "seconds": 1.37
+   },
+   {
+    "from_t": 110.8,
+    "to_t": 112.0,
+    "seconds": 1.2
+   },
+   {
+    "from_t": 125.73,
+    "to_t": 126.93,
+    "seconds": 1.2
+   },
+   {
+    "from_t": 124.93,
+    "to_t": 125.8,
+    "seconds": 0.87
+   },
+   {
+    "from_t": 128.97,
+    "to_t": 129.83,
+    "seconds": 0.87
+   },
+   {
+    "from_t": 166.63,
+    "to_t": 167.5,
+    "seconds": 0.87
+   },
+   {
+    "from_t": 129.37,
+    "to_t": 130.13,
+    "seconds": 0.77
+   }
+  ]
+ },
+ "sound": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 1.5,
+  "true_peak_dbfs": -4.5
+ }
+}

@@ -67,7 +67,7 @@ say "contact sheet, changes sheet and phone strips from the r2 review copy"
 python3 tools/strips_a.py "$OUT/EP006_sectionA_r2_review_1080p.mp4" "$QO" r2 2>&1 | tee -a "$LOG"
 
 say "native 1440p frames from the r2 master"
-for t in 11.6 15.6 57.0 108.0 151.0 158.0 182.9 214.9; do
+for t in 11.6 15.6 55.4 101.5 108.0 133.4 151.0 158.0 160.0 182.9 214.9; do
   ffmpeg -v error -y -ss $t -i "$OUT/EP006_sectionA_r2_1440p_master.mkv" -frames:v 1 -q:v 2 "$QO/EP006_sectionA_r2_native1440_t${t}.jpg"
 done
 ls -la "$OUT" "$QO" | tee -a "$LOG"

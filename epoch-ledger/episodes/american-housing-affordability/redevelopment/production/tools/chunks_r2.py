@@ -6,11 +6,15 @@
     chunks_r2.py check                      every chunk in OUT/work/2560x1440: changed ones must match their verified
                                             copy in finalA/1440p_r2/chunks, unchanged ones their verified r1 copy in
                                             finalA/1440p/chunks (SHA-256), and hold 120 frames (26 for the last) of
-                                            2560 x 1440 at 30 fps -> qc/chunks_r2_check.txt; exit 1 on any failure
+                                            2560 x 1440 at 30 fps -> qc/chunks_r2_check.txt; exit 1 on any failure;
+                                            chunks in FIX come from finalA/1440p_r2/chunks_fix instead
 
 A chunk is changed if any of its frames is drawn differently by the r2 code. The r1 chunks were rendered from commits
 63296f3 (chunks 0, 1) and 5e2fe2c (2 to 55), whose picture code is the same as f23c201's (only the stills command
 differs), so f23c201 stands for r1 here.
+
+FIX: chunks rendered again after the final frame check of the first r2 master (commit 308bfc8: no in-between frame at
+the cuts 101.10 and 157.567). Their first r2 renders stay in finalA/1440p_r2/chunks; nothing is overwritten.
 """
 import hashlib
 import json
@@ -26,6 +30,8 @@ import section_a                                  # noqa: E402
 PLAN = os.path.join(HERE, 'qc', 'chunks_r2_plan.json')
 R1 = 'ep006-housing/redevelopment/finalA/1440p/chunks'
 R2 = 'ep006-housing/redevelopment/finalA/1440p_r2/chunks'
+R2FIX = 'ep006-housing/redevelopment/finalA/1440p_r2/chunks_fix'
+FIX = {25, 39}
 NCH = (section_a.N + section_a.CHUNK - 1) // section_a.CHUNK
 CH = os.path.join(section_a.OUT, 'work', '2560x1440')
 
@@ -73,7 +79,8 @@ def check():
     for c in range(NCH):
         a = c * section_a.CHUNK
         name = 'chunk_%04d.mp4' % a
-        rel = '%s/%s' % (R2 if c in changed else R1, name)
+        tag = 'r2 fix' if c in FIX else 'r2' if c in changed else 'r1'
+        rel = '%s/%s' % (R2FIX if c in FIX else R2 if c in changed else R1, name)
         p = os.path.join(CH, name)
         ent = man.get(rel, {})
         want = (min(section_a.CHUNK, section_a.N - a), 2560, 1440, '30/1')
@@ -85,11 +92,12 @@ def check():
             h = sha256(p)
             got = frames(p)
             ok = h == ent['sha256'] and got == want
-            note = '%s %s  sha256 %s  %s' % ('r2' if c in changed else 'r1', 'match' if h == ent['sha256'] else 'MISMATCH', h[:16],
+            note = '%s %s  sha256 %s  %s' % (tag, 'match' if h == ent['sha256'] else 'MISMATCH', h[:16],
                                              '%d frames %dx%d %s' % got)
         bad += not ok
         lines.append('chunk %02d %-15s %s  %s' % (c, name, 'ok ' if ok else 'BAD', note))
-    lines.append('%d of %d chunks verified (%d r2, %d r1)' % (NCH - bad, NCH, len(changed), NCH - len(changed)))
+    lines.append('%d of %d chunks verified (%d r2, of them %d rendered again after the final check; %d r1)'
+                 % (NCH - bad, NCH, len(changed), len(FIX), NCH - len(changed)))
     txt = '\n'.join(lines) + '\n'
     open(os.path.join(HERE, 'qc', 'chunks_r2_check.txt'), 'w').write(txt)
     print(txt)
