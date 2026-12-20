@@ -86,11 +86,11 @@ MED = 2
 ENVELOPE = (690.0, -215.0, -6.0)
 TAB_HOUSE = (-480.0, -55.0, 0.0)            # stands where the median's tag ends; the 2025 receipt runs under its foot
 TAB_PAY70 = (400.0, -185.0, 0.0)
-TAB_REC25 = (-660.0, -150.0, 0.0)         # beside the receipt, facing the reveal
-TAB_REC25S = (-650.0, 770.0, 90.0)        # the comparison (seen from the side): under the receipt, where it runs on past the pay
-TAB_PAY25 = (-330.0, 755.0, 90.0)         # the comparison: right where the 2025 pay strip stops
+TAB_REC25 = (-650.0, 180.0, 0.0)          # beside the receipt, facing the reveal (r2: lower, clear of the corner note)
+TAB_X25 = -175.0                          # r2: the comparison's two tabs stand just beyond the strips, each ending where its strip ends
 TAB_READ = (430.0, 30.0, 62.0)          # the clock's reading, beside the dial where the eye already is
-STRIP25_X = -330.0                        # in 2025 the pay strip lies beside the receipt
+STRIP25_X = -320.0                        # in 2025 the pay strip lies beside the receipt
+STRIP25_Y0 = TAG_Y0                       # r2: and starts on the receipt's own line (r1: 120 mm behind it, at STRIP_Y0)
 
 HOUSE2 = (-420.0, -210.0)        # the house of the ingredients and of the bundles
 POST = (-255.0, -175.0)
@@ -106,11 +106,13 @@ GOODS_OFF = 157.58               # the lumber, the land, the buyers and the inde
 
 
 # the 2025 comparison (f3): weights that are exactly 0 outside 103.5..112.52 s
-SIDE = (108.20, 109.10, 112.00, 112.52)      # the side view: the bands widen as the camera goes round, narrow as it comes back
-POOL = (103.50, 104.50, 112.00, 112.52)      # the warm pool of lamp light on the desk beyond the glass
-HOUSE_LIFT = (108.30, 108.62, 112.10, 112.45)   # the median house is lifted off the glass and out of frame for the side view, then set back
+# r2 (Dec 20): the side view is wide and high enough to hold both strips whole, the whole $417,000 receipt to its end on
+# the desk, with the house standing at their common start; it holds until a cut to the clock on "The clock reads". r1 lifted
+# the house out of frame for a closer side view in which the receipt ran off the edge, and opened on empty glass.
+SIDE = (107.95, 109.20, 112.50, 112.52)      # the side view: the bands widen as the camera goes round; the cut ends it
+POOL = (103.50, 104.50, 112.50, 112.52)      # the warm pool of lamp light on the desk beyond the glass
 POOL_RGB = (1.00, 0.70, 0.40)                # a warm desk lamp (linear)
-DESK = (-1700.0, -2000.0, 2600.0, 3400.0)    # the desk the light table stands on (mm)
+DESK = (-2400.0, -2000.0, 2600.0, 4600.0)    # the desk the light table stands on (mm); long enough for the whole receipt
 
 
 def _win(t, w):
@@ -616,7 +618,7 @@ class _Clock(ck.Clock):
         return craft.Look(lamp=ck.LAMP, gain=0.90 * d, amb=ck.AMB, amb_gain=0.62 * (0.08 + 0.92 * d), window=3.5 * (0.1 + 0.9 * d))
 
 
-def receipt_clip(cam, x, near=200.0, far=2600.0):
+def receipt_clip(cam, x, near=200.0, far=4400.0):        # r2: far was 2600, short of the receipt's end (3870)
     """Where the receipt (along +y at x, on the glass) comes within `near` mm of the lens plane: it is drawn up to there."""
     E, f = np.asarray(cam.E, float), np.asarray(cam.f, float)
     if f[1] > -1e-3:
@@ -651,14 +653,14 @@ CAM1 = [(85.07, (-300.0, 560.0, 440.0), (-440.0, -170.0), 1.05),
         (96.70, (562.0, 352.0, 520.0), (592.0, -238.0), 1.05),
         (97.22, (-600.0, 450.0, 850.0), (40.0, -32.0), 0.74),          # the reading: dial and tab above the captions
         (101.09, (-605.0, 455.0, 852.0), (40.0, -32.0), 0.745),
-        (101.11, (-650.0, 600.0, 600.0), (-650.0, -150.0), 0.95),      # cut in the dark of the dip
-        (104.30, (-648.0, 595.0, 598.0), (-650.0, -150.0), 0.95),
-        (105.35, (-655.0, 610.0, 610.0), (-650.0, -140.0), 0.95),
-        (108.20, (-655.0, 612.0, 612.0), (-650.0, -138.0), 0.95),
-        (109.10, (-1650.0, 350.0, 1250.0), (-450.0, 350.0), 0.93),      # the comparison, from the side: the pay stops, the receipt runs on
-        (112.00, (-1640.0, 356.0, 1244.0), (-450.0, 352.0), 0.93),
-        (112.52, (-600.0, 450.0, 850.0), (40.0, -32.0), 0.74),
-        (115.91, (-605.0, 455.0, 852.0), (40.0, -32.0), 0.745)]
+        (101.11, (-500.0, 175.0, 330.0), (-470.0, -290.0, 45.0), 0.92),  # cut in the dark of the dip: the median house on the glass
+        (104.40, (-505.0, 140.0, 312.0), (-470.0, -290.0, 45.0), 0.94),  # a slow push through "the median new home"
+        (105.70, (-600.0, 1250.0, 1250.0), (-470.0, 120.0, 0.0), 0.92),  # the receipt runs off the glass towards us: up and back
+        (107.95, (-606.0, 1270.0, 1262.0), (-470.0, 130.0, 0.0), 0.92),
+        (109.20, (-2420.0, 1740.0, 3900.0), (-300.0, 1740.0, 0.0), 0.93),  # the comparison, from the side and high: both strips whole
+        (112.50, (-2412.0, 1746.0, 3892.0), (-300.0, 1746.0, 0.0), 0.93),
+        (112.52, (-660.0, 470.0, 860.0), (-10.0, -60.0), 0.72),        # cut to the clock on "The clock reads" (r2: the house whole)
+        (115.91, (-665.0, 475.0, 862.0), (-10.0, -60.0), 0.725)]
 
 CAM2 = [(142.26, (-380.0, 700.0, 560.0), (-420.0, -40.0, 80.0), 0.82),
         (145.50, (-385.0, 705.0, 562.0), (-420.0, -38.0, 80.0), 0.83),
@@ -701,10 +703,13 @@ class Scene:
             Tab(kit, two('UNDER $9,000 A YEAR', 'MEDIAN HOUSEHOLD, 1970'), TAB_PAY70, '1970', PAY70 - 0.55, PAY70, gone=DIP25 + 0.17, fold=95.25),
             Tab(kit, [('5.4' + DOT + '1970', 58.0, F_CUT, 800, 0.08)], TAB_READ, '1970', SWEEP70[1] - 0.75, SWEEP70[1], gone=DIP25 + 0.17, lean=50.0),
             Tab(kit, two('ABOUT $417,000', 'MEDIAN NEW HOME, 2025'), TAB_REC25, '2025', RECEIPT[1] - 0.45, RECEIPT[1], fold=107.95),
-            Tab(kit, two('ABOUT $417,000', 'MEDIAN NEW HOME, 2025', 36.0, 22.0), TAB_REC25S, '2025', 108.75, 108.75, fold=111.95, lean=36.0),
-            Tab(kit, two('ABOUT $87,000 A YEAR', 'MEDIAN HOUSEHOLD, 2025', 36.0, 22.0), TAB_PAY25, '2025', GROW25[1] - 0.45, GROW25[1], fold=111.95, lean=36.0),
+            Tab(kit, two('ABOUT $417,000', 'MEDIAN NEW HOME, 2025', 84.0, 46.0), (TAB_X25, 0.0, 90.0), '2025', 109.0, 109.0, gone=112.51, lean=36.0),
+            Tab(kit, two('ABOUT $87,000 A YEAR', 'MEDIAN HOUSEHOLD, 2025', 84.0, 46.0), (TAB_X25, 0.0, 90.0), '2025', GROW25[1] - 0.45, GROW25[1], gone=112.51, lean=36.0),
             Tab(kit, [('9.5' + DOT + '2025', 58.0, F_CUT, 800, 0.08)], TAB_READ, '2025', SWEEP25[1] - 0.75, SWEEP25[1], lean=50.0),
         ]
+        side = [tb for tb in self.tabs if tb.at == (TAB_X25, 0.0, 90.0)]
+        for tb, end in zip(side, (TAG_Y0 + 4170.0, STRIP25_Y0 + 870.0)):    # the receipt's tab, then the pay strip's
+            tb.at = (TAB_X25, end - tb.w / 2.0, 90.0)
         self.stack_tabs = {}
         for era, (sx, sy, yrs, land) in STACKS.items():
             self.stack_tabs[era] = Tab(kit, [('%.1f' % yrs + DOT + era, 22.0, F_CUT, 800, 0.08)], (sx, sy + 92.0, -3.0), era, land - 0.9, land)
@@ -856,9 +861,9 @@ class Scene:
             if i == MED and y70 and t >= TEAR:
                 self._strip(c, x, STRIP_Y0, L, STRIP_W, through, stock, (38, 60, 44), segs=10, seed=50 + i, show=(0.0, 0.9))
             elif not y70 and _win(t, SIDE) > 0:
-                self._strip_wide(c, STRIP25_X, STRIP_Y0, Ls, through, _win(t, SIDE), seed=50 + i)
+                self._strip_wide(c, STRIP25_X, STRIP25_Y0, Ls, through, _win(t, SIDE), seed=50 + i)
             elif not y70:
-                self._strip(c, STRIP25_X, STRIP_Y0, Ls, STRIP_W, through, stock, (38, 60, 44), segs=0, seed=50 + i)
+                self._strip(c, STRIP25_X, STRIP25_Y0, Ls, STRIP_W, through, stock, (38, 60, 44), segs=0, seed=50 + i)
             else:
                 self._strip(c, x + s, STRIP_Y0, Ls, STRIP_W, through, stock, (38, 60, 44), segs=10 if Ls < 200 else 0, seed=50 + i)
         # the savings envelope, and the tenth going into it
@@ -893,7 +898,7 @@ class Scene:
             c.drawLine(x + hw, y0, x + hw, y1, e)
 
     def _receipt_wide(self, c, x, y1, through, ws):
-        k = 1.0 + 2.0 * ws
+        k = 1.0 + 5.0 * ws
         hw = 12.0 * k
         self._band(c, x, TAG_Y0, y1, hw, through, (_e(0.30 + 0.16 * ws), _e(0.30 + 0.16 * ws), _e(0.28 + 0.15 * ws)),
                    (lerp(0.93, 0.97, ws), lerp(0.93, 0.96, ws), lerp(0.90, 0.92, ws)), ws, 41)
@@ -907,7 +912,7 @@ class Scene:
         c.restore()
 
     def _strip_wide(self, c, x, y0, Ls, through, ws, seed):
-        hw = STRIP_W / 2 * (1.0 + 2.0 * ws)
+        hw = STRIP_W / 2 * (1.0 + 3.8 * ws)
         self._band(c, x, y0, y0 + Ls, hw, through, (_e(0.09 + 0.12 * ws), _e(0.10 + 0.13 * ws), _e(0.07 + 0.09 * ws)),
                    (lerp(0.80, 0.90, ws), lerp(0.86, 0.94, ws), lerp(0.74, 0.83, ws)), ws, seed)
         per = stroke(skia.Color4f(0, 0, 0, 0.30 * ws) if through else ts._b4((38, 60, 44), 0.40 * ws), 1.0)
@@ -932,16 +937,6 @@ class Scene:
             wp = skia.Paint(g.wood)
             wp.setAlphaf(ws)
             c.drawPath(p, wp)
-
-    @staticmethod
-    def _house_z(t):
-        """Height of the lifted house (mm), None while it is away."""
-        a, b, c_, d = HOUSE_LIFT
-        if t < b:
-            return 600.0 * ein(clamp((t - a) / (b - a)), 2.0)
-        if t < c_:
-            return None
-        return 600.0 * (1.0 - eout(clamp((t - c_) / (d - c_)), 2.4))
 
     def _pool(self, L, cam, wp):
         """A warm pool of lamp light on the desk and the table's frame beyond the glass (not on the glass)."""
@@ -1081,11 +1076,6 @@ class Scene:
             s = self.house_slide(i, t)
             if s is None:
                 continue
-            if not y70 and HOUSE_LIFT[0] <= t < HOUSE_LIFT[3]:
-                z = self._house_z(t)
-                if z is not None:
-                    out.append(_lifted(house_item, cam, z, x, HOUSE_Y, w, kit, slide=s))
-                continue
             out.append(house_item(cam, x, HOUSE_Y, w, kit, slide=s))
         if y70 and t >= PIN70 - 0.28:
             x, L = STRIPS[MED]
@@ -1093,17 +1083,18 @@ class Scene:
             out.append(craft.pin_item(cam, x, STRIP_Y0 + 8.0, h, scale=1.25))
         if not y70:
             x = STRIP25_X
-            out.append(craft.pin_item(cam, x, STRIP_Y0 + 8.0, 0.0, scale=1.25))
+            out.append(craft.pin_item(cam, x, STRIP25_Y0 + 8.0, 0.0, scale=1.25))
             Lt = self.tag_len(MED, t)
+            ws = _win(t, SIDE)
             if RECEIPT[0] <= t and TAG_Y0 + Lt < receipt_clip(cam, HOUSES[MED][0]) - 150.0:
-                out.append(roll_item(cam, HOUSES[MED][0], TAG_Y0 + Lt + 15.0, r=15.0, width=26.0))
+                rr = 15.0 * (1 + 0.8 * ws)
+                out.append(roll_item(cam, HOUSES[MED][0], TAG_Y0 + Lt + rr, r=rr, width=round(26.0 * (1 + 4.6 * ws), 1)))
             Ls = self.strip_len(MED, t)
-            if GROW25[0] <= t < GROW25[1] + 0.4 and _win(t, SIDE) > 0:
-                ws = _win(t, SIDE)
-                out.append(roll_item(cam, x, STRIP_Y0 + Ls + 9.0 * (1 + ws), r=9.0 * (1 + ws), width=round(32.0 * (1 + 2 * ws), 1),
+            if GROW25[0] <= t < GROW25[1] + 0.4 and ws > 0:
+                out.append(roll_item(cam, x, STRIP25_Y0 + Ls + 9.0 * (1 + ws), r=9.0 * (1 + ws), width=round(32.0 * (1 + 3.5 * ws), 1),
                                      rgb=(lerp(0.80, 0.90, ws), lerp(0.86, 0.94, ws), lerp(0.74, 0.83, ws))))
             elif GROW25[0] <= t < GROW25[1] + 0.4:
-                out.append(roll_item(cam, x, STRIP_Y0 + Ls + 9.0, r=9.0, width=32.0, rgb=(0.80, 0.86, 0.74)))
+                out.append(roll_item(cam, x, STRIP25_Y0 + Ls + 9.0, r=9.0, width=32.0, rgb=(0.80, 0.86, 0.74)))
         for tb in self.tabs:
             it = tb.item(cam, t)
             if it is not None:
@@ -1387,13 +1378,13 @@ def _events():
            (RECEIPT[0], 'receipt starts unrolling towards the lens (paper roll)'),
            (RECEIPT[1] - 0.45, 'flip tab stands up (blank)'),
            (RECEIPT[1], 'flip: ABOUT $417,000 / MEDIAN NEW HOME, 2025'),
-           (107.95, 'tab laid face down (card tap)'),
-           (108.75, 'side view: the $417,000 label stands up under the receipt, already showing (card)'),
+           (107.95, 'tab laid face down (card tap); the camera rises and swings round to the side'),
+           (109.0, 'side view: the $417,000 label stands up at the receipt\'s far end, already showing (card)'),
            (GROW25[1] - 0.45, 'flip tab stands up (blank)'),
            (GROW25[0], 'pay strip unrolls (paper roll, shorter)'),
            (GROW25[1], 'flip: ABOUT $87,000 A YEAR / MEDIAN HOUSEHOLD, 2025')]
     ev += [(round(x, 3), 'clock hand steps one year (tick)') for x in tick_times(SWEEP25[0], SWEEP25[1], 9.5)]
-    ev += [(111.95, 'both labels laid face down (card tap x2)'),
+    ev += [(112.52, 'cut from the side view to the clock (the two labels stay behind in the other view)'),
            (SWEEP25[1] - 0.75, 'flip tab stands up (blank)'),
            (SWEEP25[1], 'flip: 9.5 \u00b7 2025'),
            (142.26, 'cut from the overhead blueprint to the low table'),
