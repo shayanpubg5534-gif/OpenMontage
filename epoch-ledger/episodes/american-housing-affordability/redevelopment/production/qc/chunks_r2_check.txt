@@ -36,8 +36,8 @@ chunk 34 chunk_4080.mp4  ok   r1 match  sha256 79a50ceb7d205524  120 frames 2560
 chunk 35 chunk_4200.mp4  ok   r2 match  sha256 4292f7e999e3c861  120 frames 2560x1440 30/1
 chunk 36 chunk_4320.mp4  ok   r2 match  sha256 aba0bd1fd5e4a29e  120 frames 2560x1440 30/1
 chunk 37 chunk_4440.mp4  ok   r2 match  sha256 bb2174be91e0a049  120 frames 2560x1440 30/1
-chunk 38 chunk_4560.mp4  ok   r2 match  sha256 4a5a506117903681  120 frames 2560x1440 30/1
-chunk 39 chunk_4680.mp4  ok   r2 fix match  sha256 74acddfa11601557  120 frames 2560x1440 30/1
+chunk 38 chunk_4560.mp4  ok   r2 fix 2 match  sha256 34639764673c7300  120 frames 2560x1440 30/1
+chunk 39 chunk_4680.mp4  ok   r2 fix 2 match  sha256 09cd59ef826f7f59  120 frames 2560x1440 30/1
 chunk 40 chunk_4800.mp4  ok   r2 match  sha256 e6387ba038dbcfa2  120 frames 2560x1440 30/1
 chunk 41 chunk_4920.mp4  ok   r2 match  sha256 e7a4b2fed1e9cfe5  120 frames 2560x1440 30/1
 chunk 42 chunk_5040.mp4  ok   r2 match  sha256 f72c1d53fc5397b3  120 frames 2560x1440 30/1
@@ -54,4 +54,4 @@ chunk 52 chunk_6240.mp4  ok   r2 match  sha256 e37f7313d96b456b  120 frames 2560
 chunk 53 chunk_6360.mp4  ok   r2 match  sha256 14e208062b01b1fd  120 frames 2560x1440 30/1
 chunk 54 chunk_6480.mp4  ok   r2 match  sha256 2dc38f14cd3b9290  120 frames 2560x1440 30/1
 chunk 55 chunk_6600.mp4  ok   r2 match  sha256 7f17a4c46a7d17e8  26 frames 2560x1440 30/1
-56 of 56 chunks verified (36 r2, of them 2 rendered again after the final check; 20 r1)
+56 of 56 chunks verified (36 r2, of them 3 rendered again after the final checks; 20 r1)

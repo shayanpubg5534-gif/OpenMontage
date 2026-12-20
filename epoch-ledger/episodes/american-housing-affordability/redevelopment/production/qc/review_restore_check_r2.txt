@@ -1,0 +1,2 @@
+part 1/1 ok  84523742 bytes  5 s
+RESTORE CHECK PASSED: ep006-housing/redevelopment/finalA/1440p_r2/EP006_sectionA_r2_review_1080p.mp4, 84523742 bytes, sha256 80c2bd863363e161652545907e6a932eb720b30520f2fb13c013ef906e22a0c1, identical to the manifest and to the local copy (5 s)

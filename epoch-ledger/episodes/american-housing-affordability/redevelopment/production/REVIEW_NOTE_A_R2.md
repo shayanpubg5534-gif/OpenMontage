@@ -7,7 +7,7 @@ Revision 2 answers your polishing brief of December 20 (`USER_NOTES_2026-12-20_p
 
 | File | What it is |
 |---|---|
-| `EP006_sectionA_r2_review_1080p.mp4` | {{REVIEW_MB}} MB, the phone review copy. Drawn straight from the 56 verified 1440p chunks: tags and captions burned in at 1440p, then scaled to 1920 x 1080 (Lanczos), H.264 two-pass 2,850 kbps, AAC 192k. Same settings as r1's copy, one compression step fewer (r1's was scaled from the master). Sent here. |
+| `EP006_sectionA_r2_review_1080p.mp4` | 84.5 MB, the phone review copy. Drawn straight from the 56 verified 1440p chunks: tags and captions burned in at 1440p, then scaled to 1920 x 1080 (Lanczos), H.264 two-pass 2,850 kbps, AAC 192k. Same settings as r1's copy, one compression step fewer (r1's was scaled from the master). Sent here. |
 | `EP006_sectionA_r2_contact_sheet.jpg` | 40 moments, the caption band marked in red. |
 | `EP006_sectionA_r2_changes_sheet.jpg` | 22 moments of what changed, each labeled with its time. |
 | `EP006_sectionA_r2_phone_1..3.png` | 18 moments at 412 px wide, the size of the video on a phone held upright. |
@@ -91,7 +91,7 @@ Revision 2 answers your polishing brief of December 20 (`USER_NOTES_2026-12-20_p
 ## What is still not right, honestly
 
 1. 2:28 to 2:31.3: COST TO BUILD is partly cut by the left edge while the camera tracks along the factors. All three
-   tabs are whole from 2:31.4 to 2:32.8, before the cut to the price post.
+   tabs are whole from 2:31.4 to 2:32.8, before the cut to the price post, and again from 2:35.2 to 2:37.5.
 2. The source tag sits over busy picture in four places. It stays readable, but it is busier than elsewhere: the
    blueprint's grid and wall lines at 2:14.3 to 2:22 (busiest in the first second, over the kitchen wall), the house
    gable at 0:42 to 0:54, a blurred roof at 2:29 to 2:31, and a light wall at 3:02 to 3:10.
@@ -113,18 +113,20 @@ Revision 2 answers your polishing brief of December 20 (`USER_NOTES_2026-12-20_p
 | Check | Result |
 |---|---|
 | Chunks | 56 of 56 verified against their backups by SHA-256 (36 r2, three of them rendered again after the final checks; 20 r1), each 2560 x 1440, 30 fps, 120 frames (the last 26) |
-| Review copy | {{REVIEW_PROBE}} |
-| Motion audit (review copy) | {{MOTION}} |
-| Number flips | {{FLIPS}} |
-| Loudness | Mix -16.2 LUFS integrated, LRA 1.5 LU, true peak -4.5 dBTP. Review copy (AAC as exported) {{AAC}}. Limit -4.2 dBTP. |
+| Review copy | 1920 x 1080, 30 fps, 6,626 frames, 3:40.87; H.264 High, 2,853 kbps; AAC 48 kHz stereo, 192 kbps; 84.5 MB |
+| Motion audit (review copy) | No identical or near-identical frame pairs. Black frames only 0 to 2 (the lamp stuttering on, as designed). Held picture 12.3 s in total (5.6% of the running time; r1's review copy 11.4 s, 5.2%), longest 1.87 s (2:04.0 to 2:05.9, the 1981 blueprint under its size card). Hard changes only at planned cuts and the lamp changes. Five cuts are new in r2 and planned: the cut-in on the couple (0:56.6), the clock (1:52.5), the price post (2:32.8), back to the three factors (2:35.2) and the stacks (2:37.6, no in-between frame now). At 1:41.0 to 1:41.1 the lamp goes out over three frames before the cut to 2025. A scan for objects that appear for only one or two frames flagged only fast motion (the scissors, the clock hands in camera moves, the lumber landing) |
+| Number flips | 27 numeric events checked against the narration's word times: 23 land within 0.25 s of their word; the 4 flagged are item 6 above |
+| Loudness | Mix -16.2 LUFS integrated, LRA 1.5 LU, true peak -4.5 dBTP. Review copy (AAC as exported) -16.2 LUFS, true peak -4.3 dBTP. Limit -4.2 dBTP. |
 | Narration | Narration stem byte-identical to the first r2 mix's, which is sample-identical to the locked Rev 5.2 recording |
 | Music and effects under the voice | Music: never closer than 20.0 dB to the voice in any 100 ms speech window (median 31.3 dB), as in r1. Effects: never closer than 12.0 dB overall (median 21.9 dB); in the 1 to 4 kHz band never closer than 1.8 dB (median 22.9 dB) |
 | What changed in the sound since the first r2 mix | Only 1:59.4 to 2:00.3 and 2:29.4 to 2:31.4 (plus a reverb tail 62 dB down); everywhere else the mix is within 1 LSB of the first r2 mix; music stem byte-identical |
-| Caption band | {{CAPBAND}} |
-| Backups | {{BACKUPS}} |
+| Caption band | Captions 52 px, scaled to 69 px at 1440p; tags and sources top left. On the contact sheet, the changes sheet and the phone strips, no lettering that must be read sits in the caption band (the receipt passes through it at 1:45 to 1:49, item 3 above) |
+| Backups | All 56 chunks, the review copy, the sound_r2b mix and stems, the QC images and reports: each verified by checksum and size in the private renders repository and listed in the recovery manifest. The review copy was then downloaded back in full and matched byte for byte (SHA-256 80c2bd86...). The master: below |
 
 What I could not verify: how it sounds, and real-time playback on a phone. I reviewed motion through the audit, the
-sheets, frame strips and frame-by-frame checks at every cut I changed; that does not replace watching it.
+sheets, frame strips, frame-by-frame checks at every cut I changed and the transient scan; that does not replace
+watching it. The scan is too coarse to prove there are no other small one-frame defects: it would not have ranked the
+binder clips near the top.
 
 ## What is not done
 
