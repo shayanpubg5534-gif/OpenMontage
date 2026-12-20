@@ -139,10 +139,10 @@ def _cams():
           (RELIEF + 0.6, (-200.0, 470.0, 820.0), (40.0, -20.0, 0.0), 0.80),
           (CHEAP - 0.05, (-199.0, 469.0, 819.0), (40.0, -20.0, 0.0), 0.80)]
     # cut: night, the sheet of houses, high and oblique; a slow descent
-    k += [(CHEAP - 0.02, (0.0, 600.0, 900.0), (0.0, -10.0, 0.0), 0.84),
-          (DID + 0.5, (0.0, 570.0, 850.0), (0.0, -10.0, 0.0), 0.86),
-          (R61 + 1.0, (100.0, 560.0, 830.0), (90.0, -10.0, 0.0), 0.86),
-          (TRADE - 0.05, (101.0, 559.0, 829.0), (90.0, -10.0, 0.0), 0.86)]
+    k += [(CHEAP - 0.02, (0.0, 580.0, 900.0), (0.0, -50.0, 0.0), 0.84),
+          (DID + 0.5, (0.0, 550.0, 850.0), (0.0, -50.0, 0.0), 0.86),
+          (R61 + 1.0, (100.0, 540.0, 830.0), (90.0, -50.0, 0.0), 0.86),
+          (TRADE - 0.05, (101.0, 539.0, 829.0), (90.0, -50.0, 0.0), 0.86)]
     # cut: lock-in, a street of standing houses, low; across to the one flag as the buyers come
     k += [(TRADE - 0.02, (-200.0, 820.0, 260.0), (-220.0, -60.0, 90.0), 0.88),
           (LOCKIN + 0.4, (-150.0, 830.0, 270.0), (-170.0, -60.0, 90.0), 0.88),
@@ -151,9 +151,9 @@ def _cams():
           (GAP - 0.4, (20.0, 900.0, 480.0), (10.0, 60.0, 40.0), 0.84),
           (LOOSEN - 0.05, (15.0, 895.0, 478.0), (10.0, 60.0, 40.0), 0.84)]
     # cut: night again, the same sheet
-    k += [(LOOSEN - 0.02, (0.0, 570.0, 850.0), (0.0, -10.0, 0.0), 0.86),
-          (FIVE + 0.6, (40.0, 540.0, 820.0), (40.0, 0.0, 0.0), 0.87),
-          (TOGET - 0.05, (41.0, 539.0, 819.0), (40.0, 0.0, 0.0), 0.87)]
+    k += [(LOOSEN - 0.02, (0.0, 550.0, 850.0), (0.0, -50.0, 0.0), 0.86),
+          (FIVE + 0.6, (40.0, 520.0, 820.0), (40.0, -40.0, 0.0), 0.87),
+          (TOGET - 0.05, (41.0, 519.0, 819.0), (40.0, -40.0, 0.0), 0.87)]
     # cut: the roads back to 2020, from NOW; up and back as the distance is named; then the card
     k += [(TOGET - 0.02, (0.0, 880.0, 560.0), (0.0, 30.0, 40.0), 0.84),
           (HIGHER + 0.5, (0.0, 850.0, 600.0), (0.0, 30.0, 40.0), 0.84),
@@ -318,7 +318,7 @@ class Scene(Stage):
         clock_flat(self, c, t, through, self.clock_years(t), '2025', ghosts)
         a = ramp(t, Y23 - 0.4, Y23 + 0.1)
         if a > 0:
-            self.card_flat(c, through, 0.0, 300.0, 1.0, 420, 60, [('PAYMENT SHARE PEAKED: 2023', 21.0, F_LABB, INK['2025'])],
+            self.card_flat(c, through, -300.0, -270.0, 1.0, 420, 60, [('PAYMENT SHARE PEAKED: 2023', 21.0, F_LABB, INK['2025'])],
                            seed=251, stock=LEDGER, lift=8 * (1 - a))
 
     def night_counts(self, t):
@@ -359,7 +359,7 @@ class Scene(Stage):
         if a > 0:
             def dash(c, through, a=a):
                 self.dashed(c, through, skia.Rect.MakeLTRB(-232, -30, 232, 30), INK['red'], a, 2.4, (10.0, 7.0))
-            self.card_flat(c, through, 250.0, 230.0, 1.0, 480, 66, [('HOMES KEPT OFF THE MARKET: INFERRED', 18.0, F_LABB, INK['red'])],
+            self.card_flat(c, through, 210.0, 230.0, 1.0, 470, 66, [('HOMES KEPT OFF THE MARKET: INFERRED', 18.0, F_LABB, INK['red'])],
                            seed=273, stock=LEDGER, lift=8 * (1 - a), after=dash)
 
     def flat_roads(self, c, t, through):

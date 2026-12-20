@@ -40,10 +40,14 @@ GEL['2020'] = (0.97, 0.97, 0.95)
 ACCENT = dict(LT.ACCENT)
 ACCENT['2020'] = (0.30, 0.30, 0.32)
 ACCENT['neutral'] = (0.30, 0.22, 0.12)
+for _new, (_p, _q, _u) in (('1987', ('1981', 'neutral', 0.45)), ('1975', ('1970', '1981', 0.5))):   # in-between years
+    for _d in (ERA, AMB, GEL, ACCENT):
+        _qq = _q if _q in _d else '1970'
+        _d[_new] = tuple(lerp(x, y, _u if _q in _d else 0.15) for x, y in zip(_d[_p], _d[_qq]))
 for _d, _s in ((LT.ACCENT, ACCENT), (LT.GEL, GEL), (LT.AMB, AMB)):    # the engine's own tables learn 2020 too
     for _k, _v in _s.items():
         _d.setdefault(_k, _v)
-INK = {'1970': (122, 104, 20), '1981': (170, 78, 14), '2025': (8, 104, 108), '2020': (60, 60, 66), 'neutral': (40, 36, 32),
+INK = {'1970': (122, 104, 20), '1981': (170, 78, 14), '1987': (150, 86, 30), '1975': (146, 92, 18), '2025': (8, 104, 108), '2020': (60, 60, 66), 'neutral': (40, 36, 32),
        'red': (150, 40, 30), 'ink': (34, 32, 30)}
 CARD = tuple(v / 255.0 for v in rd.CARD)
 LEDGER = tuple(v / 255.0 for v in rd.LEDGER)
@@ -493,3 +497,44 @@ def heading(st, cam, x, y, u):
 def stack_tab(st, yrs, era, x, y, appear, land, gone, label=None, cap=21.0):
     return st.tab([(label or ('%.1f YEARS' % yrs), cap, F_CUT, 800, 0.06), ('OF PAY' + DOT + era, 11.5, F_LABB, None, 0.10)],
                   (x, y + 96.0, -3.0), era if era in GEL else '2025', appear, land, paper=True, gone=gone)
+
+
+def stack_seq(st, cam, x, y, segs, t, seed=0, gap=0.30):
+    """A stack built in steps: segs = [(years so far, t_land)]; each step's bundles fall in, its last landing on t_land."""
+    out = []
+    z = 0.0
+    bh = LT.BUNDLE[2]
+    lo = 0
+    for yrs, t_land in segs:
+        n = int(math.ceil(yrs - 1e-6))
+        for k in range(lo, n):
+            frac = min(1.0, yrs - k)
+            tk = t_land - gap * (n - 1 - k)
+            if t < tk - 0.30:
+                return out
+            fall = 160.0 * (1 - ein(clamp((t - (tk - 0.30)) / 0.30), 2.2))
+            bounce = 2.0 * math.sin(clamp((t - tk) / 0.12) * math.pi) if t > tk else 0.0
+            rng = np.random.default_rng(seed * 31 + k)
+            dx, dy, dd = rng.uniform(-4, 4), rng.uniform(-3, 3), rng.uniform(-3.0, 3.0)
+            out.append(st.bundle(cam, x + dx, y + dy, z + fall + bounce, frac, dd, k))
+            z += bh * frac
+        lo = n
+    return out
+
+
+def _make_house_z():
+    """ch1's folded paper house, raised z0 mm (for houses dropped onto the glass); built from the engine's own source."""
+    import inspect
+    src = inspect.getsource(LT.house_item)
+    src = src.replace('def house_item(cam, x, y, w, kit,', 'def house_z(cam, x, y, w, kit, z0=0.0,')
+    for a in ('yf, 0.0)', 'yb, 0.0)'):
+        assert a in src
+        src = src.replace(a, a.replace('0.0)', 'z0)'))
+    assert ', hw), (' in src
+    src = src.replace(', hw), (', ', hw + z0), (')
+    src = src.replace('centre = np.array((x, y, hw / 2))', 'centre = np.array((x, y, z0 + hw / 2))')
+    exec(compile(src, '<house_z>', 'exec'), LT.__dict__)
+    return LT.__dict__['house_z']
+
+
+house_z = _make_house_z()
