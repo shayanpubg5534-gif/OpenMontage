@@ -609,11 +609,14 @@ def roll_item(cam, x, y, r=15.0, width=28.0, spin=0.0, rgb=(0.86, 0.86, 0.83)):
 
 
 def clip_item(cam, x, y, drop=0.0):
-    """A black binder clip on the table's front edge, its steel handles folded back. drop: still coming down onto it (r2)."""
+    """A black binder clip on the table's front edge, its steel handles folded back. drop: still coming down onto it (r2).
+
+    r2 final check: the clip keeps its landed depth while it drops, so it stays behind its index tab and only its lower
+    edge snaps into view under the tab (from 150 mm up and sorted by its moving height, it crossed the tab's word)."""
     body = craft.box(-13.0, -5.0, -14.0, 13.0, 5.0, 10.0, craft.BLACK_LACQUER, bevel=1.5).moved(None, (x, y, drop))
     h1 = craft.box(-9.0, -1.0, 10.0, -7.6, 1.0, 26.0, craft.STEEL).moved(craft.rot_x(-35.0), (x, y - 3.0, drop))
     h2 = craft.box(7.6, -1.0, 10.0, 9.0, 1.0, 26.0, craft.STEEL).moved(craft.rot_x(-35.0), (x, y - 3.0, drop))
-    return craft.mesh_item(cam, [body, h1, h2], at=(x, y, 5.0 + drop))
+    return craft.mesh_item(cam, [body, h1, h2], at=(x, y, 5.0))
 
 
 # =====================================================================================================================
@@ -1242,7 +1245,7 @@ class Scene:
             u = eout(clamp((t - (tk - 0.25)) / 0.25), 3.0)
             out.append(self.index_item(cam, x, p, w, u))
             if t >= CLIPS[k]:
-                out.append(clip_item(cam, x, GLASS[3] + 8.0, drop=150.0 * (1 - eout(clamp((t - CLIPS[k]) / 0.12), 2.0))))
+                out.append(clip_item(cam, x, GLASS[3] + 8.0, drop=30.0 * (1 - eout(clamp((t - CLIPS[k]) / 0.12), 2.0))))
         return out
 
     def standing_ch3(self, cam, t):

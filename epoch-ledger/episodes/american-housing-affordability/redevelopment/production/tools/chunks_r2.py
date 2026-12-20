@@ -15,6 +15,8 @@ differs), so f23c201 stands for r1 here.
 
 FIX: chunks rendered again after the final frame check of the first r2 master (commit 308bfc8: no in-between frame at
 the cuts 101.10 and 157.567). Their first r2 renders stay in finalA/1440p_r2/chunks; nothing is overwritten.
+FIX2: chunks 38 and 39, rendered again after the frame check of the r2 review copy (the binder clips on "each", 155.70
+to 156.57, no longer cross the index tabs' words). Earlier copies stay in chunks/ and chunks_fix/.
 """
 import hashlib
 import json
@@ -31,7 +33,9 @@ PLAN = os.path.join(HERE, 'qc', 'chunks_r2_plan.json')
 R1 = 'ep006-housing/redevelopment/finalA/1440p/chunks'
 R2 = 'ep006-housing/redevelopment/finalA/1440p_r2/chunks'
 R2FIX = 'ep006-housing/redevelopment/finalA/1440p_r2/chunks_fix'
-FIX = {25, 39}
+FIX = {25}
+R2FIX2 = 'ep006-housing/redevelopment/finalA/1440p_r2/chunks_fix2'
+FIX2 = {38, 39}
 NCH = (section_a.N + section_a.CHUNK - 1) // section_a.CHUNK
 CH = os.path.join(section_a.OUT, 'work', '2560x1440')
 
@@ -79,8 +83,8 @@ def check():
     for c in range(NCH):
         a = c * section_a.CHUNK
         name = 'chunk_%04d.mp4' % a
-        tag = 'r2 fix' if c in FIX else 'r2' if c in changed else 'r1'
-        rel = '%s/%s' % (R2FIX if c in FIX else R2 if c in changed else R1, name)
+        tag = 'r2 fix 2' if c in FIX2 else 'r2 fix' if c in FIX else 'r2' if c in changed else 'r1'
+        rel = '%s/%s' % (R2FIX2 if c in FIX2 else R2FIX if c in FIX else R2 if c in changed else R1, name)
         p = os.path.join(CH, name)
         ent = man.get(rel, {})
         want = (min(section_a.CHUNK, section_a.N - a), 2560, 1440, '30/1')
@@ -96,8 +100,8 @@ def check():
                                              '%d frames %dx%d %s' % got)
         bad += not ok
         lines.append('chunk %02d %-15s %s  %s' % (c, name, 'ok ' if ok else 'BAD', note))
-    lines.append('%d of %d chunks verified (%d r2, of them %d rendered again after the final check; %d r1)'
-                 % (NCH - bad, NCH, len(changed), len(FIX), NCH - len(changed)))
+    lines.append('%d of %d chunks verified (%d r2, of them %d rendered again after the final checks; %d r1)'
+                 % (NCH - bad, NCH, len(changed), len(FIX | FIX2), NCH - len(changed)))
     txt = '\n'.join(lines) + '\n'
     open(os.path.join(HERE, 'qc', 'chunks_r2_check.txt'), 'w').write(txt)
     print(txt)
