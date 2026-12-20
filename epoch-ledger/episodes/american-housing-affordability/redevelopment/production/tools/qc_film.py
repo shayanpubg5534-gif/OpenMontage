@@ -5,6 +5,8 @@
                           90 MB), loudness and true peak of each phone part, audio sync against the film mix (cross-
                           correlation), black and frozen stretches, restore checks (SHA-256 of what the repository serves)
     qc_film.py sheets     contact sheets from the phone parts, one frame every 8 s, 24 to a sheet -> qc/film_sheet_N.jpg
+    qc_film.py transients one- and two-frame pops, top 30 -> qc/film_transients.json
+    qc_film.py frames F1,F2,... OUT.jpg   each flagged frame with its neighbours
 """
 import json
 import os
@@ -113,5 +115,50 @@ def sheets(step=8.0, per=24, cols=6):
     print(k, 'sheets')
 
 
+def transients(top=30):
+    """One- and two-frame pops: per block of a 10 x 10 grid on a 192 x 108 gray decode, a block that differs from the frame
+    before while the frames on either side agree with each other. Fast motion scores too; every flagged frame is looked at."""
+    out = []
+    for name, a, b, _ in F.PARTS:
+        p = os.path.join(F.OUT, 'EP006_review_1080p_%s.mp4' % name)
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vf', 'scale=192:108,format=gray', '-f', 'rawvideo', '-'],
+                             capture_output=True, check=True).stdout
+        v = np.frombuffer(raw, np.uint8).reshape(-1, 108, 192).astype(np.float32)
+        blk = v[:, :100, :190].reshape(len(v), 10, 10, 10, 19).mean(axis=(2, 4))
+        d1 = np.abs(blk[1:-1] - blk[:-2])                      # n against n-1
+        d2 = np.abs(blk[1:-1] - blk[2:])                       # n against n+1
+        keep = np.abs(blk[2:] - blk[:-2])                      # n-1 against n+1
+        score = (np.minimum(d1, d2) - keep).reshape(len(d1), -1).max(axis=1)
+        for i in np.argsort(score)[::-1][:top]:
+            out.append((float(score[i]), name, a + int(i) + 1))
+    out.sort(reverse=True)
+    rows = [{'score': round(sc, 1), 'part': nm, 'frame': f, 'time': '%d:%05.2f' % (f / F.FPS // 60, f / F.FPS % 60)} for sc, nm, f in out[:top]]
+    json.dump(rows, open(os.path.join(QC, 'film_transients.json'), 'w'), indent=1)
+    for r in rows:
+        print(r)
+
+
+def frames_sheet(spec, out):
+    """Neighbours of flagged frames, for a look: spec 'F1,F2,...' (film frames); each row is F-1, F, F+1 at 480 px."""
+    from PIL import Image
+    fs = [int(x) for x in spec.split(',')]
+    grid = Image.new('RGB', (3 * 480, len(fs) * 270))
+    for r, f in enumerate(fs):
+        name, a = next((n, a) for n, a, b, _ in F.PARTS if a <= f <= b)
+        p = os.path.join(F.OUT, 'EP006_review_1080p_%s.mp4' % name)
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.3f' % max(0, (f - a - 3) / F.FPS), '-i', p, '-vf', 'scale=480:270',
+                              '-frames:v', '7', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+        ims = np.frombuffer(raw, np.uint8).reshape(-1, 270, 480, 3)
+        k = min(3, f - a) if f - a < 3 else 3
+        for c, j in enumerate((k - 1, k, k + 1)):
+            if 0 <= j < len(ims):
+                grid.paste(Image.fromarray(ims[j]), (c * 480, r * 270))
+    grid.save(out, quality=85)
+
+
 if __name__ == '__main__':
-    {'check': check, 'sheets': sheets}[sys.argv[1]]()
+    cmd = sys.argv[1]
+    if cmd == 'frames':
+        frames_sheet(sys.argv[2], sys.argv[3])
+    else:
+        {'check': check, 'sheets': sheets, 'transients': transients}[cmd]()

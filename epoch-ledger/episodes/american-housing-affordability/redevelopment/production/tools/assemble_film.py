@@ -366,7 +366,7 @@ def _draw_job(f, buf):
     return draw(np.frombuffer(buf, np.uint8).reshape(H, W, 3), f).tobytes()
 
 
-def drawn(gen, workers=3, depth=8):
+def drawn(gen, workers=int(os.environ.get('FILM_DRAW_WORKERS', 3)), depth=8):
     """(f, captioned frame bytes) in order: tags and captions drawn by a pool of processes, at most `depth` frames in
     flight (the pool's own feeder would read the whole film ahead)."""
     import collections
