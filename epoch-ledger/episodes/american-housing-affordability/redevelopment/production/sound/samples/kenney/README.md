@@ -1,9 +1,10 @@
 # Kenney "RPG Audio" recordings used in section A (r2)
 
 Source: Kenney Vleugels, "RPG Audio" pack, https://kenney.nl/assets/rpg-audio, downloaded Dec 20, 2026 as
-`kenney_rpg-audio.zip` (SHA-256 6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b). Licence: Creative Commons Zero (CC0 1.0), the pack's own
+`kenney_rpg-audio.zip` (SHA-256 6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b). License: Creative Commons Zero (CC0 1.0), the pack's own
 `License.txt`, copied here as `License_RPG_Audio.txt`: "You may use these assets in personal and commercial
 projects. Credit (Kenney or www.kenney.nl) would be nice but is not mandatory."
+(The repository stores the license text with Unix line endings; its wording is unchanged.)
 
 The files are the pack's own `Audio/` files, unchanged (checksums in SHA256SUMS). `sound/fx_a.py` reads them
 (`smp()`), converts them to mono 48 kHz, levels them, and varies speed by up to 4 % and level by up to 1.5 dB per use.
