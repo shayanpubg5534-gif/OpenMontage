@@ -1,5 +1,14 @@
 # Section A: status and how to resume (for a fresh session)
 
+## Finishing pass (Dec 20, 2026, from 11:24 UTC)
+
+- User's brief: `USER_NOTES_2026-12-20_finishing.md` (one focused finishing pass, then the final 1440p master; no
+  chapter 2). The container had restarted before it arrived: /dev/shm was cleared, including the superseded first-pass
+  r2 master, which was never backed up. Its identity and why nothing unique was lost: `qc/r2_first_pass_master.txt`.
+  No removal approval is needed any more (nothing is left to remove).
+- Backup audit after the restart: `qc/vault_verify_2026-12-20_fin.txt` (202 entries, 249 parts, 0 bad) and
+  `qc/r1_master_restore_check_2026-12-20_fin.txt` (the r1 master downloaded from GitHub, SHA-256 identical).
+
 ## Revision 2 after the final check (Dec 20, 2026, from 08:00 UTC)
 
 - The final frame check of the first r2 assembly found two one-frame flashes at table cuts (101.1 and 157.567) and two

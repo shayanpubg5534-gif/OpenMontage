@@ -1,0 +1,39 @@
+The superseded first-pass r2 master of section A: identity and what became of it (recorded Dec 20, 2026, 11:35 UTC)
+
+What it was
+  Path:      /dev/shm/w/code/projects/american-housing-affordability/redevelopment/section_a/EP006_sectionA_r2_1440p_master.mkv
+             (OUT = projects/american-housing-affordability/redevelopment/section_a in the memory-backed code clone)
+  Size:      2,654,661,518 bytes (qc/r2_firstpass/EP006_sectionA_r2_1440p_master_qc.json, format.size; master_verify_r2.txt:
+             "2654.7 MB, duration 220.867 s, h264 2560x1440 30/1 fps, 6626 frames, flac 48000 Hz 2 channels")
+  SHA-256:   never recorded. It was computed only inside the removal command the user was asked to approve, and that
+             command never ran.
+  Made:      Dec 20, early morning UTC (before the final-check fixes of 308bfc8 at 08:10), by tools/finish_a_r2.sh,
+             from the 20 unchanged r1 chunks and the first renders of the 36 changed r2 chunks (picture code 0b582ac,
+             all in 1440p_r2/chunks/), with the sound_r2 mix.
+  Status:    superseded before delivery. The final frame check found two one-frame flashes (101.1 s, 157.567 s), two tag
+             collisions and two sounds to soften; the binder clips were fixed after that. It was never backed up,
+             because it was never a deliverable.
+
+What happened to it
+  The container restarted between turns on Dec 20 (found at 11:24 UTC; uptime about one minute). /dev/shm is memory and
+  was cleared by the restart, so the file no longer exists. No command of this session removed it, and no removal
+  approval is needed now. Its identity can no longer be checked byte for byte; the size above and the QC records in
+  qc/r2_firstpass/ are what remains of it.
+
+Why no unique work was lost
+  Everything it was made from is backed up and verified, and everything in it has been superseded:
+  - Picture: all 56 chunks of r2 are in the vault (1440p/chunks for the 20 unchanged r1 chunks, 1440p_r2/chunks,
+    1440p_r2/chunks_fix, 1440p_r2/chunks_fix2). The first renders it used are all still in 1440p_r2/chunks/, so even
+    this superseded master could be rebuilt exactly.
+  - Sound: sound_r2 (the mix it used) and sound_r2b (the corrected mix) are both in the vault.
+  - Code, captions and tags: in git (the picture code at 0b582ac and 308bfc8/b6a903b, captions.py, tags.py, caps.json).
+
+Backup audit at the same time (Dec 20, 11:25 to 11:33 UTC)
+  vault.py verify: 202 manifest entries, 249 parts, every part present on the remote branch with the recorded git blob
+  SHA-1 and size: 0 bad (/dev/shm/w/audit/verify_all.txt, summarised here).
+  R1 master restore check (tools/restore_check.py): 29 parts downloaded from GitHub, each part's SHA-1 and size checked,
+  whole file 2,731,176,584 bytes, SHA-256 15496f4e4b3811f0b8a3777f35d6278090a805b18a95148794045072be8c8717, identical
+  to the manifest (198 s).
+  Verified entries per folder: 1440p/chunks 56, 1440p_r2/chunks 36, 1440p_r2/chunks_fix 2, 1440p_r2/chunks_fix2 2,
+  sound 30, sound_r2 13, sound_r2b 10, 1440p_r2/qc 22, plus the r1 master and review copy, the r2 review copy and
+  ep006-housing/RECOVERY_INDEX.md.
