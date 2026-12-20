@@ -6,6 +6,12 @@
                                                 bundles of pay: 2.7 years in 1970, 4.8 in 2025
     film frames 6095-6625  203.18 to 220.87 s   amber 1981: a third stack between them, 3.6; the chapter two card
 
+r2 (Dec 20): the camera travels low along the ingredients as each is named, each with its index tab standing up on its
+word, and the buyers are a queue of five dark figures with lit edges; on "In years of pay" a cut to the house, its price
+and the first bundle (no empty glass), and a heading card stands behind the stacks: HOME PRICE IN YEARS OF HOUSEHOLD
+INCOME, one bundle = one year of median household income, so the stacks cannot be read as the down-payment clock. Amber
+and 1981's blank tab come into the empty middle place on "early eighties"; its stack lands on "3.6".
+
 It continues the clock shot (opening/clock.py) on the same glass, from that shot's camera. The table, the glass,
 paper, brass and the lens are opening/craft.py's (craft.LowTable). Table units are millimetres, y runs towards the
 viewer, z up. One scale for every price and every income on the table: 1 mm of paper is $100.
@@ -95,14 +101,23 @@ STRIP25_Y0 = TAG_Y0                       # r2: and starts on the receipt's own 
 HOUSE2 = (-420.0, -210.0)        # the house of the ingredients and of the bundles
 POST = (-255.0, -175.0)
 NOTCH = (150.0, 40.0)            # the post's first peg, and the step between pegs
-LUMBER = (-575.0, 150.0, 9.0)
-PARCEL = (-255.0, 215.0, -4.0)
-BUYERS_AT = [(-120.0, 178.0, -8.0, 96.0), (-50.0, 208.0, 4.0, 88.0), (20.0, 172.0, 12.0, 102.0)]
-INDEX = [('COST TO BUILD', -575.0), ('LAND', -255.0), ('BUYERS', -50.0)]
-STACKS = {'1970': (0.0, -280.0, 2.7, STACK70), '1981': (190.0, -280.0, 3.6, STACK81), '2025': (380.0, -280.0, 4.8, STACK25)}
+# r2 (Dec 20): the three ingredients come forward to the front edge, each with its index tab in front of it, and stand up on
+# their own words; the buyers are a queue of five dark figures, bigger, heading for the house (r1: three small grey ones)
+LUMBER = (-560.0, 372.0, 6.0)
+PARCEL = (-250.0, 392.0, -4.0)
+BUYERS_AT = [(62.0, 440.0, 8.0, 138.0), (24.0, 384.0, 2.0, 128.0), (-14.0, 328.0, -4.0, 142.0),
+             (-52.0, 272.0, 6.0, 124.0), (-90.0, 216.0, -6.0, 134.0)]       # x, y, turn, height: front of the queue first
+INDEX = [('COST TO BUILD', -560.0), ('LAND', -250.0), ('BUYERS', 40.0)]
+INDEX_UP = (BUILD, LAND, BUYERS)          # r2: each tab stands up as its ingredient is named; the clips come on "each"
+COMPETE = 150.32                          # "competing": the queue presses forward
+STACKS = {'1970': (-60.0, -280.0, 2.7, STACK70), '1981': (160.0, -280.0, 3.6, STACK81), '2025': (380.0, -280.0, 4.8, STACK25)}
 BUNDLE = (150.0, 70.0, 45.0)     # one year of household income: footprint and height
+FIRST_PAY = 157.90               # r2: the first bundle falls straight after the cut and lands on "of pay": the first year of 1970
+HEAD = (160.0, -500.0)           # r2: the stacks' heading card, standing behind them, tall enough to read over the 4.8 stack
+HEAD_UP = (158.30, 158.80)       # it stands up after the first bundle, before "the median new home"
+EIGHTIES = 204.74                # r2: "early eighties": amber comes into the empty place and its tab stands up blank
 CARD2_AT = (350.0, 262.0, -2.0)
-GOODS_OFF = 157.58               # the lumber, the land, the buyers and the index tabs are gone when the pay comes in
+GOODS_OFF = 157.58               # cut to the stacks: the lumber, the land, the buyers and the index tabs are left behind
 
 
 # the 2025 comparison (f3): weights that are exactly 0 outside 103.5..112.52 s
@@ -593,12 +608,12 @@ def roll_item(cam, x, y, r=15.0, width=28.0, spin=0.0, rgb=(0.86, 0.86, 0.83)):
     return craft.mesh_item(cam, [m], at=(x, y, r))
 
 
-def clip_item(cam, x, y):
-    """A black binder clip on the table's front edge, its steel handles folded back."""
-    body = craft.box(-13.0, -5.0, -14.0, 13.0, 5.0, 10.0, craft.BLACK_LACQUER, bevel=1.5).moved(None, (x, y, 0.0))
-    h1 = craft.box(-9.0, -1.0, 10.0, -7.6, 1.0, 26.0, craft.STEEL).moved(craft.rot_x(-35.0), (x, y - 3.0, 0.0))
-    h2 = craft.box(7.6, -1.0, 10.0, 9.0, 1.0, 26.0, craft.STEEL).moved(craft.rot_x(-35.0), (x, y - 3.0, 0.0))
-    return craft.mesh_item(cam, [body, h1, h2], at=(x, y, 5.0))
+def clip_item(cam, x, y, drop=0.0):
+    """A black binder clip on the table's front edge, its steel handles folded back. drop: still coming down onto it (r2)."""
+    body = craft.box(-13.0, -5.0, -14.0, 13.0, 5.0, 10.0, craft.BLACK_LACQUER, bevel=1.5).moved(None, (x, y, drop))
+    h1 = craft.box(-9.0, -1.0, 10.0, -7.6, 1.0, 26.0, craft.STEEL).moved(craft.rot_x(-35.0), (x, y - 3.0, drop))
+    h2 = craft.box(7.6, -1.0, 10.0, 9.0, 1.0, 26.0, craft.STEEL).moved(craft.rot_x(-35.0), (x, y - 3.0, drop))
+    return craft.mesh_item(cam, [body, h1, h2], at=(x, y, 5.0 + drop))
 
 
 # =====================================================================================================================
@@ -663,24 +678,31 @@ CAM1 = [(85.07, (-300.0, 560.0, 440.0), (-440.0, -170.0), 1.05),
         (115.91, (-665.0, 475.0, 862.0), (-10.0, -60.0), 0.725)]
 
 CAM2 = [(142.26, (-380.0, 700.0, 560.0), (-420.0, -40.0, 80.0), 0.82),
-        (145.50, (-385.0, 705.0, 562.0), (-420.0, -38.0, 80.0), 0.83),
-        (146.05, (-330.0, 1000.0, 820.0), (-330.0, 316.0, -68.0), 1.0),
-        (151.80, (-326.0, 1004.0, 822.0), (-328.2, 317.4, -68.2), 1.0),
+        (145.00, (-385.0, 705.0, 562.0), (-420.0, -38.0, 80.0), 0.83),
+        # r2: low and close, the camera travels along the ingredients as each is named, then stands back for all three
+        (146.05, (-520.0, 1211.0, 381.0), (-520.0, 330.0, 25.0), 1.05),
+        (150.40, (-20.0, 1221.0, 396.0), (-20.0, 340.0, 40.0), 1.05),
+        (151.45, (-235.0, 1230.0, 560.0), (-235.0, 300.0, 30.0), 0.86),
+        (152.40, (-231.0, 1226.0, 558.0), (-234.0, 300.0, 30.0), 0.865),
         (152.90, (-490.0, 420.0, 260.0), (-440.0, -150.0, 125.0), 0.80),     # the post and its tag, big
         (154.90, (-492.0, 425.0, 262.0), (-440.0, -150.0, 125.0), 0.80),
-        (155.55, (-330.0, 1000.0, 820.0), (-330.0, 316.0, -68.0), 1.0),
-        (157.40, (-326.0, 1004.0, 822.0), (-328.2, 317.4, -68.2), 1.0),
-        (158.80, (-50.0, 620.0, 470.0), (-50.0, -230.0), 0.95),
-        (159.90, (-40.0, 610.0, 465.0), (-40.0, -230.0), 0.96),
-        (160.90, (130.0, 540.0, 420.0), (60.0, -230.0), 1.12),
-        (164.20, (140.0, 535.0, 418.0), (70.0, -230.0), 1.12),
-        (165.80, (230.0, 560.0, 440.0), (200.0, -230.0), 1.05),
-        (170.61, (190.0, 600.0, 460.0), (150.0, -220.0), 1.00)]
+        (155.55, (-235.0, 1230.0, 560.0), (-235.0, 300.0, 30.0), 0.86),
+        (157.56, (-231.0, 1226.0, 558.0), (-234.0, 300.0, 30.0), 0.865),
+        # r2: cut on "In years of pay" to the house, its price and the first year of pay; no empty glass
+        (157.58, (-120.0, 780.0, 420.0), (-40.0, -300.0, 95.0), 0.86),
+        (160.10, (-112.0, 772.0, 416.0), (-40.0, -300.0, 95.0), 0.865),
+        (161.40, (-150.0, 690.0, 380.0), (-90.0, -300.0, 85.0), 0.95),       # in on 1970 as it is counted
+        (164.40, (-146.0, 686.0, 378.0), (-88.0, -300.0, 85.0), 0.955),
+        (166.20, (-20.0, 860.0, 470.0), (-10.0, -300.0, 110.0), 0.82),      # out again as 2025 is counted: the house whole
+        (170.61, (-12.0, 866.0, 474.0), (-8.0, -300.0, 110.0), 0.825)]
 
-CAM3 = [(203.18, (200.0, 600.0, 460.0), (160.0, -220.0), 1.00),
-        (209.80, (195.0, 610.0, 465.0), (160.0, -220.0), 1.00),
-        (213.60, (200.0, 600.0, 470.0), (190.0, -210.0), 1.02),
-        (217.30, (205.0, 605.0, 472.0), (190.0, -208.0), 1.02),
+# r2: from the same view the camera drifts down towards the empty place of 1981 as the amber comes in, holds the
+# three stacks for the count, then rises to the chapter two card (r1 held the two stacks almost still to 213.6)
+CAM3 = [(203.18, (-12.0, 866.0, 474.0), (-8.0, -300.0, 110.0), 0.825),
+        (204.60, (-10.0, 864.0, 473.0), (-8.0, -300.0, 110.0), 0.825),
+        (209.60, (90.0, 770.0, 420.0), (90.0, -300.0, 120.0), 0.90),
+        (213.40, (80.0, 790.0, 440.0), (80.0, -300.0, 122.0), 0.88),
+        (217.30, (82.0, 796.0, 444.0), (80.0, -300.0, 122.0), 0.882),
         (218.60, (330.0, 640.0, 760.0), (340.0, 180.0), 1.10),
         (220.87, (330.0, 635.0, 770.0), (340.0, 185.0), 1.11)]
 
@@ -712,13 +734,15 @@ class Scene:
             tb.at = (TAB_X25, end - tb.w / 2.0, 90.0)
         self.stack_tabs = {}
         for era, (sx, sy, yrs, land) in STACKS.items():
-            self.stack_tabs[era] = Tab(kit, [('%.1f' % yrs + DOT + era, 22.0, F_CUT, 800, 0.08)], (sx, sy + 92.0, -3.0), era, land - 0.9, land)
+            appear = EIGHTIES + 0.45 if era == '1981' else land - 0.9      # r2: 1981's stands blank in its place from "eighties"
+            self.stack_tabs[era] = Tab(kit, [('%.1f' % yrs + DOT + era, 22.0, F_CUT, 800, 0.08)], (sx, sy + 92.0, -3.0), era, appear, land)
         self.index = []
         for i, (word, x) in enumerate(INDEX):
             p, w = kit.text(word, 0, 0, 25.0, F_LABB, None, 'c', 0.10)
             self.index.append((word, x, p, w + 40.0))
         self.receipt = self._receipt_picture()
         self.card2 = self._card2_build()
+        self.head = self._head_build()
         self._tag_paths = ts._tag_build(kit)
 
     # ---- things made once ----------------------------------------------------------------------------------------
@@ -751,6 +775,51 @@ class Scene:
         ink.addPath(p2)
         return {'w': w, 'h': h, 'head': head, 'ink': ink}
 
+    def _head_build(self):
+        """r2: the stacks' heading, a ledger card: what the stacks measure, and what one bundle is."""
+        kit = self.kit
+        w, h = 640.0, 380.0
+        la, lb_ = 'HOME PRICE IN YEARS', 'OF HOUSEHOLD INCOME'
+        cap1 = min(32.0, kit.fit(la, w - 80, F_LABB, None, 0.06), kit.fit(lb_, w - 80, F_LABB, None, 0.06))
+        pa, _ = kit.text(la, w / 2, 52.0, cap1, F_LABB, None, 'c', 0.06)
+        pb, _ = kit.text(lb_, w / 2, 52.0 + cap1 * 1.45, cap1, F_LABB, None, 'c', 0.06)
+        p1 = skia.Path()
+        p1.addPath(pa)
+        p1.addPath(pb)
+        rule = 52.0 + cap1 * 1.45 + 20.0
+        l2 = '= ONE YEAR OF MEDIAN HOUSEHOLD INCOME'
+        cap2 = 17.0
+        _, w2 = kit.text(l2, 0, 0, cap2, F_LABB, None, 'l', 0.08)
+        icon_w, gap = 46.0, 12.0
+        x0 = (w - (icon_w + gap + w2)) / 2
+        yb = rule + 36.0
+        p2, _ = kit.text(l2, x0 + icon_w + gap, yb, cap2, F_LABB, None, 'l', 0.08)
+        icon = skia.Rect.MakeLTRB(x0, yb - cap2 - 3.0, x0 + icon_w, yb + 3.0)
+        return {'w': w, 'h': h, 'l1': p1, 'l2': p2, 'icon': icon, 'rule': rule}
+
+    def heading_item(self, cam, t):
+        """r2: the heading card stands up behind the stacks after the first bundle lands (slides forward as it stands)."""
+        b = self.head
+        w, h = b['w'], b['h']
+        u = eout(clamp((t - HEAD_UP[0]) / (HEAD_UP[1] - HEAD_UP[0])), 2.4) if t < HEAD_UP[1] else 1.0
+        if t < HEAD_UP[0]:
+            return None
+        alb = tuple(v / 255.0 * 0.96 for v in rd.CARD)
+
+        def ink_fn(c, rgb, b=b):
+            ink = fill(lin4(*(np.asarray((0.13, 0.12, 0.11)) * rgb * 1.2)))
+            c.drawPath(b['l1'], ink)
+            c.drawLine(36.0, b['rule'], w - 36.0, b['rule'], stroke(lin4(*(np.asarray(rd.RULE_RED) / 255.0 * rgb * 0.9), 0.9), 1.6))
+            for i in range(1, 6):            # ledger rulings down the card
+                yy = b['rule'] + 46.0 * i + 22.0
+                c.drawLine(36.0, yy, w - 36.0, yy, stroke(lin4(*(np.asarray(rd.RULE_BLUE) / 255.0 * rgb), 0.30), 1.0))
+            r = b['icon']
+            c.drawRect(r, fill(lin4(*(np.asarray((0.26, 0.34, 0.27)) * rgb * 1.1))))
+            c.drawLine(r.centerX(), r.top(), r.centerX(), r.bottom(), stroke(lin4(*(np.asarray((0.96, 0.90, 0.74)) * rgb), 0.9), 2.0))
+            c.drawPath(b['l2'], ink)
+        path = craft.rect_path(0, 0, w, h, 4.0)
+        return card_item(cam, self.kit, (HEAD[0], HEAD[1] - 90.0 * (1 - u)), 0.0, w, h, path, alb, lean=lerp(84.0, 9.0, u), ink_fn=ink_fn)
+
     # ---- state -------------------------------------------------------------------------------------------------
     @staticmethod
     def era_mix(t):
@@ -767,7 +836,7 @@ class Scene:
             lamp = tuple(n * (1 - 0.55 * g - 0.55 * q) + 0.55 * g * a + 0.55 * q * b for n, a, b in zip(ERA['neutral'], ERA['1970'], ERA['2025']))
             amb = tuple(n * (1 - 0.55 * g - 0.55 * q) + 0.55 * g * a + 0.55 * q * b for n, a, b in zip(AMB['neutral'], AMB['1970'], AMB['2025']))
             return lamp, amb
-        u = ramp(t, LAMP81, LAMP81 + 0.9)
+        u = 0.45 * ramp(t, EIGHTIES, EIGHTIES + 1.2) + 0.55 * ramp(t, LAMP81, LAMP81 + 0.9)      # r2: amber begins on "eighties"
         base_l = tuple(n * 0.45 + 0.55 * b for n, b in zip(ERA['neutral'], ERA['2025']))
         base_a = tuple(n * 0.45 + 0.55 * b for n, b in zip(AMB['neutral'], AMB['2025']))
         return tuple(lerp(a, b, u) for a, b in zip(base_l, ERA['1981'])), tuple(lerp(a, b, u) for a, b in zip(base_a, AMB['1981']))
@@ -1017,9 +1086,16 @@ class Scene:
             c.restore()
         # the gel pools under the stacks
         for era, (sx, sy, yrs, land) in STACKS.items():
-            if t < land - 1.0 or (era == '1981' and t < STACK81 - 1.0):
+            if era == '1981':                # r2: amber comes into the empty place on "early eighties", full on "In 1981"
+                if t < EIGHTIES:
+                    continue
+                a = 0.55 * ramp(t, EIGHTIES, EIGHTIES + 1.1) + 0.45 * ramp(t, LAMP81, LAMP81 + 0.9)
+                if t < STACK81 - 0.6:
+                    self._place(c, sx, sy, t, through)
+            elif t < land - 1.0:
                 continue
-            a = ramp(t, land - 0.4, land + 0.2)
+            else:
+                a = ramp(t, land - 0.4, land + 0.2)
             if through:
                 p = fill(skia.Color4f(*[lerp(1.0, v, a) for v in GEL[era]], 1.0), skia.BlendMode.kModulate)
                 p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 30.0))
@@ -1027,6 +1103,16 @@ class Scene:
         # the chapter two card
         if t >= CARD2[0]:
             self._card2(c, t, through)
+
+    def _place(self, c, sx, sy, t, through):
+        """r2: the empty place of 1981, a dashed outline of one bundle's footprint drawn on the glass."""
+        a = ramp(t, EIGHTIES + 0.2, EIGHTIES + 0.8) * (1 - ramp(t, STACK81 - 1.0, STACK81 - 0.6))
+        if a <= 0:
+            return
+        w, d = BUNDLE[0] + 10.0, BUNDLE[1] + 10.0
+        p = stroke(skia.Color4f(0, 0, 0, 0.75 * a) if through else ts._b4((120, 60, 20), 0.8 * a), 2.2)
+        p.setPathEffect(skia.DashPathEffect.Make([10.0, 7.0], 0))
+        c.drawRect(skia.Rect.MakeLTRB(sx - w / 2, sy - d / 2, sx + w / 2, sy + d / 2), p)
 
     def _land_word(self):
         if not hasattr(self, '_lw'):
@@ -1101,10 +1187,8 @@ class Scene:
                 out.append(it)
         return out
 
-    def standing_ch2(self, cam, t):
+    def standing_ch2(self, cam, t, eras=('1970', '2025')):
         kit = self.kit
-        if t >= GOODS_OFF:                   # off the top of the frame by now: only the stacks stay on the glass
-            return self.stack_items(cam, t, ('1970', '2025'))
         out = [house_item(cam, HOUSE2[0], HOUSE2[1], 200.0, kit)]
         # the price post and its tag on a thread
         px, py = POST
@@ -1114,6 +1198,11 @@ class Scene:
         zn = NOTCH[0] + NOTCH[1] * lifts
         sway = 2.5 * math.sin(2 * math.pi * 0.7 * t) * math.exp(-max(0.0, t - LIFTS[-1]) / 2.0) if t > LIFTS[0] else 0.8 * math.sin(2 * math.pi * 0.5 * t)
         out.append(self.hang_tag(cam, px + 2.0, py + 8.0, zn, sway))
+        if t >= GOODS_OFF:                   # r2: the cut to the stacks; the house and its price stay, the ingredients do not
+            hd = self.heading_item(cam, t)
+            if hd is not None:
+                out.append(hd)
+            return out + self.stack_items(cam, t, eras)
         # lumber, stakes, buyers
         if t >= BUILD - 0.45:
             u = eout(clamp((t - (BUILD - 0.45)) / 0.45), 2.6)
@@ -1138,22 +1227,27 @@ class Scene:
             if t < tk - 0.05:
                 continue
             st = eout(clamp((t - tk) / 0.30), 2.6)
-            out.append(self.buyer_item(cam, bx, by, bd, bh, 80.0 * (1 - st), k))
-        # index tabs clipped to the front edge
+            press = math.sin(math.pi * clamp((t - (COMPETE + 0.07 * k)) / 0.55))      # r2: the queue leans in, front to back
+            out.append(self.buyer_item(cam, bx, by, bd, bh, 80.0 * (1 - st), k, press=press))
+        # index tabs at the front edge: each stands up as its ingredient is named, and is clipped on "each"
         for k, (word, x, p, w) in enumerate(self.index):
-            tk = CLIPS[k]
+            tk = INDEX_UP[k]
             if t < tk - 0.25:
                 continue
             u = eout(clamp((t - (tk - 0.25)) / 0.25), 3.0)
             out.append(self.index_item(cam, x, p, w, u))
-            if t >= tk:
-                out.append(clip_item(cam, x, GLASS[3] + 8.0))
-        # bundles
-        out += self.stack_items(cam, t, ('1970', '2025'))
+            if t >= CLIPS[k]:
+                out.append(clip_item(cam, x, GLASS[3] + 8.0, drop=150.0 * (1 - eout(clamp((t - CLIPS[k]) / 0.12), 2.0))))
         return out
 
     def standing_ch3(self, cam, t):
-        return self.stack_items(cam, t, ('1970', '2025', '1981'))
+        return self.standing_ch2(cam, t, ('1970', '2025', '1981'))
+
+    def stack_times(self, era, n, land):
+        times = [land - 0.30 * (n - 1 - k) for k in range(n)]
+        if era == '1970':                    # r2: the first year lands on "pay", the rest as 2.7 is counted
+            times[0] = FIRST_PAY
+        return times
 
     def stack_items(self, cam, t, eras):
         kit = self.kit
@@ -1161,7 +1255,7 @@ class Scene:
         for era in eras:
             sx, sy, yrs, land = STACKS[era]
             n = int(math.ceil(yrs - 1e-6))
-            times = [land - 0.30 * (n - 1 - k) for k in range(n)]
+            times = self.stack_times(era, n, land)
             z = 0.0
             for k in range(n):
                 frac = min(1.0, yrs - k)
@@ -1244,8 +1338,9 @@ class Scene:
             c.restore()
         return craft.Item(float(np.linalg.norm(O - cam.E)), draw, None, None)
 
-    def buyer_item(self, cam, x, y, deg, h, rise, k):
-        """A paper buyer: a cut-out figure (head, shoulders, a coat; one with a hat, one with a bag) in dark card."""
+    def buyer_item(self, cam, x, y, deg, h, rise, k, press=0.0):
+        """A paper buyer: a cut-out figure (head, shoulders, a coat; one with a hat, one with a bag) in dark card.
+        r2: darker card and a warm lit edge so the figure reads as a silhouette on the bright glass; press 0..1 leans it in."""
         w = h * 0.56
         cx = w / 2
         hr = h * 0.085
@@ -1270,18 +1365,18 @@ class Scene:
         coat.lineTo(cx + hr * 0.55, hy + hr * 0.9)
         coat.close()
         p = skia.Op(p, coat, skia.PathOp.kUnion_PathOp)
-        if k == 0:                                                   # a hat
+        if k % 3 == 0:                                               # a hat
             hat = skia.Path()
             hat.addRect(skia.Rect.MakeLTRB(cx - hr * 1.75, hy - hr * 0.55, cx + hr * 1.75, hy - hr * 0.25))
             hat.addRect(skia.Rect.MakeLTRB(cx - hr * 1.0, hy - hr * 1.55, cx + hr * 1.0, hy - hr * 0.4))
             p = skia.Op(p, hat, skia.PathOp.kUnion_PathOp)
-        if k == 1:                                                   # a bag on its strap
+        if k % 3 == 1:                                               # a bag on its strap
             bag = skia.Path()
             bag.addRect(skia.Rect.MakeLTRB(cx + h * 0.20, h * 0.50, cx + h * 0.34, h * 0.66))
             strap = skia.Path()
             strap.addRect(skia.Rect.MakeLTRB(cx + h * 0.16, hy + hr * 1.6, cx + h * 0.20, h * 0.52))
             p = skia.Op(p, skia.Op(bag, strap, skia.PathOp.kUnion_PathOp), skia.PathOp.kUnion_PathOp)
-        alb = [(0.11, 0.095, 0.08), (0.075, 0.09, 0.12), (0.14, 0.085, 0.07)][k % 3]
+        alb = [(0.060, 0.050, 0.042), (0.040, 0.050, 0.070), (0.080, 0.045, 0.036), (0.050, 0.058, 0.046), (0.070, 0.052, 0.060)][k % 5]
         seam = skia.Path()                                           # the coat's front edge and a collar, scored in the card
         seam.moveTo(cx, hy + hr * 1.3)
         seam.lineTo(cx, h * 0.74)
@@ -1291,10 +1386,10 @@ class Scene:
 
         def ink_fn(c, rgb, p=p, seam=seam):
             c.drawPath(seam, stroke(lin4(*(rgb * 0.45)), 0.9))
-            e = stroke(lin4(*np.clip(rgb * 2.6 + 0.06, 0, 1.0), 0.85), 1.0)   # the cut edge catches the light
-            e.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 0.4))
+            e = stroke(lin4(0.95, 0.62, 0.30, 0.9), 1.6)               # the cut edge catches the lamp: a warm rim
+            e.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 0.6))
             c.drawPath(p, e)
-        return card_item(cam, self.kit, (x, y), deg, w, h, p, alb, lean=lerp(0.0, 80.0, rise / 80.0), ink_fn=ink_fn)
+        return card_item(cam, self.kit, (x, y), deg, w, h, p, alb, lean=lerp(0.0, 80.0, rise / 80.0) - 7.0 * press, ink_fn=ink_fn)
 
     def index_item(self, cam, x, p, w, u):
         """An index tab clipped to the table's front edge, standing up off it."""
@@ -1390,15 +1485,22 @@ def _events():
            (142.26, 'cut from the overhead blueprint to the low table'),
            (BUILD, 'lumber set down (wood on glass, three boards)'),
            (LAND, 'land parcel slides in; four survey stakes tapped in (x4, 0.09 s apart)'),
-           (BUYERS, 'three paper buyers stand up (paper, x3)')]
+           (BUYERS, 'five paper buyers stand up, front of the queue first (paper, x5, 0.12 s apart)'),
+           (COMPETE, 'the queue of buyers leans in (soft paper)')]
+    ev += [(round(x - 0.25, 3), 'index tab stands up at the table edge (card)') for x in INDEX_UP]
     ev += [(x, 'price tag lifted a notch (thread, small brass click)') for x in LIFTS]
-    ev += [(x, 'index tab clipped to the table edge (binder clip snap)') for x in CLIPS]
+    ev += [(round(x + 0.12, 3), 'binder clip snaps onto the index tab at the table edge') for x in CLIPS]
+    ev += [(GOODS_OFF, 'cut on "In years of pay" to the house, its price and the place of the stacks'),
+           (HEAD_UP[0], 'heading card stands up behind the stacks (card)')]
+    sc = Scene.__new__(Scene)
     for era in ('1970', '2025', '1981'):
         sx, sy, yrs, land = STACKS[era]
         n = int(math.ceil(yrs - 1e-6))
-        ev += [(round(land - 0.30 * (n - 1 - k), 3), 'bundle of pay lands on the stack (%s)' % era) for k in range(n)]
-        ev += [(land - 0.9, 'flip tab stands up (blank)'), (land, 'flip: %.1f \u00b7 %s' % (yrs, era))]
-    ev += [(LAMP81, 'lamp warms to amber (1981)'), (CARD2[0], 'chapter two card slides onto the glass (paper slide)')]
+        ev += [(round(x, 3), 'bundle of pay lands on the stack (%s)' % era) for x in sc.stack_times(era, n, land)]
+        up = EIGHTIES + 0.45 if era == '1981' else land - 0.9
+        ev += [(round(up, 3), 'flip tab stands up (blank)'), (land, 'flip: %.1f \u00b7 %s' % (yrs, era))]
+    ev += [(EIGHTIES, 'amber begins to come into the empty place of 1981 (lamp warms halfway)'),
+           (LAMP81, 'lamp warms to amber (1981)'), (CARD2[0], 'chapter two card slides onto the glass (paper slide)')]
     return sorted(ev)
 
 
