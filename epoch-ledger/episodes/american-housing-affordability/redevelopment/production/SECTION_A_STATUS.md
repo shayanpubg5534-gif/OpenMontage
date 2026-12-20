@@ -18,6 +18,9 @@
   `finalA/1440p_r2/chunks_fix2/` (`tools/chunks_r2.py`: FIX2); the copies they replace were moved to
   `/dev/shm/w/parked_r2b/`, and the review copy and sheets made before the fix to `OUT/superseded_r2_clips/` (not
   deleted). The chain that renders, checks and rebuilds the review copy: `/dev/shm/w/st/fix2_chain.sh`.
+- The review copy with the clip fix was built 10:55 UTC (84.5 MB), checked (motion audit, loudness, number flips, a
+  transient scan, sheets), backed up to `finalA/1440p_r2/` and downloaded back byte for byte; the recovery index was
+  updated and vaulted at `ep006-housing/RECOVERY_INDEX.md`. Delivered to the user on Dec 20.
 - Review note: `REVIEW_NOTE_A_R2.md`. Stop rule: no chapter 2 until the user has evaluated section A r2.
 
 ## Revision 2 in progress (Dec 20, 2026, from 03:51 UTC)
