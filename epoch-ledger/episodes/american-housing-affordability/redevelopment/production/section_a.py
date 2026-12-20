@@ -120,11 +120,20 @@ if __name__ == '__main__':
                 only = [int(x) for x in v.split(',')]
     if args[0] == 'still':
         from PIL import Image
+        cap = '--cap' in args                     # burn the tag and the caption as assembly does (review stills)
+        if cap:
+            args.remove('--cap')
+            import captions
+            import tags
+            captions.LAST, captions._P = 220.87, None
         W, H = (int(args[3]), int(args[4])) if len(args) > 4 else (1920, 1080)
         fm = Film(W, H)
         for t in [float(v) for v in args[1].split(',')]:
             t0 = time.time()
-            Image.fromarray(fm.frame(int(round(t * FPS)))).save(args[2].replace('%', '%06.2f' % t), quality=90)
+            im = fm.frame(int(round(t * FPS)))
+            if cap:
+                im = captions.draw(tags.draw(im, t), t, 52)
+            Image.fromarray(im).save(args[2].replace('%', '%06.2f' % t), quality=90)
             print('ok %.2f  %.1f s' % (t, time.time() - t0), flush=True)
     elif args[0] == 'chunks':
         W, H = (int(args[1]), int(args[2])) if len(args) > 2 else (1920, 1080)
