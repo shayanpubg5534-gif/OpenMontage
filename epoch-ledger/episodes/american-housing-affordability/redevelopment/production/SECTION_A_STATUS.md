@@ -13,6 +13,11 @@
 - Removing the first r2 master waits for the user's approval (asked Dec 20). After it: `bash tools/master_a_r2.sh`
   (refuses to start while a master is on disk) builds, verifies, audits, backs up and restore-checks the r2 master.
   Then fill the master row of `RECOVERY_INDEX.md` and vault it at `ep006-housing/RECOVERY_INDEX.md`.
+- The frame check of that review copy found the three binder clips on "each" (155.70 to 156.57) crossing the index tabs'
+  words for two or three frames each; fixed in b6a903b. Chunks 38 and 39 were rendered again into
+  `finalA/1440p_r2/chunks_fix2/` (`tools/chunks_r2.py`: FIX2); the copies they replace were moved to
+  `/dev/shm/w/parked_r2b/`, and the review copy and sheets made before the fix to `OUT/superseded_r2_clips/` (not
+  deleted). The chain that renders, checks and rebuilds the review copy: `/dev/shm/w/st/fix2_chain.sh`.
 - Review note: `REVIEW_NOTE_A_R2.md`. Stop rule: no chapter 2 until the user has evaluated section A r2.
 
 ## Revision 2 in progress (Dec 20, 2026, from 03:51 UTC)

@@ -55,8 +55,8 @@ Revision 2 answers your polishing brief of December 20 (`USER_NOTES_2026-12-20_p
 11. Sound. Every footstep and the two door landings are now real recordings: Kenney "RPG Audio", CC0, copied unchanged
     with its license and checksums and registered in ASSETS.md. The map card's slide at 1:59.5 is 7 dB softer than in
     r1. The new picture events have their own quiet paper sounds. The music is not raised (-34.1 LUFS, as in r1).
-12. Production. 36 of the 56 chunks were rendered again, natively at 2560 x 1440 (two of them twice, after the final
-    check below); the other 20 are r1's, byte-identical. Every chunk is verified against its backup by SHA-256. r1's
+12. Production. 36 of the 56 chunks were rendered again, natively at 2560 x 1440 (three of them again after the final
+    checks below); the other 20 are r1's, byte-identical. Every chunk is verified against its backup by SHA-256. r1's
     master and every remote backup are untouched.
 
 ## Found and fixed in my final check
@@ -65,6 +65,11 @@ Revision 2 answers your polishing brief of December 20 (`USER_NOTES_2026-12-20_p
   new view with the old row of houses (both were also in r1); at 2:37.57, one frame sat between the factors table and
   the stacks. Both cuts are now clean. Chunks 25 and 39 were rendered again; frame by frame, only those three frames
   changed.
+- Three black blocks across the factor tabs. On "comes back to each" (2:35.7, 2:36.05, 2:36.45) a binder clip snaps
+  onto each index tab. Each clip fell from high above and, for two or three frames, was drawn in front of its tab, so a
+  black block crossed COST TO BUILD, LAND and BUYERS in turn (also in the first r2 render). The clips now stay behind
+  their tabs and drop a short way, so only their lower edge snaps into view under each tab, on the same sound. Chunks 38
+  and 39 were rendered again.
 - Two tag collisions. The floor-area tag lay over the FLOOR PLAN block for about a second at 2:12.8 (also in r1), and the
   stacks tag's last word touched the heading card at 2:38.5 to 2:41. Both are fixed by the tag timing and a shorter note.
 - Two sounds at the voice's level. In the first r2 mix, two paper sounds reached the voice's own level in the 1 to
@@ -107,7 +112,7 @@ Revision 2 answers your polishing brief of December 20 (`USER_NOTES_2026-12-20_p
 
 | Check | Result |
 |---|---|
-| Chunks | 56 of 56 verified against their backups by SHA-256 (36 r2, two of them rendered again after the final check; 20 r1), each 2560 x 1440, 30 fps, 120 frames (the last 26) |
+| Chunks | 56 of 56 verified against their backups by SHA-256 (36 r2, three of them rendered again after the final checks; 20 r1), each 2560 x 1440, 30 fps, 120 frames (the last 26) |
 | Review copy | {{REVIEW_PROBE}} |
 | Motion audit (review copy) | {{MOTION}} |
 | Number flips | {{FLIPS}} |
