@@ -648,6 +648,9 @@ def _keys(t, keys):
         return k[1], k[2], k[3]
     for a, b in zip(keys, keys[1:]):
         if t <= b[0]:
+            if b[0] - a[0] < 1 / 30.0 and t < b[0]:   # a cut (keys closer than a frame): the earlier view holds to the
+                ga = tuple(a[2]) + (0.0,) * (3 - len(a[2]))   # cut, never a frame in between (r2 final check: 157.567)
+                return a[1], ga, a[3]
             u = (t - a[0]) / (b[0] - a[0])
             u = u * u * u * (u * (u * 6 - 15) + 10)
             e = tuple(lerp(p, q, u) for p, q in zip(a[1], b[1]))
@@ -1414,6 +1417,8 @@ class Scene:
         if t < 85.07:
             return ck.cam_at(t)
         if t < 120.0:
+            if 101.09 < t < DIP25 + 6 / 30.0:          # the two dark frames of the dip keep the clock's view, so the cut lands
+                t = 101.09                               # with the change of set (r2 final check: 101.100 and 101.133)
             return _keys(t, CAM1)
         if t < 190.0:
             return _keys(t, CAM2)

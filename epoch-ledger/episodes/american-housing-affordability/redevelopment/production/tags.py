@@ -36,10 +36,13 @@ TAGS = [
     (63.70, 84.70, 'MODEL', 'How the down-payment clock works'),
     # chapter 1, section A (December 19, 2026)
     (85.00, 115.75, 'MODEL', 'Median new-home price and median household income  ·  Census'),
-    (116.00, 130.95, 'MEASURED', 'Median floor area of new single-family homes sold  ·  Census  ·  room layouts are illustrative'),
-    (131.10, 142.10, 'MEASURED', 'Median price per square foot of new homes sold, 2020 to 2025  ·  Census'),
+    # r2 final check: the blueprint's FLOOR PLAN block rises through the corner as the camera pushes in (132.8 to 134.0):
+    # the floor-area tag stays to "shrinking since" and the price-per-square-foot tag comes in after the push
+    (116.00, 132.70, 'MEASURED', 'Median floor area of new single-family homes sold  ·  Census  ·  room layouts are illustrative'),
+    (134.15, 142.10, 'MEASURED', 'Median price per square foot of new homes sold, 2020 to 2025  ·  Census'),
     (142.40, 157.40, 'ILLUSTRATION', 'What a new home\u2019s price reflects'),
-    (157.70, 170.40, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
+    # r2 final check: the stacks' heading card names the measure; the shorter note keeps clear of its corner (158.4 to 161)
+    (157.70, 170.40, 'MEASURED', 'Median new-home price and median household income  ·  Census'),
     (170.75, 193.20, 'MODEL', 'The down-payment clock for one full-time earner at median full-time pay; the people are illustrative  ·  Census'),
     (193.50, 203.00, 'MODEL', 'Households by number of paychecks; the people are illustrative'),
     (203.30, 217.45, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
