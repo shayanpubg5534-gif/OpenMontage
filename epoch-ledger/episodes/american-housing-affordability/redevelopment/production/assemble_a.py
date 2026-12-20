@@ -12,11 +12,12 @@ never upscaled. Captions (52 px at 1920, so 69 px here) and tags scale with the 
                                      EP006_sectionA_review_1080p.mp4
     assemble_a.py review-direct [KBPS]  the same phone copy drawn straight from the chunks (tags and captions at 1440p, then
                                      Lanczos to 1920 x 1080, same encoder settings), when the master is not on disk
+    assemble_a.py review-audio       replace the review copy's sound with the mix (AAC 192k), video stream copied
     assemble_a.py verify             ffprobe the master and the review copy (size, rate, frames, duration, audio) -> qc/master_verify.txt
 
 Chunks: OUT/work/2560x1440/chunk_NNNN.mp4 (section_a.py chunks 2560 1440, CRF 12). OUT is projects/.../redevelopment/section_a/.
 
-Revisions: SECTION_A_REV=r2 takes the r2 mix (OUT/sound_r2/mix/mix.wav) and writes EP006_sectionA_r2_1440p_master.mkv,
+Revisions: SECTION_A_REV=r2 takes the r2 mix (OUT/sound_r2b/mix/mix.wav) and writes EP006_sectionA_r2_1440p_master.mkv,
 EP006_sectionA_r2_1440p_clean_master.mkv, EP006_sectionA_r2_review_1080p.mp4 and qc/master_verify_r2.txt, so nothing
 of r1 is overwritten. Without it the names are r1's, as they were.
 """
@@ -43,7 +44,10 @@ CH = os.path.join(WK, '%dx%d' % (W, H))
 REV = os.environ.get('SECTION_A_REV', '')
 assert REV in ('', 'r1', 'r2'), REV
 R2 = REV == 'r2'
-MIX = os.path.join(OUT, 'sound_r2', 'mix', 'mix.wav') if R2 else os.path.join(OUT, 'sound', 'mix.wav')
+# r2's mix is sound_r2b (Dec 20, after the final check): the first r2 mix (sound_r2, kept and vaulted) with the map
+# slide at 1:59.5 3 dB softer again and the five buyers standing up at 2:29.6 4 dB softer, so that no effect reaches
+# the voice's own 1 to 4 kHz in any 100 ms speech window; narration and music stems byte-identical to sound_r2's.
+MIX = os.path.join(OUT, 'sound_r2b', 'mix', 'mix.wav') if R2 else os.path.join(OUT, 'sound', 'mix.wav')
 DUR = N / common.FPS
 TAG = '_r2' if R2 else ''
 MASTER = os.path.join(OUT, 'EP006_sectionA%s_1440p_master.mkv' % TAG)
@@ -209,6 +213,20 @@ def review_direct(kbps=2850):
     assert n[0] == N and n[1:3] == (1920, 1080) and mb < 90.0
 
 
+def review_audio():
+    """Puts MIX on the review copy as AAC 192k (the same settings as review() and review_direct()), copying its video
+    stream bit for bit. Used once for r2: the direct review copy's second pass had already started with the first r2
+    mix when the mix was revised (sound_r2b)."""
+    part = REVIEW + '.part.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', REVIEW, '-i', MIX, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac',
+                    '-b:a', '192k', '-ar', '48000', '-t', '%.4f' % DUR, '-movflags', '+faststart', '-metadata', 'title=' + TITLE, part], check=True)
+    os.replace(part, REVIEW)
+    n = vcount(REVIEW)
+    mb = os.path.getsize(REVIEW) / 1e6
+    print('review copy with the sound from', MIX, n, '%.2f MB' % mb)
+    assert n[0] == N and n[1:3] == (1920, 1080) and mb < 90.0
+
+
 def verify():
     lines = []
     for p in (MASTER, CLEAN, REVIEW):
@@ -241,6 +259,8 @@ if __name__ == '__main__':
         clean()
     elif cmd == 'review':
         review(int(sys.argv[2]) if len(sys.argv) > 2 else 2850)
+    elif cmd == 'review-audio':
+        review_audio()
     elif cmd == 'review-direct':
         review_direct(int(sys.argv[2]) if len(sys.argv) > 2 else 2850)
     elif cmd == 'verify':

@@ -399,7 +399,8 @@ def tr_lowtable(t, x, evs):
     m = re.search(r'^five paper buyers stand up.*x(\d), ([\d.]+) s apart', x)
     if m:
         n, gap = int(m.group(1)), float(m.group(2))
-        return [S(t + gap * k, 'stand', x + ' (buyer %d)' % (k + 1), weight=0.45, pan=0.25 - 0.06 * k, gain_db=-3 - (k % 2)) for k in range(n)]
+        return [S(t + gap * k, 'stand', x + ' (buyer %d)' % (k + 1), weight=0.45, pan=0.25 - 0.06 * k, gain_db=-7 - (k % 2))   # 4 dB under
+                for k in range(n)]        # the first r2 mix: there they reached the voice's 1 to 4 kHz on the onset of "buyers" (149.6)
     if x.startswith('the queue of buyers leans in'):
         return [S(t, 'rustle', x, dur=0.5, weight=0.4, pan=0.15, gain_db=-6)]
     if x.startswith('heading card stands up'):
@@ -446,9 +447,9 @@ def tr_blueprint(t, x, evs):
         return [S(t, 'pin_pull', x, pan=0.5)]
     if x.startswith('map pin pressed into'):
         return [S(t, 'pin', x, pan=0.5, gain_db=-5)]
-    if x.startswith('map card drawn away'):                       # r2: 4 dB softer (the user's note on 1:59.8)
-        a, b = K('blueprint', 'MAP_OUT', (t, t + 0.5))
-        return [slide(t, b - a, x, pan=0.65, settle=False, kind='ease_in', gain_db=-4)]
+    if x.startswith('map card drawn away'):                       # r2: 7 dB softer than r1 (the user's note on 1:59.8): at -4 dB its
+        a, b = K('blueprint', 'MAP_OUT', (t, t + 0.5))            # 1 to 4 kHz still matched the voice's for the first 100 ms of "New"
+        return [slide(t, b - a, x, pan=0.65, settle=False, kind='ease_in', gain_db=-7)]
     if x.startswith('the size label lands'):
         a, b = K('blueprint', 'CARD_IN', (t - 0.3, t))
         return [slide(t - (b - a), b - a, x, settle=False, gain_db=-6), S(t, 'tap', x, weight=0.8)]
