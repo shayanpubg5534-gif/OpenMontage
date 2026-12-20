@@ -27,7 +27,7 @@ import sys
 
 import numpy as np
 import skia
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.dirname(HERE)
@@ -71,6 +71,15 @@ DIP25 = 100.95                   # "In 2025": the lamp dips and comes back teal
 RECEIPT = (104.55, 105.45)       # the median's tag unrolls towards the lens; "$417,000"
 GROW25 = (109.55, 110.65)        # the pay strip grows; "87,000"
 SWEEP25 = (112.55, 113.50)       # the teal sector; "nine"
+# finishing pass (Dec 20): on "income" the 2025 pay strip lights gold, the opening's light for income (opening/median.py
+# GOLD10), so the short income strip stands apart from the lit glass and from the white receipt; once it has grown, its
+# length is stepped out along the receipt in gold: four whole lengths, and the receipt runs on about 0.8 of a fifth
+INCOME25 = 109.21                # "income"
+GOLD_INC = (1.00, 0.70, 0.34)    # linear, opening/median.py GOLD10: the glow around it
+GOLD_DEEP = (1.00, 0.52, 0.13)   # the strip itself, deeper so it stays gold (not cream) after the film's tone curve
+GOLD_LEVEL = 0.46
+PAPER_TAB = np.asarray((1.00, 0.93, 0.76))    # finishing pass: the stacks' cream tabs (linear)
+TICKS25 = (111.00, 111.22, 111.44, 111.66)
 
 BUILD, LAND, BUYERS = 146.16, 147.34, 149.58
 LIFTS = (153.71, 154.17, 154.45)         # "push the price up": a notch for each
@@ -232,8 +241,9 @@ class Tab:
     """A split-flap tab standing on the glass, leaning back. rows: [(text, cap mm, font, weight, track)].
     Blank from `appear` until six frames before `land`, when every row flips at once and lands on `land`."""
 
-    def __init__(self, kit, rows, at, era, appear, land, gone=1e9, lean=24.0, fold=1e9):
+    def __init__(self, kit, rows, at, era, appear, land, gone=1e9, lean=24.0, fold=1e9, paper=False):
         self.at, self.era, self.appear, self.land, self.lean, self.fold = at, era, appear, land, lean, fold
+        self.paper = paper                                          # finishing pass: cream card, dark ink (the stacks' tabs)
         self.gone = min(gone, fold + 0.6)                           # once laid down, it is taken off the table out of shot
         self.rows = []
         pad = 9.0
@@ -280,6 +290,7 @@ class Tab:
         u = self.flip(t)
         w, h = self.w, self.h
         era = self.era
+        paper = self.paper
 
         def draw(c, cam, light):
             front = _visible(cam, centre, N)
@@ -289,17 +300,20 @@ class Tab:
             c.save()
             c.setMatrix(M)
             body = craft.rect_path(0, 0, w, h, 3.5)
-            if not front:                                              # its back: plain black card
+            if not front:                                              # its back: plain card
                 c.drawPath(body, fill(lin4(*(0.030 * k))))
                 c.drawPath(body, stroke(lin4(*(np.asarray((0.94, 0.70, 0.34)) * 0.30 * k)), 1.1))
                 c.restore()
                 return
             g = skia.Paint(AntiAlias=True)
-            g.setShader(skia.GradientShader.MakeLinear([(0, 0), (0, h)], [lin4(*(0.060 * k)), lin4(*(0.016 * k))]))
+            if paper:
+                g.setShader(skia.GradientShader.MakeLinear([(0, 0), (0, h)], [lin4(*(PAPER_TAB * k)), lin4(*(PAPER_TAB * 0.86 * k))]))
+            else:
+                g.setShader(skia.GradientShader.MakeLinear([(0, 0), (0, h)], [lin4(*(0.060 * k)), lin4(*(0.016 * k))]))
             c.drawPath(body, g)
-            c.drawRect(skia.Rect.MakeLTRB(3.0, 2.2, w - 3.0, 4.6), fill(lin4(*(np.asarray(ACCENT[era]) * (0.9 + 0.6 * kk)))))
+            c.drawRect(skia.Rect.MakeLTRB(3.0, 2.2, w - 3.0, 4.6 if not paper else 5.6), fill(lin4(*(np.asarray(ACCENT[era]) * (0.9 + 0.6 * kk)))))
             for p, (x0, y0, x1, y1), cap in self.rows:
-                self._row(c, p, x0, y0, x1, y1, cap, u, k)
+                self._row(c, p, x0, y0, x1, y1, cap, u, k, paper)
             c.drawPath(body, stroke(lin4(*(np.asarray((0.94, 0.70, 0.34)) * 0.35 * k)), 1.1))
             c.restore()
 
@@ -325,18 +339,19 @@ class Tab:
         return craft.Item(float(np.linalg.norm(centre - cam.E)), draw, depth, shadow)
 
     @staticmethod
-    def _row(c, p, x0, y0, x1, y1, cap, u, k):
+    def _row(c, p, x0, y0, x1, y1, cap, u, k, paper=False):
         ym = (y0 + y1) / 2
-        flap = lin4(*(0.030 * k))
+        base = PAPER_TAB * 0.93 if paper else np.full(3, 0.030)
+        flap = lin4(*(base * k))
         c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), fill(flap))
         cw = cap * 0.78
-        n = max(1, int((x1 - x0) / cw))
+        n = max(1, int((x1 - x0) / cw)) if not paper else 1        # a paper card has no slats
         gap = stroke(skia.Color4f(0, 0, 0, 0.85), 0.7)
         for i in range(1, n):
             xx = x0 + (x1 - x0) * i / n
             c.drawLine(xx, y0, xx, y1, gap)
         kk = float(np.mean(k))
-        lit = np.asarray((0.95, 0.91, 0.80)) * max(0.80, 1.3 * kk)
+        lit = np.asarray((0.95, 0.91, 0.80)) * max(0.80, 1.3 * kk) if not paper else np.asarray((0.022, 0.020, 0.018))
         ink = fill(lin4(*np.clip(lit, 0, 1.0)))
 
         def half(top, scale=1.0, dim=1.0, text=True):
@@ -346,7 +361,7 @@ class Tab:
                 c.translate(0, ym)
                 c.scale(1.0, max(scale, 0.02))
                 c.translate(0, -ym)
-            c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), fill(lin4(*(0.030 * k * dim))))
+            c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), fill(lin4(*(base * k * dim))))
             if text:
                 c.drawPath(p, ink if dim >= 0.999 else fill(lin4(*np.clip(lit * dim, 0, 1.0))))
             c.restore()
@@ -361,8 +376,9 @@ class Tab:
                 half(True, scale=math.cos(th), dim=1.0 - 0.5 * math.sin(th), text=False)    # the old flap falls
             else:
                 half(False, scale=-math.cos(th), dim=1.0 - 0.5 * math.sin(th), text=True)   # the new bottom comes down
-        c.drawLine(x0, ym, x1, ym, stroke(skia.Color4f(0, 0, 0, 0.95), 0.9))
-        c.drawLine(x0, ym + 0.9, x1, ym + 0.9, stroke(lin4(*(0.10 * k), 0.6), 0.5))
+        if not paper:
+            c.drawLine(x0, ym, x1, ym, stroke(skia.Color4f(0, 0, 0, 0.95), 0.9))
+            c.drawLine(x0, ym + 0.9, x1, ym + 0.9, stroke(lin4(*(0.10 * k), 0.6), 0.5))
 
 
 # =====================================================================================================================
@@ -685,9 +701,14 @@ CAM1 = [(85.07, (-300.0, 560.0, 440.0), (-440.0, -170.0), 1.05),
 
 CAM2 = [(142.26, (-380.0, 700.0, 560.0), (-420.0, -40.0, 80.0), 0.82),
         (145.00, (-385.0, 705.0, 562.0), (-420.0, -38.0, 80.0), 0.83),
-        # r2: low and close, the camera travels along the ingredients as each is named, then stands back for all three
+        # finishing pass (Dec 20): low and close on the first ingredient, then the camera stands back a step for each one
+        # named, so every index tab already standing stays whole in the frame (r2 tracked sideways along them and cut
+        # COST TO BUILD at the left edge from 2:27.8 to 2:31.3)
         (146.05, (-520.0, 1211.0, 381.0), (-520.0, 330.0, 25.0), 1.05),
-        (150.40, (-20.0, 1221.0, 396.0), (-20.0, 340.0, 40.0), 1.05),
+        (146.90, (-521.0, 1212.0, 382.0), (-521.0, 330.0, 25.0), 1.05),
+        (147.95, (-415.0, 1222.0, 436.0), (-415.0, 322.0, 28.0), 0.95),       # COST TO BUILD and LAND
+        (148.70, (-411.0, 1223.0, 438.0), (-411.0, 321.0, 28.0), 0.952),
+        (150.05, (-237.0, 1231.0, 561.0), (-236.0, 300.0, 30.0), 0.858),      # all three, the queue whole (r2's wide)
         (151.45, (-235.0, 1230.0, 560.0), (-235.0, 300.0, 30.0), 0.86),
         (152.78, (-231.0, 1226.0, 558.0), (-234.0, 300.0, 30.0), 0.865),
         # r2 (motion review): cut on "Any" to the post and its tag, a slow push while it rises a notch a word, and cut
@@ -743,7 +764,9 @@ class Scene:
         self.stack_tabs = {}
         for era, (sx, sy, yrs, land) in STACKS.items():
             appear = EIGHTIES + 0.45 if era == '1981' else land - 0.9      # r2: 1981's stands blank in its place from "eighties"
-            self.stack_tabs[era] = Tab(kit, [('%.1f' % yrs + DOT + era, 22.0, F_CUT, 800, 0.08)], (sx, sy + 92.0, -3.0), era, appear, land)
+            # finishing pass: cream tabs that say what they count, so they are not read as the clock's black readings
+            self.stack_tabs[era] = Tab(kit, [('%.1f YEARS' % yrs, 21.0, F_CUT, 800, 0.06), ('OF PAY' + DOT + era, 11.5, F_LABB, None, 0.10)],
+                                       (sx, sy + 96.0, -3.0), era, appear, land, paper=True)
         self.index = []
         for i, (word, x) in enumerate(INDEX):
             p, w = kit.text(word, 0, 0, 25.0, F_LABB, None, 'c', 0.10)
@@ -795,14 +818,17 @@ class Scene:
         p1.addPath(pa)
         p1.addPath(pb)
         rule = 52.0 + cap1 * 1.45 + 20.0
-        l2 = '= ONE YEAR OF MEDIAN HOUSEHOLD INCOME'
-        cap2 = 17.0
-        _, w2 = kit.text(l2, 0, 0, cap2, F_LABB, None, 'l', 0.08)
-        icon_w, gap = 46.0, 12.0
-        x0 = (w - (icon_w + gap + w2)) / 2
-        yb = rule + 36.0
-        p2, _ = kit.text(l2, x0 + icon_w + gap, yb, cap2, F_LABB, None, 'l', 0.08)
-        icon = skia.Rect.MakeLTRB(x0, yb - cap2 - 3.0, x0 + icon_w, yb + 3.0)
+        # finishing pass: the key in two lines at 25 mm (was one line at 17), beside a drawn bundle, on the card's left so
+        # the 4.8 stack never covers it
+        cap2 = 25.0
+        x0, icon_w, gap = 44.0, 74.0, 18.0
+        yb = rule + 50.0
+        pk1, _ = kit.text('= ONE YEAR OF MEDIAN', x0 + icon_w + gap, yb, cap2, F_LABB, None, 'l', 0.06)
+        pk2, _ = kit.text('HOUSEHOLD INCOME', x0 + icon_w + gap, yb + cap2 * 1.45, cap2, F_LABB, None, 'l', 0.06)
+        p2 = skia.Path()
+        p2.addPath(pk1)
+        p2.addPath(pk2)
+        icon = skia.Rect.MakeLTRB(x0, yb - cap2 + 2.0, x0 + icon_w, yb + cap2 * 1.45 - 2.0)
         return {'w': w, 'h': h, 'l1': p1, 'l2': p2, 'icon': icon, 'rule': rule}
 
     def heading_item(self, cam, t):
@@ -822,8 +848,10 @@ class Scene:
                 yy = b['rule'] + 46.0 * i + 22.0
                 c.drawLine(36.0, yy, w - 36.0, yy, stroke(lin4(*(np.asarray(rd.RULE_BLUE) / 255.0 * rgb), 0.30), 1.0))
             r = b['icon']
-            c.drawRect(r, fill(lin4(*(np.asarray((0.26, 0.34, 0.27)) * rgb * 1.1))))
-            c.drawLine(r.centerX(), r.top(), r.centerX(), r.bottom(), stroke(lin4(*(np.asarray((0.96, 0.90, 0.74)) * rgb), 0.9), 2.0))
+            for j in range(3):                                   # a small stack of notes, banded like the bundles
+                rr = skia.Rect.MakeLTRB(r.left(), r.top() + j * r.height() / 3 + 1.0, r.right(), r.top() + (j + 1) * r.height() / 3 - 1.0)
+                c.drawRRect(skia.RRect.MakeRectXY(rr, 2.0, 2.0), fill(lin4(*(np.asarray((0.26, 0.34, 0.27)) * rgb * (1.0 + 0.1 * j)))))
+            c.drawLine(r.centerX(), r.top(), r.centerX(), r.bottom(), stroke(lin4(*(np.asarray((0.96, 0.90, 0.74)) * rgb), 0.9), 3.0))
             c.drawPath(b['l2'], ink)
         path = craft.rect_path(0, 0, w, h, 4.0)
         return card_item(cam, self.kit, (HEAD[0], HEAD[1] - 90.0 * (1 - u)), 0.0, w, h, path, alb, lean=lerp(84.0, 9.0, u), ink_fn=ink_fn)
@@ -1415,6 +1443,50 @@ class Scene:
                        ink_fn=lambda c, rgb: c.drawPath(p_shift, fill(lin4(*(np.asarray((0.10, 0.09, 0.08)) * 1.0)))))
         return it
 
+    # ---- the 2025 income in gold (finishing pass) ---------------------------------------------------------------------
+    def _income_gold(self, L, cam, t):
+        """The 2025 pay strip lit gold from "income" on, and its length stepped out along the receipt (ticks)."""
+        if self.in_1970(t) or t < INCOME25 or t >= 116.0:
+            return L
+        g = ss(clamp((t - INCOME25) / 0.35))
+        ws = _win(t, SIDE)
+        surf = skia.Surface(self.W, self.H)
+        c = surf.getCanvas()
+        c.clear(skia.Color4f(0, 0, 0, 0))
+        c.setMatrix(cam.matrix())
+        p = skia.Paint(AntiAlias=True, Color=skia.ColorWHITE)
+        Ls = self.strip_len(MED, t)
+        hw = STRIP_W / 2 * (1.0 + 3.8 * ws)
+        c.drawRect(skia.Rect.MakeLTRB(STRIP25_X - hw, STRIP25_Y0, STRIP25_X + hw, STRIP25_Y0 + Ls), p)
+        strip = surf.toarray()[..., 3].astype(np.float32) / 255.0
+        c.clear(skia.Color4f(0, 0, 0, 0))
+        xr = HOUSES[MED][0]
+        y1 = min(TAG_Y0 + self.tag_len(MED, t), receipt_clip(cam, xr))
+        kr = 1.0 + 5.0 * ws
+        any_tick = False
+        for k, tk in enumerate(TICKS25):
+            yk = TAG_Y0 + 870.0 * (k + 1)
+            if t < tk or yk > y1:
+                continue
+            u = eout(clamp((t - tk) / 0.16), 2.2)
+            half = (12.0 * kr + 26.0) * u
+            th = 7.0 * kr
+            c.drawRoundRect(skia.Rect.MakeLTRB(xr - half, yk - th / 2, xr + half, yk + th / 2), th / 2, th / 2, p)
+            any_tick = True
+        ticks = surf.toarray()[..., 3].astype(np.float32) / 255.0 if any_tick else None
+        _, A = craft.read_lin(self.lt.sS)                   # what stands on the glass in front keeps its own light
+        vis = np.clip(1.0 - A, 0.0, 1.0)
+        gold = np.asarray(GOLD_DEEP, np.float32)
+        m = strip * vis * np.float32(g)
+        halo = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9.0 * self.W / 1920.0)),
+                          np.float32) / 255.0
+        L = L * (1.0 - 0.82 * m)[..., None] + (m * GOLD_LEVEL)[..., None] * gold
+        L += (np.clip(halo - m, 0.0, 1.0) * 0.20)[..., None] * np.asarray(GOLD_INC, np.float32)
+        if ticks is not None:
+            mt = ticks * vis
+            L = L * (1.0 - 0.90 * mt)[..., None] + (mt * GOLD_LEVEL * 1.15)[..., None] * gold
+        return L
+
     # ---- one frame -----------------------------------------------------------------------------------------------
     def cam_at(self, t):
         if t < 85.07:
@@ -1444,10 +1516,11 @@ class Scene:
             return self.lt.light(cam, lambda c, th: self.ck.draw_table(c, t, th), self.ck.standing(cam, t), self.ck.look(t))
         if t < 120.0 and _win(t, POOL) > 0:
             L = self.lt.light(cam, lambda c, th: self.flat_ch1(c, t, th), self.standing_ch1(cam, t), self.look(t))
-            return self._pool(L, cam, _win(t, POOL))
+            return self._income_gold(self._pool(L, cam, _win(t, POOL)), cam, t)
         if t < 120.0:
-            flat, items = (lambda c, th: self.flat_ch1(c, t, th)), self.standing_ch1(cam, t)
-        elif t < 190.0:
+            L = self.lt.light(cam, lambda c, th: self.flat_ch1(c, t, th), self.standing_ch1(cam, t), self.look(t))
+            return self._income_gold(L, cam, t)
+        if t < 190.0:
             flat, items = (lambda c, th: self.flat_ch2(c, t, th)), self.standing_ch2(cam, t)
         else:
             flat, items = (lambda c, th: self.flat_ch2(c, t, th)), self.standing_ch3(cam, t)

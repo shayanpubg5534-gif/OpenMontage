@@ -93,5 +93,11 @@ def draw(arr, t):
             d.text((x, y0), ch, font=ft, fill=(248, 244, 234, int(255 * 0.95 * al)))
             x += ft.getlength(ch) + 3.2 * k
         d.text((x0, y0 + 44 * k), note, font=fn, fill=(246, 238, 222, int(255 * 0.80 * al)))
+        # finishing pass: a tight dark halo around every glyph, so a tag that crosses a bright roof or blueprint grid stays legible
+        bx = (0, 0, min(W, int(x0 + max(tw + 40 * k, nw) + 80 * k)), min(H, int(y0 + 110 * k)))
+        a = ov.crop(bx).getchannel('A').filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(3.0 * k))
+        reg = im.crop(bx)
+        reg = Image.composite(Image.new('RGBA', reg.size, (8, 7, 6, 255)), reg, Image.fromarray((np.asarray(a) * 0.70).astype(np.uint8)))
+        im.paste(reg, bx[:2])
         im = Image.alpha_composite(im, ov)
     return np.asarray(im.convert('RGB'))
