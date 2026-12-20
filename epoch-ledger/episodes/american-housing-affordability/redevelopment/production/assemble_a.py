@@ -13,6 +13,10 @@ never upscaled. Captions (52 px at 1920, so 69 px here) and tags scale with the 
     assemble_a.py verify             ffprobe the master and the review copy (size, rate, frames, duration, audio) -> qc/master_verify.txt
 
 Chunks: OUT/work/2560x1440/chunk_NNNN.mp4 (section_a.py chunks 2560 1440, CRF 12). OUT is projects/.../redevelopment/section_a/.
+
+Revisions: SECTION_A_REV=r2 takes the r2 mix (OUT/sound_r2/mix/mix.wav) and writes EP006_sectionA_r2_1440p_master.mkv,
+EP006_sectionA_r2_1440p_clean_master.mkv, EP006_sectionA_r2_review_1080p.mp4 and qc/master_verify_r2.txt, so nothing
+of r1 is overwritten. Without it the names are r1's, as they were.
 """
 import json
 import os
@@ -34,13 +38,17 @@ OUT = section_a.OUT
 N = section_a.N
 WK = os.path.join(OUT, 'work')
 CH = os.path.join(WK, '%dx%d' % (W, H))
-MIX = os.path.join(OUT, 'sound', 'mix.wav')
+REV = os.environ.get('SECTION_A_REV', '')
+assert REV in ('', 'r1', 'r2'), REV
+R2 = REV == 'r2'
+MIX = os.path.join(OUT, 'sound_r2', 'mix', 'mix.wav') if R2 else os.path.join(OUT, 'sound', 'mix.wav')
 DUR = N / common.FPS
-MASTER = os.path.join(OUT, 'EP006_sectionA_1440p_master.mkv')
-CLEAN = os.path.join(OUT, 'EP006_sectionA_1440p_clean_master.mkv')
-REVIEW = os.path.join(OUT, 'EP006_sectionA_review_1080p.mp4')
+TAG = '_r2' if R2 else ''
+MASTER = os.path.join(OUT, 'EP006_sectionA%s_1440p_master.mkv' % TAG)
+CLEAN = os.path.join(OUT, 'EP006_sectionA%s_1440p_clean_master.mkv' % TAG)
+REVIEW = os.path.join(OUT, 'EP006_sectionA%s_review_1080p.mp4' % TAG)
 CAP_PX = 52                                    # at 1920 wide; captions.draw scales it by W/1920
-TITLE = 'The Epoch Ledger, Episode 006: Section A, the opening and chapter 1 (0:00 to 3:41), review copy'
+TITLE = 'The Epoch Ledger, Episode 006: Section A, the opening and chapter 1 (0:00 to 3:41), review copy' + (', revision 2' if R2 else '')
 captions.LAST, captions._P = 220.87, None     # no caption page that starts with chapter 2
 COLOR = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709']
 
@@ -101,7 +109,7 @@ def captioned():
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(common.FPS), '-i', '-',
                             '-i', MIX, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p',
                             *COLOR, '-c:a', 'flac', '-ar', '48000', '-t', '%.4f' % DUR,
-                            '-metadata', 'title=EP006 Section A, captioned master, native 2560x1440 30 fps', part], stdin=subprocess.PIPE)
+                            '-metadata', 'title=EP006 Section A%s, captioned master, native 2560x1440 30 fps' % (' r2' if R2 else ''), part], stdin=subprocess.PIPE)
     n, t0, fb = 0, time.time(), W * H * 3
     while True:
         buf = dec.stdout.read(fb)
@@ -134,13 +142,13 @@ def clean():
     part = CLEAN + '.part.mkv'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', MIX, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
                     '-c:a', 'flac', '-ar', '48000', '-t', '%.4f' % DUR,
-                    '-metadata', 'title=EP006 Section A, caption-free master, native 2560x1440 30 fps', part], check=True)
+                    '-metadata', 'title=EP006 Section A%s, caption-free master, native 2560x1440 30 fps' % (' r2' if R2 else ''), part], check=True)
     os.replace(part, CLEAN)
     print('clean master', vcount(CLEAN), '%.1f MB' % (os.path.getsize(CLEAN) / 1e6))
 
 
 def review(kbps=2850):
-    log = os.path.join(WK, 'x264_review_1080p')
+    log = os.path.join(WK, 'x264_review_1080p' + TAG)
     v = ['-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'film', '-b:v', '%dk' % kbps,
          '-maxrate', '%dk' % int(kbps * 2.2), '-bufsize', '%dk' % int(kbps * 4), '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.1',
          '-g', '60', *COLOR, '-passlogfile', log]
@@ -174,7 +182,7 @@ def verify():
     txt = '\n'.join(lines) + '\n'
     q = os.path.join(HERE, 'qc')
     os.makedirs(q, exist_ok=True)
-    open(os.path.join(q, 'master_verify.txt'), 'w').write(txt)
+    open(os.path.join(q, 'master_verify%s.txt' % TAG), 'w').write(txt)
     print(txt)
     assert ok
 

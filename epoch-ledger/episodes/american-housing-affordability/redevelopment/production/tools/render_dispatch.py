@@ -11,6 +11,12 @@ Dec 19. One chunk per process; another process starts only if the cgroup has roo
 process is stopped and its chunk requeued. Backups run one at a time beside the renders.
 
     python3 tools/render_dispatch.py [--size 2560x1440] [--max 2] [--only 4,5] [--log FILE] [--chunk-dir DIR] [--plan]
+                                     [--vault-dir REL] [--progress FILE] [--label TEXT]
+
+--vault-dir picks where in the renders repository the chunks are backed up and looked for (default: r1's
+finalA/1440p/chunks). A revision renders its changed chunks into a new folder (r2: finalA/1440p_r2/chunks), so no backup
+of an earlier revision is ever overwritten; its unchanged chunks are restored from the earlier folder by running this
+again with that folder and --only.
 """
 import json
 import os
@@ -49,7 +55,8 @@ def headroom(cg):
 
 
 def main(argv):
-    size, mx, only, logp, cdir, plan = '2560x1440', 2, None, None, None, False
+    global VAULT_DIR, PROGRESS
+    size, mx, only, logp, cdir, plan, label = '2560x1440', 2, None, None, None, False, ''
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -66,6 +73,12 @@ def main(argv):
             logp = v
         elif a == '--chunk-dir':
             cdir = v
+        elif a == '--vault-dir':
+            VAULT_DIR = v.rstrip('/')
+        elif a == '--progress':
+            PROGRESS = v
+        elif a == '--label':
+            label = v + ' '
         else:
             raise SystemExit(__doc__)
         i += 2
@@ -92,6 +105,7 @@ def main(argv):
     restore = [c for c in chunks if c in verified and not os.path.exists(local(c))]
     backup = [c for c in chunks if c not in verified and os.path.exists(local(c))]
     render = [c for c in chunks if c not in verified and not os.path.exists(local(c))]
+    say('vault folder %s' % VAULT_DIR)
     say('plan: %d chunks; verified %d (restore %d), back up %d, render %d; up to %d processes'
         % (len(chunks), len(verified), len(restore), len(backup), len(render), mx))
     if plan:
@@ -131,7 +145,7 @@ def main(argv):
             meta = json.dumps({'render_code': src, 'size': size, 'frames': min(section_a.CHUNK, section_a.N - c * section_a.CHUNK),
                                'first_frame': c * section_a.CHUNK})
             p = subprocess.Popen([sys.executable, os.path.join(HERE, 'tools', 'vault.py'), 'put', local(c), rel(c), '-m',
-                                  'EP006 section A 1440p: chunk_%04d (native %s, CRF 12)' % (c * section_a.CHUNK, size), '--meta', meta],
+                                  'EP006 section A %s1440p: chunk_%04d (native %s, CRF 12)' % (label, c * section_a.CHUNK, size), '--meta', meta],
                                  cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, start_new_session=True)
             bproc = (p, c)
             state[c] = 'backing up'
