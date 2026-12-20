@@ -1,5 +1,26 @@
 # Section A: status and how to resume (for a fresh session)
 
+## Revision 2 in progress (Dec 20, 2026, from 03:51 UTC)
+
+- User's brief: `USER_NOTES_2026-12-20_polish.md`; plan: `SECTION_A_R2_PLAN.md`. Picture, captions, tags and sound
+  changes are committed (through 628283f); the r2 mix is verified in the vault (`finalA/sound_r2/`), narration
+  sample-identical, I -16.2 LUFS, AAC true peak -4.3 dBTP.
+- Changed chunks, measured by hashing every frame of r1's and r2's code (`qc/chunks_r2_plan.json`): 36 changed, 20
+  unchanged (0, 1, 5, 15, 16 to 24, 29 to 34, 49). The unchanged ones are restored byte-identical from r1's backups.
+- To resume after a restart (environment as below, then from `production/`):
+
+      python3 tools/render_dispatch.py --only 0,1,5,15,16,17,18,19,20,21,22,23,24,29,30,31,32,33,34,49 \
+          --progress /dev/shm/w/progress_A_r2_restore.json            # restores r1's unchanged chunks
+      python3 tools/render_dispatch.py --only <changed list from qc/chunks_r2_plan.json> --max 2 --label r2 \
+          --vault-dir ep006-housing/redevelopment/finalA/1440p_r2/chunks --progress /dev/shm/w/progress_A_r2.json
+      bash tools/finish_a_r2.sh                                       # check, r2 master, review copy, QC, images
+
+  The second command restores r2 chunks already verified and renders only the rest. Nothing of r1 is overwritten:
+  r2 chunks, master and review copy have their own paths and names. Recovery index: `RECOVERY_INDEX.md`.
+- Memory: /dev/shm counts against the 13.35 GiB limit. On Dec 20 an `ls-tree -l` in the vault clone fetched about
+  2 GB of blobs (kept: git objects are not deleted without approval); 0.43 GB of r2 sound intermediates not needed for
+  assembly were moved to `/home/user/el_lab/parked/section_a_sound_r2/` to keep the assembly margin.
+
 ## Delivered for review (Dec 20, 2026, about 01:30 UTC)
 
 - Native 1440p production of 0:00 to 3:40.87 is complete: captioned master (2560 x 1440, 30 fps, 6,626 frames, verified
