@@ -98,10 +98,70 @@ def rebreak(P):
     return out + P[done:]
 
 
+# Chapters 2 to 6 (from 220.87 s) get the same two rules as Section A's r2 pages, applied by rule instead of by hand: a
+# page does not end on a small linking word (the, in, of, a, and ...) unless punctuation closes it, and a number stays with
+# its unit. Every word keeps its locked start and end time; only where the pages break changes.
+B_FROM = 220.8
+LINK = {'the', 'a', 'an', 'in', 'of', 'to', 'and', 'from', 'at', 'by', 'for', 'on', 'with', 'than', 'that', 'as', 'or', 'into',
+        'is', 'was', 'their', 'your', 'its', 'his', 'her', 'our', 'but', 'about', 'over', 'under', 'nearly', 'almost'}
+UNIT = {'years', 'year', 'percent', 'million', 'thousand', 'dollars', 'times', 'months', 'homes', 'households', 'square'}
+MAXC = 46
+
+
+def _bare(w):
+    return w[-1] not in '.,;:?!'
+
+
+def _ends_badly(ws, nxt):
+    last = ws[-1][2]
+    if _bare(last) and last.lower() in LINK:
+        return True
+    return bool(nxt) and _bare(last) and any(c.isdigit() for c in last) and nxt[0][2].lower().strip('.,;:') in UNIT
+
+
+def _text(ws):
+    return ' '.join(w[2] for w in ws)
+
+
+def _split(ws):
+    """Two pages from one that grew too long: the break that leaves neither half ending badly, shortest longer half."""
+    best = None
+    for j in range(1, len(ws)):
+        if _ends_badly(ws[:j], ws[j:]):
+            continue
+        score = max(len(_text(ws[:j])), len(_text(ws[j:]))) - (6 if not _bare(ws[j - 1][2]) else 0)
+        if best is None or score < best[0]:
+            best = (score, j)
+    return [ws] if best is None else [ws[:best[1]], ws[best[1]:]]
+
+
+def repage(P):
+    head = [p for p in P if p['s'] < B_FROM]
+    tail = [p for p in P if p['s'] >= B_FROM]
+    ends = {(p['w'][-1][0], p['w'][-1][1]): p['s'] + p['d'] for p in tail}      # each original page's own end
+    starts = {(p['w'][0][0], p['w'][0][1]): p['s'] for p in tail}
+    groups = [[list(w) for w in p['w']] for p in tail]
+    for i in range(len(groups) - 1):
+        while len(groups[i]) > 1 and _ends_badly(groups[i], groups[i + 1]):
+            groups[i + 1].insert(0, groups[i].pop())
+    out = []
+    for g in groups:
+        out += _split(g) if len(_text(g)) > MAXC else [g]
+    new = []
+    for g in out:
+        k0 = (g[0][0], g[0][1])
+        new.append({'s': round(starts.get(k0, g[0][0] / 1000.0), 3), 'w': g})
+    for a, b in zip(new, new[1:]):
+        end = ends.get((a['w'][-1][0], a['w'][-1][1]), b['s'] - 0.03)
+        a['d'] = round(max(a['w'][-1][1] / 1000.0, min(end, b['s'] - 0.03)) - a['s'], 3)
+    new[-1]['d'] = round(ends[(new[-1]['w'][-1][0], new[-1]['w'][-1][1])] - new[-1]['s'], 3)
+    return head + new
+
+
 def pages():
     global _P
     if _P is None:
-        _P = [p for p in rebreak(json.load(open(CAPS))) if p['s'] < LAST]
+        _P = [p for p in repage(rebreak(json.load(open(CAPS)))) if p['s'] < LAST]
     return _P
 
 
