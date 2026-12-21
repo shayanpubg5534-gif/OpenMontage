@@ -11,7 +11,7 @@ private renders repository.
 | Code, plans, notes, sound scripts | GitHub `shayanpubg5534-gif/OpenMontage`, branch `claude/pensive-darwin-9kc9yq`, folder `epoch-ledger/episodes/american-housing-affordability/` |
 | Renders, masters, mixes, backups | GitHub `shayanpubg5534-gif/openmontage-renders` (private), branch `claude/pensive-darwin-9kc9yq`, folder `ep006-housing/` |
 | Recovery manifest, native 1440p production | `ep006-housing/redevelopment/finalA/MANIFEST.json` in the renders repository: per file its SHA-256, its parts (path, bytes, git blob SHA-1), the commit and when it was verified |
-| Chapter 2 and later | Not started (the user's instruction of Dec 20: no Chapter 2 rendering until section A r2 is evaluated). A second private renders repository, if Chapter 2 needs one, is listed here with its branch and manifest. |
+| Chapter 2 and later | Same renders repository, folders `ep006-housing/redevelopment/finalB/` (below, "Full film"). |
 
 ## Section A, 0:00 to 3:41 (native 2560 x 1440, 30 fps)
 
@@ -51,3 +51,19 @@ Every folder carries a `SHA256SUMS` (several also a `README.md`); check a downlo
   downloads them. List with `GIT_NO_LAZY_FETCH=1 git ls-tree -r --name-only`. On Dec 20 an `ls-tree -l` in the local
   vault clone fetched about 2 GB before it was stopped; nothing remote changed, and automatic `git gc` is now off in
   the local clones.
+
+## Full film, 0:00 to 16:06.5 (final, Dec 21, 2026)
+
+All in `ep006-housing/redevelopment/`. Nothing of an earlier pass was overwritten; superseded folders are kept.
+
+| What | Where | State |
+|---|---|---|
+| Section A chunks | `finalA/1440p_r3/chunks` (37 to 42, 50 to 55), then `1440p_fin`, `1440p_r2/chunks_fix`, `1440p_r2/chunks`, `1440p/chunks` | mapping in `tools/assemble_film.py` |
+| Chapters 2 to 6 chunks | `finalB/1440p_r5/chunks` (25), `1440p_r3/chunks` (37), `1440p_r2/chunks` (band lifts), `1440p/chunks` (r1) | `1440p_r4` superseded |
+| Master segments (final) | `finalB/master_1440p_r3/` (17) and `finalB/master_1440p_r5/` (c2_01) | list and SHA-256: `finalB/delivery/MASTER_SEGMENTS.json`; join: `finalB/delivery/join_master.sh` |
+| Phone parts (final) | `finalB/review_1080p_r3/` (a, c3 to c6), `finalB/review_1080p_r5/` (c2) | `_r2` and `_r4` superseded |
+| Upload edition | `finalB/upload_1440p/EP006_film_1440p_upload.mp4` (SHA-256 `fc1ccf106adc56dc...`) | parts list: `finalB/delivery/UPLOAD_EDITION.json` |
+| Film mix | `finalB/sound/mix/film_mix.flac`; phone copy `finalB/delivery/EP006_film_mix_aac256.m4a` | |
+| Captions | `finalB/delivery/EP006_captions.srt`, `.vtt` | |
+| Reports | `finalB/delivery/` (FILM_QC_REPORT.md, ANDROID_ACCESS.md, FILM_STATUS.md) | |
+| Superseded film passes | `master_1440p` and `review_1080p` (r1), `_r2`, `_r4` | kept, not used |
