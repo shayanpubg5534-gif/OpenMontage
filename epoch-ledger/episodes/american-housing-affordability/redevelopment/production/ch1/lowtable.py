@@ -173,7 +173,7 @@ def _clip_front(poly, cam, near=150.0):
 
 def _lifted(make, cam, z, *args, **kw):
     """An Item made by `make`, lifted z mm off the glass: drawn from a camera lowered by z, its shadow fading."""
-    low = craft.Cam(cam.W, cam.H, np.asarray(cam.E, float) - np.array((0.0, 0.0, z)), cam.r, cam.u, cam.f, cam.F)
+    low = craft.Cam(cam.W, cam.H, np.asarray(cam.E, float) - np.array((0.0, 0.0, z)), cam.r, cam.u, cam.f, cam.F, cy=cam.cy)
     it = make(low, *args, **kw)
     a = clamp(1.0 - z / 160.0)
 
@@ -241,8 +241,9 @@ class Tab:
     """A split-flap tab standing on the glass, leaning back. rows: [(text, cap mm, font, weight, track)].
     Blank from `appear` until six frames before `land`, when every row flips at once and lands on `land`."""
 
-    def __init__(self, kit, rows, at, era, appear, land, gone=1e9, lean=24.0, fold=1e9, paper=False):
+    def __init__(self, kit, rows, at, era, appear, land, gone=1e9, lean=24.0, fold=1e9, paper=False, slide=None):
         self.at, self.era, self.appear, self.land, self.lean, self.fold = at, era, appear, land, lean, fold
+        self.slide = slide                                          # (t0, t1, dx, dy): drawn off the glass, out of shot
         self.paper = paper                                          # finishing pass: cream card, dark ink (the stacks' tabs)
         self.gone = min(gone, fold + 0.6)                           # once laid down, it is taken off the table out of shot
         self.rows = []
@@ -262,6 +263,10 @@ class Tab:
 
     def basis(self, t):
         x, y, d = self.at
+        if self.slide is not None:
+            t0, t1, dx, dy = self.slide
+            k = ein(clamp((t - t0) / (t1 - t0)), 2.2)
+            x, y = x + dx * k, y + dy * k
         a = math.radians(d)
         U = np.array((math.cos(a), math.sin(a), 0.0))
         back = np.array((math.sin(a), -math.cos(a), 0.0))

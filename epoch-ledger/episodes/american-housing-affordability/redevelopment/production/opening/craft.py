@@ -134,8 +134,9 @@ def era_lamp(mix):
 class Cam:
     """A pinhole camera. E eye, r right, u up, f forward (unit vectors), F focal length in pixels."""
 
-    def __init__(self, W, H, E, r, u, f, F):
+    def __init__(self, W, H, E, r, u, f, F, cy=None):
         self.W, self.H = W, H
+        self.cy = H / 2.0 if cy is None else float(cy)   # principal point row (H / 2 unless the frame is lifted)
         self.E = np.asarray(E, np.float64)
         self.r, self.u, self.f = (np.asarray(v, np.float64) for v in (r, u, f))
         self.F = float(F)
@@ -153,6 +154,11 @@ class Cam:
         u = np.cross(f, r)
         return cls(W, H, E, r, u, f, lens * W)
 
+    def lifted(self, s, dy=0.0):
+        """The same view drawn smaller by s about the top edge and moved up by dy frame heights: a scene point at screen
+        row y lands on s * y - dy * H (columns scale about the centre). Clears the caption band without a new camera."""
+        return Cam(self.W, self.H, self.E, self.r, self.u, self.f, self.F * s, cy=s * self.cy - dy * self.H)
+
     @classmethod
     def overhead(cls, W, H, cx, cy, zpx, hfov=40.0):
         """Straight down at the table: (x, y) -> (W/2 + zpx (x - cx), H/2 + zpx (y - cy)); y runs down the screen."""
@@ -161,7 +167,7 @@ class Cam:
         return cls(W, H, (cx, cy, Dz), (1.0, 0, 0), (0, -1.0, 0), (0, 0, -1.0), F)
 
     def _plane_h(self, O, U, V):
-        F, W2, H2 = self.F, self.W / 2.0, self.H / 2.0
+        F, W2, H2 = self.F, self.W / 2.0, self.cy
         r, u, f = self.r, self.u, self.f
         d = O - self.E
         return np.array([[F * (r @ U) + W2 * (f @ U), F * (r @ V) + W2 * (f @ V), F * (r @ d) + W2 * (f @ d)],
@@ -186,13 +192,13 @@ class Cam:
     def proj(self, x, y, z=0.0):
         d = np.array((x, y, z), np.float64) - self.E
         zc = d @ self.f
-        return self.W / 2.0 + self.F * (d @ self.r) / zc, self.H / 2.0 - self.F * (d @ self.u) / zc, zc
+        return self.W / 2.0 + self.F * (d @ self.r) / zc, self.cy - self.F * (d @ self.u) / zc, zc
 
     def proj_np(self, P):
         d = np.asarray(P, np.float64) - self.E
         zc = d @ self.f
         zc = np.where(np.abs(zc) < 1e-6, 1e-6, zc)
-        return np.stack([self.W / 2.0 + self.F * (d @ self.r) / zc, self.H / 2.0 - self.F * (d @ self.u) / zc], -1), zc
+        return np.stack([self.W / 2.0 + self.F * (d @ self.r) / zc, self.cy - self.F * (d @ self.u) / zc], -1), zc
 
     def plane(self, step=1):
         """Table coordinates and distance along the lens axis of every pixel (sampled every `step` pixels)."""

@@ -152,7 +152,8 @@ class Scene(Stage):
         self.tabs = [
             self.tab(self.two('14.1%', 'MORTGAGE RATE' + DOT + '1981', 64.0, 16.0), TAB141, '1981', R141 - 0.7, R141, lean=20.0, gone=INFL - 0.22),
             self.tab(self.two('14.5%', '1982', 64.0, 16.0), TAB145, '1981', R145 - 0.5, R145, lean=20.0, gone=INFL - 0.22),
-            self.tab(self.two('MORE THAN 10%', 'A YEAR' + DOT + '1979 TO 1981', 44.0, 15.0), (150.0, 330.0, 0.0), '1981', P10 - 0.6, P10, lean=30.0, paper=True, gone=FELL - 0.52),
+            self.tab(self.two('MORE THAN 10%', 'A YEAR' + DOT + '1979 TO 1981', 44.0, 15.0), (150.0, 330.0, 0.0), '1981', P10 - 0.6, P10, lean=30.0, paper=True,
+                     slide=(OCT - 2.65, OCT - 1.9, 1100.0, 0.0), gone=OCT - 1.85),
             self.tab(self.two('ABOUT 3%', 'INFLATION' + DOT + '1983', 40.0, 14.0), (BARS['inf'][0] - 250.0, BARS['inf'][1] + 40.0, 6.0), '1970', P3 - 0.5, P3, lean=22.0, paper=True, gone=ILLU - 0.02),
             self.tab(self.two('UNDER 10%', 'MORTGAGE RATES' + DOT + '1986', 40.0, 14.0), (BARS['rate'][0] + 270.0, BARS['rate'][1] + 40.0, -6.0), '1981', UNDER10 - 0.6, UNDER10, lean=22.0, paper=True, gone=ILLU - 0.02),
             self.tab(self.two('41%', 'OF INCOME' + DOT + '1981', 56.0, 15.0), (390.0, 60.0, -10.0), '1981', P41 - 0.6, P41, lean=26.0, gone=SAME - 0.3),

@@ -83,6 +83,8 @@ def _cams():
     # the two paychecks and the couple, close; then back to their stacks
     k += [(T0, (-420.0, 800.0, 520.0), (-400.0, 60.0, 80.0), 0.90),
           (CENSUS + 0.4, (-380.0, 840.0, 560.0), (-360.0, 120.0, 60.0), 0.90),
+          (THATYEAR - 0.63, (-405.0, 842.0, 562.0), (-385.0, 122.0, 60.0), 0.90),
+          # cut on the new sentence: their stacks (the cards stay with the paycheck shot)
           (THATYEAR - 0.6, (-300.0, 700.0, 380.0), (-260.0, -280.0, 150.0), 0.92),
           (DID + 0.6, (-260.0, 680.0, 370.0), (-230.0, -290.0, 150.0), 0.94),
           (CLOCK - 0.25, (-258.0, 678.0, 369.0), (-230.0, -290.0, 150.0), 0.94)]
@@ -195,6 +197,8 @@ class Scene(Stage):
             self.chapter_card(c, through, t, CARD5, 'Who, or what, pushed', 'prices away from pay?', 'CHAPTER FIVE', at=(0.0, 60.0, -2.0))
 
     def flat_paychecks(self, c, t, through):
+        if t >= THATYEAR - 0.6:                                         # they stay with the paycheck shot
+            return
         for i in range(2):
             ti = TWOPAY - 0.4 + 0.25 * i
             if t < ti:

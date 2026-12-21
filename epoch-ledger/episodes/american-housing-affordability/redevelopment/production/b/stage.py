@@ -360,12 +360,47 @@ class Stage:
         t = f / FPS
         eye, target, lens = keys(t, self.KEYS)
         cam = craft.Cam.look(self.W, self.H, eye, target[:2], lens, target[2] if len(target) > 2 else 0.0)
+        s, dy = lift_at(self.__class__.__module__, t)
+        if s != 1.0 or dy != 0.0:
+            cam = cam.lifted(s, dy)
         its = [it for it in self.items(cam, t) if it is not None]
         L = self.lt.light(cam, lambda c, th: self.flat(c, t, th), its, self.look(t))
         L = self.post(L, cam, t)
         tg = np.array((target[0], target[1], target[2] if len(target) > 2 else 0.0))
         fz = float((tg - cam.E) @ cam.f)
         return self.lt.finish(L, f, fz)
+
+
+# ---- caption band: per-shot lifts (Dec 21) --------------------------------------------------------------------------
+# The film's contact sheets showed plaques and labels under the captions in some shots. Each such shot, from cut to cut,
+# is drawn smaller about the top edge and/or moved up (craft.Cam.lifted) so that nothing sits in the caption band;
+# other shots are untouched. lifts.json: {module: [[t0, t1, s, dy], ...]} (film seconds), written by tools/band_fit.py.
+_LIFTS = None
+
+
+def lift_at(module, t):
+    global _LIFTS
+    if _LIFTS is None:
+        p = os.path.join(HERE, 'lifts.json')
+        _LIFTS = json.load(open(p)) if os.path.exists(p) else {}
+    for row in _LIFTS.get(module.split('.')[-1], ()):
+        t0, t1, s, dy = row[:4]
+        ein, eout = (row[4], row[5]) if len(row) > 5 else (0.0, 0.0)   # eased in / out (s) inside a shot, 0 at a cut
+        if t0 <= t < t1:
+            u = 1.0
+            if ein > 0:
+                u = min(u, (t - t0) / ein)
+            if eout > 0:
+                u = min(u, (t1 - t) / eout)
+            u = u * u * (3 - 2 * u)
+            return 1.0 + (s - 1.0) * u, dy * u
+    return 1.0, 0.0
+
+
+def shots(keys, rng):
+    """(t0, t1) of each shot: a cut is a key less than 0.1 s after the one before it."""
+    cuts = [rng[0]] + [b[0] for a, b in zip(keys, keys[1:]) if 0 < b[0] - a[0] < 0.1] + [rng[1] + 1.0]
+    return [(a, b) for a, b in zip(cuts, cuts[1:]) if b > a]
 
 
 # ---- shared pieces for chapters 3 to 6 ---------------------------------------------------------------------------------
