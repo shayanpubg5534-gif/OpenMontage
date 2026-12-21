@@ -161,8 +161,22 @@ def repage(P):
 def pages():
     global _P
     if _P is None:
-        _P = [p for p in repage(rebreak(json.load(open(CAPS)))) if p['s'] < LAST]
+        _P = chain([p for p in repage(rebreak(json.load(open(CAPS)))) if p['s'] < LAST])
     return _P
+
+
+CHAIN = 0.4   # s: a page followed this soon by the next one holds until it starts (no blank frames at page changes)
+
+
+def chain(P):
+    """Closes short gaps between consecutive pages. With the boxed caption style a gap of one to a few frames reads as
+    the box blinking off (the film's transient scan of Dec 21 found it at most page changes); words and start times are
+    unchanged, only the earlier page's end moves to the next page's start."""
+    for a, b in zip(P, P[1:]):
+        g = b['s'] - (a['s'] + a['d'])
+        if 0 < g < CHAIN:
+            a['d'] = b['s'] - a['s']           # exact (unrounded), so no frame time can fall between the two
+    return P
 
 
 def page_at(t):
