@@ -70,6 +70,9 @@ R2_CHANGED = {2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 25, 26, 27, 28, 35, 36, 3
               50, 51, 52, 53, 54, 55}
 # chapters 2 to 6, rendered again with the caption-band lifts (b/lifts.json, commit a723581): finalB/1440p_r2/chunks
 B_BAND = {7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 50, 51, 52, 53, 54, 55, 56, 57, 58, 62, 63, 64, 65, 66, 67, 68, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 147, 148, 149, 150, 151, 152, 153, 154, 155, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179}
+# rendered again after that (commit after a6c2336): no in-between camera at the cuts (stage.cut_hold) and the lifts at
+# 3:56 to 4:03 (the slips' label and the coupons): finalB/1440p_r3/chunks; these take precedence over B_BAND
+B_CUT = {3, 4, 5, 10, 13, 25, 27, 30, 32, 38, 47, 50, 55, 58, 62, 68, 74, 76, 87, 89, 92, 96, 99, 105, 109, 115, 124, 129, 150, 155, 156, 158, 162, 177, 179, 181, 185}
 CRF, PRESET = 16, 'slow'
 CAP_PX = 52
 SEG_FRAMES = int(os.environ.get('FILM_SEG_FRAMES', 1800))   # about a minute
@@ -120,7 +123,8 @@ def chunks():
     for c in range((section_b.N + B_CHUNK - 1) // B_CHUNK):
         a = B_FIRST + c * B_CHUNK
         out.append((a, min(B_CHUNK, section_b.LAST + 1 - a),
-                    VB + ('/1440p_r2/chunks/' if c in B_BAND else '/1440p/chunks/') + 'chunk_%04d.mp4' % (c * B_CHUNK), None))
+                    VB + ('/1440p_r3/chunks/' if c in B_CUT else '/1440p_r2/chunks/' if c in B_BAND else '/1440p/chunks/')
+                    + 'chunk_%04d.mp4' % (c * B_CHUNK), None))
     assert out[-1][0] + out[-1][1] == N and sum(x[1] for x in out) == N
     return out
 
@@ -487,7 +491,8 @@ def write_join():
     total = sum(prog.d['segments'][s]['frames'] for s in segs)
     assert total == N, total
     lines = ['#!/bin/bash', '# Joins the captioned 1440p master of EP006 from its %d segments (stream copy, nothing re-encoded).' % len(segs),
-             '# Restore the segments first (tools/vault.py restore %s/<name> <name>), then run this in their folder.' % VM,
+             '# Restore the segments first, then run this in their folder:'] + \
+            ['#   python3 tools/vault.py restore %s %s' % (prog.d['segments'][s].get('vault', VM + '/' + s), s) for s in segs] + [
              'set -e', 'cat > segments.txt <<EOF'] + ["file '%s'" % s for s in segs] + [
              'EOF', 'ffmpeg -v error -f concat -safe 0 -i segments.txt -map 0 -c copy EP006_film_1440p_master.mkv',
              'ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets,width,height -of csv=p=0 EP006_film_1440p_master.mkv',

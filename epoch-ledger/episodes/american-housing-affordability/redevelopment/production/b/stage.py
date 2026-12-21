@@ -358,9 +358,10 @@ class Stage:
 
     def frame(self, f):
         t = f / FPS
-        eye, target, lens = keys(t, self.KEYS)
+        th = cut_hold(t, self.KEYS)
+        eye, target, lens = keys(th, self.KEYS)
         cam = craft.Cam.look(self.W, self.H, eye, target[:2], lens, target[2] if len(target) > 2 else 0.0)
-        s, dy = lift_at(self.__class__.__module__, t)
+        s, dy = lift_at(self.__class__.__module__, th)
         if s != 1.0 or dy != 0.0:
             cam = cam.lifted(s, dy)
         its = [it for it in self.items(cam, t) if it is not None]
@@ -395,6 +396,15 @@ def lift_at(module, t):
             u = u * u * (3 - 2 * u)
             return 1.0 + (s - 1.0) * u, dy * u
     return 1.0, 0.0
+
+
+def cut_hold(t, keys):
+    """A frame that falls between the two keys of a cut (less than 0.1 s apart) holds the outgoing shot's last pose,
+    so no frame is drawn from a camera halfway between two shots."""
+    for a, b in zip(keys, keys[1:]):
+        if a[0] < t < b[0] and b[0] - a[0] < 0.1:
+            return a[0]
+    return t
 
 
 def shots(keys, rng):

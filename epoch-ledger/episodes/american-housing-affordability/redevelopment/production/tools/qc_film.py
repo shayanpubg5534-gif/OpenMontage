@@ -71,7 +71,7 @@ def check():
         'count': len(segs), 'all_present': all(got), 'frames': sum(g['frames'] for g in got if g),
         'frames_expected': F.N, 'all_2560x1440_30fps': all(g and (g['width'], g['height'], g['fps']) == (2560, 1440, 30) for g in got),
         'join_tests_ok': sum(1 for g in got if g and g.get('join_test_with_previous') == 'ok'),
-        'verified_backups': sum(1 for s in segs if man.get(F.VM + '/' + s, {}).get('verified')),
+        'verified_backups': sum(1 for s in segs if man.get(prog['segments'].get(s, {}).get('vault', F.VM + '/' + s), {}).get('verified')),
         'bytes': sum(g['bytes'] for g in got if g)}
     for part in F.PARTS:
         name, a, b, label = part
@@ -81,11 +81,12 @@ def check():
         info['loudness'] = ebur(p)
         info['sync_lag_samples'] = sync(part)
         info.update(blackfreeze(p))
-        info['backup'] = bool(man.get(F.VR + '/' + os.path.basename(p), {}).get('verified'))
+        info['backup'] = bool(man.get(info.get('vault', F.VR + '/' + os.path.basename(p)), {}).get('verified'))
         rep['parts'][name] = info
         print(name, json.dumps(info))
-    rep['restore_checks'] = [restore_check(F.VM + '/' + segs[0]), restore_check(F.VM + '/' + segs[len(segs) // 2])] + \
-                            [restore_check(F.VR + '/EP006_review_1080p_%s.mp4' % p[0]) for p in F.PARTS]
+    seg_rel = [prog['segments'][s].get('vault', F.VM + '/' + s) for s in (segs[0], segs[len(segs) // 2], segs[-1])]
+    rep['restore_checks'] = [restore_check(r) for r in seg_rel] + \
+                            [restore_check(prog['parts'].get(p[0], {}).get('vault', F.VR + '/EP006_review_1080p_%s.mp4' % p[0])) for p in F.PARTS]
     print(json.dumps(rep['segments']))
     print([r['ok'] for r in rep['restore_checks']])
     json.dump(rep, open(os.path.join(QC, 'film_qc.json'), 'w'), indent=1)
