@@ -399,7 +399,8 @@ def lift_at(module, t):
             if eout > 0:
                 u = min(u, (t1 - t) / eout)
             u = u * u * (3 - 2 * u)
-            return 1.0 + (s - 1.0) * u, dy * u
+            s0 = row[6] if len(row) > 6 else 1.0                    # Dec 21: a row may ease from an earlier row's lift
+            return s0 + (s - s0) * u, dy * u
     return 1.0, 0.0
 
 

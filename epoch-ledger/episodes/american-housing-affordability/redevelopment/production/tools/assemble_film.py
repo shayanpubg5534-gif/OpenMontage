@@ -78,6 +78,9 @@ B_BAND = {7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 32, 3
 B_CUT = {3, 4, 5, 10, 13, 25, 27, 30, 32, 38, 47, 50, 55, 58, 62, 68, 74, 76, 87, 89, 92, 96, 99, 105, 109, 115, 124, 129, 150, 155, 156, 158, 162, 177, 179, 181, 185}
 # Dec 21: chunk 25 again, the gap frame at 5:24.20 holding the old shot's items (b/c2.py HOLD_ITEMS_AT): finalB/1440p_r4
 B_R4 = {25}
+# Dec 21: chunk 25 once more, the camera eased further back as AMONG THE LOWEST IN THIS DATA lands (b/lifts.json, a
+# row eased from the shot's 0.93): finalB/1440p_r5; takes precedence over B_R4
+B_R5 = {25}
 CRF, PRESET = 16, 'slow'
 CAP_PX = 52
 SEG_FRAMES = int(os.environ.get('FILM_SEG_FRAMES', 1800))   # about a minute
@@ -130,7 +133,7 @@ def chunks():
     for c in range((section_b.N + B_CHUNK - 1) // B_CHUNK):
         a = B_FIRST + c * B_CHUNK
         out.append((a, min(B_CHUNK, section_b.LAST + 1 - a),
-                    VB + ('/1440p_r4/chunks/' if c in B_R4 else '/1440p_r3/chunks/' if c in B_CUT else '/1440p_r2/chunks/' if c in B_BAND else '/1440p/chunks/')
+                    VB + ('/1440p_r5/chunks/' if c in B_R5 else '/1440p_r4/chunks/' if c in B_R4 else '/1440p_r3/chunks/' if c in B_CUT else '/1440p_r2/chunks/' if c in B_BAND else '/1440p/chunks/')
                     + 'chunk_%04d.mp4' % (c * B_CHUNK), None))
     assert out[-1][0] + out[-1][1] == N and sum(x[1] for x in out) == N
     return out

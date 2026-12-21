@@ -1,0 +1,8 @@
+Manual join tests (Dec 21), segments restored from the vault, stream copy through the concat demuxer, all streams:
+restore a_03_f04970-06625.mkv rc 0
+restore c2_00_f06626-08289.mkv rc 0
+restore c2_01_f08290-09953.mkv rc 0
+restore c2_02_f09954-11617.mkv rc 0
+join a_03_ + c2_00_: rc 0, stderr '', video packets 3320 (expected 3320)
+join c2_00 + c2_01_: rc 0, stderr '', video packets 3328 (expected 3328)
+join c2_01 + c2_02_: rc 0, stderr '', video packets 3328 (expected 3328)
