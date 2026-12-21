@@ -241,10 +241,11 @@ class Tab:
     """A split-flap tab standing on the glass, leaning back. rows: [(text, cap mm, font, weight, track)].
     Blank from `appear` until six frames before `land`, when every row flips at once and lands on `land`."""
 
-    def __init__(self, kit, rows, at, era, appear, land, gone=1e9, lean=24.0, fold=1e9, paper=False, slide=None):
+    def __init__(self, kit, rows, at, era, appear, land, gone=1e9, lean=24.0, fold=1e9, paper=False, slide=None, glow=False):
         self.at, self.era, self.appear, self.land, self.lean, self.fold = at, era, appear, land, lean, fold
         self.slide = slide                                          # (t0, t1, dx, dy): drawn off the glass, out of shot
         self.paper = paper                                          # finishing pass: cream card, dark ink (the stacks' tabs)
+        self.glow = glow                                            # Dec 21: lit from the glass below (the stacks' tabs only)
         self.gone = min(gone, fold + 0.6)                           # once laid down, it is taken off the table out of shot
         self.rows = []
         pad = 9.0
@@ -301,6 +302,8 @@ class Tab:
             front = _visible(cam, centre, N)
             irr, _ = craft.shade(craft.Mat('matte', (1.0, 1.0, 1.0)), centre[None, :], (N if front else -N)[None, :], cam.E, light)
             k = np.clip(irr[0], 0.05, 3.0)
+            if self.glow and front:                                    # Dec 21: the stacks' cream tabs catch the light table's glow
+                k = np.maximum(k, 0.82)                                # from below, so they never read as dark plates
             kk = float(np.mean(k))
             c.save()
             c.setMatrix(M)
@@ -713,15 +716,16 @@ CAM2 = [(142.26, (-380.0, 700.0, 560.0), (-420.0, -40.0, 80.0), 0.82),
         (146.90, (-521.0, 1212.0, 382.0), (-521.0, 330.0, 25.0), 1.05),
         (147.95, (-415.0, 1222.0, 436.0), (-415.0, 322.0, 28.0), 0.95),       # COST TO BUILD and LAND
         (148.70, (-411.0, 1223.0, 438.0), (-411.0, 321.0, 28.0), 0.952),
-        (150.05, (-237.0, 1231.0, 561.0), (-236.0, 300.0, 30.0), 0.858),      # all three, the queue whole (r2's wide)
-        (151.45, (-235.0, 1230.0, 560.0), (-235.0, 300.0, 30.0), 0.86),
-        (152.78, (-231.0, 1226.0, 558.0), (-234.0, 300.0, 30.0), 0.865),
+        # Dec 21: the wide is 45 mm further left and a touch wider (r2 fin left COST TO BUILD about 4% from the left edge)
+        (150.05, (-282.0, 1231.0, 561.0), (-281.0, 300.0, 30.0), 0.842),      # all three, the queue whole (r2's wide)
+        (151.45, (-280.0, 1230.0, 560.0), (-280.0, 300.0, 30.0), 0.844),
+        (152.78, (-276.0, 1226.0, 558.0), (-279.0, 300.0, 30.0), 0.849),
         # r2 (motion review): cut on "Any" to the post and its tag, a slow push while it rises a notch a word, and cut
         # back to the wide on "and the film" (the 0.5 s swoop flew through the buyers' queue)
         (152.80, (-478.0, 470.0, 286.0), (-440.0, -150.0, 125.0), 0.80),     # the post and its tag, big
         (155.18, (-492.0, 425.0, 262.0), (-440.0, -150.0, 125.0), 0.80),
-        (155.20, (-235.0, 1230.0, 560.0), (-235.0, 300.0, 30.0), 0.86),
-        (157.56, (-231.0, 1226.0, 558.0), (-234.0, 300.0, 30.0), 0.865),
+        (155.20, (-280.0, 1230.0, 560.0), (-280.0, 300.0, 30.0), 0.844),
+        (157.56, (-276.0, 1226.0, 558.0), (-279.0, 300.0, 30.0), 0.849),
         # r2: cut on "In years of pay" to the house, its price and the first year of pay; no empty glass
         (157.58, (-120.0, 780.0, 420.0), (-40.0, -300.0, 95.0), 0.86),
         (160.10, (-112.0, 772.0, 416.0), (-40.0, -300.0, 95.0), 0.865),
@@ -769,9 +773,10 @@ class Scene:
         self.stack_tabs = {}
         for era, (sx, sy, yrs, land) in STACKS.items():
             appear = EIGHTIES + 0.45 if era == '1981' else land - 0.9      # r2: 1981's stands blank in its place from "eighties"
-            # finishing pass: cream tabs that say what they count, so they are not read as the clock's black readings
-            self.stack_tabs[era] = Tab(kit, [('%.1f YEARS' % yrs, 21.0, F_CUT, 800, 0.06), ('OF PAY' + DOT + era, 11.5, F_LABB, None, 0.10)],
-                                       (sx, sy + 96.0, -3.0), era, appear, land, paper=True)
+            # finishing pass: cream tabs that say what they count, so they are not read as the clock's black readings;
+            # Dec 21: OF INCOME (the heading's and the narration's word, r2 said OF PAY), a larger second line
+            self.stack_tabs[era] = Tab(kit, [('%.1f YEARS' % yrs, 21.0, F_CUT, 800, 0.06), ('OF INCOME' + DOT + era, 13.0, F_LABB, None, 0.08)],
+                                       (sx, sy + 96.0, -3.0), era, appear, land, paper=True, glow=True)
         self.index = []
         for i, (word, x) in enumerate(INDEX):
             p, w = kit.text(word, 0, 0, 25.0, F_LABB, None, 'c', 0.10)

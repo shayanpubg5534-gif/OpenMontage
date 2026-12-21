@@ -16,6 +16,9 @@ FONTS = os.path.join(os.path.dirname(HERE), 'fonts')
 F_TAG = os.path.join(FONTS, 'Inter-SemiBold.otf')
 F_NOTE = os.path.join(FONTS, 'Inter-Medium.otf')
 FADE = 0.35
+# Dec 21: in Section A (the opening and chapter 1, with its bright roofs, lit glass and blueprint) the soft dark ground
+# behind a tag and the glyph halo are deeper; chapters 2 to 6, on darker tables, keep the values they were assembled with
+A_END = 220.87
 GRADE = {'RECORD': (236, 226, 204), 'MEASURED': (236, 226, 204), 'MODEL': (242, 198, 109), 'ILLUSTRATION': (132, 214, 204)}
 
 SPRINGVILLE = 'Springville, Utah, 2022  ·  Carol M. Highsmith  ·  Library of Congress'
@@ -81,9 +84,9 @@ def draw(arr, t):
         tw = sum(ft.getlength(ch) for ch in tag) + 3.2 * k * (len(tag) - 1)
         nw = fn.getlength(note)
         sh = Image.new('L', im.size, 0)
-        ImageDraw.Draw(sh).rounded_rectangle((x0 - 30 * k, y0 - 26 * k, x0 + max(tw + 40 * k, nw) + 34 * k, y0 + 86 * k), radius=int(30 * k), fill=int(150 * al))
+        ImageDraw.Draw(sh).rounded_rectangle((x0 - 30 * k, y0 - 26 * k, x0 + max(tw + 40 * k, nw) + 34 * k, y0 + 86 * k), radius=int(30 * k), fill=int((190 if t < A_END else 150) * al))
         sh = sh.filter(ImageFilter.GaussianBlur(26 * k))
-        im = Image.composite(Image.new('RGBA', im.size, (8, 7, 6, 255)), im, Image.fromarray((np.asarray(sh) * 0.62).astype(np.uint8)))
+        im = Image.composite(Image.new('RGBA', im.size, (8, 7, 6, 255)), im, Image.fromarray((np.asarray(sh) * (0.74 if t < A_END else 0.62)).astype(np.uint8)))
         ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
         g = GRADE.get(tag, (236, 226, 204))
@@ -97,7 +100,7 @@ def draw(arr, t):
         bx = (0, 0, min(W, int(x0 + max(tw + 40 * k, nw) + 80 * k)), min(H, int(y0 + 110 * k)))
         a = ov.crop(bx).getchannel('A').filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(3.0 * k))
         reg = im.crop(bx)
-        reg = Image.composite(Image.new('RGBA', reg.size, (8, 7, 6, 255)), reg, Image.fromarray((np.asarray(a) * 0.70).astype(np.uint8)))
+        reg = Image.composite(Image.new('RGBA', reg.size, (8, 7, 6, 255)), reg, Image.fromarray((np.asarray(a) * (0.80 if t < A_END else 0.70)).astype(np.uint8)))
         im.paste(reg, bx[:2])
         im = Image.alpha_composite(im, ov)
     return np.asarray(im.convert('RGB'))

@@ -66,6 +66,9 @@ VR = VB + '/review_1080p' + SUFFIX
 A_LOCAL = os.path.join(common.PJ, 'redevelopment', 'section_a', 'work', '2560x1440')
 FIN = {27, 28, 35, 36, 37, 38, 39, 40, 41, 42, 50, 51, 52, 53, 54, 55}
 FIX = {25}
+# Dec 21 Section A pass: the stacks' tabs (OF INCOME, lit from the glass) and the ingredients' wide a step left:
+# finalA/1440p_r3/chunks; these take precedence over every earlier Section A folder
+A_R3 = {37, 38, 39, 40, 41, 42, 50, 51, 52, 53, 54, 55}
 R2_CHANGED = {2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 25, 26, 27, 28, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
               50, 51, 52, 53, 54, 55}
 # chapters 2 to 6, rendered again with the caption-band lifts (b/lifts.json, commit a723581): finalB/1440p_r2/chunks
@@ -111,7 +114,9 @@ def chunks():
     for c in range((A_N + A_CHUNK - 1) // A_CHUNK):
         a = c * A_CHUNK
         name = 'chunk_%04d.mp4' % a
-        if c in FIN:
+        if c in A_R3:
+            rel = VA + '/1440p_r3/chunks/' + name
+        elif c in FIN:
             rel = VA + '/1440p_fin/chunks/' + name
         elif c in FIX:
             rel = VA + '/1440p_r2/chunks_fix/' + name
