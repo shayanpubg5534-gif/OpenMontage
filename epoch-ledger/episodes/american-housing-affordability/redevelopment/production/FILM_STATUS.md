@@ -1,50 +1,43 @@
 # EP006 full production: status and recovery
 
-Last updated Dec 20, 13:25 UTC. Authorization: `USER_NOTES_2026-12-20_full_production.md`.
+Last updated Dec 21, 2026. Authorization: `USER_NOTES_2026-12-20_full_production.md`; the Section A brief of Dec 21:
+`USER_NOTES_2026-12-21_section_a.md`. QC: `FILM_QC_REPORT.md`. Phone access: `ANDROID_ACCESS.md`. Every backup:
+`RECOVERY_INDEX.md`.
 
-## Where things stand
+## Final state
 
-| Step | State | Where |
+The film (0:00 to 16:06.5, 28,995 frames, 30 fps) is complete and delivered:
+
+- the captioned master, native 2560 x 1440, x264 slow CRF 16 with the film mix as FLAC, in 18 segments that join by
+  stream copy (`join_master.sh`, `MASTER_SEGMENTS.json`); every segment is a verified backup;
+- the upload edition, one continuous MP4 (2560 x 1440, 30 fps, H.264 about 12 Mbit/s, AAC 256k), made from those
+  segments by `tools/upload_edition.py`, backed up whole and delivered as byte parts (`UPLOAD_EDITION.json`);
+- six phone review parts (1920 x 1080, one per chapter, Section A as part a), captions (SRT, VTT), the film mix.
+
+## The passes, and which one counts
+
+| Pass | What changed | State |
 |---|---|---|
-| Section A picture (0:00 to 3:40.87, 56 chunks) | Done, every chunk a verified backup | `finalA/1440p_fin/chunks` (16), `finalA/1440p_r2/chunks_fix` (chunk 25), `finalA/1440p_r2/chunks` (other r2 chunks), `finalA/1440p/chunks` (r1, unchanged); the mapping is in `tools/assemble_film.py` |
-| Chapters 2 to 6 scenes | Done, code c32e6f9 | `b/c2.py` to `b/c6.py`, `b/stage.py`, `section_b.py` |
-| Chapters 2 to 6 picture (187 chunks) | Rendering at 2560 x 1440 since 12:42, about 26 chunks an hour | `finalB/1440p/chunks`; progress `/dev/shm/w/progress_B.json`, log `/dev/shm/w/logs/render_B.log` |
-| Chapters 2 to 6 sound | Done: effects (`sound/fx_b.py`), score (`sound/score_b.py`), mix (`sound/mix_b.py`) | `finalB/sound/mix/` (mix, stems, report) |
-| Film mix (0 to 966.5 s) | Done: Section A's approved mix (`sound_r2b`) then chapters 2 to 6, sample for sample; -16.1 LUFS, AAC 192k true peak -4.2 dBTP | `finalB/sound/mix/film_mix.flac` |
-| Captions | Chapters 2 to 6 re-paged by rule (`captions.repage`); SRT and VTT from `tools/assemble_film.py srt` | `/dev/shm/w/film/EP006_captions.srt`, `.vtt` |
-| Film assembly | Chained: `/dev/shm/w/launch_film.sh` waits for the render, checks 187 of 187 verified, then runs `tools/assemble_film.py run` | log `/dev/shm/w/logs/film.log`; output `/dev/shm/w/film/` |
-| QC | `tools/qc_film.py check` and `sheets` after assembly | `qc/film_qc.json`, `qc/film_sheet_N.jpg` |
+| r1 | first full assembly | superseded (one-frame caption-box blanks) |
+| r2 | chained caption pages, caption-band lifts in chapters 2 to 6 | superseded (35 one-frame flashes at cuts, AVERAGED TOGETHER under the captions) |
+| r3 | cut hold (`stage.cut_hold`), lifts at 3:56 to 4:03; Section A Dec 21 pass (stack tabs, the ingredients' wide, deeper tag ground) | final for every segment but c2_01 |
+| r4 | c2_01: the gap frame at 5:24.20 holds the old shot's items (`HOLD_ITEMS_AT`) | superseded by r5 |
+| r5 | c2_01 again: also the lift at 5:21 that clears AMONG THE LOWEST IN THIS DATA from the caption box | final |
 
-## Master format
+Nothing of an earlier pass was overwritten: each has its own folders in the vault (`RECOVERY_INDEX.md`).
 
-The captioned master is native 2560 x 1440, 30 fps, x264 slow CRF 16 with the film mix as FLAC, written in segments of
-about a minute inside each chapter (Section A's r1 master used CRF 14; the whole film at 14 would be about 9 GB, more than
-memory can hold beside its sources). Each segment is checked, joined to the previous one by stream copy as a test, backed
-up and verified in `finalB/master_1440p/`, then removed locally. `join_master.sh` (written with `MASTER_SEGMENTS.json` at
-the end) restores nothing itself; it joins the restored segments into one file without re-encoding.
+## Lessons kept
 
-The phone copy is one MP4 per chapter (1920 x 1080, about 3 Mbps, AAC 192k), each under 90 MB, backed up in
-`finalB/review_1080p/`.
+- The container is reclaimed when the session is idle with nothing tracked running: a long job needs a tracked
+  background watcher (re-armed every 2 hours) and a fallback check-in.
+- Every step resumes from verified work: chunks from the manifest, segments from `progress.json`.
+- A watcher's pattern must match only its own pipeline's final line (one matched an earlier pipeline's "pipeline done").
 
-## How to resume after an interruption
+## To rebuild anything in a fresh container
 
-Environment first (see `SECTION_A_STATUS.md`): the code clone in `/dev/shm/w/code`, the vault clone in `/dev/shm/w/rr`,
-and for renders the skia paths:
-
-```bash
-export LD_LIBRARY_PATH=/home/user/el_lab/showcase_lib/eglshim PYTHONPATH=/home/user/el_lab/showcase_lib TMPDIR=/dev/shm/w/tmp
-```
-
-1. Render: run the dispatcher again with the same arguments. It skips chunks that are already verified backups.
-
-```bash
-python3 tools/render_dispatch.py --section b --size 2560x1440 --max 3 --drop-local 1 --vault-dir ep006-housing/redevelopment/finalB/1440p/chunks --progress /dev/shm/w/progress_B.json --label B --log /dev/shm/w/logs/render_B.log
-```
-
-2. Film mix, if `/dev/shm/w/sound_b/mix/film_mix.flac` is gone: restore it (`tools/vault.py restore ep006-housing/redevelopment/finalB/sound/mix/film_mix.flac /dev/shm/w/sound_b/mix/film_mix.flac`).
-3. Assembly: `python3 tools/assemble_film.py run`. It reads `/dev/shm/w/film/progress.json` and skips segments and
-   phone parts already backed up; a chapter whose phone part is unfinished is decoded again from its start.
-4. QC: `python3 tools/qc_film.py check`, then `python3 tools/qc_film.py sheets`.
-
-Never delete a remote backup or the recovery manifest. Local copies may be removed only after their backup is verified
-(standing authorization of Dec 20).
+1. Clone the renders repository (sparse) and this branch; `tools/vault.py restore REL DEST` downloads and checks any
+   backed-up file against the manifest's SHA-256.
+2. The master: restore the 18 segments listed in `join_master.sh`, then run it (stream copy, no re-encode).
+3. A changed scene: `tools/render_dispatch.py` with a new `--vault-dir`, a new chunk set in `tools/assemble_film.py`,
+   then `tools/assemble_film.py run` with a new `FILM_VAULT_SUFFIX` after clearing the affected segments from
+   `progress.json`.
