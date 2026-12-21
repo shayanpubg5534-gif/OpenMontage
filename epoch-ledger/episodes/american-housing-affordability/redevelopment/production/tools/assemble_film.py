@@ -23,7 +23,8 @@ the machine's memory (files in /dev/shm count against it) cannot hold it beside 
 Chunk sources (verified entries of the recovery manifest):
   Section A: the 16 chunks rendered after the final fixes (finalA/1440p_fin/chunks), chunk 25 (finalA/1440p_r2/
   chunks_fix), the other r2 chunks (finalA/1440p_r2/chunks), and r1's for the rest (finalA/1440p/chunks), as listed in
-  SECTION_A_STATUS.md; chapters 2 to 6: finalB/1440p/chunks.
+  SECTION_A_STATUS.md; chapters 2 to 6: finalB/1440p_r2/chunks for the 115 chunks in B_BAND (caption-band lifts),
+  finalB/1440p/chunks for the rest.
 """
 import hashlib
 import json
@@ -67,6 +68,8 @@ FIN = {27, 28, 35, 36, 37, 38, 39, 40, 41, 42, 50, 51, 52, 53, 54, 55}
 FIX = {25}
 R2_CHANGED = {2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 25, 26, 27, 28, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
               50, 51, 52, 53, 54, 55}
+# chapters 2 to 6, rendered again with the caption-band lifts (b/lifts.json, commit a723581): finalB/1440p_r2/chunks
+B_BAND = {7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 50, 51, 52, 53, 54, 55, 56, 57, 58, 62, 63, 64, 65, 66, 67, 68, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 147, 148, 149, 150, 151, 152, 153, 154, 155, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179}
 CRF, PRESET = 16, 'slow'
 CAP_PX = 52
 SEG_FRAMES = int(os.environ.get('FILM_SEG_FRAMES', 1800))   # about a minute
@@ -116,7 +119,8 @@ def chunks():
         out.append((a, min(A_CHUNK, A_N - a), rel, os.path.join(A_LOCAL, name)))
     for c in range((section_b.N + B_CHUNK - 1) // B_CHUNK):
         a = B_FIRST + c * B_CHUNK
-        out.append((a, min(B_CHUNK, section_b.LAST + 1 - a), VB + '/1440p/chunks/chunk_%04d.mp4' % (c * B_CHUNK), None))
+        out.append((a, min(B_CHUNK, section_b.LAST + 1 - a),
+                    VB + ('/1440p_r2/chunks/' if c in B_BAND else '/1440p/chunks/') + 'chunk_%04d.mp4' % (c * B_CHUNK), None))
     assert out[-1][0] + out[-1][1] == N and sum(x[1] for x in out) == N
     return out
 
