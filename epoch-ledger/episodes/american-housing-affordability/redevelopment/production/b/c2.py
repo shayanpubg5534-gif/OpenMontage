@@ -146,6 +146,7 @@ def _cams():
 class Scene(Stage):
     RANGE = (T0, T1)
     KEYS = _cams()
+    HOLD_ITEMS_AT = (324.176,)      # Dec 21: the contract and its stamp wait for the cut (no flash at 5:24.20)
 
     def __init__(self, W=1920, H=1080):
         super().__init__(W, H)

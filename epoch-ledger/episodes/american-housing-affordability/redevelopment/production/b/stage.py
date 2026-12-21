@@ -356,6 +356,8 @@ class Stage:
     def post(self, L, cam, t):
         return L
 
+    HOLD_ITEMS_AT = ()
+
     def frame(self, f):
         t = f / FPS
         th = cut_hold(t, self.KEYS)
@@ -364,9 +366,12 @@ class Stage:
         s, dy = lift_at(self.__class__.__module__, th)
         if s != 1.0 or dy != 0.0:
             cam = cam.lifted(s, dy)
-        its = [it for it in self.items(cam, t) if it is not None]
-        L = self.lt.light(cam, lambda c, th: self.flat(c, t, th), its, self.look(t))
-        L = self.post(L, cam, t)
+        # Dec 21: at the cuts listed in HOLD_ITEMS_AT (outgoing key times) the gap frame holds the items, the flat
+        # pictures and the light as well, so no thing of the next shot shows in the old shot (c2's cut at 5:24.20)
+        ti = th - 1e-3 if any(abs(th - k) < 1e-6 for k in self.HOLD_ITEMS_AT) else t     # just before: c2 switches on the key
+        its = [it for it in self.items(cam, ti) if it is not None]
+        L = self.lt.light(cam, lambda c, th: self.flat(c, ti, th), its, self.look(ti))
+        L = self.post(L, cam, ti)
         tg = np.array((target[0], target[1], target[2] if len(target) > 2 else 0.0))
         fz = float((tg - cam.E) @ cam.f)
         return self.lt.finish(L, f, fz)
