@@ -420,7 +420,7 @@ class Night(World):
             self.rect(2.42, x - 0.03, x + 0.03, 0, 0.3, (150, 146, 134), tile=120)
             self.rect(2.40, x - 0.62, x + 0.62, 0.16, 0.86, (22, 28, 38), r=0.05, light=0.95)
             self.lamps('6.1%', x, 0.34, 2.38, 0.38, CORAL, g=1.35 * buy)
-        self.print(0.180, 0.222, 0.32, 0.135, [('WARM WINDOWS', 0.046, STEN, (176, 96, 20), 0.31), ('A RATE UNDER 4%', 0.034, INTER, INK, 0.75)], d=t - w(N1, 'cheap') + 0.1, up=0.4, threads=True, light=0.85)
+        self.print(0.180, 0.222, 0.32, 0.135, [('WARM WINDOWS', 0.046, STEN, (120, 48, 6), 0.31), ('A RATE UNDER 4%', 0.034, INTER, INK, 0.75)], d=t - w(N1, 'cheap') + 0.1, up=0.4, threads=True, light=0.85)
         if t < T61 - 0.25:
             half = t > THALF - 0.6
             self.board(0.735, 0.195, 0.46, 0.225, [('ABOUT HALF' if half else 'ALMOST 2 IN 3', 0.082, STEN, GOLD, 1.2, 0.37), ('OF MORTGAGES, MID-2026' if half else 'OF MORTGAGES, END OF 2021', 0.032, INTER, CREAM, 0.95, 0.79)],
@@ -523,7 +523,7 @@ class Young(World):
                 px, py = po['pelvis']
                 self.key(px + 0.32, py + 0.80 - 0.35 * (1 - ka[i]), 0.30, fr, ka[i])
         if t < T37 - 0.6:
-            self.print(0.760, 0.215, 0.42, 0.170, [('EACH PERSON = 10 HOUSEHOLDS', 0.036, INTER, INK, 0.31), ('A KEY = THEY OWN THEIR HOME', 0.036, INTER, (176, 96, 20), 0.71)], d=t - TU + 0.2, up=0.4, threads=True, a=1 - ss((t - T37 + 0.95) / 0.3))
+            self.print(0.760, 0.215, 0.42, 0.170, [('EACH PERSON = 10 HOUSEHOLDS', 0.036, INTER, INK, 0.31), ('A KEY = THEY OWN THEIR HOME', 0.036, INTER, (120, 48, 6), 0.71)], d=t - TU + 0.2, up=0.4, threads=True, a=1 - ss((t - T37 + 0.95) / 0.3))
         self.board(0.250, 0.250, 0.40, 0.225, [('ABOUT 41%', 0.082, STEN, GOLD, 1.2, 0.37), ('OWNED THEIR HOME, 1982', 0.034, INTER, CREAM, 0.95, 0.79)], d=t - T41 + 0.35, on=t - T41)
         self.board(0.750, 0.250, 0.40, 0.225, [('ABOUT 37%', 0.082, STEN, TEAL, 1.2, 0.37), ('OWNED THEIR HOME, 2025', 0.034, INTER, CREAM, 0.95, 0.79)], d=t - T37 + 0.35, on=t - T37)
         return self.done(f)
