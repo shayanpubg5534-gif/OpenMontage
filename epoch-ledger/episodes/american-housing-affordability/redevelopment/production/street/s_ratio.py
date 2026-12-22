@@ -161,7 +161,7 @@ class Decades(World):
         self.a.draw(self, t, 0.1, light=(0.95, 0.88, 0.80), rim=0.7)
         self.b.draw(self, t, 0.1, light=(0.95, 0.88, 0.80), rim=0.7, side=-1)
         self.print(0.285, 0.212, 0.47, 0.140, [('THE CORD = 100', 0.040, STEN, INK, 0.29), ('ONE NEW HOME PER NEW HOUSEHOLD', 0.033, INTER, INK, 0.72)], d=t - C1 - 0.1, up=0.4, threads=True)
-        self.board(0.835, 0.185, 0.28, 0.165, [('LOWEST OF THE FIVE', 0.046, STEN, CORAL, 1.1, 0.5)], d=t - T_LOW + 0.05, on=t - T_LOW - 0.30)
+        self.board(0.835, 0.185, 0.29, 0.165, [('LOWEST OF THE FIVE', 0.044, STEN, CORAL, 1.1, 0.5)], d=t - T_LOW + 0.05, on=t - T_LOW - 0.30)
         return self.done(f)
 
 
@@ -224,7 +224,7 @@ class Gate(World):
                     c_.drawLine(r.left() + 0.03 * s, r.top() + 0.09 * s, r.right() - 0.08 * s, r.top() + 0.09 * s, self.th.flat((0.2, 0.2, 0.2), 0.6, stroke=0.012 * s))
                     c_.restore()
                 self.card(z - 0.02, note, (wr[0] - 0.3, wr[0] + 0.3, wr[1] - 0.1, wr[1] + 0.4), light=1.0)
-        self.print(0.5, 0.165, 0.40, 0.105, [('FEWER HOMES CAN MEAN HIGHER PRICES', 0.036, STEN, INK, 0.5)], d=t - T_PUSH + 0.5, up=0.4, threads=True)
+        self.print(0.5, 0.165, 0.42, 0.110, [('FEWER HOMES CAN MEAN HIGHER PRICES', 0.034, INTER, INK, 0.5)], d=t - T_PUSH + 0.5, up=0.4, threads=True)
         return self.done(f)
 
     def ghost_tag(self, x, h, z, a):
@@ -298,7 +298,7 @@ class Post(World):
         if a > 0:
             y = 1.52
             self.rect(0.30, -1.06, 1.12, y - 0.34, y + 0.20, (70, 74, 82), r=0.02, light=0.9 * a)
-            self.ink('NOT A SHORTAGE COUNT', 0.03, y - 0.155, 0.29, 0.168, (240, 236, 226), light=1.0, a=a)
+            self.ink('NOT A SHORTAGE COUNT', 0.03, y - 0.142, 0.29, 0.142, (240, 236, 226), light=1.0, a=a)
         self.a.draw(self, t, 0.0, light=(0.94, 0.84, 0.72), rim=0.8)
         self.print(0.745, 0.225, 0.44, 0.175, [('SHORTAGE ESTIMATES', 0.050, STEN, INK, 0.32), ('NONE CLEARED OUR CHECKS', 0.034, INTER, RED, 0.74)], d=t - T_NONE + 0.1, up=0.4, threads=True)
         return self.done(f)

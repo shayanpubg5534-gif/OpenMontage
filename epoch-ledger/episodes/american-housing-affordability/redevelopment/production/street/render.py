@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every new street scene, in pieces, a few at a time.
 
-    render.py W H OUTDIR [--jobs N] [--only NAME,...] [--piece FRAMES]
+    render.py W H OUTDIR [--jobs N] [--only NAME,...] [--piece FRAMES] [--span F0-F1 (only the pieces that touch these frames)]
 
 Pieces already finished (checked by frame count when they were written) are kept, so the run can be stopped and resumed.
 """
@@ -27,7 +27,7 @@ def split(n, i, k):
 
 def main():
     a = sys.argv[1:]
-    opt = {k: a[a.index(k) + 1] for k in ('--jobs', '--only', '--piece') if k in a}
+    opt = {k: a[a.index(k) + 1] for k in ('--jobs', '--only', '--piece', '--span') if k in a}
     W, H, out = a[0], a[1], a[2]
     os.makedirs(out, exist_ok=True)
     jobs, piece = int(opt.get('--jobs', 4)), int(opt.get('--piece', 260))
@@ -37,7 +37,11 @@ def main():
             continue
         n = f1 - f0 + 1
         k = max(1, round(n / piece))
+        lo, hi = (int(v) for v in opt.get('--span', '0-99999999').split('-'))
         for i in range(k):
+            x, y = split(n, i, k)
+            if f0 + y <= lo or f0 + x > hi:
+                continue
             todo.append((name, cmd, i, k, os.path.join(out, '%s_%02d_%02d.mp4' % (name, i, k))))
 
     def one(j):

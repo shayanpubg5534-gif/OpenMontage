@@ -27,6 +27,24 @@ CUT = {'relay': (-5, 5200), 'tap': (-4, 2600), 'slide': (-4, 4200), 'heavy': (-5
        'tick': (-3, 4600), 'rustle': (-2, 5000), 'chalk': (-1, 5200)}
 
 
+def moved(ev):
+    """What the picture changes of December 22 (evening) do to the sounds: the investor passage and the wall scene."""
+    out = []
+    for e in ev:
+        t, act = e[0], e[1]
+        if act in ('a card: LOWEST SINCE 1972', 'THE SIX GAO CHOSE lights', 'of all houses', 'twenty-five in Atlanta', 'four', 'to twenty-two') or 802.5 < t < 802.8:
+            continue
+        if 816.9 < t < 817.2:                                              # the last board of the passage comes on its number
+            e = [t + 0.50] + e[1:]
+        out.append(e)
+    new = lambda t, act, s, g, pan=0.0: out.append([t, act, dict(sound=s, gain_db=g, pan=pan, pair=False), 'town' if t > 700 else 'lock'])
+    new(793.55, 'one house in the four', 'window_on', -2.0, -0.2)
+    new(812.70, 'Seattle', 'window_on', -4.0, -0.4)
+    new(813.30, 'Jacksonville', 'window_on', -2.0, 0.4)
+    new(496.42, 'he hitches the box up', 'bundle', -9.0, -0.2)
+    return sorted(out, key=lambda q: q[0])
+
+
 def calm(ev, steps='few'):
     out, knocks, last, lit = [], {}, {}, -9
     for e in ev:
@@ -103,6 +121,6 @@ if __name__ == '__main__':
         ev = cap(ev, a[a.index('--cap') + 1])
     else:
         n = len(ev)
-        ev = calm(ev, a[a.index('--steps') + 1] if '--steps' in a else 'few')
+        ev = calm(moved(ev), a[a.index('--steps') + 1] if '--steps' in a else 'few')
         print(n, 'effects before,', len(ev), 'now;', sum(1 for q in ev if q[2]['sound'] == 'footstep'), 'footsteps')
     json.dump(ev, open(a[1], 'w'), indent=0)

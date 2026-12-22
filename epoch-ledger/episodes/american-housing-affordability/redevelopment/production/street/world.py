@@ -632,9 +632,9 @@ class World:
             if hh < BL - 1e-3:
                 self.card(z, lambda c, X, s, y=y, hh=hh: c.drawLine(*X(x - wd / 2, y + hh), *X(x + wd / 2, y + hh), th.flat((1, 0.96, 0.85), 0.6, stroke=3 * self.k)), (x - wd / 2, x + wd / 2, y + hh - 0.02, y + hh + 0.02), shadow=None)
             if lab and hh > 0.8 * BL:
-                self.ink('1 YEAR' if i == 0 else str(i + 1), x - wd / 2 + (0.50 if i == 0 else 0.24), y + 0.19, z - 0.01, 0.20, a=0.80, light=1.0 * 0.85)
+                self.ink('1 YEAR' if i == 0 else str(i + 1), x - wd / 2 + (0.14 if i == 0 else 0.24), y + 0.19, z - 0.01, 0.20, a=0.80, light=1.0 * 0.85, align='l' if i == 0 else 'c', maxw=0.70 if i == 0 else None)
                 if i == 0:
-                    self.ink(lab, x + 0.36, y + 0.215, z - 0.01, 0.125, font=INTER, a=0.80, light=0.85)
+                    self.ink(lab, x + wd / 2 - 0.10, y + 0.215, z - 0.01, 0.118, font=INTER, a=0.80, light=0.85, align='r')
             y += hh
             i += 1
         return n * BL

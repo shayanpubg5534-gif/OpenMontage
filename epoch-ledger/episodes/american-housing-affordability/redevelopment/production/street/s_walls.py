@@ -178,15 +178,16 @@ class Scene(World):
         # what the walls are, in numbers
         if t < T_BACK:
             g = 1 - ss((t - T_BACK + 0.5) / 0.4)
+            # every figure on the left, in the sky over the couple: the house and its door stay clear
             if t < T_OTHER + 0.2 + LEAVE:
-                q = t - T_OTHER - 0.2
-                self.board(0.800, 0.250, 0.30, 0.225, [('ABOUT 20.5%', 0.088, STEN, GOLD, 1.0, 0.38), ('OF INCOME  \u00b7  2020', 0.030, INTER, CREAM, 0.85, 0.78)], d=t - T_205 + 0.30, on=t - T_205, out=q)
-                self.print(0.215, 0.200, 0.32, 0.095, [('LOWEST SINCE 1972', 0.042, STEN, INK, 0.5)], d=t - T_LOW + 0.1, up=0.3, a=1 - ss((t - T_31 + 1.6) / 0.3))
-                self.print(0.215, 0.225, 0.32, 0.150, [('ABOUT 3.1%', 0.056, STEN, RED, 0.36), ('AVERAGE RATE  \u00b7  2021', 0.028, INTER, INK, 0.76)], d=t - T_31 + 0.25, up=0.35, out=q)
+                low = t > T_LOW - 0.05
+                self.board(0.200, 0.240, 0.33, 0.225, [('ABOUT 20.5%', 0.088, STEN, GOLD, 1.0, 0.38), ('LOWEST SINCE 1972' if low else 'OF INCOME  \u00b7  2020', 0.032, INTER, GOLD if low else CREAM, 1.0 if low else 0.85, 0.78)],
+                           d=t - T_205 + 0.30, on=t - T_205, out=t - T_31 + 0.55)
+                self.print(0.200, 0.225, 0.32, 0.165, [('ABOUT 3.1%', 0.060, STEN, RED, 0.36), ('AVERAGE RATE  \u00b7  2021', 0.030, INTER, INK, 0.76)], d=t - T_31 + 0.15, up=0.35, out=t - T_OTHER - 0.2)
             else:
-                self.board(0.780, 0.250, 0.38, 0.235, [('ALMOST 4.9 YEARS', 0.078, STEN, CREAM, 1.0, 0.36), ('OF INCOME, FOR THE MEDIAN NEW HOME', 0.028, INTER, CREAM, 0.85, 0.76)], d=t - T_49 + 0.30, on=t - T_49, out=t - T_BACK + 0.40)
+                self.board(0.200, 0.228, 0.36, 0.210, [('ALMOST 4.9 YEARS', 0.074, STEN, CREAM, 1.0, 0.36), ('OF INCOME, FOR THE MEDIAN NEW HOME', 0.029, INTER, CREAM, 0.9, 0.76)], d=t - T_49 + 0.30, on=t - T_49, out=t - T_BACK + 0.40)
         elif not two:
-            self.print(0.785 if t < T_63 - 2.4 else 0.205, 0.235, 0.32, 0.170, [('ABOUT +52%', 0.066, STEN, RED, 0.36), ('HOME PRICES, 2020 TO 2025', 0.028, INTER, INK, 0.77)], d=t - T_52 + 0.25, up=0.4, threads=True, out=t - T_63 - 1.85)
+            self.print(0.785, 0.235, 0.32, 0.170, [('ABOUT +52%', 0.066, STEN, RED, 0.36), ('HOME PRICES, 2020 TO 2025', 0.028, INTER, INK, 0.77)], d=t - T_52 + 0.25, up=0.4, threads=True, out=t - T_63 + 2.75)
             self.board(0.800, 0.225, 0.32, 0.215, [('3.1%  \u2192  6.3%', 0.074, STEN, CORAL, 1.15, 0.38), ('AVERAGE RATE, 2021 TO 2025', 0.028, INTER, CREAM, 0.85, 0.78)], d=t - T_63 + 0.55, on=t - T_63, out=t - T_63 - 1.85)
         if two:
             self.sheets(t)
