@@ -78,7 +78,7 @@ class Scene(World):
         return self.path([(387.2, *A), (T_DROP + 1.4, *((0.05, 1.52, -7.0), 0.92, 0.472)), (T_OTHER, *B, 'lin'), (T_OTHER + 1.8, *U), (T_BACK - 0.4, (-0.56, 1.50, -5.5), 0.92, 0.398, 'lin'),
                           (T_BACK + 1.4, (0.10, 1.52, -6.9), 0.92, 0.468), (T_63 + 2.2, (0.16, 1.52, -6.6), 0.92, 0.462, 'lin'), (T_63 + 3.2, tuple(lerp(p, q, V) for p, q in zip((0.42, 1.5, -6.9), (0.46, 1.5, -6.6))), 0.92, lerp(0.468, 0.462, V)), (460, (0.46, 1.5, -6.6), 0.92, 0.462, 'lin')], t)
 
-    def wall(self, x0, x1, h, name, words, col, glow):
+    def wall(self, x0, x1, h, name, words, col, glow, plate=1.0):
         """A brick wall that crosses the way: its near end, the side that faces the camera's axis, and its top."""
         th = self.th
         key = 'wall%s' % name
@@ -126,9 +126,11 @@ class Scene(World):
         # the name, on a pale card let into the wall
         ch = 0.62
         yt = min(h - 0.16, 1.30)
-        self.rect(Z0 - 0.02, x0 + 0.07, x1 - 0.07, yt - ch, yt, (236, 226, 202), r=0.02, edge=0.6, light=0.92)
+        if plate < 0.01:
+            return
+        self.rect(Z0 - 0.02, x0 + 0.07, x1 - 0.07, yt - ch, yt, tuple(int(c0 + (c1 - c0) * plate) for c0, c1 in zip(col, (236, 226, 202))), r=0.02, edge=0.6 * plate, light=0.92)
         for i, s in enumerate(words):
-            self.ink(s, (x0 + x1) / 2, yt - (0.265 if i == 0 else 0.51), Z0 - 0.02, 0.165 if len(s) < 8 else 0.155, light=1.0)
+            self.ink(s, (x0 + x1) / 2, yt - (0.265 if i == 0 else 0.51), Z0 - 0.02, 0.165 if len(s) < 8 else 0.155, light=1.0, a=plate)
 
     def frame(self, f):
         t = f / FPS
@@ -160,7 +162,8 @@ class Scene(World):
                 pt.setShader(grad([q[0], q[3]], [(0.0, (0.55, 0.36, 0.17)), (0.75, (0.20, 0.13, 0.06)), (1.0, (0, 0, 0))]))
                 c.drawPath(poly(q), pt)
             th.glow(beam, blur=26 * k, gain=0.55 * open_, box=bounds(q, 90 * k))
-        self.wall(*W2, hp, 'p', ('MONTHLY', 'PAYMENT'), (186, 104, 78), 1.0)
+        # its name goes to the two sheets, which carry the same words
+        self.wall(*W2, hp, 'p', ('MONTHLY', 'PAYMENT'), (186, 104, 78), 1.0, 1 - ss((t - T_33 + 0.35) / 0.30))
         self.wall(*W1, H_ENTRY, 'e', ('MONEY TO', 'GET IN'), (122, 128, 140), open_)
         lw = 0.45 + 0.65 * open_
         L = (lerp(0.52, 1.02, lw), lerp(0.58, 0.88, lw), lerp(0.62, 0.70, lw))
@@ -217,9 +220,10 @@ class Scene(World):
                     c.drawLine(r.left(), r.bottom(), r.right(), r.bottom(), th.flat((0.1, 0.05, 0.04), 0.8, stroke=2.2 * self.k))
                 th.edge(c, pth, a=0.7)
             self.card(-0.75, d, (x - 0.05, x + wd + 0.05, y - 0.05, y + hn + 6), light=0.94)
-            self.ink(rate, x + wd / 2, y + 0.92, -0.76, 0.34, INK if i == 0 else RED, light=1.0)
-            self.ink(yr, x + wd / 2, y + 0.62, -0.76, 0.100, font=INTER, light=1.0)
-            self.ink('MONTHLY PAYMENT', x + wd / 2, y + 0.22, -0.76, 0.076, font=INTER, light=1.0)
+            self.ink(rate, x + wd / 2, y + 1.02, -0.76, 0.34, INK if i == 0 else RED, light=1.0)
+            self.ink(yr, x + wd / 2, y + 0.76, -0.76, 0.108, font=INTER, light=1.0)
+            self.ink('MONTHLY', x + wd / 2, y + 0.36, -0.76, 0.170, light=1.0)
+            self.ink('PAYMENT', x + wd / 2, y + 0.13, -0.76, 0.170, light=1.0)
         self.ink('+41%', x0 + wd + 0.26 + wd / 2, yb + h + 0.20, -0.77, 0.27, (255, 244, 224), light=1.15, a=ss((t - T_41 + 0.1) / 0.2))
         self.print(0.205, 0.225, 0.32, 0.165, [('THE SAME LOAN', 0.056, STEN, INK, 0.36), ('AT 2025 PRICES', 0.031, INTER, INK, 0.77)], d=t - T_SAME + 0.1, up=0.4, threads=True)
 
