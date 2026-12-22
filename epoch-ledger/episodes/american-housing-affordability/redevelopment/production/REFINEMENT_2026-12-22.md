@@ -32,6 +32,9 @@ approved master, its parts and every backup are untouched. No 1440p render has s
   household's own share with tax and insurance would be 42%; the film does not state it.
 - GAO: every qualification in the narration is on screen as well: the Atlanta figure may be overstated, the six metros
   are the ones GAO chose, 4% to 22% are shares of rentals, about 3% is a share of all houses, holdings fell in 2024.
+- Boards against the source label and the captions, every half second of Chapters 3 to 6 (`street/check_overlap.py`): one
+  fault, the label over a corner of the NOT MEASURED board at 837 to 842 s, now moved clear. That scene is outside the
+  previews.
 - Chapter 2: the approved master and its 1080p copy still contain the faulty cuts. The scene code is corrected; the
   results of drawing each cut again are at the end of this file. They come into the film only with the final render.
 

@@ -676,7 +676,7 @@ class Two(World):
         if t < T_20s:
             self.print(0.275, 0.205, 0.42, 0.140, [('MAY HAVE ADDED TO PRICES AND RENTS', 0.035, STEN, INK, 0.33), ('MOSTLY WHERE THEY CONCENTRATED', 0.027, INTER, RED, 0.76)], d=t - T_MAY, up=0.45, threads=True, a=nq)
             self.print(0.760, 0.205, 0.40, 0.140, [('HELPED STABILIZE SOME', 0.040, STEN, INK, 0.33), ('STRUGGLING NEIGHBORHOODS', 0.027, INTER, GREEN, 0.76)], d=t - T_HELP - 0.4, up=0.45, threads=True, a=nq)
-        self.board(0.5, 0.215, 0.56, 0.245, [('THEIR EFFECT IN THE 2020s', 0.056, STEN, CREAM, 0.95, 0.32), ('NOT MEASURED', 0.060, STEN, CORAL, 1.1, 0.74)], d=t - T_20s + 0.15, on=t - T_20s - 0.2)
+        self.board(0.690, 0.215, 0.56, 0.245, [('THEIR EFFECT IN THE 2020s', 0.056, STEN, CREAM, 0.95, 0.32), ('NOT MEASURED', 0.060, STEN, CORAL, 1.1, 0.74)], d=t - T_20s + 0.15, on=t - T_20s - 0.2)
         return self.done(f)
 
 
