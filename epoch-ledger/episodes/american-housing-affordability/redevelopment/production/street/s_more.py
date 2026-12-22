@@ -330,10 +330,11 @@ class Region(World):
                 self.print(X / self.W, Y / self.H + 0.022, 0.135 if n != 'NORTHEAST' else 0.150, 0.048, [(n, 0.031, INTER, INK, 0.5)], a=an)
             if t > r[5] - 0.35:
                 X, Y = th.proj(r[1], r[0] * BH + 1.42, r[2])
-                self.board(X / self.W, Y / self.H - 0.062, 0.158, 0.098, [(r[4], 0.049, STEN, CORAL if n == 'NORTHEAST' else GOLD, 1.2, 0.5)], d=t - r[5] + 0.35, on=t - r[5], up=0.10, threads=False)
+                self.board(X / self.W + {'MIDWEST': -0.020, 'SOUTH': 0.004}.get(n, 0.0), Y / self.H - 0.062, 0.158, 0.098, [(r[4], 0.049, STEN, CORAL if n == 'NORTHEAST' else GOLD, 1.2, 0.5)], d=t - r[5] + 0.35, on=t - r[5], up=0.10, threads=False)
         if t > TFEW - 0.2:
             X, Y = th.proj(RG['NORTHEAST'][1], 1.2, RG['NORTHEAST'][2])
-            self.print(0.880, 0.480, 0.205, 0.125, [('FEW NEW HOMES SELL', 0.024, INTER, INK, 0.32), ('LESS PRECISE', 0.036, STEN, RED, 0.72)] if t > TLESS - 0.1 else [('FEW NEW HOMES SELL', 0.024, INTER, INK, 0.32)], d=t - TFEW + 0.2, slide=0.3)
+            few = [('FEW NEW', 0.033, INTER, INK, 0.20), ('HOMES SELL', 0.033, INTER, INK, 0.45)]
+            self.print(0.900, 0.490, 0.175, 0.200, few + [('LESS PRECISE', 0.042, STEN, RED, 0.79)] if t > TLESS - 0.1 else few, d=t - TFEW + 0.2, slide=0.3)
         return self.done(f, dark=(1 - ss((t - 647.55) / 0.35)))
 
     def col(self, n, x, z, yrs, col, t):

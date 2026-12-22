@@ -10,11 +10,11 @@ the user's approval of the preview.
 |---|---|---|---|
 | walls | 6:27 to 7:36 | Two brick walls: the monthly payment and the money to get in | `s_walls.py` |
 | peak | 7:36 to 7:51 | The numbered walk reaches 11.5 stones, then 9.5 | `s_more.py peak` |
-| (kept) | 7:52 to 8:14 | The sheet of 100 mortgages, on the glass table | film pieces |
+| night | 7:51 to 8:14 | Twenty houses at night: warm windows are mortgages under 4% | `s_more.py night` |
 | lock | 8:14 to 8:37 | Lock-in: the moving box | `s_lock.py` |
-| loose, three | 8:37 to 9:11 | One mortgage in five; three separate what-ifs, one wall each | `s_more.py` |
+| loose, three | 8:37 to 9:11 | The owner moves, and his new loan is at 6% or more; three separate what-ifs, one wall each | `s_more.py` |
 | pay | 9:11 to 10:06 | Two earners, one earner | `s_pay.py` |
-| (kept) | 10:06 to 10:20 | Under 35: the keys, on the glass table | film pieces |
+| young | 10:06 to 10:20 | Ten people for 100 households under 35; a key means they own | `s_more.py young` |
 | region | 10:20 to 10:48 | Four Census regions on their map | `s_more.py region` |
 | site | 10:48 to 11:24 | The building boom and the bust | `s_site.py` |
 | ratio | 11:24 to 11:59 | Ten lots, five decades, one gate, what the count leaves out | `s_ratio.py` |
@@ -24,6 +24,21 @@ the user's approval of the preview.
 
 `street/render.py W H OUT` renders all of it in resumable pieces. `street/sound/` holds the sound: `log_scene.py` reads
 the action times from the scenes, `events.py` names the sounds, `coda.py` is the closing music, `mix.py` the mix.
+
+The last two glass-table passages in Chapters 3 and 4 were replaced on my own judgment. They asked a phone viewer to
+count 100 small squares, and the user had asked for fewer tabletops and nothing tiny to count.
+
+## Checked while building
+
+- `street/check_exits.py` lists signs that vanish or appear in one frame inside a shot. It found about a dozen; each now
+  lifts away or slides out. What it still lists are cuts to another scene.
+- `street/check_motion.py` lists single-frame jumps in the finished pieces.
+- Every scene was looked at as stills at 824 px (a 412 px phone at two pixels to one). Keys, plates and price tags that
+  were smaller than the captions were enlarged: the household and cord keys, "not a shortage count", the break-even and
+  "buyers can pay" tags, the three wall plates, the numbers on the walk.
+- Signs no longer hang blank before their number lights, apart from a third of a second as they drop.
+- Chapter 5 now names the six metro areas GAO studied and the two at the ends of the 4% to 22% range (Seattle and
+  Jacksonville), from `research/10_GAO_INVESTOR_EVIDENCE.md`, notes G13 and G15.
 
 The regional map uses Census Bureau state boundaries (public domain) as packaged in us-atlas 3.0.1 (ISC license, Michael
 Bostock), grouped into the four Census regions and simplified: `street/data/us_regions.json`.
