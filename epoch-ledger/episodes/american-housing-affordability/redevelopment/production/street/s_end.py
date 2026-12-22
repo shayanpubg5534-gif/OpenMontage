@@ -335,7 +335,7 @@ class Walls(SW.Scene):
         self.s.look(T['sin'], pitch=0.42, gy=0.85, brow=0.8, open=0.25, worry=0.5, smile=-0.3)
         self.s.look(T['rate'] + 0.6, open=0.0, worry=0.9, smile=-0.5, slump=0.3)
 
-    def sign(self, x, h, big, small, col, a, sub=None):
+    def sign(self, x, h, big, small, col, a, sub=None, sa=1.0):
         """A figure over a wall, what it is a share of, and what is counted in it."""
         if a <= 0.01:
             return
@@ -345,7 +345,7 @@ class Walls(SW.Scene):
         self.lamps(big, x, h + 0.42 + y, z - 0.01, 0.27, col, g=1.2 * a)
         self.lamps(small, x, h + 0.235 + y, z - 0.01, 0.100, CREAM, font=INTER, g=0.95 * a, track=0.03)
         if sub:
-            self.lamps(sub, x, h + 0.215, z - 0.01, 0.100, col, font=INTER, g=0.95 * a, track=0.02)
+            self.lamps(sub, x, h + 0.215, z - 0.01, 0.100, col, font=INTER, g=0.95 * a * sa, track=0.02)
 
     def frame(self, f):
         t = f / FPS
@@ -375,17 +375,19 @@ class Walls(SW.Scene):
         g = ss((t - KC - 0.5) / 0.4)
         off = ss((t - T['one'] + 1.0) / 0.45)                                                    # a household's figure: its lamp goes out before the single earner comes
         self.sign(2.18, hp, '%d%%' % round(p), 'OF INCOME', AMBER if u < 0.5 else TEAL, g * (1 - 0.92 * off), sub='LOAN PAYMENT')
-        self.sign(-0.06, he1, '%.1f' % lerp(yrs, 11.5, more), 'YEARS TO SAVE', AMBER if v < 0.5 else CORAL if more > 0.5 else TEAL, g)
+        # its own year: this wall still stands at 1981 while the other has already come down to 2025; none while it counts
+        self.sign(-0.06, he1, '%.1f' % lerp(yrs, 11.5, more), 'YEARS TO SAVE', AMBER if v < 0.5 else CORAL if more > 0.5 else TEAL, g,
+                  sub='IN 1981' if v < 0.5 else 'IN 2025', sa=max(1 - ss(v / 0.04), ss((v - 0.97) / 0.03)) * max(1 - ss(more / 0.04), ss((more - 0.97) / 0.03)))
         L = (0.80, 0.76, 0.70)
         for a, z in ((self.woman, 0.12), (self.man, 0.0)):
             a.draw(self, t, z, light=L, rim=0.6)
         if t > T['one'] - 1.2:
             self.s.draw(self, t, -0.10, light=L, rim=0.6)
         if t < T['rate'] - 0.5 + LEAVE:
-            s = '1981' if u < 0.55 else '2025'
-            solo = t > T['one'] - 0.55                                                        # whose figures these are, always beside the year
-            self.board(0.140, 0.225, 0.235, 0.185, [(s, 0.084, STEN, AMBER if u < 0.55 else TEAL, 1.05, 0.36), ('ONE-EARNER HOUSEHOLD' if solo else 'MEDIAN HOUSEHOLD', 0.030, INTER, CORAL if solo else CREAM, 1.1 if solo else 0.95, 0.80)],
-                       d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else t - T['one'] + 0.55 if solo else 9, out=t - T['rate'] + 0.5)
+            s = '1981' if u < 0.01 else '2025' if u > 0.99 else 'TO 2025'                    # no single year while the bill counts down
+            solo = t > T['sin'] - 0.25                                                        # whose figures these are, always beside the year
+            self.board(0.140, 0.225, 0.235, 0.185, [(s, 0.084 if len(s) == 4 else 0.066, STEN, AMBER if u < 0.55 else TEAL, 1.05, 0.36), ('ONE-EARNER HOUSEHOLD' if solo else 'MEDIAN HOUSEHOLD', 0.030, INTER, CORAL if solo else CREAM, 1.1 if solo else 0.95, 0.80)],
+                       d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else t - T['sin'] + 0.25 if solo else 9, out=t - T['rate'] + 0.5)
         if t < T['lon'] + 0.4:                                                                # the bill at the kitchen table had more in it than this wall
             self.print(0.140, 0.435, 0.235, 0.190, [('LOAN PAYMENT ONLY', 0.040, STEN, INK, 0.22), ('THE 35% ALSO COUNTED', 0.027, INTER, RED, 0.55), ('TAX AND INSURANCE', 0.027, INTER, RED, 0.81)],
                        d=t - KC - 0.45, slide=-0.4, out=t - T['lon'] + 0.1)

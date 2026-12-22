@@ -19,7 +19,8 @@ approved master, its parts and every backup are untouched. No 1440p render has s
 | Box in the lock-in | carried easily | he stops at the line, looks, re-grips, sinks into his knees as each payment sheet lands | `street/s_lock.py` |
 | Investors | one street for every figure | four places: all rental houses in the country, Atlanta, six metros, all houses in those metros | `street/s_town.py` |
 | 35% and 28% | two shares with no visible difference | the 35% bill is split to scale into loan and tax and insurance; the 28% board says "loan payment" and states what it leaves out | `street/s_end.py` |
-| One-earner clock | could be read as the same household | the payment lamp goes dark before she arrives; boards say "median household", then "one-earner household" | `street/s_end.py` |
+| Years on the two walls | for 3 s the board read 2025 over the 1981 savings figure, 7.2 years; the falling share stood under 1981 | the savings board carries its own year, and the year board reads TO 2025 while the share counts down | `street/s_end.py` |
+| One-earner clock | could be read as the same household | the payment lamp goes dark before she arrives; boards say "median household", then "one-earner household" from the moment the wall starts to rise for her | `street/s_end.py` |
 | Stencil lettering | narrow | heaviest cut, up to a tenth wider, more open, limited by the sign | `World.letters` in `street/world.py` |
 | Captions | "17 and / a half" split across pages | a number stays with its unit on one page from 3:40 on; size and footprint as approved | `captions.hold_numbers` |
 

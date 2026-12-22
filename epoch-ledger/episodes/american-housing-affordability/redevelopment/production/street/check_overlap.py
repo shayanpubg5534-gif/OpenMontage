@@ -10,7 +10,7 @@ def rec(self,cx,cy,w_,h_,lines,**k):
     if k.get('a',1)>0.5 and d>0.55 and not (o is not None and o>0): R.append((cx-w_/2,cy-h_/2,cx+w_/2,cy+h_/2,lines[0][0]))
 world.World.board=rec; world.World.print=rec
 skip=lambda *a,**k:None
-for n in ('hills','sky','tree','house','fence','done'):
+for n in ('hills', 'sky', 'tree', 'fence', 'done'):
     if hasattr(world.World,n): setattr(world.World,n,skip)
 world.Actor.draw=lambda self,wd,t,z=0.0,**k:(k.get('po') or self.pose(t))
 def main(S,F0,F1,TAG):
