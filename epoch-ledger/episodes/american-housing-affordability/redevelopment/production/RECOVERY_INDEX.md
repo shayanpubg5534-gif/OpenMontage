@@ -77,6 +77,6 @@ In `ep006-housing/redevelopment/improve_r1/`. The film files above are unchanged
 |---|---|---|
 | Lock-in pilot, film 493.70 to 505.10 s | `improve_r1/EP006_lockin_pilot_master_1440p.mp4`; review copy `EP006_lockin_pilot_1440p.mp4` | `improve/lockin.py`, `improve/pilot_sound.py` |
 | Corrected Chapter 2 passage, film 235.0 to 250.5 s | `improve_r1/c2_after_1440p.mp4` (picture only) | `improve/c2_pass.py` |
-| Chapter 2 before and after | `improve_r1/EP006_chapter2_cut_before_after.mp4` | `improve/compare_c2.py` |
+| Chapter 2 before and after | `improve_r1/EP006_chapter2_before_after_1440p.mp4` | `improve/compare_c2.py` |
 | Assessment | `improve/ASSESSMENT_2026-12-22.md` in the code repository | |
 | Check for wrong frames at cuts | `tools/dcut.py FILE FIRST_FRAME` | run on every finished render |

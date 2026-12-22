@@ -17,6 +17,8 @@ My earlier check passed the film as free of such frames. That was wrong. A new f
 
 Your other three notes were also right. The FHFA label ran into the percentages, the grocery label came up 1.35 seconds early, and the clip sat on the word ADJUSTABLE.
 
+I found one more: at 4:10 the photograph of Paul Volcker appeared in a single frame. It now slides onto the table.
+
 The full film still contains the old frames. They leave it when Chapters 2 and 6 are next rendered.
 
 ## Why Chapters 3 to 6 feel weaker
@@ -45,7 +47,7 @@ This makes lock-in a choice about cost. A chain or a lock would have said that h
 
 The stack is drawn to scale. For the same balance on a 30-year loan, the payment at 6% is 1.42 times the payment at 3%. The ratio comes from the standard loan formula, and the film does not print it as a figure.
 
-The weak points I see: his walk is simpler than a drawn walk cycle, his legs cover part of the box label when he sits, and his hands do not fully grip the box.
+The weak points I see: his walk is simpler than a drawn walk cycle, his hands do not fully grip the box, his legs cover part of the box label when he sits, and the caption hides his feet for about three seconds while the camera is close.
 
 ## Reading on a phone
 

@@ -295,9 +295,11 @@ class Scene(Stage):
                            stock=(0.98, 0.90 - 0.05 * i, 0.70 - 0.08 * i), lift=8 * (1 - u), shadow=0.3)
         # Volcker, and the Fed's change as a typed legend
         x, y, d, w = PH_VOL
-        if t > OCT - 1.5:
-            h = self.photo(c, through, P_VOLCKER, x, y, d, w, seed=82)
-            self.slip(c, through, x, y + h / 2 + 46, 1.5, ['PAUL VOLCKER AT THE SENATE BANKING COMMITTEE,', 'FEBRUARY 16, 1983  \u00b7  CHICK HARRITY  \u00b7  LIBRARY OF CONGRESS'], cap=11.0)
+        if t > OCT - 1.6:                  # slides onto the glass from the right, its slip just behind it
+            q = 1.0 - eout(clamp((t - (OCT - 1.6)) / 0.42), 3.0)
+            q2 = 1.0 - eout(clamp((t - (OCT - 1.54)) / 0.42), 3.0)
+            h = self.photo(c, through, P_VOLCKER, x + 760 * q, y - 60 * q, d + 7 * q, w, lift=10 * q, seed=82)
+            self.slip(c, through, x + 820 * q2, y + h / 2 + 46 - 40 * q2, 1.5 + 5 * q2, ['PAUL VOLCKER AT THE SENATE BANKING COMMITTEE,', 'FEBRUARY 16, 1983  \u00b7  CHICK HARRITY  \u00b7  LIBRARY OF CONGRESS'], cap=11.0)
         if t > OCT - 0.2:
             u = eout(clamp((t - (OCT - 0.2)) / 0.45), 3.0)
             lines = [('OCTOBER 1979', 30.0, F_CUT, INK['1981'])]
