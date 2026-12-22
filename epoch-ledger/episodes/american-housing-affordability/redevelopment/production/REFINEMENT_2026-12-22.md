@@ -14,6 +14,8 @@ approved master, its parts and every backup are untouched. No 1440p render has s
 | Last word to sign-off | 1 s of digital silence, then cloth and impact sounds | closing music starts under the last sentence and never stops; no effects | `street/sound/coda_r2.py` |
 | Final couple | puppets from the front-side; hands short of each other | seen from behind, a glance in close-up, hands joined, first steps along the numbered path | `street/folk.py`, `street/s_finale.py` |
 | Payment walls | one framing for most of a minute; pointing held 4 s; sign cropped | starts on the payment wall sinking in front of the house, five framings; a touch of about 1.5 s; figures in the sky, clear of the house and door | `street/s_walls.py` |
+| Far trees in the payment walls | a round tree stood behind the man's head for several seconds, like a halo | none on that stretch of the ridge; the other street scenes were tested for the same and show none | `World.hills(clear=)` in `street/world.py` |
+| Price and rate boards (+52%, 3.1% to 6.3%) | over the porch lamp and the roof | above the porch, and in the open sky on the left | `street/s_walls.py` |
 | Box in the lock-in | carried easily | he stops at the line, looks, re-grips, sinks into his knees as each payment sheet lands | `street/s_lock.py` |
 | Investors | one street for every figure | four places: all rental houses in the country, Atlanta, six metros, all houses in those metros | `street/s_town.py` |
 | 35% and 28% | two shares with no visible difference | the 35% bill is split to scale into loan and tax and insurance; the 28% board says "loan payment" and states what it leaves out | `street/s_end.py` |

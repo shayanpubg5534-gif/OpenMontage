@@ -106,3 +106,4 @@ render of the new scenes exists yet. Record and assessment: `REFINEMENT_2026-12-
 | Couple, existing and enhanced | `coord_r2/EP006_r2_couple_existing_and_enhanced.mp4`, `EP006_r2_figures_side_by_side.mp4` | `street/compare_ending.py`, `street/compare_couple.py` |
 | New ending, sign-off and end screen | `coord_r2/EP006_r2_new_ending.mp4` | `street/render.py --only finale`, `street/reel.py` |
 | Changed passages: walls, box, investors, 35% and 28% | `coord_r2/EP006_r2_changed_passages.mp4` | `street/render.py`, `street/reel.py` |
+| Chapter 2 cut at 4:00, before and after | `coord_r2/EP006_r2_chapter_2_cut_before_and_after.mp4` | `improve/c2_pass.py` (239.0 to 242.4), `street/compare_cut.py` |
