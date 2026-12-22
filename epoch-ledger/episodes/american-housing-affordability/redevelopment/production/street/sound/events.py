@@ -159,6 +159,7 @@ def ratio():
     for i in range(5):
         ev(RA.C1 - 0.35 + 0.13 * i + 0.40, 'bundle', 'a decade stands up', 0, (i - 2) / 3, weight=1.0)
     ev(RA.C1 + 0.1, 'string_tie', 'the cord at 100', -2, 0, dur=0.6)
+    ev(RA.T_LOW + 0.25, 'chalk', 'the gap up to the cord', 1, 0.5, dur=0.4, dashes=5)
     for i in range(4):
         ev(RA.T_COMP - 0.35 + 0.16 * i, 'rustle', 'an offer goes up', 2, (-0.5, 0.5, -0.3, 0.3)[i], dur=0.3)
     ev(RA.T_PUSH - 0.1, 'ratchet', 'price and rent are winched up', 2, 0.0, dur=1.6, rate=9.0)

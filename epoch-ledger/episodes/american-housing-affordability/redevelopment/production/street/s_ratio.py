@@ -13,7 +13,7 @@ R1, R2, R3, N1, N2 = 'c5_03.1', 'c5_03.2', 'c5_03.3', 'c5_04.1', 'c5_04.2'
 T_84, T_HUND, T_LOW, T_SHOWN = w(R2, '84'), w(R2, 'hundred'), w(R2, 'lowest'), w(R2, 'shown')
 T_FEW, T_COMP, T_PUSH, T_PTR, T_NOT = w(R3, 'fewer'), w(R3, 'compete'), w(R3, 'push'), w(N1, 'pointer'), w(N1, 'not')
 T_DEMO, T_MANU, T_NONE = w(N2, 'demolitions'), w(N2, 'manufactured'), w(N2, 'none')
-C1, C2, C3 = T_LOW - 0.35, w(R3) - 0.12, w(N1) - 0.15
+C1, C2, C3 = w(R2, 'it', 0) - 0.04, w(R3, 'than') - 0.08, w(N1) - 0.15        # the five decades hold through "when fewer homes are finished"
 KIND = ['man', 'single_w', 'p1', 'p5', 'single_m', 'p2', 'p4', 'woman', 'p6', 'p3']
 DEC = [('1970s', 98, 'cream'), ('1980s', 118, 'rose'), ('1990s', 117, 'sage'), ('2000s', 122, 'white'), ('2010s', 84, 'blue')]
 
@@ -88,6 +88,11 @@ class Decades(World):
             q.look(600, yaw=y, pitch=0.12, gx=0.4 * (1 if y > 0 else -1), smile=0.0, brow=0.4)
         self.b.look(T_LOW + 0.2, worry=0.8, smile=-0.45)
 
+    def under(self, x, z, z1):
+        """The x at depth z1 that stands in line with x at depth z, seen from the camera."""
+        th = self.th
+        return th.ex + (x - th.ex) * (z1 - th.ez) / (z - th.ez)
+
     def tower(self, x, z, h, pal, num, dec, lit):
         th = self.th
         wall, gable, roof, _, _ = PAL[pal]
@@ -114,7 +119,7 @@ class Decades(World):
 
     def frame(self, f):
         t = f / FPS
-        self.start(self.path([(C1, (0.06, 1.45, -7.9), 0.92, 0.500), (C2, (0.06, 1.45, -7.4), 0.92, 0.498, 'lin')], t))
+        self.start(self.path([(C1, (0.06, 1.45, -7.9), 0.92, 0.500), (C2, (0.10, 1.45, -7.25), 0.92, 0.498, 'lin')], t))
         E = self.era('2020')
         self.sky(E, sun=0.75, t=t)
         self.hills(E)
@@ -129,18 +134,34 @@ class Decades(World):
             x = -3.4 + 1.72 * i
             h = v / 100 * self.U * max(0.45, g)
             self.tower(x, 1.5, h, pal, v, dec, hot if v < 90 else 0.0)
-            self.rect(0.62, x - 0.56, x + 0.56, 0.02, 0.34, (236, 226, 202) if v > 90 else (222, 96, 70), r=0.02, light=0.95)
-            self.ink(dec, x, 0.095, 0.61, 0.175, INK if v > 90 else (255, 246, 230), light=1.0)
+            xl = self.under(x, 1.5, 0.62)                                               # in front of the tower, and centered on it
+            self.rect(0.62, xl - 0.56, xl + 0.56, 0.02, 0.34, (236, 226, 202) if v > 90 else (222, 96, 70), r=0.02, light=0.95)
+            self.ink(dec, xl, 0.095, 0.61, 0.175, INK if v > 90 else (255, 246, 230), light=1.0)
         zc = 0.95                                                                       # the cord at 100
         a = ss((t - C1 + 0.1) / 0.4)
         yc = self.U + (1 - a) * 1.6
         for xp in (-4.35, 4.42):
             self.rect(zc, xp - 0.045, xp + 0.045, 0, self.U + 0.12, (214, 210, 196), tile=160)
         self.rail(zc, [(-4.35, yc), (4.42, yc)], 0.030, col=(255, 214, 120), light=1.15)
+        miss = ss((t - T_LOW - 0.25) / 0.4)                                             # from the 2010s roof up to the cord: homes not finished
+        if miss > 0:
+            pulse = 1 + 0.9 * ss((t - T_FEW + 0.15) / 0.3)
+            zg = 1.46
+            x, y0 = -3.4 + 1.72 * 4, DEC[4][1] / 100 * self.U - 0.30
+            y1 = self.th.ey + (self.U - self.th.ey) * (zg - self.th.ez) / (zc - self.th.ez) - 0.03     # where the cord crosses, seen from here
+
+            def gap(c, X, s):
+                q = self.th.flat((1.0, 0.45, 0.30), 1.0, stroke=0.030 * s)
+                q.setPathEffect(skia.DashPathEffect.Make([0.085 * s, 0.055 * s], 0))
+                a_, b_ = X(x - 0.66, lerp(y0, y1, miss)), X(x + 0.66, y0)
+                c.drawLine(a_[0], b_[1], a_[0], a_[1], q)
+                c.drawLine(b_[0], b_[1], b_[0], a_[1], q)
+                c.drawLine(a_[0], a_[1], b_[0], a_[1], q)
+            self.card(zg, gap, (x - 0.8, x + 0.8, y0 - 0.1, y1 + 0.1), light=1.0, gain=0.9 * pulse)
         self.a.draw(self, t, 0.1, light=(0.95, 0.88, 0.80), rim=0.7)
         self.b.draw(self, t, 0.1, light=(0.95, 0.88, 0.80), rim=0.7, side=-1)
         self.print(0.285, 0.212, 0.47, 0.140, [('THE CORD = 100', 0.040, STEN, INK, 0.29), ('ONE NEW HOME PER NEW HOUSEHOLD', 0.033, INTER, INK, 0.72)], d=t - C1 - 0.1, up=0.4, threads=True)
-        self.board(0.835, 0.185, 0.28, 0.165, [('LOWEST OF THE FIVE', 0.050, STEN, CORAL, 1.1, 0.5)], d=t - T_LOW + 0.05, on=t - T_LOW - 0.30)
+        self.board(0.835, 0.185, 0.28, 0.165, [('LOWEST OF THE FIVE', 0.046, STEN, CORAL, 1.1, 0.5)], d=t - T_LOW + 0.05, on=t - T_LOW - 0.30)
         return self.done(f)
 
 
