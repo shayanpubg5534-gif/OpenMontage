@@ -30,7 +30,7 @@ def read(cmd_in, skip):
         if len(b) < W * H * 3:
             raise SystemExit('short read')
         yield np.frombuffer(b, np.uint8).reshape(H, W, 3)
-    p.stdout.close()
+    p.kill()
     p.wait()
 
 
@@ -45,7 +45,7 @@ def plate(txt, px, col):
 
 
 RED, GREEN, WHITE = (255, 138, 116), (140, 230, 180), (250, 247, 240)
-enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '15',
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-maxrate', '17M', '-bufsize', '34M',
                         '-preset', 'medium', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out + '.v.mp4'], stdin=subprocess.PIPE)
 keep = {'b': {}, 'a': {}}
 for k, src, skip, lab, col in (('b', ['-i', before], F0 - b0, 'BEFORE', RED), ('a', ['-f', 'concat', '-safe', '0', '-i', after], 0, 'AFTER', GREEN)):

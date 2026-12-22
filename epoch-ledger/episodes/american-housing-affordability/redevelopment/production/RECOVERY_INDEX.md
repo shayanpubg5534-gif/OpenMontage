@@ -67,3 +67,16 @@ All in `ep006-housing/redevelopment/`. Nothing of an earlier pass was overwritte
 | Captions | `finalB/delivery/EP006_captions.srt`, `.vtt` | |
 | Reports | `finalB/delivery/` (FILM_QC_REPORT.md, ANDROID_ACCESS.md, FILM_STATUS.md) | |
 | Superseded film passes | `master_1440p` and `review_1080p` (r1), `_r2`, `_r4` | kept, not used |
+
+## Improvement pass, December 22, 2026 (demonstrations)
+
+In `ep006-housing/redevelopment/improve_r1/`. The film files above are unchanged and still hold the four faulty cuts
+(4:00, 4:35, 5:30, 15:03) that are now fixed in the scene code.
+
+| What | Where | Rebuild with |
+|---|---|---|
+| Lock-in pilot, film 493.70 to 505.10 s | `improve_r1/EP006_lockin_pilot_master_1440p.mp4`; review copy `EP006_lockin_pilot_1440p.mp4` | `improve/lockin.py`, `improve/pilot_sound.py` |
+| Corrected Chapter 2 passage, film 235.0 to 250.5 s | `improve_r1/c2_after_1440p.mp4` (picture only) | `improve/c2_pass.py` |
+| Chapter 2 before and after | `improve_r1/EP006_chapter2_cut_before_after.mp4` | `improve/compare_c2.py` |
+| Assessment | `improve/ASSESSMENT_2026-12-22.md` in the code repository | |
+| Check for wrong frames at cuts | `tools/dcut.py FILE FIRST_FRAME` | run on every finished render |
