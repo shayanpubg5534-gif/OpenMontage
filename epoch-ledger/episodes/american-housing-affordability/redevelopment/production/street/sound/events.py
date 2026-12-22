@@ -80,8 +80,10 @@ def lock():                                                              # from 
 
 
 def loose():
-    ev(w(MO.S2, 'mortgages'), 'window_on', 'four rates light', 0, 0.0)
-    ev(MO.T6, 'relay', '6% or more lights', 1, 0.0)
+    for i in (0, 1, 3, 4):
+        ev(w(MO.S2, 'mortgages') - 0.15 + 0.07 * abs(i - 2) + 0.18, 'tap', 'a rate sign stands up on its lawn', 0, (i - 2) / 2.6, weight=0.9)
+    ev(MO.T6 + 0.05, 'heavy', 'his new sign stands up', 0, 0.1)
+    ev(MO.T6 + 0.08, 'relay', '6% or more lights', 1, 0.1)
 
 
 def three():
