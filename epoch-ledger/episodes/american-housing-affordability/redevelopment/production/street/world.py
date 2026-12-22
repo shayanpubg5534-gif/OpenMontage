@@ -41,6 +41,9 @@ def w(line, word=None, n=0, end=False):
     return hit[n][1 if end else 0]
 
 
+BL = 0.60                                  # a block: one year of a household's income
+
+
 def back_out(u, s=1.7):
     u = clamp(u) - 1
     return u * u * ((s + 1) * u + s) + 1
@@ -178,7 +181,7 @@ class World:
             hit = self.pics[key] = (img, region, ppm, shp)
         return hit
 
-    def lay(self, hit, z, x=0.0, y=0.0, s=1.0, light=1.0, gain=1.0, sway=0.0, rot=0.0, a=1.0, shadow=0.5, drop=(0.0, -0.05), clip=None, pivot=None, blur=0.0):
+    def lay(self, hit, z, x=0.0, y=0.0, s=1.0, light=1.0, gain=1.0, sway=0.0, rot=0.0, a=1.0, shadow=0.5, drop=(0.0, -0.05), clip=None, pivot=None, blur=0.0, sy=1.0):
         """Lay a kept picture at depth z, moved by (x, y) metres and scaled by s about its own origin.
         sway: a lean in x per metre of height. clip: a world y below which nothing shows (the ground)."""
         th = self.th
@@ -191,8 +194,8 @@ class World:
         def mat(ax, ay, pp, dx=0.0, dy=0.0):
             m = skia.Matrix()
             q = s * sc / pp
-            u0, v0 = ax * s * sc, ay * s * sc
-            m.setAll(q, -sway * q, ox + u0 + sway * v0 + dx * sc, 0, q, oy - v0 - dy * sc, 0, 0, 1)
+            u0, v0 = ax * s * sc, ay * s * sc * sy
+            m.setAll(q, -sway * q, ox + u0 + sway * v0 + dx * sc, 0, q * sy, oy - v0 - dy * sc, 0, 0, 1)
             if rot:
                 r = skia.Matrix()
                 px, py = pivot or (0.0, 0.0)
@@ -574,10 +577,155 @@ class World:
             c.drawOval(skia.Rect.MakeLTRB(X - rx * s, Y - h, X + rx * s, Y + h), p)
         th.sheet(d, light=0.0, box=(X - rx * s - 0.15 * s, Y - h - 0.15 * s, X + rx * s + 0.15 * s, Y + h + 0.15 * s))
 
+    def blocks(self, n, x, z, wd=2.5, tag=True, face=(206, 186, 150), grow=1.0, lab=None):
+        """n blocks (a fraction is cut from the last one), the lowest on the ground; returns the top."""
+        th = self.th
+
+        def one(S):
+            a, b = S.proj(0, BL), S.proj(wd, 0)
+            S.c.drawRect(skia.Rect.MakeLTRB(a[0], a[1], b[0], b[1]), th.paper(face, tile_px=300))
+            r = Rng(4)
+            for _ in range(26):
+                p = S.proj(r.u(0.05, wd - 0.05), r.u(0.05, BL - 0.05))
+                S.c.drawCircle(*p, r.u(0.004, 0.011) * S.ppm, th.flat((0.1, 0.07, 0.04), 0.35))
+            S.c.drawLine(a[0], a[1] + 2 * self.k, b[0], a[1] + 2 * self.k, th.flat((1, 0.96, 0.85), 0.5, stroke=3 * self.k))
+            S.c.drawLine(a[0], b[1] - 2 * self.k, b[0], b[1] - 2 * self.k, th.flat((0, 0, 0), 0.5, stroke=3.4 * self.k))
+        hit = self.pic(('block', wd, face), (0, wd, 0, BL), one, 260 * self.k)
+        self.shade(x, z, wd / 2 + 0.2, 0.55, ry=0.09)
+        y = 0.0
+        i = 0
+        while y < n * BL - 1e-4:
+            hh = min(BL, n * BL - y)
+            # the last block may be a part of one: it is clipped at its top
+            sc = th.scale(z)
+            X0, Yb = th.proj(x - wd / 2, y, z)
+            Yt = Yb - hh * sc
+            img, (_, _, _, _), ppm, _ = hit
+            sh = 1.0 + 0.02 * ((i * 7) % 3 - 1)
+
+            def d(c, X0=X0, Yb=Yb, Yt=Yt):
+                c.clipRect(skia.Rect.MakeLTRB(X0 - 2, Yt, X0 + wd * sc + 2, Yb), True)
+                c.translate(X0, Yb - BL * sc)
+                c.scale(sc / ppm, sc / ppm)
+                c.drawImage(img, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
+            th.sheet(d, light=self.F, gain=sh, box=(X0 - 3, Yt - 2, X0 + wd * sc + 3, Yb + 2))
+            if hh < BL - 1e-3:
+                self.card(z, lambda c, X, s, y=y, hh=hh: c.drawLine(*X(x - wd / 2, y + hh), *X(x + wd / 2, y + hh), th.flat((1, 0.96, 0.85), 0.6, stroke=3 * self.k)), (x - wd / 2, x + wd / 2, y + hh - 0.02, y + hh + 0.02), shadow=None)
+            if lab and hh > 0.8 * BL:
+                self.ink('1 YEAR' if i == 0 else str(i + 1), x - wd / 2 + (0.50 if i == 0 else 0.24), y + 0.19, z - 0.01, 0.20, a=0.80, light=1.0 * 0.85)
+                if i == 0:
+                    self.ink(lab, x + 0.36, y + 0.215, z - 0.01, 0.125, font=INTER, a=0.80, light=0.85)
+            y += hh
+            i += 1
+        return n * BL
+
+    def measure(self, x, z, h, num, a):
+        """A bright rule beside the blocks, with the number in years."""
+        th, k = self.th, self.k
+        p0, p1 = th.proj(x, 0, z), th.proj(x, h * a, z)
+        s = th.scale(z)
+
+        def d(c):
+            q = th.flat((1, 1, 1), 1.0, stroke=5 * k)
+            c.drawLine(*p0, *p1, q)
+            for p in (p0, p1):
+                c.drawLine(p[0] - 0.12 * s, p[1], p[0] + 0.12 * s, p[1], q)
+        th.lamp(d, (p0[0] - 0.2 * s, p1[1] - 10, p0[0] + 0.2 * s, p0[1] + 10), GOLD, gain=1.1 * a, soft=6.0, softgain=0.2)
+        self.rect(z - 0.02, x + 0.22, x + 1.42, h / 2 - 0.34, h / 2 + 0.40, (20, 24, 32), r=0.04, light=0.9)
+        self.lamps(num, x + 0.82, h / 2 - 0.02, z - 0.03, 0.34, GOLD, g=1.15 * a)
+        self.lamps('YEARS', x + 0.82, h / 2 - 0.24, z - 0.03, 0.125, CREAM, font=INTER, g=0.95 * a, track=0.06)
+
+    def ghost(self, x, z, s=0.4, a=1.0, col=CREAM, y=0.0, dash=True, w=4.0):
+        """The outline of a house that is not there."""
+        th, k = self.th, self.k
+        if a <= 0.01:
+            return
+        Q = lambda u, v: th.proj(x + u * s, y + v * s, z)
+        body = poly([Q(-4.6, 0), Q(4.6, 0), Q(4.6, 2.75), Q(-4.6, 2.75)])
+        roof = poly([Q(-5.2, 2.75), Q(5.2, 2.75), Q(4.2, 4.6), Q(-4.2, 4.6)])
+        door = poly([Q(-0.55, 0.2), Q(0.55, 0.2), Q(0.55, 2.2), Q(-0.55, 2.2)])
+
+        def d(c):
+            q = th.flat((1, 1, 1), 1.0, stroke=w * k)
+            if dash:
+                q.setPathEffect(skia.DashPathEffect.Make([16 * k, 10 * k], 0))
+            for p in (body, roof, door):
+                c.drawPath(p, q)
+        th.lamp(d, bounds([Q(-5.3, 4.8), Q(5.3, -0.1)], 6), col, gain=a, soft=5.0, softgain=0.15)
+
+    def sale(self, x, z, t, down=None, s=1.0, lit=0.0, words=('FOR', 'SALE'), face=(186, 48, 38), up0=0.0):
+        """A yard sign; from the time `down` it is pulled out of the lawn and goes. up0: metres it still has to rise."""
+        def d(S):
+            q = [poly([S.proj(*p) for p in r]) for r in (((-0.62, 0), (-0.54, 0), (-0.54, 1.62), (-0.62, 1.62)), ((-0.72, 1.46), (0.66, 1.46), (0.66, 1.54), (-0.72, 1.54)))]
+            for p in q:
+                S.c.drawPath(p, self.th.paper((226, 226, 218), tile_px=200))
+                S.edge(S.c, p, a=0.6)
+            a, b = S.proj(-0.50, 1.40), S.proj(0.62, 0.78)
+            r = skia.Path()
+            r.addRoundRect(skia.Rect.MakeLTRB(a[0], a[1], b[0], b[1]), 0.02 * S.ppm, 0.02 * S.ppm)
+            S.c.drawPath(r, self.th.paper(face, tile_px=240))
+            S.edge(S.c, r, rgb255=(255, 236, 214), a=0.8)
+            rows = [(1.13, 0.19), (0.86, 0.19)] if len(words) == 2 else [(0.99, 0.22)]
+            for wd, (yy, cp) in zip(words, rows):
+                cp = self.fit(wd, cp, INTER, 1.0, 0.05)
+                n, _ = self.th.text(wd, *S.proj(0.06, yy), cp * S.ppm, font=INTER, wght=None, track=0.05)
+                S.c.drawPath(n, self.th.flat((1.0, 0.97, 0.90)))
+        hit = self.pic(('sale', words, face), (-0.8, 0.8, -0.05, 1.7), d, 190 * self.k, sh=0.04)
+        dn = 0.0 if down is None else clamp((t - down) / 0.42)
+        if dn >= 1:
+            return
+        up = 0.10 * math.sin(math.pi * min(1, dn * 2.2)) if dn < 0.45 else 0
+        self.shade(x - 0.58 * s, z, 0.14 * s, 0.5 * (1 - dn), ry=0.03)
+        self.lay(hit, z, x=x, y=up - up0 - 1.75 * s * ein(clamp((dn - 0.25) / 0.75), 1.8), s=s, light=self.F, gain=1.10 + 0.9 * lit, clip=0.0, rot=0.02 * math.sin(1.7 * t + x))
+
+    def hat(self, act, po, z, light, col=(236, 176, 44)):
+        """A hard hat on a puppet's head."""
+        hx, hy = act.p.joints(po)['head_c']
+        d_ = 1 if po['head']['yaw'] is None or po['head']['yaw'] >= 0 else -1
+        k_ = act.p.k
+
+        def d(c, X, s):
+            m = skia.Path()
+            a, b = X(hx - 0.135 * k_, hy + 0.27 * k_), X(hx + 0.135 * k_, hy + 0.02 * k_)
+            m.addArc(skia.Rect.MakeLTRB(a[0], a[1], b[0], b[1]), 180, 180)
+            m.close()
+            br = poly([X(hx - 0.14 * k_, hy + 0.150 * k_), X(hx + (0.14 + 0.06 * max(d_, 0)) * k_, hy + 0.150 * k_), X(hx + (0.14 + 0.07 * max(d_, 0)) * k_, hy + 0.122 * k_), X(hx - (0.14 + 0.07 * max(-d_, 0)) * k_, hy + 0.122 * k_)])
+            for p in (m, br):
+                c.drawPath(p, self.th.paper(col, tile_px=120))
+                self.th.edge(c, p, a=0.7)
+        self.card(z, d, (hx - 0.3, hx + 0.3, hy - 0.05, hy + 0.4), light=light, shadow=(0.0, 0.01, 0.015, 0.4))
+
+    def rail(self, z, pts, wd, col=(236, 220, 180), gain=1.0, light=None):
+        """A cord or a rule through points at depth z; wd in metres."""
+        def d(c, X, s):
+            p = skia.Path()
+            p.moveTo(*X(*pts[0]))
+            for q in pts[1:]:
+                p.lineTo(*X(*q))
+            pt = self.th.paper(col, tile_px=160)
+            pt.setStyle(skia.Paint.kStroke_Style)
+            pt.setStrokeWidth(max(1.2 * self.k, wd * s))
+            c.drawPath(p, pt)
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        self.card(z, d, (min(xs) - wd, max(xs) + wd, min(ys) - wd, max(ys) + wd), shadow=(0.01, 0.02, 0.02, 0.35), gain=gain, light=light)
+
     def done(self, f, bloom=0.60, exposure=1.50, dark=1.0):
         if dark < 1:
             self.th.L *= np.float32(max(0.0, dark))
         return self.th.develop(bloom=bloom, thresh=0.86, grain=0.012, exposure=exposure, frame=f)
+
+
+_K = P.KINDS
+for _n, _b, _c in (('crew1', 'single_m', dict(coat=(226, 112, 38), coat2=(178, 82, 28), legs=(70, 82, 104))),
+                   ('crew2', 'single_m', dict(coat=(222, 164, 46), coat2=(170, 120, 32), legs=(84, 78, 70), skin=(150, 104, 78), hair=(40, 28, 24), mouth=(110, 66, 56), lip_lo=(140, 92, 80))),
+                   ('builder', 'single_m', dict(coat=(150, 88, 56), coat2=(116, 66, 42), legs=(62, 72, 92), skin=(214, 166, 130), hair=(90, 84, 80))),
+                   ('p1', 'single_m', dict(coat=(92, 124, 92), coat2=(66, 92, 68), hair=(60, 42, 34), skin=(150, 104, 78), legs=(60, 60, 72))),
+                   ('p2', 'single_w', dict(coat=(54, 112, 132), coat2=(38, 82, 98))),
+                   ('p3', 'single_w', dict(coat=(206, 148, 60), coat2=(160, 112, 44), hair=(38, 28, 26), skin=(150, 104, 78))),
+                   ('p4', 'man', dict(coat=(120, 96, 78), coat2=(92, 72, 58), tie=(54, 92, 110), hair=(150, 146, 140))),
+                   ('p5', 'woman', dict(coat=(86, 116, 78), coat2=(64, 88, 58), skin=(224, 184, 154), hair=(120, 74, 40))),
+                   ('p6', 'single_m', dict(coat=(140, 60, 66), coat2=(108, 44, 50), hair=(40, 30, 28), legs=(70, 66, 62)))):
+    _K[_n] = dict(_K[_b], **_c)
 
 
 # ---- people ------------------------------------------------------------------------------------------------------------
