@@ -69,9 +69,12 @@ class Side(World):
         d = max(0.0, t - T_DIDNT + 0.08)
         return 9.5 + 3.6 * d * d + 1.2 * d
 
+    SIGN = None
+
     def stones(self, n, t, x0, x1, lit=0.0):
         """Slabs with an upright number each; the last one is cut at the door."""
         th, z = self.th, self.Z
+        g_ = self.SIGN if self.SIGN else 1.4 if t < 900 else 1.0           # seen from far off, the numbers are larger
         i = 0
         while i < n - 0.02 and i < 24:
             u = min(1.0, n - i)
@@ -81,10 +84,10 @@ class Side(World):
                 on = 1.0 if i + 0.5 < lit else 0.0
                 th.sheet(lambda c: (c.drawPath(q, th.paper((214, 208, 186), tile_px=260, seed=i + 1)), th.edge(c, q, a=0.7)), light=self.F, gain=1.05 + 0.5 * on, shadow=(0, 4 * self.k, 5 * self.k, 0.4), box=bounds([(q.getBounds().left(), q.getBounds().top()), (q.getBounds().right(), q.getBounds().bottom())], 14))
                 self.rect(z - 0.46, a, b, -0.06, 0.05, (150, 144, 126), edge=0, shadow=None)
-                if u > 0.35 and i < (9.6 if t > 900 else 99) and not (t > T_DIDNT and i == 9):
+                if u > 0.45 and i < (9.6 if t > 900 else 99) and not (t > T_DIDNT and i == 9):
                     xm = (a + b) / 2
-                    self.rect(z - 0.50, xm - 0.25, xm + 0.25, -0.05, 0.43, (30, 34, 42), r=0.03, light=0.95)
-                    self.lamps(str(i + 1) if u > 0.9 else '\u00bd', xm, 0.055, z - 0.51, 0.27, GOLD if on else CREAM, g=1.25 if on else 0.95)
+                    self.rect(z - 0.50, xm - 0.25 * g_, xm + 0.25 * g_, -0.05, 0.43 * g_, (30, 34, 42), r=0.03, light=0.95)
+                    self.lamps(str(i + 1) if u > 0.9 else '\u00bd', xm, 0.055 * g_ + 0.01 * (g_ - 1), z - 0.51, 0.27 * g_, GOLD if on else CREAM, g=1.25 if on else 0.95)
             i += 1
 
     def frame(self, f):

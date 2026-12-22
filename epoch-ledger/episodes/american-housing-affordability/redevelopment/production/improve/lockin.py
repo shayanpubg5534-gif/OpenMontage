@@ -629,6 +629,8 @@ class Scene:
             c.restore()
         th.sheet(draw, shadow=(3 * k, 5 * k, 4 * k, 0.5), light=np.minimum(1.9, light * 1.15 + 0.1) * (1 + 0.22 * glint), box=bounds([(X, Y)], 0.46 * s))
 
+    BOARD = (0.146, 1.0)                                       # the title board's height in the frame, and its size (the pilot's)
+
     def lock_board(self, th, t):
         """LOCK-IN: it drops on two threads on the word, and stops with the bolt."""
         t0 = T_LOCK - 0.10
@@ -637,8 +639,8 @@ class Scene:
         k, W = th.k, th.W
         d = t - t0
         drop = (1 - ein(d / 0.17, 1.8)) if d < 0.17 else -0.028 * math.exp(-10 * (d - 0.17)) * math.sin(30 * (d - 0.17))
-        w, h = 960 * k * 4 / 3, 186 * k * 4 / 3
-        cx, cy = 0.5 * W, 0.146 * th.H - drop * 0.40 * th.H
+        w, h = 960 * k * 4 / 3 * self.BOARD[1], 186 * k * 4 / 3 * self.BOARD[1]
+        cx, cy = 0.5 * W, self.BOARD[0] * th.H - drop * 0.40 * th.H
         r = skia.Rect.MakeXYWH(cx - w / 2, cy - h / 2, w, h)
         p = skia.Path()
         p.addRoundRect(r, 10 * k, 10 * k)

@@ -103,6 +103,8 @@ class Owner(LK.Owner):
 
 
 class Lock(LK.Scene):
+    BOARD = (0.120, 0.90)                                      # clear of his hair
+
     def __init__(self, W, H):
         super().__init__(W, H)
         self.th = fast.Fast(W, H)

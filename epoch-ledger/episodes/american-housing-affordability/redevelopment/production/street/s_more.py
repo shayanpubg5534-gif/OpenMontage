@@ -21,6 +21,8 @@ T22, T115, TPAY, T25, TREL = w(L1, '2022'), w(L1, '11'), w(L1, 'payment'), w(L2,
 
 
 class Peak(SE.Side):
+    SIGN = 1.6
+
     def __init__(self, W, H):
         World.__init__(self, W, H)
         self.a, self.b = Actor('man', -0.75, 2.0, yaw=0.62), Actor('woman', -1.45, 4.4, yaw=0.62)
@@ -368,7 +370,8 @@ class Night(World):
                 if zz != z:
                     continue
                 b = buy if i == BUY else 0.0
-                self.house('n%d' % i, x, zz, ('cream', 'sage', 'rose', 'blue', 'white')[(i * 3) % 5], s=0.27, t=t, y=yy, win=(max(0.10, 1.15 * g[i], b),) * 2, lit=max(0.12, g[i], b), ppm=170, shrubs=z < 5)
+                self.house('n%d' % i, x, zz, ('cream', 'sage', 'rose', 'blue', 'white')[(i * 3) % 5], s=0.27, t=t, y=yy, win=(1.25 * g[i],) * 2, lit=max(g[i], b), gain=lerp(0.50, 1.05, max(g[i], 0.7 * b)),       # (a new loan is no warm window)
+                           ppm=170, shrubs=z < 5)
         self.q.draw(self, t, 2.55, light=(0.72, 0.70, 0.70), rim=0.6, side=-1)
         if buy > 0:                                                                                 # the new loan's rate, on its lawn
             x = SPOTS[BUY][0]
