@@ -32,6 +32,10 @@ FONT = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'          # Debian/Ubuntu
 PLATE, PLATE_A = (20, 33, 61), 0.82
 TEXT, GOLD, HAIR = (248, 250, 252), (242, 198, 109), (246, 238, 222)
 DIM = 0.55
+# Dec 22, for the user's phone-reading note: same 52 px type, gold word and timing; upcoming words brighter, plate deeper.
+# Off until approved for the whole film; improve/ turns it on.
+READABLE = False
+PLATE_R, PLATE_RA, NEXT_R = (11, 19, 40), 0.94, (205, 213, 226)
 FADE = 0.12          # seconds; used only next to a silence of more than GAP
 GAP = 0.25
 _P = None
@@ -249,13 +253,16 @@ def draw(arr, t, size=46):
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(10 * k)))
     ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    d.rounded_rectangle((x0, y0, x0 + bw, y1), radius=r, fill=PLATE + (int(255 * PLATE_A * a),),
-                        outline=HAIR + (int(46 * a),), width=max(1, int(1.5 * k)))
+    plate, pa = (PLATE_R, PLATE_RA) if READABLE else (PLATE, PLATE_A)
+    d.rounded_rectangle((x0, y0, x0 + bw, y1), radius=r, fill=plate + (int(255 * pa * a),),
+                        outline=HAIR + (int((70 if READABLE else 46) * a),), width=max(1, int(1.5 * k)))
     for li, L in enumerate(lines):
         x, y = (W - lwid[li]) / 2, y0 + pady + li * lh
         for j in L:
             w, s, u = st[j]
             col, al = (GOLD, 1.0) if s == 'current' else (TEXT, 1.0 if s == 'spoken' else DIM)
+            if READABLE and s == 'next':
+                col, al = NEXT_R, 1.0
             d.text((x, y), w, font=f, fill=col + (int(255 * al * a),))
             if s == 'current':
                 e = 1 - (1 - min(1.0, u * 3)) ** 3                     # grows in the first third of the word

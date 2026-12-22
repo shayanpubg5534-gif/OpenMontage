@@ -28,8 +28,9 @@ OUT = os.path.join(common.PJ, 'redevelopment', 'section_b')
 CHAPTERS = [(6626, 11617, 'c2'), (11618, 16520, 'c3'), (16521, 19445, 'c4'), (19446, 25799, 'c5'), (25800, LAST, 'c6')]
 
 TAGS = [
-    (221.0, 239.0, 'MEASURED', 'Average rate on conventional purchase mortgages, fixed and adjustable  \u00b7  FHFA'),
-    (239.4, 251.4, 'RECORD', 'Check-out lines at a food store, May 29, 1980  \u00b7  Library of Congress  \u00b7  CPI: BLS'),
+    (221.0, 240.74, 'MEASURED', 'Average rate on purchase mortgages  \u00b7  FHFA'),
+    (240.76, 244.3, 'RECORD', 'Food store, May 29, 1980  \u00b7  Library of Congress'),
+    (244.32, 251.4, 'MEASURED', 'Consumer price index  \u00b7  BLS'),
     (251.7, 263.3, 'RECORD', 'Paul Volcker at the Senate, 1983  \u00b7  Library of Congress  \u00b7  policy change: Federal Reserve, October 6, 1979'),
     (263.6, 274.6, 'MEASURED', 'Inflation: BLS  \u00b7  mortgage rates: FHFA'),
     (275.0, 294.3, 'ILLUSTRATION', 'Principal and interest, 20% down, 30-year loan, share of median household income  \u00b7  Census, FHFA'),

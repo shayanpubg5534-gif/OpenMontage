@@ -349,7 +349,7 @@ class Scene(Stage):
         era = '2025' if mv > 0.5 else '1981'
         h_in = lerp(7.2, 9.5, mv) * 30.0
         h_stay = lerp(41.0, 28.0, ss(ramp(t, LESS - 0.4, LESS + 1.4))) * 6.8
-        up = eout(clamp((t - (BARRIER - 0.5)) / 0.6), 3.0)
+        up = eout(clamp((t - (BARRIER - 0.75)) / 0.6), 3.0)          # Dec 22: rising as the cut lands (four frames of empty table before)
         one = eout(clamp((t - (ONEINC - 0.3)) / 0.7), 3.0)   # for one income the wall to get in reaches 11.5 years
         out.append(wall_item(self, cam, WALL_X['in'], -60.0, 240.0, (h_in + (11.5 - 9.5) * 30.0 * one) * up, era))
         out.append(wall_item(self, cam, WALL_X['stay'], -60.0, 240.0, h_stay * up, era))

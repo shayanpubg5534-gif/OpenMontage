@@ -53,6 +53,37 @@ TAGS = [
 
 _F = {}
 
+# Dec 22, for the user's phone-reading note: larger, brighter tags on their own dark label. Off until approved for the
+# whole film; improve/ turns it on. At 412 px wide the source line is 7.3 px (the 21 px line was 4.5).
+READABLE = False
+
+
+def draw_readable(arr, t):
+    act = active(t)
+    if not act:
+        return arr
+    im = Image.fromarray(arr).convert('RGBA')
+    k = im.size[0] / 1920.0
+    for tag, note, al in act:
+        ft, fn = _font(F_TAG, int(round(31 * k))), _font(F_TAG, int(round(34 * k)))
+        x0, y0, px, py = 40 * k, 34 * k, 22 * k, 13 * k
+        tr = 3.0 * k
+        tw = sum(ft.getlength(ch) + tr for ch in tag) - tr
+        w = max(tw + 38 * k, fn.getlength(note)) + 2 * px
+        h = 100 * k
+        ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        g = GRADE.get(tag, (236, 226, 204))
+        d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=int(12 * k), fill=(9, 14, 28, int(224 * al)), outline=(246, 238, 222, int(56 * al)), width=max(1, int(1.5 * k)))
+        d.rounded_rectangle((x0 + px, y0 + py + 15 * k, x0 + px + 25 * k, y0 + py + 20 * k), radius=int(2 * k), fill=g + (int(255 * al),))
+        x = x0 + px + 38 * k
+        for ch in tag:
+            d.text((x, y0 + py - 2 * k), ch, font=ft, fill=g + (int(255 * al),))
+            x += ft.getlength(ch) + tr
+        d.text((x0 + px, y0 + py + 36 * k), note, font=fn, fill=(250, 247, 240, int(255 * al)))
+        im = Image.alpha_composite(im, ov)
+    return np.asarray(im.convert('RGB'))
+
 
 def _font(path, px):
     if (path, px) not in _F:
@@ -72,6 +103,8 @@ def active(t):
 
 
 def draw(arr, t):
+    if READABLE:
+        return draw_readable(arr, t)
     act = active(t)
     if not act:
         return arr

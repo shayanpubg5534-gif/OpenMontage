@@ -77,6 +77,7 @@ TENTHS = wt('tenths', 378)
 NEXT14 = wt('14%', 380)
 SMALL = wt('small.', 383)
 CARD3 = 383.94
+PHOTO_LIGHT = 2.0
 
 # ---- places on the glass (mm) ---------------------------------------------------------------------------------------
 HOUSE = (-600.0, -60.0)
@@ -100,11 +101,14 @@ def _cams():
           (Y81 - 0.5, (-260.0, 760.0, 540.0), (-200.0, 40.0, 0.0), 0.94),
           (R141 - 0.6, (90.0, 560.0, 380.0), (90.0, -150.0, 60.0), 0.92),
           (MIX - 0.8, (110.0, 560.0, 380.0), (110.0, -140.0, 60.0), 0.92),
-          (MIX + 0.6, (330.0, 720.0, 480.0), (350.0, 90.0, 20.0), 0.92),
-          (INFL - 0.25, (335.0, 725.0, 482.0), (355.0, 92.0, 20.0), 0.92)]
-    # a cut to the photograph from above, a slow drift to the stickers, then across to Volcker
-    k += [(INFL - 0.22, (-330.0, 300.0, 980.0), (-330.0, -40.0, 0.0), 0.86),
-          (P10 - 0.4, (-150.0, 420.0, 940.0), (-100.0, 60.0, 0.0), 0.86),
+          (MIX + 0.6, (280.0, 800.0, 560.0), (290.0, 20.0, 40.0), 0.90),      # Dec 22: the two rates stay below the source tag
+          (INFL - 0.002, (285.0, 806.0, 562.0), (295.0, 24.0, 40.0), 0.90)]
+    # a cut to the photograph on the word "inflation", then a slow drift to the stickers and across to Volcker.
+    # Dec 22: camera, pictures, objects and tag all change on this one frame (the camera used to cut 0.22 s early and
+    # showed seven frames of the old coupons and house from the photograph's position)
+    k += [(INFL - 0.001, (-322.0, 70.0, 700.0), (-322.0, -90.0, 0.0), 0.86),
+          (INFL + 1.9, (-300.0, 100.0, 760.0), (-296.0, -58.0, 0.0), 0.86),
+          (P10 + 0.1, (-130.0, 390.0, 900.0), (-60.0, 120.0, 0.0), 0.86),
           (Y79 + 2.5, (0.0, 500.0, 900.0), (60.0, 120.0, 0.0), 0.86),
           (OCT - 0.3, (150.0, 430.0, 900.0), (200.0, 20.0, 0.0), 0.86),
           (VOLCKER, (300.0, 330.0, 840.0), (320.0, -40.0, 0.0), 0.88),
@@ -113,9 +117,9 @@ def _cams():
     # cut: the two bars, low and frontal
     k += [(FELL - 0.52, (0.0, 760.0, 320.0), (0.0, -100.0, 120.0), 0.88),
           (Y86 + 1.4, (0.0, 740.0, 330.0), (0.0, -100.0, 120.0), 0.90),
-          (ILLU - 0.05, (0.0, 739.0, 331.0), (0.0, -100.0, 120.0), 0.90)]
+          (ILLU - 0.002, (0.0, 739.0, 331.0), (0.0, -100.0, 120.0), 0.90)]
     # cut: the sheet of one hundred, low across the glass; then up and back to all three sheets
-    k += [(ILLU - 0.02, (40.0, 640.0, 700.0), (20.0, 30.0, 0.0), 0.86),
+    k += [(ILLU - 0.001, (40.0, 640.0, 700.0), (20.0, 30.0, 0.0), 0.86),
           (P28 + 0.6, (30.0, 610.0, 680.0), (20.0, 30.0, 0.0), 0.88),
           (PAR81 - 0.3, (0.0, 780.0, 760.0), (0.0, 0.0, 0.0), 0.80),
           (PAR70 - 0.5, (0.0, 770.0, 750.0), (0.0, 0.0, 0.0), 0.81),
@@ -124,9 +128,9 @@ def _cams():
           (SIGNED - 3.5, (-341.0, 809.0, 629.0), (-390.0, 85.0, 0.0), 0.89)]
     # cut: the contract and the stamp
     k += [(SIGNED - 3.47, (0.0, 420.0, 640.0), (0.0, 60.0, 0.0), 0.95),
-          (WHO - 0.05, (0.0, 400.0, 600.0), (0.0, 60.0, 0.0), 0.97)]
+          (WHO - 0.002, (0.0, 400.0, 600.0), (0.0, 60.0, 0.0), 0.97)]
     # cut: who they were, the lamp lowered
-    k += [(WHO - 0.02, (0.0, 760.0, 420.0), (0.0, -60.0, 60.0), 0.92),
+    k += [(WHO - 0.001, (0.0, 760.0, 420.0), (0.0, -60.0, 60.0), 0.92),
           (C72 - 1.6, (0.0, 700.0, 400.0), (0.0, -60.0, 60.0), 0.95)]
     # cut: the clock from above, then the walls
     k += [(C72 - 1.55, (-240.0, 480.0, 860.0), (0.0, -20.0, 0.0), 0.78),
@@ -151,12 +155,12 @@ class Scene(Stage):
     def __init__(self, W=1920, H=1080):
         super().__init__(W, H)
         self.tabs = [
-            self.tab(self.two('14.1%', 'MORTGAGE RATE' + DOT + '1981', 64.0, 16.0), TAB141, '1981', R141 - 0.7, R141, lean=20.0, gone=INFL - 0.22),
-            self.tab(self.two('14.5%', '1982', 64.0, 16.0), TAB145, '1981', R145 - 0.5, R145, lean=20.0, gone=INFL - 0.22),
-            self.tab(self.two('MORE THAN 10%', 'A YEAR' + DOT + '1979 TO 1981', 44.0, 15.0), (150.0, 330.0, 0.0), '1981', P10 - 0.6, P10, lean=30.0, paper=True,
+            self.tab(self.two('14.1%', 'MORTGAGE RATE' + DOT + '1981', 64.0, 16.0), TAB141, '1981', R141 - 0.7, R141, lean=20.0, gone=INFL),
+            self.tab(self.two('14.5%', '1982', 64.0, 16.0), TAB145, '1981', R145 - 0.5, R145, lean=20.0, gone=INFL),
+            self.tab(self.two('MORE THAN 10%', 'A YEAR' + DOT + '1979 TO 1981', 44.0, 15.0), (150.0, 330.0, 0.0), '1981', P10 - 0.6, P10, lean=30.0,
                      slide=(OCT - 2.65, OCT - 1.9, 1100.0, 0.0), gone=OCT - 1.85),
-            self.tab(self.two('ABOUT 3%', 'INFLATION' + DOT + '1983', 40.0, 14.0), (BARS['inf'][0] - 250.0, BARS['inf'][1] + 40.0, 6.0), '1970', P3 - 0.5, P3, lean=22.0, paper=True, gone=ILLU - 0.02),
-            self.tab(self.two('UNDER 10%', 'MORTGAGE RATES' + DOT + '1986', 40.0, 14.0), (BARS['rate'][0] + 270.0, BARS['rate'][1] + 40.0, -6.0), '1981', UNDER10 - 0.6, UNDER10, lean=22.0, paper=True, gone=ILLU - 0.02),
+            self.tab(self.two('ABOUT 3%', 'INFLATION' + DOT + '1983', 40.0, 14.0), (BARS['inf'][0] - 250.0, BARS['inf'][1] + 40.0, 6.0), '1970', P3 - 0.5, P3, lean=22.0, paper=True, gone=ILLU),
+            self.tab(self.two('UNDER 10%', 'MORTGAGE RATES' + DOT + '1986', 40.0, 14.0), (BARS['rate'][0] + 270.0, BARS['rate'][1] + 40.0, -6.0), '1981', UNDER10 - 0.6, UNDER10, lean=22.0, paper=True, gone=ILLU),
             self.tab(self.two('41%', 'OF INCOME' + DOT + '1981', 56.0, 15.0), (390.0, 60.0, -10.0), '1981', P41 - 0.6, P41, lean=26.0, gone=SAME - 0.3),
             self.tab(self.two('28%', 'OF INCOME' + DOT + '2025', 56.0, 15.0), (390.0, 60.0, -10.0), '2025', P28 - 0.6, P28, lean=26.0, gone=PAR81 - 0.3),
             self.tab([('7.2' + DOT + '1981', 56.0, F_CUT, 800, 0.08)], (330.0, 150.0, 0.0), '1981', C72 - 0.6, C72, lean=40.0, gone=WALLS - 0.56),
@@ -193,9 +197,12 @@ class Scene(Stage):
     def look(self, t):
         a, b, u = self.era(t)
         dark = 1.0
-        if WHO - 0.05 < t < C72 - 1.55:          # who they were: the lamp lowers
+        if WHO <= t < C72 - 1.55:          # who they were: the lamp lowers
             dark = 1.0 - 0.45 * ramp(t, WHO, ACCESS + 1.0)
-        return self.look_era(a, b, u, dark=dark)
+        lk = self.look_era(a, b, u, dark=dark)
+        if INFL <= t < FELL - 0.5:               # Dec 22: more light from above on the photographs, which stop the lamp
+            lk.amb = tuple(v * PHOTO_LIGHT for v in lk.amb)
+        return lk
 
     # ---- on the glass -------------------------------------------------------------------------------------------------
     def flat(self, c, t, through):
@@ -236,10 +243,10 @@ class Scene(Stage):
             u = eout(clamp((t - (MIX - 0.7)) / 0.45), 3.0)
             j = eout(clamp((t - (MIX + 0.1)) / 0.4), 3.0)
             x, y = SLIPS
-            self.card_flat(c, through, x - 70 + 200 * (1 - u) + 30 * j, y - 18, -6 + 4 * j, 230, 96, [('FIXED', 30.0, F_CUT, INK['ink'])], seed=51, lift=6 * (1 - u))
-            self.card_flat(c, through, x + 80 + 260 * (1 - u) - 40 * j, y + 30, 5 - 3 * j, 290, 96, [('ADJUSTABLE', 30.0, F_CUT, INK['ink'])], seed=52, lift=6 * (1 - u))
+            self.card_flat(c, through, x - 70 + 200 * (1 - u) + 30 * j, y - 40, -6 + 4 * j, 230, 96, [('FIXED', 30.0, F_CUT, INK['ink'])], seed=51, lift=6 * (1 - u))
+            self.card_flat(c, through, x + 80 + 260 * (1 - u) - 40 * j, y + 36, 5 - 3 * j, 290, 104, [('ADJUSTABLE', 30.0, F_CUT, INK['ink'])], seed=52, lift=6 * (1 - u), y0=10.0)
             if j > 0.5:
-                self.card_flat(c, through, x + 10, y + 120, -1.0, 340, 70, [('AVERAGED TOGETHER', 22.0, F_LABB, INK['1981'])], seed=53,
+                self.card_flat(c, through, x + 10, y + 124, -1.0, 460, 70, [('AVERAGED TOGETHER', 22.0, F_LABB, INK['1981'])], seed=53,
                                stock=LEDGER, lift=4 * (1 - ramp(j, 0.5, 1.0)))
 
     def _coupon(self, c, through, x, y, deg, i, stamped, ts_):
@@ -447,7 +454,7 @@ class Scene(Stage):
             out.append(self.house(cam, HOUSE[0], HOUSE[1], 190.0))
             if t > MIX + 0.4:
                 j = eout(clamp((t - (MIX + 0.4)) / 0.15), 2.0)
-                out.append(LT.clip_item(cam, SLIPS[0] + 30, SLIPS[1] - 10, drop=30.0 * (1 - j)))
+                out.append(LT.clip_item(cam, SLIPS[0] + 62, SLIPS[1] - 18, drop=30.0 * (1 - j)))
         elif FELL - 0.5 <= t < ILLU:
             out += self.bars(cam, t)
         elif PAR81 - 0.3 <= t < SIGNED - 3.5:

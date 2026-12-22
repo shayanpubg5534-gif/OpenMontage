@@ -42,7 +42,7 @@ TMP = os.environ.get('VAULT_TMP', '/dev/shm/w/tmp')
 MANIFEST = 'ep006-housing/redevelopment/finalA/MANIFEST.json'
 LOCAL_MANIFEST = '/dev/shm/w/vault_manifest.json'
 PART = int(os.environ.get("VAULT_PART_BYTES", 90 * 1024 * 1024))   # override only for tests
-TRAILER = ('\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
+TRAILER = ('\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n'
            'Claude-Session: https://claude.ai/code/session_01M6wjYrAn2gzx2o8v331nr1\n')
 
 
