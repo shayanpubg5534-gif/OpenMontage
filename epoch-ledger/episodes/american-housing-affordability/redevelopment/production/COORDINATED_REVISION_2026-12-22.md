@@ -51,6 +51,15 @@ count 100 small squares, and the user had asked for fewer tabletops and nothing 
 - At 7:28 the two loan sheets now carry "monthly payment" in large letters and the wall's own plate gives way to them.
 - Amber lettering on cream paper was too pale on a phone (7:52, 10:08). It is darker now.
 
+- The sign-off title sits higher, on open sky, and its spoken line has the captions' dark plate.
+
+## The preview's measurements
+
+1920 x 1080, 30 fps, three files, 602.3 seconds. Every frame counted; 24 frames of each file match the pieces they were
+made from; the sound has no offset from the mix at three places in each file. Loudness after compression is -16.1 to
+-16.4 LUFS and the true peak -4.3 to -4.4 dBTP (ffmpeg's EBU R128 meter). No passage exceeds three flashes a second. No
+person has listened to the mix or watched the preview at normal speed yet; those are the user's to judge.
+
 The regional map uses Census Bureau state boundaries (public domain) as packaged in us-atlas 3.0.1 (ISC license, Michael
 Bostock), grouped into the four Census regions and simplified: `street/data/us_regions.json`.
 

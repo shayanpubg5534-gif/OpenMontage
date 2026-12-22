@@ -80,3 +80,16 @@ In `ep006-housing/redevelopment/improve_r1/`. The film files above are unchanged
 | Chapter 2 before and after | `improve_r1/EP006_chapter2_before_after_1440p.mp4` | `improve/compare_c2.py` |
 | Assessment | `improve/ASSESSMENT_2026-12-22.md` in the code repository | |
 | Check for wrong frames at cuts | `tools/dcut.py FILE FIRST_FRAME` | run on every finished render |
+
+## Coordinated revision, December 22, 2026 (preview r1, waiting for the user's evaluation)
+
+In `ep006-housing/redevelopment/coord_r1/`. The film files above are unchanged. The new scenes exist as code and as this
+1080p preview; the 1440p render of them has not been made.
+
+| What | Where | Rebuild with |
+|---|---|---|
+| Part 1, Chapters 3 and 4, film frames 11618 to 19445 | `coord_r1/EP006_preview_1_chapters_3_and_4.mp4` | `street/render.py`, then `street/preview.py` |
+| Part 2, Chapter 5, 19446 to 25788 | `coord_r1/EP006_preview_2_chapter_5.mp4` | the same |
+| Part 3, Chapter 6, sign-off and end screen, 25789 to 29687 | `coord_r1/EP006_preview_3_chapter_6_and_ending_b.mp4` (the file without `_b` is an earlier version with a weaker sign-off title) | the same |
+| Sound from 387.27 s: mix, narration with sign-off, effects, music, closing music, action times | `coord_r1/sound/` | `street/sound/events.py`, `coda.py`, `mix.py` |
+| Checks | `street/check_export.py`, `tools/check_flash.py`, `tools/cut_edges.py` | |

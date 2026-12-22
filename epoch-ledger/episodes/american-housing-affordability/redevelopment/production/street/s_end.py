@@ -630,17 +630,19 @@ class Last(World):
             c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.DropShadow(0, 4, 15, 15, skia.Color4f(20 / 255, 20 / 255, 40 / 255, 0.75).toColor())))
             c.save()
             z = 1.03 - 0.03 * a
-            c.translate(960, 330 + 14 * (1 - a))
+            c.translate(960, 212 + 14 * (1 - a))
             c.scale(z, z)
             self.line(c, self.f_title, 'The Epoch Ledger', 140, 0, 45, ink, a, track=0.02 * (1 - a))
             c.restore()
             s1, s2 = 'Understanding the past.', ' Decoding the present.'
-            self.f_line.setSize(50)
-            ww = [sum(self.f_line.getWidths(self.f_line.textToGlyphs(s))) + 0.05 * 50 * len(s) for s in (s1, s2)]
+            self.f_line.setSize(52)
+            ww = [sum(self.f_line.getWidths(self.f_line.textToGlyphs(s))) + 0.03 * 52 * len(s) for s in (s1, s2)]
             x0 = 960 - sum(ww) / 2
-            self.line(c, self.f_line, s1, 50, x0, 482, ink, b, track=0.05, align='l')
-            self.line(c, self.f_line, s2, 50, x0 + ww[0], 482, ink, d, track=0.05, align='l')
             c.restore()
+            # the spoken line, on the captions' dark plate: it crosses treetops and pale sky
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0 - 30, 318, x0 + ww[0] + ww[1] * d + 30, 404), 12, 12), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(0.03, 0.05, 0.10, 0.86 * b)))
+            self.line(c, self.f_line, s1, 52, x0, 379, ink, b, track=0.03, align='l')
+            self.line(c, self.f_line, s2, 52, x0 + ww[0], 379, ink, d, track=0.03, align='l')
         if e > 0:
             self.line(c, self.f_title, 'Next on The Epoch Ledger', 64, 960, 205, (243, 227, 195), ss((t - END0 - 0.2) / 0.6))
             for i, (x, y, wd, h, r) in enumerate(((150, 300, 760, 428, 14), (1010, 300, 760, 428, 14), (880, 748, 160, 160, 80))):
