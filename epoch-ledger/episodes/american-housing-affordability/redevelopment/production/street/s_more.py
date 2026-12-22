@@ -200,7 +200,11 @@ class Three(SW.Scene):
         for i in order:
             h, u = H_[i]
             z0 = SW.Z0
-            self.wall(WX[i] - 0.72, WX[i] + 0.72, h, 'x%d' % i, (('IF ONLY', 'IF ONLY', 'IF ONLY')[i], ('RATES FELL', 'PRICES FELL', 'PAY ROSE')[i]), (186, 104, 78), 0.3 + u)
+            self.wall(WX[i] - 0.72, WX[i] + 0.72, h, 'x%d' % i, ('', ''), (186, 104, 78), 0.3 + u)
+            z = SW.Z0 - 0.022                                                                      # what is changed, and only that
+            self.rect(z, WX[i] - 0.68, WX[i] + 0.68, 0.24, 1.30, (238, 230, 208), r=0.02, light=0.95)
+            for s, y, cap, col in (('IF ONLY', 1.00, 0.17, INK), (('RATES', 'PRICES', 'PAY')[i], 0.66, 0.245, RED), (('FELL', 'FELL', 'ROSE')[i], 0.36, 0.20, INK)):
+                self.ink(s, WX[i], y, z - 0.01, cap, col, light=1.0)
         a20 = ss((t - T20 + 0.2) / 0.4)
         ms = ss((t - TMEAS) / 0.5)
         for i in range(3):

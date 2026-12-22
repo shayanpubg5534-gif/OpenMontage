@@ -23,6 +23,7 @@ K0, KC, KD, KE, KG, KH = w(B1) - 0.20, w(C1) - 0.18, w(D1) - 0.18, w(E1) - 0.20,
 T_DIDNT = w(G1, "didn't")
 V1, V2 = 970.0, 972.64                                                                      # the two recordings
 END0, END1 = 977.60, 989.60
+BLANK = ('. ' * 22 + '.', 0.046, INTER, (120, 108, 88))                                           # a line on the bill, not filled in yet
 P1 = 1.15                                                                                    # metres of side-on walk a year
 
 
@@ -275,19 +276,16 @@ class Kitchen(World):
         cx = 0.765
         if t < T['bef'] + 0.35:
             L = [('MONTHLY BILL, 2025', 0.036, INTER, INK, 0.105)]
-            if t > T['tot'] - 0.05:
-                L.append(('ABOUT $2,500', 0.078, STEN, RED, 0.285))
+            L.append(('ABOUT $2,500', 0.078, STEN, RED, 0.285) if t > T['tot'] - 0.05 else ('$ ?', 0.078, STEN, (158, 146, 124), 0.285))
             for i, (s, q) in enumerate((('PRINCIPAL', T['pr']), ('INTEREST', T['it']), ('PROPERTY TAX', T['tax']), ('INSURANCE', T['ins']))):
-                if t > q - 0.05:
-                    L.append((s, 0.038, INTER, INK, 0.475 + 0.115 * i))
+                L.append((s, 0.038, INTER, INK, 0.475 + 0.115 * i) if t > q - 0.05 else BLANK + (0.495 + 0.115 * i,))
             if t > T['note'] - 0.1:
                 L.append(('TAX, INSURANCE: 2023 RATIOS', 0.0275, INTER, (84, 76, 68), 0.945))
             self.print(cx, 0.385, 0.375, 0.505, L, d=t - T['bill'], slide=0.5, light=0.95)
         if t > T['bef'] - 0.15:
             L = [('NOT INCLUDED', 0.058, STEN, RED, 0.17)]
             for i, (s, q) in enumerate((('REPAIRS', T['rep']), ('UTILITIES', T['ut']), ('FEES', T['fee']))):
-                if t > q - 0.05:
-                    L.append((s, 0.050, INTER, INK, 0.42 + 0.20 * i))
+                L.append((s, 0.050, INTER, INK, 0.42 + 0.20 * i) if t > q - 0.05 else BLANK + (0.44 + 0.20 * i,))
             self.print(cx, 0.385, 0.375, 0.505, L, d=t - T['bef'] + 0.1, slide=0.5, light=0.95, paper=(244, 224, 190))
         a = t - T['p35'] + 0.45
         if a > 0:
