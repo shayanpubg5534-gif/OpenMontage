@@ -72,7 +72,7 @@ class Lots(World):
             for a, z in [p for j, p in enumerate(self.ppl) if j // 5 == r]:
                 a.draw(self, t, z, light=(0.92, 0.88, 0.80), rim=0.7)
         self.board(0.735, 0.165, 0.45, 0.225, [('ABOUT 84 NEW HOMES', 0.073, STEN, CORAL, 1.1, 0.33), ('FOR EVERY 100 NEW HOUSEHOLDS  \u00b7  2010s', 0.029, INTER, CREAM, 0.9, 0.77)], d=t - T_84 + 0.30, on=t - T_84)
-        self.print(0.185, 0.195, 0.29, 0.110, [('EACH PERSON = 10 HOUSEHOLDS', 0.028, INTER, INK, 0.28), ('EACH HOUSE = 10 HOMES', 0.028, INTER, INK, 0.72)], d=t - 685.0, slide=-0.4)
+        self.print(0.225, 0.212, 0.37, 0.140, [('EACH PERSON = 10 HOUSEHOLDS', 0.034, INTER, INK, 0.29), ('EACH HOUSE = 10 HOMES', 0.034, INTER, INK, 0.72)], d=t - 685.0, slide=-0.4)
         return self.done(f)
 
 
@@ -139,7 +139,7 @@ class Decades(World):
         self.rail(zc, [(-4.35, yc), (4.42, yc)], 0.030, col=(255, 214, 120), light=1.15)
         self.a.draw(self, t, 0.1, light=(0.95, 0.88, 0.80), rim=0.7)
         self.b.draw(self, t, 0.1, light=(0.95, 0.88, 0.80), rim=0.7, side=-1)
-        self.print(0.335, 0.185, 0.50, 0.095, [('CORD = 100: ONE NEW HOME PER NEW HOUSEHOLD', 0.031, INTER, INK, 0.5)], d=t - C1 - 0.1, up=0.4, threads=True)
+        self.print(0.285, 0.212, 0.47, 0.140, [('THE CORD = 100', 0.040, STEN, INK, 0.29), ('ONE NEW HOME PER NEW HOUSEHOLD', 0.033, INTER, INK, 0.72)], d=t - C1 - 0.1, up=0.4, threads=True)
         self.board(0.835, 0.185, 0.28, 0.165, [('LOWEST OF THE FIVE', 0.050, STEN, CORAL, 1.1, 0.5)], d=t - T_LOW + 0.05, on=t - T_LOW - 0.30)
         return self.done(f)
 
@@ -276,8 +276,8 @@ class Post(World):
         a = ss((t - T_NOT + 0.05) / 0.25)
         if a > 0:
             y = 1.52
-            self.rect(0.30, -0.80, 0.80, y - 0.23, y + 0.18, (70, 74, 82), r=0.02, light=0.9 * a)
-            self.ink('NOT A SHORTAGE COUNT', 0, y - 0.085, 0.29, 0.125, (240, 236, 226), light=1.0, a=a)
+            self.rect(0.30, -1.06, 1.12, y - 0.34, y + 0.20, (70, 74, 82), r=0.02, light=0.9 * a)
+            self.ink('NOT A SHORTAGE COUNT', 0.03, y - 0.155, 0.29, 0.168, (240, 236, 226), light=1.0, a=a)
         self.a.draw(self, t, 0.0, light=(0.94, 0.84, 0.72), rim=0.8)
         self.print(0.745, 0.225, 0.44, 0.175, [('SHORTAGE ESTIMATES', 0.050, STEN, INK, 0.32), ('NONE CLEARED OUR CHECKS', 0.034, INTER, RED, 0.74)], d=t - T_NONE + 0.1, up=0.4, threads=True)
         return self.done(f)

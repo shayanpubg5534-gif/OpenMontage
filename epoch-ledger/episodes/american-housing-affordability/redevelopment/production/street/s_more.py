@@ -127,7 +127,7 @@ class Loose(World):
 
     def frame(self, f):
         t = f / FPS
-        self.start(self.path([(517.2, (0.10, 1.62, -10.4), 0.92, 0.485), (527.4, (0.10, 1.62, -9.8), 0.92, 0.475, 'lin')], t))
+        self.start(self.path([(517.2, (0.10, 1.62, -10.4), 0.92, 0.485), (527.4, (0.10, 1.62, -10.0), 0.92, 0.481, 'lin')], t))
         E = self.era('2025')
         self.sky(E, sun=0.62, t=t)
         self.hills(E)

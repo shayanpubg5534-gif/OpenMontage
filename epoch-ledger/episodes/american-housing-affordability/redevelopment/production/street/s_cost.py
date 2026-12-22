@@ -133,17 +133,17 @@ class Cost(World):
         """A pointer on the pole, its label on one side."""
         if a <= 0.01:
             return
-        wd = 1.72
+        wd, hh = 2.18, 0.37
 
         def d(c, X, s):
             u = side
-            p = poly([X(x + 0.02 * u, h), X(x + 0.24 * u, h + 0.27), X(x + wd * u, h + 0.27), X(x + wd * u, h - 0.27), X(x + 0.24 * u, h - 0.27)])
+            p = poly([X(x + 0.02 * u, h), X(x + 0.24 * u, h + hh), X(x + wd * u, h + hh), X(x + wd * u, h - hh), X(x + 0.24 * u, h - hh)])
             c.drawPath(p, self.th.paper(col, tile_px=220))
             self.th.edge(c, p, a=0.8)
-        self.card(z, d, (x - wd - 0.05, x + wd + 0.05, h - 0.31, h + 0.31), light=0.98)
+        self.card(z, d, (x - wd - 0.05, x + wd + 0.05, h - hh - 0.04, h + hh + 0.04), light=0.98)
         cx = x + side * (0.24 + wd) / 2
-        self.ink(words[0], cx, h + 0.035, z - 0.01, 0.165, (255, 246, 230), light=1.0)
-        self.ink(words[1], cx, h - 0.200, z - 0.01, 0.165, (255, 246, 230), light=1.0)
+        self.ink(words[0], cx, h + 0.050, z - 0.01, 0.232, (255, 246, 230), light=1.0)
+        self.ink(words[1], cx, h - 0.280, z - 0.01, 0.232, (255, 246, 230), light=1.0)
 
     def stack(self, t):
         """Lumber: ten boards are the price in 2020; 14.2 are the price in 2025."""
@@ -184,9 +184,9 @@ class Zone(World):
     def __init__(self, W, H):
         super().__init__(W, H)
         a = self.a = Actor('single_w', 5.2, 1.2, yaw=-0.6)
-        a.walk(3.75, 739.6, step=0.40, tstep=0.44)
+        a.walk(3.20, 739.4, step=0.40, tstep=0.44)
         b = self.b = Actor('single_m', 6.2, 3.1, yaw=-0.6)
-        b.walk(4.55, 740.0, step=0.42, tstep=0.44)
+        b.walk(3.92, 739.6, step=0.42, tstep=0.44)
         for q, k in ((a, 0.0), (b, 0.2)):
             q.look(735, yaw=-0.75, gx=-0.3, smile=0.35)
             q.look(T_HOW + 0.4 + k, pitch=0.10, gy=0.25, brow=0.5, open=0.1)

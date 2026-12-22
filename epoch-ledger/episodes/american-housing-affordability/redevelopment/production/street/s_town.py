@@ -228,7 +228,12 @@ class Town(World):
         elif key == 'atl':
             self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT A QUARTER', 0.080, STEN, TEAL, 1.15, 0.38), ('MAY BE OVERSTATED, SAYS GAO' if t > T_OVER - 1.3 else 'OF ATLANTA\u2019S SINGLE-FAMILY RENTALS', 0.029, INTER, AMBER if t > T_OVER - 1.3 else CREAM, 1.1, 0.80)], d=t - T_QUA + 0.3, on=t - T_QUA, out=gone)
         elif key == 'six':
-            self.board(0.755, 0.185, 0.42, 0.235, [('4%' if t < T_22 - 0.1 else '4% TO 22%', 0.095, STEN, TEAL, 1.15, 0.38), ('OWNERS WITH 5,000+ HOMES IN 5+ METROS', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - T_4 + 0.3, on=t - T_4, out=gone)
+            # which six, then which owners, then the range and the two cities at its ends (evidence notes G13, G15)
+            t5 = w(M3, '5,000') - 0.35
+            self.board(0.757, 0.190, 0.43, 0.240, [('THE SIX GAO CHOSE', 0.054, STEN, CREAM, 1.0, 0.24), ('CINCINNATI  \u00b7  DALLAS  \u00b7  JACKSONVILLE', 0.031, INTER, CREAM, 0.95, 0.56), ('NASHVILLE  \u00b7  PHOENIX  \u00b7  SEATTLE', 0.031, INTER, CREAM, 0.95, 0.82)],
+                       d=t - w(M3, 'metro') - 0.1, on=t - w(M3, 'metro') - 0.35, out=t - t5 + 0.40)
+            self.board(0.755, 0.185, 0.42, 0.235, [('5,000+ HOMES EACH', 0.066, STEN, TEAL, 1.05, 0.38), ('OWNERS IN AT LEAST FIVE METRO AREAS', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - t5, on=t - t5 - 0.3, out=t - T_4 + 0.66)
+            self.board(0.755, 0.185, 0.42, 0.235, [('4%' if t < T_22 - 0.1 else '4% TO 22%', 0.095, STEN, TEAL, 1.15, 0.38), ('SEATTLE' if t < T_22 - 0.1 else 'FROM SEATTLE TO JACKSONVILLE', 0.031, INTER, CREAM, 0.9, 0.80)], d=t - T_4 + 0.3, on=t - T_4, out=gone)
         else:
             self.board(0.755, 0.185, 0.42, 0.235, [('NO MORE THAN 3%', 0.080, STEN, AMBER, 1.15, 0.38), ('AND THEIR HOLDINGS FELL THAT YEAR' if t > T_FELL - 0.1 else 'OF ALL SINGLE-FAMILY HOMES THERE', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - T_ALL3 + 0.8, on=t - T_ALL3 + 0.5, out=gone)
 
@@ -341,7 +346,7 @@ class Before(World):
         self.fence(4.6, -14, 14, h=0.75, gain=0.8)
         self.blocks(n, xh, z, lab='OF INCOME')
         self.house('b4', xh, z + 0.05, 'cream', s=0.40, y=top, t=t, shrubs=False, ppm=230)
-        self.measure(xh + 1.55, z, top, '%.1f' % n, ss((t - C3 - 0.3) / 0.4))
+        self.measure(xh + 1.55, z, top, '%.1f' % n, ss((t - C3 + 0.4) / 0.4))
         self.board(0.185, 0.235, 0.22, 0.150, [(str(yr), 0.090, STEN, AMBER, 1.05, 0.5)], d=t - C3 + 0.1, on=t - C3 - 0.2)
         L = (0.96, 0.86, 0.72)
         self.woman.draw(self, t, 0.10, light=L, rim=0.7)
