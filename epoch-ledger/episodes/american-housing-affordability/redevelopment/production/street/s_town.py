@@ -131,6 +131,7 @@ class Town(World):
         S = [('nat', 'RENTAL HOUSES, WHOLE COUNTRY', 'JUNE 2022', T_JUNE - 0.1), ('atl', 'RENTAL HOUSES, ATLANTA', '2022', T_ATL - 0.35), ('six', 'RENTAL HOUSES, SIX METRO AREAS', '2024', T_SIX - 0.35),
              ('all', 'ALL HOUSES, SAME SIX METROS', '2024', T_ALL - 0.35)]
         cur = [s for s in S if t >= s[3]] or S[:1]
+        self.was = cur[-2][0] if len(cur) > 1 else None                                # the hundred before this one: its lights go down as its sign leaves
         return cur[-1]
 
     def lit(self, r, c, t, key):
@@ -163,7 +164,8 @@ class Town(World):
         E = dict(E, amb=(0.30, 0.38, 0.44), lawn=(38, 66, 60))
         self.sky(E, sun=0.5, t=t)
         dim = 1 - 0.55 * math.exp(-((t - t0 - 0.12) / 0.20) ** 2)                      # the whole town blinks when the sign changes: other houses now
-        cells = [(r, c, self.lit(r, c, t, key)) for r in range(5) for c in range(20)]
+        old = 1 - ss((t - t0) / 0.32) if self.was else 0.0
+        cells = [(r, c, max(self.lit(r, c, t, key), old * self.lit(r, c, t, self.was) if old > 0 else 0.0)) for r in range(5) for c in range(20)]
         X = lambda c: (c - 9.5) * 0.775
         ez = -14.0
         pools = []
