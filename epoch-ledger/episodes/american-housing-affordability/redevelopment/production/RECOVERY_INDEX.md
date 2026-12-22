@@ -93,3 +93,16 @@ In `ep006-housing/redevelopment/coord_r1/`. The film files above are unchanged. 
 | Part 3, Chapter 6, sign-off and end screen, 25789 to 29687 | `coord_r1/EP006_preview_3_chapter_6_and_ending_b.mp4` (the file without `_b` is an earlier version with a weaker sign-off title) | the same |
 | Sound from 387.27 s: mix, narration with sign-off, effects, music, closing music, action times | `coord_r1/sound/` | `street/sound/events.py`, `coda.py`, `mix.py` |
 | Checks | `street/check_export.py`, `tools/check_flash.py`, `tools/cut_edges.py` | |
+
+## Refinement pass, December 22, 2026, evening (preview r2, waiting for the user's evaluation)
+
+In `ep006-housing/redevelopment/coord_r2/`. Nothing above is replaced: r1 and the film files stay as they are. No 1440p
+render of the new scenes exists yet. Record and assessment: `REFINEMENT_2026-12-22.md`.
+
+| What | Where | Rebuild with |
+|---|---|---|
+| Revised sound: Chapters 1 and 2 (from 0 s); mix, narration, effects, music, closing music from 387.27 s; action times | `coord_r2/sound/` | `street/sound/calm.py`, `mix_r2.py`, `calm.py --cap`, `mix_r2.py`, `air.py`; Chapters 1 and 2 with `ride.py` |
+| Listening comparison | `coord_r2/EP006_r2_listening_comparison.mp4` | `street/compare_sound.py` |
+| Couple, existing and enhanced | `coord_r2/EP006_r2_couple_existing_and_enhanced.mp4`, `EP006_r2_figures_side_by_side.mp4` | `street/compare_ending.py`, `street/compare_couple.py` |
+| New ending, sign-off and end screen | `coord_r2/EP006_r2_new_ending.mp4` | `street/render.py --only finale`, `street/reel.py` |
+| Changed passages: walls, box, investors, 35% and 28% | `coord_r2/EP006_r2_changed_passages.mp4` | `street/render.py`, `street/reel.py` |

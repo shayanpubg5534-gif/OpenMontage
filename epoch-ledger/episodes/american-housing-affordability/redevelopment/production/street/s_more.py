@@ -227,7 +227,7 @@ class Three(SW.Scene):
                 d = settle(t - a + 0.3, 0.4)
                 y = top + 1.4 * (1 - d)
                 self.rect(SW.Z0 - 0.02, x - 1.12, x + 1.12, y, y + 0.86, (20, 24, 32), r=0.05, light=0.95)
-                self.lamps(('NEAR 3%', '31% LOWER', '46% HIGHER')[i], x, y + 0.38, SW.Z0 - 0.03, 0.33, GOLD, g=g)
+                self.lamps(('NEAR 3%', '31% LOWER', '46% HIGHER')[i], x, y + 0.39, SW.Z0 - 0.03, 0.285, GOLD, g=g)
                 self.lamps(('RATES', 'PRICES', 'PAY')[i], x, y + 0.12, SW.Z0 - 0.03, 0.16, CREAM, font=INTER, g=0.95 * on)
             if i and t > a - 0.1:
                 self.lamps('OR', (WX[i - 1] + WX[i]) / 2, HW25 + 0.48, SW.Z0 - 0.03, 0.30, CREAM, g=1.0 * ss((t - a + 0.1) / 0.3))

@@ -423,7 +423,7 @@ class Years(World):
             self.house(key, x, z + 0.05, pal, s=0.40, y=n * BL, t=t, shrubs=False, ppm=230)
             if key != 'y3' and a > 0:
                 self.rect(z - 0.04, x - 1.18, x + 1.18, n * BL - 1.12, n * BL - 0.08, (20, 24, 32), r=0.04, light=0.95)
-                self.lamps(num, x, n * BL - 0.60, z - 0.05, 0.42 if key == 'y1' else 0.36, CORAL, g=1.2 * a)
+                self.lamps(num, x, n * BL - 0.60, z - 0.05, 0.355, CORAL, g=1.2 * a)
                 self.lamps(l1, x, n * BL - 0.93, z - 0.05, 0.150, CREAM, font=INTER, g=0.95 * a)
         if t < T['two'] + 0.5:
             self.s.draw(self, t, 0.0, light=(0.80, 0.76, 0.70), rim=0.6)
