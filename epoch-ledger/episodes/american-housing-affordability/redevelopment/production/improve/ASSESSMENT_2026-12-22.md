@@ -87,4 +87,6 @@ The film would then run about 16:25. The sign-off adds spoken words after the lo
 | 4 | Chapter 3: use the pilot, plus one staged scene for the payment wall | The pilot already covers the hardest part |
 | 5 | Chapter 4: one earner and two earners as real characters; keep the regional stacks | Needs the least |
 
+Rendering at 1440p took roughly two hours for each finished minute of a staged scene like the pilot, and about 25 minutes for each minute on the table. Steps 2 to 5 would add about three to four minutes of staged scenes, so roughly six to eight hours of rendering, plus the design work, which is the larger cost.
+
 I would not rebuild everything. The table works well for comparing numbers, and about half of Chapters 3 to 6 should stay on it, so that the staged scenes stand out.
