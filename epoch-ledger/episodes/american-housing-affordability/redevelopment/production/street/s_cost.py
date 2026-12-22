@@ -246,7 +246,7 @@ class Zone(World):
         # the application on the fence
         a = ss((t - T_APP + 0.3) / 0.35)
         if a > 0 and t < T_NEI - 0.1:
-            self.print(0.765, 0.205, 0.38, 0.215, [('APPROVAL', 0.046, STEN, INK, 0.24), ('STILL PENDING', 0.034, INTER, RED, 0.52), ('YEAR %d' % yr, 0.050, STEN, INK, 0.82)], d=t - T_APP + 0.3, up=0.45, threads=True, a=1 - ss((t - T_NEI + 0.5) / 0.35))
+            self.print(0.765, 0.205, 0.38, 0.215, [('APPROVAL', 0.046, STEN, INK, 0.22), ('STILL PENDING', 0.034, INTER, RED, 0.49), ('YEAR %d' % yr, 0.050, STEN, INK, 0.77)], d=t - T_APP + 0.3, up=0.45, threads=True, a=1 - ss((t - T_NEI + 0.5) / 0.35))
         L = tuple(v * (1 - 0.18 * nt) for v in (0.94, 0.88, 0.80))
         self.b.draw(self, t, 0.12, light=L, rim=0.6, side=-1)
         self.a.draw(self, t, 0.0, light=L, rim=0.6, side=-1)
@@ -254,7 +254,7 @@ class Zone(World):
             self.snow(t, sn)
         if t > T_NEI - 0.25:
             for x, a_, t0 in ((0.300, 'LAND', T_NEI), (0.720, 'ZONING', T_NEI + 0.35)):
-                self.board(x, 0.243, 0.36, 0.215, [(a_, 0.046, STEN, CREAM, 0.95, 0.20), ('- - - - -', 0.040, STEN, CORAL, 0.55, 0.52, 0.10), ('NO NATIONAL MEASURE', 0.029, INTER, CREAM, 0.9, 0.84)], d=t - t0 + 0.2, on=t - t0 - 0.1)
+                self.board(x, 0.243, 0.36, 0.215, [(a_, 0.046, STEN, CREAM, 0.95, 0.20), ('- - - - -', 0.040, STEN, CORAL, 0.55, 0.52, 0.10), ('NO NATIONAL MEASURE', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - t0 + 0.2, on=t - t0 - 0.1)
         return self.done(f)
 
     def skyline(self, t):
