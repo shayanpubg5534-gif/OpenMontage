@@ -47,6 +47,9 @@ Bostock), grouped into the four Census regions and simplified: `street/data/us_r
 
 1. Chapter 2's cuts at 4:00, 4:35 and 5:30 and the Volcker photograph's (fixed in the scene code; `improve/c2_pass.py`).
    The cut at 15:03 is inside the new ending and no longer exists.
-2. One frame at 6:15 (film 375.33): the lamp changes color one frame before the cut. Found by `street/check_motion.py`
-   on December 22. Not in the earlier list.
+2. One frame at 6:15 (film 375.33) and, fainter, one at 5:50 (film 350.37): the light changes one frame before the cut.
+   Neither was in the earlier list. Fixed in `b/c2.py` on December 22: at every cut the last frame now holds the objects
+   and the light of its own shot. `tools/cut_edges.py` compares the frames beside each cut with their own shot; it was run
+   on the delivered Chapters 1 and 2. What it lists in Chapter 1 is meant: the lamp stuttering out at 0:08.7, the stamp,
+   lamps going out and camera sweeps.
 3. The approved caption and source-label treatment on every chapter (`captions.READABLE`, `tags.READABLE`).

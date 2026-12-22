@@ -150,7 +150,9 @@ def _cams():
 class Scene(Stage):
     RANGE = (T0, T1)
     KEYS = _cams()
-    HOLD_ITEMS_AT = (324.176,)      # Dec 21: the contract and its stamp wait for the cut (no flash at 5:24.20)
+    # Dec 21: the contract and its stamp wait for the cut (no flash at 5:24.20). Dec 22: so do the things and the light at
+    # every cut with a frame between its keys (the lamp changed color one frame early at 6:15.33).
+    HOLD_ITEMS_AT = tuple(a[0] for a, b in zip(KEYS, KEYS[1:]) if 0 < b[0] - a[0] < 0.1)
 
     def __init__(self, W=1920, H=1080):
         super().__init__(W, H)
