@@ -12,7 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PARTS = [('walls', ['s_walls.py'], 11618, 13687), ('peak', ['s_more.py', 'peak'], 13688, 14144), ('night', ['s_more.py', 'night'], 14145, 14810), ('lock', ['s_lock.py'], 14811, 15517),
          ('loose', ['s_more.py', 'loose'], 15518, 15821), ('three', ['s_more.py', 'three'], 15822, 16520), ('pay', ['s_pay.py'], 16521, 18184),
          ('young', ['s_more.py', 'young'], 18185, 18607), ('region', ['s_more.py', 'region'], 18608, 19445), ('site', ['s_site.py'], 19446, 20513), ('ratio', ['s_ratio.py'], 20514, 21557),
-         ('cost', ['s_cost.py'], 21558, 22722), ('town', ['s_town.py'], 22723, 25788), ('end', ['s_end.py'], 25789, 29687)]
+         ('cost', ['s_cost.py'], 21558, 22722), ('town', ['s_town.py'], 22723, 25788), ('end', ['s_end.py'], 25789, 28788),
+         ('finale', ['s_finale.py'], 28789, 29630)]
 
 
 def frames(p):

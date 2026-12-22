@@ -138,6 +138,9 @@ class Side(World):
         return self.done(f, dark=ss((t - 859.55) / 0.5) if one else 1.0)
 
 
+CIRCLE = (880, 748)                                                                        # the subscribe circle on the end screen
+
+
 class Kitchen(World):
     """Their kitchen (chapter 1's), and the monthly bill."""
 
@@ -645,7 +648,7 @@ class Last(World):
             self.line(c, self.f_line, s2, 52, x0 + ww[0], 379, ink, d, track=0.03, align='l')
         if e > 0:
             self.line(c, self.f_title, 'Next on The Epoch Ledger', 64, 960, 205, (243, 227, 195), ss((t - END0 - 0.2) / 0.6))
-            for i, (x, y, wd, h, r) in enumerate(((150, 300, 760, 428, 14), (1010, 300, 760, 428, 14), (880, 748, 160, 160, 80))):
+            for i, (x, y, wd, h, r) in enumerate(((150, 300, 760, 428, 14), (1010, 300, 760, 428, 14), CIRCLE + (160, 160, 80))):
                 u = ss((t - END0 - 0.3 - 0.12 * i) / 0.5)
                 if u <= 0:
                     continue
@@ -697,4 +700,4 @@ TAG = [(860.2, K0 - 0.1, 'MODEL', 'A tenth of median household income a year, to
        (KH + 0.1, 968.0, 'MODEL', 'The down-payment clock, 1970 and 2025  \u00b7  Census')]
 
 if __name__ == '__main__':
-    main(Scene, F0, F1, TAG)
+    main(Scene, F0, F1 if os.environ.get('ENDING') == 'first' else 28788, TAG)
