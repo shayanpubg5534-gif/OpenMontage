@@ -61,7 +61,7 @@ class Scene(World):
             a.look(T_41 + 0.2 + k, open=0.05, worry=0.95, smile=-0.6, brow=0.2)
 
         def touch(t, po):                                                    # his hand goes to the first wall as he looks up
-            u = ss((t - T_OTHER - 0.7) / 0.6) * (1 - ss((t - T_BACK - 0.6) / 0.5))
+            u = ss((t - T_OTHER - 0.55) / 0.55) * (1 - ss((t - T_OTHER - 2.15) / 0.75))         # a touch, and his hand comes away
             return (W1[0] - 0.13, 1.40, u, (-0.3, -1.0)) if u > 0 else None
         m.hands['near'] = touch
 
@@ -72,11 +72,17 @@ class Scene(World):
         f.hands['near'] = close
 
     def cam(self, t):
-        A, B = ((-0.02, 1.55, -7.3), 0.92, 0.478), ((0.10, 1.50, -6.8), 0.92, 0.465)
-        U = ((-0.62, 1.50, -5.7), 0.92, 0.408)
+        # the payment wall alone, and the house behind it as it drops; the walls and the couple; the couple in the light;
+        # the other wall from low down; the payment wall again as it climbs in front of the house; the couple, shut out
+        P0, P1 = ((3.16, 1.50, -5.60), 0.92, 0.458), ((3.10, 1.50, -5.25), 0.92, 0.452)
+        B, B2 = ((0.04, 1.52, -7.0), 0.92, 0.472), ((0.08, 1.51, -6.8), 0.92, 0.468)
+        M, M2 = ((-1.42, 1.46, -5.0), 0.92, 0.440), ((-1.36, 1.46, -4.75), 0.92, 0.432)
+        U, U2 = ((0.02, 1.02, -6.1), 0.92, 0.560), ((0.00, 0.98, -5.95), 0.92, 0.566)
         V = 0.99 / (460 - T_63 - 2.21)
-        return self.path([(387.2, *A), (T_DROP + 1.4, *((0.05, 1.52, -7.0), 0.92, 0.472)), (T_OTHER, *B, 'lin'), (T_OTHER + 1.8, *U), (T_BACK - 0.4, (-0.56, 1.50, -5.5), 0.92, 0.398, 'lin'),
-                          (T_BACK + 1.4, (0.10, 1.52, -6.9), 0.92, 0.468), (T_63 + 2.2, (0.16, 1.52, -6.6), 0.92, 0.462, 'lin'), (T_63 + 3.2, tuple(lerp(p, q, V) for p, q in zip((0.42, 1.5, -6.9), (0.46, 1.5, -6.6))), 0.92, lerp(0.468, 0.462, V)), (460, (0.46, 1.5, -6.6), 0.92, 0.462, 'lin')], t)
+        return self.path([(387.2, *P0), (T_DROP + 1.0, *P1, 'lin'), (T_205 - 0.2, *B), (T_31 - 5.4, *B2, 'lin'), (T_31 - 3.4, *M), (T_OTHER - 0.35, *M2, 'lin'), (T_OTHER + 1.5, *U), (T_BACK - 0.7, *U2, 'lin'),
+                          (T_BACK + 0.9, (0.10, 1.52, -6.9), 0.92, 0.468), (T_BACK + 2.4, (0.12, 1.52, -6.8), 0.92, 0.467, 'lin'), (T_BACK + 5.0, (3.22, 1.50, -5.75), 0.92, 0.460), (T_63 - 3.4, (3.12, 1.50, -5.35), 0.92, 0.453, 'lin'),
+                          (T_63 - 1.3, (0.14, 1.52, -6.75), 0.92, 0.466), (T_63 + 2.2, (0.16, 1.52, -6.6), 0.92, 0.462, 'lin'),
+                          (T_63 + 3.2, tuple(lerp(p, q, V) for p, q in zip((0.42, 1.5, -6.9), (0.46, 1.5, -6.6))), 0.92, lerp(0.468, 0.462, V)), (460, (0.46, 1.5, -6.6), 0.92, 0.462, 'lin')], t)
 
     def wall(self, x0, x1, h, name, words, col, glow, plate=1.0):
         """A brick wall that crosses the way: its near end, the side that faces the camera's axis, and its top."""
@@ -130,7 +136,7 @@ class Scene(World):
             return
         self.rect(Z0 - 0.02, x0 + 0.07, x1 - 0.07, yt - ch, yt, tuple(int(c0 + (c1 - c0) * plate) for c0, c1 in zip(col, (236, 226, 202))), r=0.02, edge=0.6 * plate, light=0.92)
         for i, s in enumerate(words):
-            self.ink(s, (x0 + x1) / 2, yt - (0.265 if i == 0 else 0.51), Z0 - 0.02, 0.165 if len(s) < 8 else 0.155, light=1.0, a=plate)
+            self.ink(s, (x0 + x1) / 2, yt - (0.265 if i == 0 else 0.51), Z0 - 0.02, 0.165 if len(s) < 8 else 0.155, light=1.0, a=plate, maxw=x1 - x0 - 0.24)
 
     def frame(self, f):
         t = f / FPS
@@ -180,7 +186,7 @@ class Scene(World):
             else:
                 self.board(0.780, 0.250, 0.38, 0.235, [('ALMOST 4.9 YEARS', 0.078, STEN, CREAM, 1.0, 0.36), ('OF INCOME, FOR THE MEDIAN NEW HOME', 0.028, INTER, CREAM, 0.85, 0.76)], d=t - T_49 + 0.30, on=t - T_49, out=t - T_BACK + 0.40)
         elif not two:
-            self.print(0.205, 0.235, 0.32, 0.170, [('ABOUT +52%', 0.066, STEN, RED, 0.36), ('HOME PRICES, 2020 TO 2025', 0.028, INTER, INK, 0.77)], d=t - T_52 + 0.25, up=0.4, threads=True, out=t - T_63 - 1.85)
+            self.print(0.785 if t < T_63 - 2.4 else 0.205, 0.235, 0.32, 0.170, [('ABOUT +52%', 0.066, STEN, RED, 0.36), ('HOME PRICES, 2020 TO 2025', 0.028, INTER, INK, 0.77)], d=t - T_52 + 0.25, up=0.4, threads=True, out=t - T_63 - 1.85)
             self.board(0.800, 0.225, 0.32, 0.215, [('3.1%  \u2192  6.3%', 0.074, STEN, CORAL, 1.15, 0.38), ('AVERAGE RATE, 2021 TO 2025', 0.028, INTER, CREAM, 0.85, 0.78)], d=t - T_63 + 0.55, on=t - T_63, out=t - T_63 - 1.85)
         if two:
             self.sheets(t)

@@ -142,6 +142,32 @@ def face0():
     return dict(gaze=(0.0, 0.0), lid=0.0, blink=0.0, smile=0.0, smile_r=None, open=0.0, bin=0.0, bout=0.0, press=0.0)
 
 
+def simp(p):
+    """skia.Simplify gives up on some nearly touching outlines: then the same outline, moved by a hair, or as it is."""
+    for k in range(5):
+        try:
+            q = p if k == 0 else P.tpath(p, skia.Matrix.Scale(1 + 1.3e-4 * k, 1 - 0.9e-4 * k))
+            r = skia.Simplify(q)
+            if r is not None:
+                return r
+        except RuntimeError:
+            pass
+    p.setFillType(skia.PathFillType.kWinding)
+    return p
+
+
+def op_(a, b, how):
+    for k in range(5):
+        try:
+            q = b if k == 0 else P.tpath(b, skia.Matrix.Scale(1 + 1.3e-4 * k, 1 - 0.9e-4 * k))
+            r = skia.Op(a, q, how)
+            if r is not None:
+                return r
+        except RuntimeError:
+            pass
+    return skia.Path() if how == skia.PathOp.kDifference_PathOp else a
+
+
 class Folk:
     def __init__(self, kind, seed=1.0):
         self.kind, self.seed = kind, seed
@@ -308,7 +334,7 @@ class Folk:
         for i in range(len(pts) - 1):
             q = hull(np.concatenate([pts[i], pts[i + 1]]))
             p.addPoly([skia.Point(*v) for v in q], True)
-        out = skia.Simplify(p)
+        out = simp(p)
         return out if out is not None else p
 
     def rings(self, cen, bas, a, cf, cb):
@@ -406,11 +432,11 @@ class Folk:
         it = [('fill', path, rgb, edge)]
         m = skia.Matrix()
         m.setTranslate(Y['kx'] * d, Y['ky'] * d)
-        sh = P.op(path, P.tpath(path, m), skia.PathOp.kDifference_PathOp)
+        sh = op_(path, P.tpath(path, m), skia.PathOp.kDifference_PathOp)
         it.append(('tone', sh, (0, 0, 0), shade, path, 0.30 * d if soft == 0 else soft * d))
         m = skia.Matrix()
         m.setTranslate(-Y['kx'] * d * 0.32, -Y['ky'] * d * 0.32)
-        li = P.op(path, P.tpath(path, m), skia.PathOp.kDifference_PathOp)
+        li = op_(path, P.tpath(path, m), skia.PathOp.kDifference_PathOp)
         it.append(('tone', li, Y['rimc'], lite + 0.30 * Y['rim'] * (lite > 0), path, 0.06 * d))
         return it
 
@@ -444,7 +470,7 @@ class Folk:
         up = sole + (Bf @ V(0, 0.030, 0)) * k
         pk = skia.Path()
         pk.addPoly([skia.Point(*v) for v in hull(self.pr(np.concatenate([sole, up])))], True)
-        shoe = P.op(shoe, pk, skia.PathOp.kUnion_PathOp)
+        shoe = op_(shoe, pk, skia.PathOp.kUnion_PathOp)
         it += self.piece(shoe, c['shoe'], 0.020, 0.30, 0.10, 0.45)
         if c['fem']:
             Q, r = self.limb(hip, kn, an + V(0, -0.012, 0), 0.080, 0.054, 0.034, bulge=0.004)
@@ -498,7 +524,7 @@ class Folk:
         sg = 1 if s == 'R' else -1
         B = S['Bc']
         slope = sh - B[:, 0] * sg * r0 * 0.42 + B[:, 1] * r0 * 0.34            # and runs up the line towards the neck
-        sl = P.op(sl, self.ball([slope, sh + B[:, 1] * r0 * 0.30], [r0 * 0.50, r0 * 0.56]), skia.PathOp.kUnion_PathOp)
+        sl = op_(sl, self.ball([slope, sh + B[:, 1] * r0 * 0.30], [r0 * 0.50, r0 * 0.56]), skia.PathOp.kUnion_PathOp)
         w2, e2 = self.pr(wr), self.pr(el)
         u2 = w2 - e2
         L2 = float(np.hypot(*u2))
@@ -507,7 +533,7 @@ class Folk:
             u2 = u2 / L2
             v2 = V(-u2[1], u2[0])
             R_ = 0.2 * self._sc
-            sl = P.op(sl, ppath([w2 - v2 * R_, w2 + v2 * R_, w2 + v2 * R_ + u2 * R_, w2 - v2 * R_ + u2 * R_]), skia.PathOp.kDifference_PathOp)
+            sl = op_(sl, ppath([w2 - v2 * R_, w2 + v2 * R_, w2 + v2 * R_ + u2 * R_, w2 - v2 * R_ + u2 * R_]), skia.PathOp.kDifference_PathOp)
         it = []
         if not fem:                                                                    # the shirt's cuff, then the sleeve over it
             if flat:
@@ -527,7 +553,7 @@ class Folk:
             h_ = (0.052 if fem else 0.010) * self._sc
             w_ = 0.09 * self._sc
             if fem:
-                bd = P.op(ppath([w2 - v2 * w_ - u2 * h_, w2 + v2 * w_ - u2 * h_, w2 + v2 * w_, w2 - v2 * w_]), sl, skia.PathOp.kIntersect_PathOp)
+                bd = op_(ppath([w2 - v2 * w_ - u2 * h_, w2 + v2 * w_ - u2 * h_, w2 + v2 * w_, w2 - v2 * w_]), sl, skia.PathOp.kIntersect_PathOp)
                 it += self.piece(bd, c['coat2'], 0.020, 0.20, 0.05, 0.38)
             else:
                 for i in range(3):                                                       # three small buttons on the sleeve
@@ -657,7 +683,7 @@ class Folk:
             if area(p2) <= 0:                                      # turned away from us
                 return
             pt = ppath(p2)
-            pt = P.op(pt, body, skia.PathOp.kIntersect_PathOp)
+            pt = op_(pt, body, skia.PathOp.kIntersect_PathOp)
             it.append(('fill', pt, rgb, edge))
 
         def stitch(q, rgb, w, al, b=1):
@@ -715,7 +741,7 @@ class Folk:
                 if (b == 1) == (vf > 0):
                     p3 = front([(x0, wy - .03), ((x0 + x1) / 2, -.20), (x1 + .5 * sw[0], ys[0] + .01), (x1 + .5 * sw[0] + .026, ys[0] + .01)], b)
                     p2 = self.pr(p3)
-                    it.append(('tone', P.op(ppath(p2), body, skia.PathOp.kIntersect_PathOp), (0, 0, 0), 0.20, body, 0.003 * self._sc))
+                    it.append(('tone', op_(ppath(p2), body, skia.PathOp.kIntersect_PathOp), (0, 0, 0), 0.20, body, 0.003 * self._sc))
             # the belt goes all the way round
             i0 = [self._at(y) for y in (wy - .021, wy + .021)]
             band = self._pairs(self.pr(self.rings([q[0] for q in i0], [q[1] for q in i0], [q[2] + .003 for q in i0], [q[3] + .003 for q in i0], [q[4] + .003 for q in i0])))
@@ -782,7 +808,7 @@ class Folk:
                 if area(u) < 0:
                     u = u[::-1]
                 p.addPoly([skia.Point(float(x), float(y)) for x, y in u], True)
-            r = skia.Simplify(p)
+            r = simp(p)
             return r if r is not None else p
         allh = quads(np.ones(vis.shape, bool))
         it.append(('fill', allh, dark(hair, 0.80), 0.25))
@@ -971,12 +997,12 @@ class Folk:
         n = self.ball(cs, rs)
         al = [self.ball([L(s * wd * 1.05, .362, .392), L(s * wd * 1.10, .356, .418)], np.array([.024, .024]) * g * hh) for s in (-1, 1)]
         if fw < 0.12:                                                                      # past the profile: only what stands out from the face
-            n = P.op(n, head, skia.PathOp.kDifference_PathOp)
+            n = op_(n, head, skia.PathOp.kDifference_PathOp)
             it += [('fill', n, c['skin'], 0.3)]
             return
         skin = c['skin']
         for a in al:
-            n = P.op(n, a, skia.PathOp.kUnion_PathOp)
+            n = op_(n, a, skia.PathOp.kUnion_PathOp)
         it.append(('soft', P.tpath(n, _shift(0.0, 0.006 * sc)), dark(skin, 0.45), 0.30, 0.004 * sc))
         it += self.piece(n, mixc(skin, (255, 226, 196), 0.10), 0.013, 0.22, 0.10, 0.10, soft=0.4)
         for s in (-1, 1):

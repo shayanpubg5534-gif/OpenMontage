@@ -20,6 +20,7 @@ T_32, T_450, T_3 = w(V4, '32'), w(V4, '450'), w(V4, '3%')
 T_CLU, T_ATL, T_QUA, T_OVER, T_SIX, T_4, T_22, T_ALL, T_ALL3, T_FELL = w(M1, 'cluster'), w(M2, 'atlanta'), w(M2, 'quarter'), w(M2, 'overstated'), w(M3, 'six'), w(M3, 'four'), w(M3, '22'), w(M3, 'no'), w(M3, '3%'), w(M3, 'holdings')
 T_MAY, T_HIGH, T_MOST, T_HELP, T_STAB, T_20s = w(G1, 'may'), w(G1, 'higher'), w(G1, 'mostly'), w(G1, 'helping'), w(G1, 'stabilize'), w(G2, "doesn't")
 T_NAT, T_2008, T_46 = w(H2), w(H2, '2008'), w(H2, '4.6')
+TA, TB = T_ATL - 0.30, T_ALL - 0.35
 C1, C2, C3 = T_JUNE - 0.20, w(G1) - 0.20, w(H1) - 0.20
 CY = (0.16, 0.80, 0.92)
 HX = [-4.95, -1.65, 1.65, 4.95]
@@ -240,6 +241,368 @@ class Town(World):
             self.board(0.755, 0.185, 0.42, 0.235, [('NO MORE THAN 3%', 0.080, STEN, AMBER, 1.15, 0.38), ('AND THEIR HOLDINGS FELL THAT YEAR' if t > T_FELL - 0.1 else 'OF ALL SINGLE-FAMILY HOMES THERE', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - T_ALL3 + 0.8, on=t - T_ALL3 + 0.5, out=gone)
 
 
+# ---- where and out of what (refinement of December 22): every figure gets its own place and its own hundred ------------------
+# The country and its rental houses; one city, one rental in four; six named metro areas with the two ends of the range where
+# those cities are; then, for the last figure, the same lit houses while every other house, owned or rented, rises around them.
+ALB = (math.radians(29.5), math.radians(45.5))
+_n = (math.sin(ALB[0]) + math.sin(ALB[1])) / 2
+_c = math.cos(ALB[0]) ** 2 + 2 * _n * math.sin(ALB[0])
+
+
+def albers(lon, lat):
+    """Longitude and latitude to the map's own pixels (Albers USA as in us-atlas: scale 1300, 975 x 610)."""
+    def raw(l, p):
+        r = math.sqrt(_c - 2 * _n * math.sin(p)) / _n
+        return r * math.sin(_n * l), math.sqrt(_c) / _n - r * math.cos(_n * l)
+    x, y = raw(math.radians(lon + 96), math.radians(lat))
+    x0, y0 = raw(math.radians(-0.6), math.radians(38.7))
+    return 487.5 + 1300 * (x - x0), 305 - 1300 * (y - y0)
+
+
+CITY = {'SEATTLE': (-122.33, 47.61), 'PHOENIX': (-112.07, 33.45), 'DALLAS': (-96.80, 32.78), 'NASHVILLE': (-86.78, 36.16), 'CINCINNATI': (-84.51, 39.10), 'JACKSONVILLE': (-81.66, 30.33),
+        'ATLANTA': (-84.39, 33.75)}
+_US = json.load(open(os.path.join(HERE, 'data', 'us_regions.json')))['regions']
+LOWER = [r for v in _US.values() for r in v if not (sum(q[1] for q in r) / len(r) > 440 and max(q[0] for q in r) < 345)]       # without Alaska and Hawaii, which have no pin here
+
+
+def mini(wd, i, kind):
+    """A small house from the front: 'rent', a slate house with a yellow yard sign; 'home', a house people live in, owned or rented."""
+    th = wd.th
+    if kind == 'rent':
+        wall, roof, door = [(150, 146, 136), (132, 140, 142), (146, 136, 124), (128, 134, 124)][i], [(62, 52, 52), (50, 56, 66), (70, 54, 46), (52, 60, 56)][i], (60, 52, 50)
+    else:
+        wall, roof, door = [(226, 206, 160), (206, 182, 150), (214, 214, 196), (190, 200, 172)][i], [(116, 58, 42), (92, 60, 48), (74, 74, 82), (84, 74, 54)][i], [(176, 52, 38), (44, 84, 92), (170, 118, 44), (92, 56, 44)][i]
+
+    def d(S):
+        S.c.drawRect(skia.Rect.MakeLTRB(*S.proj(-0.31, 0.36), *S.proj(0.31, 0)), th.paper(wall, tile_px=140))
+        g = poly([S.proj(-0.37, 0.34), S.proj(0.37, 0.34), S.proj(0.20, 0.62), S.proj(-0.20, 0.62)])
+        S.c.drawPath(g, th.paper(roof, tile_px=140))
+        S.edge(S.c, g, a=0.6)
+        S.c.drawRect(skia.Rect.MakeLTRB(*S.proj(-0.055, 0.25), *S.proj(0.055, 0)), th.paper(door, tile_px=100))
+        for u in (-0.19, 0.19):
+            S.c.drawRect(skia.Rect.MakeLTRB(*S.proj(u - 0.065, 0.26), *S.proj(u + 0.065, 0.12)), th.paper((52, 58, 66), tile_px=100))
+        if kind == 'rent':
+            S.c.drawRect(skia.Rect.MakeLTRB(*S.proj(0.300, 0.20), *S.proj(0.325, -0.03)), th.paper((222, 222, 212), tile_px=80))
+            r = skia.Rect.MakeLTRB(*S.proj(0.21, 0.245), *S.proj(0.415, 0.115))
+            S.c.drawRect(r, th.paper((240, 178, 40), tile_px=80))
+    return wd.pic('m%s%d' % (kind, i), (-0.42, 0.46, -0.05, 0.66), d, 190 * wd.k, sh=0.04)
+
+
+def lightup(wd, items, dim=1.0):
+    """The large owners' light in small houses: (x, z, brightness, scale)."""
+    th = wd.th
+    for x, z, g, s in items:
+        if g <= 0.02:
+            continue
+        q = th.scale(z) * s
+        X, Y = th.proj(x, 0.25 * s, z)
+
+        def win(c):
+            for u in (-0.19, 0.19):
+                A, B = th.proj(x + (u - 0.065) * s, 0.26 * s, z), th.proj(x + (u + 0.065) * s, 0.12 * s, z)
+                c.drawRect(skia.Rect.MakeLTRB(A[0], A[1], B[0], B[1]), th.flat((0.26 * g, 1.1 * g, 1.2 * g)))
+
+        def roof(c):
+            c.drawPath(poly([th.proj(x + u * s, v * s, z) for u, v in ((-0.37, 0.34), (0.37, 0.34), (0.20, 0.62), (-0.20, 0.62))]), th.flat((0.22 * g, 0.62 * g, 0.62 * g)))
+        b = (X - q, Y - q, X + q, Y + q)
+        th.glow(win, box=b)
+        th.glow(lambda c: c.drawCircle(X, Y, 0.55 * q, th.flat((0.05 * g, 0.42 * g, 0.48 * g))), blur=14 * wd.k, gain=0.75, box=(X - 2 * q, Y - 2 * q, X + 2 * q, Y + 2 * q))
+        th.glow(roof, box=b)
+
+
+class USMap(World):
+    """The country on the ground, seen from the south."""
+    S = 0.0150
+
+    def __init__(self, W, H):
+        super().__init__(W, H)
+        self.map = None
+
+    def gx(self, x, y):
+        return (x - 487.5) * self.S, (600 - y) * self.S
+
+    def at(self, name):
+        return self.gx(*albers(*CITY[name]))
+
+    def country(self, E, gain=1.0, col=(98, 128, 122)):
+        th, k = self.th, self.k
+        if self.map is None:
+            q = 2.0
+            sf = skia.Surface(1950, 1220)
+            c = sf.getCanvas()
+            c.clear(0)
+            for ring in LOWER:
+                p = skia.Path()
+                p.addPoly([skia.Point(x * q, y * q) for x, y in ring], True)
+                c.drawPath(p, th.paper(col, tile_px=420))
+                c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2.6, Color=skia.Color(236, 232, 208, 120)))
+            self.map = sf.makeImageSnapshot()
+        im = self.map
+        Q = [th.proj(g[0], 0.0, g[1]) for g in (self.gx(*p) for p in ((0, 0), (975, 0), (975, 610), (0, 610)))]
+        m = skia.Matrix()
+        m.setPolyToPoly([skia.Point(0, 0), skia.Point(1950, 0), skia.Point(1950, 1220), skia.Point(0, 1220)], [skia.Point(*p) for p in Q])
+
+        def mp(c):
+            c.concat(m)
+            c.drawImage(im, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
+        th.sheet(mp, light=self.F, gain=gain, shadow=(0, 7 * k, 7 * k, 0.55))
+
+
+class Nation(USMap):
+    """One hundred rental houses for all of the country's; three of them with the large owners' light. Then the push to Atlanta."""
+
+    def __init__(self, W, H):
+        super().__init__(W, H)
+        P = skia.Path()
+        for r in LOWER:
+            P.addPoly([skia.Point(*q) for q in r], True)
+
+        def grid(d):
+            out, j, y = [], 0, 40.0
+            while y < 600:
+                x = 20.0 + (d / 2 if j % 2 else 0)
+                while x < 960:
+                    if all(P.contains(x + a, y + b) for a, b in ((-15, 0), (15, 0), (0, -5), (0, 7))):
+                        out.append((x, y))
+                    x += d
+                y += d * 0.90
+                j += 1
+            return out
+        lo, hi = 45.0, 75.0
+        for _ in range(40):
+            m = (lo + hi) / 2
+            lo, hi = (m, hi) if len(grid(m)) >= 100 else (lo, m)
+        g = grid(lo)
+        ax, ay = albers(*CITY['ATLANTA'])
+        while len(g) > 100:                                                             # one or two too many: the ones closest to a neighbor go
+            g.remove(min(g, key=lambda q: (min(math.hypot(q[0] - r[0], q[1] - r[1]) for r in g if r is not q), q)))
+        assert len(g) == 100, len(g)
+        self.g = sorted(g, key=lambda q: q[1])
+        near = lambda c: min(self.g, key=lambda q: math.hypot(q[0] - albers(*c)[0], q[1] - albers(*c)[1]))
+        self.on = [near((-112.0, 34.0)), near((-84.4, 34.4)), near((-97.0, 31.5))]
+
+    def frame(self, f):
+        t = f / FPS
+        ax, az = self.at('ATLANTA')
+        self.start(self.path([(C1, (0.0, 6.35, -10.5), 0.92, -0.135), (T_CLU - 0.25, (0.0, 6.25, -10.15), 0.92, -0.140, 'lin'), (TA, (lerp(0, ax, 0.9), 4.0, az - 6.6), 0.92, -0.10)], t))
+        E = self.era('2025')
+        E = dict(E, amb=(0.42, 0.50, 0.55), lawn=(24, 46, 60))
+        self.sky(E, sun=0.5, t=t)
+        lit = [ss((t - T_3 + 0.15 - 0.22 * i) / 0.2) for i in range(3)]
+        W = [self.gx(*q) for q in self.on]
+        self.field(E, [(x, 0.3, z, 1.2, tuple(0.55 * a * v for v in CY)) for (x, z), a in zip(W, lit)] + [(0, 0, 3.0, 8.0, (0.10, 0.11, 0.10))])
+        self.ground(E, walk=None, lawn=E['lawn'])
+        self.country(E)
+        for i, q in enumerate(self.g):
+            x, z = self.gx(*q)
+            u = settle(t - C1 - 0.05 - 0.0030 * (q[0]) * 0.25, 0.4)                         # they stand up from west to east as the shot opens
+            if u > 0.02:
+                self.lay(mini(self, i * 7 % 4, 'rent'), z, x=x, s=0.88, light=self.F, shadow=0.4, sy=min(1.04, u))
+        lightup(self, [(x, z, a, 0.88) for (x, z), a in zip(W, lit)])
+        out = t - T_CLU + 0.1
+        self.print(0.250, 0.205, 0.44, 0.150, [('RENTAL HOUSES, WHOLE COUNTRY', 0.041, STEN, INK, 0.34), ('EACH HOUSE = 1 IN 100  \u00b7  JUNE 2022', 0.030, INTER, INK, 0.76)], d=t - C1 + 0.1, slide=-0.6, out=out)
+        self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT 3%', 0.095, STEN, TEAL, 1.15, 0.38), ('OF THE NATION\u2019S SINGLE-FAMILY RENTALS', 0.029, INTER, CREAM, 0.9, 0.80)] if t > T_3 - 0.1 else
+                   [('32 OWNERS', 0.080, STEN, TEAL, 1.05, 0.38), ('NEARLY 450,000 HOMES' if t > T_450 - 0.3 else 'MORE THAN 1,000 HOMES EACH', 0.031, INTER, CREAM, 0.9, 0.80)], d=t - T_32 + 0.3, on=t - (T_3 - 0.1 if t > T_3 - 0.1 else T_32), out=out)
+        flag(self, ax, az, 'ATLANTA', 0.95, t - T_CLU - 0.25, cap=0.24)
+        return self.done(f)
+
+
+def wide(wd, name, cap):
+    """How wide a sign has to be for the name, in metres."""
+    q = 100.0
+    return (wd.th.text(name, 0, 0, q, font=INTER, wght=None, track=0.05)[1] / q + 1.15) * cap
+
+
+def flag(wd, x, z, name, h, d, cap=0.17, side=0, col=(24, 104, 74)):
+    """A highway sign on two posts: a city's name where the city is. side: -1 or 1 hangs it to the left or right of its post."""
+    if d <= 0:
+        return
+    u = settle(d, 0.45)
+    w_ = wide(wd, name, cap)
+    bh = cap * 1.95
+    y = h * u
+    cx = x + side * (w_ / 2 - 0.10)
+    wd.shade(x, z, 0.12, 0.5, ry=0.03)
+    for px in ((cx - w_ * 0.36, cx + w_ * 0.36) if side == 0 else (x,)):
+        wd.rect(z, px - 0.020, px + 0.020, 0, y + 0.02, (196, 198, 190), tile=120)
+    wd.rect(z - 0.01, cx - w_ / 2, cx + w_ / 2, y, y + bh, (236, 238, 226), r=0.05, light=0.95)
+    wd.rect(z - 0.015, cx - w_ / 2 + 0.025, cx + w_ / 2 - 0.025, y + 0.025, y + bh - 0.025, col, r=0.04, light=0.95, shadow=None)
+    wd.ink(name, cx, y + bh / 2 - cap / 2, z - 0.02, cap, (244, 246, 236), font=INTER, light=1.05, track=0.05)
+
+
+class Metro(World):
+    """Atlanta alone: four rental houses in front of the city, and one of the four with the large owners' light."""
+    HX = [-3.42, -1.08, 1.26, 3.60]
+
+    def frame(self, f):
+        t = f / FPS
+        self.start(self.path([(TA, (0.0, 1.85, -7.9), 0.92, 0.440), (T_SIX, (0.0, 1.80, -7.5), 0.92, 0.436, 'lin')], t))
+        E = self.era('2025')
+        E = dict(E, amb=tuple(v * 0.80 for v in E['amb']))
+        self.sky(E, sun=0.45, t=t)
+        q = ss((t - T_QUA + 0.25) / 0.3)
+        doubt = ss((t - T_OVER + 1.4) / 0.6)                                             # GAO's caution: the light is no longer steady
+        q *= 1 - doubt * (0.30 + 0.16 * math.sin(5.2 * t))
+        self.field(E, [(self.HX[1], 1.0, 2.4, 2.3, tuple(0.65 * q * v for v in CY)), (0, 1.0, 0, 5.0, (0.10, 0.09, 0.08))])
+        # the city behind: cut-paper towers with a few lit windows, and trees between it and the houses
+        for i, (x, w_, h, c) in enumerate(((-6.6, 1.3, 3.0, 0), (-5.2, 1.1, 4.3, 1), (-3.9, 1.4, 3.5, 2), (-2.5, 1.0, 5.6, 0), (-1.25, 1.3, 6.9, 1), (0.05, 1.0, 5.0, 2), (1.2, 1.2, 7.6, 0), (2.5, 1.1, 5.9, 1), (3.8, 1.4, 4.4, 2), (5.2, 1.0, 5.2, 0), (6.5, 1.3, 3.4, 1))):
+            self.tower(i, x * 1.45, 15.0, w_ * 1.5, h * 0.82, c, t)
+        for k, (x, h) in enumerate(((-9.6, 3.0), (-7.0, 2.4), (-2.9, 2.2), (0.0, 2.5), (2.9, 2.2), (7.0, 2.5), (9.7, 3.1))):
+            self.tree('m%d' % k, x, 8.5, h, 3 + 4 * k, t, E)
+        self.ground(E, walk=(0.1, -5.4), paths=[((x, 2.2), (x, 0.0), 0.28) for x in self.HX])
+        for i, x in enumerate(self.HX):
+            self.house('a%d' % i, x, 2.6, ('grey', 'sage', 'white', 'grey')[i], s=0.33, t=t, win=(0, 0), lit=0.0, ppm=230, gain=0.92, shrubs=False)
+            if i == 1:
+                Row.cyan(self, x, 2.6, 0.33, q, t)
+                X, Y = self.th.proj(x, 0.9, 2.6)
+                r_ = 1.7 * self.th.scale(2.6)
+                self.th.glow(lambda c: c.drawCircle(X, Y, 0.62 * r_, self.th.flat((0.03, 0.26, 0.30))), blur=0.22 * r_, gain=0.9 * q, box=(X - 1.4 * r_, Y - 1.4 * r_, X + 1.4 * r_, Y + 1.4 * r_))
+            self.sale(x - 0.86, 1.3, t, s=0.50, words=('FOR', 'RENT'), face=(222, 158, 30), lit=0.3)
+        out = t - T_SIX + 0.45
+        self.print(0.250, 0.205, 0.44, 0.150, [('RENTAL HOUSES, ATLANTA ONLY', 0.041, STEN, INK, 0.34), ('EACH HOUSE = 1 IN 4  \u00b7  2022', 0.030, INTER, INK, 0.76)], d=t - TA - 0.10, slide=-0.6)
+        self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT A QUARTER', 0.080, STEN, TEAL, 1.15, 0.38), ('MAY BE OVERSTATED, GAO CAUTIONS' if t > T_OVER - 1.3 else 'OF ATLANTA\u2019S SINGLE-FAMILY RENTALS', 0.030, INTER, AMBER if t > T_OVER - 1.3 else CREAM, 0.95, 0.80)],
+                   d=t - T_QUA + 0.3, on=t - T_QUA)
+        return self.done(f)
+
+    def tower(self, i, x, z, w_, h, c, t):
+        th = self.th
+        col = [(58, 74, 92), (70, 86, 100), (50, 64, 84)][c]
+
+        def d(S):
+            r = skia.Rect.MakeLTRB(*S.proj(-w_ / 2, h), *S.proj(w_ / 2, 0))
+            S.c.drawRect(r, th.paper(col, tile_px=200))
+            p = skia.Path()
+            p.addRect(r)
+            S.edge(S.c, p, a=0.45)
+            if i in (4, 6):
+                S.c.drawPath(poly([S.proj(-w_ * 0.30, h), S.proj(w_ * 0.30, h), S.proj(0.05, h + 0.75), S.proj(-0.05, h + 0.75)]), th.paper(col, tile_px=200))
+            nx, ny = max(3, int(w_ / 0.36)), int(h / 0.42)
+            for a in range(nx):
+                for b in range(ny):
+                    v = (a * 7 + b * 5 + i * 3 + a * b) % 5
+                    u, y = -w_ / 2 + w_ * (a + 0.5) / nx, 0.25 + b * 0.42
+                    S.c.drawRect(skia.Rect.MakeLTRB(*S.proj(u - 0.07, y + 0.20), *S.proj(u + 0.07, y)), th.paper((214, 182, 118) if v == 0 else tuple(int(q * 0.72) for q in col), tile_px=100))
+        self.lay(self.pic(('tw', i), (-w_ / 2 - 0.05, w_ / 2 + 0.05, -0.02, h + 0.8), d, 70 * self.k, sh=0.05), z, x=x, light=self.F, gain=0.86, shadow=0.35)
+
+
+class Six(USMap):
+    """The six metro areas where they are; the owners in question; then the two ends of the range, to one scale."""
+    ORDER = ['SEATTLE', 'PHOENIX', 'DALLAS', 'NASHVILLE', 'CINCINNATI', 'JACKSONVILLE']
+    PIN = {'SEATTLE': (0.45, 1, 0.32), 'PHOENIX': (0.40, 1, 0.24), 'DALLAS': (0.40, -1, 0.24), 'NASHVILLE': (0.35, -1, 0.25), 'CINCINNATI': (0.92, -1, 0.27), 'JACKSONVILLE': (0.35, -1, 0.23)}
+
+    def frame(self, f):
+        t = f / FPS
+        t5 = w(M3, '5,000') - 0.35
+        self.start(self.path([(T_SIX - 0.35, (0.0, 6.35, -10.6), 0.92, -0.130), (T_ALL, (0.0, 6.2, -10.1), 0.92, -0.135, 'lin')], t))
+        E = self.era('2025')
+        E = dict(E, amb=(0.46, 0.54, 0.58), lawn=(24, 46, 60))
+        self.sky(E, sun=0.5, t=t)
+        q4, q22 = ss((t - T_4 + 0.25) / 0.45), ss((t - T_22 + 0.25) / 0.7)
+        xs, zs = self.at('SEATTLE')
+        xj, zj = self.at('JACKSONVILLE')
+        self.field(E, [(xs, 0.4, zs, 1.1, tuple(0.6 * q4 * v for v in CY)), (xj, 1.0, zj, 1.9, tuple(0.7 * q22 * v for v in CY)), (0, 0, 3.0, 8.0, (0.12, 0.13, 0.11))])
+        self.ground(E, walk=None, lawn=E['lawn'])
+        self.country(E)
+        for i, n in sorted(enumerate(self.ORDER), key=lambda v: -self.at(v[1])[1]):
+            x, z = self.at(n)
+            h, side, cap = self.PIN[n]
+            d = t - T_SIX + 0.05 - 0.26 * i
+            if d <= 0:
+                continue
+            u, end = (0.0, 0.0)
+            if n == 'SEATTLE':
+                u, end = q4, 4
+            elif n == 'JACKSONVILLE':
+                u, end = q22, 22
+            back = ss((t - T_4 + 0.3) / 0.5)
+            hh = h
+            if end:                                                                        # a column for the share: 7 cm for each percent
+                v = end * 0.07 * u
+                if v > 0.01:
+                    self.shade(x, z, 0.40, 0.6, ry=0.10)
+                    self.rect(z - 0.03, x - 0.44, x + 0.44, 0, v, (40, 190, 200), r=0.015, light=1.35)
+                    X, Y = self.th.proj(x, v / 2, z)
+                    s = self.th.scale(z)
+                    self.th.glow(lambda c: c.drawRect(skia.Rect.MakeLTRB(X - 0.44 * s, Y - v / 2 * s, X + 0.44 * s, Y + v / 2 * s), self.th.flat((0.04, 0.34, 0.38))), blur=16 * self.k, gain=0.9 * u,
+                                 box=(X - 1.0 * s, Y - v * s - 0.8 * s, X + 1.0 * s, Y + v * s + 0.8 * s))
+            self.pin(x, z, n, hh, cap, d, side, back if not end else 0.0, base=end * 0.07 * u, num='%d%%' % end if u > 0.5 else None, on=t - (T_4 if end == 4 else T_22))
+        self.print(0.250, 0.205, 0.44, 0.150, [('RENTAL HOUSES, SIX METRO AREAS', 0.041, STEN, INK, 0.34), ('THE SIX GAO EXAMINED  \u00b7  2024', 0.030, INTER, INK, 0.76)], d=t - T_SIX + 0.25, slide=-0.6)
+        self.board(0.755, 0.185, 0.42, 0.235, [('5,000+ HOMES EACH', 0.066, STEN, TEAL, 1.05, 0.38), ('OWNERS IN AT LEAST FIVE METRO AREAS', 0.030, INTER, CREAM, 0.9, 0.80)], d=t - t5, on=t - t5 - 0.3, out=t - T_4 + 0.40)
+        self.board(0.755, 0.185, 0.42, 0.235, [('4%' if t < T_22 - 0.1 else '4% TO 22%', 0.095, STEN, TEAL, 1.15, 0.38), ('OF RENTALS, SEATTLE' if t < T_22 - 0.1 else 'OF SINGLE-FAMILY RENTALS THERE', 0.031, INTER, CREAM, 0.9, 0.80)],
+                   d=t - T_4 + 0.20, on=t - (T_4 if t < T_22 - 0.1 else T_22 - 0.1))
+        return self.done(f)
+
+    def pin(self, x, z, n, h, cap, d, side, dimmed, base=0.0, num=None, on=9.0):
+        """The city's sign on its post; on a column it rides on top, with the figure over it."""
+        if num is None:
+            flag(self, x, z, n, h, d, cap=cap, side=side, col=tuple(int(lerp(a, b, dimmed)) for a, b in zip((24, 104, 74), (62, 78, 84))))
+            return
+        w_, bh = wide(self, n, cap), cap * 1.95
+        cx = x + min(0.0, 6.05 - x - w_ / 2) if x > 0 else x                               # kept inside the picture
+        y = base + 0.05
+        self.rect(z - 0.04, cx - w_ / 2, cx + w_ / 2, y, y + bh, (236, 238, 226), r=0.05, light=0.95)
+        self.rect(z - 0.045, cx - w_ / 2 + 0.025, cx + w_ / 2 - 0.025, y + 0.025, y + bh - 0.025, (24, 104, 74), r=0.04, light=0.95, shadow=None)
+        self.ink(n, cx, y + bh / 2 - cap / 2, z - 0.05, cap, (244, 246, 236), font=INTER, light=1.05, track=0.05)
+        if base > 1.0:                                                                     # the figure is painted on a tall column and hangs beside a short one
+            self.ink(num, x, base - 0.52, z - 0.05, 0.36, (10, 40, 48), light=1.2)
+        else:
+            c2 = cap * 1.55
+            nw = c2 * 2.0
+            self.rect(z - 0.04, cx + w_ / 2 + 0.06, cx + w_ / 2 + 0.06 + nw, y - 0.02, y + c2 * 1.42, (20, 24, 32), r=0.04, light=0.9)
+            self.lamps(num, cx + w_ / 2 + 0.06 + nw / 2, y - 0.02 + c2 * 0.21, z - 0.05, c2, TEAL, g=1.2 * clamp(on / 0.12 + 0.3))
+
+
+class AllHomes(World):
+    """The same large owners' houses, now among all the single-family homes of those six metro areas, owned and rented."""
+    ROWS = [14.6, 17.4, 20.8, 25.0, 30.2]
+    LIT = [(1, 9), (1, 10), (2, 10)]
+
+    def frame(self, f):
+        t = f / FPS
+        self.start(self.path([(TB, (0.38, 2.6, -4.2), 0.92, 0.200), (T_ALL + 0.35, (0.38, 2.7, -4.4), 0.92, 0.195, 'lin'), (T_ALL3 + 0.75, (0.0, 6.9, -14.3), 0.92, 0.045), (C2, (0.0, 6.8, -14.0), 0.92, 0.042, 'lin')], t))
+        E = self.era('2025')
+        E = dict(E, amb=(0.52, 0.53, 0.52), lawn=(58, 92, 66))
+        self.sky(E, sun=0.5, t=t)
+        ez = -14.0
+        X = lambda c: (c - 9.5) * 0.775
+        fell = ss((t - T_FELL) / 0.7)
+        g = [1.0, 1.0, 1 - 0.72 * fell]
+        self.field(E, [(X(c), 0.3, ez + self.ROWS[r], 1.0, tuple(0.55 * a * v for v in CY)) for (r, c), a in zip(self.LIT, g)] + [(0, 0, 6, 9.0, (0.16, 0.12, 0.06))])
+        self.ground(E, walk=None, lawn=E['lawn'])
+        for r in range(5):
+            z = ez + self.ROWS[r] - 0.70
+            q = self.th.quad([(-9.2, 0, z + 0.30), (9.2, 0, z + 0.30), (9.2, 0, z - 0.30), (-9.2, 0, z - 0.30)])
+            b = q.getBounds()
+            self.th.sheet(lambda c: c.drawPath(q, self.th.paper((128, 134, 132), tile_px=260)), light=self.F, gain=0.9, box=(b.left() - 2, b.top() - 2, b.right() + 2, b.bottom() + 2))
+        warm = []
+        for r in range(4, -1, -1):
+            z = ez + self.ROWS[r]
+            for c in range(20):
+                if (r, c) in self.LIT:
+                    self.lay(mini(self, (r * 7 + c * 3) % 4, 'rent'), z, x=X(c), light=self.F, shadow=0.4)
+                    continue
+                far = math.hypot((r - 1.3) * 2.2, c - 9.6)
+                u = settle(t - T_ALL - 0.05 - 0.115 * far, 0.42)
+                if u <= 0.02:
+                    continue
+                self.lay(mini(self, (r * 7 + c * 3) % 4, 'home'), z, x=X(c), light=self.F, shadow=0.4, sy=min(1.05, u))
+                if u > 0.9 and (r * 5 + c * 7) % 5 < 3:
+                    warm.append((X(c), z))
+
+        def dw(cv):
+            for x, z in warm:
+                for v in (-0.19, 0.19):
+                    A, B = self.th.proj(x + v - 0.065, 0.26, z), self.th.proj(x + v + 0.065, 0.12, z)
+                    cv.drawRect(skia.Rect.MakeLTRB(A[0], A[1], B[0], B[1]), self.th.flat((0.62, 0.42, 0.18)))
+        if warm:
+            self.th.glow(dw)
+        lightup(self, [(X(c), ez + self.ROWS[r], a, 1.0) for (r, c), a in zip(self.LIT, g)])
+        self.print(0.250, 0.205, 0.44, 0.150, [('ALL HOUSES, OWNED AND RENTED', 0.041, STEN, RED, 0.34), ('SAME SIX METROS  \u00b7  EACH HOUSE = 1 IN 100', 0.030, INTER, INK, 0.76)], d=t - T_ALL + 0.05, slide=-0.6, paper=(246, 226, 158))
+        self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT 3% AT MOST', 0.080, STEN, AMBER, 1.15, 0.38), ('AND THEIR HOLDINGS FELL THAT YEAR' if t > T_FELL - 0.1 else 'OF ALL SINGLE-FAMILY HOMES THERE', 0.030, INTER, CREAM, 0.95, 0.80)],
+                   d=t - T_ALL3 + 0.2, on=t - T_ALL3)
+        return self.done(f)
+
+
 class Two(World):
     """What the research found, on two sides of one fence."""
 
@@ -364,7 +727,7 @@ class Scene:
 
     def frame(self, f):
         t = f / FPS
-        K = Row if t < C1 else Town if t < C2 else Two if t < C3 else Before
+        K = Row if t < C1 else Nation if t < TA else Metro if t < T_SIX - 0.35 else Six if t < TB else AllHomes if t < C2 else Two if t < C3 else Before
         if K not in self.s:
             self.s = {K: K(*self.WH)}
         return self.s[K].frame(f)

@@ -162,10 +162,98 @@ def repage(P):
     return head + new
 
 
+# December 22, refinement: a number is never parted from what it counts, anywhere in the film ("17 and a half percent",
+# "20 and a half percent", "more than 11 times"). Only the breaks move; every word keeps its locked times.
+# Chapter 1's pages were set by hand (REBREAK) and stay.
+NUMW = {'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fifteen', 'twenty', 'thirty', 'forty', 'fifty', 'hundred', 'thousand',
+        'million', 'billion'}
+COUNT = UNIT | {'half', 'and', 'point', 'percentage', 'points', 'hundred', 'thousand', 'million', 'billion', 'foot', 'feet', 'new', 'more', 'fewer', 'out', 'metro', 'metropolitan', 'decades', 'houses',
+                'investors', 'incomes', 'paychecks', 'regions', 'or', 'to', 'companies', 'areas', 'metros', 'earners'}
+LEAD = {'about', 'nearly', 'almost', 'over', 'under', 'than', 'roughly', 'around', 'to', 'from', 'in', 'at', 'since', 'by', 'of', 'just', 'only', 'or', 'least'}
+
+
+def _num(w):
+    q = w.lower().strip('.,;:?!$%')
+    return any(c.isdigit() for c in q) or q in NUMW
+
+
+def _bound(ws, j):
+    """Must words j and j + 1 stay on one page?"""
+    if j < 0 or j + 1 >= len(ws):
+        return False
+    a, b = ws[j][2], ws[j + 1][2]
+    la, lb = a.lower(), b.lower().strip('.,;:?!')
+    if not _bare(a):
+        return False
+    c = ws[j + 2][2].lower().strip('.,;:?!') if j + 2 < len(ws) else ''
+    d = ws[j + 3][2].lower().strip('.,;:?!') if j + 3 < len(ws) else ''
+    if _num(a):
+        if lb == 'and':
+            return c == 'a' and d == 'half' or _num(c)
+        if lb in ('to', 'or'):
+            return False
+        return lb in COUNT or _num(b)
+    if la == 'and' and lb == 'a' and c == 'half' and j > 0 and _num(ws[j - 1][2]):
+        return True
+    if la == 'a' and lb == 'half' and j > 1 and _num(ws[j - 2][2]):
+        return True
+    if la == 'half' and lb in UNIT:
+        return True
+    if la in LEAD and _num(b):
+        return True
+    if la == 'a' and lb in ('year', 'month') and j > 0 and '$' in ws[j - 1][2]:
+        return True
+    return False
+
+
+def hold_numbers(P):
+    """Re-breaks the neighborhood of every page break that parts a number from its unit."""
+    P = [dict(p, w=[list(w) for w in p['w']]) for p in P]
+    ends = {tuple(p['w'][-1][:2]): p['s'] + p['d'] for p in P}
+    starts = {tuple(p['w'][0][:2]): p['s'] for p in P}
+    i = 0
+    while i + 1 < len(P):
+        a, b = P[i]['w'], P[i + 1]['w']
+        both = a + b
+        gap = b[0][0] - a[-1][1]
+        if gap > 700 or P[i]['s'] < B_FROM or not _bound(both, len(a) - 1):
+            i += 1
+            continue
+        best = None
+        n = len(both)
+        for m in (1, 2, 3):
+            cuts = [()] if m == 1 else [(x,) for x in range(1, n)] if m == 2 else [(x, y) for x in range(1, n - 1) for y in range(x + 1, n)]
+            for c in cuts:
+                e = [0, *c, n]
+                seg = [both[p:q] for p, q in zip(e, e[1:])]
+                if any(_bound(both, x - 1) for x in c):
+                    continue
+                L = [len(_text(g)) for g in seg]
+                if max(L) > MAXC + 4:
+                    continue
+                cost = max(L) - 0.4 * min(L) + 9 * (m - 1) + sum(14 for g, h in zip(seg, seg[1:]) if _ends_badly(g, h)) - sum(7 for g in seg[:-1] if not _bare(g[-1][2])) + sum(12 for g in seg if len(_text(g)) < 9)
+                if best is None or cost < best[0]:
+                    best = (cost, seg)
+        if best is None:
+            i += 1
+            continue
+        new = [dict(P[i], w=g) for g in best[1]]
+        P[i:i + 2] = new
+        i = max(0, i - 1) if len(new) < 2 or new[0]['w'][-1] != a[-1] else i + 1
+    for p in P:
+        k = tuple(p['w'][0][:2])
+        p['s'] = starts.get(k, round(p['w'][0][0] / 1000.0, 3))
+    for a, b in zip(P, P[1:]):
+        end = ends.get(tuple(a['w'][-1][:2]), b['s'] - 0.03)
+        a['d'] = round(max(a['w'][-1][1] / 1000.0, min(end, b['s'] - 0.03)) - a['s'], 3)
+    P[-1]['d'] = ends[tuple(P[-1]['w'][-1][:2])] - P[-1]['s']
+    return P
+
+
 def pages():
     global _P
     if _P is None:
-        _P = chain([p for p in repage(rebreak(json.load(open(CAPS)))) if p['s'] < LAST])
+        _P = chain([p for p in hold_numbers(repage(rebreak(json.load(open(CAPS))))) if p['s'] < LAST])
     return _P
 
 

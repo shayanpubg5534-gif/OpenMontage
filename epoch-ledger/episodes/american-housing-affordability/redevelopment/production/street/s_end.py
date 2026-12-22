@@ -291,13 +291,27 @@ class Kitchen(World):
             self.print(cx, 0.385, 0.375, 0.505, L, d=t - T['bef'] + 0.1, slide=0.5, light=0.95, paper=(244, 224, 190))
         a = t - T['p35'] + 0.45
         if a > 0:
-            self.board(cx, 0.735, 0.375, 0.170, [('ABOUT 35% OF MEDIAN INCOME', 0.0335, INTER, CREAM, 1.05, 0.27)], d=a, up=0.0, threads=False)
+            self.board(cx, 0.747, 0.375, 0.210, [('ABOUT 35% OF MEDIAN INCOME', 0.0335, INTER, CREAM, 1.05, 0.19)], d=a, up=0.0, threads=False)
             th, W, H = self.th, self.W, self.H
-            for i in range(20):                                                               # twenty parts of a month's income; seven go
-                x = (cx - 0.170 + 0.0172 * i) * W
-                on = i < 7 and t > T['p35'] + 0.05 * i
-                r = skia.Rect.MakeXYWH(x, 0.748 * H, 0.0140 * W, 0.052 * H)
-                th.glow(lambda c: c.drawRoundRect(r, 3 * self.k, 3 * self.k, th.flat((1.0, 0.30, 0.16) if on else (0.36, 0.60, 0.42))), gain=(1.1 if on else 0.55) * ss(a / 0.4), box=(r.left() - 2, r.top() - 2, r.right() + 2, r.bottom() + 2))
+            # twenty parts of a month's median household income, to scale: $2,067 of principal and interest is 28.4%, and with
+            # property tax and insurance $2,514 is 34.5% (claims register 13d; the loan at 6.3% on 80% of $417,400)
+            split = ss((t - T['p35'] - 0.9) / 0.4)
+            x0, dx, bw = (cx - 0.170) * W, 0.0172 * W, 0.0140 * W
+            for i in range(20):
+                r = skia.Rect.MakeXYWH(x0 + i * dx, 0.722 * H, bw, 0.052 * H)
+                bx = (r.left() - 2, r.top() - 2, r.right() + 2, r.bottom() + 2)
+                th.glow(lambda c: c.drawRoundRect(r, 3 * self.k, 3 * self.k, th.flat((0.36, 0.60, 0.42))), gain=0.42 * ss(a / 0.4) * (1 - 0.96 * clamp(34.5 / 5 - i) * ss((t - T['p35'] - 0.05 * i) / 0.1)), box=bx)
+                on = ss((t - T['p35'] - 0.05 * i) / 0.1)
+                for lo, hi, col in ((0.0, 28.4 / 5, (1.0, 0.20, 0.09)), (28.4 / 5, 34.5 / 5, tuple(lerp(p, q, split) for p, q in zip((1.0, 0.20, 0.09), (1.0, 0.56, 0.05))))):
+                    u0, u1 = clamp(lo - i), clamp(hi - i)
+                    if u1 > u0 and on > 0:
+                        q = skia.Rect.MakeLTRB(r.left() + u0 * bw, r.top(), r.left() + u1 * bw, r.bottom())
+                        th.glow(lambda c: c.drawRect(q, th.flat(col)), gain=0.62 * on, box=bx)
+            if split > 0:                                                                     # what each part is
+                for s_, al, xx, col in (('28% LOAN', 'l', x0, (1.0, 0.42, 0.28)), ('+ TAX AND INSURANCE', 'l', x0 + 6.6 * dx, (1.0, 0.70, 0.20))):
+                    n, _ = th.text(s_, xx, 0.832 * H, 0.0245 * H, font=INTER, wght=None, align=al, track=0.02)
+                    b = n.getBounds()
+                    th.lamp(lambda c: c.drawPath(n, th.flat((1, 1, 1))), (b.left() - 4, b.top() - 4, b.right() + 4, b.bottom() + 4), col, gain=1.0 * split, soft=5.0, softgain=0.1)
 
 
 class Walls(SW.Scene):
@@ -321,13 +335,17 @@ class Walls(SW.Scene):
         self.s.look(T['sin'], pitch=0.42, gy=0.85, brow=0.8, open=0.25, worry=0.5, smile=-0.3)
         self.s.look(T['rate'] + 0.6, open=0.0, worry=0.9, smile=-0.5, slump=0.3)
 
-    def sign(self, x, h, big, small, col, a):
+    def sign(self, x, h, big, small, col, a, sub=None):
+        """A figure over a wall, what it is a share of, and what is counted in it."""
         if a <= 0.01:
             return
         z = SW.Z0 - 0.03
-        self.rect(z, x - 0.62, x + 0.62, h + 0.14, h + 0.78, (20, 24, 32), r=0.04, light=0.92)
-        self.lamps(big, x, h + 0.40, z - 0.01, 0.27, col, g=1.2 * a)
-        self.lamps(small, x, h + 0.225, z - 0.01, 0.095, CREAM, font=INTER, g=0.95 * a, track=0.04)
+        y = 0.15 if sub else 0.0
+        self.rect(z, x - 0.76, x + 0.76, h + 0.14, h + 0.80 + y, (20, 24, 32), r=0.04, light=0.92)
+        self.lamps(big, x, h + 0.42 + y, z - 0.01, 0.27, col, g=1.2 * a)
+        self.lamps(small, x, h + 0.235 + y, z - 0.01, 0.100, CREAM, font=INTER, g=0.95 * a, track=0.03)
+        if sub:
+            self.lamps(sub, x, h + 0.215, z - 0.01, 0.100, col, font=INTER, g=0.95 * a, track=0.02)
 
     def frame(self, f):
         t = f / FPS
@@ -353,10 +371,11 @@ class Walls(SW.Scene):
         self.wall(*SW.W1, he1, 'e', ('MONEY TO', 'GET IN'), (122, 128, 140), 0.5)
         if more > 0:                                                                          # the part a single earner adds
             self.rect(SW.Z0 - 0.015, SW.W1[0] - 0.02, SW.W1[1] + 0.02, 9.5 * SW.YR, he1 + 0.06, (214, 96, 66), edge=0.6, light=0.85, shadow=None)
-            self.ink('ONE EARNER', sum(SW.W1) / 2, 9.5 * SW.YR + 0.17, SW.Z0 - 0.03, 0.155, (255, 244, 226), light=1.0, a=more)
+            self.ink('ONE EARNER', sum(SW.W1) / 2, 9.5 * SW.YR + 0.17, SW.Z0 - 0.03, 0.155, (255, 244, 226), light=1.0, a=more, maxw=SW.W1[1] - SW.W1[0] - 0.16)
         g = ss((t - KC - 0.5) / 0.4)
-        self.sign(2.18, hp, '%d%%' % round(p), 'OF INCOME', AMBER if u < 0.5 else TEAL, g)
-        self.sign(-0.06, he1, '%.1f' % lerp(yrs, 11.5, more), 'YEARS', AMBER if v < 0.5 else CORAL if more > 0.5 else TEAL, g)
+        off = ss((t - T['one'] + 1.0) / 0.45)                                                    # a household's figure: its lamp goes out before the single earner comes
+        self.sign(2.18, hp, '%d%%' % round(p), 'OF INCOME', AMBER if u < 0.5 else TEAL, g * (1 - 0.92 * off), sub='LOAN PAYMENT')
+        self.sign(-0.06, he1, '%.1f' % lerp(yrs, 11.5, more), 'YEARS TO SAVE', AMBER if v < 0.5 else CORAL if more > 0.5 else TEAL, g)
         L = (0.80, 0.76, 0.70)
         for a, z in ((self.woman, 0.12), (self.man, 0.0)):
             a.draw(self, t, z, light=L, rim=0.6)
@@ -364,8 +383,12 @@ class Walls(SW.Scene):
             self.s.draw(self, t, -0.10, light=L, rim=0.6)
         if t < T['rate'] - 0.5 + LEAVE:
             s = '1981' if u < 0.55 else '2025'
-            self.board(0.125, 0.215, 0.20, 0.140, [(s, 0.088, STEN, AMBER if u < 0.55 else TEAL, 1.05, 0.5)], d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else 9, out=t - T['rate'] + 0.5)
-        self.print(0.215, 0.235, 0.37, 0.165, [('ABOUT DOUBLE', 0.060, STEN, RED, 0.36), ('MORTGAGE RATES VS. THEIR 2021 LOW', 0.026, INTER, INK, 0.78)], d=t - T['rate'] - 0.05, up=0.4, threads=True)
+            solo = t > T['one'] - 0.55                                                        # whose figures these are, always beside the year
+            self.board(0.140, 0.225, 0.235, 0.185, [(s, 0.084, STEN, AMBER if u < 0.55 else TEAL, 1.05, 0.36), ('ONE-EARNER HOUSEHOLD' if solo else 'MEDIAN HOUSEHOLD', 0.030, INTER, CORAL if solo else CREAM, 1.1 if solo else 0.95, 0.80)],
+                       d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else t - T['one'] + 0.55 if solo else 9, out=t - T['rate'] + 0.5)
+        if t < T['lon'] + 0.4:                                                                # the bill at the kitchen table had more in it than this wall
+            self.print(0.140, 0.435, 0.235, 0.190, [('LOAN PAYMENT ONLY', 0.040, STEN, INK, 0.22), ('THE 35% ALSO COUNTED', 0.027, INTER, RED, 0.55), ('TAX AND INSURANCE', 0.027, INTER, RED, 0.81)],
+                       d=t - KC - 0.45, slide=-0.4, out=t - T['lon'] + 0.1)
         return self.done(f)
 
 

@@ -494,7 +494,7 @@ class World:
         for (s, cap, font, col, g, row, *o) in lines:
             tr = o[0] if o else 0.03
             cp = self.fit(s, cap * H, font, bw * 0.90, tr)
-            n, _ = th.text(s, X, r.top() + row * bh + cp / 2, cp, font=font, wght=800 if 'VF' in font else None, track=tr)
+            n, _ = self.letters(s, X, r.top() + row * bh + cp / 2, cp, font=font, track=tr, maxw=0.90 * bw)
             gg = g * lit * clamp(on / 0.12) * (1 + 0.8 * math.exp(-((on - 0.16) / 0.14) ** 2)) if on < 1.5 else g * lit
             th.lamp(lambda c: c.drawPath(n, th.flat((1, 1, 1))), (r.left() - 10, r.top() - 10, r.right() + 10, r.bottom() + 10), col, gain=gg, soft=11.0, softgain=0.22)
 
@@ -513,7 +513,7 @@ class World:
         for (s, cap, font, col, row, *o) in lines:
             tr = o[0] if o else 0.02
             cp = self.fit(s, cap * H, font, bw * 0.90, tr)
-            L.append((th.text(s, X, r.top() + row * bh + cp / 2, cp, font=font, wght=800 if 'VF' in font else None, track=tr)[0], col))
+            L.append((self.letters(s, X, r.top() + row * bh + cp / 2, cp, font=font, track=tr, maxw=0.90 * bw)[0], col))
 
         def card(c):
             if rot:
@@ -533,12 +533,24 @@ class World:
         ex = bh * 0.3 + abs(rot) * bw
         th.sheet(card, shadow=(4 * k, 9 * k, 10 * k, 0.45 * a), light=light, box=(r.left() - 20 - ex, (-14 if threads else r.top() - ex - 20), r.right() + 20 + ex, r.bottom() + ex + 20))
 
-    def ink(self, s, x, y, z, cap, col=INK, font=STEN, align='c', a=1.0, light=None, track=0.02, gain=1.0):
+    def letters(self, s, X, Y, cap, font=STEN, align='c', track=0.02, maxw=None):
+        """A line of lettering. The stencil is a narrow face: on signs it is set in its heaviest cut, a tenth wider and a
+        little more open, as far as maxw (pixels) allows."""
+        if font != STEN:
+            return self.th.text(s, X, Y, cap, font=font, wght=800 if 'VF' in font else None, align=align, track=track)
+        n, tw = self.th.text(s, X, Y, cap, font=font, wght=900, align=align, track=track + 0.012)
+        sx = 1.10 if maxw is None else clamp(maxw / max(tw, 1), 0.90, 1.10)
+        m = skia.Matrix()
+        m.setScale(sx, 1.0, X, Y)
+        n.transform(m)
+        return n, tw * sx
+
+    def ink(self, s, x, y, z, cap, col=INK, font=STEN, align='c', a=1.0, light=None, track=0.02, gain=1.0, maxw=None):
         """Lettering painted on something that stands at depth z; cap and position in metres."""
         th = self.th
         X, Y = th.proj(x, y, z)
         cp = cap * th.scale(z)
-        n, tw = th.text(s, X, Y, cp, font=font, wght=800 if 'VF' in font else None, align=align, track=track)
+        n, tw = self.letters(s, X, Y, cp, font=font, align=align, track=track, maxw=None if maxw is None else maxw * th.scale(z))
         p = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(col[0] / 255, col[1] / 255, col[2] / 255, a))
         b = n.getBounds()
         th.sheet(lambda c: c.drawPath(n, p), light=self.F if light is None else light, gain=gain, box=(b.left() - 3, b.top() - 3, b.right() + 3, b.bottom() + 3))
@@ -547,7 +559,7 @@ class World:
         th = self.th
         X, Y = th.proj(x, y, z)
         cp = cap * th.scale(z)
-        n, _ = th.text(s, X, Y, cp, font=font, wght=800 if 'VF' in font else None, align=align, track=track)
+        n, _ = self.letters(s, X, Y, cp, font=font, align=align, track=track)
         b = n.getBounds()
         th.lamp(lambda c: c.drawPath(n, th.flat((1, 1, 1))), (b.left() - 4, b.top() - 4, b.right() + 4, b.bottom() + 4), col, gain=g, soft=9.0, softgain=0.25)
 

@@ -67,7 +67,10 @@ class Owner(LK.Owner):
         po = super().base(t)
         w0 = 1 - ss((t - LK.T_DOWN0) / 0.4)                                       # a real load: hips forward, back straight, soft knees
         px, py = po['pelvis']
-        po['pelvis'] = (px, py - 0.022 * w0)
+        # December 22, refinement: he stops at the line, dips and hitches the box up for a better grip before he tries it;
+        # each extra sheet then drives him further down into his knees, and he does not come back up until he has let it go
+        L_ = max(0.0, LK.load(t))
+        po['pelvis'] = (px - 0.012 * L_, py - 0.022 * w0 - 0.040 * bump(t, 495.86, 496.24) + 0.012 * bump(t, 496.20, 496.48) - 0.055 * L_ * w0)
         po['lean'] = po.get('lean', 0.0) - 0.055 * w0
         return po
 
@@ -80,9 +83,18 @@ class Owner(LK.Owner):
         x, y, tilt = super().box_at(t)
         if t < LK.T_DOWN0:
             j = self.jolt(t)
-            y -= 0.022 * j * (1 + 0.8 * LK.load(t))
-            tilt += 0.020 * j
+            y -= 0.026 * j * (1 + 1.1 * LK.load(t)) - 0.055 * bump(t, 496.08, 496.46)
+            tilt += 0.024 * j - 0.05 * bump(t, 496.06, 496.40)
         return x, y, tilt
+
+    def face(self, po, t, w):
+        super().face(po, t, w)
+        hd = po['head']                                                                # before the line: a look across, down at the box, and across again
+        dn = bump(t, 495.88, 496.45)
+        hd['pitch'] -= 0.20 * dn
+        hd['gaze'] = (hd['gaze'][0], hd['gaze'][1] - 0.55 * dn)
+        hd['worry'] = max(hd['worry'], 0.45 * ss((t - 495.9) / 0.3) * (1 - ss((t - 500.9) / 0.4)))
+        hd['pitch'] -= 0.10 * clamp(w)
 
     def pose(self, t):
         po = super().pose(t)
