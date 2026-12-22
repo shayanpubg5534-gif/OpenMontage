@@ -194,10 +194,9 @@ class Kitchen(World):
         th.start('kitchen' if held else None)
         lp = th.proj(0.0, 1.86, ZT)
         s_t = th.scale(ZT)
-        flick = 1.0
-        for a in (0.02, 0.17, 0.42):
-            if 0 <= t - T['ut'] - a < 0.09:
-                flick = 0.45
+        flick = 1.0                                                                       # "utilities": the light dips twice, softly
+        for q in (T['ut'] + 0.02, T['ut'] + 0.62):                                        # (never more than two dips a second)
+            flick = min(flick, 1 - 0.50 * ss((t - q) / 0.10) * (1 - ss((t - q - 0.14) / 0.16)))
         d.g_back(th, '2025')
         d.kitchen(th)
         self.lampshade(lp, s_t, flick)
