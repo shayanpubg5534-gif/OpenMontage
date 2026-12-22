@@ -392,7 +392,7 @@ class Years(World):
         self.ground(E, walk=(0.9, -9.0))
         self.fence(4.6, -18, 18, h=0.75, gain=0.8)
         z = 1.7
-        for x, n, key, pal, num, a, l1 in ((-4.4, 5.8, 'y1', 'sage', '5.8 YEARS', ss((t - T['one'] + 0.2) / 0.3), 'ONE EARNER'), (0.2, 7.8, 'y2', 'blue', 'NEARLY 8', ss((t - T['reg'] + 0.1) / 0.3), 'NORTHEAST'), (7.40, 2.9, 'y3', 'cream', '2.9', ss((t - T['two'] - 0.4) / 0.3), 'TWO EARNERS')):
+        for x, n, key, pal, num, a, l1 in ((-4.4, 5.8, 'y1', 'sage', '5.8 YEARS', ss((t - T['one'] + 0.2) / 0.3), 'ONE EARNER'), (0.2, 7.89, 'y2', 'blue', 'NEARLY 8', ss((t - T['reg'] + 0.1) / 0.3), 'NORTHEAST'), (7.40, 2.9, 'y3', 'cream', '2.9', ss((t - T['two'] - 0.4) / 0.3), 'TWO EARNERS')):
             self.blocks(n, x, z, lab='OF INCOME')
             self.house(key, x, z + 0.05, pal, s=0.40, y=n * BL, t=t, shrubs=False, ppm=230)
             if key != 'y3' and a > 0:

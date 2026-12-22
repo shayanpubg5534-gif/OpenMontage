@@ -26,7 +26,7 @@ class Causes(World):
 
     def frame(self, f):
         t = f / FPS
-        self.start(self.path([(648.1, (0.0, 1.55, -6.0), 0.92, 0.405), (CUT, (0.0, 1.55, -5.6), 0.92, 0.395, 'lin')], t))
+        self.start(self.path([(648.1, (0.0, 1.55, -7.2), 0.92, 0.492), (CUT, (0.0, 1.55, -6.8), 0.92, 0.472, 'lin')], t))
         E = self.era('2025')
         E = dict(E, amb=tuple(0.62 * v for v in E['amb']), sky=[tuple(0.55 * v for v in s) for s in E['sky']])
         self.sky(E, sun=0.5, t=t)
