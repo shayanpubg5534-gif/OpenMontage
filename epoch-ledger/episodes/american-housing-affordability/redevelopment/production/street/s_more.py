@@ -73,44 +73,81 @@ T6, TMORE, TTRI = w(S2, '6%'), w(S2, 'more', 1), w(S2, 'tripled')
 
 
 class Loose(World):
-    """Five mortgages, five houses; one has a rate of 6% or more."""
+    """Five mortgages, five houses. The owner who stayed put picks his box up and moves; the new loan is at 6% or more."""
+    XB, WB, HB = 0.40, 0.62, 0.40                                                                   # how far ahead he holds the box, its width and height
 
     def __init__(self, W, H):
         super().__init__(W, H)
         sys.path.insert(0, os.path.join(PROD, 'improve'))
         import lockin                                                                              # noqa: F401  (adds 'owner')
-        o = self.o = Actor('owner', 1.35, 1.7, yaw=0.3)
-        o.look(510, yaw=0.45, smile=0.0, worry=0.3)
-        o.look(w(S1, 'loosening'), yaw=0.55, pitch=0.05, brow=0.5, smile=0.25, worry=0.0)
-        o.look(T6 + 0.3, yaw=-0.35, gx=-0.3, smile=0.45)
-        o.look(TMORE, yaw=0.35, smile=0.6)
-        self.n = [Actor('p2', -4.35, 0.6, yaw=0.4), Actor('p5', 6.95, 2.4, yaw=-0.5)]
-        for q, d in zip(self.n, (1, -1)):
-            q.look(510, yaw=0.55 * d, worry=0.35, smile=-0.15)
+        o = self.o = Actor('owner', -4.75, 1.7, yaw=0.5)
+        self.t_there = o.walk(-1.36, 516.70, step=0.38, tstep=0.45)
+        o.look(510, yaw=0.80, smile=0.15, worry=0.1)
+        o.look(w(S1, 'loosening'), smile=0.35, brow=0.3, worry=0.0)
+        o.look(self.t_there + 0.1, yaw=0.62, body=0.60, pitch=0.10, gx=0.35, smile=0.45)
+        o.look(TTRI + 0.2, yaw=0.40, pitch=0.16, gy=0.3, brow=0.6)
+        for side, dx, dy, bend in (('near', -0.245, 0.02, (-0.95, -0.55)), ('far', 0.305, 0.10, (-0.6, -0.9))):
+            o.hands[side] = lambda t, po, dx=dx, dy=dy, bend=bend: (self.box_at(t, po)[0] + dx, self.box_at(t, po)[1] + dy, 1.0, bend)
+        self.n = [Actor('p2', 3.64, 0.6, yaw=-0.4)]
+        for q, k in zip(self.n, (0.0,)):
+            q.look(510, yaw=-0.60, worry=0.1, smile=0.0, gx=-0.3)
+            q.look(T6 + 0.2 + k, brow=0.6, smile=0.15)
+            q.look(TTRI + 0.2 + k, yaw=-0.25, pitch=0.16, gx=0.0, gy=0.3, brow=0.5)
+
+    def box_at(self, t, po):
+        px, py = po['pelvis']
+        j = 0.012 * math.sin((t - 516.7) / 0.45 * math.pi * 2) * (1 - ss((t - self.t_there) / 0.3))
+        return px + self.XB, py + 0.02 + j
+
+    def box(self, t, po, z):
+        bx, by = self.box_at(t, po)
+        a, b, y0, y1 = bx - self.WB / 2, bx + self.WB / 2, by, by + self.HB
+        L = (0.92, 0.80, 0.66)
+        self.rect(z, b - 0.01, b + 0.05, y0 + 0.02, y1 + 0.02, (124, 88, 52), light=L, shadow=None)
+        self.rect(z, a, b, y0, y1, (186, 138, 86), light=L, edge=0.7)
+        self.rect(z - 0.004, bx - 0.05, bx + 0.05, y1 - 0.07, y1, (222, 196, 146), light=L, edge=0, shadow=None)
+        self.ink('KITCHEN', bx, by + 0.12, z - 0.01, 0.105, (52, 38, 26), light=1.0)
+
+    def lawn_sign(self, i, x, t):
+        """Each loan's rate comes up out of the lawn as it is named."""
+        me = i == 2
+        d = t - (T6 - 0.14 if me else w(S2, 'mortgages') - 0.15 + 0.07 * abs(i - 2))
+        if d <= 0:
+            return
+        u = ss(d / 0.22) + (0.05 * math.exp(-9 * (d - 0.22)) * math.sin(24 * (d - 0.22)) if d > 0.22 else 0.0)
+        z, hw, h = 2.30, 1.10 if me else 1.02, 0.66
+        y1 = (0.98 if me else 0.86) * u
+        x = x + (0.62 if me else 0.0)
+        self.rect(z + 0.02, x - 0.035, x + 0.035, 0, max(0.02, y1 - h + 0.05), (150, 146, 134), tile=120)
+        lo = max(0.02, y1 - h)
+        self.rect(z, x - hw, x + hw, lo, max(lo + 0.03, y1), (22, 28, 38), r=0.05, light=0.95)
+        g = ss((u - 0.75) / 0.25)
+        if g > 0:
+            self.lamps('6% OR MORE' if me else 'UNDER 6%', x, y1 - h + 0.20, z - 0.02, 0.29, CORAL if me else CREAM, g=(1.35 if me else 0.75) * g)
 
     def frame(self, f):
         t = f / FPS
-        self.start(self.path([(517.2, (0.10, 1.75, -11.6), 0.92, 0.540), (527.4, (0.10, 1.75, -10.9), 0.92, 0.530, 'lin')], t))
+        self.start(self.path([(517.2, (0.10, 1.62, -10.4), 0.92, 0.485), (527.4, (0.10, 1.62, -9.8), 0.92, 0.475, 'lin')], t))
         E = self.era('2025')
         self.sky(E, sun=0.62, t=t)
         self.hills(E)
         on = ss((t - T6 + 0.1) / 0.3)
-        self.field(E, [(HX[i], 1.0, 4.0, 1.9, tuple((0.75 + 0.4 * on if i == 2 else 0.30) * v for v in (0.62, 0.42, 0.22))) for i in range(5)] + [(1.2, 1.2, 0.4, 1.8, (0.34, 0.24, 0.13))])
+        ox = self.o.pose(t)['pelvis'][0]
+        self.field(E, [(HX[i], 1.3, 4.0, 2.3, tuple((0.55 + 0.6 * on if i == 2 else 0.40) * v for v in (0.62, 0.42, 0.22))) for i in range(5)] + [(ox, 1.2, 0.4, 1.8, (0.34, 0.24, 0.13))])
         for i, x in enumerate((-8.6, -4.2, 0.0, 4.3, 8.8)):
-            self.tree('s%d' % i, x, 8.6, 3.7 + 0.3 * (i % 3), 3 + 2 * i, t, E)
-        self.ground(E, walk=(1.2, -5.2), paths=[((x, 4.6), (x, 1.2), 0.30) for x in HX])
+            self.tree('s%d' % i, x, 8.6, 4.6 + 0.3 * (i % 3), 3 + 2 * i, t, E)
+        self.ground(E, walk=(1.2, -5.2), paths=[((x, 4.0), (x, 1.2), 0.30) for x in HX])
         for i, x in enumerate(HX):
-            self.house('v%d' % i, x, 5.0, ('sage', 'rose', 'cream', 'blue', 'white')[i], s=0.27, t=t, win=(1, 1) if i == 2 else (0.35, 0.35), lit=1.0 if i == 2 else 0.35, ppm=170)
-        for i, x in enumerate(HX):                                                                  # each loan's rate, on its lawn
-            xx, h = x - (0.0 if i != 2 else 0.0), 0.70 if i != 2 else 0.80
-            g = on if i == 2 else ss((t - w(S2, 'mortgages')) / 0.3)
-            self.rect(2.30, xx - 0.03, xx + 0.03, 0, h - 0.6, (150, 146, 134), tile=120)
-            self.rect(2.28, xx - 0.92, xx + 0.92, h - 0.62, h + 0.06, (22, 28, 38), r=0.05, light=0.95)
-            if g > 0:
-                self.lamps('6% OR MORE' if i == 2 else 'UNDER 6%', xx, h - 0.40, 2.26, 0.27 if i == 2 else 0.25, CORAL if i == 2 else CREAM, g=(1.3 if i == 2 else 0.55) * g)
+            lit = 0.35 + 0.75 * on if i == 2 else 0.60
+            self.house('v%d' % i, x, 4.4, ('sage', 'rose', 'cream', 'blue', 'white')[i], s=0.355, t=t, win=(lit, lit), lit=lit, ppm=210)
+        for i, x in enumerate(HX):
+            self.lawn_sign(i, x, t)
         for q in self.n:
-            q.draw(self, t, 0.45, light=(0.60, 0.62, 0.62), rim=0.35)
-        self.o.draw(self, t, 0.30, light=(1.0, 0.88, 0.72), rim=0.8)
+            q.draw(self, t, 0.45, light=(0.66, 0.68, 0.68), rim=0.45)
+        po, L = self.o.pose(t), (1.0, 0.88, 0.72)
+        self.o.draw(self, t, 0.30, light=L, rim=0.8, po=po, layers=('back', 'body', 'hair'))
+        self.box(t, po, 0.29)
+        self.o.draw(self, t, 0.30, light=L, rim=0.8, po=po, contact=0.0, layers=('front',))
         self.board(0.745, 0.180, 0.44, 0.235, [('MORE THAN 1 IN 5', 0.080, STEN, CORAL, 1.15, 0.37), ('NEARLY TRIPLE THE SHARE IN 2021', 0.030, INTER, CREAM, 0.95, 0.79)], d=t - TTRI + 0.4, on=t - TTRI)
         return self.done(f)
 

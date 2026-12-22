@@ -362,9 +362,9 @@ class Walls(SW.Scene):
             a.draw(self, t, z, light=L, rim=0.6)
         if t > T['one'] - 1.2:
             self.s.draw(self, t, -0.10, light=L, rim=0.6)
-        if t < T['rate'] - 0.5:
+        if t < T['rate'] - 0.5 + LEAVE:
             s = '1981' if u < 0.55 else '2025'
-            self.board(0.125, 0.215, 0.20, 0.140, [(s, 0.088, STEN, AMBER if u < 0.55 else TEAL, 1.05, 0.5)], d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else 9)
+            self.board(0.125, 0.215, 0.20, 0.140, [(s, 0.088, STEN, AMBER if u < 0.55 else TEAL, 1.05, 0.5)], d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else 9, out=t - T['rate'] + 0.5)
         self.print(0.215, 0.235, 0.37, 0.165, [('ABOUT DOUBLE', 0.060, STEN, RED, 0.36), ('MORTGAGE RATES VS. THEIR 2021 LOW', 0.026, INTER, INK, 0.78)], d=t - T['rate'] - 0.05, up=0.4, threads=True)
         return self.done(f)
 
