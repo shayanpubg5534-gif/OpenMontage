@@ -40,6 +40,17 @@ count 100 small squares, and the user had asked for fewer tabletops and nothing 
 - Chapter 5 now names the six metro areas GAO studied and the two at the ends of the 4% to 22% range (Seattle and
   Jacksonville), from `research/10_GAO_INVESTOR_EVIDENCE.md`, notes G13 and G15.
 
+- The five-decade comparison (11:35) stays up for 5.5 seconds, up from 3.2, and a dashed outline marks the gap between
+  the 2010s (84) and the cord at 100.
+- The investors' lit houses fade as their sign leaves. They used to go dark in one frame at 13:21 and 13:36.
+- The kitchen lamp at 15:01 flickered three times in half a second. It now dips twice, softly. `tools/check_flash.py`
+  counts light changes per second against the usual limit for photosensitive viewers (more than three flashes a second,
+  each a change of 0.10 in relative luminance, over a quarter of the picture). The old flicker was under that limit
+  because its changes were small; the new one is easier on the eye. Chapters 1 and 2 pass (the most is three in one
+  second, the lamp at 0:08.5). It is a screening test and no replacement for a certified analyzer.
+- At 7:28 the two loan sheets now carry "monthly payment" in large letters and the wall's own plate gives way to them.
+- Amber lettering on cream paper was too pale on a phone (7:52, 10:08). It is darker now.
+
 The regional map uses Census Bureau state boundaries (public domain) as packaged in us-atlas 3.0.1 (ISC license, Michael
 Bostock), grouped into the four Census regions and simplified: `street/data/us_regions.json`.
 
