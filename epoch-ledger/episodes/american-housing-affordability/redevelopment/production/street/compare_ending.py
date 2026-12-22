@@ -63,7 +63,7 @@ def main():
         snd = np.concatenate([sound(W + 'coord/snd/mix.flac', A, B), sound(W + 'snd2/fB/mix.flac', A, B)])
         parts = ['0.mp4', '1.mp4']
     else:
-        pill(q('s.png'), [('EXISTING FIGURES', 40, 968, AMB), ('ENHANCED FIGURES', 1000, 968, MINT)])
+        pill(q('s.png'), [('EXISTING FIGURES', 40, 30, AMB), ('ENHANCED FIGURES', 1000, 30, MINT)])
         ff('-i', W + 'r2/old.mp4', '-i', W + 'r2/new.mp4', '-i', q('s.png'), '-filter_complex',
            '[0:v]crop=956:1080:474:0[a];[1:v]crop=956:1080:474:0[b];[a]pad=964:1080:0:0:color=0x10141f[c];[c][b]hstack[d];[d][2:v]overlay[v]', '-map', '[v]', *X264, q('0.mp4'))
         n = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', q('0.mp4')], capture_output=True, text=True).stdout.strip().strip(','))

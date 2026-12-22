@@ -148,7 +148,7 @@ class Scene(World):
         u25 = ss((t - T_BACK) / 3.0)
         E = self.era('2020', '2025', u25)
         self.sky(E, sun=0.80, t=t)
-        self.hills(E)
+        self.hills(E, clear=(-19.5, -4.5))
         open_ = ss((28.0 - p) / 7.0)                                             # how much light comes over
         xh, zh = 5.15, 5.4
         pools = [(xh, 1.6, zh, 5.2, (0.95, 0.62, 0.32)), (xh - 3.0, 1.0, 2.0, 3.0, (0.42 * open_ + 0.08, 0.28 * open_ + 0.05, 0.14 * open_ + 0.02)),
@@ -187,8 +187,8 @@ class Scene(World):
             else:
                 self.board(0.200, 0.228, 0.36, 0.210, [('ALMOST 4.9 YEARS', 0.074, STEN, CREAM, 1.0, 0.36), ('OF INCOME, FOR THE MEDIAN NEW HOME', 0.029, INTER, CREAM, 0.9, 0.76)], d=t - T_49 + 0.30, on=t - T_49, out=t - T_BACK + 0.40)
         elif not two:
-            self.print(0.785, 0.235, 0.32, 0.170, [('ABOUT +52%', 0.066, STEN, RED, 0.36), ('HOME PRICES, 2020 TO 2025', 0.028, INTER, INK, 0.77)], d=t - T_52 + 0.25, up=0.4, threads=True, out=t - T_63 + 2.75)
-            self.board(0.800, 0.225, 0.32, 0.215, [('3.1%  \u2192  6.3%', 0.074, STEN, CORAL, 1.15, 0.38), ('AVERAGE RATE, 2021 TO 2025', 0.028, INTER, CREAM, 0.85, 0.78)], d=t - T_63 + 0.55, on=t - T_63, out=t - T_63 - 1.85)
+            self.print(0.795, 0.140, 0.32, 0.170, [('ABOUT +52%', 0.066, STEN, RED, 0.36), ('HOME PRICES, 2020 TO 2025', 0.028, INTER, INK, 0.77)], d=t - T_52 + 0.25, up=0.4, threads=True, out=t - T_63 + 2.75)
+            self.board(0.200, 0.235, 0.32, 0.215, [('3.1%  \u2192  6.3%', 0.074, STEN, CORAL, 1.15, 0.38), ('AVERAGE RATE, 2021 TO 2025', 0.028, INTER, CREAM, 0.85, 0.78)], d=t - T_63 + 0.55, on=t - T_63, out=t - T_63 - 1.85)
         if two:
             self.sheets(t)
         return self.done(f, dark=ss((t - 387.0) / 0.5) if t < 387.6 else 1.0)

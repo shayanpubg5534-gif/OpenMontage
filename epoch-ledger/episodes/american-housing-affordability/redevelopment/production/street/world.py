@@ -288,7 +288,8 @@ class World:
                     S.c.drawPath(pth, th.paper((236, 236, 232), tile_px=420))
             self.lay(self.pic('clouds', (-60, 60, 6, 28), cl, 26 * k * 2, blur=0.05), 60.0, x=0.10 * t, light=tuple(1.0 * a + 0.25 * b for a, b in zip(E['sky'][2], E['glow'])), a=clouds, shadow=0)
 
-    def hills(self, E, gain=1.0):
+    def hills(self, E, gain=1.0, clear=None):
+        """clear: x from, x to on the ridge with no round trees, so that none sits behind a head like a halo."""
         th = self.th
 
         def far(S):
@@ -302,7 +303,9 @@ class World:
             for _ in range(70):                                     # a line of far trees on the ridge
                 x = r.u(-58, 58)
                 y = 1.3 + 0.9 * math.sin(x * 0.21 + 4.0) + 0.4 * math.sin(x * 0.6)
-                S.c.drawCircle(*S.proj(x, y + 0.2), r.u(0.35, 0.95) * S.ppm, th.paper((170, 190, 170), tile_px=240))
+                q = r.u(0.35, 0.95)
+                if not clear or not clear[0] < x < clear[1]:
+                    S.c.drawCircle(*S.proj(x, y + 0.2), q * S.ppm, th.paper((170, 190, 170), tile_px=240))
             S.c.drawPath(poly(pts + [S.proj(60, -3), S.proj(-60, -3)]), th.paper((225, 230, 225), tile_px=460))
         lin = lambda c, g: tuple(float(v) * g for v in fast.TH.lin(c))
         self.lay(self.pic('far', (-70, 70, -3, 6), far, 30 * self.k * 2, blur=0.02), 46.0, light=lin(E['hill'], 1.5 * gain), shadow=0)
