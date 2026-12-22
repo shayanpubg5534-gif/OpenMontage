@@ -74,8 +74,9 @@ class Scene(World):
     def cam(self, t):
         A, B = ((-0.02, 1.55, -7.3), 0.92, 0.478), ((0.10, 1.50, -6.8), 0.92, 0.465)
         U = ((-0.62, 1.50, -5.7), 0.92, 0.408)
+        V = 0.99 / (460 - T_63 - 2.21)
         return self.path([(387.2, *A), (T_DROP + 1.4, *((0.05, 1.52, -7.0), 0.92, 0.472)), (T_OTHER, *B, 'lin'), (T_OTHER + 1.8, *U), (T_BACK - 0.4, (-0.56, 1.50, -5.5), 0.92, 0.398, 'lin'),
-                          (T_BACK + 1.4, (0.10, 1.52, -6.9), 0.92, 0.468), (T_63 + 2.2, (0.16, 1.52, -6.6), 0.92, 0.462, 'lin'), (T_63 + 2.21, (0.42, 1.5, -6.9), 0.92, 0.468, 'cut'), (460, (0.46, 1.5, -6.6), 0.92, 0.462, 'lin')], t)
+                          (T_BACK + 1.4, (0.10, 1.52, -6.9), 0.92, 0.468), (T_63 + 2.2, (0.16, 1.52, -6.6), 0.92, 0.462, 'lin'), (T_63 + 3.2, tuple(lerp(p, q, V) for p, q in zip((0.42, 1.5, -6.9), (0.46, 1.5, -6.6))), 0.92, lerp(0.468, 0.462, V)), (460, (0.46, 1.5, -6.6), 0.92, 0.462, 'lin')], t)
 
     def wall(self, x0, x1, h, name, words, col, glow):
         """A brick wall that crosses the way: its near end, the side that faces the camera's axis, and its top."""
@@ -168,15 +169,16 @@ class Scene(World):
         # what the walls are, in numbers
         if t < T_BACK:
             g = 1 - ss((t - T_BACK + 0.5) / 0.4)
-            if t < T_OTHER + 0.2:
-                self.board(0.800, 0.250, 0.30, 0.225, [('ABOUT 20.5%', 0.088, STEN, GOLD, 1.0, 0.38), ('OF INCOME  \u00b7  2020', 0.030, INTER, CREAM, 0.85, 0.78)], d=t - T_205 + 0.30, on=t - T_205)
+            if t < T_OTHER + 0.2 + LEAVE:
+                q = t - T_OTHER - 0.2
+                self.board(0.800, 0.250, 0.30, 0.225, [('ABOUT 20.5%', 0.088, STEN, GOLD, 1.0, 0.38), ('OF INCOME  \u00b7  2020', 0.030, INTER, CREAM, 0.85, 0.78)], d=t - T_205 + 0.30, on=t - T_205, out=q)
                 self.print(0.215, 0.200, 0.32, 0.095, [('LOWEST SINCE 1972', 0.042, STEN, INK, 0.5)], d=t - T_LOW + 0.1, up=0.3, a=1 - ss((t - T_31 + 1.6) / 0.3))
-                self.print(0.215, 0.225, 0.32, 0.150, [('ABOUT 3.1%', 0.056, STEN, RED, 0.36), ('AVERAGE RATE  \u00b7  2021', 0.028, INTER, INK, 0.76)], d=t - T_31 + 0.25, up=0.35)
+                self.print(0.215, 0.225, 0.32, 0.150, [('ABOUT 3.1%', 0.056, STEN, RED, 0.36), ('AVERAGE RATE  \u00b7  2021', 0.028, INTER, INK, 0.76)], d=t - T_31 + 0.25, up=0.35, out=q)
             else:
-                self.board(0.780, 0.250, 0.38, 0.235, [('ALMOST 4.9 YEARS', 0.078, STEN, CREAM, 1.0, 0.36), ('OF INCOME, FOR THE MEDIAN NEW HOME', 0.028, INTER, CREAM, 0.85, 0.76)], d=t - T_49 + 0.30, on=t - T_49)
+                self.board(0.780, 0.250, 0.38, 0.235, [('ALMOST 4.9 YEARS', 0.078, STEN, CREAM, 1.0, 0.36), ('OF INCOME, FOR THE MEDIAN NEW HOME', 0.028, INTER, CREAM, 0.85, 0.76)], d=t - T_49 + 0.30, on=t - T_49, out=t - T_BACK + 0.40)
         elif not two:
-            self.print(0.205, 0.235, 0.32, 0.170, [('ABOUT +52%', 0.066, STEN, RED, 0.36), ('HOME PRICES, 2020 TO 2025', 0.028, INTER, INK, 0.77)], d=t - T_52 + 0.25, up=0.4, threads=True)
-            self.board(0.800, 0.225, 0.32, 0.215, [('3.1%  \u2192  6.3%', 0.074, STEN, CORAL, 1.15, 0.38), ('AVERAGE RATE, 2021 TO 2025', 0.028, INTER, CREAM, 0.85, 0.78)], d=t - T_63 + 0.55, on=t - T_63)
+            self.print(0.205, 0.235, 0.32, 0.170, [('ABOUT +52%', 0.066, STEN, RED, 0.36), ('HOME PRICES, 2020 TO 2025', 0.028, INTER, INK, 0.77)], d=t - T_52 + 0.25, up=0.4, threads=True, out=t - T_63 - 1.85)
+            self.board(0.800, 0.225, 0.32, 0.215, [('3.1%  \u2192  6.3%', 0.074, STEN, CORAL, 1.15, 0.38), ('AVERAGE RATE, 2021 TO 2025', 0.028, INTER, CREAM, 0.85, 0.78)], d=t - T_63 + 0.55, on=t - T_63, out=t - T_63 - 1.85)
         if two:
             self.sheets(t)
         return self.done(f, dark=ss((t - 387.0) / 0.5) if t < 387.6 else 1.0)
@@ -219,7 +221,7 @@ class Scene(World):
             self.ink(yr, x + wd / 2, y + 0.62, -0.76, 0.100, font=INTER, light=1.0)
             self.ink('MONTHLY PAYMENT', x + wd / 2, y + 0.22, -0.76, 0.076, font=INTER, light=1.0)
         self.ink('+41%', x0 + wd + 0.26 + wd / 2, yb + h + 0.20, -0.77, 0.27, (255, 244, 224), light=1.15, a=ss((t - T_41 + 0.1) / 0.2))
-        self.print(0.205, 0.225, 0.32, 0.165, [('THE SAME LOAN', 0.056, STEN, INK, 0.36), ('AT 2025 PRICES', 0.031, INTER, INK, 0.77)], d=t - T_SAME + 0.2, up=0.4, threads=True)
+        self.print(0.205, 0.225, 0.32, 0.165, [('THE SAME LOAN', 0.056, STEN, INK, 0.36), ('AT 2025 PRICES', 0.031, INTER, INK, 0.77)], d=t - T_SAME + 0.1, up=0.4, threads=True)
 
 
 TAG = [

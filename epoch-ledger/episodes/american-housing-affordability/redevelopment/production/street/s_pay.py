@@ -91,7 +91,7 @@ class Scene(World):
         if u < 0.5:
             self.board(0.860, 0.135, 0.20, 0.135, [('1987', 0.085, STEN, AMBER, 1.0, 0.5)], d=t - T_87 + 0.35, on=t - T_87)
         elif t < T_PAY - 0.7:
-            self.board(0.860, 0.135, 0.20, 0.135, [('2025', 0.085, STEN, TEAL, 1.0, 0.5)], d=t - T_25 + 0.35, on=t - T_25)
+            self.board(0.860, 0.135, 0.20, 0.135, [('2025', 0.085, STEN, TEAL, 1.0, 0.5)], d=t - T_25 + 0.35, on=t - T_25, out=t - T_PAY + 1.05)
         self.woman.draw(self, t, 0.10, light=L, rim=0.8)
         po = self.man.draw(self, t, 0.0, light=L, rim=0.8, layers=None)
         # the measure, against the blocks

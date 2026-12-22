@@ -12,6 +12,8 @@ import json
 import os
 import sys
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 STREET = os.path.dirname(HERE)
 sys.path[:0] = [STREET]
@@ -38,15 +40,17 @@ def wrap(name, fn):
     setattr(WD.World, name, new)
 
 
-def board(self, cx, cy, w_, h_, lines, d=9.0, lit=1.0, threads=True, face=0, rim=0, up=0.45, on=9.0, a=1.0):
+def board(self, cx, cy, w_, h_, lines, d=9.0, lit=1.0, threads=True, face=0, rim=0, up=0.45, on=9.0, a=1.0, out=None):
     t, s = now[0], lines[0][0] if lines else ''
     if d > 0 and a > 0.05:
         note('board', s, t - d if d < 8.9 else -1, x=cx, w=w_, threads=threads)
         if 0 < on < 8.9:
             note('lit', s, t - on, x=cx, w=w_)
+    if out and 0 < out < WD.LEAVE:
+        note('gone', s, t - out, x=cx, w=w_)
 
 
-def card(self, cx, cy, w_, h_, lines, d=9.0, paper=0, rot=0.0, a=1.0, up=0.0, slide=0.0, threads=False, light=1.0):
+def card(self, cx, cy, w_, h_, lines, d=9.0, paper=0, rot=0.0, a=1.0, up=0.0, slide=0.0, threads=False, light=1.0, out=None):
     if d > 0 and a > 0.05:
         note('card', lines[0][0] if lines else '', now[0] - d if d < 8.9 else -1, x=cx, w=w_, threads=threads, up=up, slide=slide)
 
@@ -55,9 +59,19 @@ wrap('board', board)
 wrap('print', card)
 
 
+def quiet():
+    """Only the clocks are wanted: nothing is painted."""
+    F = WD.fast.Fast
+    for n in ('sheet', 'glow', 'lamp'):
+        setattr(F, n, lambda self, *a, **k: None)
+    F.develop = lambda self, *a, **k: np.zeros((self.H, self.W, 3), np.uint8)
+    WD.World.tree = lambda self, *a, **k: None
+
+
 def main():
     out, names = sys.argv[1], sys.argv[2:]
     res = {}
+    quiet()
     ai, ad = WD.Actor.__init__, WD.Actor.draw
 
     def init(self, *a, **k):

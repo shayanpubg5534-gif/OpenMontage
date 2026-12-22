@@ -85,9 +85,9 @@ class Row(World):
                     c.drawCircle(*a0, 0.018 * s, p)
             self.card(0.22, ring, (wx - 0.3, wx + 0.4, wy - 0.45, wy + 0.1), light=1.0, shadow=(0.01, 0.015, 0.02, 0.3))
         if t < T_GAO - 0.1:
-            self.board(0.700, 0.170, 0.46, 0.215, [('LARGE INVESTORS', 0.076, STEN, TEAL, 1.1, 0.37), ('OWNERS OF THOUSANDS OF RENTAL HOUSES', 0.028, INTER, CREAM, 0.9, 0.79)], d=t - w(V1, 'large') + 0.2, on=t - w(V1, 'large') - 0.1)
+            self.board(0.700, 0.170, 0.46, 0.215, [('LARGE INVESTORS', 0.076, STEN, TEAL, 1.1, 0.37), ('OWNERS OF THOUSANDS OF RENTAL HOUSES', 0.028, INTER, CREAM, 0.9, 0.79)], d=t - w(V1, 'large') + 0.2, on=t - w(V1, 'large') - 0.1, out=t - T_GAO + 0.46)
         elif t < T_FORE - 0.1:
-            self.board(0.700, 0.170, 0.46, 0.235, [('NONE', 0.090, STEN, CORAL, 1.1, 0.37), ('OWNED MORE THAN 1,000 HOMES  \u00b7  LATE 2011', 0.027, INTER, CREAM, 0.9, 0.80)], d=t - T_NONE + 0.3, on=t - T_NONE)
+            self.board(0.700, 0.170, 0.46, 0.235, [('NONE', 0.090, STEN, CORAL, 1.1, 0.37), ('OWNED MORE THAN 1,000 HOMES  \u00b7  LATE 2011', 0.027, INTER, CREAM, 0.9, 0.80)], d=t - T_NONE + 0.3, on=t - T_NONE, out=t - T_FORE + 0.46)
         else:
             self.print(0.735, 0.170, 0.42, 0.115, [('FORECLOSED HOMES, BOUGHT IN BULK', 0.038, STEN, INK, 0.5)], d=t - T_BULK + 0.1, up=0.4, threads=True)
         return self.done(f)
@@ -214,18 +214,23 @@ class Town(World):
                         p = poly([th.proj(X(c) + u, v, z) for u, v in ((-0.37, 0.34), (0.37, 0.34), (0.20, 0.62), (-0.20, 0.62))])
                         cv.drawPath(p, th.flat(tuple(0.62 * g * v for v in col)))
             th.glow(roofs, gain=1.0)
-        # which houses these are; this sign is the denominator
-        self.print(0.250, 0.205, 0.44, 0.150, [(l1, 0.041, STEN, INK, 0.34), ('EACH HOUSE = 1 IN 100  \u00b7  ' + l2, 0.028, INTER, RED if key == 'all' else INK, 0.76)], d=t - t0, slide=-0.6, paper=(232, 222, 198) if key != 'all' else (246, 214, 150))
+        # which houses these are; this sign is the denominator. A new one slides over the old, whose count lifts away
+        if t0 > C1 + 1 and t - t0 < 0.45:
+            self.sign(t, *self.scope(t0 - 0.02), gone=t - t0)
+        self.sign(t, key, l1, l2, t0)
+        return self.done(f)
+
+    def sign(self, t, key, l1, l2, t0, gone=None):
+        self.print(0.250, 0.205, 0.44, 0.150, [(l1, 0.041, STEN, INK, 0.34), ('EACH HOUSE = 1 IN 100  \u00b7  ' + l2, 0.028, INTER, RED if key == 'all' else INK, 0.76)], d=t - t0 if gone is None else 9.0, slide=-0.6, paper=(232, 222, 198) if key != 'all' else (246, 214, 150))
         if key == 'nat':
             self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT 3%', 0.095, STEN, TEAL, 1.15, 0.38), ('32 OWNERS, NEARLY 450,000 HOMES' if t > T_450 - 0.3 else '32 OWNERS, 1,000+ HOMES EACH', 0.029, INTER, CREAM, 0.9, 0.80)] if t > T_3 - 0.05 else
-                       [('32 OWNERS', 0.080, STEN, TEAL, 1.05, 0.38), ('NEARLY 450,000 HOMES' if t > T_450 - 0.3 else 'MORE THAN 1,000 HOMES EACH', 0.031, INTER, CREAM, 0.9, 0.80)], d=t - T_32 + 0.3, on=t - T_32)
+                       [('32 OWNERS', 0.080, STEN, TEAL, 1.05, 0.38), ('NEARLY 450,000 HOMES' if t > T_450 - 0.3 else 'MORE THAN 1,000 HOMES EACH', 0.031, INTER, CREAM, 0.9, 0.80)], d=t - T_32 + 0.3, on=t - T_32, out=gone)
         elif key == 'atl':
-            self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT A QUARTER', 0.080, STEN, TEAL, 1.15, 0.38), ('MAY BE OVERSTATED, SAYS GAO' if t > T_OVER - 1.3 else 'OF ATLANTA\u2019S SINGLE-FAMILY RENTALS', 0.029, INTER, AMBER if t > T_OVER - 1.3 else CREAM, 1.1, 0.80)], d=t - T_QUA + 0.3, on=t - T_QUA)
+            self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT A QUARTER', 0.080, STEN, TEAL, 1.15, 0.38), ('MAY BE OVERSTATED, SAYS GAO' if t > T_OVER - 1.3 else 'OF ATLANTA\u2019S SINGLE-FAMILY RENTALS', 0.029, INTER, AMBER if t > T_OVER - 1.3 else CREAM, 1.1, 0.80)], d=t - T_QUA + 0.3, on=t - T_QUA, out=gone)
         elif key == 'six':
-            self.board(0.755, 0.185, 0.42, 0.235, [('4%' if t < T_22 - 0.1 else '4% TO 22%', 0.095, STEN, TEAL, 1.15, 0.38), ('OWNERS WITH 5,000+ HOMES IN 5+ METROS', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - T_4 + 0.3, on=t - T_4)
+            self.board(0.755, 0.185, 0.42, 0.235, [('4%' if t < T_22 - 0.1 else '4% TO 22%', 0.095, STEN, TEAL, 1.15, 0.38), ('OWNERS WITH 5,000+ HOMES IN 5+ METROS', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - T_4 + 0.3, on=t - T_4, out=gone)
         else:
-            self.board(0.755, 0.185, 0.42, 0.235, [('NO MORE THAN 3%', 0.080, STEN, AMBER, 1.15, 0.38), ('AND THEIR HOLDINGS FELL THAT YEAR' if t > T_FELL - 0.1 else 'OF ALL SINGLE-FAMILY HOMES THERE', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - T_ALL3 + 0.8, on=t - T_ALL3 + 0.5)
-        return self.done(f)
+            self.board(0.755, 0.185, 0.42, 0.235, [('NO MORE THAN 3%', 0.080, STEN, AMBER, 1.15, 0.38), ('AND THEIR HOLDINGS FELL THAT YEAR' if t > T_FELL - 0.1 else 'OF ALL SINGLE-FAMILY HOMES THERE', 0.029, INTER, CREAM, 0.9, 0.80)], d=t - T_ALL3 + 0.8, on=t - T_ALL3 + 0.5, out=gone)
 
 
 class Two(World):

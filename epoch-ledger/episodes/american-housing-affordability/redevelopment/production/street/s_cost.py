@@ -126,7 +126,7 @@ class Cost(World):
                 c.restore()
             self.card(z - 0.5, stop, (x - 1.2, x + 1.2, y - 0.5, y + 0.8), light=1.0)
         if t < w(D2, 'raise') - 0.4:
-            self.board(0.775, 0.190, 0.40, 0.240, [('ABOUT +42%', 0.098, STEN, CORAL, 1.1, 0.40), ('RESIDENTIAL CONSTRUCTION MATERIALS', 0.028, INTER, CREAM, 0.9, 0.80)], d=t - T_42 + 0.30, on=t - T_42)
+            self.board(0.775, 0.190, 0.40, 0.240, [('ABOUT +42%', 0.098, STEN, CORAL, 1.1, 0.40), ('RESIDENTIAL CONSTRUCTION MATERIALS', 0.028, INTER, CREAM, 0.9, 0.80)], d=t - T_42 + 0.30, on=t - T_42, out=t - w(D2, 'raise') + 0.76)
         return self.done(f)
 
     def mark(self, x, z, h, words, col, side, a):

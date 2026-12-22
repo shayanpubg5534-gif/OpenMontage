@@ -40,7 +40,7 @@ class Lots(World):
 
     def frame(self, f):
         t = f / FPS
-        self.start(self.path([(683.7, (0.5, 4.3, -11.0), 0.92, 0.250), (C1, (0.5, 4.2, -10.6), 0.92, 0.240, 'lin')], t))
+        self.start(self.path([(683.7, (0.2, 4.3, -11.9), 0.92, 0.272), (C1, (0.2, 4.2, -11.5), 0.92, 0.262, 'lin')], t))
         E = self.era('2011', '2020', 0.45)
         self.sky(E, sun=0.3, t=t)
         self.hills(E)

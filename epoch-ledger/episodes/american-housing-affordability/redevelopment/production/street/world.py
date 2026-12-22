@@ -124,6 +124,13 @@ class Sheet:
     lamp = glow
 
 
+LEAVE = 0.34                                                                   # seconds a board or card takes to go
+
+
+def lift_away(out):
+    return 0.0 if out is None or out <= 0 else min(1.0, out / LEAVE) ** 2
+
+
 class World:
     def __init__(self, W=1920, H=1080):
         self.W, self.H = W, H
@@ -462,16 +469,16 @@ class World:
         _, tw = self.th.text(s, 0, 0, cap, font=font, wght=wght if 'VF' in font else None, track=track)
         return cap if tw <= width else cap * width / tw
 
-    def board(self, cx, cy, w_, h_, lines, d=9.0, lit=1.0, threads=True, face=(20, 24, 32), rim=(255, 220, 160), up=0.45, on=9.0, a=1.0):
+    def board(self, cx, cy, w_, h_, lines, d=9.0, lit=1.0, threads=True, face=(20, 24, 32), rim=(255, 220, 160), up=0.45, on=9.0, a=1.0, out=None):
         """A hung board with lamps for letters, in frame units: cx, cy, w_, h_ as shares of the frame height and width.
-        lines: [(text, cap share of height, font, colour, gain, row 0..1)]. d: seconds since it began to drop; on: since it lit."""
-        if d <= 0 or a <= 0:
+        lines: [(text, cap share of height, font, colour, gain, row 0..1)]. d: seconds since it began to drop; on: since it lit; out: since it began to lift away."""
+        if d <= 0 or a <= 0 or (out or 0) >= LEAVE:
             return
         th, W, H, k = self.th, self.W, self.H, self.k
         T = 0.30
         u = clamp(d / T)
         drop = (1 - ein(u, 1.9)) if d < T else -0.030 * math.exp(-8 * (d - T)) * math.sin(24 * (d - T))
-        X, Y, bw, bh = cx * W, cy * H - drop * up * H, w_ * W, h_ * H
+        X, Y, bw, bh = cx * W, cy * H - drop * up * H - lift_away(out) * (cy + h_) * H, w_ * W, h_ * H
         r = skia.Rect.MakeXYWH(X - bw / 2, Y - bh / 2, bw, bh)
         p = skia.Path()
         p.addRoundRect(r, 12 * k, 12 * k)
@@ -491,13 +498,14 @@ class World:
             gg = g * lit * clamp(on / 0.12) * (1 + 0.8 * math.exp(-((on - 0.16) / 0.14) ** 2)) if on < 1.5 else g * lit
             th.lamp(lambda c: c.drawPath(n, th.flat((1, 1, 1))), (r.left() - 10, r.top() - 10, r.right() + 10, r.bottom() + 10), col, gain=gg, soft=11.0, softgain=0.22)
 
-    def print(self, cx, cy, w_, h_, lines, d=9.0, paper=(232, 222, 198), rot=0.0, a=1.0, up=0.0, slide=0.0, threads=False, light=1.0):
-        """A printed paper card in frame units; lines as for board, the colour in 0..255."""
-        if d <= 0 or a <= 0:
+    def print(self, cx, cy, w_, h_, lines, d=9.0, paper=(232, 222, 198), rot=0.0, a=1.0, up=0.0, slide=0.0, threads=False, light=1.0, out=None):
+        """A printed paper card in frame units; lines as for board, the colour in 0..255. It leaves the way it came."""
+        if d <= 0 or a <= 0 or (out or 0) >= LEAVE:
             return
         th, W, H, k = self.th, self.W, self.H, self.k
         e = settle(d, 0.42)
-        X, Y, bw, bh = (cx + slide * (1 - e)) * W, (cy - up * (1 - e)) * H, w_ * W, h_ * H
+        o_ = lift_away(out)
+        X, Y, bw, bh = (cx + slide * (1 - e + 1.2 * o_)) * W, (cy - up * (1 - e) - (0 if slide else o_ * (cy + h_))) * H, w_ * W, h_ * H
         r = skia.Rect.MakeXYWH(X - bw / 2, Y - bh / 2, bw, bh)
         p = skia.Path()
         p.addRoundRect(r, 7 * k, 7 * k)
@@ -839,7 +847,8 @@ def main(Scene, F0, F1, tag, crf=12):
         N = F1 - F0 + 1
         x, y = F0 + N * i // n, F0 + N * (i + 1) // n
         sc = Scene(W, H)
-        enc = common.Encoder(a[4], W, H, FPS, crf=crf, preset='medium')
-        for f in range(x, y):
+        st = 2 if H <= 360 else 1                                          # a motion check: every other frame
+        enc = common.Encoder(a[4], W, H, FPS // st, crf=crf, preset='medium' if H > 1080 else 'veryfast')
+        for f in range(x, y, st):
             enc.write(np.ascontiguousarray(fin(sc.frame(f), f)))
         print('chunk', i, x, y - 1, 'rc', enc.close())

@@ -76,6 +76,36 @@ class Fast(TH.Theater):
         self.surf[1].flushAndSubmit()
         return self.bufs[1][:h, :w]
 
+    def _reduced(self, draw, blur, clear, box):
+        """Soft things (a shadow, a glow) drawn 2 or 4 times smaller. Returns the picture and the factor; 1 = drawn full size."""
+        bx, by = blur if isinstance(blur, tuple) else (blur, blur)
+        m, w, h = min(bx, by), box[2] - box[0], box[3] - box[1]
+        q = 4 if m >= 9 else 2 if m >= 4 else 1
+        if q == 1 or w < 4 * q or h < 4 * q:
+            return self._raster(draw, blur, clear=clear, box=box), 1
+        sw, sh = -(-w // q), -(-h // q)
+
+        def d(c):
+            c.translate(box[0], box[1])                                    # (undoes _raster's own shift)
+            c.scale(1 / q, 1 / q)
+            c.translate(-box[0], -box[1])
+            draw(c)
+        return self._raster(d, (bx / q, by / q), clear=clear, box=(box[0], box[1], box[0] + sw, box[1] + sh)), q
+
+    def _shade(self, a, q, b, s, tc, ts):
+        w, h = b[2] - b[0], b[3] - b[1]
+        if q == 1:
+            C_.shade(self._L(b), ct.c_long(self.W * 3), ptr(a), ct.c_long(self.W * 4), w, h, _f(s), tc, ct.c_long(ts))
+        else:
+            C_.shade_up(self._L(b), ct.c_long(self.W * 3), ptr(a), ct.c_long(self.W * 4), a.shape[1], a.shape[0], q, w, h, _f(s), tc, ct.c_long(ts))
+
+    def _add(self, a, q, b, g, mono):
+        w, h = b[2] - b[0], b[3] - b[1]
+        if q == 1:
+            C_.addl(self._L(b), ct.c_long(self.W * 3), ptr(a), ct.c_long(self.W * 4), w, h, ptr(_DEC), _f(g[0]), _f(g[1]), _f(g[2]), mono)
+        else:
+            C_.addl_up(self._L(b), ct.c_long(self.W * 3), ptr(a), ct.c_long(self.W * 4), a.shape[1], a.shape[0], q, w, h, ptr(_DEC), _f(g[0]), _f(g[1]), _f(g[2]), mono)
+
     def _tc(self, b):
         if self.Tc is None:
             return None, 0
@@ -96,8 +126,8 @@ class Fast(TH.Theater):
         if shadow:
             dx, dy, spread, strength = shadow
             sb = blur if isinstance(blur, tuple) else (blur, blur)
-            sh = self._raster(lambda c: (c.translate(dx, dy), draw(c)), (max(sb[0], spread), max(sb[1], spread)), box=b)
-            C_.shade(self._L(b), ct.c_long(self.W * 3), ptr(sh), ct.c_long(self.W * 4), w, h, _f(strength), tc, ct.c_long(ts))
+            sh, q = self._reduced(lambda c: (c.translate(dx, dy), draw(c)), (max(sb[0], spread), max(sb[1], spread)), 0x00000000, b)
+            self._shade(sh, q, b, strength, tc, ts)
         a = self._raster(draw, blur, box=b)
         if np.isscalar(light):
             lt, ls, lc = np.full(3, light, np.float32), 0, 0
@@ -118,9 +148,8 @@ class Fast(TH.Theater):
         b = (0, 0, self.W, self.H) if box is None else self.box(box, self._spread(blur))
         if b is None:
             return
-        a = self._raster(draw, blur, clear=0xFF000000, box=b)
-        g = (gain,) * 3 if np.isscalar(gain) else tuple(gain)
-        C_.addl(self._L(b), ct.c_long(self.W * 3), ptr(a), ct.c_long(self.W * 4), b[2] - b[0], b[3] - b[1], ptr(_DEC), _f(g[0]), _f(g[1]), _f(g[2]), 0)
+        a, q = self._reduced(draw, blur, 0xFF000000, b)
+        self._add(a, q, b, (gain,) * 3 if np.isscalar(gain) else tuple(gain), 0)
 
     def lamp(self, draw, box, color, gain=1.0, sharp=0.45, soft=8.0, softgain=0.32, key=None):
         k = self.k
@@ -130,8 +159,8 @@ class Fast(TH.Theater):
         for bl, g in ((sharp * k, gain), (soft * k, gain * softgain)):
             if g <= 0:
                 continue
-            a = self._raster(draw, bl, clear=0xFF000000, box=b)
-            C_.addl(self._L(b), ct.c_long(self.W * 3), ptr(a), ct.c_long(self.W * 4), b[2] - b[0], b[3] - b[1], ptr(_DEC), _f(color[0] * g), _f(color[1] * g), _f(color[2] * g), 1)
+            a, q = self._reduced(draw, bl, 0xFF000000, b)
+            self._add(a, q, b, tuple(v * g for v in color), 1)
 
     def field(self, amb, pools=()):
         """A light field over the frame: ambient plus elliptical pools (cx, cy, rx, ry, (r, g, b)) in pixels."""

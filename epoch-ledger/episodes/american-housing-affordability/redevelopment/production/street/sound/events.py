@@ -106,6 +106,21 @@ def pay():
     courses(PY.T_58 - 1.3, PY.T_58, 3, 'her blocks grow', 0.35, 3)
 
 
+def night():
+    for k, i in enumerate(MO.WARM):
+        ev(MO.TSTILL - 0.9 + 0.13 * k + 0.12, 'window_on', 'a house with a rate under 4%', -1 if k % 2 == 0 else -4, MO.SPOTS[i][0] / 9)
+    for k, i in enumerate(MO.COOL):
+        ev(MO.THALF - 0.5 + 0.28 * k + 0.15, 'window_off', 'one of them goes dark', 3, MO.SPOTS[i][0] / 9)
+    ev(MO.T61, 'relay', '6.1% lights on the lawn', 1, 0.4)
+
+
+def young():
+    for i in range(4):
+        ev(MO.T41 - 0.60 + 0.12 * i + 0.20, 'clip', 'a key goes up', 2, (i - 4.5) / 7)
+    ev(MO.TAND - 0.35, 'leaves', '1982 becomes 2025', -1, 0.0, dur=1.0)
+    ev(MO.T37 - 0.20, 'receipt', 'part of the fourth key goes', 2, -0.2, dur=0.45)
+
+
 def region():
     for i, (n, r) in enumerate(MO.RG.items()):
         p = r[1] / 7
@@ -232,7 +247,7 @@ def end():
 
 
 FEET = {'owner': 0.9, 'woman': 0.75, 'single_w': 0.75, 'single_w2': 0.75, 'crew1': 1.05, 'crew2': 1.05, 'builder': 1.0}
-CROWD = {'lock', 'ratio', 'site'}
+CROWD = {'lock', 'ratio', 'site', 'young'}
 
 
 def logged(log):
@@ -251,6 +266,8 @@ def logged(log):
             p = (b.get('x', 0.5) - 0.5) * 1.2
             if b['kind'] == 'lit':
                 ev(b['t'], 'relay', b['key'] + ' lights', -2, p)
+            elif b['kind'] == 'gone':
+                ev(b['t'] + 0.05, 'slide', 'a board is pulled up', -7, p, dur=0.28)
             elif b['kind'] == 'board':
                 ev(b['t'] + 0.26, 'tap', 'a board stops on its cords', -3, p, weight=0.9)
             elif b.get('slide'):
@@ -264,7 +281,7 @@ if __name__ == '__main__':
     for p in sys.argv[1].split(','):
         log.update(json.load(open(p)))
     PAS = TN.Row(64, 36).pas
-    for fn in (walls, peak, lock, loose, three, pay, region, site, ratio, cost, town, end):
+    for fn in (walls, peak, night, lock, loose, three, pay, young, region, site, ratio, cost, town, end):
         n = len(E)
         fn()
         for e in E[n:]:

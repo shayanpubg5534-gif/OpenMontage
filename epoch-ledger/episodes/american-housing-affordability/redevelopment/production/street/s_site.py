@@ -238,15 +238,15 @@ class Site(World):
                 self.hat(a, po, z - 0.01, (0.9, 0.88, 0.8))
         # the count
         if t < T_CRASH - 0.3:
-            self.board(0.760, 0.175, 0.40, 0.245, [('1.7 MILLION', 0.100, STEN, AMBER, 1.1, 0.40), ('SINGLE-FAMILY STARTS  \u00b7  2005', 0.030, INTER, CREAM, 0.9, 0.80)], d=t - T_17 + 0.30, on=t - T_17)
+            self.board(0.760, 0.175, 0.40, 0.245, [('1.7 MILLION', 0.100, STEN, AMBER, 1.1, 0.40), ('SINGLE-FAMILY STARTS  \u00b7  2005', 0.030, INTER, CREAM, 0.9, 0.80)], d=t - T_17 + 0.30, on=t - T_17, out=t - T_CRASH + 0.66)
         elif t < T_25 - 0.1:
-            self.board(0.760, 0.175, 0.40, 0.245, [('430,000', 0.100, STEN, CORAL, 1.15, 0.40), ('SINGLE-FAMILY STARTS  \u00b7  2011', 0.030, INTER, CREAM, 0.9, 0.80)], d=t - T_430 + 1.4, on=t - T_430)
-            self.print(0.235, 0.225, 0.34, 0.110, [('DOWN THREE-QUARTERS', 0.047, STEN, RED, 0.5)], d=t - T_DOWN + 0.1, up=0.4, threads=True)
+            self.board(0.760, 0.175, 0.40, 0.245, [('430,000', 0.100, STEN, CORAL, 1.15, 0.40), ('SINGLE-FAMILY STARTS  \u00b7  2011', 0.030, INTER, CREAM, 0.9, 0.80)], d=t - T_430 + 1.4, on=t - T_430, out=t - T_25 + 0.46)
+            self.print(0.235, 0.225, 0.34, 0.110, [('DOWN THREE-QUARTERS', 0.047, STEN, RED, 0.5)], d=t - T_DOWN + 0.1, up=0.4, threads=True, out=t - T_25 + 0.46)
         else:
             self.board(0.760, 0.175, 0.40, 0.245, [('940,000', 0.100, STEN, TEAL, 1.1, 0.40), ('SINGLE-FAMILY STARTS  \u00b7  2025', 0.030, INTER, CREAM, 0.9, 0.80)], d=t - T_940 + 0.7, on=t - T_940)
             self.print(0.235, 0.225, 0.34, 0.110, [('45% BELOW THE PEAK', 0.047, STEN, RED, 0.5)], d=t - T_45 + 0.1, up=0.4, threads=True)
         if 660.6 < t < T_CRASH:
-            self.print(0.190, 0.200, 0.30, 0.100, [('1 FRAME = 100,000 HOMES', 0.034, INTER, INK, 0.5)], d=t - 660.6, slide=-0.4)
+            self.print(0.190, 0.200, 0.30, 0.100, [('1 FRAME = 100,000 HOMES', 0.034, INTER, INK, 0.5)], d=t - 660.6, slide=-0.4, out=t - T_CRASH + 0.36)
         return self.done(f)
 
     def tool(self, a, po, z, L, t):

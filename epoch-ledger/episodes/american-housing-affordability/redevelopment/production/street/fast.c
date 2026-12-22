@@ -73,3 +73,28 @@ void develop(const float *restrict L, uint8_t *restrict o, int W, int H, const f
   free(t);
 }
 void muladd(float *restrict L, const float *restrict T, const float *restrict C, long n) { for (long i = 0; i < n; i++) { L[3*i] = L[3*i] * T[i] + C[3*i]; L[3*i+1] = L[3*i+1] * T[i] + C[3*i+1]; L[3*i+2] = L[3*i+2] * T[i] + C[3*i+2]; } }
+
+/* the same two, from a picture q times smaller (soft things only): bilinear on the way up */
+static void upmap(int w, int q, int sw, int *i0, int *i1, float *f) {
+  for (int x = 0; x < w; x++) { float u = (x + 0.5f) / q - 0.5f; int i = (int)floorf(u); f[x] = u - i; i0[x] = i < 0 ? 0 : i >= sw ? sw - 1 : i; i1[x] = i + 1 < 0 ? 0 : i + 1 >= sw ? sw - 1 : i + 1; } }
+void shade_up(float *restrict L, long Ls, const uint8_t *restrict a, long as, int sw, int sh, int q, int w, int h, float s, float *Tc, long Ts) {
+  int *i0 = malloc(w * sizeof(int)), *i1 = malloc(w * sizeof(int)); float *fx = malloc(w * sizeof(float)), *r = malloc(sw * sizeof(float)); upmap(w, q, sw, i0, i1, fx); s /= 255.0f;
+  for (int y = 0; y < h; y++) { float v = (y + 0.5f) / q - 0.5f; int j = (int)floorf(v); float fv = v - j; int j0 = j < 0 ? 0 : j >= sh ? sh - 1 : j, j1 = j + 1 >= sh ? sh - 1 : j + 1;
+    const uint8_t *p0 = a + j0 * as + 3, *p1 = a + j1 * as + 3; int any = 0;
+    for (int i = 0; i < sw; i++) { any |= p0[4*i] | p1[4*i]; r[i] = p0[4*i] * (1 - fv) + p1[4*i] * fv; }
+    if (!any) continue;
+    float *l = L + y * Ls, *t = Tc ? Tc + y * Ts : 0;
+    for (int x = 0; x < w; x++, l += 3) { float m = 1.0f - s * (r[i0[x]] * (1 - fx[x]) + r[i1[x]] * fx[x]); l[0] *= m; l[1] *= m; l[2] *= m; if (t) t[x] *= m; } }
+  free(i0); free(i1); free(fx); free(r); }
+void addl_up(float *restrict L, long Ls, const uint8_t *restrict a, long as, int sw, int sh, int q, int w, int h, const float *lut, float g0, float g1, float g2, int mono) {
+  int *i0 = malloc(w * sizeof(int)), *i1 = malloc(w * sizeof(int)); float *fx = malloc(w * sizeof(float)), *r = malloc(sw * 3 * sizeof(float)); upmap(w, q, sw, i0, i1, fx); int nc = mono ? 1 : 3;
+  for (int y = 0; y < h; y++) { float v = (y + 0.5f) / q - 0.5f; int j = (int)floorf(v); float fv = v - j; int j0 = j < 0 ? 0 : j >= sh ? sh - 1 : j, j1 = j + 1 >= sh ? sh - 1 : j + 1;
+    const uint8_t *p0 = a + j0 * as, *p1 = a + j1 * as; int any = 0;
+    for (int i = 0; i < sw; i++) for (int c = 0; c < nc; c++) { any |= p0[4*i+c] | p1[4*i+c]; r[3*i+c] = p0[4*i+c] * (1 - fv) + p1[4*i+c] * fv; }
+    if (!any) continue;
+    float *l = L + y * Ls;
+    for (int x = 0; x < w; x++, l += 3) { const float *A = r + 3 * i0[x], *B = r + 3 * i1[x]; float f = fx[x], e = 1 - f;
+      #define DEC(c) ({ float z = A[c] * e + B[c] * f; int k = (int)z; float d = z - k; lut[k] * (1 - d) + lut[k < 255 ? k + 1 : 255] * d; })
+      if (mono) { float z = DEC(0); l[0] += z * g0; l[1] += z * g1; l[2] += z * g2; }
+      else { l[0] += DEC(0) * g0; l[1] += DEC(1) * g1; l[2] += DEC(2) * g2; } } }
+  free(i0); free(i1); free(fx); free(r); }

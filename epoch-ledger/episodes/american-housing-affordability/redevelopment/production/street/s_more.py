@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Three more passages on the street (chapters 3 and 4). Each part is its own range of film frames:
+"""More passages on the street (chapters 3 and 4). Each part is its own range of film frames:
 
 peak     456.27 to 471.50 (13688-14144)  the numbered walk reaches 11.5 stones in 2022, and comes back only to 9.5
+night    471.50 to 493.70 (14145-14810)  a hillside at night, twenty houses: the warm windows are the rates under 4%
 loose    517.27 to 527.40 (15518-15821)  one house in five has a rate of 6% or more; its owner can move without losing much
 three    527.40 to 550.66 (15822-16520)  three separate what-ifs, one wall each: each falls to its 2020 mark alone, and stands up again
+young    606.20 to 620.27 (18185-18607)  ten households headed by someone under 35, and how many hold a key
 region   620.27 to 647.95 (18608-19445)  the four Census regions on their map, each with its years of income
 
     s_more.py PART still T[,T...] OUT.jpg [W H COLS]  |  s_more.py PART chunk I N OUT.mp4 [W H]
@@ -58,7 +60,7 @@ class Peak(SE.Side):
         self.a.draw(self, t, 0.85, light=L, rim=0.7)
         if t < T25 - 0.25:
             self.board(0.805, 0.215, 0.34, 0.255, [('PAST 11.5 YEARS', 0.080, STEN, CORAL, 1.2, 0.38), ('DOWN-PAYMENT CLOCK, 2022 PEAK', 0.0275, INTER, CREAM, 0.95, 0.80)], d=t - T115 + 0.45, on=t - T115 + 0.05)
-            self.print(0.250, 0.235, 0.38, 0.150, [('PAYMENT SHARE', 0.050, STEN, INK, 0.33), ('PEAKED IN 2023', 0.036, INTER, RED, 0.76)], d=t - TPAY + 0.05, up=0.4, threads=True)
+            self.print(0.250, 0.235, 0.38, 0.150, [('PAYMENT SHARE', 0.050, STEN, INK, 0.33), ('PEAKED IN 2023', 0.036, INTER, RED, 0.76)], d=t - TPAY + 0.05, up=0.4, threads=True, out=t - T25 + 0.62)
         else:
             self.board(0.805, 0.215, 0.34, 0.255, [('9.5 YEARS', 0.094, STEN, TEAL, 1.15, 0.38), ('DOWN-PAYMENT CLOCK, 2025', 0.0290, INTER, CREAM, 0.95, 0.80)], on=t - T25 + 0.15)
         return self.done(f, dark=ss((t - 456.22) / 0.25) if t < 456.6 else 1.0)
@@ -309,7 +311,182 @@ class Region(World):
         self.house('r' + n, x, z + 0.04, {'WEST': 'rose', 'MIDWEST': 'sage', 'SOUTH': 'cream', 'NORTHEAST': 'blue'}[n], s=0.27, y=yrs * BH, t=t, shrubs=False, ppm=170)
 
 
+N1, N2, N3 = 'c3_06.1', 'c3_06.2', 'c3_06.3'
+TSTILL, TALM, TMID, THALF, TNEW, T61 = w(N1, 'still'), w(N2, 'almost'), w(N3, 'mid-2026'), w(N3, 'half'), w(N3, 'new'), w(N3, 'about', 1)
+NIGHT = dict(sky=[(0.006, 0.010, 0.026), (0.014, 0.026, 0.056), (0.030, 0.052, 0.090), (0.075, 0.095, 0.130)], glow=(0.10, 0.12, 0.17), hill=(44, 58, 82), lawn=(40, 62, 66),
+             amb=(0.27, 0.32, 0.44), tree=(24, 40, 48), stars=1.0)
+HILL = [(4.0, 0.0, 6, 2.42, 0.0), (7.6, 1.05, 7, 2.55, 0.0), (11.4, 2.25, 7, 3.05, 0.0)]            # depth, height of the terrace, houses, spacing
+SPOTS = [((i - (n - 1) / 2) * dx, y, z) for z, y, n, dx, _ in HILL for i in range(n)]
+WARM = [0, 2, 3, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19]                                              # 13 of 20 (64.2%)
+COOL = [2, 10, 16]                                                                                  # 10 of 20 (49.1%)
+BUY = 4                                                                                             # the house the new loan buys
+
+
+class Night(World):
+    """Twenty houses on a hillside, one for each twentieth of the country's mortgages."""
+
+    def __init__(self, W, H):
+        super().__init__(W, H)
+        q = self.q = Actor('single_m', 7.4, 2.2, yaw=-0.6)
+        q.walk(2.30, TNEW - 1.7, step=0.44, tstep=0.44)
+        q.look(480, yaw=-0.6, smile=0.2)
+        te = q.walks[0][0].t_end
+        q.look(te + 0.1, yaw=0.55, pitch=0.14, gx=0.4, gy=0.3, smile=0.35)
+        q.look(T61, brow=0.75, smile=-0.35, worry=0.6)
+
+    def frame(self, f):
+        t = f / FPS
+        th = self.th
+        self.start(self.path([(471.4, (0.0, 2.7, -9.6), 0.92, 0.430), (493.8, (0.0, 2.7, -8.9), 0.92, 0.418, 'lin')], t))
+        E = NIGHT
+        self.sky(E, sun=0.75, t=t, clouds=0.15)
+        self.hills(E, gain=0.8)
+        g, c_ = [], []
+        for i in range(20):
+            on = ss((t - (TSTILL - 0.9 + 0.13 * WARM.index(i))) / 0.25) if i in WARM else 0.0
+            if i in COOL:
+                on *= 1 - ss((t - THALF + 0.5 - 0.28 * COOL.index(i)) / 0.3)
+            g.append(on)
+        buy = ss((t - T61 + 0.1) / 0.3)
+        self.field(E, [(x, y + 0.7, z - 0.8, 1.35, tuple(0.62 * g[i] * v for v in (0.95, 0.62, 0.28))) for i, (x, y, z) in enumerate(SPOTS) if g[i] > 0.01]
+                   + [(SPOTS[BUY][0], 0.8, 3.0, 1.6, (0.80 * buy, 0.34 * buy, 0.18 * buy)), (2.3, 1.2, 2.6, 1.5, (0.26, 0.22, 0.18))])
+        self.ground(E, walk=(1.4, -5.2))
+        for z, y, n, dx, _ in HILL[::-1]:
+            if y > 0:                                                                              # the terrace the row stands on
+                def bank(c, X, s, z=z, y=y):
+                    p = skia.Path()
+                    p.moveTo(*X(-20, -0.2))
+                    p.lineTo(*X(-20, y - 0.10))
+                    p.cubicTo(*X(-9, y + 0.16), *X(-5, y + 0.02), *X(0, y + 0.03))
+                    p.cubicTo(*X(5, y + 0.04), *X(9, y + 0.16), *X(20, y - 0.10))
+                    p.lineTo(*X(20, -0.2))
+                    p.close()
+                    c.drawPath(p, th.paper((46, 74, 76) if z < 9 else (40, 64, 74), tile_px=520, seed=int(z)))
+                    th.edge(c, p, a=0.35)
+                self.card(z - 0.5, bank, (-20, 20, -0.2, y + 0.3), shadow=None)
+            for i, (x, yy, zz) in enumerate(SPOTS):
+                if zz != z:
+                    continue
+                b = buy if i == BUY else 0.0
+                self.house('n%d' % i, x, zz, ('cream', 'sage', 'rose', 'blue', 'white')[(i * 3) % 5], s=0.27, t=t, y=yy, win=(max(0.10, 1.15 * g[i], b),) * 2, lit=max(0.12, g[i], b), ppm=170, shrubs=z < 5)
+        self.q.draw(self, t, 2.55, light=(0.72, 0.70, 0.70), rim=0.6, side=-1)
+        if buy > 0:                                                                                 # the new loan's rate, on its lawn
+            x = SPOTS[BUY][0]
+            self.rect(2.42, x - 0.03, x + 0.03, 0, 0.3, (150, 146, 134), tile=120)
+            self.rect(2.40, x - 0.62, x + 0.62, 0.16, 0.86, (22, 28, 38), r=0.05, light=0.95)
+            self.lamps('6.1%', x, 0.34, 2.38, 0.38, CORAL, g=1.35 * buy)
+        self.print(0.180, 0.222, 0.32, 0.135, [('WARM WINDOWS', 0.046, STEN, (176, 96, 20), 0.31), ('A RATE UNDER 4%', 0.034, INTER, INK, 0.75)], d=t - w(N1, 'cheap') + 0.1, up=0.4, threads=True, light=0.85)
+        if t < T61 - 0.25:
+            half = t > THALF - 0.6
+            self.board(0.735, 0.195, 0.46, 0.225, [('ABOUT HALF' if half else 'ALMOST 2 IN 3', 0.082, STEN, GOLD, 1.2, 0.37), ('OF MORTGAGES, MID-2026' if half else 'OF MORTGAGES, END OF 2021', 0.032, INTER, CREAM, 0.95, 0.79)],
+                       d=t - TALM + 0.45, on=t - (THALF if half else TALM), a=1 - ss((t - T61 + 0.55) / 0.25))
+        else:
+            self.board(0.735, 0.195, 0.46, 0.225, [('ABOUT 6.1%', 0.082, STEN, CORAL, 1.2, 0.37), ('NEW PURCHASE LOANS, END OF 2025', 0.032, INTER, CREAM, 0.95, 0.79)], d=t - T61 + 0.25, on=t - T61)
+        return self.done(f)
+
+
+Y1 = 'c4_04.1'
+TU, T41, T82, TAND, T37, TY25 = w(Y1, 'under'), w(Y1, '41%'), w(Y1, '1982'), w(Y1, 'and'), w(Y1, '37%'), w(Y1, '2025')
+
+
+class Young(World):
+    """Ten people, each for ten households headed by someone under 35. A key: they own their home."""
+
+    def __init__(self, W, H):
+        super().__init__(W, H)
+        for k_, b, o in (('y1', 'single_m', dict(coat=(38, 116, 122), coat2=(26, 86, 92), hair=(36, 26, 24), skin=(196, 146, 112))), ('y2', 'woman', dict(coat=(214, 122, 84), coat2=(168, 90, 60), hair=(52, 34, 28), skin=(214, 168, 134))),
+                         ('y3', 'man', dict(coat=(110, 74, 104), coat2=(84, 54, 80), tie=(196, 150, 70), hair=(82, 54, 36), skin=(232, 196, 168)))):
+            P.KINDS.setdefault(k_, dict(P.KINDS[b], **o))
+        self.ps = []
+        for i, kind in enumerate(('p5', 'y1', 'p3', 'single_m', 'y2', 'p1', 'single_w', 'y3', 'p2', 'p6')):
+            x = (i - 4.5) * 1.17
+            q = Actor(kind, x - 1.6 - 0.12 * i, 0.9 + 1.31 * i, yaw=0.6)
+            q.walk(x, 605.2 + 0.05 * i, step=0.40, tstep=0.40)
+            q.look(607, yaw=0.12 if i % 2 else -0.12, body=0.0, smile=0.15, gx=0.0)
+            if i < 4:
+                q.look(T41 - 0.6 + 0.12 * i, smile=0.7, brow=0.4, pitch=0.05)
+
+                def up(t, po, i=i):
+                    px, py = po['pelvis']
+                    return (px + 0.30, py + 0.92, ss((t - T41 + 0.75 - 0.12 * i) / 0.4), (1.0, -0.2))
+                q.hands['near'] = up
+            else:
+                q.look(T41 + 0.2 + 0.04 * i, yaw=-0.55, gx=-0.4, smile=-0.1, worry=0.3)
+            if i == 3:
+                q.look(T37 - 0.1, yaw=0.3, gx=0.3, gy=0.6, pitch=0.2, smile=-0.45, worry=0.7, brow=0.6)
+            self.ps.append(q)
+
+    def key(self, x, y, z, frac, a=1.0):
+        """A house key as long as an arm, blade up; the part that is not there is an outline."""
+        th = self.th
+        h = 0.98
+
+        def shape(X, s):
+            p = skia.Path()
+            p.addCircle(*X(x, y + 0.17), 0.17 * s)
+            p.addRect(skia.Rect.MakeLTRB(*X(x - 0.045, y + h), *X(x + 0.045, y + 0.30)))
+            for yy in (0.92, 0.76, 0.62):
+                p.addRect(skia.Rect.MakeLTRB(*X(x + 0.03, y + yy), *X(x + 0.17, y + yy - 0.09)))
+            q = skia.Path()
+            q.addCircle(*X(x, y + 0.17), 0.075 * s)
+            return skia.Op(skia.Op(p, skia.Path(), skia.PathOp.kUnion_PathOp), q, skia.PathOp.kDifference_PathOp)
+
+        def d(c, X, s):
+            p = shape(X, s)
+            c.save()
+            c.clipRect(skia.Rect.MakeLTRB(*X(x - 0.4, y + h * frac), *X(x + 0.4, y - 0.1)))
+            c.drawPath(p, th.paper((244, 190, 84), tile_px=160))
+            th.edge(c, p, a=0.8)
+            c.restore()
+        if frac > 0.02 and a > 0.02:
+            self.card(z, d, (x - 0.35, x + 0.35, y - 0.05, y + h + 0.05), light=1.25 * a + 0.05)
+        if frac < 0.98 and a > 0.02:
+            s = th.scale(z)
+            X = lambda u, v: th.proj(u, v, z)
+            p = shape(X, s)
+
+            def ln(c):
+                q = th.flat((1, 1, 1), 1.0, stroke=2.6 * self.k)
+                q.setPathEffect(skia.DashPathEffect.Make([9 * self.k, 6 * self.k], 0))
+                c.save()
+                c.clipRect(skia.Rect.MakeLTRB(*X(x - 0.4, y + h + 0.1), *X(x + 0.4, y + h * frac)))
+                c.drawPath(p, q)
+                c.restore()
+            A, B = X(x - 0.35, y + h + 0.05), X(x + 0.35, y - 0.05)
+            th.lamp(ln, (A[0], A[1], B[0], B[1]), CORAL, gain=0.9 * a, soft=3.0, softgain=0.1)
+
+    def frame(self, f):
+        t = f / FPS
+        self.start(self.path([(606.1, (0.0, 1.85, -11.9), 0.92, 0.590), (620.4, (0.0, 1.85, -11.2), 0.92, 0.578, 'lin')], t))
+        u = ss((t - TAND + 0.35) / 1.0)
+        E = self.era('1981', '2025', u)
+        self.sky(E, sun=0.5, t=t)
+        self.hills(E)
+        ka = [ss((t - T41 + 0.60 - 0.12 * i) / 0.35) for i in range(4)]
+        self.field(E, [((i - 4.5) * 1.17, 1.9, 0.6, 1.1, tuple(0.50 * ka[i] * v for v in (0.95, 0.66, 0.30))) for i in range(4)] + [(3.6, 1.2, 0.6, 2.4, (0.10, 0.08, 0.05))])
+        for i, x in enumerate((-9.0, -3.1, 3.2, 9.2)):
+            self.tree('s%d' % i, x, 9.2, 4.4 + 0.4 * (i % 2), 5 + 3 * i, t, E)
+        self.ground(E, walk=(1.5, -6.5))
+        for i, x in enumerate((-6.0, 0.0, 6.0)):
+            self.house('h%d' % i, x, 6.4, ('sage', 'cream', 'rose')[i], s=0.42, t=t, ppm=170)
+        self.fence(4.4, -16, 16, col=(196, 200, 190), h=0.75)
+        L = tuple(lerp(a, b, u) for a, b in zip((0.96, 0.80, 0.62), (0.86, 0.84, 0.80)))
+        for i, q in enumerate(self.ps):
+            po = q.draw(self, t, 0.35, light=tuple(v * (1.0 if i < 4 else 0.80) for v in L), rim=0.75 if i < 4 else 0.45)
+            fr = 1.0 if i < 3 else lerp(1.0, 0.70, ss((t - T37 + 0.25) / 0.5)) if i == 3 else lerp(0.10, 0.0, ss((t - T37 + 0.25) / 0.4)) if i == 4 else 0.0
+            if i < 4 and ka[i] > 0:
+                px, py = po['pelvis']
+                self.key(px + 0.32, py + 0.80 - 0.35 * (1 - ka[i]), 0.30, fr, ka[i])
+        if t < T37 - 0.6:
+            self.print(0.760, 0.215, 0.42, 0.170, [('EACH PERSON = 10 HOUSEHOLDS', 0.036, INTER, INK, 0.31), ('A KEY = THEY OWN THEIR HOME', 0.036, INTER, (176, 96, 20), 0.71)], d=t - TU + 0.2, up=0.4, threads=True, a=1 - ss((t - T37 + 0.95) / 0.3))
+        self.board(0.250, 0.250, 0.40, 0.225, [('ABOUT 41%', 0.082, STEN, GOLD, 1.2, 0.37), ('OWNED THEIR HOME, 1982', 0.034, INTER, CREAM, 0.95, 0.79)], d=t - T41 + 0.35, on=t - T41)
+        self.board(0.750, 0.250, 0.40, 0.225, [('ABOUT 37%', 0.082, STEN, TEAL, 1.2, 0.37), ('OWNED THEIR HOME, 2025', 0.034, INTER, CREAM, 0.95, 0.79)], d=t - T37 + 0.35, on=t - T37)
+        return self.done(f)
+
+
 PARTS = {
+    'night': (Night, 14145, 14810, [(471.7, 493.5, 'MEASURED', 'Outstanding mortgages by rate  \u00b7  FHFA')]),
+    'young': (Young, 18185, 18607, [(606.4, 620.1, 'MEASURED', 'Homeownership, householders under 35  \u00b7  Census')]),
     'peak': (Peak, 13688, 14144, [(456.7, 471.3, 'MODEL', 'Down-payment clock, 2022 and 2025  \u00b7  Census')]),
     'loose': (Loose, 15518, 15821, [(517.6, 527.2, 'MEASURED', 'Outstanding mortgages by rate  \u00b7  FHFA')]),
     'three': (Three, 15822, 16520, [(527.7, 550.2, 'MODEL', 'Payment share, median full-time worker  \u00b7  Census, FHFA')]),
