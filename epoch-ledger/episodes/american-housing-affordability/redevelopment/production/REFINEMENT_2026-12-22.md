@@ -38,6 +38,8 @@ approved master, its parts and every backup are untouched. No 1440p render has s
   previews.
 - Chapter 2: the approved master and its 1080p copy still contain the faulty cuts. The scene code is corrected; the
   results of drawing each cut again are at the end of this file. They come into the film only with the final render.
+- Changed passages (167.4 s): sound offset 0 samples at 12 places (match 0.9999 or better), -16.2 LUFS, peak -4.4 dBFS,
+  0 flash faults; sudden changes are two scene cuts and boards or lamps coming on.
 
 ## The couple: findings
 
