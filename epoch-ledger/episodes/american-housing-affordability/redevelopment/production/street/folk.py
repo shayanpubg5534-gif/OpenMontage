@@ -142,29 +142,74 @@ def face0():
     return dict(gaze=(0.0, 0.0), lid=0.0, blink=0.0, smile=0.0, smile_r=None, open=0.0, bin=0.0, bout=0.0, press=0.0)
 
 
+_N = 40
+_BUF = np.zeros((_N, _N, 4), np.uint8)
+_SURF = skia.Surface(_BUF)
+_WHITE = skia.Paint(AntiAlias=True, Color=skia.ColorWHITE)
+FAULTS = {'simplify': 0, 'op': 0, 'kept': 0}
+
+
+def _mask(p, b):
+    """The shape as a small picture of itself inside the box b."""
+    c = _SURF.getCanvas()
+    c.save()
+    c.clear(0)
+    c.scale(_N / max(b.width(), 1e-3), _N / max(b.height(), 1e-3))
+    c.translate(-b.left(), -b.top())
+    c.drawPath(p, _WHITE)
+    c.restore()
+    return _BUF[..., 3].astype(np.float32) / 255
+
+
+def _same(m, p, b):
+    """Is the outline p the shape m? (a lost piece shows as whole cells that differ)"""
+    return float((np.abs(_mask(p, b) - m) > 0.6).sum()) <= 3
+
+
+def _nudge(p, k):
+    return p if k == 0 else P.tpath(p, skia.Matrix.Scale(1 + 1.3e-4 * k, 1 - 0.9e-4 * k))
+
+
 def simp(p):
-    """skia.Simplify gives up on some nearly touching outlines: then the same outline, moved by a hair, or as it is."""
-    for k in range(5):
+    """skia.Simplify gives up on some nearly touching outlines, and now and then loses a piece without saying so: so the
+    result is compared with what went in. Then the same outline moved by a hair, or as it is."""
+    b = p.getBounds()
+    m = None
+    for k in range(6):
         try:
-            q = p if k == 0 else P.tpath(p, skia.Matrix.Scale(1 + 1.3e-4 * k, 1 - 0.9e-4 * k))
-            r = skia.Simplify(q)
-            if r is not None:
-                return r
+            r = skia.Simplify(_nudge(p, k))
         except RuntimeError:
-            pass
+            r = None
+        if r is not None:
+            if m is None:
+                m = _mask(p, b)
+            if _same(m, r, b):
+                return r
+        FAULTS['simplify'] += 1
+    FAULTS['kept'] += 1
     p.setFillType(skia.PathFillType.kWinding)
     return p
 
 
 def op_(a, b, how):
-    for k in range(5):
+    """The same care for one shape cut by another."""
+    q = a.getBounds()
+    box = skia.Rect.MakeLTRB(q.left(), q.top(), q.right(), q.bottom())
+    if how == skia.PathOp.kUnion_PathOp:
+        box.join(b.getBounds())
+    if box.isEmpty():
+        return skia.Path()
+    ma, mb = _mask(a, box), _mask(b, box)
+    m = {skia.PathOp.kIntersect_PathOp: ma * mb, skia.PathOp.kDifference_PathOp: ma * (1 - mb), skia.PathOp.kUnion_PathOp: np.maximum(ma, mb)}.get(how)
+    for k in range(6):
         try:
-            q = b if k == 0 else P.tpath(b, skia.Matrix.Scale(1 + 1.3e-4 * k, 1 - 0.9e-4 * k))
-            r = skia.Op(a, q, how)
-            if r is not None:
-                return r
+            r = skia.Op(a, _nudge(b, k), how)
         except RuntimeError:
-            pass
+            r = None
+        if r is not None and (m is None or _same(m, r, box)):
+            return r
+        FAULTS['op'] += 1
+    FAULTS['kept'] += 1
     return skia.Path() if how == skia.PathOp.kDifference_PathOp else a
 
 
@@ -212,6 +257,8 @@ class Folk:
                 base = p0 + B[:, 1] * y
             cen.append(base.copy() if y >= 0 else p0 + Bp[:, 1] * y)
             bas.append(B)
+        if po.get('sit'):
+            self._lap(po, ys, cen, bas, Bp, Bh)
         S['cen'], S['bas'] = cen, bas
         Bc = bas[-1]
         S['Bc'] = Bc
@@ -257,6 +304,28 @@ class Folk:
                 wr = el + unit(d2) * c['fore']
             S['el' + s], S['wr' + s] = el, wr
         return S
+
+    def _lap(self, po, ys, cen, bas, Bp, Bh):
+        """Sitting: the rows of the coat below the hips go forward over the thighs, and hang from the knees."""
+        c, p0 = self.c, po['pelvis']
+        f = Bh[:, 2]
+        fall = clamp((p0[1] - po.get('ground', 0.0) - c['shin'] - 0.082) / c['thigh'], -0.4, 0.8)
+        th = unit(f * math.sqrt(1 - fall * fall) - V(0, 1, 0) * fall)
+        o, last = p0.copy(), 0.0
+        for i in range(len(ys) - 1, -1, -1):
+            if ys[i] >= 0:
+                continue
+            q = -float(ys[i])
+            u = clamp(q / 0.10)
+            d = unit(-Bp[:, 1] * (1 - u) + th * u)
+            v = clamp((q - c['thigh'] + 0.03) / 0.08)
+            d = unit(d * (1 - v) - V(0, 1, 0) * v)
+            o = o + d * (q - last)
+            last = q
+            x = Bp[:, 0]
+            z = unit(np.cross(x, -d))
+            cen[i] = o.copy()
+            bas[i] = np.stack([unit(np.cross(-d, z)), -d, z], 1)
 
     def _spine(self, S, y):
         ys = self.rows[:, 0]
@@ -390,16 +459,17 @@ class Folk:
         # ---- shadows under the feet and the body
         if contact > 0:
             it = []
+            g0 = po.get('ground', 0.0)
             for s in 'RL':
                 F = po['feet'][s]
-                up = max(0.0, float(S['an' + s][1]) - 0.082)
+                up = max(0.0, float(S['an' + s][1]) - 0.082 - g0)
                 g = contact * max(0.0, 1 - up / 0.13)
                 f = heading(F['h'])[:, 2]
-                o = V(S['an' + s][0], 0.0, S['an' + s][2]) + f * 0.05
+                o = V(S['an' + s][0], g0, S['an' + s][2]) + f * 0.05
                 e = np.array([o + f * math.cos(a) * 0.155 + V(-f[2], 0, f[0]) * math.sin(a) * 0.065 for a in CIRC])
                 if g > 0.02:
                     it.append(('soft', ppath(self.pr(e)), (0, 0, 0), g, 0.012 * sc))
-            o = V(po['pelvis'][0], 0.0, po['pelvis'][2])
+            o = V(po['pelvis'][0], g0, po['pelvis'][2])
             e = np.array([o + V(math.cos(a) * 0.30, 0, math.sin(a) * 0.26) for a in CIRC])
             it.append(('soft', ppath(self.pr(e)), (0, 0, 0), contact * 0.42, 0.05 * sc))
             put('shadow', 1e3, it)
@@ -416,8 +486,10 @@ class Folk:
         behind = [s for s in 'RL' if depth(arms[s]) > depth(ch) + (0.035 if abs(math.cos(po['h'])) > 0.5 else 0.0)]
         for s in behind:
             put('arm' + s, 400, ([] if po['arms'][s].get('held') else self._hand(S, po, s)) + self._arm(S, po, s))
+        head = self._head(S, po)
+        put('hair', 350, head[:1])                                                        # the hair behind the neck
         put('body', 300, self._body(S, po))
-        put('head', 200, self._head(S, po))
+        put('head', 200, head[1:])
         for s in 'RL':
             if s not in behind:
                 put('arm' + s, 100, ([] if po['arms'][s].get('held') else self._hand(S, po, s)) + self._arm(S, po, s))
@@ -503,13 +575,13 @@ class Folk:
         for i in range(n):
             t = (i - (n - 1) / 2) * 0.55
             dr = unit(-inn * math.cos(t) + unit(d1 + d2) * math.sin(t))
-            L = r * (1.15 - 0.25 * abs(t))
+            L = r * (0.95, 0.70, 0.82)[i % 3]
             q = np.array([o + unit(d1 + d2) * r * 0.18 * (i - 1), o + dr * L * 0.55 + unit(d1 + d2) * r * 0.16 * (i - 1), o + dr * L])
             p2 = self.pr(q)
             nrm = unit(V(-(p2[2] - p2[0])[1], (p2[2] - p2[0])[0]))
-            w = 0.0045 * self._sc * (0.5 + a)
+            w = 0.0024 * self._sc * (0.6 + 0.5 * a)
             w = ppath([p2[0] + nrm * w, p2[1] + nrm * w * 0.6, p2[2], p2[1] - nrm * w * 0.6, p2[0] - nrm * w])
-            it.append(('tone', w, (0, 0, 0), 0.30 * a, clip, 0.0015 * self._sc))
+            it.append(('tone', w, (0, 0, 0), 0.26 * a, clip, 0.0022 * self._sc))
         return it
 
     def _arm(self, S, po, s):
@@ -656,10 +728,13 @@ class Folk:
                     A0, A1 = S['hip' + s], S['kn' + s]
                     q = A0 + (A1 - A0) * clamp((-y) / c['thigh'])
                     q = q - cen[i]
-                    xs.append(float(q @ Bp[:, 0]))
-                    zs.append(float(q @ Bp[:, 2]))
+                    xs.append(float(q @ bas[i][:, 0]))
+                    zs.append(float(q @ bas[i][:, 2]))
                 w = 0.078 if c['fem'] else 0.092
                 m = 0.5 * (max(xs) + min(xs))
+                if po.get('sit'):                                                        # cloth over the thighs, no wider than they are
+                    v = clamp(u * 3)
+                    a[i], cf[i], cb[i] = (lerp(q, r, v) for q, r in zip((a[i], cf[i], cb[i]), (0.150, 0.080, 0.080)))
                 a[i] = max(a[i], 0.5 * (max(xs) - min(xs)) + w)
                 cf[i] = max(cf[i], max(zs) + w * 0.9)
                 cb[i] = max(cb[i], -min(zs) + w * 0.9)
@@ -703,17 +778,18 @@ class Folk:
                     sew(q if g < 0 else q[::-1], c['coat2'], 1, 0.45)
                     q = [(g * .020, T + .001), (g * .058, T + .001), (g * .052, T - .052), (g * .030, T - .036)]                          # the shirt's collar
                     sew(q if g < 0 else q[::-1], (238, 238, 230), 1, 0.3)
-                stitch([(.0, vb - .01), (.004, .12), (.006, .0), (-.012, -.10), (-.05, ys[0] + .004)], dark(c['coat2'], .55), .0050, .85)
+                stitch([(.0, vb - .01), (.004, .12), (.006, .02)] + ([] if po.get('sit') else [(.006, .0), (-.012, -.10), (-.05, ys[0] + .004)]), dark(c['coat2'], .55), .0050, .85)
                 for y in (.205, .105):
                     self._button(it, self._on(-.010, y, 1), .0105, dark(c['coat2'], .62), vf)
-                for g in (-1, 1):
+                for g in (() if po.get('sit') else (-1, 1)):
                     q = [(g * .072, .012), (g * .138, .006), (g * .138, -.030), (g * .072, -.024)]
                     sew(q if g > 0 else q[::-1], c['coat2'], 1, 0.4)
                 sew([(-.128, .392), (-.082, .384), (-.082, .372), (-.128, .380)][::-1], c['coat2'], 1, 0.3)
             if vf < 0.15:                                                                   # the back: a collar, a seam, a vent
                 T = ys[-1]
                 stitch([(0, T - .035), (.002, .30), (0, .10), (0, -.02)], dark(c['coat2'], .62), .0036, .60, -1)
-                stitch([(0, -.02), (.003, -.10), (.006, ys[0] + .002)], dark(c['coat2'], .42), .0075, .90, -1)
+                if not po.get('sit'):
+                    stitch([(0, -.02), (.003, -.10), (.006, ys[0] + .002)], dark(c['coat2'], .42), .0075, .90, -1)
                 q = [(-.070, T + .004), (.070, T + .004), (.082, T - .032), (.045, T - .046), (0, T - .050), (-.045, T - .046), (-.082, T - .032)]
                 sew(q, c['coat2'], -1, 0.45)
         else:
@@ -728,13 +804,14 @@ class Folk:
                     sew(q if g < 0 else q[::-1], c['coat2'], 1, 0.45)
                 for y in (.330, .262, .194):
                     self._button(it, self._on(-.016, y, 1), .0100, P.BRASS, vf)
-                for g in (-1, 1):                                                          # pockets, on the slant
+                for g in (() if po.get('sit') else (-1, 1)):                               # pockets, on the slant
                     q = [(g * .075, -.020), (g * .098, -.012), (g * .118, -.085), (g * .095, -.093)]
                     sew(q if g > 0 else q[::-1], c['coat2'], 1, 0.35)
             if vf < 0.15:
                 q = [(-.060, T + .004), (.060, T + .004), (.088, T - .040), (.060, T - .072), (0, T - .082), (-.060, T - .072), (-.088, T - .040)]
                 sew(q, c['coat2'], -1, 0.45)
-                stitch([(0, wy - .02), (.004, -.18), (.010, ys[0] + .006)], dark(c['coat2'], .45), .0070, .85, -1)
+                if not po.get('sit'):
+                    stitch([(0, wy - .02), (.004, -.18), (.010, ys[0] + .006)], dark(c['coat2'], .45), .0070, .85, -1)
                 stitch([(0, T - .09), (.0, .25), (0, wy + .02)], dark(c['coat2'], .60), .0034, .50, -1)
             # folds of the skirt, from the belt to the hem
             for (x0, x1, b) in ((-.055, -.115, 1), (.060, .125, 1), (-.065, -.105, -1), (.055, .12, -1)):
@@ -808,8 +885,12 @@ class Folk:
                 if area(u) < 0:
                     u = u[::-1]
                 p.addPoly([skia.Point(float(x), float(y)) for x, y in u], True)
+            if crown is not None:
+                u = hull(crown)
+                p.addPoly([skia.Point(float(x), float(y)) for x, y in (u if area(np.array(u)) >= 0 else u[::-1])], True)
             r = simp(p)
             return r if r is not None else p
+        crown = q2[-1] if float((eye - q3[-1].mean(0)) @ B[:, 1]) > 0 else None
         allh = quads(np.ones(vis.shape, bool))
         it.append(('fill', allh, dark(hair, 0.80), 0.25))
         # the head itself

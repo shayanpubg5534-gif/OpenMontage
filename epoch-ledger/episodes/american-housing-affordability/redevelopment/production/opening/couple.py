@@ -32,7 +32,7 @@ import skia
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.dirname(HERE)
-for _p in (HERE, PROD):
+for _p in (os.path.join(PROD, 'street'), HERE, PROD):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import common                                                                    # noqa: E402
@@ -40,6 +40,7 @@ import people as P                                                              
 from people import Theater, poly, grad, radial, ss, ramp, eout, ein, lerp, clamp, bump, wob, bounds, blink_at, brad   # noqa: E402
 from dio import Tree, Rng, tree_on                                               # noqa: E402  (frames/, read only)
 import rd                                                                        # noqa: E402
+import duo as D2                                                                 # noqa: E402  (the couple as people: street/duo.py)
 
 FPS = common.FPS
 F0, F1 = 1638, 1811
@@ -464,105 +465,75 @@ def mix(a, b, u):
     return b if u > 0.5 else a
 
 
+class Porch(D2.Person):
+    """One of the two, played by the enhanced figure (street/folk.py): walks in with a pay envelope, stops, and acts."""
+
+    def __init__(self, kind, x0, x1, t0, step, tstep, yaw, seed, acting):
+        super().__init__(kind, x0, seed, yaw=yaw)
+        self.clock = P.Walk(P.Puppet(kind), x0, x1, t0, step=step, tstep=tstep, first='far')      # the windows answer to its last step
+        self.walk(x1, t0, step=step, tstep=tstep, first='far')
+        self.acting = acting
+
+    def _state(self, t):
+        return dict(dict(worry=0.0, open=0.0, tilt=0.0, slump=0.0, lean=0.0, lid=0.06, body=self.yaw), **self.acting(t))
+
+    def raised(self, t, lift, d):
+        """The near hand brings the envelope up in front, as far as lift says."""
+        def fn(t_, po):
+            px, py = po['pelvis']
+            u = ss(min(1.0, lift * 1.5))
+            return (px + d * lerp(0.10, 0.245, lift), py + lerp(0.02, 0.235, lift), u, (-0.55 * d, -1.0),
+                    dict(z=-0.155, hand=(0.80 * d, 0.42, -0.12), palm=(0.05 * d, 0.12, 1.0), curl=0.30, spread=0.10))
+        self.hands['near'] = fn
+
+
 class Couple:
     """Her and him, as functions of time: walks, turns, glances, envelopes."""
 
     def __init__(self):
-        self.w = P.Puppet('woman')
-        self.m = P.Puppet('man')
-        self.walk_w = P.Walk(self.w, -3.60, X_W, 53.69, step=0.64, tstep=0.40, first='far')
-        self.walk_m = P.Walk(self.m, 4.30, X_M, 54.33, step=0.66, tstep=0.42, first='far')
+        self.w = Porch('woman', -3.60, X_W, 53.69, 0.64, 0.40, 0.42, 1.0, self.her)
+        self.m = Porch('man', 4.30, X_M, 54.33, 0.66, 0.42, -0.42, 2.0, self.his)
+        self.walk_w, self.walk_m = self.w.clock, self.m.clock
 
-    def arrive(self, pp, wk, t, x1, yaw_walk, yaw_stand, seed):
-        """Walk, then settle into a standing pose facing yaw_stand."""
-        te = wk.t_end
-        d = 1 if yaw_walk > 0 else -1
-        st = pp.stand(x1, yaw_stand, weight=0.35 * math.sin(t * 0.9 + seed), breath=0.5 + 0.5 * math.sin(t * 2.1 + seed))
-        if t < te + 0.02:
-            po = wk.pose(t, yaw_walk)
-            if t > te - 0.30:                               # the body starts to turn on the last step
-                u = ramp(t, te - 0.30, te + 0.02)
-                po['yaw'] = lerp(yaw_walk, yaw_walk * 0.85, u)
-            return po, 0.0
-        end = wk.pose(te + 0.02, yaw_walk)
-        u = ss((t - te) / 0.45)
-        po = mix(end, st, u)
-        po['yaw'] = lerp(yaw_walk, yaw_stand, u)
-        # weight settles with a little overshoot after stopping
-        po['pelvis'] = (po['pelvis'][0], po['pelvis'][1] - 0.012 * pp.k * math.exp(-(t - te) * 5) * math.sin((t - te) * 14))
-        return po, u
-
-    def woman(self, t):
-        pp, wk = self.w, self.walk_w
-        po, u = self.arrive(pp, wk, t, X_W, 0.88, 0.42, 1.0)
-        te = wk.t_end
-        hd = po['head']
-        hd['yaw'] = po['yaw']
-        hd['gaze'] = (0.5, 0.0)
+    def her(self, t):
+        te = self.walk_w.t_end
         # she glances up at her window as it comes on (behind her, to her left), then back
         g_win = bump(t, te - 0.05, te + 0.95)
         # to him when he arrives; to the door on "door"; back to him on "nearly"
         g_him = ramp(t, 56.45, 56.75) * (1 - ramp(t, T_DOOR - 0.05, T_DOOR + 0.25)) + ramp(t, T_NEARLY - 0.25, T_NEARLY + 0.15)
         g_door = ramp(t, T_DOOR - 0.05, T_DOOR + 0.30) * (1 - ramp(t, T_NEARLY - 0.25, T_NEARLY + 0.15))
-        yaw = po['yaw'] if t < te else 0.42
-        yaw = lerp(yaw, -0.35, g_win * 0.9)
-        yaw = lerp(yaw, 0.72, g_him)
-        yaw = lerp(yaw, 0.58, g_door)
-        hd['yaw'] = yaw
-        hd['pitch'] = 0.55 * g_win + 0.45 * g_door - 0.06 * g_him
-        hd['gaze'] = (lerp(lerp(lerp(0.4, -0.7, g_win), 0.55, g_him), 0.45, g_door), 0.55 * g_win + 0.75 * g_door - 0.05 * g_him)
-        hd['smile'] = 0.25 + 0.45 * g_win * 0.6 + 0.55 * g_him + 0.15 * g_door
-        hd['brow'] = 0.45 * g_win + 0.35 * g_door + 0.15 * g_him
-        hd['open'] = 0.25 * bump(t, 56.55, 57.05)
-        hd['tilt'] = -0.10 * g_him * ramp(t, T_NEARLY - 0.2, T_NEARLY + 0.4) + 0.04 * g_door
-        hd['blink'] = blink_at(t, 0.7, 3.1, extra=(56.42, T_DOOR + 0.02))
-        # the envelope: in her near hand while walking; lifted a little as she stops and as they turn to each other
-        lift = bump(t, te - 0.15, te + 0.70) * 0.8 + ramp(t, 56.55, 56.85) * (1 - ramp(t, T_DOOR, T_DOOR + 0.5)) + 0.35 * ramp(t, T_NEARLY, T_NEARLY + 0.5)
-        lift = min(1.0, lift)
-        if t >= te:
-            arm = po['arms']['near']
-            hip = po['pelvis']
-            d = 1
-            tgt = (hip[0] + d * lerp(0.05, 0.26, lift) * pp.k, hip[1] + lerp(-0.12, 0.30, lift) * pp.k)
-            down = pp.joints(po)['wrist_near']
-            arm['target'] = (lerp(down[0], tgt[0], ss(min(1, lift * 1.6))), lerp(down[1], tgt[1], ss(min(1, lift * 1.6))))
-            arm['bend'] = (-0.6, -1.0)
-        po['arms']['near']['hold'] = ('envelope', lerp(1.25, 1.75, lift if t >= te else 0.0))
-        po['shrug'] = 0.4 * bump(t, 56.5, 57.2) - 0.2 * bump(t, T_HARDLY, T_IN + 0.5)
-        po['slump'] = 0.0
-        return po
+        yaw = lerp(0.90, 0.46, ramp(t, te - 0.45, te + 0.15))
+        yaw = lerp(yaw, -0.30, g_win * 0.9)
+        yaw = lerp(yaw, 0.80, g_him)
+        yaw = lerp(yaw, 0.50, g_door)
+        return dict(yaw=yaw, pitch=0.50 * g_win + 0.42 * g_door - 0.02 * g_him, gx=lerp(lerp(lerp(0.3, -0.6, g_win), 0.35, g_him), 0.75, g_door), gy=0.45 * g_win + 0.75 * g_door,
+                    smile=0.30 + 0.25 * g_win + 0.55 * g_him + 0.10 * g_door, brow=0.40 * g_win + 0.35 * g_door + 0.15 * g_him, open=0.18 * bump(t, 56.55, 57.05),
+                    tilt=-0.10 * g_him * ramp(t, T_NEARLY - 0.2, T_NEARLY + 0.4) + 0.04 * g_door)
 
-    def man(self, t):
-        pp, wk = self.m, self.walk_m
-        po, u = self.arrive(pp, wk, t, X_M, -0.88, -0.42, 2.0)
-        te = wk.t_end
-        hd = po['head']
+    def his(self, t):
+        te = self.walk_m.t_end
         g_win = bump(t, te - 0.05, te + 0.85)
         g_her = ramp(t, te + 0.08, te + 0.38) * (1 - ramp(t, T_DOOR + 0.05, T_DOOR + 0.35)) + ramp(t, T_NEARLY - 0.10, T_NEARLY + 0.30)
         g_door = ramp(t, T_DOOR + 0.05, T_DOOR + 0.40) * (1 - ramp(t, T_NEARLY - 0.10, T_NEARLY + 0.30))
-        yaw = po['yaw'] if t < te else -0.42
-        yaw = lerp(yaw, 0.30, g_win * 0.8)
-        yaw = lerp(yaw, -0.74, g_her)
-        yaw = lerp(yaw, -0.58, g_door)
-        hd['yaw'] = yaw
-        hd['pitch'] = 0.45 * g_win + 0.45 * g_door - 0.04 * g_her - 0.10 * bump(t, T_NEARLY + 0.3, T_NEARLY + 0.9)   # a nod on "40"
-        hd['gaze'] = (lerp(lerp(lerp(-0.4, 0.7, g_win), -0.55, g_her), -0.45, g_door), 0.5 * g_win + 0.75 * g_door - 0.05 * g_her)
-        hd['smile'] = 0.15 + 0.3 * g_win + 0.6 * g_her + 0.15 * g_door
-        hd['brow'] = 0.3 * g_win + 0.4 * g_door + 0.1 * g_her
-        hd['blink'] = blink_at(t, 1.9, 3.4, extra=(T_DOOR + 0.06,))
-        lift = bump(t, te - 0.15, te + 0.65) * 0.8 + ramp(t, 56.75, 57.05) * (1 - ramp(t, T_DOOR, T_DOOR + 0.5)) + 0.35 * ramp(t, T_NEARLY + 0.1, T_NEARLY + 0.6)
-        lift = min(1.0, lift)
-        if t >= te:
-            arm = po['arms']['near']
-            hip = po['pelvis']
-            d = -1
-            tgt = (hip[0] + d * lerp(0.05, 0.26, lift) * pp.k, hip[1] + lerp(-0.12, 0.30, lift) * pp.k)
-            down = pp.joints(po)['wrist_near']
-            arm['target'] = (lerp(down[0], tgt[0], ss(min(1, lift * 1.6))), lerp(down[1], tgt[1], ss(min(1, lift * 1.6))))
-            arm['bend'] = (0.6, -1.0)
-        po['arms']['near']['hold'] = ('envelope', lerp(1.25, 1.75, lift if t >= te else 0.0))
-        po['shrug'] = 0.3 * bump(t, 56.75, 57.35) - 0.25 * bump(t, T_HARDLY, T_IN + 0.5)
-        return po
+        yaw = lerp(-0.90, -0.46, ramp(t, te - 0.45, te + 0.15))
+        yaw = lerp(yaw, 0.26, g_win * 0.8)
+        yaw = lerp(yaw, -0.80, g_her)
+        yaw = lerp(yaw, -0.50, g_door)
+        nod = bump(t, T_NEARLY + 0.3, T_NEARLY + 0.9)                                                  # on "40"
+        return dict(yaw=yaw, pitch=0.42 * g_win + 0.40 * g_door - 0.06 * g_her - 0.14 * nod, gx=lerp(lerp(lerp(-0.3, 0.6, g_win), -0.35, g_her), -0.75, g_door), gy=0.45 * g_win + 0.75 * g_door - 0.10 * g_her,
+                    smile=0.18 + 0.25 * g_win + 0.60 * g_her + 0.12 * g_door, brow=0.3 * g_win + 0.4 * g_door + 0.1 * g_her)
+
+    def woman(self, t):
+        te = self.walk_w.t_end
+        lift = bump(t, te + 0.05, te + 0.90) * 0.7 + ramp(t, 56.55, 56.95) * (1 - ramp(t, T_DOOR + 0.05, T_DOOR + 0.6)) + 0.55 * ramp(t, T_NEARLY, T_NEARLY + 0.5)
+        self.w.raised(t, min(1.0, lift), 1)
+        return self.w.pose(t)
+
+    def man(self, t):
+        te = self.walk_m.t_end
+        lift = bump(t, te + 0.05, te + 0.85) * 0.7 + ramp(t, 56.75, 57.15) * (1 - ramp(t, T_DOOR + 0.05, T_DOOR + 0.6)) + 0.55 * ramp(t, T_NEARLY + 0.1, T_NEARLY + 0.6)
+        self.m.raised(t, min(1.0, lift), -1)
+        return self.m.pose(t)
 
 
 # ---- the scene ---------------------------------------------------------------------------------------------------------------
@@ -693,7 +664,8 @@ class Scene:
         rimm = (1.6 * k, 1.8 * k, (255, 206, 150), 0.30 + 0.45 * w2)
         order = [(cpl.w, pw, lw, rimw), (cpl.m, pm, lm, rimm)]
         for pp, po, lt, rim in order:
-            pp.draw(th, po, ZP, light=lt, rim=rim, contact=0.6)
+            pp.draw(D2.Stage(th), t, ZP, light=lt, rim=rim[3], side=1 if pp is cpl.w else -1, contact=0.6, po=po,
+                    held={'near': lambda wd, F, S, q, s: D2.envelope(wd, F, S, q, s, L=tuple(1.05 * v for v in lt))})
         # the tabs over the door: DOOR IN 1987 above, DOOR IN 2025 below, each threaded to its frame
         for (t0, cy, text, lamp, sgn) in ((T_DOOR + 0.15, TAB87_Y, 'DOOR IN 1987', WHITE87, 1.0), (T_DOOR + 0.45, TAB25_Y, 'DOOR IN 2025', TEAL, -1.0)):
             if t < t0:
@@ -712,7 +684,7 @@ def _walk_events():
     c = Couple()
     ev = []
     for who, wk in (('her', c.walk_w), ('his', c.walk_m)):
-        for (tt, foot) in wk.contacts():
+        for (tt, foot) in (c.w if who == 'her' else c.m).walks[0].land:
             if T0 <= tt < T1:
                 ev.append((round(tt, 3), 'footstep, %s (on the sidewalk)' % who))
     return ev, c

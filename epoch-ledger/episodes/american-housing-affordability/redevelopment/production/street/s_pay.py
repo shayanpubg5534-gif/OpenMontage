@@ -43,7 +43,7 @@ class Scene(World):
         def hold(t, po):                                                         # he takes the statement out of his jacket
             u = ss((t - T_PAY + 0.55) / 0.5)
             px, py = po['pelvis']
-            return (px + 0.36, py + 0.30, u, (-0.4, -1.0)) if u > 0 else None
+            return (px + 0.300, py + 0.235, u, (-0.45, -1.0), dict(z=-0.13, hand=(0.86, 0.50, 0.05), palm=(0.05, 0.10, 1.0), curl=0.30, spread=0.10)) if u > 0 else None
         m.hands['near'] = hold
         self.one = Actor('single_w', -4.2, 1.2, yaw=0.62)
         s = self.one
@@ -93,7 +93,7 @@ class Scene(World):
         elif t < T_PAY - 0.7:
             self.board(0.860, 0.135, 0.20, 0.135, [('2025', 0.085, STEN, TEAL, 1.0, 0.5)], d=t - T_25 + 0.35, on=t - T_25, out=t - T_PAY + 1.05)
         self.woman.draw(self, t, 0.10, light=L, rim=0.8)
-        po = self.man.draw(self, t, 0.0, light=L, rim=0.8, layers=None)
+        self.man.draw(self, t, 0.0, light=L, rim=0.8, held={'near': self.slip(t)} if t > T_PAY - 0.5 else None)
         # the measure, against the blocks
         a = ss((t - T_29 + 0.1) / 0.25) * (1 - ss((t - T_CLK + 1.0) / 0.3))
         if a > 0.01:
@@ -106,27 +106,33 @@ class Scene(World):
             self.print(0.700, 0.330, 0.0001, 0.0001, [], d=-1)
         if t > T_PAY - 0.5:
             self.statement(t)
-            J = self.man.p.joints(po)
-            self.slip(t, J['wrist_near'])
         return ss((t - 550.55) / 0.35)
 
-    def slip(self, t, wr):
-        """The payment statement in his hand."""
+    def slip(self, t):
+        """The payment statement in his hand, drawn between his fingers and his thumb."""
         a = ss((t - T_PAY + 0.25) / 0.3)
         if a <= 0:
-            return
-        x, y = wr
+            return None
 
-        def d(c, X, s):
-            c.save()
-            p0 = X(x, y)
-            c.rotate(-12, *p0)
-            r = skia.Rect.MakeLTRB(p0[0] - 0.02 * s, p0[1] - 0.26 * s, p0[0] + 0.22 * s, p0[1] + 0.05 * s)
-            c.drawRect(r, self.th.paper((244, 238, 222), tile_px=200))
-            for i in range(4):
-                c.drawLine(r.left() + 0.03 * s, r.top() + (0.06 + 0.05 * i) * s, r.right() - (0.03 + 0.03 * (i % 2)) * s, r.top() + (0.06 + 0.05 * i) * s, self.th.flat((0.2, 0.2, 0.2), 0.5, stroke=0.010 * s))
-            c.restore()
-        self.card(-0.03, d, (x - 0.3, x + 0.4, y - 0.3, y + 0.5), light=1.0)
+        def draw(wd, F, S, po, s_):
+            wr, d_, n, th_ = F.hand_frame(S, po, s_)
+            q = wr + d_ * 0.090
+            x, y, z = float(q[0]), float(q[1]), float(q[2])
+
+            def d(c, X, s):
+                c.save()
+                p0 = X(x, y)
+                c.rotate(-13, *p0)
+                r = skia.Rect.MakeLTRB(p0[0] - 0.035 * s, p0[1] - 0.235 * s, p0[0] + 0.195 * s, p0[1] + 0.055 * s)
+                pp = skia.Path()
+                pp.addRect(r)
+                c.drawPath(pp, self.th.paper((244, 238, 222), tile_px=200))
+                self.th.edge(c, pp, a=0.6)
+                for i in range(4):
+                    c.drawLine(r.left() + 0.03 * s, r.top() + (0.05 + 0.045 * i) * s, r.right() - (0.03 + 0.03 * (i % 2)) * s, r.top() + (0.05 + 0.045 * i) * s, self.th.flat((0.2, 0.2, 0.2), 0.5, stroke=0.010 * s))
+                c.restore()
+            self.card(z, d, (x - 0.3, x + 0.4, y - 0.3, y + 0.5), light=1.0)
+        return draw
 
     def statement(self, t):
         """A month of their income as a strip of 20 notes; the payment takes 14%, then 17.5% of it. Clear of their faces."""

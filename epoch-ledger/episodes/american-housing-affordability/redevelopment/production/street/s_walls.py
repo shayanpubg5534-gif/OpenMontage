@@ -62,13 +62,13 @@ class Scene(World):
 
         def touch(t, po):                                                    # his hand goes to the first wall as he looks up
             u = ss((t - T_OTHER - 0.55) / 0.55) * (1 - ss((t - T_OTHER - 2.15) / 0.75))         # a touch, and his hand comes away
-            return (W1[0] - 0.13, 1.40, u, (-0.3, -1.0)) if u > 0 else None
+            return (W1[0] - 0.045, 1.36, u, (-0.35, -1.0), dict(z=-0.20, hand=(0.10, 1.0, 0.0), palm=(1.0, -0.10, 0.0), curl=0.05, spread=0.55)) if u > 0 else None
         m.hands['near'] = touch
 
         def close(t, po):                                                    # hers to her collar when it comes back
             u = ss((t - T_BACK - 1.0) / 0.6) * (1 - ss((t - T_SAME - 2.0) / 0.7))
             px, py = po['pelvis']
-            return (px + 0.17, py + 0.42, u, (-0.6, -0.8)) if u > 0 else None
+            return (px + 0.175, py + 0.330, u, (-0.35, -1.0), dict(z=-0.115, hand=(-0.42, 0.90, 0.22), palm=(-0.75, -0.25, 0.60), curl=0.34, spread=0.10)) if u > 0 else None
         f.hands['near'] = close
 
     def cam(self, t):

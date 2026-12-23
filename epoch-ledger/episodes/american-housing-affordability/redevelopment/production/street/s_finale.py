@@ -12,179 +12,13 @@ import world as WD
 import s_end as E
 import folk as K
 from folk import V
+from duo import D2, mj, tr, blinks, Stride, hold, draw_pair
 
 E.V1, E.V2, E.END0, E.END1 = 968.15, 970.79, 975.70, 987.70
 V1, V2, END0, END1 = E.V1, E.V2, E.END0, E.END1
 E.CIRCLE = (560, 748)                                                                    # clear of the couple
 F0, F1 = int(round(E.KH * 30)), int(round(END1 * 30)) - 1
 TB, TC = 966.55, 968.65                                                                      # the two cuts
-D2 = math.pi / 180
-
-
-def mj(u):
-    u = clamp(u)
-    return u * u * u * (10 + u * (-15 + 6 * u))
-
-
-def tr(t, *keys):
-    """A channel through (time, value) keys: each move starts and ends at rest."""
-    if t <= keys[0][0]:
-        return keys[0][1]
-    for a, b in zip(keys, keys[1:]):
-        if t < b[0]:
-            return a[1] + (b[1] - a[1]) * mj((t - a[0]) / (b[0] - a[0]))
-    return keys[-1][1]
-
-
-def blinks(t, *at):
-    v = 0.0
-    for a in at:
-        d = t - a
-        v = max(v, mj(d / 0.06) if d < 0.06 else 1.0 if d < 0.10 else 1 - mj((d - 0.10) / 0.13))
-    return v
-
-
-class Stride:
-    """A walk along a heading, from standing: the weight goes over one foot, the body falls forward, the feet catch it.
-    A foot on the ground stays where it is: heel, sole, ball, toes; the hips are carried over it."""
-
-    def __init__(self, folk, x, z, h, t0, step=0.48, T=0.60, first='R', acc=0.95, stop=1e9, dec=1.5):
-        self.f, self.o, self.h, self.t0, self.L, self.T, self.acc = folk, V(x, 0, z), h, t0, step, T, acc
-        self.v = step / T
-        self.stop, self.dec = stop, dec
-        self.first = first
-        other = 'L' if first == 'R' else 'R'
-        self.ev = {'R': [], 'L': []}
-        pos = {'R': 0.0, 'L': 0.0}
-        self.land = []
-        for k in range(60):
-            if t0 + T * (1.0 + k) > stop + dec + 0.7 * T:
-                break
-            s = first if k % 2 == 0 else other
-            tl = t0 + T * (1.0 + k)
-            to = self.s(tl) + 0.5 * step * min(1.0, self.sv(tl) / self.v * 0.8 + 0.2)
-            self.ev[s].append((tl - (0.66 if k == 0 else 0.78) * T, tl, pos[s], to))
-            pos[s] = to
-            self.land.append((tl, s))
-
-    def s(self, t):
-        q, a = t - self.t0, self.acc
-        if q <= 0:
-            return 0.0
-        u = q / a
-        if u < 1:
-            return self.v * a * (u ** 3 - u ** 4 / 2)
-        z = clamp((t - self.stop) / self.dec)                                            # and it comes to rest as it began
-        return self.v * (min(t, self.stop) - self.t0 - a / 2) + self.v * self.dec * (z - z ** 3 + z ** 4 / 2)
-
-    def sv(self, t):
-        return self.v * ss((t - self.t0) / self.acc) * (1 - ss((t - self.stop) / self.dec))
-
-    def foot(self, s, t):
-        """(along, height of the ankle, pitch, toe)"""
-        ah, ball, heel = 0.082, (0.115, -0.066), (-0.060, -0.080)
-
-        def pivot(p, along, a):                                                # the ankle when the foot turns by a about p
-            c_, s_ = math.cos(a), math.sin(a)
-            fx, fy = p[0] * c_ - p[1] * s_, p[0] * s_ + p[1] * c_
-            return along + p[0] - fx, ah + p[1] - fy
-        up = -0.62
-        at = 0.0
-        for lift, tl, a, b in self.ev[s]:
-            if t < lift:
-                q = (t - (lift - 0.40 * self.T)) / (0.40 * self.T)
-                if q > 0:
-                    g = up * ss(q) * (0.7 if a == 0.0 else 1.0)
-                    x, y = pivot(ball, a, g)
-                    return x, y, g, g
-                g = 0.30 * (1 - ss((t - last) / 0.13)) if at > 0 else 0.0
-                if g > 0.002:
-                    x, y = pivot(heel, at, g)
-                    return x, y, g, 0.0
-                return at, ah, 0.0, 0.0
-            if t < tl:
-                u = (t - lift) / (tl - lift)
-                g0 = up * (0.7 if a == 0.0 else 1.0)
-                x0, y0 = pivot(ball, a, g0)
-                x1, y1 = pivot(heel, b, 0.30)
-                e = 0.25 * u + 0.75 * ss(u)
-                y = lerp(y0, y1, u ** 0.8) + 0.040 * math.sin(math.pi * u) ** 1.3
-                g = lerp(g0, 0.30, ss(u * 1.05))
-                return lerp(x0, x1, e), y, g, g0 * max(0.0, 1 - u * 3)
-            at, last = b, tl
-        return at, ah, 0.0, 0.0
-
-    def pose(self, t):
-        f, h, T = self.f, self.h, self.T
-        B = K.heading(h)
-        po = f.rest(self.o[0], self.o[2], h)
-        go = 1 - ss((t - self.stop - 0.2) / (self.dec + 0.3))                                 # 1 walking, 0 standing again
-        env = ss((t - self.t0 - 0.10) / 0.80) * go
-        # where in the step: 0 as a foot lands, 1 as the next one does; before the first landing, the start
-        k = (t - self.t0) / T - 1.0
-        i = max(-1, int(math.floor(k)))
-        ph = k - i if k > -1 else 0.0
-        st = 'R' if ((i % 2 == 0) == (self.first == 'R')) else 'L'              # the foot that carries
-        sg = 1 if st == 'R' else -1
-        early = ss((t - self.t0 + 0.34) / 0.34)
-        if k <= -1:
-            sway = sg * 0.036 * early
-            bob, roll_, yw = -0.006 * early, -sg * 0.035 * early, 0.0
-        else:
-            sway = sg * lerp(0.026, 0.036, 1 if i == -1 else 0) * (math.sin(math.pi * ph) if i > -1 else math.cos(math.pi * ph / 2) ** 1.0)
-            low, high = -0.034, -0.009
-            bob = lerp(low, high, 0.5 - 0.5 * math.cos(2 * math.pi * ph)) if i > -1 else lerp(-0.006, low, ss(ph))
-            roll_ = -sg * 0.045 * (math.sin(math.pi * ph) if i > -1 else math.cos(math.pi * ph / 2))
-            yw = -sg * 0.10 * math.cos(math.pi * ph) * env if i > -1 else -sg * 0.10 * -ss(ph) * env
-        sway, roll_, bob = sway * go, roll_ * go, bob * go
-        s = self.s(t) + 0.012 * math.sin(2 * math.pi * ph) * env * (i > -1)
-        q = self.o + B[:, 2] * s + B[:, 0] * sway
-        po['pelvis'] = V(q[0], f.hip_y + bob * f.k, q[2])
-        po['proll'], po['side'], po['pyaw'], po['twist'] = roll_, -0.35 * roll_, yw, -1.7 * yw
-        po['lean'] = 0.03 + 0.035 * env
-        a = f.c['hip'] * 0.80
-        for sd in 'RL':
-            x, y, g, toe = self.foot(sd, t)
-            p = self.o + B[:, 0] * (a if sd == 'R' else -a) + B[:, 2] * x
-            po['feet'][sd] = dict(at=V(p[0], y, p[2]), h=h - (0.09 if sd == 'R' else -0.09) * (1 - 0.4 * env), pitch=g, toe=toe)
-        lag = 0.07 / T
-        cs = math.cos(math.pi * (ph - lag)) if i > -1 else -ss(ph - lag)
-        for sd in 'RL':
-            m = -1 if sd == st else 1
-            sw = 0.30 * m * cs * env
-            po['arms'][sd].update(swing=0.03 + sw, bend=0.24 + 0.30 * max(0.0, sw), out=0.09, curl=0.45)
-        po['swing'] = (-0.10 * sway * env, (-0.016 - 0.016 * math.cos(2 * math.pi * (ph - 0.18))) * env)
-        po['head'].update(pitch=-0.02 - 0.5 * po['lean'] + 0.4 * 0.03, roll=-0.4 * roll_)
-        po['breath'] = 0.5 + 0.5 * math.sin(t * 1.9 + f.seed)
-        return po
-
-
-def hold(M, F, pm, pf, sm, sf, u, tq=0.0, fwd=None, drop=0.0):
-    """Join his left hand and her right: both hands to one place between them, his fingers round hers.
-    u: 0 apart, 1 joined; tq: how firmly."""
-    a, b = sm['shL'], sf['shR']
-    mid = 0.5 * (a + b)
-    y = min(a[1], b[1]) - 0.480 + drop
-    c = V(mid[0], y, mid[2]) + (fwd if fwd is not None else V(0, 0, 0))
-    Bm, Bf = sm['Bh'], sf['Bh']
-    f = K.unit(Bm[:, 2] + Bf[:, 2])
-    side = K.unit(Bm[:, 0] + Bf[:, 0])                                               # their right
-    for (P_, po, S, s, sg) in ((M, pm, sm, 'L', 1), (F, pf, sf, 'R', -1)):
-        A = po['arms'][s]
-        A['held'] = u > 0
-        if u <= 0:
-            continue
-        # palm to palm: his turned back, hers forward; each hand points down and across, the wrists on either side
-        him = P_ is M
-        d = K.unit(V(0, -1, 0) - side * sg * 0.62 + f * 0.06)
-        tgt = c + V(0, 0.030, 0) - d * 0.052 + f * (0.014 if him else -0.014)
-        A['target'] = S['wr' + s] * (1 - u) + tgt * u
-        e0 = K.unit(S['el' + s] - 0.5 * (S['sh' + s] + S['wr' + s]))                                  # the elbow leaves from where it hangs
-        A['pole'] = e0 * (1 - u) + K.unit(-f * 0.55 + side * sg * 0.55 + V(0, -0.6, 0)) * u
-        A['hand'] = (d, u)
-        A['palm'] = ((-f if him else f), u)
-        A['curl'] = lerp(A['curl'], lerp(0.22, 0.74 if him else 0.80, tq), u)
-        A['spread'] = 0.6 * u * (1 - tq)
 
 
 class Reverse(World):
@@ -274,28 +108,6 @@ class Reverse(World):
         kw = dict(key=(-0.55, -0.70), rim=0.9)
         # her far arm and body, his, and last the two hands
         draw_pair(self, self.m, self.f, pm, pf, L, kw)
-
-
-def draw_pair(wd, M, F, pm, pf, L, kw):
-    """Two people whose hands may be joined: the farther first, then the nearer; the joined hands and sleeves on top."""
-    a = pm['pelvis'][2] <= pf['pelvis'][2]
-    order = ((F, pf, 'R'), (M, pm, 'L')) if a else ((M, pm, 'L'), (F, pf, 'R'))
-    late, SS = [], {}
-    for P_, po, s in order:
-        S = SS[P_] = P_.solve(po)
-        joined = po['arms'][s].get('held')
-        for name, z, items, box in P_.parts(wd, po, S, kw['key'], kw['rim'], (255, 226, 176), 0.6):
-            if name == 'arm' + s and joined:
-                late.append((float(S['wr' + s][2]), items, box, P_._sc))
-            else:
-                K.lay(wd, items, box, L if name != 'shadow' else 0.0, name != 'shadow', P_._sc)
-    if late:
-        if SS[M]['wrL'][2] <= SS[F]['wrR'][2]:
-            K.clasp(wd, M, F, pm, pf, 'L', 'R', SS[M], SS[F], L)
-        else:
-            K.clasp(wd, F, M, pf, pm, 'R', 'L', SS[F], SS[M], L)
-    for z, items, box, sc in sorted(late, key=lambda q: -q[0]):
-        K.lay(wd, items, box, L, True, sc)
 
 
 class Path(E.Last):

@@ -13,6 +13,7 @@
 """
 from world import *                                                                                      # noqa: F401,F403
 import world as WD
+import duo
 import dollhouse as D
 import s_walls as SW
 
@@ -27,13 +28,7 @@ BLANK = ('. ' * 22 + '.', 0.046, INTER, (120, 108, 88))                         
 P1 = 1.15                                                                                    # metres of side-on walk a year
 
 
-def lift(po, Y):
-    """Stand a pose on something Y metres up."""
-    po = dict(po)
-    po['pelvis'] = (po['pelvis'][0], po['pelvis'][1] + Y)
-    po['ground'] = po.get('ground', 0.0) + Y
-    po['legs'] = {k: dict(v, ankle=(v['ankle'][0], v['ankle'][1] + Y)) for k, v in po['legs'].items()}
-    return po
+from duo import lift                                                                          # noqa: E402  a pose, standing on something
 
 
 class Side(World):
@@ -61,7 +56,7 @@ class Side(World):
         def reach(t, po):                                                                    # for the door
             px, py = po['pelvis']
             u = ss((t - w(E1, 'prices') - 0.35) / 0.55)
-            return (px + lerp(0.30, 0.52, u), py + lerp(0.10, 0.27, u), u, (-0.2, -1.0)) if u > 0 else None
+            return (px + lerp(0.30, 0.49, u), py + lerp(0.10, 0.27, u), u, (-0.2, -1.0), dict(z=-0.16, hand=(1.0, 0.05, 0.0), palm=(0.1, -0.55, 0.85), curl=0.30, spread=0.30)) if u > 0 else None
         self.m.hands['near'] = reach
 
     def door(self, t):
@@ -152,38 +147,46 @@ class Kitchen(World):
                       note=w(B2, '2023'), p35=w(B3, '35'), bef=w(B3, 'before'), rep=w(B3, 'repairs'), ut=w(B3, 'utilities'), fee=w(B3, 'fees'))
 
     def pose(self, who, t):
+        """They read the bill, look at each other, look up at the ceiling and the lamp, and down at one more envelope."""
         T, sgn = self.T, -1 if who == 'w' else 1
-        cp = self.d.cpl
-        pp = cp.w if who == 'w' else cp.m
-        po = cp.seated(pp, t, sgn, 1.0 if who == 'w' else 2.4)
-        hd = po['head']
+        q = self.d.cpl.w if who == 'w' else self.d.cpl.m
         k = 0.0 if who == 'm' else 0.25
-        read = ss((t - T['bill'] - k) / 0.4) * (1 - ss((t - T['note'] - 0.6 - k) / 0.4)) + ss((t - T['p35'] + 0.5 - k) / 0.4) * (1 - ss((t - T['rep'] + 0.05 - k * 0.3) / 0.25))
-        each = ss((t - T['note'] - 0.7 - k) / 0.4) * (1 - ss((t - T['p35'] + 0.6 - k) / 0.4))
-        sad = ss((t - T['tot'] - 0.1 - k) / 0.4)
-        up = bump(t, T['rep'] - 0.15 + k * 0.3, T['ut'] - 0.10) + bump(t, T['ut'] - 0.15, T['fee'] + 0.05)
-        fee = ss((t - T['fee'] + 0.02) / 0.25)
-        hd['yaw'] = po['yaw'] * (0.95 + 0.1 * each)
-        hd['pitch'] = -0.34 * read + 0.02 * each + 0.36 * up - 0.30 * fee
-        hd['gaze'] = (-sgn * 0.3 * each, -0.55 * read + 0.6 * up - 0.5 * fee)
-        hd['lid'] = 0.06 + 0.16 * read
-        hd['smile'] = 0.35 * (1 - sad) - 0.35 * sad - 0.15 * fee
-        hd['brow'] = 0.75 * bump(t, T['tot'] - 0.05 + k, T['tot'] + 1.4 + k) + 0.6 * up + 0.3 * fee
-        hd['worry'] = 0.55 * sad + 0.3 * fee
-        hd['blink'] = blink_at(t, 1.3 if who == 'w' else 2.2, 3.2)
-        po['lean'] = po.get('lean', 0.06) + 0.14 * read
-        po['arms']['far']['a1'], po['arms']['far']['a2'] = 0.35, 1.05
-        rest = (sgn * 0.32, D.TY + 0.04)
-        if who == 'm':                                                                       # he holds the bill, then a hand to his brow
-            brow = ss((t - T['tot'] - 0.9) / 0.6) * (1 - ss((t - T['note'] - 0.4) / 0.6))
-            head = (sgn * 0.43, D.TY + 0.475)
-            tgt = tuple(lerp(a, b, brow) for a, b in zip((sgn * 0.20, D.TY + 0.05), head))
-        else:                                                                                # hers comes over to his on the table
-            u = ss((t - T['note'] - 1.0) / 0.7)
-            tgt = (lerp(rest[0], 0.10, u), rest[1] + 0.05 * math.sin(math.pi * u))
-        cp._target(pp, po, tgt)
-        po['arms']['near']['hold'] = None
-        return pp, po
+
+        def acting(t):
+            read = ss((t - T['bill'] - k) / 0.5) * (1 - ss((t - T['note'] - 0.6 - k) / 0.5)) + ss((t - T['p35'] + 0.5 - k) / 0.5) * (1 - ss((t - T['rep'] + 0.05 - k * 0.3) / 0.3))
+            each = ss((t - T['note'] - 0.7 - k) / 0.5) * (1 - ss((t - T['p35'] + 0.6 - k) / 0.5))
+            sad = ss((t - T['tot'] - 0.1 - k) / 0.5)
+            up = bump(t, T['rep'] - 0.15 + k * 0.3, T['ut'] - 0.10) + bump(t, T['ut'] - 0.15, T['fee'] + 0.05)
+            fee = ss((t - T['fee'] + 0.02) / 0.3)
+            return dict(yaw=q.h_ * (1.0 + 0.16 * each - 0.10 * read), pitch=-0.52 * read + 0.02 * each + 0.42 * up - 0.46 * fee, gy=-0.45 * read + 0.6 * up - 0.5 * fee, lid=0.06 + 0.08 * read,
+                        smile=0.35 * (1 - sad) - 0.30 * sad - 0.10 * fee, brow=0.75 * bump(t, T['tot'] - 0.05 + k, T['tot'] + 1.4 + k) + 0.6 * up + 0.3 * fee, worry=0.55 * sad + 0.25 * fee)
+        q.acting = acting
+        read = ss((t - T['bill'] - k) / 0.6) * (1 - ss((t - T['fee'] - 0.2) / 0.8))
+        lean = 0.08 + 0.07 * read
+        meet = ss((t - T['note'] - 0.7) / 0.9)                                                # his hand comes a little to meet hers
+        r = D.Couple.rest(sgn, lerp(0.24, 0.095, meet) if who == 'm' else 0.31)
+        mix = lambda a, b, u: tuple(lerp(i, j, u) for i, j in zip(a, b))
+        lean += (0.32 if who == 'm' else 0.0) * meet
+        tw = 0.34 * meet if who == 'm' else 0.0
+        if who == 'm':                                                                       # a hand to his brow; then it lies on the table for hers
+            u = ss((t - T['tot'] - 0.9) / 0.7) * (1 - ss((t - T['note'] - 0.4) / 0.7))
+            S = q._state(t)
+            J = q.f.solve(q.act(duo.seat(q.f, q.x_, q.h_ * duo.Q90, 0.47 + D.FLOOR, D.FLOOR, t, lean=lean, seed=q.seed), S, S, t)) if u > 0 else None
+            if u > 0:
+                n = 'L'
+                eye = J['chin'] + J['Bhd'] @ np.array((-0.075, 0.170, 0.112))
+                h = duo.unit(np.array((-0.30, 0.86, 0.25)))
+                w3 = eye - h * 0.115 + J['Bhd'][:, 2] * 0.020
+                o = dict(z=lerp(r[4]['z'], w3[2], u), hand=mix(r[4]['hand'], h, u), palm=mix(r[4]['palm'], -J['Bhd'][:, 2], u), curl=lerp(0.34, 0.24, u), spread=lerp(0.35, 0.10, u))
+                x, y = lerp(r[0], w3[0], u) + 0.05 * math.sin(math.pi * u), lerp(r[1], w3[1], u)
+                r = (x, y, 1.0, (lerp(0.55, 0.25, u), lerp(-0.8, -1.0, u)), o)
+        else:                                                                                # hers comes over to his
+            u = ss((t - T['note'] - 1.0) / 0.8)
+            lean += 0.40 * u
+            tw = 0.40 * u
+            o = dict(r[4], z=lerp(r[4]['z'], -0.120, u), hand=mix(r[4]['hand'], (0.95, -0.16, 0.04), u), curl=lerp(0.34, 0.42, u), spread=lerp(0.35, 0.20, u))
+            r = (lerp(r[0], -0.062, u), r[1] + 0.030 * u + 0.05 * math.sin(math.pi * u), 1.0, r[3], o)
+        return q, q.seated(t, lean, {'near': r, 'far': D.Couple.far(sgn, 0.35)}, tw)
 
     def frame(self, f):
         t = f / FPS
@@ -216,10 +219,10 @@ class Kitchen(World):
             th.edge(c, top, rgb255=(255, 226, 180), a=0.45)
             c.restore()
         (pw, ow), (pm, om) = self.pose('w', t), self.pose('m', t)
-        rw, rm = (1.5 * k, 1.2 * k, (255, 214, 160), 0.45), (-1.5 * k, 1.2 * k, (255, 214, 160), 0.45)
+        wd = duo.Stage(th)
         th.sheet(lambda c: table_top(c, far_half), shadow=(0, 3 * k, 5 * k, 0.35), light=Lp, box=bounds([th.proj(-0.6, TY, ZT + 0.45), th.proj(0.6, TY, ZT - 0.05)], 8))
-        pw.draw(th, ow, ZT, light=Lp, rim=rw, contact=0.35, layers=('back', 'body', 'hair'))
-        pm.draw(th, om, ZT, light=Lp, rim=rm, contact=0.35, layers=('back', 'body', 'hair'))
+        pw.lay(wd, ow, Lp, 1, 'body')
+        pm.lay(wd, om, Lp, -1, 'body')
 
         def front(c):
             table_top(c, near_half)
@@ -234,19 +237,19 @@ class Kitchen(World):
         u = eout(clamp((t - T['fee'] + 0.10) / 0.35))                                         # another envelope
         if u > 0:
             D.draw_card(th, (lerp(0.75, 0.33, u), TY + 0.006, 0.12, 0.5 * math.pi, 0.11, 0.06), ZT - 0.16, Lp, edge=(255, 180, 140))
-        pw.draw(th, ow, ZT, light=Lp, rim=rw, contact=0.0, layers=('front',))
-        pm.draw(th, om, ZT, light=Lp, rim=rm, contact=0.0, layers=('front',))
+        pm.lay(wd, om, Lp, -1, 'arms', 0.0)                                                    # her hand lies on his
+        pw.lay(wd, ow, Lp, 1, 'arms', 0.0)
         if t > T['rep'] - 0.1:                                                                # the ceiling drips
             for j in range(6):
                 q = t - T['rep'] - 0.45 * j
                 y = 2.62 - 4.9 * q * q
                 if q > 0 and y > TY:
-                    X, Y = th.proj(-0.17, y, ZT)
+                    X, Y = th.proj(-0.10, y, ZT - 0.32)
                     th.glow(lambda c: c.drawOval(skia.Rect.MakeXYWH(X - 0.018 * s_t, Y - 0.05 * s_t, 0.036 * s_t, 0.085 * s_t), th.flat((0.45, 0.85, 1.0))), gain=1.3, box=bounds([(X, Y)], 0.1 * s_t))
                 q2 = q - math.sqrt((2.62 - TY) / 4.9)
                 if 0 < q2 < 0.3:
-                    X, Y = th.proj(-0.17, TY, ZT)
-                    r = (0.05 + 0.45 * q2) * s_t
+                    X, Y = th.proj(-0.10, TY, ZT - 0.32)
+                    r = (0.04 + 0.26 * q2) * s_t
                     th.glow(lambda c: c.drawOval(skia.Rect.MakeXYWH(X - r, Y - 0.28 * r, 2 * r, 0.56 * r), th.flat((0.45, 0.85, 1.0), 1, stroke=3 * k)), gain=1.2 * (1 - q2 / 0.3), box=bounds([(X, Y)], 0.25 * s_t))
         lm = max(0.0, t - T['open'])
         lm = 7.5 * (0.15 * (lm / 1.05) ** 2 + 0.85 * ein(clamp(lm / 1.05), 2.6))

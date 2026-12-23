@@ -756,7 +756,14 @@ RIM = lambda k, a=0.7, side=1: (side * 2.0 * k, -0.5 * k, (255, 206, 140), a)
 
 
 class Actor:
-    """A puppet with a running order: where it walks, where it looks, what it feels."""
+    """A puppet with a running order: where it walks, where it looks, what it feels. The couple are played by duo.Person,
+    who takes the same order."""
+
+    def __new__(cls, kind, *a, **k):
+        if cls is Actor and kind in ('man', 'woman'):
+            import duo
+            return duo.Person(kind, *a, **k)
+        return object.__new__(cls)
 
     def __init__(self, kind, x, seed=1.0, yaw=0.55):
         self.p = P.Puppet(kind)

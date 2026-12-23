@@ -32,13 +32,14 @@ import skia
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.dirname(HERE)
-for _p in (HERE, PROD, os.path.join(PROD, 'opening')):
+for _p in (os.path.join(PROD, 'street'), HERE, PROD, os.path.join(PROD, 'opening')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import common                                                                    # noqa: E402
 import people as P                                                               # noqa: E402
 from people import Theater, poly, grad, radial, ss, ramp, eout, ein, lerp, clamp, bump, bounds, blink_at, smooth   # noqa: E402
 import couple as C                                                               # noqa: E402  (the house of the opening)
+import duo as D2                                                                 # noqa: E402  (the couple as people: street/duo.py)
 from dio import Rng, tree_on                                                     # noqa: E402
 
 FPS = common.FPS
@@ -110,114 +111,97 @@ LAY0, LAY1 = T_IT - 0.06, T_IT + 0.28   # the reach and the set-down (201.50 to 
 REL = LAY1                           # the envelope leaves the hand
 
 
+class Sitter(D2.Person):
+    """One of the two at the table, played by the enhanced figure. sgn -1: her, at the left end; +1: him, at the right."""
+
+    def __init__(self, kind, sgn, seed):
+        self.sgn, self.h_ = sgn, -sgn * 0.62
+        super().__init__(kind, sgn * 0.68, seed, yaw=self.h_)
+        self.acting, self.over = None, 0.0
+
+    def _state(self, t):
+        return dict(dict(yaw=self.h_, pitch=0.0, gx=0.0, gy=0.0, smile=0.1, worry=0.0, brow=0.1, open=0.0, tilt=0.0, body=self.h_, slump=0.0, lean=0.0, lid=0.06), **self.acting(t))
+
+    def seated(self, t, lean, reaching, twist=0.0):
+        """lean: over the table. twist: the near shoulder brought forward. reaching: {side: (x, y, u, bend, options)} in the plane of the table."""
+        po = D2.seat(self.f, self.x_, self.h_ * D2.Q90, 0.47 + FLOOR, FLOOR, t, lean=lean, seed=self.seed)
+        po['twist'] = po.get('twist', 0.0) + self.sgn * twist
+        self.hands = {k: (lambda t_, po_, v=v: v) for k, v in reaching.items()}
+        return self.act(po, self._state(t), self._state(t + 0.10), t)
+
+    def lay(self, wd, po, L, side, layer, contact=0.35, held=None):
+        q = self.place(po, ZT)
+        D2.draw_one(wd, self.f, q, L, dict(key=(0.45 * -self.sgn, -0.85), rim=0.45), contact, held, only=layer)
+
+
+FLAT = 0.5 * math.pi
+
+
 class Couple:
     def __init__(self):
-        self.w = P.Puppet('woman')
-        self.m = P.Puppet('man')
-
-    def seated(self, pp, t, sgn, seed):
-        """sgn -1: her, at the left end facing right; +1: him, at the right end facing left."""
-        x = sgn * 0.66
-        yaw = -sgn * 0.55
-        po = pp.seat(x, yaw, seat_h=0.47 + FLOOR, breath=0.5 + 0.5 * math.sin(t * 1.9 + seed))
-        po['ground'] = FLOOR
-        for side in ('near', 'far'):
-            a = po['legs'][side]['ankle']
-            po['legs'][side]['ankle'] = (a[0], a[1] + FLOOR)
-        return po
-
-    def hold(self, pp, po, t, sgn, who):
-        """The near hand and its envelope: held up over the table end, reached to the middle and laid down flat.
-        -> the envelope as a card (cx, bottom y, in-plane angle, tilt back from upright, half width, half height)."""
-        k = pp.k
-        d = -sgn
-        W_, H_ = 0.22 * k / 2, 0.12 * k / 2                                  # pay envelopes, a size up so they read
-        u_reach = ss((t - LAY0) / (LAY1 - LAY0))
-        u_back = ss((t - (REL + 0.05)) / 0.42)
-        look = ramp(t, T_IT - 0.9, T_IT - 0.5)
-        place_x, place_y = sgn * (W_ + 0.010), TY + 0.004                   # laid flat, the two side by side
-        held = (sgn * 0.40 - d * 0.02 * math.sin(t * 1.3), TY + 0.13 + 0.015 * math.sin(t * 1.7 + sgn))
-        held = (lerp(held[0], sgn * 0.44, look), lerp(held[1], TY + 0.08, look))
-        ang_h = 0.30 * d
-        if t < REL:
-            cx = lerp(held[0], place_x, u_reach)
-            by = lerp(held[1] - H_, place_y, u_reach) + 0.05 * math.sin(math.pi * u_reach)
-            tilt = 0.5 * math.pi * ss((u_reach - 0.10) / 0.80)                  # it tips back to lie flat as it comes down
-            ea = lerp(ang_h, 0.0, u_reach)
-            hand = (cx + sgn * (W_ + 0.016) * math.cos(ea), by + 0.022 * math.cos(tilt) + 0.006)
-            self._target(pp, po, hand)
-            po['arms']['near']['hold'] = None
-            return (cx, by, ea, tilt, W_, H_)
-        # laid down; the hand comes back to rest on the table beside it
-        rest = (sgn * 0.30, TY + 0.040)
-        grip = (place_x + sgn * (W_ + 0.016), place_y + 0.006)
-        tgt = (lerp(grip[0], rest[0], u_back), lerp(grip[1], rest[1], u_back) + 0.035 * math.sin(math.pi * u_back))
-        self._target(pp, po, tgt)
-        po['arms']['near']['hold'] = None
-        return (place_x, place_y, 0.0, 0.5 * math.pi, W_, H_)
+        self.w, self.m = Sitter('woman', -1, 1.0), Sitter('man', 1, 2.4)
 
     @staticmethod
-    def _hand_for(cen, ea, off, k):
-        r = 0.050 * k + off
-        return (cen[0] - math.cos(ea) * r, cen[1] - math.sin(ea) * r)
+    def rest(sgn, x=0.33):
+        """The near hand at ease on the table, palm down."""
+        return (sgn * x, TY + 0.030, 1.0, (0.55 * sgn, -0.8), dict(z=-0.13, hand=(-0.93 * sgn, -0.10, 0.10), palm=(0.0, -1.0, 0.0), curl=0.34, spread=0.35))
 
-    def _target(self, pp, po, hand):
-        """Put the hand centre at `hand` (solving for the wrist through the forearm direction)."""
-        k = pp.k
-        arm = po['arms']['near']
-        tgt = hand
-        for _ in range(3):
-            arm['target'] = tgt
-            arm['bend'] = (0.5 * (1 if po['yaw'] < 0 else -1), -1.0)
-            J = pp.joints(po)
-            el, wr = J['elbow_near'], J['wrist_near']
-            ux, uy = wr[0] - el[0], wr[1] - el[1]
-            L = math.hypot(ux, uy) or 1e-6
-            hc = (wr[0] + ux / L * 0.042 * k, wr[1] + uy / L * 0.042 * k)
-            tgt = (tgt[0] + hand[0] - hc[0], tgt[1] + hand[1] - hc[1])
-            sh = J['sh_near']
-            dx, dy = tgt[0] - sh[0], tgt[1] - sh[1]
-            dl = math.hypot(dx, dy)
-            lim = 0.995 * (pp.upper + pp.fore)
-            if dl > lim:                    # out of reach: point the arm, do not run away
-                tgt = (sh[0] + dx * lim / dl, sh[1] + dy * lim / dl)
-        arm['target'] = tgt
-        return J
+    @staticmethod
+    def far(sgn, x=0.37):
+        """The far forearm on the table."""
+        return (sgn * x, TY + 0.030, 1.0, (0.75 * sgn, -0.8), dict(z=0.17, bz=0.25, hand=(-0.90 * sgn, -0.08, -0.30), palm=(0.0, -1.0, 0.0), curl=0.38, spread=0.25))
 
-    def _grip(self, pp, po, cen, ea, off):
-        k = pp.k
-        hand = self._hand_for(cen, ea, off, k)
-        J = self._target(pp, po, hand)
-        el, wr = J['elbow_near'], J['wrist_near']
-        base = math.atan2(wr[1] - el[1], wr[0] - el[0])
-        po['arms']['near']['hold'] = ('envelope', ea - base, off)
+    def hold(self, t, sgn):
+        """The near hand and its envelope: held up over the table end, reached to the middle and laid down flat.
+        -> the hand's order, and the envelope as a card (cx, bottom y, in-plane angle, tilt back from upright, half width, half height)."""
+        d = -sgn
+        W_, H_ = 0.22 / 2, 0.125 / 2                                           # pay envelopes, a size up so they read
+        u = ss((t - LAY0) / (LAY1 - LAY0))
+        back = ss((t - (REL + 0.05)) / 0.50)
+        look = ramp(t, T_IT - 0.9, T_IT - 0.5)
+        place_x, place_y = sgn * (W_ + 0.010), TY + 0.004                      # laid flat, the two side by side
+        held = (sgn * 0.37 - d * 0.02 * math.sin(t * 1.3), TY + 0.125 + 0.012 * math.sin(t * 1.7 + sgn))
+        held = (lerp(held[0], sgn * 0.38, look), lerp(held[1], TY + 0.095, look))
+        cx = lerp(held[0], place_x, u)
+        by = lerp(held[1] - H_, place_y, u) + 0.05 * math.sin(math.pi * u)
+        tilt = FLAT * ss((u - 0.10) / 0.80)                                    # it tips back to lie flat as it comes down
+        ea = lerp(0.24 * d, 0.0, u)
+        # the hand: at its outer edge, the fingers behind the paper and the thumb before it
+        ct, st = math.cos(tilt), math.sin(tilt)
+        dx, dy = d * math.cos(ea), d * math.sin(ea)                            # along the paper, inwards
+        gx, gy, gz = cx - (W_ + 0.056) * dx, by + H_ * ct - (W_ + 0.056) * dy + 0.012, H_ * st * 0.9
+        order = [gx, gy, 1.0, (0.55 * sgn, -1.0), dict(z=gz, hand=(dx, dy * ct - 0.12 * st, 0.05), palm=(0.0, -st, ct + 0.05), curl=0.22, spread=0.12)]
+        if back > 0:
+            r = self.rest(sgn)
+            o = order[4]
+            mix = lambda p, q: tuple(lerp(i, j, back) for i, j in zip(p, q))
+            order = [lerp(gx, r[0], back), lerp(gy, r[1], back) + 0.035 * math.sin(math.pi * back), 1.0, mix(order[3], r[3]),
+                     dict(z=lerp(gz, r[4]['z'], back), hand=mix(o['hand'], r[4]['hand']), palm=mix(o['palm'], r[4]['palm']), curl=lerp(0.22, 0.34, back), spread=lerp(0.12, 0.35, back))]
+        return tuple(order), (cx, by, ea, tilt, W_, H_), back < 0.35
 
     def pose(self, who, t):
+        """-> the pose, the envelope, and whether the hand still has it."""
         sgn = -1 if who == 'w' else 1
-        pp = self.w if who == 'w' else self.m
-        po = self.seated(pp, t, sgn, 1.0 if who == 'w' else 2.4)
-        hd = po['head']
-        each = ramp(t, T_CHANGES + 0.3, T_ANSWER + 0.2) * (1 - ramp(t, 200.35, 200.75)) + ramp(t, REL + 0.25, REL + 0.65)
-        down = (1 - ramp(t, T_CHANGES + 0.2, T_ANSWER)) + ramp(t, 200.35, 200.75) * (1 - ramp(t, REL + 0.25, REL + 0.65))
-        hd['yaw'] = po['yaw'] * (0.95 + 0.15 * each)
-        hd['pitch'] = -0.32 * down + 0.04 * each
-        hd['gaze'] = (-sgn * 0.35 * each, -0.55 * down)
-        hd['lid'] = 0.06 + 0.18 * down
-        hd['smile'] = 0.25 + 0.45 * each * ramp(t, T_ANSWER - 0.2, T_ANSWER + 0.6) + 0.35 * ramp(t, REL + 0.3, REL + 0.8)
-        hd['brow'] = 0.20 * each + 0.25 * bump(t, T_HOUSEHOLD - 0.2, T_HOUSEHOLD + 0.9)
-        hd['blink'] = blink_at(t, 1.3 if who == 'w' else 2.2, 3.2, extra=(T_ANSWER - 0.1,) if who == 'w' else (T_ANSWER + 0.05,))
-        if who == 'm':
-            hd['pitch'] += -0.10 * bump(t, T_HOUSEHOLD + 0.2, T_HOUSEHOLD + 0.8) - 0.08 * bump(t, REL + 0.45, REL + 0.95)   # nods
-        else:
-            hd['tilt'] = 0.06 * each * ramp(t, T_HOUSEHOLD - 0.2, T_HOUSEHOLD + 0.4)
-            po['lean'] = po.get('lean', 0.06) + 0.05 * bump(t, T_HOUSEHOLD - 0.3, 200.6)
-        # the far arm rests on the thigh, the near hand holds the envelope
-        po['arms']['far']['a1'], po['arms']['far']['a2'] = 0.35, 1.05
-        # lean over the table to reach the middle, and stay a little forward after
-        po['lean'] = po.get('lean', 0.06) + 0.22 * ss((t - (LAY0 - 0.12)) / 0.30) * (1 - 0.55 * ss((t - (REL + 0.12)) / 0.45))
-        placed = self.hold(pp, po, t, sgn, who)
-        po['shrug'] = 0.15 * bump(t, LAY0 - 0.1, LAY1 + 0.2)
-        return po, placed
+        q = self.w if who == 'w' else self.m
+
+        def acting(t):
+            each = ramp(t, T_CHANGES + 0.3, T_ANSWER + 0.2) * (1 - ramp(t, 200.35, 200.75)) + ramp(t, REL + 0.25, REL + 0.65)
+            down = 1 - each
+            S = dict(yaw=q.h_ * lerp(0.92, 1.16, each), pitch=-0.52 * down + 0.02 * each, gx=0.0, gy=-0.50 * down, lid=0.06 + 0.10 * down,
+                     smile=0.22 + 0.24 * down + 0.45 * each * ramp(t, T_ANSWER - 0.2, T_ANSWER + 0.6) + 0.30 * ramp(t, REL + 0.3, REL + 0.8),
+                     brow=0.20 * each + 0.25 * bump(t, T_HOUSEHOLD - 0.2, T_HOUSEHOLD + 0.9))
+            if who == 'm':
+                S['pitch'] += -0.16 * bump(t, T_HOUSEHOLD + 0.2, T_HOUSEHOLD + 0.8) - 0.12 * bump(t, REL + 0.45, REL + 0.95)       # nods
+            else:
+                S['tilt'] = 0.07 * each * ramp(t, T_HOUSEHOLD - 0.2, T_HOUSEHOLD + 0.4)
+            return S
+        q.acting = acting
+        # over the table to reach the middle, and a little forward after
+        lean = 0.09 + 0.17 * ss((t - (LAY0 - 0.15)) / 0.36) * (1 - 0.6 * ss((t - (REL + 0.12)) / 0.55))
+        if who == 'w':
+            lean += 0.05 * bump(t, T_HOUSEHOLD - 0.3, 200.6)
+        order, card, has = self.hold(t, sgn)
+        return q.seated(t, lean, {'near': order, 'far': self.far(sgn)}), card, has
 
 
 # ---- an envelope as a card in perspective --------------------------------------------------------------------------
@@ -443,11 +427,10 @@ class Scene:
         th.glow(lambda c: c.drawCircle(lp[0], lp[1] + 0.25 * s_t, 0.55 * s_t, th.flat((1.0, 0.82, 0.55))), blur=0.45 * s_t, gain=0.22, box=bounds([lp], 1.4 * s_t))
         # the two at the table
         cp = self.cpl
-        pw, ew_ = cp.pose('w', t)
-        pm, em_ = cp.pose('m', t)
+        pw, ew_, hw = cp.pose('w', t)
+        pm, em_, hm = cp.pose('m', t)
         Lp = tuple(float(v) for v in WARM * 0.92)
-        rim_w = (1.5 * k, 1.2 * k, (255, 214, 160), 0.45)
-        rim_m = (-1.5 * k, 1.2 * k, (255, 214, 160), 0.45)
+        wd = D2.Stage(th)
         # the far half of the table top, their bodies, the near half over their laps and knees, the envelopes,
         # then the near arms and hands over the table
         Q = th.quad
@@ -462,8 +445,8 @@ class Scene:
             th.edge(c, top, rgb255=(255, 226, 180), a=0.45)
             c.restore()
         th.sheet(lambda c: table_top(c, far_half), shadow=(0, 3 * k, 5 * k, 0.35), light=Lp, box=bounds([th.proj(-0.6, TY, ZT + 0.45), th.proj(0.6, TY, ZT - 0.05)], 8))
-        cp.w.draw(th, pw, ZT, light=Lp, rim=rim_w, contact=0.35, layers=('back', 'body', 'hair'))
-        cp.m.draw(th, pm, ZT, light=Lp, rim=rim_m, contact=0.35, layers=('back', 'body', 'hair'))
+        cp.w.lay(wd, pw, Lp, 1, 'body')
+        cp.m.lay(wd, pm, Lp, -1, 'body')
 
         def table_front(c):
             table_top(c, near_half)
@@ -475,10 +458,11 @@ class Scene:
             c.drawPath(ed, th.paper((132, 86, 52)))
             th.edge(c, ed, rgb255=(255, 226, 180), a=0.6)
         th.sheet(table_front, shadow=(0, 4 * k, 6 * k, 0.4), light=Lp)
-        for card in (ew_, em_):
-            draw_card(th, card, ZT, Lp)
-        cp.w.draw(th, pw, ZT, light=Lp, rim=rim_w, contact=0.0, layers=('front',))
-        cp.m.draw(th, pm, ZT, light=Lp, rim=rim_m, contact=0.0, layers=('front',))
+        for card, has in ((ew_, hw), (em_, hm)):
+            if not has:
+                draw_card(th, card, ZT, Lp)
+        for q, po, card, has in ((cp.w, pw, ew_, hw), (cp.m, pm, em_, hm)):
+            q.lay(wd, po, Lp, 1, 'arms', 0.0, {'near': lambda *_: draw_card(th, card, ZT, Lp)} if has else None)
         th.group('front', [('2025', 1.0)], self.g_front, keep=view is not None)
         w1, w2 = win_glow(t)
         self.house.windows(th, w1, w2, t)
