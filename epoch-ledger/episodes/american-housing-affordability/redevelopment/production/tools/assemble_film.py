@@ -485,6 +485,12 @@ def run(only=None, limit=None):
             n += 1
             if n % 60 == 0:
                 room = headroom()
+                if room is not None and room < 0.7 * GiB:          # most often a segment's backup, which needs room twice its size
+                    say('  part %s: %.2f GiB left at frame %d, waiting for room' % (name, room / GiB, f))
+                    end = time.time() + 1500
+                    while room < 1.2 * GiB and time.time() < end:
+                        time.sleep(5)
+                        room = headroom()
                 if room is not None and room < 0.6 * GiB:
                     for e in (menc, renc):
                         if e:
