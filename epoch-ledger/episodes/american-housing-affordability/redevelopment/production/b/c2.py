@@ -444,8 +444,9 @@ class Scene(Stage):
         self.card_flat(c, through, 250.0, 214.0, 0.0, 110, 44, [('2019', 22.0, F_CUT, INK['ink'])], seed=136, stock=LEDGER)
         a = ramp(t, TENTHS - 0.3, TENTHS + 0.2)
         if a > 0:
-            self.card_flat(c, through, 250.0, 290.0, 1.5, 420, 56, [('NEWER SERIES: A FEW TENTHS HIGHER', 17.0, F_LABB, INK['2025'])],
-                           seed=137, stock=LEDGER, lift=6 * (1 - a))
+            # whole in the close frame and clear of the caption
+            self.card_flat(c, through, 238.0, 268.0, 1.0, 330, 42, [('NEWER SERIES: A FEW TENTHS HIGHER', 13.5, F_LABB, INK['2025'])],
+                           seed=137, stock=LEDGER, y0=5.0, lift=6 * (1 - a))
 
     # ---- standing ------------------------------------------------------------------------------------------------------
     def items(self, cam, t):

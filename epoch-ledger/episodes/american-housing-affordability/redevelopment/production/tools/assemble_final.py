@@ -54,6 +54,7 @@ REDRAWN = json.load(open(os.path.join(HERE, 'redrawn.json')))
 L_LAST = {'section_a': ('/1440p/section_a_d/', os.environ.get('SECTION_A_D', '/dev/shm/w/fin/section_a_d/work/2560x1440')),
           'section_a_e': ('/1440p/section_a_e/', os.environ.get('SECTION_A_E', '/dev/shm/w/fin/section_a_e/work/2560x1440')),
           'chapter_2': ('/1440p/chapter_2_b/', os.environ.get('CHAPTER_2_B', '/dev/shm/w/fin/chapter_2_b/work/2560x1440')),
+          'chapter_2_c': ('/1440p/chapter_2_c/', os.environ.get('CHAPTER_2_C', '/dev/shm/w/fin/chapter_2_c/work/2560x1440')),
           'street': ('/1440p/street_c/', os.environ.get('STREET_DIR_C', '/dev/shm/w/fin/street_c'))}
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
@@ -73,7 +74,8 @@ def chunks():
         elif a >= F.B_FIRST and (a - F.B_FIRST) // F.B_CHUNK in B_NEW:
             rel, loc = VC + '/1440p/chapter_2/' + name, os.path.join(L_B, name)
         for part, c in (('section_a', a // F.A_CHUNK if a < F.A_N else -1), ('section_a_e', a // F.A_CHUNK if a < F.A_N else -1),
-                        ('chapter_2', (a - F.B_FIRST) // F.B_CHUNK if a >= F.B_FIRST else -1)):
+                        ('chapter_2', (a - F.B_FIRST) // F.B_CHUNK if a >= F.B_FIRST else -1),
+                        ('chapter_2_c', (a - F.B_FIRST) // F.B_CHUNK if a >= F.B_FIRST else -1)):
             if c in REDRAWN[part]:
                 rel, loc = VC + L_LAST[part][0] + name, os.path.join(L_LAST[part][1], name)
         out.append((a, min(n, STREET0 - a), rel, loc))

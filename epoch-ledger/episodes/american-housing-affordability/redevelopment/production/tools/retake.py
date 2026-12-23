@@ -1,0 +1,77 @@
+"""retake.py PART SEGMENT WHY: after a part is finished, encode one of its master segments again (only its own pieces are read), then make the
+part's phone copy again from the finished master segments, restored from their backups and checked. New backups go to master_1440p_d and
+review_1080p_d; the earlier ones stay. Resumes. Used on Dec 23 for:
+    a 0    the source tag of 9.10 s on one line, clear of the middle household's sign
+    c2 2   the "newer series" label at 6:18 whole in the frame and clear of the caption"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+os.environ['FILM_TAKE'] = '_d'
+os.environ.setdefault('FILM_DRAW_WORKERS', '4')
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+sys.path.insert(0, P + 'tools')
+import assemble_final as A                                   # noqa: E402
+F = A.F
+NAME, K, WHY = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+PR = F.OUT + '/progress.json'
+part = next(p for p in F.PARTS if p[0] == NAME)
+a, b = part[1], part[2] + 1
+segs = F.segments_of(part)
+seg = segs[K]
+SEG, rev, KEY = F.seg_name(seg), F.OUT + '/EP006_review_1080p_%s.mp4' % NAME, NAME + ' second take'
+
+
+def save(d):
+    json.dump(d, open(PR + '.tmp', 'w'), indent=1)
+    os.replace(PR + '.tmp', PR)
+
+
+d = json.load(open(PR))
+sup = d.setdefault('superseded', {})
+if KEY not in sup:
+    sup[KEY] = {'why': WHY, 'segments': {SEG: d['segments'].pop(SEG)}, 'parts': {NAME: d['parts'][NAME]}}
+    save(d)
+if SEG not in d['segments']:
+    F.chunks = lambda: [c for c in A.ALL if c[0] + c[1] > seg[2] and c[0] < seg[3]]
+    assert os.path.exists(rev) and NAME in d['parts']        # so the phone copy is not begun here
+    F.run([NAME])
+d = json.load(open(PR))
+assert d['segments'][SEG]['vault'].endswith('master_1440p_d/' + SEG)
+if not d['parts'][NAME]['vault'].startswith(F.VR):
+    out, n, fb = rev + '.part.mp4', 0, F.W * F.H * 3
+    enc = F.review_encoder(out, a, b, 'The Epoch Ledger, Episode 006: Why buying a house in America got so hard, %s, phone review copy' % part[3])
+    for s in segs:
+        r = d['segments'][F.seg_name(s)]
+        tmp = os.path.join(os.environ.get('TMPDIR', '/dev/shm/w/tmp'), F.seg_name(s))
+        subprocess.run([sys.executable, P + 'tools/vault.py', 'restore', r['vault'], tmp], check=True, capture_output=True)
+        assert F.sha256(tmp) == r['sha256']
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', tmp, '-vf', A.TRUE, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        k = 0
+        while True:
+            buf = dec.stdout.read(fb)
+            if len(buf) < fb:
+                break
+            enc.stdin.write(buf)
+            k += 1
+        assert dec.wait() == 0 and k == s[3] - s[2], (k, s)
+        n += k
+        os.remove(tmp)                                       # the restored copy; the verified one stays in the repository
+        F.say('phone copy: frame', a + n)
+    enc.stdin.close()
+    assert enc.wait() == 0 and n == b - a
+    info = F.check_video(out, b - a, 1920, 1080)
+    info['sha256'] = F.sha256(out)
+    assert info['bytes'] < 90e6
+    old = F.OUT + '/superseded/' + time.strftime('%m%d_') + os.path.basename(rev)
+    os.makedirs(os.path.dirname(old), exist_ok=True)
+    assert not os.path.exists(old)
+    os.replace(rev, old)
+    os.replace(out, rev)
+    info['vault'] = F.VR + '/' + os.path.basename(rev)
+    F.vault_put(rev, info['vault'], 'EP006 phone review copy, %s' % part[3], {'frames': [a, b - 1]})
+    d['parts'][NAME] = info
+    save(d)
+F.say('RETAKE DONE', NAME, K)
