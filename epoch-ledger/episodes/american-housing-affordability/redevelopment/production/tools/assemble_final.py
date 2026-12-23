@@ -49,6 +49,11 @@ L_A3 = os.environ.get('SECTION_A_C', '/dev/shm/w/fin/section_a_c/work/2560x1440'
 L_S = os.environ.get('STREET_DIR', '/dev/shm/w/fin/street')
 STREET_AGAIN = {'pay_04_08.mp4', 'pay_05_08.mp4'}          # Dec 23: the income sign clear of the house and door; "17 and a half" on one page
 L_S2 = os.environ.get('STREET_DIR_B', '/dev/shm/w/fin/street_b')
+# Dec 23, last redraw (tools/redrawn.json): no holes where tree limbs fork, and Chapter 1 and 2 labels that fit and read
+REDRAWN = json.load(open(os.path.join(HERE, 'redrawn.json')))
+L_LAST = {'section_a': ('/1440p/section_a_d/', os.environ.get('SECTION_A_D', '/dev/shm/w/fin/section_a_d/work/2560x1440')),
+          'chapter_2': ('/1440p/chapter_2_b/', os.environ.get('CHAPTER_2_B', '/dev/shm/w/fin/chapter_2_b/work/2560x1440')),
+          'street': ('/1440p/street_c/', os.environ.get('STREET_DIR_C', '/dev/shm/w/fin/street_c'))}
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
 
@@ -66,6 +71,9 @@ def chunks():
                 rel, loc = VC + '/1440p/section_a_c/' + name, os.path.join(L_A3, name)
         elif a >= F.B_FIRST and (a - F.B_FIRST) // F.B_CHUNK in B_NEW:
             rel, loc = VC + '/1440p/chapter_2/' + name, os.path.join(L_B, name)
+        for part, c in (('section_a', a // F.A_CHUNK if a < F.A_N else -1), ('chapter_2', (a - F.B_FIRST) // F.B_CHUNK if a >= F.B_FIRST else -1)):
+            if c in REDRAWN[part]:
+                rel, loc = VC + L_LAST[part][0] + name, os.path.join(L_LAST[part][1], name)
         out.append((a, min(n, STREET0 - a), rel, loc))
     for name, _, f0, f1 in R.PARTS:
         n = f1 - f0 + 1
@@ -74,6 +82,7 @@ def chunks():
             x, y = R.split(n, i, k)
             p = '%s_%02d_%02d.mp4' % (name, i, k)
             fo, lo = ('/1440p/street_b/', L_S2) if p in STREET_AGAIN else ('/1440p/street/', L_S)
+            fo, lo = L_LAST['street'] if p in REDRAWN['street'] else (fo, lo)
             out.append((f0 + x, y - x, VC + fo + p, os.path.join(lo, p)))
     assert all(p[0] + p[1] == q[0] for p, q in zip(out, out[1:])) and out[-1][0] + out[-1][1] == F.N
     return out
