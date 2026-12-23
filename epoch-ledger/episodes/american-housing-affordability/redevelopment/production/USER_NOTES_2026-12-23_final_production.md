@@ -172,3 +172,21 @@ This work should remain within the existing production budget and should not tri
 Once production and verification are complete, stop and deliver everything for my final personal evaluation.
 
 Do not publish the film or begin the next episode.
+
+---
+
+## Supplement received later on December 23, 2026 (verbatim)
+
+One clarification regarding creative freedom.
+
+I want you to retain our approved Epoch Ledger production system as your foundation while independently exploring better ways to achieve and exceed its quality.
+
+Respect our established identity, approved decisions and production principles, while remaining open to superior techniques, new capabilities and creative discoveries beyond my suggestions.
+
+You are encouraged to improve our existing methods wherever genuinely beneficial and incorporate proven, transferable improvements into our permanent production standards.
+
+Essentially, every future model should benefit from everything we have previously learned while bringing its own intelligence, creativity and technical capabilities to advance our production further.
+
+Preserve what works, improve what can be better and explore what we haven't discovered yet.
+
+This clarification supplements my previous instructions. Continue your existing work without restarting.

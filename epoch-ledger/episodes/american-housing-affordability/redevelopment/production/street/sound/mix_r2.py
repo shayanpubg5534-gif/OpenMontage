@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chapters 3 to 6 and the sign-off, mixed: 387.2667 s (film frame 11618) to 987.7 s, second version.
 
-    mix_r2.py EVENTS.json MUSIC.flac CODA.wav OUT_DIR
+    mix_r2.py EVENTS.json MUSIC.flac CODA.wav OUT_DIR [--soft]
 
   narration  the locked wav, untouched, to 966.5 s; then the series' sign-off, the same narrator's own recordings from
              Episode 005, brought to the narration's level
@@ -30,6 +30,7 @@ SR, SEC_B, PRE = 48000, 220.87, 1.5
 T0, T1, END = 11618 / 30, 29631 / 30, 966.5
 V1, V2 = 968.15, 970.79
 FX_GAIN_DB, MUS_GAIN_DB = 11.0, 27.6
+STORY = [(389.9, 391.6, 3.0), (503.8, 504.3, 3.0), (944.2, 947.0, 5.0), (963.4, 965.6, 4.0)]            # moments that carry the story: dB over the bus's ceilings
 LIFT = [(962, -3.0), (965.2, -1.0), (965.9, 1.0), (967.8, 1.0), (968.25, -3.0), (970.2, -3.0), (970.75, -3.0), (973.6, -3.0), (974.3, -0.5), (975.7, -1.0), (987.7, -1.0)]
 
 
@@ -100,6 +101,8 @@ def main():
     mus += cd * lift[:, None]
     ev = [(e[0], e[1], e[2]) for e in json.load(open(evp)) if T0 - 0.5 <= e[0] < T1 - 0.2]
     soften()
+    import soft
+    soft.patch(FA)
     fx, log = FA.render(ev, (), dur=b - a, seed=1222, t0=a)
     fx = np.pad(fx[:n], ((0, max(0, n - len(fx))), (0, 0)))
     v = MA.windows(narr.mean(axis=1), win)
@@ -108,6 +111,9 @@ def main():
     fx = synth.soft_limit(fx * 10 ** (FX_GAIN_DB / 20), synth.EFFECTS_CEILING_DB)
     fx *= MA.hold_under(fx, v, sp, MA.FX_UNDER_DB, n, win, reach=1, smooth_s=0.06)[:, None]
     fx, info = MA.band_hold(fx, narr, sp, n, win)
+    if '--soft' in sys.argv:                                                               # the final pass: sound/soft.py's ceilings
+        fx, held_ = soft.soften(fx, SR, loud=-30.0, edge=-38.0, story=STORY, t0=a)
+        print('effects bus:', held_)
     bed, held = synth.fit_under(fx + mus, narr, -4.5)
     i0, i1 = at(T0), at(T1)
     res = {}
