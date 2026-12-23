@@ -57,7 +57,7 @@ _F = {}
 # whole film; improve/ turns it on. At 412 px wide the source line is 7.3 px (the 21 px line was 4.5).
 READABLE = False
 # December 23: where the picture has lettering just under the corner, the kind and the source share one line (tag start times)
-ONE_LINE = {116.00, 134.15, 275.0}
+ONE_LINE = {9.10, 116.00, 134.15, 275.0}
 
 
 def draw_readable(arr, t):
