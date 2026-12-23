@@ -134,15 +134,16 @@ Scenes, compositions, metaphors and the signature device are still authored fres
    (`render.py range WS --start a --end b`) and watch it with sound and muted, then run
    `epoch-ledger/QUALITY.md` (the approval checklist) before asking for approval.
 9. **Preview** changed scenes only: `render.py scene WS <id> --preview`.
-10. **Final** → `render.py render WS -o projects/<slug>/renders/final.mp4`. With the
-   `remotion` caption engine, then run `remotion_caption_burn` with
-   `config → captions.remotion_burn_inputs` and re-encode to `yuv420p` (pilot path).
-   Optional 1440p: build with `EPOCH_RESOLUTION=1440p` (scenes stay authored at 1920×1080;
-   each scene is zoomed 4/3 so vectors and 3D re-rasterise sharply) and use the `hyperframes`
-   caption engine. The kit sizes the root to the output frame and zooms each
+10. **Final** → `render.py render WS -o projects/<slug>/renders/final.mp4`, built with
+   `EPOCH_RESOLUTION=1440p` (scenes stay authored at 1920×1080; each scene is zoomed 4/3 so vectors
+   and 3D re-rasterise sharply). Captions are drawn with the frames (`presets/captions.json`).
+   Render only after a complete low-resolution version is approved; back up each piece as it is
+   finished (`scripts/vault.py`). The kit sizes the root to the output frame and zooms each
    top-level clip (never the root); confirm in a snapshot that the frame is filled edge to edge.
-11. **Verify** → `ffprobe` (1920×1080, 30 fps, yuv420p, AAC 48 kHz), loudness ≈ −16 LUFS,
-   `blackdetect`/`freezedetect` clean, sampled frame sheet reviewed, captions match script.
+11. **Verify the exported file** → the `QUALITY.md` list "The exported file": `ffprobe` (2560×1440,
+   30 fps, yuv420p, BT.709, AAC 48 kHz), `scripts/check_frames.py`, `check_color.py` and
+   `audit_effects.py`, loudness on the decoded AAC, captions against the voice, master restored from backup.
+12. **Learn** → after the user approves the film, the lessons review in STANDARD §5, step 8.
 
 ## Reuse without repetition
 
@@ -206,4 +207,4 @@ Narration is an independent voice-over, not character dialogue.
   camera work, but not photoreal.
 - No free music source in the cloud environment; no GPU, so CPU rendering ≈ 14 min per minute
   of video for a first render at 1080p (≈ 2–3 h for a 10-minute episode; see the kit README
-  for the cached path). 1440p has 1.78× the pixels and is not yet benchmarked.
+  for the cached path). 1440p has 1.78× the pixels; Episode 006 took about 5 s of one core per frame at 1440p.
