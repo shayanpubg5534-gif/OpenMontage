@@ -189,7 +189,7 @@ class Fetcher:
         def run():
             for i, it in enumerate(self.items):
                 with self.lock:
-                    while len([k for k in self.q if k >= i]) >= 2:
+                    while len(self.q) >= 2:                      # two waiting; more would fill the memory disk
                         self.ready.wait()
                 try:
                     res = self._get(it)
