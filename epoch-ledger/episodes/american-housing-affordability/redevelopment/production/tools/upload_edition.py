@@ -4,8 +4,8 @@ YouTube's figure for 1440p30, the film mix as AAC 320k), built from the captione
 restored from the vault, its SHA-256 compared with the one written when it was encoded, encoded, removed), joined by
 stream copy, with the film mix encoded once over the whole length. The restore is also the byte-for-byte check of the
 whole master: RESTORE_CHECK.json lists every segment. Then it
-is checked (frames, size, duration, loudness), backed up in the vault and split into byte parts under 90 MB for
-delivery; the parts join with one command (ANDROID_ACCESS.md). The master stays the full-quality original.
+is checked (frames, size, duration, loudness) and backed up in the vault; with --parts it is also cut into byte parts under
+90 MB, which join with one command (ANDROID_ACCESS.md). The master stays the full-quality original.
 
     FILM_OUT=/dev/shm/w/filmC FILM_MIX=/dev/shm/w/snd3/EP006_film_mix.flac python3 tools/upload_edition.py
 """
@@ -98,13 +98,15 @@ def main():
     if not ok:
         raise SystemExit('upload edition failed its checks: %s' % rec)
     say('upload edition: %.1f MB, %d frames, %.1f LUFS, %.1f dBTP' % (rec['bytes'] / 1e6, rec['frames'], lufs, tp))
+    for x in pieces + [lst]:                                  # the joined file has passed its checks
+        os.remove(x)
     r = subprocess.run(['python3', VAULT, 'put-big', final, REMOTE, '-m', 'EP006 upload edition (one continuous 1440p MP4)'],
                        capture_output=True, text=True)
     rec['vault_put_rc'] = r.returncode
     say('vault put rc %d' % r.returncode)
     parts, k = [], 0
     with open(final, 'rb') as f:
-        while True:
+        while '--parts' in sys.argv:
             b = f.read(PART)
             if not b:
                 break
@@ -115,10 +117,7 @@ def main():
             parts.append({'name': os.path.basename(pp), 'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()})
     rec['parts'] = parts
     json.dump(rec, open(os.path.join(OUT, 'UPLOAD_EDITION.json'), 'w'), indent=1)
-    for pc in pieces:
-        os.remove(pc)
-    os.remove(lst)
-    say('%d parts written; pieces removed' % len(parts))
+    say('%d parts written' % len(parts))
     return 0 if r.returncode == 0 else 1
 
 
