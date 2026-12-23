@@ -12,6 +12,7 @@ is checked (frames, size, duration, loudness) and backed up in the vault; with -
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -25,6 +26,8 @@ NAME = 'EP006_film_1440p_upload.mp4'
 REMOTE = 'ep006-housing/redevelopment/finalC/upload_1440p/' + NAME
 PART = 88_000_000
 N = 29631
+# film frames kept at full size while each restored master segment is at hand (review, and the reference set of the standards)
+STILLS = [555, 1740, 2940, 3900, 5580, 7767, 9087, 13599, 14439, 17661, 19221, 20826, 23500, 25280, 28724, 29004, 29204, 29415]
 COLOR = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709']
 
 
@@ -47,6 +50,20 @@ def sha(p):
     return h.hexdigest()
 
 
+def stills(src, name):
+    """Native frames of a restored segment as JPEG (quality 95, full color), decoded with the film's own BT.709 matrix."""
+    from PIL import Image
+    a, b = (int(x) for x in re.search(r'_f(\d+)-(\d+)', name).groups())
+    d = os.path.join(OUT, 'stills')
+    os.makedirs(d, exist_ok=True)
+    for f in (x for x in STILLS if a <= x <= b):
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % max(0, (f - a - 0.5) / 30), '-i', src, '-frames:v', '1', '-vf',
+                            'scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24', '-f', 'rawvideo', '-'],
+                           capture_output=True, check=True)
+        Image.frombytes('RGB', (2560, 1440), r.stdout).save(
+            os.path.join(d, 'EP006_native_f%05d_%02dm%02ds.jpg' % (f, f // 1800, f // 30 % 60)), quality=95, subsampling=0)
+
+
 def main():
     os.makedirs(W, exist_ok=True)
     segs = json.load(open(os.path.join(OUT, 'MASTER_SEGMENTS.json')))['segments']
@@ -67,6 +84,7 @@ def main():
         back[s['name']] = {'vault': s['vault'], 'bytes': s['bytes'], 'sha256_encoded': s['sha256'], 'sha256_restored': got, 'identical': True,
                            'checked': time.strftime('%F %T')}
         json.dump(back, open(bp, 'w'), indent=1)
+        stills(src, s['name'])
         t0 = time.time()
         run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map', '0:v', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
              '-maxrate', '16M', '-bufsize', '32M', '-profile:v', 'high', '-level', '5.1', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
