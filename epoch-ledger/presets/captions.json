@@ -1,0 +1,13 @@
+{
+ "_doc": "The approved Epoch Ledger caption (Episode 006, approved 2026-12-23). Sizes are design pixels at 1920 wide; multiply by width/1920 (2560: 52 becomes 69). Drawn by kit/plate_captions.py on finished frames and by kit/captions.py (STYLE) in HyperFrames.",
+ "revision": "ep006-r1",
+ "font": {"family": "Inter", "weight": 700, "file": "Inter-Bold.otf", "source": "Debian/Ubuntu package fonts-inter, SIL OFL 1.1", "size": 52, "letter_spacing": 0, "line_height": 1.10},
+ "color": {"spoken": "#F8FAFC", "current": "#f2c66d", "next": "#CDD5E2"},
+ "underline": {"offset": 6, "height": 3, "opacity": 0.88, "grows_in": 0.3333},
+ "plate": {"fill": "#0B1328", "opacity": 0.94, "radius": 14, "pad_x": 28, "pad_y": 13, "extra_bottom": 4, "hairline": "#F6EEDE", "hairline_opacity": 0.275, "hairline_width": 1.5},
+ "shadow": {"dy": 6, "blur": 10, "opacity": 0.41},
+ "place": {"bottom": 60, "max_width": 1500},
+ "time": {"fade": 0.12, "fade_only_beside_silence_over": 0.25, "close_gaps_under": 0.4},
+ "css": {"line_px": 70, "text_up_px": 3, "underline_bottom_px": 7, "why": "a browser centers the line in its height, 3 px lower than the drawn version"},
+ "page": {"max_chars": 46, "rules": "break at phrases; never end a page on a small linking word; a number stays with its unit and its hedge (about, nearly, over)"}
+}

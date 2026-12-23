@@ -1,7 +1,7 @@
 # User notes, December 23, 2026: approval of the refinement previews and final production
 
-Verbatim. Three copies of the production retrospective were attached; the first (with section 0A) is saved as
-`epoch-ledger/PRODUCTION_RETROSPECTIVE.md` in this repository.
+Verbatim. Three copies of the production retrospective were attached; the first (with section 0A) is the
+basis of the current `standards/EPOCH_LEDGER_PRODUCTION_RETROSPECTIVE_AND_CREATIVE_STANDARDS.md` in the private repository.
 
 ---
 

@@ -22,7 +22,7 @@ A_END = 220.87
 GRADE = {'RECORD': (236, 226, 204), 'MEASURED': (236, 226, 204), 'MODEL': (242, 198, 109), 'ILLUSTRATION': (132, 214, 204)}
 
 SPRINGVILLE = 'Springville, Utah, 2022  ·  Carol M. Highsmith  ·  Library of Congress'
-HERITAGE = 'Heritage Savings and Loan, Winchester, Virginia, 1982  ·  John Margolies  ·  Library of Congress  ·  Rate: FHFA'
+HERITAGE = 'Winchester, Virginia, 1982  ·  Library of Congress  ·  Rate: FHFA'      # the name and the photographer are on the card beside the picture
 TAGS = [
     (0.45, 2.24, 'MODEL', '2025  ·  Census'),
     (2.40, 7.45, 'RECORD', SPRINGVILLE),
@@ -30,23 +30,23 @@ TAGS = [
     # r2 (Dec 20): no tag while cards move through the top of the frame (the crane, the cards dropping in, the yard's
     # labels going up), so its text never crosses one
     (9.10, 12.25, 'MODEL', 'Median household income: the household in the middle  ·  Census'),
-    (14.45, 16.95, 'MODEL', 'Median new home, 2025  ·  Census'),
+    (14.45, 16.95, 'MODEL', '2025  ·  Census'),
     (18.95, 24.75, 'MODEL', 'A tenth of median household income a year, toward 20% down on the median new home  ·  Census'),
     (24.95, 35.15, 'ILLUSTRATION', 'Monthly payment on a 30-year loan with 20% down, as a share of median household income  ·  Census, FHFA'),
     (35.30, 38.55, 'RECORD', HERITAGE),
-    (38.75, 54.50, 'MODEL', 'Down-payment model and payment illustration, median household income  ·  Census, FHFA'),
+    (38.75, 54.50, 'MODEL', 'Median household: clock and payment  ·  Census, FHFA'),
     (54.70, 60.30, 'MODEL', 'The same model, for one kind of household; the people are illustrative  ·  Census'),
     (63.70, 84.70, 'MODEL', 'How the down-payment clock works'),
     # chapter 1, section A (December 19, 2026)
     (85.00, 115.75, 'MODEL', 'Median new-home price and median household income  ·  Census'),
     # r2 final check: the blueprint's FLOOR PLAN block rises through the corner as the camera pushes in (132.8 to 134.0):
     # the floor-area tag stays to "shrinking since" and the price-per-square-foot tag comes in after the push
-    (116.00, 132.70, 'MEASURED', 'Median floor area of new single-family homes sold  ·  Census  ·  room layouts are illustrative'),
+    (116.00, 132.70, 'MEASURED', 'Median floor area of new single-family homes sold  ·  Census  ·  layouts are illustrative'),
     (134.15, 142.10, 'MEASURED', 'Median price per square foot of new homes sold, 2020 to 2025  ·  Census'),
     (142.40, 157.40, 'ILLUSTRATION', 'What a new home\u2019s price reflects'),
     # r2 final check: the stacks' heading card names the measure; the shorter note keeps clear of its corner (158.4 to 161)
-    (157.70, 170.40, 'MEASURED', 'Median new-home price and median household income  ·  Census'),
-    (170.75, 193.20, 'MODEL', 'The down-payment clock for one full-time earner at median full-time pay; the people are illustrative  ·  Census'),
+    (157.70, 170.40, 'MEASURED', 'Median new-home price and income  ·  Census'),
+    (170.75, 193.20, 'MODEL', 'One median full-time earner; people are illustrative  ·  Census'),
     (193.50, 203.00, 'MODEL', 'Households by number of paychecks; the people are illustrative'),
     (203.30, 217.45, 'MEASURED', 'Median new-home price in years of median household income  ·  Census'),
 ]
@@ -56,6 +56,8 @@ _F = {}
 # Dec 22, for the user's phone-reading note: larger, brighter tags on their own dark label. Off until approved for the
 # whole film; improve/ turns it on. At 412 px wide the source line is 7.3 px (the 21 px line was 4.5).
 READABLE = False
+# December 23: where the picture has lettering just under the corner, the kind and the source share one line (tag start times)
+ONE_LINE = {116.00, 134.15, 275.0}
 
 
 def draw_readable(arr, t):
@@ -64,7 +66,11 @@ def draw_readable(arr, t):
         return arr
     im = Image.fromarray(arr).convert('RGBA')
     k = im.size[0] / 1920.0
+    one = any(a in ONE_LINE and a <= t < b for a, b, _, _ in TAGS)
     for tag, note, al in act:
+        if one:
+            im = _one_line(im, k, tag, note, al)
+            continue
         ft, fn = _font(F_TAG, int(round(31 * k))), _font(F_TAG, int(round(34 * k)))
         x0, y0, px, py = 40 * k, 34 * k, 22 * k, 13 * k
         tr = 3.0 * k
@@ -83,6 +89,23 @@ def draw_readable(arr, t):
         d.text((x0 + px, y0 + py + 36 * k), note, font=fn, fill=(250, 247, 240, int(255 * al)))
         im = Image.alpha_composite(im, ov)
     return np.asarray(im.convert('RGB'))
+
+
+def _one_line(im, k, tag, note, al):
+    ft, fn = _font(F_TAG, int(round(31 * k))), _font(F_TAG, int(round(34 * k)))
+    x0, y0, px, tr = 40 * k, 30 * k, 22 * k, 3.0 * k
+    tw = sum(ft.getlength(ch) + tr for ch in tag) - tr
+    g = GRADE.get(tag, (236, 226, 204))
+    ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    d.rounded_rectangle((x0, y0, x0 + 2 * px + 38 * k + tw + 24 * k + fn.getlength(note), y0 + 60 * k), radius=int(12 * k), fill=(9, 14, 28, int(224 * al)), outline=(246, 238, 222, int(56 * al)), width=max(1, int(1.5 * k)))
+    d.rounded_rectangle((x0 + px, y0 + 27 * k, x0 + px + 25 * k, y0 + 32 * k), radius=int(2 * k), fill=g + (int(255 * al),))
+    x, base = x0 + px + 38 * k, y0 + 42 * k
+    for ch in tag:
+        d.text((x, base), ch, font=ft, fill=g + (int(255 * al),), anchor='ls')
+        x += ft.getlength(ch) + tr
+    d.text((x - tr + 24 * k, base), note, font=fn, fill=(250, 247, 240, int(255 * al)), anchor='ls')
+    return Image.alpha_composite(im, ov)
 
 
 def _font(path, px):

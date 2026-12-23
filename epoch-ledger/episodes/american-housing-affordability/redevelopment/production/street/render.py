@@ -46,7 +46,7 @@ def main():
 
     def one(j):
         name, cmd, i, k, dst = j
-        if os.path.exists(dst):
+        if os.path.exists(dst) or os.path.exists(dst + '.vaulted'):       # finished; or backed up and removed (tools/shelve.py)
             return
         t = time.time()
         tmp = dst[:-4] + '.part.mp4'

@@ -1,0 +1,10 @@
+{
+ "_doc": "The approved evidence and source label (Episode 006, approved 2026-12-23): the kind of image and where it comes from, top left on its own dark plate. Design pixels at 1920 wide. Drawn by kit/plate_captions.py (draw_tag).",
+ "revision": "ep006-r1",
+ "font": {"family": "Inter", "weight": 600, "file": "Inter-SemiBold.otf", "kind_size": 31, "kind_tracking": 3.0, "source_size": 34},
+ "color": {"source": "#FAF7F0", "RECORD": "#ECE2CC", "MEASURED": "#ECE2CC", "INFERRED": "#ECE2CC", "MODEL": "#F2C66D", "ILLUSTRATION": "#84D6CC", "FORECAST": "#F2C66D", "ESTIMATE": "#F2C66D", "RECREATION": "#84D6CC"},
+ "plate": {"fill": "#090E1C", "opacity": 0.88, "radius": 12, "pad_x": 22, "pad_y": 13, "hairline": "#F6EEDE", "hairline_opacity": 0.22, "hairline_width": 1.5},
+ "place": {"left": 40, "top": 34, "height": 100, "one_line_top": 30, "one_line_height": 60},
+ "time": {"fade": 0.35},
+ "wording": "at most about 60 characters: what is measured, for whom, the period, the source; the long form goes in the description"
+}
