@@ -19,6 +19,12 @@
   "<a recurring image or colour that means something here>"
  ],
  "signature": "<this episode's own signature device (check direction/used_devices.json)>",
+ "ending": {
+  "returns_to": "<the image or question of the opening it answers>",
+  "last_action": "<what happens after the last argument, without words>",
+  "sign_off": "This is The Epoch Ledger. Understanding the past. Decoding the present.",
+  "end_screen": "Next on The Epoch Ledger (inside the planned length)"
+ },
  "sequences": [
   {
    "id": "q1",

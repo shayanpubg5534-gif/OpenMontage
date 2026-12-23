@@ -10,7 +10,9 @@ layered parallax, Three.js where 3D genuinely explains), Kokoro narration, Whisp
 scene-cached render path. It is a **series kit, not a pipeline**: episodes run on the
 `animation` pipeline with `render_runtime: "hyperframes"` and atelier composition.
 
-Read `epoch-ledger/README.md` (series bible, layout, workflow, performance) before authoring.
+Read `epoch-ledger/README.md` (series bible, layout, workflow, performance) before authoring. It opens with the
+mandatory reading for every new film: the production retrospective (start with §0A), then `STANDARD.md` and `presets/`.
+The approved system is the foundation; look for better ways inside it (STANDARD, "A foundation, not a ceiling").
 
 **Step 0 (mandatory):** `python3 epoch-ledger/scripts/restore_assets.py`, then
 `python3 epoch-ledger/scripts/preflight.py epoch-ledger/episodes/<slug> --tests`. The capability register
@@ -24,12 +26,11 @@ For HyperFrames mechanics read `skills/core/hyperframes.md`; for motion principl
 
 - **Cadence:** 2–3 high-quality documentaries per week (replaces the earlier 20-per-month plan).
   Quality beats volume: never trade accuracy, visuals or story for speed.
-- **Length:** 8–10 minutes by default. Extend to 12–13 minutes only when the topic genuinely
-  needs deeper explanation, historical context or detailed storytelling. **Never add filler**:
+- **Length:** 8–10 minutes by default. Go longer (12–13 minutes, or what the user approves for the film) only when the
+  topic genuinely needs deeper explanation, historical context or detailed storytelling. **Never add filler**:
   no repeated points, padded recaps, slow holds or tangents to reach a length. Shorter and
   tight beats longer and slack.
-- **Output:** 1920×1080, 16:9, 30 fps by default. 2560×1440 (1440p/QHD) is supported but
-  optional; do not make it the default until it has been benchmarked on a real episode.
+- **Output:** 16:9, 30 fps; delivery is native 2560×1440 (Episodes 005 and 006). Draft and review at 1080p or below.
 - **Narration:** Kokoro `bm_george` at 0.95 — unchanged.
 - **Priorities, in order:** visual quality, factual accuracy, storytelling, audience retention.
 - **Visual priorities:** detailed full-colour illustration, cinematic 3D, animated charts and
@@ -53,10 +54,10 @@ The user approved these with the pilot. Record each in `decision_log` at proposa
 | Category | Decision |
 |---|---|
 | `voice_selection` | Kokoro `bm_george`, speed 0.95 (free, local) |
-| `render_runtime_selection` | HyperFrames for visuals (+ Three.js); Remotion considered for captions |
+| `render_runtime_selection` | HyperFrames for visuals (+ Three.js); captions drawn with the frames (`presets/captions.json`) |
 | `composition_mode` | atelier (series kit = engine + series bible; each episode authors its own scenes) |
 | `playbook_override` | Epoch Ledger series look (palette/type/illustration rules in the kit README) |
-| `music_source` | none unless the user drops a track in `music_library/` (surface it at proposal) |
+| `music_source` | original score made with free local tools, a cleared track, or none; decided per film at proposal, always under the voice (STANDARD §3I.1) |
 
 Still ask before: changing voice, runtime, caption engine (`config → captions.engine`),
 resolution/fps, adding paid providers, or using generated imagery.

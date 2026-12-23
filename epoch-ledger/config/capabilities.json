@@ -17,6 +17,27 @@
     "kit/rig4.py, kit/rig4.js": "rig v4 custom vector rig (Maya, Daniel, Okafor and the rejected redesign)"
    }
   },
+  "paper_people": {
+   "name": "Jointed paper people for paper-theater worlds (Episode 006)",
+   "status": "production",
+   "approved": "2026-12-23, the enhanced couple, by the user; the method is reusable, the couple belongs to Episode 006",
+   "implementation": ["episodes/american-housing-affordability/redevelopment/production/street/folk.py", "episodes/american-housing-affordability/redevelopment/production/street/duo.py"],
+   "rule": "design new individuals for each film; never mix with Open Peeps in one film; copy the two modules into the episode or promote them to kit/ when a second film needs them"
+  },
+  "captions_and_labels": {
+   "name": "Captions and source labels in the approved look",
+   "status": "production",
+   "approved": "2026-12-23 with Episode 006",
+   "implementation": ["presets/captions.json", "presets/source_tags.json", "kit/captions.py", "kit/plate_captions.py"],
+   "tests": ["tests/epoch_ledger/test_presets.py"]
+  },
+  "sound": {
+   "name": "Voice-first mix: levels, soft effects, effects audit",
+   "status": "production",
+   "approved": "2026-12-23 with Episode 006",
+   "implementation": ["presets/sound.json", "kit/soft_sound.py", "scripts/audit_effects.py"],
+   "tests": ["tests/epoch_ledger/test_presets.py"]
+  },
   "acting": {
    "name": "Expressions, gestures and physical interaction",
    "status": "production",

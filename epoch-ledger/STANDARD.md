@@ -1,7 +1,9 @@
 # The Epoch Ledger — production standard (authoritative)
 
 This is the single source of creative and quality rules for every Epoch Ledger episode. Other documents point here.
-Approved by the user on 2026-11-25. It supersedes the creative rules previously spread across `QUALITY.md`, the
+Approved by the user on 2026-11-25; captions, sound, delivery and §3I revised after Episode 006 (2026-12-23). Before
+starting a film, also read §0A of the production retrospective in the private repository (route: `README.md`, top). It
+supersedes the creative rules previously spread across `QUALITY.md`, the
 skill guides, `/epoch-ledger`, `AGENT_GUIDE.md` and `config/production.json`. Those files now only point here, keep
 the craft techniques, or hold machine settings.
 
@@ -15,6 +17,12 @@ the craft techniques, or hold machine settings.
    not templates.
 5. Machine settings in `config/production.json` (voice, captions, render, palette, motion tokens), which are
    defaults rather than creative rules.
+
+**A foundation, not a ceiling** (user's direction, 2026-12-23). Keep the series identity, the approved decisions and what
+these documents teach. Inside that, bring your own judgment: question the brief when there is a reason, look for better
+techniques and new capabilities, and design each film for its own subject. When something proves better in an approved
+film and would help on another subject, change the rule or the kit here (§5, step 8). An episode's metaphors, characters,
+effect counts and pause lengths belong to that episode.
 
 ## 1. What we make
 
@@ -35,9 +43,11 @@ every scene.
    - Key figures are at least about 48 px tall at 1080p, and at least 34 px for any text that must be read.
    - They stay on screen for at least about 1 s plus 0.3 s per word, at rest (not moving) for most of that time.
 4. **Captions.**
-   - The approved caption look: Inter 700 at 46 px, a navy box, the spoken word highlighted in gold, and spoken
-     words at full brightness.
-   - Captions stay readable, and nothing important sits in the caption band (y ≥ 880 at 1080p).
+   - The approved caption look is `presets/captions.json` (Inter Bold at 52 px for 1080p, 69 px at 1440p, dark plate,
+     gold spoken word with an underline, bright upcoming words), drawn by `kit/captions.py` or `kit/plate_captions.py`.
+     Change contrast or framing before size.
+   - Captions stay readable, and nothing important sits in the caption band (y ≥ 880 at 1080p; keep faces, hands and
+     figures above y ≈ 850).
    - No text collisions (`scripts/layout_check.mjs`).
 5. **Continuity.** Within a sequence, a character keeps one look, an object one design, and an indicator one meaning,
    scale and geometry.
@@ -45,7 +55,10 @@ every scene.
    - Every frame is a pure function of time: the determinism check passes.
    - No error-caused black, flashing or frozen frames.
    - Audio is clean, around −16 LUFS for narration with sound effects well below.
-   - The approved Kokoro voice is used, with no background music.
+   - The approved Kokoro voice is used and leads the mix. Original or cleared music and ambience may support it
+     (§3I.1, `presets/sound.json`); a film may also have none.
+   - Delivery is native 2560×1440 at 30 fps, BT.709 with the matrix named in every conversion (`kit/encode.py`).
+     1080p is for drafts and review copies.
    - All tools and assets are free and local: no paid APIs, and every asset licence is recorded.
 7. **Meaning before design.** Each passage has a written brief (`meaning`: what, why, consequence) before any scene
    code.
@@ -480,12 +493,63 @@ before.
 10. **Concepts that need explaining are reconsidered.** A metaphor that a first-time viewer on a phone cannot read in
     about two seconds, or that feels like a gimmick once rendered, is replaced rather than forced (approved 2026-12-12).
 
+## 3I. Sound, captions, figures, people and endings (permanent; approved 2026-12-23 after Episode 006)
+
+The rules. The reasons and the starting checklist are in §0A of the retrospective; the values are in `presets/`.
+
+1. **Sound serves the voice.**
+   - Start from `presets/sound.json`: voice near −16 LUFS, music and effects about 26 dB under it while it speaks, music
+     rising gently where nobody does.
+   - Give a sound to an action that means something. Leave routine movement silent: no step sound for every footfall, no
+     swish for every card.
+   - Match the sound to the weight. A house, a wall or a crowd glides and settles (`kit/soft_sound.py`); paper and whoosh
+     sounds belong to paper and wind.
+   - Measure with `scripts/audit_effects.py`, then have the flagged moments heard by a person in the finished mix, with
+     the voice, at phone volume. Fix the effect before touching the voice or the score.
+2. **Labels work on a phone.**
+   - Every figure and archival image keeps a short source label on its own dark plate (`presets/source_tags.json`): what
+     kind of evidence, what is measured, for whom, the period, the source. About 60 characters; the long form goes in the
+     description.
+   - Labels, boards and captions never touch each other, a face, a hand or the action. Check the busiest and the brightest
+     shots at 360 to 412 px wide.
+3. **A figure says exactly what it counts.**
+   - The picture shows the unit, the group and the period, and whether the figure is a total, an average or a share.
+   - When the year or the group changes, the old value leaves on the same beat as the new one arrives, or both are labelled.
+   - The words match the arithmetic: "nearly" is below, "over" is above, "about" rounds to the digits shown. Recompute every
+     figure from the source tables with one script before the final render (example: the Episode 006 `audit_figures.py`).
+   - An indicator is never worded as a cause or a shortage unless the source says so.
+4. **People carry the consequences.**
+   - A recurring person keeps one design, wardrobe and proportion from the first scene to the last. If a better version of a
+     character is approved late, every earlier scene gets it.
+   - Feet stay planted, weight shifts before a step, the eyes lead the head, hands meet what they hold. Check these frame by
+     frame and at normal speed.
+   - Prefer one clear gesture at the turn of the argument to constant small movement.
+5. **Places and cuts.**
+   - Neighbouring passages change place, scale or light when the argument moves on (§3F).
+   - A cut happens between two frames. The outgoing shot holds its camera, objects, light and labels to its last frame and
+     the incoming shot is complete on its first; no blended or half-moved frame in between. Put the cut time on the frame
+     grid. `scripts/check_frames.py` finds violations.
+6. **The ending is planned before the narration is locked.**
+   - It returns to a question or image from the opening, gives its last action room without words, and then the sign-off,
+     spoken: "This is The Epoch Ledger. Understanding the past. Decoding the present." All of it is readable on screen.
+   - The end screen ("Next on The Epoch Ledger") is part of the planned length, quiet, with nothing striking in the sound.
+7. **Render, check, keep.**
+   - Preview at low resolution until picture, words and sound are approved; then render natively once, in pieces of about
+     200 frames, only the pieces a change touches.
+   - Each finished piece is scanned, backed up and verified by checksum before anything depends on it
+     (`scripts/vault.py`); assembly reads the pieces, so it can start while later scenes render.
+   - Before assembly, compare free memory and disk with what the pass needs. A temporary local copy may go only when its
+     backup is verified and recorded.
+   - The exported file itself is checked: frame count, cuts, freezes, sync, captions, ending, loudness of the decoded AAC,
+     colors against a drawn frame (`scripts/check_color.py`), and a master restored from backup and compared byte for byte.
+   - Say plainly what was measured, what was looked at and what nobody has yet watched or heard.
+
 ## 4. Capabilities
 
-`epoch-ledger/COMPONENTS.md` indexes the kit:
+`epoch-ledger/COMPONENTS.md` indexes the kit and the presets:
 - scene3d sets and cached plates (`kit/plates.py`);
-- rig v3 with IK, props, eyes and stances;
-- `money`, `explain` (charts), `finmech`, `diegetic`, `lightfx`, `motion.js`, `finmotion.js`, `R3` and the Ledger.
+- people: Open Peeps 2.5D (`kit/peeps.py`) or the jointed paper people of Episode 006; rigs v1 to v4 are legacy;
+- `money`, `explain` (charts), `finmech`, `diegetic`, `lightfx`, `motion.js`, `finmotion.js` and the Ledger.
 
 Use what serves the scene, and build new parts when nothing fits (then index them).
 
@@ -519,4 +583,13 @@ Use what serves the scene, and build new parts when nothing fits (then index the
      after rendering. These are diagnostics of load and reading time, not proof of comprehension.
    - **Not evidence of creative quality:** motion frequency, cut counts, camera drift, blinking or particles.
 6. **Watch** the render at normal speed from start to finish, with sound and muted. Run the first-viewing review, the
-   storytelling and explanation reviews and the director's review (`QUALITY.md`), then ask for approval.
+   storytelling and explanation reviews and the director's review (`QUALITY.md`), then ask for approval. Whoever cannot
+   watch or listen at normal speed says so, and names the moments the reviewer should judge.
+7. **Deliver** (§3I.7): the native master with lossless sound, one upload-ready MP4, a phone copy, captions (SRT, VTT), the
+   checks and the recovery index. Choose the delivery route and its size limits before rendering.
+8. **Learn.** After the user approves a finished film, review it against these documents, with their feedback.
+   - Add or change a rule only when it would prevent a recurring problem or raise quality on a different subject. Replace the
+     old rule instead of adding a second one beside it.
+   - Put reusable code in `kit/` or `scripts/` and values in `presets/`, and index them in `COMPONENTS.md`.
+   - Log the film's signature images in `direction/used_devices.json`. Keep its own timings and scene fixes in its notes.
+   - Update §0A of the retrospective and its checksum, back up both repositories, and tell the user what changed.

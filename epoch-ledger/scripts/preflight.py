@@ -218,6 +218,8 @@ def main() -> int:
     ap.add_argument("--stage", choices=list(NEEDS), default="scenes")
     ap.add_argument("--tests", action="store_true", help="run the needed capabilities' tests if not cached for this code")
     a = ap.parse_args()
+    print("Read before planning: the production retrospective in the private repository (start with §0A; route: top of "
+          "epoch-ledger/README.md), STANDARD.md §3I, presets/README.md. A foundation, not a ceiling.", file=sys.stderr)
     errs = check(a.episode.resolve(), a.ws, a.stage, a.tests)
     print(json.dumps({"stage": a.stage, "ok": not errs, "failures": errs}, indent=1))
     return 1 if errs else 0

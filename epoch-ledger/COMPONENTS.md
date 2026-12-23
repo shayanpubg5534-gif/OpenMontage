@@ -12,11 +12,30 @@ and are copied/promoted into `kit/` when a second episode needs them.
 | Component | Where | Use |
 |---|---|---|
 | `assemble`, `Scene`, `RESOLUTIONS` | `kit/assemble.py` | build a cache-friendly HyperFrames `index.html`; per-clip zoom for 540p/1080p/1440p |
-| `caption_layer` | `kit/captions.py` | HyperFrames-native word-highlight captions (approved pilot look) |
+| `caption_layer` | `kit/captions.py` | HyperFrames-native word-highlight captions in the approved look (`presets/captions.json`); `style="pilot"` draws the 2026-11 pilot look |
 | `narrate.py` | `scripts/narrate.py` | per-line Kokoro TTS (content-addressed cache), Whisper words, caption pages, SRT, audio check |
 | `render.py` (`plan`, `scene`, `range`, `render`) | `scripts/render.py` | scene-cached chunk renders; `range --start --end` for preview clips. Cache keys follow asset references through CSS/JS/HTML; stale HyperFrames locks (dead pid) are removed and orphaned renders of the workspace stopped before rendering (`--keep-orphans` to only report); each chunk runs under a watchdog; `--isolate` renders scene-aligned chunks from reduced documents in parallel HyperFrames slots (verified against the full document by `scripts/isolate_check.mjs`, full-document fallback), `--jobs N` now runs N chunks at once |
 | `L`, `W`, `WE` | episode `timeline.py` | line windows and Whisper word times — **every beat keys to `W(word, line)`** |
-| `sfx.py` | episode `sfx.py` | synthesised original sound design + mix (no music) |
+| `sfx.py` | episode `sfx.py` | synthesised original sound design + mix (Episode 005, no music) |
+
+## Presets, sound and checks (from Episode 006, approved 2026-12-23)
+
+The values live in `presets/`; the code reads them. Rules: STANDARD §3I. Start at `presets/README.md`.
+
+| Component | Where | Use |
+|---|---|---|
+| `captions.json`, `source_tags.json`, `sound.json` | `presets/` | approved caption, source-label and sound values, with reference frames |
+| `draw`, `draw_tag`, `phrase`, `chain`, `sample` | `kit/plate_captions.py` | the approved captions and source labels drawn onto finished frames (numpy, Pillow); page breaks that keep numbers with their units; `python3 kit/plate_captions.py sample OUT.jpg` makes the reference frame |
+| `glide`, `settle`, `sheet`, `soften` | `kit/soft_sound.py` | soft instruments for heavy things that move under speech, and a bus that holds sharp edges |
+| `audit_effects.py` | `scripts/` | each sound event measured against the voice; lists what may stand out |
+| `raw`, `to709`, `from709` | `kit/encode.py` | ffmpeg arguments with the color matrix named (without them RGB is converted with BT.601 and colors drift) |
+| `check_color.py` | `scripts/` | encoded frame against the drawn frame |
+| `check_frames.py` | `scripts/` | stray single frames, freezes and the cuts of a rendered file |
+| `vault.py` | `scripts/` | verified backups to the private repository with a recovery manifest; put, verify, restore |
+| Figure audit (pattern) | `episodes/american-housing-affordability/redevelopment/production/tools/audit_figures.py` | every figure on screen recomputed from the source tables and set against its wording; write one per film |
+| Paper people: `Folk`, `lay`, `clasp`; `Person`, `Stride`, `seat`, `grip`, `draw_pair` | `episodes/american-housing-affordability/redevelopment/production/street/folk.py`, `duo.py` | jointed people for paper-theater worlds: turn, walk along any heading, sit, hold things, join hands |
+| Paper street: `World`, `Sheet`, `Actor`; `Fast` | same folder, `world.py`, `fast.py` (`fast.c`) | sheets, lamps and camera composited in C, about 3 CPU seconds per 1440p frame |
+| Render, back up, assemble | same episode, `street/render.py`, `tools/shelve.py`, `tools/assemble_final.py` | pieces rendered in parallel and resumable; each scanned and backed up as it appears; assembly that waits for pieces still being rendered |
 
 ## Motion kit (series-wide; guide: `skills/creative/epoch-ledger-motion-craft.md`)
 

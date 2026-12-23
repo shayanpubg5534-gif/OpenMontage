@@ -4,12 +4,17 @@
 > "THE EPOCH LEDGER — PRODUCTION RETROSPECTIVE & CREATIVE STANDARDS",
 > `standards/EPOCH_LEDGER_PRODUCTION_RETROSPECTIVE_AND_CREATIVE_STANDARDS.md` in the private repo
 > `shayanpubg5534-gif/openmontage-renders`, branch `claude/pensive-darwin-9kc9yq`. If the repo is not attached or
-> the file is unreadable, request access from the user before proceeding. Episode 1's signature compositions are
-> retired (`direction/used_devices.json`).
+> the file is unreadable, request access from the user before proceeding. Start with its §0A (lessons from Episode 006,
+> what to carry forward, where the presets are). Episode 1's signature compositions are retired
+> (`direction/used_devices.json`).
+>
+> **Then:** [`STANDARD.md`](STANDARD.md) (the rules; §3I for sound, captions, figures, people, endings and rendering),
+> [`presets/`](presets/README.md) (approved caption, label and sound values) and [`COMPONENTS.md`](COMPONENTS.md) (code to
+> reuse). All of it is a foundation to build on, not a limit on better ideas (STANDARD, opening).
 
 Reusable series kit for **The Epoch Ledger** (finance, economics and history documentaries):
 the approved pilot's characters, set pieces, Three.js vault, caption style, narration settings
-and render configuration, plus scripts that turn a narration script into a 1080p30 MP4.
+and render configuration, plus scripts that turn a narration script into a finished 30 fps film.
 
 It is a **series bible + engine, not a new pipeline** (same pattern as `ink-theater/`).
 Episodes run on the `animation` pipeline with `render_runtime: hyperframes`, atelier
@@ -38,6 +43,7 @@ approved 2026-11-24). Its builder reproduces the approved composition byte-for-b
 | `kit/scene_plan.py` | Mandatory shot plan + validator (shot size, technique, graphics, guides consulted; `"direction": 2` adds world, acting, transition_in) |
 | `kit/assets/` | CC0 textures (Poly Haven) with a per-asset licence register `LICENSES.md` |
 | `scripts/still.mjs` | 1920×1080 still of a page (style frames for approval) |
+| `scripts/check_frames.py`, `check_color.py`, `audit_effects.py`, `vault.py` | Checks for rendered files (stray and frozen frames, colors, effects against the voice) and verified backups |
 | `scripts/motion_demo.py` | 30 s reference composition showing every motion helper |
 | `kit/data/` | Natural Earth country shapes (world-atlas, ISC; Natural Earth public domain) — `LICENSES.md` |
 | `COMPONENTS.md` | **Component index** — every reusable character, set, overlay and 3D world with where it lives; check it first, update it with every new component |
@@ -50,7 +56,8 @@ approved 2026-11-24). Its builder reproduces the approved composition byte-for-b
 | `kit/captions.py` | HyperFrames-native word-highlight captions, visually matching the approved Remotion caption pass |
 | `kit/theme.css` | Palette, Fraunces/Inter type, base layout classes |
 | `kit/assemble.py` | `Scene` + `assemble()` → a cache-friendly `index.html` (per-scene regions) |
-| `config/production.json` | Narration, captions, render settings, palette (single source of truth) |
+| `config/production.json` | Narration, render settings, palette (single source of truth) |
+| `presets/` | Approved caption, source-label and sound values with reference frames (single source for these) |
 | `scripts/narrate.py` | Script lines → Kokoro narration → Whisper words → caption pages + SRT |
 | `scripts/render.py` | Scene-cached chunk renders, previews, no-re-encode assembly |
 | `scripts/vendor.sh` | Fetch GSAP, Three.js and fonts into a workspace |
@@ -65,7 +72,7 @@ Generated media (narration WAV, renders, caches) lives in `projects/<slug>/` (gi
 - **2–3 documentaries per week**, 8–10 minutes each; 12–13 minutes only when the topic needs
   deeper explanation, historical context or detailed storytelling. Never add filler.
 - **Priorities:** visual quality, factual accuracy, storytelling, audience retention.
-- **Output:** 1920×1080 at 30 fps by default; 2560×1440 optional (not default until benchmarked).
+- **Output:** native 2560×1440 at 30 fps for delivery (Episodes 005 and 006); 1080p for drafts and review copies.
 - **Cost:** free local tools only; no paid APIs; avoid unnecessary AI usage.
 - Reuse kit components, but re-stage them so episodes never look repetitive
   (`skills/creative/epoch-ledger.md` → "Reuse without repetition").
@@ -87,10 +94,12 @@ Generated media (narration WAV, renders, caches) lives in `projects/<slug>/` (gi
 - **Narration:** Kokoro `bm_george`, speed 0.95, one TTS call per script line, edge silence
   trimmed, 0.30 s breaths, 0.10 s lead, 0.70 s tail, −16 LUFS.
 - **Captions:** Whisper `small.en` word times, clause-level pages (≤ 6 words, never split a
-  sentence's one-word tail), Inter 700 46 px, `#F8FAFC` text, `#f2c66d` active word with glow,
-  `rgba(20,33,61,0.82)` box, 60 px from the bottom.
-- **Output:** 1920×1080, 16:9, 30 fps, H.264 `yuv420p` (HyperFrames `looks` = CRF 16), AAC
-  48 kHz, `+faststart`, no watermark. Optional 2560×1440: build with `EPOCH_RESOLUTION=1440p`
+  sentence's one-word tail), drawn from `presets/captions.json`: Inter Bold 52 px (69 at 1440p) on a dark plate, spoken
+  words near white, the current word gold with an underline, upcoming words bright, 60 px from the bottom.
+- **Sound:** the voice leads; music and ambience are allowed under it; effects are few and soft (`presets/sound.json`,
+  STANDARD §3I.1).
+- **Output:** 16:9, 30 fps, H.264 `yuv420p` BT.709 (matrix named in every conversion, `kit/encode.py`), AAC
+  48 kHz, `+faststart`, no watermark. The HyperFrames builder drafts at 1920×1080; for the 2560×1440 delivery build with `EPOCH_RESOLUTION=1440p`
   (`kit.assemble(resolution="1440p")` sizes the root to 2560×1440 and zooms each top-level clip
   4/3 so vectors, text and the 3D canvas re-rasterise at full resolution; HyperFrames' `--resolution` upscale rejects the
   non-integer factor). `render.py` checks the output size against the composition.
@@ -110,9 +119,9 @@ python epoch-ledger/scripts/render.py render  projects/<slug>/hyperframes -o pro
 ```
 
 Caption engine is chosen in `config/production.json → captions.engine`:
-`remotion` (the approved pilot path: `remotion_caption_burn` with `remotion_burn_inputs`, then
-the `yuv420p` re-encode) or `hyperframes` (`kit/captions.py`, same look, rendered with the
-scenes — no extra pass and no re-encode).
+`hyperframes` (`kit/captions.py`, the approved look, rendered with the scenes) is the default. A renderer that writes its
+own frames uses `kit/plate_captions.py`, which draws the same look. `remotion` (`remotion_caption_burn` with
+`remotion_burn_inputs`, then the `yuv420p` re-encode) reproduces the 2026-11 pilot only.
 
 To re-render the approved pilot: `bash epoch-ledger/scripts/vendor.sh WS`, copy
 `hyperframes.json`/`package.json` and the narration WAV into `WS`, then

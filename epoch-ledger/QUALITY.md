@@ -3,6 +3,14 @@
 The rules live in **[`STANDARD.md`](STANDARD.md)**, the authoritative production standard. This file is the
 checklist to run before asking for approval. It adds no creative rules of its own.
 
+## Before planning
+- [ ] Read §0A of the production retrospective, STANDARD §3I and `presets/README.md`; the episode notes name the preset
+      revisions used and any departure with its reason.
+- [ ] The treatment names the ending: the image or question it returns to, the last action, the spoken sign-off and the end
+      screen, all inside the planned length (§3I.6).
+- [ ] A pilot passage (narration, one effect, one cut, movement, a dense caption or figure) is approved at phone width and
+      normal speed before the chapters are built.
+
 ## Before building
 - [ ] `treatment.json` written (STANDARD §3A) and `python -m kit.treatment episodes/<slug>/treatment.json` reports no
       errors: thesis, through-line, worlds, and per sequence at least two concepts (one the literal baseline) with the
@@ -27,8 +35,10 @@ checklist to run before asking for approval. It adds no creative rules of its ow
 ## Before asking for approval
 - [ ] Facts are sourced; illustrative figures and fictional companies are labelled (§2.1–2.2).
 - [ ] Key figures are big enough and on screen long enough to read (§2.3); frames are not overcrowded (§3).
-- [ ] Captions are in the approved gold-highlight style, the caption band is clear, and `scripts/layout_check.mjs`
-      is clean (§2.4).
+- [ ] Captions match `presets/captions.json` (compare with the reference frame in `presets/`), the caption band is clear,
+      and `scripts/layout_check.mjs` is clean (§2.4). Source labels fit on one or two short lines and touch nothing (§3I.2).
+- [ ] Every figure on screen was recomputed from the source tables by a script, and its words fit it: "nearly", "over",
+      "about", combined or average, which year, which group (§3I.3).
 - [ ] Continuity of characters, objects and indicators (§2.5).
 - [ ] `node epoch-ledger/scripts/qc.mjs WS/index.html --video OUT.mp4` passes: determinism, no
       black/flash/frozen frames, loudness in range (§2.6).
@@ -38,6 +48,16 @@ checklist to run before asking for approval. It adds no creative rules of its ow
       intersections, foot sliding, continuity). Automated gates are necessary, not sufficient.
 - [ ] Watched the render with sound and muted. The story is followable, and key moments land on their words
       (§3).
+
+## The exported file (STANDARD §3I.7: run on the file that will be delivered)
+- [ ] `scripts/check_frames.py`: no stray or frozen frames that are not intended, and the cuts match the edit list. Look at
+      the frames on both sides of every cut and join.
+- [ ] Frame count, length, 2560×1440, 30 fps, BT.709; `scripts/check_color.py` against a drawn frame.
+- [ ] Effects measured with `scripts/audit_effects.py`; the flagged moments heard in the mix. Loudness and true peak
+      measured on the decoded AAC as well as on the master.
+- [ ] Captions follow the voice at the start, middle and end; the last frames and the end screen are there.
+- [ ] Backups verified by checksum; the master restored from backup and identical byte for byte.
+- [ ] The report separates what was measured, what was looked at, and what still needs a person to watch or hear.
 
 ## First viewing (STANDARD §3B: watch at normal speed, start to finish, without pausing)
 `python -m kit.pacing film MAP.json OUT.mp4` reports picture changes, holds, motion and reading time. It is a
@@ -122,7 +142,7 @@ each question in the report. A "no" needs a fix or a stated reason.
 - [ ] **Economy:** does every element serve the story? Is anything spectacle or filler?
 
 ## Asset policy (unchanged)
-- Free local tools only, with no paid APIs; there is no background music.
+- Free local tools only, with no paid APIs. Music is original, made with free tools, or cleared; its source is recorded.
 - CC0 or public-domain assets come from the approved hosts: Poly Haven, ambientCG, Kenney, Quaternius and
   Wikimedia Commons (PD/CC0 checked per file).
 - Every downloaded asset gets its own row in `kit/assets/LICENSES.md` in the same commit. A test checks the register.

@@ -4,7 +4,8 @@
   "how-banks-create-money": "the double-entry ink line",
   "p11-test": "the sealed vault beside the new deposit",
   "p13-storyboard": "the gold thread of one family's loan",
-  "is-the-ai-bubble-bigger-than-the-dot-com-bubble": "the dark strand that lights"
+  "is-the-ai-bubble-bigger-than-the-dot-com-bubble": "the dark strand that lights",
+  "american-housing-affordability": "the row of stones to the front door: years of saving walked one by one"
  },
  "metaphors": {
   "sealed vault": [
@@ -52,6 +53,27 @@
   ],
   "the forecast tower of light": [
    "is-the-ai-bubble-bigger-than-the-dot-com-bubble"
+  ],
+  "the paper-theater street of one town": [
+   "american-housing-affordability"
+  ],
+  "the wall of monthly payments between a family and a house": [
+   "american-housing-affordability"
+  ],
+  "stepping stones as years of saving": [
+   "american-housing-affordability"
+  ],
+  "the house that slides away as they reach for it": [
+   "american-housing-affordability"
+  ],
+  "the zoning map as a street of missing houses": [
+   "american-housing-affordability"
+  ],
+  "the couple who watch a house move farther away": [
+   "american-housing-affordability"
+  ],
+  "paper blocks of income stacked against a house price": [
+   "american-housing-affordability"
   ]
  }
 }

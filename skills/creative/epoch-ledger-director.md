@@ -11,6 +11,9 @@ and only then to work out how to build it.
 - `epoch-ledger/STANDARD.md` §3A is the rule; this guide is how to work to it.
 - The references in `epoch-ledger/direction/` (visual language, concept notes) and the medium notes below are
   starting points, not restrictions.
+- Before a new film, read §0A of the production retrospective (route: top of `epoch-ledger/README.md`) and STANDARD §3I.
+  They hold what earlier films taught. Treat them as a foundation: question them with a reason, and improve them when a
+  better way is proven and approved (STANDARD §5, step 8).
 - Invent whenever the subject benefits. Choose the concept first, then the means: our assets never decide the
   direction. If the best idea needs something we do not have, plan to build it, or scale it to what is achievable
   and say so.
@@ -74,7 +77,16 @@ and only then to work out how to build it.
 ## 3. Characters: acting within the artwork's range
 Characters must do story work. Every acting beat names who, wants, does and feels.
 
-**What our art can do (Open Peeps 2.5D, P10–P12):**
+Two approved kinds of people (`config/capabilities.json`). Choose per film, never mix them in one, and design new
+individuals for each subject:
+- **Open Peeps 2.5D** (`kit/peeps.py`) for illustrated sets built in HyperFrames; what it can do is listed below.
+- **Jointed paper people** (Episode 006, `street/folk.py` and `duo.py`) for paper-theater worlds: they turn, walk along any
+  heading, sit, grip and join hands. Choose them when a person has to act through the whole body.
+
+A recurring person keeps one design from the first scene to the last. Test a walk, a turn, a grip and a close view before
+building scenes on a character; replacing one after the film is built means rendering every scene it appears in.
+
+**What Open Peeps can do (P10–P12):**
 - poses from the artist's bodies (standing, seated, busts with a mug, phone, laptop or paper);
 - jointed forearm and wrist gestures on rigged poses;
 - weight shifts and posture through rotation about the feet;
