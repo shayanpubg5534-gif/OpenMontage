@@ -10,7 +10,9 @@ into the picture, bend a wrist, close a hand.
 Axes: x right, y up, z away from the camera, metres. A heading of 0 looks at the camera, 90 degrees looks to the right of
 the picture, 180 looks away. A local frame is a matrix whose columns are the person's own right, up and forward.
 """
+import atexit
 import math
+import sys
 
 import numpy as np
 import skia
@@ -146,7 +148,13 @@ _N = 40
 _BUF = np.zeros((_N, _N, 4), np.uint8)
 _SURF = skia.Surface(_BUF)
 _WHITE = skia.Paint(AntiAlias=True, Color=skia.ColorWHITE)
-FAULTS = {'simplify': 0, 'op': 0, 'kept': 0}
+FAULTS = {'simplify': 0, 'op': 0, 'kept': 0}                                                 # 'kept' is an outline no way could merge: render.py reports it
+
+
+@atexit.register
+def _report():
+    if FAULTS['kept']:
+        print('OUTLINES KEPT AS THEY WERE: %d' % FAULTS['kept'], file=sys.stderr)
 
 
 def _mask(p, b):
@@ -186,9 +194,73 @@ def simp(p):
             if _same(m, r, b):
                 return r
         FAULTS['simplify'] += 1
+    r = _pieces(_contours(p), p)
+    if r is not None:
+        return r
     FAULTS['kept'] += 1
     p.setFillType(skia.PathFillType.kWinding)
     return p
+
+
+def _contours(p):
+    out, cur = [], []
+    for v, pts in p:
+        if v == skia.Path.kMove_Verb:
+            cur = [pts[0]]
+        elif v == skia.Path.kLine_Verb:
+            cur.append(pts[1])
+        elif v == skia.Path.kClose_Verb and len(cur) > 2:
+            out.append(np.array([(q.x(), q.y()) for q in cur]))
+            cur = []
+    return out
+
+
+def _path(us):
+    p = skia.Path()
+    for u in us:
+        p.addPoly([skia.Point(float(x), float(y)) for x, y in u], True)
+    return p
+
+
+def _blocks(us, n):
+    rs = [skia.Simplify(_path(us[i:i + n])) for i in range(0, len(us), n)]
+    while len(rs) > 1:
+        rs = [skia.Op(rs[i], rs[i + 1], skia.PathOp.kUnion_PathOp) if i + 1 < len(rs) else rs[i] for i in range(0, len(rs), 2)]
+    return rs[0]
+
+
+def _one(us):
+    b = skia.OpBuilder()
+    for u in us:
+        b.add(_path([u]), skia.PathOp.kUnion_PathOp)
+    return b.resolve()
+
+
+def _pieces(ps, raw):
+    """One outline out of many small polygons, by the first of six ways whose result is what went in; None if none is."""
+    if not ps:
+        return None
+    b = raw.getBounds()
+    m = _mask(raw, b)
+    grid = lambda k: [np.round(u * k) / k for u in ps]
+    for fn in (lambda: _blocks(ps, 48), lambda: _blocks(ps, 17), lambda: _blocks(grid(16), 48), lambda: _blocks(grid(8), 31), lambda: _one(ps), lambda: _one(grid(16))):
+        try:
+            r = fn()
+        except RuntimeError:
+            r = None
+        if r is not None and _same(m, r, b):
+            return r
+        FAULTS['simplify'] += 1
+    return None
+
+
+def merge(ps):
+    """One outline out of many small polygons (screen points, all wound the same way). In blocks, then the blocks: quicker
+    than one big Simplify, and it does not choke on the seams."""
+    ps = [np.asarray(u, float) for u in ps]
+    raw = _path(ps)
+    r = _pieces(ps, raw)
+    return simp(raw) if r is None else r
 
 
 def op_(a, b, how):
@@ -878,18 +950,10 @@ class Folk:
         vis = np.sum(nr * flip * (eye - mid), -1) / (np.linalg.norm(nr, axis=-1) * np.linalg.norm(eye - mid, axis=-1) + 1e-12)
 
         def quads(mask):
-            p = skia.Path()
-            a_, b_, c_, d_ = q2[:-1, :-1][mask], q2[:-1, 1:][mask], q2[1:, 1:][mask], q2[1:, :-1][mask]
-            for u in zip(a_, b_, c_, d_):
-                u = np.array(u)
-                if area(u) < 0:
-                    u = u[::-1]
-                p.addPoly([skia.Point(float(x), float(y)) for x, y in u], True)
+            us = list(np.stack([q2[:-1, :-1][mask], q2[:-1, 1:][mask], q2[1:, 1:][mask], q2[1:, :-1][mask]], 1))
             if crown is not None:
-                u = hull(crown)
-                p.addPoly([skia.Point(float(x), float(y)) for x, y in (u if area(np.array(u)) >= 0 else u[::-1])], True)
-            r = simp(p)
-            return r if r is not None else p
+                us.append(np.array(hull(crown)))
+            return merge([u if area(u) >= 0 else u[::-1] for u in us])
         crown = q2[-1] if float((eye - q3[-1].mean(0)) @ B[:, 1]) > 0 else None
         allh = quads(np.ones(vis.shape, bool))
         it.append(('fill', allh, dark(hair, 0.80), 0.25))

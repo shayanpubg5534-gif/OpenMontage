@@ -401,8 +401,10 @@ class Nation(USMap):
         lightup(self, [(x, z, a, 0.88) for (x, z), a in zip(W, lit)])
         out = t - T_CLU + 0.1
         self.print(0.250, 0.205, 0.44, 0.150, [('RENTAL HOUSES, WHOLE COUNTRY', 0.041, STEN, INK, 0.34), ('EACH HOUSE = 1 IN 100  \u00b7  JUNE 2022', 0.030, INTER, INK, 0.76)], d=t - C1 + 0.1, slide=-0.6, out=out)
-        self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT 3%', 0.095, STEN, TEAL, 1.15, 0.38), ('OF THE NATION\u2019S SINGLE-FAMILY RENTALS', 0.029, INTER, CREAM, 0.9, 0.80)] if t > T_3 - 0.1 else
-                   [('32 OWNERS', 0.080, STEN, TEAL, 1.05, 0.38), ('NEARLY 450,000 HOMES' if t > T_450 - 0.3 else 'MORE THAN 1,000 HOMES EACH', 0.031, INTER, CREAM, 0.9, 0.80)], d=t - T_32 + 0.3, on=t - (T_3 - 0.1 if t > T_3 - 0.1 else T_32), out=out)
+        row = ((T_3 - 0.1, 'ABOUT 3%', 0.095, 'OF THE NATION\u2019S SINGLE-FAMILY RENTALS', 0.029), (T_450 - 0.3, 'NEARLY 450,000', 0.070, 'HOMES COMBINED, ALL 32 OWNERS', 0.034),
+               (T_32, '32 OWNERS', 0.080, 'MORE THAN 1,000 HOMES EACH', 0.034))                    # each, then together, then as a share
+        t0, big, sb, small, ss_ = next((r for r in row if t >= r[0]), row[-1])
+        self.board(0.755, 0.185, 0.42, 0.235, [(big, sb, STEN, TEAL, 1.15 if t0 > T_450 else 1.05, 0.38), (small, ss_, INTER, CREAM, 0.95, 0.80)], d=t - T_32 + 0.3, on=t - t0, out=out)
         flag(self, ax, az, 'ATLANTA', 0.95, t - T_CLU - 0.25, cap=0.24)
         return self.done(f)
 
@@ -734,8 +736,8 @@ class Scene:
 
 
 TAG = [(757.7, C1 - 0.1, 'ILLUSTRATION', 'Large investors in rental houses  \u00b7  GAO'),
-       (C1 + 0.2, T_CLU, 'MEASURED', 'Owners of more than 1,000 single-family rentals  \u00b7  GAO'),
-       (T_ATL, T_SIX - 0.5, 'MEASURED', 'Large institutional investors, Atlanta, 2022  \u00b7  GAO'),
+       (C1 + 0.2, T_CLU, 'MEASURED', 'Owners of 1,000+ homes  \u00b7  Urban Institute, via GAO'),
+       (T_ATL, T_SIX - 0.5, 'MEASURED', 'Large investors, Atlanta, 2022  \u00b7  Urban Institute, via GAO'),
        (T_SIX, C2 - 0.1, 'MEASURED', 'Six metro areas examined, 2024; not nationwide  \u00b7  GAO'),
        (C2 + 0.1, C3 - 0.1, 'ILLUSTRATION', 'Findings of the research GAO reviewed'),
        (C3 + 0.1, 859.0, 'MODEL', 'Median new-home price in years of median household income  \u00b7  Census')]

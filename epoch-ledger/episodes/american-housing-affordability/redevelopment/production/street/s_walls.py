@@ -37,7 +37,7 @@ class Scene(World):
         m, f = self.man, self.woman
         # he steps up to the wall when it drops; she follows; both step back when it returns
         t = T_DROP + 0.9
-        m.walk(-1.22, t, step=0.34, tstep=0.50)
+        m.walk(-1.155, t, step=0.34, tstep=0.50)
         f.walk(-1.86, t + 0.35, step=0.33, tstep=0.50)
         m.walk(-1.95, T_BACK + 1.2, step=0.26, tstep=0.55, yaw=0.72)
         f.walk(-2.62, T_BACK + 1.5, step=0.26, tstep=0.55, yaw=0.72)
@@ -61,8 +61,8 @@ class Scene(World):
             a.look(T_41 + 0.2 + k, open=0.05, worry=0.95, smile=-0.6, brow=0.2)
 
         def touch(t, po):                                                    # his hand goes to the first wall as he looks up
-            u = ss((t - T_OTHER - 0.55) / 0.55) * (1 - ss((t - T_OTHER - 2.15) / 0.75))         # a touch, and his hand comes away
-            return (W1[0] - 0.045, 1.36, u, (-0.35, -1.0), dict(z=-0.20, hand=(0.10, 1.0, 0.0), palm=(1.0, -0.10, 0.0), curl=0.05, spread=0.55)) if u > 0 else None
+            u = ss((t - T_OTHER - 0.45) / 0.85) * (1 - ss((t - T_OTHER - 2.15) / 0.75))         # a touch, and his hand comes away
+            return (W1[0] + 0.002, 1.36, u, (-0.35, -1.0), dict(z=-0.20, hand=(0.10, 1.0, 0.0), palm=(1.0, -0.10, 0.0), curl=0.05, spread=0.55)) if u > 0 else None
         m.hands['near'] = touch
 
         def close(t, po):                                                    # hers to her collar when it comes back
@@ -238,7 +238,7 @@ class Scene(World):
 TAG = [
     (387.6, T_OTHER - 0.3, 'ILLUSTRATION', 'Principal and interest as a share of median household income  \u00b7  Census, FHFA'),
     (T_OTHER, T_BACK - 0.3, 'MEASURED', 'Median new-home price in years of median household income  \u00b7  Census'),
-    (T_BACK, T_63 + 2.0, 'MEASURED', 'Repeat-sales house price index; average purchase rates  \u00b7  FHFA'),
+    (T_BACK, T_63 + 2.0, 'MEASURED', 'All-transactions house price index; average purchase rates  \u00b7  FHFA'),
     (T_63 + 2.4, 456.2, 'ILLUSTRATION', 'The same loan, 2020 and 2025 average rates; sheet heights to scale  \u00b7  FHFA'),
 ]
 

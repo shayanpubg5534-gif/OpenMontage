@@ -54,7 +54,7 @@ def main():
         n = frames(tmp) if r.returncode == 0 else 0
         if n:
             os.replace(tmp, dst)
-        print(time.strftime('%H:%M:%S'), name, i, k, n, 'frames', '%.0f s' % (time.time() - t), '' if n else 'FAILED ' + r.stderr[-600:], flush=True)
+        print(time.strftime('%H:%M:%S'), name, i, k, n, 'frames', '%.0f s' % (time.time() - t), ' '.join(l for l in r.stderr.splitlines() if l.startswith('OUTLINES')) if n else 'FAILED ' + r.stderr[-600:], flush=True)
     with ThreadPoolExecutor(jobs) as ex:
         list(ex.map(one, todo))
     print('DONE', flush=True)

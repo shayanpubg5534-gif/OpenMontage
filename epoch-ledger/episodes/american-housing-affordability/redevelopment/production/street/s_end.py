@@ -338,17 +338,19 @@ class Walls(SW.Scene):
         self.s.look(T['sin'], pitch=0.42, gy=0.85, brow=0.8, open=0.25, worry=0.5, smile=-0.3)
         self.s.look(T['rate'] + 0.6, open=0.0, worry=0.9, smile=-0.5, slump=0.3)
 
-    def sign(self, x, h, big, small, col, a, sub=None, sa=1.0):
-        """A figure over a wall, what it is a share of, and what is counted in it."""
-        if a <= 0.01:
+    def sign(self, x, h, big, small, col, a, sub=None, sa=1.0, ssz=0.100, fold=0.0):
+        """A figure over a wall, what it is a share of, and what is counted in it. fold: the dark board folds down flat onto the wall, 1: gone."""
+        if a <= 0.01 and not 0 < fold < 1:
             return
         z = SW.Z0 - 0.03
         y = 0.15 if sub else 0.0
-        self.rect(z, x - 0.76, x + 0.76, h + 0.14, h + 0.80 + y, (20, 24, 32), r=0.04, light=0.92)
+        self.rect(z, x - 0.76, x + 0.76, h + 0.14, h + 0.14 + (0.66 + y) * (1 - fold), (20, 24, 32), r=0.04, light=0.92)
+        if a <= 0.01:
+            return
         self.lamps(big, x, h + 0.42 + y, z - 0.01, 0.27, col, g=1.2 * a)
         self.lamps(small, x, h + 0.235 + y, z - 0.01, 0.100, CREAM, font=INTER, g=0.95 * a, track=0.03)
         if sub:
-            self.lamps(sub, x, h + 0.215, z - 0.01, 0.100, col, font=INTER, g=0.95 * a * sa, track=0.02)
+            self.lamps(sub, x, h + 0.215 - 0.9 * (ssz - 0.100), z - 0.01, ssz, col, font=INTER, g=0.95 * a * sa, track=0.02)
 
     def frame(self, f):
         t = f / FPS
@@ -368,28 +370,32 @@ class Walls(SW.Scene):
         self.ground(E, walk=(1.0, -5.0))
         self.house('h', 5.15, 5.4, 'cream', t=t, gain=0.80)
         self.fence(3.3, -14, 2.0, col=(196, 200, 190))
+        g = ss((t - KC - 0.5) / 0.4)
+        # each wall says its own year: they do not reach 2025 at the same moment
+        off = ss((t - T['one'] + 1.25) / 0.35)                                                   # a household's figure: its lamps go out and the board folds away before the single earner comes
+        down = ein(clamp((t - T['one'] + 0.90) / 0.60), 2.0)
+        bill = lambda: self.sign(2.18, hp, '%d%%' % round(p), 'OF INCOME, 1981' if u < 0.02 else 'OF INCOME, 2025' if u > 0.98 else 'OF INCOME', AMBER if u < 0.5 else TEAL, g * (1 - off), sub='LOAN PAYMENT', fold=down)
         self.wall(*SW.W2, hp, 'p', ('MONTHLY', 'PAYMENT'), (186, 104, 78), 1.0)
         more = ss((t - T['sin'] + 0.25) / 1.0)
         he1 = lerp(he, 11.5 * SW.YR, more)
         self.wall(*SW.W1, he1, 'e', ('MONEY TO', 'GET IN'), (122, 128, 140), 0.5)
         if more > 0:                                                                          # the part a single earner adds
             self.rect(SW.Z0 - 0.015, SW.W1[0] - 0.02, SW.W1[1] + 0.02, 9.5 * SW.YR, he1 + 0.06, (214, 96, 66), edge=0.6, light=0.85, shadow=None)
-            self.ink('ONE EARNER', sum(SW.W1) / 2, 9.5 * SW.YR + 0.17, SW.Z0 - 0.03, 0.155, (255, 244, 226), light=1.0, a=more, maxw=SW.W1[1] - SW.W1[0] - 0.16)
-        g = ss((t - KC - 0.5) / 0.4)
-        off = ss((t - T['one'] + 1.0) / 0.45)                                                    # a household's figure: its lamp goes out before the single earner comes
-        self.sign(2.18, hp, '%d%%' % round(p), 'OF INCOME', AMBER if u < 0.5 else TEAL, g * (1 - 0.92 * off), sub='LOAN PAYMENT')
-        # its own year: this wall still stands at 1981 while the other has already come down to 2025; none while it counts
-        self.sign(-0.06, he1, '%.1f' % lerp(yrs, 11.5, more), 'YEARS TO SAVE', AMBER if v < 0.5 else CORAL if more > 0.5 else TEAL, g,
-                  sub='IN 1981' if v < 0.5 else 'IN 2025', sa=max(1 - ss(v / 0.04), ss((v - 0.97) / 0.03)) * max(1 - ss(more / 0.04), ss((more - 0.97) / 0.03)))
+            self.ink('ONE EARNER', sum(SW.W1) / 2, 9.5 * SW.YR + 0.17, SW.Z0 - 0.03, 0.155, (255, 244, 226), light=1.0, a=ss((more - 0.62) / 0.3), maxw=SW.W1[1] - SW.W1[0] - 0.16)
+        if down < 1:
+            bill()
+        wait = ss((t - T['bill'] + 0.35) / 0.4) * (1 - ss((t - T['lon'] + 0.25) / 0.3))          # dimmed while the bill is the story, lit again on "getting in"
+        self.sign(-0.06, he1, '%.1f' % lerp(yrs, 11.5, more), 'YEARS TO SAVE', AMBER if v < 0.5 else CORAL if more > 0.5 else TEAL, g * (1 - 0.55 * wait),
+                  sub='IN 1981' if v < 0.5 else 'IN 2025', sa=max(1 - ss(v / 0.04), ss((v - 0.90) / 0.06)) * max(1 - ss(more / 0.04), ss((more - 0.97) / 0.03)), ssz=0.128)
         L = (0.80, 0.76, 0.70)
         for a, z in ((self.woman, 0.12), (self.man, 0.0)):
             a.draw(self, t, z, light=L, rim=0.6)
         if t > T['one'] - 1.2:
             self.s.draw(self, t, -0.10, light=L, rim=0.6)
         if t < T['rate'] - 0.5 + LEAVE:
-            s = '1981' if u < 0.01 else '2025' if u > 0.99 else 'TO 2025'                    # no single year while the bill counts down
+            s = '1981' if u < 0.01 else '2025' if v > 0.90 else '1981 TO 2025'               # one year only when everything on the picture is of that year
             solo = t > T['sin'] - 0.25                                                        # whose figures these are, always beside the year
-            self.board(0.140, 0.225, 0.235, 0.185, [(s, 0.084 if len(s) == 4 else 0.066, STEN, AMBER if u < 0.55 else TEAL, 1.05, 0.36), ('ONE-EARNER HOUSEHOLD' if solo else 'MEDIAN HOUSEHOLD', 0.030, INTER, CORAL if solo else CREAM, 1.1 if solo else 0.95, 0.80)],
+            self.board(0.140, 0.225, 0.235, 0.185, [(s, 0.084 if len(s) == 4 else 0.047, STEN, AMBER if v < 0.55 else TEAL, 1.05, 0.36), ('ONE-EARNER HOUSEHOLD' if solo else 'MEDIAN HOUSEHOLD', 0.030, INTER, CORAL if solo else CREAM, 1.1 if solo else 0.95, 0.80)],
                        d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else t - T['sin'] + 0.25 if solo else 9, out=t - T['rate'] + 0.5)
         if t < T['lon'] + 0.4:                                                                # the bill at the kitchen table had more in it than this wall
             self.print(0.140, 0.435, 0.235, 0.190, [('LOAN PAYMENT ONLY', 0.040, STEN, INK, 0.22), ('THE 35% ALSO COUNTED', 0.027, INTER, RED, 0.55), ('TAX AND INSURANCE', 0.027, INTER, RED, 0.81)],
@@ -658,6 +664,7 @@ class Last(World):
         ink = (255, 246, 228)
         if a > 0:
             b, d = ss((t - (V2 - 0.02)) / 0.45) * out, ss((t - (V2 + 1.70)) / 0.45) * out
+            pb, pd = ss((t - (V2 - 0.20)) / 0.35) * out, ss((t - (V2 + 1.18)) / 0.50)                # the plate is in place before the words on it
             c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.DropShadow(0, 4, 15, 15, skia.Color4f(20 / 255, 20 / 255, 40 / 255, 0.75).toColor())))
             c.save()
             z = 1.03 - 0.03 * a
@@ -671,7 +678,7 @@ class Last(World):
             x0 = 960 - sum(ww) / 2
             c.restore()
             # the spoken line, on the captions' dark plate: it crosses treetops and pale sky
-            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0 - 30, 318, x0 + ww[0] + ww[1] * d + 30, 404), 12, 12), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(0.03, 0.05, 0.10, 0.86 * b)))
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x0 - 30, 318, x0 + ww[0] + ww[1] * pd + 30, 404), 12, 12), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(0.03, 0.05, 0.10, 0.86 * pb)))
             self.line(c, self.f_line, s1, 52, x0, 379, ink, b, track=0.03, align='l')
             self.line(c, self.f_line, s2, 52, x0 + ww[0], 379, ink, d, track=0.03, align='l')
         if e > 0:

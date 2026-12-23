@@ -216,9 +216,8 @@ class Street(World):
         for kind, a, b, t0, z, seed in rows:
             q = Actor(kind, a, seed, yaw=0.7 if a < b else -0.7)
             d = 1 if a < b else -1
-            q.walk(b, t0, step=0.44 if abs(b - a) > 4 else 0.38, tstep=0.40)
+            te = q.walk(b, t0, step=0.44 if abs(b - a) > 4 else 0.38, tstep=0.40)
             q.look(500, yaw=0.8 * d, body=0.7 * d, gx=0.3 * d, smile=0.2)
-            te = q.walks[-1][0].t_end
             q.look(te - 0.2, pitch=0.10, gy=0.2, smile=0.0, brow=0.3)
             q.look(max(te, T_LIST) + 0.1, worry=0.55, smile=-0.35)
             q.look(T_HOW + 0.1 * seed, yaw=-0.35 * d, gx=-0.5 * d, pitch=0.0, T=0.5)
