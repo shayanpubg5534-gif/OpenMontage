@@ -72,7 +72,7 @@ class Scene(World):
         u = ss((t - T_25 + 1.0) / 1.3)                                             # 1987 becomes 2025 around them
         bill = ss((t - T_PAY + 0.9) / 1.0)
         self.start(self.path([(550.6, (-0.75, 1.50, -8.2), 0.92, 0.470), (T_29 + 1.5, (0.05, 1.50, -7.6), 0.92, 0.455), (T_PAY - 1.4, (0.10, 1.50, -7.4), 0.92, 0.450, 'lin'),
-                              (T_PAY + 0.4, (-0.75, 1.50, -5.9), 0.92, 0.425), (CUT, (-0.75, 1.50, -5.7), 0.92, 0.418, 'lin')], t))
+                              (T_PAY + 0.4, (-1.05, 1.50, -6.3), 0.92, 0.455), (CUT, (-1.05, 1.50, -6.1), 0.92, 0.450, 'lin')], t))
         E = self.era('1987', '2025', u)
         self.sky(E, sun=0.30, t=t)
         self.hills(E)
@@ -135,17 +135,18 @@ class Scene(World):
         return draw
 
     def statement(self, t):
-        """A month of their income as a strip of 20 notes; the payment takes 14%, then 17.5% of it. Clear of their faces."""
+        """A month of their income as a strip of 20 notes; the payment takes 14%, then 17.5% of it. In the sky over
+        them, clear of their faces and of the house and its door."""
         th, W, H, k = self.th, self.W, self.H, self.k
         d_ = t - T_PAY + 0.35
         e = settle(d_, 0.45)
-        X0, X1, Y0, hh = 0.425 * W, 0.975 * W, (0.140 - 0.5 * (1 - e)) * H, 0.225 * H
+        X0, X1, Y0, hh = 0.030 * W, 0.560 * W, (0.140 - 0.5 * (1 - e)) * H, 0.200 * H
         r = skia.Rect.MakeLTRB(X0, Y0, X1, Y0 + hh)
         p = skia.Path()
         p.addRoundRect(r, 8 * k, 8 * k)
         sh = 14.0 + 3.5 * ss((t - T_17 + 0.25) / 0.55) if t > T_14 - 0.3 else 0.0
         show = ss((t - T_14 + 0.15) / 0.4)
-        bx0, bx1, by0, by1 = X0 + 0.025 * W, X1 - 0.025 * W, Y0 + 0.095 * H, Y0 + 0.165 * H
+        bx0, bx1, by0, by1 = X0 + 0.025 * W, X1 - 0.025 * W, Y0 + 0.084 * H, Y0 + 0.147 * H
         cut = bx0 + (bx1 - bx0) * sh / 100 * show
 
         def d(c):
@@ -162,12 +163,12 @@ class Scene(World):
                 c.drawLine(x, by0, x, by1, th.flat((0.05, 0.05, 0.04), 0.35, stroke=1.6 * k))
         th.sheet(d, shadow=(5 * k, 10 * k, 11 * k, 0.45), light=0.98, box=(r.left() - 20, -14, r.right() + 20, r.bottom() + 20))
         L = []
-        n, _ = th.text("ONE MONTH OF INCOME", bx0, Y0 + 0.062 * H, 0.030 * H, font=INTER, wght=None, align='l', track=0.03)
+        n, _ = th.text("ONE MONTH OF INCOME", bx0, Y0 + 0.055 * H, 0.030 * H, font=INTER, wght=None, align='l', track=0.03)
         L.append((n, INK))
         if show > 0.3:
-            v, _ = th.text('ABOUT 14%' if t < T_17 - 0.05 else '17.5%', bx1, Y0 + 0.074 * H, 0.050 * H, font=STEN, wght=800, align='r', track=0.02)
+            v, _ = th.text('ABOUT 14%' if t < T_17 - 0.05 else '17.5%', bx1, Y0 + 0.066 * H, 0.050 * H, font=STEN, wght=800, align='r', track=0.02)
             L.append((v, RED))
-            y_, _ = th.text('PAYMENT  \u00b7  %d' % (2021 if t < T_17 - 0.05 else 2025), bx0, Y0 + 0.207 * H, 0.026 * H, font=INTER, wght=None, align='l', track=0.03)
+            y_, _ = th.text('PAYMENT  \u00b7  %d' % (2021 if t < T_17 - 0.05 else 2025), bx0, Y0 + 0.184 * H, 0.026 * H, font=INTER, wght=None, align='l', track=0.03)
             L.append((y_, RED))
 
         def tx(c):

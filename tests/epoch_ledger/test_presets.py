@@ -38,6 +38,11 @@ def test_pages_keep_numbers_with_units_and_words_with_their_times():
     text = [" ".join(x[2] for x in p["w"]) for p in out]
     assert any("about 4.8 years" in t for t in text), text
     assert all(len(t) <= CAP["page"]["max_chars"] for t in text)
+    a, b = "in 2021 to 17,".split(), "and a half in 2025.".split()
+    out = pc.phrase([{"s": 0.0, "d": 1.2, "w": [w(i, t) for i, t in enumerate(a)]},
+                     {"s": 1.2, "d": 1.5, "w": [w(i + 4, t) for i, t in enumerate(b)]}])
+    text = [" ".join(x[2] for x in p["w"]) for p in out]
+    assert any("17 and a half" in t for t in text), text
 
 
 def test_soft_bus_holds_the_ceilings():

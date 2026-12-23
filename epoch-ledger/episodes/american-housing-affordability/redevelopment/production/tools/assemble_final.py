@@ -33,7 +33,8 @@ import render as R                                           # noqa: E402
 OLD = F.chunks()                                             # the verified chunks of the Dec 22 master
 VC = 'ep006-housing/redevelopment/finalC'
 F.N = 29631
-F.VM, F.VR = VC + '/master_1440p', VC + '/review_1080p'
+TAKE = os.environ.get('FILM_TAKE', '')                       # '_b': a part assembled again (backups are never overwritten)
+F.VM, F.VR = VC + '/master_1440p' + TAKE, VC + '/review_1080p' + TAKE
 EDGE = {'c5': (19446, 25788), 'c6': (25789, 29630)}             # chapter 6 now opens on its first new scene
 F.PARTS = [(n, *EDGE.get(n, (a, b)), t.replace('16:06', '16:28')) for n, a, b, t in F.PARTS]
 F.captions.READABLE = F.tags.READABLE = True
@@ -46,6 +47,8 @@ L_A2 = os.environ.get('SECTION_A_B', '/dev/shm/w/fin/section_a_b/work/2560x1440'
 A_THIRD = {14, 15}                      # and the close shot again: his hair one shade up, against the black of the eave
 L_A3 = os.environ.get('SECTION_A_C', '/dev/shm/w/fin/section_a_c/work/2560x1440')
 L_S = os.environ.get('STREET_DIR', '/dev/shm/w/fin/street')
+STREET_AGAIN = {'pay_04_08.mp4', 'pay_05_08.mp4'}          # Dec 23: the income sign clear of the house and door; "17 and a half" on one page
+L_S2 = os.environ.get('STREET_DIR_B', '/dev/shm/w/fin/street_b')
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
 
@@ -70,7 +73,8 @@ def chunks():
         for i in range(k):
             x, y = R.split(n, i, k)
             p = '%s_%02d_%02d.mp4' % (name, i, k)
-            out.append((f0 + x, y - x, VC + '/1440p/street/' + p, os.path.join(L_S, p)))
+            fo, lo = ('/1440p/street_b/', L_S2) if p in STREET_AGAIN else ('/1440p/street/', L_S)
+            out.append((f0 + x, y - x, VC + fo + p, os.path.join(lo, p)))
     assert all(p[0] + p[1] == q[0] for p, q in zip(out, out[1:])) and out[-1][0] + out[-1][1] == F.N
     return out
 

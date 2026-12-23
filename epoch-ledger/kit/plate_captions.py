@@ -69,7 +69,11 @@ def _together(a, b):
 def phrase(pages, max_chars=None):
     """Page breaks that leave no page ending on a linking word and never part a number from its unit or its hedge."""
     lim = max_chars or CAP['page']['max_chars']
-    P = [{'s': p['s'], 'd': p['d'], 'w': list(p['w'])} for p in pages]
+    P = [{'s': p['s'], 'd': p['d'], 'w': [list(w) for w in p['w']]} for p in pages]
+    ws = [w for p in P for w in p['w']]                      # a transcript's comma in "17, and a half" would part the number
+    for a, *r in zip(ws, ws[1:], ws[2:], ws[3:]):
+        if a[2].endswith(',') and _num(a[2]) and [x[2].lower().strip('.,;:?!') for x in r] == ['and', 'a', 'half']:
+            a[2] = a[2][:-1]
     for i in range(len(P) - 1):
         a, b = P[i]['w'], P[i + 1]['w']
         while len(a) > 1 and b and b[0][0] - a[-1][1] < 700 and (_together(a[-1][2], b[0][2]) or (_bare(a[-1][2]) and a[-1][2].lower() in LINK)):

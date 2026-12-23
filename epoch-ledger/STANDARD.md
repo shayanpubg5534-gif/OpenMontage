@@ -512,6 +512,10 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
      description.
    - Labels, boards and captions never touch each other, a face, a hand or the action. Check the busiest and the brightest
      shots at 360 to 412 px wide.
+   - A hanging sign stays off the house and its door as well. Before the native render, look at one still every three
+     seconds of the whole film with captions and signs drawn; it takes minutes and saves a second render.
+   - A number stays on one caption page with its unit and its fraction. Scan the final pages by script, commas included: a
+     transcript's "17, and a half" once got past the rule and read "to 17," for three seconds.
 3. **A figure says exactly what it counts.**
    - The picture shows the unit, the group and the period, and whether the figure is a total, an average or a share.
    - When the year or the group changes, the old value leaves on the same beat as the new one arrives, or both are labelled.

@@ -209,6 +209,10 @@ def _bound(ws, j):
 def hold_numbers(P):
     """Re-breaks the neighborhood of every page break that parts a number from its unit."""
     P = [dict(p, w=[list(w) for w in p['w']]) for p in P]
+    ws = [w for p in P for w in p['w']]                                          # the transcript's stray comma in "17, and a half" would part them
+    for a, *r in zip(ws, ws[1:], ws[2:], ws[3:]):
+        if a[2].endswith(',') and _num(a[2]) and a[0] >= B_FROM * 1000 and [x[2].lower().strip('.,;:?!') for x in r] == ['and', 'a', 'half']:
+            a[2] = a[2][:-1]
     ends = {tuple(p['w'][-1][:2]): p['s'] + p['d'] for p in P}
     starts = {tuple(p['w'][0][:2]): p['s'] for p in P}
     i = 0
