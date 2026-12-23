@@ -39,6 +39,7 @@ import common                                                                   
 import people as P                                                               # noqa: E402
 from people import Theater, poly, grad, radial, ss, ramp, eout, ein, lerp, clamp, bump, wob, bounds, blink_at, brad   # noqa: E402
 from dio import Tree, Rng, tree_on                                               # noqa: E402  (frames/, read only)
+import closed_trees                                                              # noqa: E402,F401  (no holes at the forks)
 import rd                                                                        # noqa: E402
 import duo as D2                                                                 # noqa: E402  (the couple as people: street/duo.py)
 

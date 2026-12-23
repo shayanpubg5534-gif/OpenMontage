@@ -161,8 +161,8 @@ class Scene(Stage):
             self.tab(self.two('14.5%', '1982', 64.0, 16.0), TAB145, '1981', R145 - 0.5, R145, lean=20.0, gone=INFL),
             self.tab(self.two('MORE THAN 10%', 'A YEAR' + DOT + '1979 TO 1981', 44.0, 15.0), (150.0, 330.0, 0.0), '1981', P10 - 0.6, P10, lean=30.0,
                      slide=(OCT - 2.65, OCT - 1.9, 1100.0, 0.0), gone=OCT - 1.85),
-            self.tab(self.two('ABOUT 3%', 'INFLATION' + DOT + '1983', 40.0, 14.0), (BARS['inf'][0] - 250.0, BARS['inf'][1] + 40.0, 6.0), '1970', P3 - 0.5, P3, lean=22.0, paper=True, gone=ILLU),
-            self.tab(self.two('UNDER 10%', 'MORTGAGE RATES' + DOT + '1986', 40.0, 14.0), (BARS['rate'][0] + 270.0, BARS['rate'][1] + 40.0, -6.0), '1981', UNDER10 - 0.6, UNDER10, lean=22.0, paper=True, gone=ILLU),
+            self.tab(self.two('ABOUT 3%', 'INFLATION' + DOT + '1983', 40.0, 14.0), (BARS['inf'][0] - 250.0, BARS['inf'][1] + 40.0, 6.0), '1970', P3 - 0.5, P3, lean=22.0, paper=True, glow=True, gone=ILLU),
+            self.tab(self.two('UNDER 10%', 'RATES' + DOT + '1986', 40.0, 14.0), (BARS['rate'][0] + 236.0, BARS['rate'][1] + 40.0, -6.0), '1981', UNDER10 - 0.6, UNDER10, lean=22.0, paper=True, glow=True, gone=ILLU),
             self.tab(self.two('41%', 'OF INCOME' + DOT + '1981', 56.0, 15.0), (390.0, 60.0, -10.0), '1981', P41 - 0.6, P41, lean=26.0, gone=SAME - 0.3),
             self.tab(self.two('28%', 'OF INCOME' + DOT + '2025', 56.0, 15.0), (390.0, 60.0, -10.0), '2025', P28 - 0.6, P28, lean=26.0, gone=PAR81 - 0.3),
             self.tab([('7.2' + DOT + '1981', 56.0, F_CUT, 800, 0.08)], (330.0, 150.0, 0.0), '1981', C72 - 0.6, C72, lean=40.0, gone=WALLS - 0.56),
@@ -176,10 +176,10 @@ class Scene(Stage):
         ]
         self.adv = [(UNDER3, 'PRICE: UNDER 3 YEARS OF INCOME'), (R8, 'RATE: A LITTLE OVER 8%'), (LOWEST, 'AMONG THE LOWEST IN THIS DATA')]
         self.wall_tabs = [
-            self.tab(self.two('7.2 YEARS', 'MONEY TO GET IN' + DOT + '1981', 30.0, 12.0), (WALL_X['in'], 70.0, 0.0), '1981', GETIN - 0.5, GETIN, lean=26.0, gone=BY25, paper=True),
-            self.tab(self.two('41% OF INCOME', 'PAYMENT TO STAY IN' + DOT + '1981', 30.0, 12.0), (WALL_X['stay'], 70.0, 0.0), '1981', STAYIN - 0.4, STAYIN + 0.2, lean=26.0, gone=BY25, paper=True),
-            self.tab(self.two('9.5 YEARS', 'MONEY TO GET IN' + DOT + '2025', 30.0, 12.0), (WALL_X['in'], 70.0, 0.0), '2025', BY25, BY25 + 0.45, lean=26.0, gone=TENTHS - 3.17, paper=True),
-            self.tab(self.two('28% OF INCOME', 'PAYMENT TO STAY IN' + DOT + '2025', 30.0, 12.0), (WALL_X['stay'], 70.0, 0.0), '2025', BY25, BY25 + 0.65, lean=26.0, gone=TENTHS - 3.17, paper=True),
+            self.tab(self.two('7.2 YEARS', 'MONEY TO GET IN' + DOT + '1981', 30.0, 12.0), (WALL_X['in'], 70.0, 0.0), '1981', GETIN - 0.5, GETIN, lean=26.0, gone=BY25, paper=True, glow=True),
+            self.tab(self.two('41% OF INCOME', 'PAYMENT TO STAY IN' + DOT + '1981', 30.0, 12.0), (WALL_X['stay'], 70.0, 0.0), '1981', STAYIN - 0.4, STAYIN + 0.2, lean=26.0, gone=BY25, paper=True, glow=True),
+            self.tab(self.two('9.5 YEARS', 'MONEY TO GET IN' + DOT + '2025', 30.0, 12.0), (WALL_X['in'], 70.0, 0.0), '2025', BY25, BY25 + 0.45, lean=26.0, gone=TENTHS - 3.17, paper=True, glow=True),
+            self.tab(self.two('28% OF INCOME', 'PAYMENT TO STAY IN' + DOT + '2025', 30.0, 12.0), (WALL_X['stay'], 70.0, 0.0), '2025', BY25, BY25 + 0.65, lean=26.0, gone=TENTHS - 3.17, paper=True, glow=True),
         ]
 
     # ---- light ------------------------------------------------------------------------------------------------------
@@ -343,7 +343,7 @@ class Scene(Stage):
             if t < tw - 0.3:
                 break
             u = eout(clamp((t - (tw - 0.3)) / 0.35), 3.0)
-            self.card_flat(c, through, -150.0 + 120 * (1 - u), 250.0 + 62 * i, -1.0 + i, 430, 52, [(txt, 18.0, F_LABB, INK['1970'])],
+            self.card_flat(c, through, -168.0 + 120 * (1 - u), 250.0 + 62 * i, -1.0 + i, 512, 52, [(txt, 18.0, F_LABB, (62, 52, 14))],
                            seed=110 + i, stock=LEDGER, lift=8 * (1 - u))
 
     def flat_contract(self, c, t, through):
@@ -382,11 +382,11 @@ class Scene(Stage):
         a = ramp(t, MODEL - 0.4, MODEL + 0.2)
         if a > 0:
             self.dashed(c, through, skia.Rect.MakeLTRB(-170, -40, 170, 120), (236, 226, 204), a, 3.0, (14.0, 9.0))
-            if not through:
-                p, _ = self.tp('NOT IN THIS MODEL', 30.0, F_LABB, 'c', 0.12)
+            for words, y in (('NOT IN', 30.0), ('THIS MODEL', 76.0)):            # inside the dashes, in ink that reads on the lit glass
+                p, _ = self.tp(words, 30.0, F_LABB, 'c', 0.12)
                 c.save()
-                c.translate(0, 50)
-                c.drawPath(p, fill(_b4((236, 226, 204), 0.9 * a)))
+                c.translate(0, y)
+                c.drawPath(p, self.ink(through, (52, 44, 38), 0.9 * a))
                 c.restore()
 
     def flat_clock(self, c, t, through):

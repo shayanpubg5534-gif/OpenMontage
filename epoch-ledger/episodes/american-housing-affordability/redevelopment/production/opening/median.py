@@ -39,6 +39,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import common                                                    # noqa: E402
 from theater import Theater, poly, grad, radial                  # noqa: E402
 from dio import Tree, Rng, tree_on                               # noqa: E402  (frames/, read only)
+import closed_trees                                              # noqa: E402,F401  (no holes at the forks)
 
 FPS = common.FPS
 TM = common.timing()

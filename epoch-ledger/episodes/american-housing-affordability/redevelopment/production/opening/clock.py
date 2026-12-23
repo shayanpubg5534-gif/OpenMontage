@@ -252,7 +252,7 @@ class Clock:
         if t >= FRAME_SLIP[0]:
             v = eout(clamp((t - FRAME_SLIP[0]) / (FRAME_SLIP[1] - FRAME_SLIP[0])), 3.0)
             fx, fy, fw, fh = FRAME
-            self._slip(c, fx + 260 * (1 - v), fy + fh / 2 + 52, -2.0 + 6 * (1 - v), 300.0, 62.0, through,
+            self._slip(c, fx + 260 * (1 - v), fy + fh / 2 + 52, -2.0 + 6 * (1 - v), 348.0, 62.0, through,
                        [(b['fslip1'], (36, 34, 33)), (b['fslip2'], (60, 56, 52))], ledger=False, seed=31)
 
         # the envelope of savings, and the interest that is offered and taken away

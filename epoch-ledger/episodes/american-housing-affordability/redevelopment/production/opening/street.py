@@ -35,6 +35,7 @@ sys.path.insert(0, HERE)
 import common                                                    # noqa: E402
 from theater import Theater, poly, on_plane, grad, radial, rd   # noqa: E402
 from dio import Tree, Rng, tree_on                               # noqa: E402  (frames/, read only)
+import closed_trees                                              # noqa: E402,F401  (no holes at the forks)
 from figures import figure_front                                 # noqa: E402
 
 FPS = common.FPS

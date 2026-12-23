@@ -41,6 +41,7 @@ from people import Theater, poly, grad, radial, ss, ramp, eout, ein, lerp, clamp
 import couple as C                                                               # noqa: E402  (the house of the opening)
 import duo as D2                                                                 # noqa: E402  (the couple as people: street/duo.py)
 from dio import Rng, tree_on                                                     # noqa: E402
+import closed_trees                                                              # noqa: E402,F401  (no holes at the forks)
 
 FPS = common.FPS
 F0, F1 = 5800, 6094

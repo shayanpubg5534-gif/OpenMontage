@@ -24,7 +24,7 @@ LAST = 28994                        # 966.47 s: the film ends a second after "ni
 N = LAST - FIRST + 1
 CHUNK = 120
 CRF = 14
-OUT = os.path.join(common.PJ, 'redevelopment', 'section_b')
+OUT = os.environ.get('SECTION_B_OUT') or os.path.join(common.PJ, 'redevelopment', 'section_b')
 CHAPTERS = [(6626, 11617, 'c2'), (11618, 16520, 'c3'), (16521, 19445, 'c4'), (19446, 25799, 'c5'), (25800, LAST, 'c6')]
 
 # December 23: the first and the rate-series tags end as the camera brings the numbers up into their corner

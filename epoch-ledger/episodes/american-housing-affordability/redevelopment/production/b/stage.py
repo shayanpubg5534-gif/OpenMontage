@@ -135,7 +135,9 @@ class Stage:
     # ---- things lying on the glass -----------------------------------------------------------------------------
     def card_flat(self, c, through, x, y, deg, w, h, lines=(), seed=11, stock=None, lift=0.0, ledger=False, y0=None, shadow=0.45,
                   curl=None, after=None):
-        """A card lying on the glass, centred at (x, y), turned deg; lines set from the top."""
+        """A card lying on the glass, centred at (x, y), turned deg; lines set from the top. Paper is never narrower than its words."""
+        w = max([w] + [self.tp(ln[0], ln[1], ln[2] if len(ln) > 2 and ln[2] else None)[1] + 44.0 for ln in lines
+                       if self.tp(ln[0], ln[1], ln[2] if len(ln) > 2 and ln[2] else None)[1] > w - 14.0])
         c.save()
         c.translate(x, y)
         c.rotate(deg)

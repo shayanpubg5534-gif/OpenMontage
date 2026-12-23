@@ -23,6 +23,7 @@ from people import poly, grad, radial, ss, ramp, eout, ein, lerp, clamp, bump, b
 import couple as C                                                                                       # noqa: E402
 from single_pay import _mix as mix_pose                                                                  # noqa: E402
 from dio import Tree, Rng                                                                                # noqa: E402
+import closed_trees                                                                                      # noqa: E402,F401  (no holes at the forks)
 
 FPS = 30
 EP = os.path.dirname(os.path.dirname(PROD))
