@@ -66,11 +66,16 @@ def git_size():
     return n
 
 
+# video and FLAC do not compress: no deltas, no second compression. Without this a push of a 600 MB segment searched for
+# deltas between its 90 MiB parts for many minutes and took up to 1 GB of memory (found Dec 23).
+MEDIA = ['-c', 'core.bigFileThreshold=8m', '-c', 'core.compression=0', '-c', 'pack.window=0', '-c', 'pack.threads=1']
+
+
 def git(*args, input=None, extra=None, check=True, allow_growth=0):
     """git in the clone, with lazy fetching of missing blobs switched off (remote.origin.promisor=false): a step that
     would need a blob the clone does not have fails instead of downloading the repository. A size guard backs that up."""
     before = git_size()
-    r = subprocess.run(['git', '-C', RR, '-c', 'remote.origin.promisor=false', *args], input=input, capture_output=True, env=env(extra))
+    r = subprocess.run(['git', '-C', RR, '-c', 'remote.origin.promisor=false', *MEDIA, *args], input=input, capture_output=True, env=env(extra))
     grown = git_size() - before
     if grown > allow_growth + (64 << 20):
         raise RuntimeError('git %s grew the clone by %d MB: stopped (no repository downloads allowed)' % (args[0], grown >> 20))

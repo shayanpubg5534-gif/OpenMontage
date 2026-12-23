@@ -540,6 +540,11 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
      (`scripts/vault.py`); assembly reads the pieces, so it can start while later scenes render.
    - Before assembly, compare free memory and disk with what the pass needs. A temporary local copy may go only when its
      backup is verified and recorded.
+   - Everything that runs at once shares one memory limit: renders, the assembly's two encoders, pieces held in a memory
+     disk and the backup of the last segment. Queue renders by free memory, let the assembly wait for room, fetch pieces
+     two ahead at most, and never let git compress video (`scripts/vault.py` turns that off).
+   - Look at the main characters' close views at phone size before the native render, with the head turned and tipped up:
+     dark hair needs a lighter ground or one shade of light on it.
    - The exported file itself is checked: frame count, cuts, freezes, sync, captions, ending, loudness of the decoded AAC,
      colors against a drawn frame (`scripts/check_color.py`), and a master restored from backup and compared byte for byte.
    - Say plainly what was measured, what was looked at and what nobody has yet watched or heard.
