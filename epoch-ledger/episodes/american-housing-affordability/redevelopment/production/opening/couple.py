@@ -676,6 +676,9 @@ class Scene:
         rimw = (-1.6 * k, 1.8 * k, (255, 206, 150), 0.30 + 0.45 * w1)
         rimm = (1.6 * k, 1.8 * k, (255, 206, 150), 0.30 + 0.45 * w2)
         order = [(cpl.w, pw, lw, rimw), (cpl.m, pm, lm, rimm)]
+        # in the close shot his hair stands against the black of the eave: the porch lamp catches it, one shade up
+        fm = cpl.m.f
+        fm.c = dict(fm.c, hair=(62, 44, 35) if t >= T_PUSH0 else P.KINDS['man']['hair'])
         for pp, po, lt, rim in order:
             pp.draw(D2.Stage(th), t, ZP, light=lt, rim=rim[3], side=1 if pp is cpl.w else -1, contact=0.6, po=po,
                     held={'near': lambda wd, F, S, q, s: D2.envelope(wd, F, S, q, s, L=tuple(1.05 * v for v in lt))})

@@ -43,6 +43,8 @@ WORK = os.path.join(F.common.PJ, 'redevelopment')
 L_A, L_B = os.path.join(WORK, 'section_a', 'work', '2560x1440'), os.path.join(WORK, 'section_b', 'work', '2560x1440')
 A_AGAIN = {13, 14}                      # drawn once more on Dec 23: his nape no longer shows under his jaw as he looks up
 L_A2 = os.environ.get('SECTION_A_B', '/dev/shm/w/fin/section_a_b/work/2560x1440')
+A_THIRD = {14, 15}                      # and the close shot again: his hair one shade up, against the black of the eave
+L_A3 = os.environ.get('SECTION_A_C', '/dev/shm/w/fin/section_a_c/work/2560x1440')
 L_S = os.environ.get('STREET_DIR', '/dev/shm/w/fin/street')
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
@@ -57,6 +59,8 @@ def chunks():
             rel, loc = VC + '/1440p/section_a/' + name, os.path.join(L_A, name)
             if a // F.A_CHUNK in A_AGAIN:
                 rel, loc = VC + '/1440p/section_a_b/' + name, os.path.join(L_A2, name)
+            if a // F.A_CHUNK in A_THIRD:
+                rel, loc = VC + '/1440p/section_a_c/' + name, os.path.join(L_A3, name)
         elif a >= F.B_FIRST and (a - F.B_FIRST) // F.B_CHUNK in B_NEW:
             rel, loc = VC + '/1440p/chapter_2/' + name, os.path.join(L_B, name)
         out.append((a, min(n, STREET0 - a), rel, loc))
