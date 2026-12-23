@@ -405,6 +405,23 @@ def drawn(gen, workers=int(os.environ.get('FILM_DRAW_WORKERS', 3)), depth=8):
         pool.terminate()
 
 
+def adopt(s, prog, limit):
+    """A segment finished and backed up by a pass that was stopped before it was written down: taken over, not encoded again."""
+    p = os.path.join(OUT, seg_name(s))
+    if limit or seg_name(s) in prog.d['segments'] or not os.path.exists(p):
+        return
+    e = manifest()
+    e = e.get('files', e).get(VM + '/' + seg_name(s), {})
+    info = check_video(p, s[3] - s[2], W, H)
+    info['sha256'] = sha256(p)
+    if not e.get('verified') or e.get('sha256') != info['sha256'] or e.get('bytes') != info['bytes']:
+        return
+    info['vault'] = VM + '/' + seg_name(s)
+    prog.d['segments'][seg_name(s)] = info
+    prog.save()
+    say('segment %s: taken over from the earlier pass (backed up, checksum equal)' % seg_name(s))
+
+
 def kill_children():
     import multiprocessing as mp
     for c in mp.active_children():
@@ -424,6 +441,8 @@ def run(only=None, limit=None):
         b1 = b + 1 if not limit else min(b + 1, a + limit)
         segs = [s for s in segments_of(part) if s[2] < b1]
         rev = os.path.join(OUT, 'EP006_review_1080p_%s.mp4' % name)
+        for s in segs:
+            adopt(s, prog, limit)
         todo_segs = [s for s in segs if seg_name(s) not in prog.d['segments']]
         rev_done = name in prog.d['parts'] and os.path.exists(rev) and not limit
         if rev_done and not todo_segs:
