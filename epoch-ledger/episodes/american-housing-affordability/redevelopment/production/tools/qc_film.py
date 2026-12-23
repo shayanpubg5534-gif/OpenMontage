@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks of the finished film (assemble_film.py's output) -> qc/film_qc.json, and review sheets.
+"""Checks of the finished film (assemble_final.py's output) -> qc/film_qc.json, and review sheets.
 
     qc_film.py check      segments (frames, size, rate, join tests, verified backups), phone parts (frames, size, under
                           90 MB), loudness and true peak of each phone part, audio sync against the film mix (cross-
@@ -18,7 +18,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import assemble_film as F          # noqa: E402
+import assemble_final as A          # noqa: E402  (sets the final film's parts, folders and sources)
+F = A.F
 
 QC = os.path.join(PROD, 'qc')
 SR = 48000

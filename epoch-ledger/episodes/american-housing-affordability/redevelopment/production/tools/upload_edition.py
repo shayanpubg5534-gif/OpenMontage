@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""The upload edition of EP006: one continuous MP4 of the whole film for a phone (2560 x 1440, 30 fps, H.264 High,
-about 12 Mbit/s, the film mix as AAC 256k), built from the captioned master's segments one at a time (each restored
-from the vault, encoded, removed), joined by stream copy, with the film mix encoded once over the whole length. Then it
+"""The upload edition of EP006: one continuous MP4 of the whole film (2560 x 1440, 30 fps, H.264 High, up to 16 Mbit/s,
+YouTube's figure for 1440p30, the film mix as AAC 320k), built from the captioned master's segments one at a time (each
+restored from the vault, its SHA-256 compared with the one written when it was encoded, encoded, removed), joined by
+stream copy, with the film mix encoded once over the whole length. The restore is also the byte-for-byte check of the
+whole master: RESTORE_CHECK.json lists every segment. Then it
 is checked (frames, size, duration, loudness), backed up in the vault and split into byte parts under 90 MB for
 delivery; the parts join with one command (ANDROID_ACCESS.md). The master stays the full-quality original.
 
-    FILM_OUT=/dev/shm/w/film_r3 python3 tools/upload_edition.py
+    FILM_OUT=/dev/shm/w/filmC FILM_MIX=/dev/shm/w/snd3/EP006_film_mix.flac python3 tools/upload_edition.py
 """
 import hashlib
 import json
@@ -15,14 +17,14 @@ import sys
 import time
 
 PROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.environ.get('FILM_OUT', '/dev/shm/w/film_r3')
+OUT = os.environ.get('FILM_OUT', '/dev/shm/w/filmC')
 W = os.path.join(OUT, 'upload')
-MIX = os.environ.get('FILM_MIX', '/dev/shm/w/sound_b/mix/film_mix.flac')
+MIX = os.environ.get('FILM_MIX', '/dev/shm/w/snd3/EP006_film_mix.flac')
 VAULT = os.path.join(PROD, 'tools', 'vault.py')
 NAME = 'EP006_film_1440p_upload.mp4'
-REMOTE = 'ep006-housing/redevelopment/finalB/upload_1440p/' + NAME
+REMOTE = 'ep006-housing/redevelopment/finalC/upload_1440p/' + NAME
 PART = 88_000_000
-N = 28995
+N = 29631
 COLOR = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709']
 
 
@@ -48,7 +50,10 @@ def sha(p):
 def main():
     os.makedirs(W, exist_ok=True)
     segs = json.load(open(os.path.join(OUT, 'MASTER_SEGMENTS.json')))['segments']
-    pieces = []
+    pieces, back = [], {}
+    bp = os.path.join(OUT, 'RESTORE_CHECK.json')
+    if os.path.exists(bp):
+        back = json.load(open(bp))
     for s in segs:
         piece = os.path.join(W, s['name'].replace('.mkv', '.mp4'))
         pieces.append(piece)
@@ -56,9 +61,15 @@ def main():
             continue
         src = os.path.join(W, s['name'])
         run(['python3', VAULT, 'restore', s['vault'], src])
+        got = sha(src)
+        if got != s['sha256'] or os.path.getsize(src) != s['bytes']:
+            raise SystemExit('restored %s differs from the encoded one' % s['name'])
+        back[s['name']] = {'vault': s['vault'], 'bytes': s['bytes'], 'sha256_encoded': s['sha256'], 'sha256_restored': got, 'identical': True,
+                           'checked': time.strftime('%F %T')}
+        json.dump(back, open(bp, 'w'), indent=1)
         t0 = time.time()
         run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map', '0:v', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19',
-             '-maxrate', '12M', '-bufsize', '24M', '-profile:v', 'high', '-level', '5.1', '-pix_fmt', 'yuv420p',
+             '-maxrate', '16M', '-bufsize', '32M', '-profile:v', 'high', '-level', '5.1', '-pix_fmt', 'yuv420p', '-color_range', 'tv',
              '-g', '60', '-keyint_min', '60', '-sc_threshold', '0'] + COLOR + [piece + '.part.mp4'])
         os.replace(piece + '.part.mp4', piece)
         os.remove(src)
@@ -67,7 +78,7 @@ def main():
     open(lst, 'w').write(''.join("file '%s'\n" % p for p in pieces))
     final = os.path.join(OUT, NAME)
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', MIX, '-map', '0:v', '-map', '1:a',
-         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', '-movflags', '+faststart',
+         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-shortest', '-movflags', '+faststart',
          '-metadata', 'title=The Epoch Ledger, Episode 006: Why buying a house in America got so hard (upload edition, 1440p)',
          final + '.part.mp4'])
     os.replace(final + '.part.mp4', final)
@@ -82,7 +93,7 @@ def main():
     ok = int(st['nb_read_packets']) == N and (st['width'], st['height']) == (2560, 1440) and st['r_frame_rate'] == '30/1'
     rec = {'file': NAME, 'bytes': os.path.getsize(final), 'sha256': sha(final), 'frames': int(st['nb_read_packets']),
            'width': st['width'], 'height': st['height'], 'fps': 30, 'duration_s': float(info['format']['duration']),
-           'video': 'H.264 High, CRF 19 capped at 12 Mbit/s, closed 2 s GOPs', 'audio': 'AAC 256k 48 kHz, the film mix',
+           'video': 'H.264 High, CRF 19 capped at 16 Mbit/s, closed 2 s GOPs', 'audio': 'AAC 320k 48 kHz, the film mix',
            'loudness': {'integrated_lufs': lufs, 'true_peak_dbtp': tp}, 'checks_ok': ok, 'vault': REMOTE}
     if not ok:
         raise SystemExit('upload edition failed its checks: %s' % rec)
