@@ -1024,8 +1024,8 @@ class Median:
             if t >= T_CARD:
                 yo = drop_in(t, T_CARD, 0.26, 3.4)
                 x4 = self.hh_state(4, t)[0]
-                self.card(x4, YB + 2.35, ZF - 0.35, None, 1.16, [('THE HOUSEHOLD IN THE MIDDLE', 'Inter-SemiBold.otf', 0.36, 0.52, 0.06, 1.0),
-                                                                 ('half earn less, half earn more', 'CrimsonPro-Italic.ttf', 0.37, 0.97, 0.01, 0.88)],
+                self.card(x4, YB + 2.35, ZF - 0.35, None, 1.26, [('THE HOUSEHOLD IN THE MIDDLE', 'Inter-SemiBold.otf', 0.36, 0.51, 0.06, 1.0),
+                                                                 ('half earn less, half earn more', 'CrimsonPro-Italic.ttf', 0.37, 1.05, 0.01, 0.88)],
                           y_off=yo, style='cream', light=1.05)
         self.card10(t)
         self.tenth(t)
