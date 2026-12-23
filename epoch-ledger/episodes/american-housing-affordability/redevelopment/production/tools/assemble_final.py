@@ -41,6 +41,8 @@ A_NEW, B_NEW = {13, 14, 15, 48, 49, 50}, {3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 2
 STREET0, PIECE = 11618, 210
 WORK = os.path.join(F.common.PJ, 'redevelopment')
 L_A, L_B = os.path.join(WORK, 'section_a', 'work', '2560x1440'), os.path.join(WORK, 'section_b', 'work', '2560x1440')
+A_AGAIN = {13, 14}                      # drawn once more on Dec 23: his nape no longer shows under his jaw as he looks up
+L_A2 = os.environ.get('SECTION_A_B', '/dev/shm/w/fin/section_a_b/work/2560x1440')
 L_S = os.environ.get('STREET_DIR', '/dev/shm/w/fin/street')
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
@@ -53,6 +55,8 @@ def chunks():
         name = os.path.basename(rel)
         if a < F.A_N and a // F.A_CHUNK in A_NEW:
             rel, loc = VC + '/1440p/section_a/' + name, os.path.join(L_A, name)
+            if a // F.A_CHUNK in A_AGAIN:
+                rel, loc = VC + '/1440p/section_a_b/' + name, os.path.join(L_A2, name)
         elif a >= F.B_FIRST and (a - F.B_FIRST) // F.B_CHUNK in B_NEW:
             rel, loc = VC + '/1440p/chapter_2/' + name, os.path.join(L_B, name)
         out.append((a, min(n, STREET0 - a), rel, loc))

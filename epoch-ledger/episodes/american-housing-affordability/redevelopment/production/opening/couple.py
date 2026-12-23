@@ -473,6 +473,18 @@ class Porch(D2.Person):
         self.clock = P.Walk(P.Puppet(kind), x0, x1, t0, step=step, tstep=tstep, first='far')      # the windows answer to its last step
         self.walk(x1, t0, step=step, tstep=tstep, first='far')
         self.acting = acting
+        if kind == 'man':
+            self._nape()
+
+    def _nape(self, up=0.16):
+        """His hair ends higher at the back: when he looks up close to the camera, the nape must not show under his jaw."""
+        H = self.f.hair
+        y, q = H['y'], np.abs(H['ph'])
+        lo, hi = y[0], y[-1]
+        new = lo + up * np.interp(q, [1.62, 1.85, 2.2, math.pi], [0.0, 0.7, 1.0, 1.0])
+        v = hi + (y - hi) * (hi - new) / (hi - lo)
+        cut = lambda a: np.stack([np.interp(v[:, j], y[:, j], a[:, j]) for j in range(y.shape[1])], 1)
+        self.f.hair = dict(H, x=cut(H['x']), z=cut(H['z']), y=v)
 
     def _state(self, t):
         return dict(dict(worry=0.0, open=0.0, tilt=0.0, slump=0.0, lean=0.0, lid=0.06, body=self.yaw), **self.acting(t))
@@ -520,7 +532,8 @@ class Couple:
         yaw = lerp(yaw, -0.80, g_her)
         yaw = lerp(yaw, -0.50, g_door)
         nod = bump(t, T_NEARLY + 0.3, T_NEARLY + 0.9)                                                  # on "40"
-        return dict(yaw=yaw, pitch=0.42 * g_win + 0.40 * g_door - 0.06 * g_her - 0.14 * nod, gx=lerp(lerp(lerp(-0.3, 0.6, g_win), -0.35, g_her), -0.75, g_door), gy=0.45 * g_win + 0.75 * g_door - 0.10 * g_her,
+        # he looks up more with his eyes than with his chin: tipped back, his dark hair is lost against the eave
+        return dict(yaw=yaw, pitch=0.20 * g_win + 0.17 * g_door - 0.06 * g_her - 0.14 * nod, gx=lerp(lerp(lerp(-0.3, 0.6, g_win), -0.35, g_her), -0.75, g_door), gy=0.45 * g_win + 0.75 * g_door - 0.10 * g_her,
                     smile=0.18 + 0.25 * g_win + 0.60 * g_her + 0.12 * g_door, brow=0.3 * g_win + 0.4 * g_door + 0.1 * g_her)
 
     def woman(self, t):

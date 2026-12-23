@@ -37,7 +37,7 @@ import common                      # noqa: E402
 FPS = common.FPS
 N = 6626
 CHUNK = 120
-OUT = os.path.join(common.PJ, 'redevelopment', 'section_a')
+OUT = os.environ.get('SECTION_A_OUT') or os.path.join(common.PJ, 'redevelopment', 'section_a')
 SHOTS = [(0, 264, 'lamp'), (265, 1055, 'street'), (1056, 1157, 'heritage'), (1158, 1637, 'street'), (1638, 1811, 'couple'),
          (1812, 1904, 'title'), (1905, 2545, 'clock'), (2546, 3476, 'lowtable'), (3477, 4267, 'blueprint'), (4268, 5117, 'lowtable'),
          (5118, 5799, 'single'), (5800, 6094, 'dollhouse'), (6095, 6625, 'lowtable')]
