@@ -405,6 +405,12 @@ def drawn(gen, workers=int(os.environ.get('FILM_DRAW_WORKERS', 3)), depth=8):
         pool.terminate()
 
 
+def kill_children():
+    import multiprocessing as mp
+    for c in mp.active_children():
+        c.kill()
+
+
 def run(only=None, limit=None):
     os.makedirs(OUT, exist_ok=True)
     prog = Prog()
@@ -464,7 +470,9 @@ def run(only=None, limit=None):
                     for e in (menc, renc):
                         if e:
                             e.kill()
-                    raise SystemExit('memory headroom fell to %.2f GiB at frame %d: stopped cleanly; run again to resume' % (room / GiB, f))
+                    say('memory headroom fell to %.2f GiB at frame %d: stopped; run again to resume' % (room / GiB, f))
+                    kill_children()
+                    os._exit(3)                                # the drawing pool can hang in terminate() while its feeder is blocked
             if n % 900 == 0:
                 say('  part %s: frame %d, %.2f fps' % (name, f, n / (time.time() - t0)))
             if shelf.err:
