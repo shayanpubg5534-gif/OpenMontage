@@ -522,7 +522,7 @@ def run(only=None, limit=None):
             say('review %s: %.1f MB, %d frames, %.0f s' % (name, info['bytes'] / 1e6, info['frames'], time.time() - t0))
     shelf.finish()
     say('pass finished in %.0f s' % (time.time() - t_all))
-    if not limit:
+    if not limit and all(seg_name(s) in prog.d['segments'] for p in PARTS for s in segments_of(p)):      # only once every part is in
         write_join()
 
 
