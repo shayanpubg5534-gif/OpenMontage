@@ -512,8 +512,10 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
      description.
    - Labels, boards and captions never touch each other, a face, a hand or the action. Check the busiest and the brightest
      shots at 360 to 412 px wide.
-   - A hanging sign stays off the house and its door as well. Before the native render, look at one still every three
-     seconds of the whole film with captions and signs drawn; it takes minutes and saves a second render.
+   - A hanging sign stays off the house and its door as well.
+   - Paper is never narrower than its words: let the code size the card from the measured lettering plus a margin, and
+     measure every label in the film by script (example: the Episode 006 `tools/check_labels.py`). A card that carries a
+     number stands whole inside the frame, dark ink on a lit card.
    - A number stays on one caption page with its unit and its fraction. Scan the final pages by script, commas included: a
      transcript's "17, and a half" once got past the rule and read "to 17," for three seconds.
 3. **A figure says exactly what it counts.**
@@ -547,6 +549,11 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
    - Everything that runs at once shares one memory limit: renders, the assembly's two encoders, pieces held in a memory
      disk and the backup of the last segment. Queue renders by free memory, let the assembly wait for room, fetch pieces
      two ahead at most, and never let git compress video (`scripts/vault.py` turns that off).
+   - Before the native render, look at one still every three seconds of the whole film, with captions and signs drawn, one
+     frame at a time at 1280 x 720 or larger. Contact sheets hide small faults: holes in tree trunks and labels wider than
+     their paper went through six approved previews of Episode 006 and were seen only at full size.
+   - Shapes that overlap inside one path are wound the same way or drawn one by one. Limbs one way and joints the other
+     cancel where they meet and leave holes.
    - Look at the main characters' close views at phone size before the native render, with the head turned and tipped up:
      dark hair needs a lighter ground or one shade of light on it.
    - The exported file itself is checked: frame count, cuts, freezes, sync, captions, ending, loudness of the decoded AAC,
