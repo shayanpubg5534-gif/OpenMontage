@@ -198,16 +198,17 @@ class Scene(World):
         z = 1.7
         self.blocks(n, XH2, z, lab='OF HER INCOME')
         self.house('two', XH2, z + 0.05, 'cream', s=HS, y=top, t=t, shrubs=False, ppm=230)
+        yb = (0.415, 0.190, 0.17, 0.125)                                                       # the year hangs between her and the house, clear of both
         if u < 0.5:
-            self.board(0.885, 0.135, 0.18, 0.135, [('1987', 0.085, STEN, AMBER, 1.0, 0.5)], d=t - T_48 + 0.75, on=t - T_48 + 0.45)
+            self.board(*yb, [('1987', 0.078, STEN, AMBER, 1.0, 0.5)], d=t - CUT + 0.0, on=t - CUT - 0.3)
         else:
-            self.board(0.885, 0.135, 0.18, 0.135, [('2025', 0.085, STEN, TEAL, 1.0, 0.5)], d=t - T_58 + 0.75, on=t - T_58 + 0.40)
+            self.board(*yb, [('2025', 0.078, STEN, TEAL, 1.0, 0.5)], d=t - T_58 + 0.75, on=t - T_58 + 0.40)
         self.one.draw(self, t, 0.0, light=(0.96, 0.84, 0.70), rim=0.75)
-        a = ss((t - T_48 + 0.1) / 0.25)
+        a = ss((t - T_48 + 0.1) / 0.25)                                                         # the figure changes once 2025 is lit (December 24)
         if a > 0.01:
-            self.measure(XH2 + 1.25 + 0.30, z, top, '4.8' if n < 4.95 else '5.8', a)
+            self.measure(XH2 + 1.25 + 0.30, z, top, '4.8' if t < T_58 - 0.15 else '5.8', a)
         if t > T_11 - 0.4:
-            self.print(0.205, 0.300, 0.33, 0.200, [('11.5 YEARS', 0.078, STEN, RED, 0.36), ('HER DOWN-PAYMENT CLOCK  \u00b7  2025', 0.026, INTER, INK, 0.79)], d=t - T_11 + 0.2, up=0.5, threads=True)
+            self.print(0.168, 0.300, 0.30, 0.190, [('11.5 YEARS', 0.074, STEN, RED, 0.36), ('HER DOWN-PAYMENT CLOCK  \u00b7  2025', 0.026, INTER, INK, 0.79)], d=t - T_11 + 0.2, up=0.5, threads=True)
         return 1.0 - 0.0
 
 
