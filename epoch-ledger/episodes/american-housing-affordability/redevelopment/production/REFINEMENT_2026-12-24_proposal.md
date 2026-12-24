@@ -8,12 +8,12 @@ One 1440p file. Each part plays the delivered shot, then the new one, with the f
 
 | Part | Film time | What is new |
 | --- | --- | --- |
-| Buyers and renters | 11:41 to 11:48 | Eight different people. Real walking, papers held between finger and thumb, raised arms that never cross a face or hide PRICE and RENT |
+| Buyers and renters | 11:41 to 11:48 | Six different people, three on each side. Real walking, papers held between finger and thumb, raised arms that never cross a face or hide PRICE and RENT |
 | The homeowner | 8:13 to 8:25 | Both hands carry the box, his knees and back answer its weight, he sets it down, sits, and looks at the 3% key |
 | The one-income buyer | 9:51 to 10:06 | We start close to her, then pull back to the house she is looking at. 5.8 now appears only after 2025 lights |
 | Walk past the mailbox | 0:54 to 0:57 | The stride went from about 1 m to 0.6 m and the speed from 2.4 to 1.4 m/s. The hip drop went from 0.30 m to at most 0.08 m. The footfalls keep their times |
 | Fade out of the first shot | 0:08 to 0:10 | One smooth fall in brightness |
-| 1987 and 2025 | 9:31 to 9:38 | The large 2025 sign leaves first. Then 5.7 years carries 1987 and 5.9 years carries 2025, side by side as at 15:36 |
+| 1987 and 2025 | 9:31 to 9:38 | The large 2025 sign leaves first. Then one card reads "1987: 5.7 YEARS" and a second, right under it, "2025: 5.9 YEARS". Both stay up together, as at 15:36, clear of the source line |
 
 ## Characters: every scene in the film
 

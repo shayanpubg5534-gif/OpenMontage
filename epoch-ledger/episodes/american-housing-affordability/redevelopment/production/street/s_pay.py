@@ -99,11 +99,11 @@ class Scene(World):
         if a > 0.01:
             self.measure(XH1 + 1.25 + 0.30, z, top, '2.9', a)
         if T_CLK - 0.8 < t < T_PAY - 0.8:
-            # December 24: each figure with its own year, side by side to the end, as in the last chapter; the big 2025 leaves first
+            # December 24: each figure with its own year, both up to the end, as in the last chapter; the big 2025 leaves first
             a = 1 - ss((t - T_PAY + 1.1) / 0.3)
             if t > T_59 - 0.45:                                                             # comes down from behind the 1987 card
-                self.board(0.200, 0.3165, 0.33, 0.103, [('2025:  5.9 YEARS', 0.060, STEN, TEAL, 1.0, 0.5)], d=t - T_59 + 0.40, on=t - T_59 + 0.05, up=0.12, out=t - T_PAY + 1.1)
-            self.print(0.200, 0.188, 0.33, 0.140, [('THEIR DOWN-PAYMENT CLOCK', 0.0235, INTER, INK, 0.21), ('1987:  5.7 YEARS', 0.060, STEN, INK, 0.65)], d=t - T_CLK + 0.6, up=0.4, threads=True, a=a)
+                self.board(0.200, 0.3140, 0.33, 0.096, [('2025:  5.9 YEARS', 0.056, STEN, TEAL, 1.0, 0.5)], d=t - T_59 + 0.40, on=t - T_59 + 0.05, up=0.12, out=t - T_PAY + 1.1)
+            self.print(0.200, 0.199, 0.33, 0.122, [('THEIR DOWN-PAYMENT CLOCK', 0.0235, INTER, INK, 0.185), ('1987:  5.7 YEARS', 0.056, STEN, INK, 0.645)], d=t - T_CLK + 0.6, up=0.4, threads=True, a=a)
         if T_PACE - 0.3 < t < T_PAY - 0.8:
             self.print(0.700, 0.330, 0.0001, 0.0001, [], d=-1)
         if t > T_PAY - 0.5:
