@@ -7,6 +7,7 @@
 708  A signpost: the ratio is a pointer. Demolitions and manufactured homes pass outside the count.
 """
 from world import *                                                                                      # noqa: F401,F403
+from folk import V                                                                                      # noqa: F401
 
 F0, F1 = 20514, 21557
 R1, R2, R3, N1, N2 = 'c5_03.1', 'c5_03.2', 'c5_03.3', 'c5_04.1', 'c5_04.2'
@@ -166,26 +167,96 @@ class Decades(World):
 
 
 class Gate(World):
-    """One house, one gate, several households; the price tag and the rent tag go up together."""
+    """One house, one gate, several households; the price tag and the rent tag go up together.
+
+    Refined December 24, 2026: everyone is played with the couple's skeleton (street/cast.py). Buyers come from the PRICE
+    side with an offer in the hand, renters from the RENT side with a lease; each has their own way of asking. Papers go up
+    in the hand farther from us, so no sleeve covers a face, and stay in the hand to the end. When the tags climb, they turn
+    and look up at them."""
+    #        kind, from, to, sets off, depth, seed, how: (reach ahead, reach up, goes up after, tiptoe, leans in, waves)
+    ROWS = [('man', -5.6, -1.12, 698.6, 0.0, 2.0, (0.34, 0.93, 0.00, 0.0, 0.03, 0.4)), ('woman', -6.3, -1.92, 698.7, 0.12, 4.4, (0.30, 0.90, 0.34, 0.0, 0.05, 0.8)),
+            ('p3', -7.4, -2.74, 699.0, 0.28, 1.1, (0.24, 1.02, 0.16, 1.0, 0.04, 1.3)), ('p1', 5.6, 1.22, 698.8, 0.05, 3.7, (0.40, 0.80, 0.10, 0.0, 0.08, 0.5)),
+            ('p5', 6.4, 2.02, 699.1, 0.20, 5.3, (0.26, 0.96, 0.42, 0.6, 0.02, 1.0)), ('p6', 7.5, 2.84, 699.4, 0.32, 0.6, (0.32, 0.97, 0.26, 0.0, 0.07, 0.7))]
 
     def __init__(self, W, H):
         super().__init__(W, H)
         self.q = []
-        for i, (k, a, b, t0, z, sd) in enumerate((('man', -5.6, -1.25, 698.6, 0.0, 2.0), ('woman', -6.3, -1.95, 698.7, 0.12, 4.4), ('p3', -7.4, -2.75, 699.0, 0.28, 1.1), ('p1', 5.6, 1.35, 698.8, 0.05, 3.7), ('p5', 6.4, 2.10, 699.1, 0.20, 5.3), ('p6', 7.5, 2.90, 699.4, 0.32, 0.6))):
-            c = Actor(k, a, sd, yaw=0.7 if a < b else -0.7)
+        for i, (k, a, b, t0, z, sd, how) in enumerate(self.ROWS):
             d = 1 if a < b else -1
+            c = Actor(k, a, sd, yaw=0.7 * d)
             c.walk(b, t0, step=0.46, tstep=0.36)
+            up, dn = T_COMP - 0.35 + how[2], T_PUSH + 0.62 + 0.13 * i
             c.look(690, yaw=0.8 * d, body=0.66 * d, smile=0.2)
-            c.look(T_COMP - 0.5 + 0.1 * i, yaw=0.45 * d, pitch=0.16, gy=0.4, gx=0.3 * d, smile=0.05, brow=0.5, open=0.25)
-            c.look(T_PUSH + 0.15 * i, pitch=0.42, gy=0.85, brow=0.8, open=0.30, worry=0.55, smile=-0.3)
-
-            def offer(t, po, d=d, i=i):                                               # hands go up with their offers
-                u = ss((t - T_COMP + 0.35 - 0.16 * i) / 0.4) * (1 - ss((t - T_PUSH - 0.5 - 0.1 * i) / 0.6))
-                px, py = po['pelvis']
-                return (px + 0.34 * d, py + 0.98 + 0.05 * math.sin(6 * t + 2 * i), u, (-0.2 * d, -1.0)) if u > 0 else None
-            c.hands['near'] = offer
-            self.q.append((c, z, i, d))
+            c.look(up - 0.10, yaw=0.62 * d, pitch=0.14, gy=0.35, gx=0.3 * d, smile=0.30, brow=0.5, open=0.22)
+            if i in (1, 4):                                                               # a glance at the one beside them
+                c.look(up + 0.62, yaw=0.15 * d, gx=-0.5 * d, pitch=0.02, gy=0.0, smile=0.05, brow=0.25, open=0.05, T=0.35)
+                c.look(up + 1.22, yaw=0.62 * d, gx=0.3 * d, pitch=0.14, gy=0.35, brow=0.5, open=0.2, T=0.35)
+            c.look(T_PUSH + 0.22 + 0.11 * i, yaw=-0.42 * d, body=0.16 * d, pitch=0.30, gx=-0.55 * d, gy=0.70, brow=0.8, open=0.30, worry=0.35, smile=-0.10, T=0.55)
+            c.look(T_PUSH + 1.35 + 0.10 * i, open=0.05, worry=0.85, smile=-0.45, brow=0.45, slump=0.35, T=0.6)
+            c.hands['far'] = self.paper_hand(i, d, how, up, dn)
+            self.q.append((c, z, i, d, how, up, dn))
         self.q.sort(key=lambda r: -r[1])
+
+    @staticmethod
+    def paper_hand(i, d, how, up, dn):
+        fx, fy, _, _, _, wv = how
+
+        def fn(t, po):
+            u, v = ss((t - up) / 0.46), ss((t - dn) / 0.85)                               # up, and later down to the belt; the paper stays in it
+            px, py = po['pelvis']
+            w_ = u * (1 - v)
+            wave = 0.030 * math.sin((5.0 + wv) * t + 2 * i) * w_
+            x = px + d * (lerp(fx, 0.25, v) + 0.24 * math.sin(math.pi * clamp(u, 0, 1)) * (1 - v)) + wave                      # out and up, clear of the face
+            y = py + lerp(fy + 0.025 * math.sin((4.1 + wv) * t + i), 0.20, v)
+            hd = (d * lerp(0.22, 0.78, v) + 1.2 * wave, lerp(0.97, 0.42, v), lerp(-0.05, -0.18, v))
+            return x, y, u, (lerp(0.75, -0.45, v) * d, lerp(-0.35, -1.0, v)), dict(z=lerp(0.06, -0.04, v), bz=0.30, hand=hd, palm=(0.10 * d, 0.05, -1.0), curl=0.30, spread=0.15, layer=v < 0.5)
+        return fn
+
+    def paper(self, d, i):
+        """An offer or a lease, between the fingers and the thumb."""
+        word = 'OFFER' if d > 0 else 'LEASE'
+
+        def fn(wd, F, S, po, s):
+            wr, dr, n, tb = F.hand_frame(S, po, s)
+            o = wr + dr * 0.092 * F.k + n * 0.006
+            u2 = F.pr(np.stack([wr, o]))
+            sc = F._sc
+            ang = math.degrees(math.atan2(u2[1][1] - u2[0][1], u2[1][0] - u2[0][0])) + 90
+            lean = clamp(ang if ang < 180 else ang - 360, -24, 24)
+            X, Y = float(u2[1][0]), float(u2[1][1])
+            w_, h_ = 0.300 * sc, 0.205 * sc
+            m = skia.Matrix()
+            m.setRotate(lean + (5 if i % 2 else -5), X, Y)
+            r = skia.Path()
+            r.addRect(skia.Rect.MakeLTRB(X - w_ / 2, Y - h_ + 0.030 * sc, X + w_ / 2, Y + 0.030 * sc))
+            p = P.tpath(r, m)
+            T, _ = wd.th.text(word, X, Y - 0.088 * sc, 0.066 * sc, font=STEN, wght=800, align='c', track=0.02)
+            T = P.tpath(T, m)
+
+            def draw(c):
+                c.drawPath(p, wd.th.paper((240, 230, 204), tile_px=160))
+                wd.th.edge(c, p, a=0.6)
+                q = skia.Paint(AntiAlias=True, Color=skia.Color(*(RED if d > 0 else (28, 92, 104))))
+                c.drawPath(T, q)
+                l_ = skia.Path()
+                for y, x1 in ((-0.052, 0.115), (-0.022, 0.07)):
+                    l_.moveTo(X - 0.115 * sc, Y + y * sc)
+                    l_.lineTo(X + x1 * sc, Y + y * sc)
+                c.drawPath(P.tpath(l_, m), wd.th.flat((0.2, 0.2, 0.2), 0.5, stroke=0.009 * sc))
+            b = p.getBounds()
+            wd.th.sheet(draw, shadow=(1.2 * wd.k, 2.2 * wd.k, 2.6 * wd.k, 0.40), light=1.0, box=(b.left() - 8, b.top() - 8, b.right() + 8, b.bottom() + 8))
+        return fn
+
+    def body(self, c, t, how, up, dn, d):
+        """The pose, with the stretch: heels off the ground, and a lean towards the house."""
+        po = c.pose(t)
+        u = ss((t - up) / 0.5) * (1 - ss((t - dn) / 0.7))
+        tip, lean = how[3] * u, how[4] * u
+        if tip > 0:
+            po['feet'] = {s: dict(F, at=F['at'] + V(0.020 * tip * d, 0.044 * tip, 0), pitch=F['pitch'] - 0.42 * tip, toe=F['toe'] - 0.42 * tip) for s, F in po['feet'].items()}
+            po['pelvis'] = po['pelvis'] + V(0.022 * tip * d, 0.046 * tip, 0)
+        po['lean'] += lean
+        return po
 
     def frame(self, f):
         t = f / FPS
@@ -200,30 +271,16 @@ class Gate(World):
         self.house('g', 0.0, 4.4, 'cream', s=0.42, t=t, ppm=230)
         self.fence(2.3, -14, 14, gaps=[(-0.55, 0.55)], h=0.85)
         up = ss((t - T_PUSH + 0.1) / 1.6)
-        for sg, nm in ((-1, 'PRICE'), (1, 'RENT')):                                    # the two tags on their poles
-            x = 3.95 * sg
-            h = 1.55 + 1.05 * up
-            self.rect(1.8, x - 0.05, x + 0.05, 0, 2.95, (206, 204, 192), tile=160)
+        for sg, nm in ((-1, 'PRICE'), (1, 'RENT')):                                    # the two tags on their poles, over everyone's heads from the start
+            x = 3.98 * sg
+            h = 2.12 + 0.80 * up
+            self.rect(1.8, x - 0.05, x + 0.05, 0, 3.22, (206, 204, 192), tile=160)
             self.rect(1.75, x - 0.60, x + 0.60, h - 0.27, h + 0.27, (186, 52, 38) if up > 0.02 else (150, 60, 46), r=0.03, light=1.0)
             self.ink(nm, x, h - 0.125, 1.74, 0.25, (255, 242, 222), light=1.05)
             if up > 0.02:
-                self.ghost_tag(x, 1.55, 1.76, 0.5 * min(1, up * 3))
-        for c, z, i, d in self.q:
-            po = c.draw(self, t, z, light=(0.96, 0.86, 0.72), rim=0.8, side=-d)
-            u = ss((t - T_COMP + 0.35 - 0.16 * i) / 0.4) * (1 - ss((t - T_PUSH - 0.5 - 0.1 * i) / 0.6))
-            if u > 0.3:
-                wr = c.p.joints(po)['wrist_near']
-
-                def note(c_, X, s, wr=wr, d=d):
-                    p0 = X(wr[0] + 0.02 * d, wr[1] + 0.13)
-                    c_.save()
-                    c_.rotate(10 * d, *p0)
-                    r = skia.Rect.MakeLTRB(p0[0] - 0.13 * s, p0[1] - 0.10 * s, p0[0] + 0.13 * s, p0[1] + 0.05 * s)
-                    c_.drawRect(r, self.th.paper((226, 214, 178), tile_px=160))
-                    c_.drawLine(r.left() + 0.03 * s, r.top() + 0.05 * s, r.right() - 0.03 * s, r.top() + 0.05 * s, self.th.flat((0.2, 0.2, 0.2), 0.6, stroke=0.012 * s))
-                    c_.drawLine(r.left() + 0.03 * s, r.top() + 0.09 * s, r.right() - 0.08 * s, r.top() + 0.09 * s, self.th.flat((0.2, 0.2, 0.2), 0.6, stroke=0.012 * s))
-                    c_.restore()
-                self.card(z - 0.02, note, (wr[0] - 0.3, wr[0] + 0.3, wr[1] - 0.1, wr[1] + 0.4), light=1.0)
+                self.ghost_tag(x, 2.12, 1.76, 0.5 * min(1, up * 3))
+        for c, z, i, d, how, u0, dn in self.q:
+            c.draw(self, t, z, light=(0.96, 0.86, 0.72), rim=0.8, side=-d, held={'far': self.paper(d, i)}, po=self.body(c, t, how, u0, dn, d))
         self.print(0.5, 0.165, 0.42, 0.110, [('FEWER HOMES CAN MEAN HIGHER PRICES', 0.034, INTER, INK, 0.5)], d=t - T_PUSH + 0.5, up=0.4, threads=True)
         return self.done(f)
 

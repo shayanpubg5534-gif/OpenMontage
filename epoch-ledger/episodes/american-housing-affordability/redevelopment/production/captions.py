@@ -254,10 +254,28 @@ def hold_numbers(P):
     return P
 
 
+# December 24: five pages were on screen for 0.27 to 0.63 s, too short to read. Each joins the page it belongs to in the
+# sentence (both pages named by their words); every word keeps its locked times.
+JOIN = [('a tenth of median household income', 'a year,'), ('a price under three years', 'of income,'), ('fewer existing homes come up', 'for sale,'),
+        ('Now,', 'the household with two paychecks.'), ('That year,', 'for households with two earners,')]
+
+
+def join_short(P):
+    out = []
+    for p in P:
+        k = (_text(out[-1]['w']), _text(p['w'])) if out else None
+        if k in JOIN and p['s'] - (out[-1]['s'] + out[-1]['d']) < 0.7:
+            q = out[-1]
+            out[-1] = dict(q, w=q['w'] + p['w'], d=round(p['s'] + p['d'] - q['s'], 3))
+        else:
+            out.append(p)
+    return out
+
+
 def pages():
     global _P
     if _P is None:
-        _P = chain([p for p in hold_numbers(repage(rebreak(json.load(open(CAPS))))) if p['s'] < LAST])
+        _P = chain([p for p in join_short(hold_numbers(repage(rebreak(json.load(open(CAPS)))))) if p['s'] < LAST])
     return _P
 
 

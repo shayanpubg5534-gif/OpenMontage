@@ -415,8 +415,8 @@ AMB = (1.0, 0.95, 0.88)                      # the dim light from above
 G_CARD, G_OPEN = 1.80, 1.10                  # the camera's exposure: opened up for the dark card, stopped down for the bare lamp
 
 _LAMP_ON = [(0, 0), (2, 0), (3, .38), (4, .07), (5, 0), (6, 0), (7, .50), (8, .72), (9, .16), (10, .03), (11, 0), (12, .55), (13, .93), (14, 1.0),
-            (15, .97), (16, .56), (17, .70), (18, .93), (19, .90), (20, .88), (21, .88), (45, 1.0), (257, 1.0), (258, .50), (259, .86), (260, .22),
-            (261, .62), (262, .10), (263, 0), (265, 0)]              # lamp drive against frame number: two blips, on, a dip, warming; then the stutter that is the cut
+            (15, .97), (16, .56), (17, .70), (18, .93), (19, .90), (20, .88), (21, .88), (45, 1.0), (257, 1.0), (258, .74), (259, .48), (260, .27),
+            (261, .12), (262, .035), (263, 0), (265, 0)]             # lamp drive against frame number: two blips, on, a dip, warming; then it is switched off and dies away in one breath (December 24: no second flash)
 
 
 def _sv_door():

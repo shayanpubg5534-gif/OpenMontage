@@ -472,7 +472,14 @@ class Porch(D2.Person):
     def __init__(self, kind, x0, x1, t0, step, tstep, yaw, seed, acting):
         super().__init__(kind, x0, seed, yaw=yaw)
         self.clock = P.Walk(P.Puppet(kind), x0, x1, t0, step=step, tstep=tstep, first='far')      # the windows answer to its last step
-        self.walk(x1, t0, step=step, tstep=tstep, first='far')
+        # December 24: they came in at 2.4 m/s, a metre to a step, and sank 30 cm into it. Same beat and same last step (the
+        # footsteps are already in the sound); they set off three steps sooner, out of the picture, and walk at 1.4 m/s
+        d, b, h = (1 if x1 > x0 else -1), 0.42, yaw * D2.Q90
+        end = self.clock.t_end + 0.05
+        x0, t0 = x1 - d * 1.42 * (end - t0 + 3 * b - 0.90), t0 - 3 * b
+        g = D2.Go(self.f, x0, x1, t0, end, D2.stance(self.f, x0, h), D2.stance(self.f, x1, h), T=b)
+        g.body = d * 0.86 * D2.Q90
+        self.walks, self.x, self.x_ = [g], x1, x0
         self.acting = acting
         if kind == 'man':
             self._nape()

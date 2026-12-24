@@ -15,6 +15,9 @@ from world import *                                                             
 import fast
 sys.path.insert(0, os.path.join(PROD, 'improve'))
 import lockin as LK                                                                                      # noqa: E402
+import duo                                                                                               # noqa: E402
+from duo import mixp                                                                                     # noqa: E402
+from folk import V                                                                                       # noqa: E402
 
 F0, F1 = 14811, 15517
 CUT = 505.10
@@ -41,77 +44,157 @@ def camera(t):
 LK.camera = camera
 
 
-class Owner(LK.Owner):
-    def __init__(self):
-        self.p = P.Puppet('owner')
-        self.w1 = P.Walk(self.p, -2.02, LK.X_A, 493.05, step=0.35, tstep=0.46, first='far')
-        self.w2 = P.Walk(self.p, LK.X_A, LK.X_B, 496.62, step=0.37, tstep=0.52, first='far')
-        self.w3 = P.Walk(self.p, LK.X_B, LK.X_C, 500.50, step=0.44, tstep=0.40, first='near')
-        self.steps = [c for wk in (self.w1, self.w2, self.w3) for c in self._hits(wk)]
-        self._swing()
+ZB = 0.24                                                                     # he stands this far behind the face of the box
 
-    @staticmethod
-    def _hits(wk):
-        return [e[4] for e in wk.ev]
+
+class Owner(duo.Person):
+    """The homeowner on the couple's skeleton (street/cast.py, 'owner'): December 24, 2026.
+
+    The scene, its clock and the box are those of the approved shot. New: hands that go under the box and carry it, a body
+    that answers its weight from the feet up, and a face that says what each beat means. LK.Scene asks him for box_at,
+    hand and swing."""
+    L = LK.Owner.L
+
+    def __init__(self):
+        super().__init__('owner', -2.02, 3.1, yaw=0.60)
+        self.raw = False
+        self.walk(LK.X_A, 493.05, step=0.35, tstep=0.46)
+        self.walk(LK.X_B, 496.62, step=0.37, tstep=0.52)
+        self.walk(LK.X_C, 500.50, step=0.44, tstep=0.40, yaw=0.60)
+        self.steps = sorted(t for wk in self.walks for t, _ in wk.land)
+        LK.Owner._swing(self)
+
+    swing = LK.Owner.swing
+
+    # -- the body, before the head and the hands
+    def base(self, t):
+        self.raw = True
+        po = super().pose(t)
+        self.raw = False
+        return po
+
+    def act(self, po, S, S1, t):
+        return po if self.raw else super().act(po, S, S1, t)
+
+    def _state(self, t):
+        """Where he looks and what he feels: hope, strain, relief, a last look over, and the key in his hand."""
+        w_ = LK.load(t)
+        q = dict(yaw=0.60, head={})
+        LK.Owner.face(self, q, t, w_)
+        hd = q['head']
+        dn = bump(t, 495.88, 496.45)                                                   # before the line: across, down at the box, and across again
+        worry = max(hd['worry'], 0.45 * ss((t - 495.9) / 0.3) * (1 - ss((t - 500.9) / 0.4)))
+        sit = ss((t - 502.8) / 0.6)
+        return dict(yaw=hd['yaw'], pitch=hd['pitch'] - 0.20 * dn - 0.10 * clamp(w_), gx=hd['gaze'][0], gy=hd['gaze'][1] - 0.55 * dn, smile=clamp(hd['smile'], -1, 1), worry=clamp(worry), brow=hd['brow'],
+                    open=hd['open'], tilt=hd['tilt'], body=0.60, slump=0.30 * sit, lean=0.0, lid=max(0.0, hd['lid']))
 
     def jolt(self, t):
         """The box lags his body: each landing foot sends it down a little, and it comes back."""
-        v = 0.0
-        for c in self.steps:
-            d = t - c
-            if 0 < d < 0.6:
-                v += math.exp(-7.5 * d) * math.sin(17 * d)
-        return v
+        return sum(math.exp(-7.5 * (t - c)) * math.sin(17 * (t - c)) for c in self.steps if 0 < t - c < 0.6)
 
-    def base(self, t):
-        po = super().base(t)
-        w0 = 1 - ss((t - LK.T_DOWN0) / 0.4)                                       # a real load: hips forward, back straight, soft knees
-        px, py = po['pelvis']
-        # December 22, refinement: he stops at the line, dips and hitches the box up for a better grip before he tries it;
-        # each extra sheet then drives him further down into his knees, and he does not come back up until he has let it go
-        L_ = max(0.0, LK.load(t))
-        po['pelvis'] = (px - 0.012 * L_, py - 0.022 * w0 - 0.040 * bump(t, 495.86, 496.24) + 0.012 * bump(t, 496.20, 496.48) - 0.055 * L_ * w0)
-        po['lean'] = po.get('lean', 0.0) - 0.055 * w0
+    def heft(self, po, t):
+        """A real load: hips forward, back straight, soft knees; every extra sheet drives him further down."""
+        w_ = LK.load(t)
+        L_, w0 = max(0.0, w_), 1 - ss((t - LK.T_DOWN0) / 0.4)
+        shake = 0.004 * math.sin(t * 34) * clamp(w_) * ramp(t, 499.6, 500.0)
+        dx = -0.062 * w_ + shake
+        dy = -0.085 * w_ - 0.022 * w0 - 0.040 * bump(t, 495.86, 496.24) + 0.012 * bump(t, 496.20, 496.48) - 0.055 * L_ * w0
+        po['pelvis'] = po['pelvis'] + V(dx, dy, 0)
+        po['lean'] += -0.13 * w_ - 0.075 * w0
         return po
 
-    def carry(self, po, w):
-        px, py = po['pelvis']
-        k = self.p.k
-        return px + lerp(0.455, 0.405, w) * k, py + lerp(0.055, -0.045, w) * k
-
+    # -- the box: centre x, bottom y, tilt
     def box_at(self, t):
-        x, y, tilt = super().box_at(t)
-        if t < LK.T_DOWN0:
-            j = self.jolt(t)
-            y -= 0.026 * j * (1 + 1.1 * LK.load(t)) - 0.055 * bump(t, 496.08, 496.46)
-            tilt += 0.024 * j - 0.05 * bump(t, 496.06, 496.40)
-        return x, y, tilt
-
-    def face(self, po, t, w):
-        super().face(po, t, w)
-        hd = po['head']                                                                # before the line: a look across, down at the box, and across again
-        dn = bump(t, 495.88, 496.45)
-        hd['pitch'] -= 0.20 * dn
-        hd['gaze'] = (hd['gaze'][0], hd['gaze'][1] - 0.55 * dn)
-        hd['worry'] = max(hd['worry'], 0.45 * ss((t - 495.9) / 0.3) * (1 - ss((t - 500.9) / 0.4)))
-        hd['pitch'] -= 0.10 * clamp(w)
+        if t >= LK.T_DOWN1:
+            return LK.X_BOX, 0.0, 0.0
+        q = min(t, LK.T_DOWN0 + 0.25)
+        w_ = LK.load(t)
+        px, py = self.heft(self.base(q), q)['pelvis'][:2]
+        x, y = px + lerp(0.505, 0.475, w_), py + lerp(0.030, -0.030, w_)
+        if t > LK.T_DOWN0:
+            u = clamp((t - LK.T_DOWN0) / (LK.T_DOWN1 - LK.T_DOWN0))
+            return lerp(x, LK.X_BOX, ss(u)), lerp(y, 0.0, ein(u, 1.7) * 0.6 + 0.4 * u), 0.0
+        j = self.jolt(t)
+        return x, y - 0.026 * j * (1 + 1.1 * w_) - 0.055 * bump(t, 496.08, 496.46), 0.035 * w_ + 0.006 * math.sin(t * 31) * w_ + 0.024 * j - 0.05 * bump(t, 496.06, 496.40)
 
     def pose(self, t):
-        po = super().pose(t)
-        k = self.p.k
-        if t < LK.T_SIT0:
-            bx, by, tilt = self.box_at(t)
-            rel = ss((t - LK.T_DOWN1) / 0.25)
-            hang = self.p.joints(po) if rel > 0 else None
-            for side, dx, dy, bend in (('near', -0.262, 0.002, (-0.95, -0.55)), ('far', 0.335, 0.085, (-0.6, -0.9))):
-                g = ss((t - LK.T_DOWN0 - 0.10) / 0.35)                             # he slides his fingers out as it touches down
-                x, y = bx + lerp(dx, -0.33 if side == 'near' else 0.30, g) * 1.0, by + lerp(dy, 0.16, g) + tilt * dx
-                if rel > 0:
-                    h = hang['wrist_' + side]
-                    x, y = lerp(x, -1.20 + (0.05 if side == 'near' else 0.18), rel), lerp(y, 0.86, rel)
-                po['arms'][side]['target'] = (x, y)
-                po['arms'][side]['bend'] = bend
+        if t >= LK.T_SIT0:
+            return self.sit(t)
+        po = self.heft(self.base(t), t)
+        if t > LK.T_DOWN0:                                                              # he bends his knees and puts it down
+            u = clamp((t - LK.T_DOWN0) / (LK.T_DOWN1 - LK.T_DOWN0))
+            d = math.sin(math.pi * 0.5 * u) if t < LK.T_DOWN1 else 1 - ss((t - LK.T_DOWN1) / 0.36)
+            po['pelvis'] = po['pelvis'] + V(-0.12 * d, -0.36 * d, 0)
+            po['lean'] += 0.66 * d
+            po['ppitch'] += 0.16 * d
+        S, S1 = self._state(t), self._state(t + 0.10)
+        po = super().act(po, S, S1, t)
+        w_ = LK.load(t)
+        po['shrug'] = tuple(v - 0.55 * clamp(w_) + 0.6 * bump(t, 501.80, 502.3) for v in po['shrug'])            # the weight pulls the shoulders down; letting go lifts them
+        return self.arms(po, t)
+
+    def arms(self, po, t):
+        """Both hands under the box, on their edges, until it stands on the ground."""
+        bx, by, tilt = self.box_at(t)
+        g, rel = ss((t - LK.T_DOWN0 - 0.10) / 0.32), ss((t - LK.T_DOWN1) / 0.28)
+        k_ = 1 - rel
+        #   near: under the corner on our side; far: round the other side. As the box goes down they slide up its sides
+        nx, ny = bx + lerp(-0.275, -0.40, g), by + lerp(-0.030, 0.27, g) - tilt * 0.275
+        fx, fy = bx + lerp(0.300, 0.36, g), by + lerp(-0.052, 0.27, g) + tilt * 0.300
+        po = dict(po, arms=dict(po['arms']))
+        n = self.reach(po, 'near', nx, ny, k_, (-0.75, -0.75), dict(z=lerp(-0.13, -0.10, g), bz=-0.30, hand=(lerp(0.92, 0.30, g), lerp(0.10, -0.95, g), -0.12), palm=(lerp(-0.1, 0.9, g), lerp(1.0, 0.3, g), 0.05), curl=0.22, spread=0.3))
+        f = self.reach(po, 'far', fx, fy, k_, (0.1, -1.0), dict(z=0.02, bz=0.35, hand=(lerp(0.80, -0.1, g), lerp(0.30, -0.95, g), -0.55), palm=(-0.25, 1.0, 0.25), curl=0.30, spread=0.35))
+        n['layer'], f['layer'] = False, True
         return po
+
+    def sit(self, t):
+        """Up from the box, a step round it with each foot, and down onto it. Then the key, up into the light."""
+        f = self.f
+        u = clamp((t - LK.T_SIT0) / (LK.T_SIT1 - LK.T_SIT0))
+        a = self.stand(LK.X_C, 0.60 * duo.Q90, t)
+        b = duo.seat(f, LK.X_BOX + 0.17, 0.70 * duo.Q90, BH + SH - 0.02, 0.0, t, lean=0.07, seed=self.seed)
+        for s, dx in (('R', -0.03), ('L', 0.05)):
+            b['feet'][s]['at'] = b['feet'][s]['at'] + V(dx, 0, 0)
+        fall = ss(clamp((u - 0.40) / 0.52))
+        po = dict(mixp(a, b, ss(clamp((u - 0.10) / 0.80))))
+        po['sit'] = u > 0.62
+        po['ground'] = 0.0
+        bounce = -0.018 * math.exp(-9 * (t - LK.T_SIT1 + 0.08)) * math.sin(20 * (t - LK.T_SIT1 + 0.08)) if t > LK.T_SIT1 - 0.08 else 0.0
+        pa, pb = a['pelvis'], b['pelvis']
+        gx = ss(clamp((u - 0.02) / 0.76))
+        po['pelvis'] = V(lerp(pa[0], pb[0], gx), lerp(pa[1], pb[1], fall) + bounce, lerp(pa[2], pb[2], gx))
+        po['feet'] = {}
+        for s, (u0, u1) in (('L', (0.00, 0.44)), ('R', (0.34, 0.80))):
+            uf = clamp((u - u0) / (u1 - u0))
+            A, B, e = a['feet'][s], b['feet'][s], ss(uf)
+            po['feet'][s] = dict(at=A['at'] + (B['at'] - A['at']) * e + V(0, 0.10 * math.sin(math.pi * e), 0), h=lerp(A['h'], B['h'], e), pitch=-0.35 * math.sin(math.pi * uf) * (1 - uf) * 2, toe=-0.2 * math.sin(math.pi * uf) * (1 - uf))
+        po['lean'] += 0.34 * math.sin(math.pi * clamp((u - 0.30) / 0.70))
+        po = super().act(po, self._state(t), self._state(t + 0.10), t)
+        up, close = ss((t - 502.12) / 0.85), ss((t - (LK.T_LOCK + 0.02)) / 0.20)
+        px, py = po['pelvis'][:2]
+        po = dict(po, arms=dict(po['arms']))
+        # the far hand finds the knee; the other brings the key up, and closes on it
+        S = f.solve(po)
+        kn = S['knL']
+        q = self.reach(po, 'far', kn[0] - 0.085, kn[1] + 0.062, ss(clamp((u - 0.45) / 0.5)), (-0.2, -1.0), dict(z=float(kn[2]) - 0.01, bz=0.4, hand=(0.90, -0.30, -0.25), palm=(-0.2, -1.0, 0.0), curl=0.35, spread=0.3))
+        q['layer'] = False if u > 0.8 else True
+        q = self.reach(po, 'near', px + lerp(0.36, 0.33, close), py + lerp(0.36, 0.345, close) + 0.004 * math.sin(t * 2.0), up, (-0.55, -1.0), dict(z=-0.20, bz=-0.35, hand=(0.72, 0.62, -0.10), palm=(-0.35, 0.40, -0.85), curl=lerp(0.62, 1.0, close), spread=0.0))
+        q['layer'] = False
+        return po
+
+    # -- the hand the key hangs from, on the plane of the box
+    def grasp(self, t):
+        po = self.place(self.pose(t), ZB)
+        S = self.f.solve(po)
+        return po, S
+
+    def hand(self, t):
+        po, S = self.grasp(t)
+        wr, d, n, _ = self.f.hand_frame(S, po, 'R')
+        p = wr + d * 0.070 + n * lerp(0.004, 0.022, ss((t - 502.5) / 0.5))
+        ex, ey, ez = LK.camera(t)[0]
+        q = -ez / (p[2] - ez)
+        return ex + (p[0] - ex) * q, ey + (p[1] - ey) * q
 
 
 class Lock(LK.Scene):
@@ -121,42 +204,11 @@ class Lock(LK.Scene):
         super().__init__(W, H)
         self.th = fast.Fast(W, H)
         self.o = Owner()
+        self.st = duo.Stage(self.th)
 
     def lit6(self, t):
         on = ramp(t, LK.T_6 - 0.05, LK.T_6 + 0.06) * (0.70 if 0.10 < t - LK.T_6 < 0.16 else 1.0)
         return 0.46 + 0.62 * on + 0.75 * math.exp(-((t - LK.T_6 - 0.2) / 0.22) ** 2) - 0.36 * ss((t - 503.0) / 0.5)
-
-    def fingers(self, t, light):
-        """The parts of his hands that come round the box: four fingers up its face, and the far hand's tips on its corner."""
-        th = self.th
-        s = th.scale(0.0)
-        x, y, tilt = self.o.box_at(t)
-        a = 1 - ss((t - LK.T_DOWN0 - 0.08) / 0.16)
-        if a <= 0.01:
-            return
-        m = skia.Matrix()
-        m.setRotate(math.degrees(tilt), *th.proj(x, y, 0))
-        Q = lambda u, v: th.proj(x + u, y + v, 0)
-        press = 0.006 * LK.load(t)
-
-        def d(c):
-            c.save()
-            c.concat(m)
-            for i in range(4):
-                u = -0.292 + 0.0335 * i
-                ln = (0.058, 0.070, 0.067, 0.052)[i] - press
-                p = P.capsule(Q(u, -0.030), Q(u + 0.010, ln), 0.033 * s, 0.028 * s) if hasattr(P, 'capsule') else None
-                c.drawPath(polyp(p) if not isinstance(p, skia.Path) else p, th.paper(tuple(int(v * (1.0 - 0.03 * i)) for v in SKIN), tile_px=140))
-                th.edge(c, polyp(p) if not isinstance(p, skia.Path) else p, rgb255=(255, 226, 196), width=1.1, a=0.6)
-            for i in range(4):
-                v = 0.055 + 0.0320 * i
-                ln = (0.050, 0.060, 0.058, 0.046)[i]
-                p = P.capsule(Q(BW / 2 + 0.085, v + 0.018), Q(BW / 2 + 0.030 - ln * 0.6, v), 0.031 * s, 0.026 * s)
-                c.drawPath(polyp(p) if not isinstance(p, skia.Path) else p, th.paper(tuple(int(q * 0.92) for q in SKIN), tile_px=140))
-                th.edge(c, polyp(p) if not isinstance(p, skia.Path) else p, rgb255=(255, 226, 196), width=1.0, a=0.5)
-            c.restore()
-        th.sheet(d, shadow=(0, 3 * self.th.k, 3 * self.th.k, 0.4 * a), light=np.asarray(light) * 1.02 if not np.isscalar(light) else light,
-                 box=bounds([Q(-0.3, -0.2), Q(0.6, 0.4)], 6))
 
     def frame(self, f):
         t = f / FPS
@@ -178,18 +230,19 @@ class Lock(LK.Scene):
         lb = 1 - ss((bx + 0.12) / 0.45)
         LM = (LK.WARM * 0.80 * lw + LK.COOL * 1.02 * (1 - lw)) + 0.10
         LB = (LK.WARM * 0.86 * lb + LK.COOL * 1.10 * (1 - lb)) + 0.10
-        rim = (1.9 * k, -0.4 * k, (255, 206, 140), 0.80 * lw + 0.30)
-        pp = self.o.p
+        kw = dict(key=(-0.65 if lw > 0.5 else -0.45, -0.75), rim=0.55 + 0.35 * lw)
         light = tuple(float(v) for v in LM)
+        wd, F = self.st, self.o.f
+        wd.k = k
+        q = self.o.place(po, ZB)
         if t >= LK.T_DOWN1 - 0.02:                                               # from here the box is in front: he stands and sits behind its face
-            pp.draw(th, po, 0.0, light=light, rim=rim, contact=0.6)
+            duo.draw_one(wd, F, q, light, kw, 0.6)
             self.shadow(th, LK.X_BOX)
             self.box(th, t, LB)
-        else:
-            pp.draw(th, po, 0.0, light=light, rim=rim, contact=0.6, layers=('back', 'body', 'hair'))
+        else:                                                                    # him, the box, and the arm on our side, its hand under the edge
+            S = duo.draw_one(wd, F, q, light, kw, 0.6, only='body')
             self.box(th, t, LB)
-            pp.draw(th, po, 0.0, light=light, rim=rim, contact=0.0, layers=('front',))
-            self.fingers(t, LM)
+            duo.draw_one(wd, F, q, light, kw, 0.0, only='arms', S=S)
         self.key(th, t, LM)
         self.lock_board(th, t)
         th.veil((0.10, 0.09, 0.08), 0.05, 0, th.H * 0.25)

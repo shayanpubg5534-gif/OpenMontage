@@ -17,6 +17,7 @@ import numpy as np
 import skia
 
 import folk as K
+import cast                                                                              # noqa: F401  (the supporting cast's kinds)
 import people as P
 from folk import V, unit, heading
 from people import ss, lerp, clamp, bump, blink_at
@@ -185,13 +186,13 @@ class Go(Stride):
     """Stride between two standing places on the street, given where each foot stands before and after: so no foot slides
     or turns while it carries. A walk that sets off the other way begins with two turning steps on the spot."""
 
-    def __init__(self, folk, x0, x1, t0, t1, st0, st1):
+    def __init__(self, folk, x0, x1, t0, t1, st0, st1, T=None):
         d = 1 if x1 >= x0 else -1
         D, Tt = abs(x1 - x0), max(0.8, t1 - t0)
         acc, dec = min(0.85, 0.42 * Tt), min(0.95, 0.46 * Tt)
         v = D / max(0.3, Tt - (acc + dec) / 2)
         step = clamp(0.28 + 0.27 * v, 0.24, 0.72)
-        T = clamp(step / max(v, 0.05), 0.42, 0.72)
+        T = T or clamp(step / max(v, 0.05), 0.42, 0.72)                                      # T given: the steps fall on a beat that is already set
         h0 = 0.5 * (st0['R'][2] + st0['L'][2])
         turn = abs(d * Q90 - h0) > 1.45
         first = 'R' if (d * Q90 - h0) < 0 else 'L'                                           # the foot on the side it turns to
@@ -469,7 +470,7 @@ class Person:
         w_, sl = S['worry'], S['slump']
         up = 0.30 * w_ - 1.0 * sl + 0.10 * b + 0.35 * max(0.0, S['brow'] - 0.4) * (S['open'] > 0.05)
         po['shrug'] = (up, up * 0.9)
-        po['lean'] = po['lean'] + S['lean'] + 0.10 * sl
+        po['lean'] = po['lean'] + S['lean'] + 0.10 * sl + self.f.c.get('stoop', 0.0)
         for side, fn in self.hands.items():
             r = fn(t, dict(pelvis=(float(po['pelvis'][0]), float(po['pelvis'][1])), h=po['h'], yaw=po['h'] / Q90))
             if r is not None and r[2] > 0:
@@ -501,6 +502,8 @@ class Person:
         if 'palm' in o:
             A['palm'] = (unit(V(*o['palm'])), u)
         A['curl'], A['spread'] = lerp(A['curl'], o.get('curl', 0.30), u), lerp(A['spread'], o.get('spread', 0.15), u)
+        if 'layer' in o:
+            A['layer'] = o['layer']
         return A
 
     # -- on the stage

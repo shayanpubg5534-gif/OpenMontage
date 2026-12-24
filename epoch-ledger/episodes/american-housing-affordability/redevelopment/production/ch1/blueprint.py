@@ -798,7 +798,7 @@ class Plan:
                 c.drawLine(ax, ay, ax + hx_ + dy_ * 0.8, ay + hy_ + dx_ * 0.8, P.line(0.95 * aa, 0.16))
         # rooms, named
         cap = 1.36
-        self.put_label(c, P, 'GARAGE', (g[0] + g[2]) / 2, g[1] + 2.75, cap)
+        self.put_label(c, P, 'GARAGE', (g[0] + g[2]) / 2 - 3.6 * ss(u), g[1] + 2.75, cap)          # clear of the dashed 1981 wall
         self.put_label(c, P, 'KITCHEN', (kt[0] + 2.1 + kt[2]) / 2 + 0.2, lerp(kt[1] + 2.1 + (kt[3] - kt[1] - 2.1) * 0.56, kt[1] + 4.75, ss(u)), cap)
         self.put_label(c, P, 'DINING', (dn[0] + dn[2]) / 2, lerp(dn[1] + 2.25, dn[3] - 1.7, ss(u)), cap)
         self.put_label(c, P, 'LIVING', (lv[0] + lv[2]) / 2 + 4.4, lv[1] + (lv[3] - lv[1]) * 0.36, cap)

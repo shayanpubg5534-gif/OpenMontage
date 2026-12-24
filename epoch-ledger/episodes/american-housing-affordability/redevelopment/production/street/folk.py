@@ -407,6 +407,9 @@ class Folk:
 
     # ---- the hair, as a shell over the head ----------------------------------------------------------------------------
     def _hair_rows(self):
+        if self.c.get('cut3'):                                                     # the supporting cast's own hair (street/cast.py)
+            import cast
+            return cast.hair(self)
         n, m = 56, 15
         ph = np.linspace(-PI, PI, n)
         q = np.abs(ph)
@@ -555,7 +558,7 @@ class Folk:
             m = 0.5 * (S['el' + s] + S['wr' + s])
             arms[s] = m
         ch, _ = self._spine(S, 0.22)
-        behind = [s for s in 'RL' if depth(arms[s]) > depth(ch) + (0.035 if abs(math.cos(po['h'])) > 0.5 else 0.0)]
+        behind = [s for s in 'RL' if po['arms'][s].get('layer', depth(arms[s]) > depth(ch) + (0.035 if abs(math.cos(po['h'])) > 0.5 else 0.0))]     # a scene may say which (layer=True: behind)
         for s in behind:
             put('arm' + s, 400, ([] if po['arms'][s].get('held') else self._hand(S, po, s)) + self._arm(S, po, s))
         head = self._head(S, po)
@@ -629,7 +632,7 @@ class Folk:
             it += self._folds(kn, unit(kn - hip), unit(an - kn), 0.066, leg)
             # the crease down the front of the trousers
             f = unit(heading(F['h'])[:, 2] * 0.5 + S['Bp'][:, 2] * 0.5)
-            if f[2] < 0.2:
+            if f[2] < 0.2 and c.get('crease', True):
                 pts = np.array([hip * 0.45 + kn * 0.55 + f * 0.075, kn + f * 0.066, an * 0.5 + kn * 0.5 + f * 0.064, an + V(0, 0.02, 0) + f * 0.064])
                 it.append(('line', ppath(self.pr(pts), False), dark(c['legs'], 0.55), 0.45, 0.0040 * self._sc, leg))
         return it
@@ -679,7 +682,8 @@ class Folk:
             R_ = 0.2 * self._sc
             sl = op_(sl, ppath([w2 - v2 * R_, w2 + v2 * R_, w2 + v2 * R_ + u2 * R_, w2 - v2 * R_ + u2 * R_]), skia.PathOp.kDifference_PathOp)
         it = []
-        if not fem:                                                                    # the shirt's cuff, then the sleeve over it
+        work = c['style'] == 'jacket'
+        if not fem and not work:                                                       # the shirt's cuff, then the sleeve over it
             if flat:
                 a_, b_ = 0.040 * self._sc, 0.013 * self._sc
                 it += self.piece(ppath([w2 - v2 * a_ - u2 * b_, w2 + v2 * a_ - u2 * b_, w2 + v2 * a_ * 0.95 + u2 * b_, w2 - v2 * a_ * 0.95 + u2 * b_]), c['shirt'], 0.010, 0.16, 0.0, 0.3)
@@ -694,9 +698,9 @@ class Folk:
         it += pc
         it += self._folds(el, unit(el - sh), d2, r1, sl)
         if flat:                                                                       # the band round the end of the sleeve
-            h_ = (0.052 if fem else 0.010) * self._sc
+            h_ = (0.052 if fem else 0.036 if work else 0.010) * self._sc
             w_ = 0.09 * self._sc
-            if fem:
+            if fem or work:
                 bd = op_(ppath([w2 - v2 * w_ - u2 * h_, w2 + v2 * w_ - u2 * h_, w2 + v2 * w_, w2 - v2 * w_]), sl, skia.PathOp.kIntersect_PathOp)
                 it += self.piece(bd, c['coat2'], 0.020, 0.20, 0.05, 0.38)
             else:
@@ -864,6 +868,9 @@ class Folk:
                     stitch([(0, -.02), (.003, -.10), (.006, ys[0] + .002)], dark(c['coat2'], .42), .0075, .90, -1)
                 q = [(-.070, T + .004), (.070, T + .004), (.082, T - .032), (.045, T - .046), (0, T - .050), (-.045, T - .046), (-.082, T - .032)]
                 sew(q, c['coat2'], -1, 0.45)
+        elif c['style'] == 'jacket':
+            import cast
+            cast.jacket(self, it, S, po, body, vf, sew, stitch)
         else:
             T = ys[-1]
             wy = 0.105
@@ -939,7 +946,7 @@ class Folk:
         it = []
         # the hair's shell in the world, its quads and which way each one faces
         H = self.hair
-        sw = po['hairsw'] * np.clip((0.62 - H['y']) / 0.7, 0, 1) ** 1.4 if c['fem'] else 0.0
+        sw = po['hairsw'] * np.clip((0.62 - H['y']) / 0.7, 0, 1) ** 1.4 if c['fem'] and not c.get('bun') else 0.0
         q3 = W(np.stack([(H['x'] + sw) * hh, H['y'] * hh, H['z'] * hh], -1))
         q2 = self.pr(q3)
         A, B_, C, D = q3[:-1, :-1], q3[:-1, 1:], q3[1:, 1:], q3[1:, :-1]
@@ -964,7 +971,7 @@ class Folk:
         head = self._pairs(pts)
         ears = {}
         for g in (-1, 1):                                                                 # g = 1: one's own right
-            if c['fem']:
+            if c['fem'] and not c.get('ears'):
                 continue
             e = np.linspace(0, 2 * PI, 14, endpoint=False)
             y = 0.455 + 0.118 * np.sin(e) * (1 + 0.10 * np.cos(e))
@@ -978,6 +985,12 @@ class Folk:
         for g, (seen, p, q) in ears.items():
             if seen <= 0.02:
                 it += [('fill', p, dark(skin, 0.86), 0.3)]
+        tied = None
+        if c.get('bun'):
+            import cast
+            tied = cast.bun(self, W, B, eye)
+            if not tied[0]:
+                it += tied[1]
         it += self.piece(head, skin, 0.040, 0.17, 0.05, 0.35, soft=0.5)
         if fw > -0.72:
             it.append(('clip', head))
@@ -991,6 +1004,11 @@ class Folk:
         near = quads(vis > -0.22)
         it += self.piece(near, hair, 0.030, 0.30, 0.0, 0.30)
         self._strands(it, q3, near, eye, cen)
+        if tied and tied[0]:
+            it += tied[1]
+        if c.get('hat'):
+            import cast
+            it += cast.hat(self, W, B, eye, S)
         return it
 
     def _strands(self, it, q3, near, eye, cen):
@@ -1098,6 +1116,9 @@ class Folk:
             th_ = c['brow_t'] / hh * (1.0 - 0.62 * ((b + 1) / 2) ** 1.6) * (0.65 + 0.35 * np.minimum(1, (b + 1) * 3))
             br = F2(np.concatenate([bp, bp[::-1]]), np.concatenate([bv + th_ / 2, (bv - th_ / 2)[::-1]]), 0.004)
             it.append(('ink', ppath(br), dark(hair, 0.72), 0.96))
+        if c.get('age'):
+            import cast
+            cast.lines(self, it, F2, fc, skin, sc)
         # the mouth
         m = np.linspace(-1, 1, 13)
         mw = (0.0265 if fem else 0.0275) / R_ * (1 + 0.16 * clamp(sml))

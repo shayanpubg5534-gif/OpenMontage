@@ -57,7 +57,7 @@ class Scene(World):
         def visor(t, po):                                                        # a hand over her eyes to see that high
             u = ss((t - T_48 - 0.2) / 0.5) * (1 - ss((t - T_11 - 1.6) / 0.6))
             px, py = po['pelvis']
-            return (px + 0.20, py + 0.70, u, (0.8, -0.6)) if u > 0 else None
+            return (px + 0.112, py + 0.712, u, (0.55, -0.85), dict(z=-0.09, bz=-0.55, hand=(0.30, 0.42, 0.85), palm=(0.30, -0.95, 0.30), curl=0.10, spread=0.0)) if u > 0 else None
         s.hands['near'] = visor
 
     def frame(self, f):
@@ -91,7 +91,7 @@ class Scene(World):
         if u < 0.5:
             self.board(0.860, 0.135, 0.20, 0.135, [('1987', 0.085, STEN, AMBER, 1.0, 0.5)], d=t - T_87 + 0.35, on=t - T_87)
         elif t < T_PAY - 0.7:
-            self.board(0.860, 0.135, 0.20, 0.135, [('2025', 0.085, STEN, TEAL, 1.0, 0.5)], d=t - T_25 + 0.35, on=t - T_25, out=t - T_PAY + 1.05)
+            self.board(0.860, 0.135, 0.20, 0.135, [('2025', 0.085, STEN, TEAL, 1.0, 0.5)], d=t - T_25 + 0.35, on=t - T_25, out=t - T_CLK + 0.95)
         self.woman.draw(self, t, 0.10, light=L, rim=0.8)
         self.man.draw(self, t, 0.0, light=L, rim=0.8, held={'near': self.slip(t)} if t > T_PAY - 0.5 else None)
         # the measure, against the blocks
@@ -99,9 +99,11 @@ class Scene(World):
         if a > 0.01:
             self.measure(XH1 + 1.25 + 0.30, z, top, '2.9', a)
         if T_CLK - 0.8 < t < T_PAY - 0.8:
-            v = 5.7 if t < T_59 - 0.05 else 5.9
-            self.print(0.245, 0.220, 0.36, 0.190, [('%.1f YEARS' % v, 0.074, STEN, INK if v == 5.7 else RED, 0.36), ('THEIR DOWN-PAYMENT CLOCK  \u00b7  %d' % (1987 if v == 5.7 else 2025), 0.026, INTER, INK, 0.79)],
-                       d=t - T_CLK + 0.6, up=0.4, threads=True, a=1 - ss((t - T_PAY + 1.1) / 0.3))
+            # December 24: each figure with its own year, side by side to the end, as in the last chapter; the big 2025 leaves first
+            a = 1 - ss((t - T_PAY + 1.1) / 0.3)
+            if t > T_59 - 0.45:                                                             # comes down from behind the 1987 card
+                self.board(0.200, 0.3165, 0.33, 0.103, [('2025:  5.9 YEARS', 0.060, STEN, TEAL, 1.0, 0.5)], d=t - T_59 + 0.40, on=t - T_59 + 0.05, up=0.12, out=t - T_PAY + 1.1)
+            self.print(0.200, 0.188, 0.33, 0.140, [('THEIR DOWN-PAYMENT CLOCK', 0.0235, INTER, INK, 0.21), ('1987:  5.7 YEARS', 0.060, STEN, INK, 0.65)], d=t - T_CLK + 0.6, up=0.4, threads=True, a=a)
         if T_PACE - 0.3 < t < T_PAY - 0.8:
             self.print(0.700, 0.330, 0.0001, 0.0001, [], d=-1)
         if t > T_PAY - 0.5:
@@ -180,7 +182,8 @@ class Scene(World):
     def single(self, t):
         u = ss((t - T_58 + 1.3) / 1.3)
         n = lerp(4.8, 5.8, back_out((t - T_58 + 0.55) / 0.9, 1.0))
-        self.start(self.path([(CUT, (-0.45, 1.65, -9.8), 0.92, 0.570), (T_48 + 0.8, (-0.35, 1.70, -10.4), 0.92, 0.575), (T_58 - 0.9, (-0.35, 1.70, -10.3), 0.92, 0.575, 'lin'),
+        # December 24: we meet her first, close enough to know her, and only then see how high the house stands
+        self.start(self.path([(CUT, (-2.95, 1.45, -6.5), 0.92, 0.500), (CUT + 0.9, (-2.35, 1.46, -6.7), 0.92, 0.500, 'lin'), (T_48 + 0.8, (-0.35, 1.70, -10.4), 0.92, 0.575), (T_58 - 0.9, (-0.35, 1.70, -10.3), 0.92, 0.575, 'lin'),
                               (T_58 + 0.8, (-0.30, 1.90, -11.6), 0.92, 0.560), (606.2, (-0.30, 1.90, -11.3), 0.92, 0.560, 'lin')], t))
         E = self.era('1987', '2025', u)
         self.sky(E, sun=0.30, t=t)
@@ -196,7 +199,7 @@ class Scene(World):
         self.blocks(n, XH2, z, lab='OF HER INCOME')
         self.house('two', XH2, z + 0.05, 'cream', s=HS, y=top, t=t, shrubs=False, ppm=230)
         if u < 0.5:
-            self.board(0.885, 0.135, 0.18, 0.135, [('1987', 0.085, STEN, AMBER, 1.0, 0.5)], d=t - CUT + 0.0, on=t - CUT - 0.3)
+            self.board(0.885, 0.135, 0.18, 0.135, [('1987', 0.085, STEN, AMBER, 1.0, 0.5)], d=t - T_48 + 0.75, on=t - T_48 + 0.45)
         else:
             self.board(0.885, 0.135, 0.18, 0.135, [('2025', 0.085, STEN, TEAL, 1.0, 0.5)], d=t - T_58 + 0.75, on=t - T_58 + 0.40)
         self.one.draw(self, t, 0.0, light=(0.96, 0.84, 0.70), rim=0.75)

@@ -761,9 +761,10 @@ class Actor:
     who takes the same order."""
 
     def __new__(cls, kind, *a, **k):
-        if cls is Actor and kind in ('man', 'woman'):
+        if cls is Actor:
             import duo
-            return duo.Person(kind, *a, **k)
+            if kind in duo.K.KINDS:
+                return duo.Person(kind, *a, **k)
         return object.__new__(cls)
 
     def __init__(self, kind, x, seed=1.0, yaw=0.55):

@@ -226,7 +226,7 @@ class Town(World):
     def sign(self, t, key, l1, l2, t0, gone=None):
         self.print(0.250, 0.205, 0.44, 0.150, [(l1, 0.041, STEN, INK, 0.34), ('EACH HOUSE = 1 IN 100  \u00b7  ' + l2, 0.028, INTER, RED if key == 'all' else INK, 0.76)], d=t - t0 if gone is None else 9.0, slide=-0.6, paper=(232, 222, 198) if key != 'all' else (246, 214, 150))
         if key == 'nat':
-            self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT 3%', 0.095, STEN, TEAL, 1.15, 0.38), ('32 OWNERS, NEARLY 450,000 HOMES' if t > T_450 - 0.3 else '32 OWNERS, 1,000+ HOMES EACH', 0.029, INTER, CREAM, 0.9, 0.80)] if t > T_3 - 0.05 else
+            self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT 3%', 0.095, STEN, TEAL, 1.15, 0.38), ('32 OWNERS, NEARLY 450,000 HOMES' if t > T_450 - 0.3 else '32 OWNERS, MORE THAN 1,000 HOMES EACH', 0.0265, INTER, CREAM, 0.9, 0.80)] if t > T_3 - 0.05 else
                        [('32 OWNERS', 0.080, STEN, TEAL, 1.05, 0.38), ('NEARLY 450,000 HOMES' if t > T_450 - 0.3 else 'MORE THAN 1,000 HOMES EACH', 0.031, INTER, CREAM, 0.9, 0.80)], d=t - T_32 + 0.3, on=t - T_32, out=gone)
         elif key == 'atl':
             self.board(0.755, 0.185, 0.42, 0.235, [('ABOUT A QUARTER', 0.080, STEN, TEAL, 1.15, 0.38), ('MAY BE OVERSTATED, SAYS GAO' if t > T_OVER - 1.3 else 'OF ATLANTA\u2019S SINGLE-FAMILY RENTALS', 0.029, INTER, AMBER if t > T_OVER - 1.3 else CREAM, 1.1, 0.80)], d=t - T_QUA + 0.3, on=t - T_QUA, out=gone)
@@ -736,7 +736,7 @@ class Scene:
 
 
 TAG = [(757.7, C1 - 0.1, 'ILLUSTRATION', 'Large investors in rental houses  \u00b7  GAO'),
-       (C1 + 0.2, T_CLU, 'MEASURED', 'Owners of 1,000+ homes  \u00b7  Urban Institute, via GAO'),
+       (C1 + 0.2, T_CLU, 'MEASURED', 'Owners of more than 1,000 homes  \u00b7  Urban Institute, via GAO'),
        (T_ATL, T_SIX - 0.5, 'MEASURED', 'Large investors, Atlanta, 2022  \u00b7  Urban Institute, via GAO'),
        (T_SIX, C2 - 0.1, 'MEASURED', 'Six metro areas examined, 2024; not nationwide  \u00b7  GAO'),
        (C2 + 0.1, C3 - 0.1, 'ILLUSTRATION', 'Findings of the research GAO reviewed'),
