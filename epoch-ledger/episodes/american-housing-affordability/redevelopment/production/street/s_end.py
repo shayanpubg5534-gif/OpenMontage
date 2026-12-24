@@ -419,7 +419,7 @@ class Years(World):
     def frame(self, f):
         t = f / FPS
         T = self.T
-        self.start(self.path([(KD, (-2.35, 2.20, -13.1), 0.92, 0.552), (T['two'] - 0.9, (-2.15, 2.20, -12.8), 0.92, 0.550, 'lin'), (T['two'] + 0.5, (6.10, 1.70, -8.3), 0.92, 0.495), (KE, (6.15, 1.70, -8.0), 0.92, 0.488, 'lin')], t))
+        self.start(self.path([(KD, (-2.35, 2.20, -13.1), 0.92, 0.552), (T['two'] - 0.9, (-2.15, 2.20, -12.8), 0.92, 0.550, 'lin'), (T['two'] + 0.5, (7.10, 1.70, -8.3), 0.92, 0.495), (KE, (7.15, 1.70, -8.0), 0.92, 0.488, 'lin')], t))    # past the Northeast tower: no half of its sign at the edge
         E = self.era('2025')
         self.sky(E, sun=0.4, t=t)
         self.hills(E)
@@ -441,8 +441,8 @@ class Years(World):
         for q, zz in ((self.w_, 0.10), (self.m, 0.0)):
             q.draw(self, t, zz, light=(0.98, 0.88, 0.72), rim=0.7)
         if t > T['two'] + 0.3:
-            self.print(0.250, 0.205, 0.34, 0.150, [('1987:  2.9 YEARS', 0.050, STEN, INK, 0.5)], d=t - T['bar'] + 0.35, up=0.4, threads=True)
-            self.board(0.250, 0.375, 0.34, 0.150, [('2025:  2.9 YEARS', 0.050, STEN, TEAL, 1.1, 0.5)], d=t - T['forty'] + 0.35, up=0.5, on=t - T['forty'])
+            self.print(0.195, 0.205, 0.30, 0.150, [('1987:  2.9 YEARS', 0.050, STEN, INK, 0.5)], d=t - T['bar'] + 0.35, up=0.4, threads=True)
+            self.board(0.195, 0.375, 0.30, 0.150, [('2025:  2.9 YEARS', 0.050, STEN, TEAL, 1.1, 0.5)], d=t - T['forty'] + 0.35, up=0.5, on=t - T['forty'])
         return self.done(f)
 
 

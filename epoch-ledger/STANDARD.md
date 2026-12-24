@@ -516,6 +516,9 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
    - Paper is never narrower than its words: let the code size the card from the measured lettering plus a margin, and
      measure every label in the film by script (example: the Episode 006 `tools/check_labels.py`). A card that carries a
      number stands whole inside the frame, dark ink on a lit card.
+   - Where a camera comes to rest, no half sign or cut number stays at the edge of the frame. Contact sheets of the exported
+     film show this best: read all four edges and the strip above the caption on every sheet, one frame every two seconds.
+   - After a sign grows or moves, look again at the source label above it and the caption below it.
    - A number stays on one caption page with its unit and its fraction. Scan the final pages by script, commas included: a
      transcript's "17, and a half" once got past the rule and read "to 17," for three seconds.
 3. **A figure says exactly what it counts.**
