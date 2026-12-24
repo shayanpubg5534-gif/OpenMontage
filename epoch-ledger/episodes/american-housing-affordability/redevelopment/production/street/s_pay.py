@@ -183,7 +183,7 @@ class Scene(World):
         u = ss((t - T_58 + 1.3) / 1.3)
         n = lerp(4.8, 5.8, back_out((t - T_58 + 0.55) / 0.9, 1.0))
         # December 24: we meet her first, close enough to know her, and only then see how high the house stands
-        self.start(self.path([(CUT, (-2.95, 1.45, -6.5), 0.92, 0.500), (CUT + 0.9, (-2.35, 1.46, -6.7), 0.92, 0.500, 'lin'), (T_48 + 0.8, (-0.35, 1.70, -10.4), 0.92, 0.575), (T_58 - 0.9, (-0.35, 1.70, -10.3), 0.92, 0.575, 'lin'),
+        self.start(self.path([(CUT, (-2.95, 1.45, -6.5), 0.92, 0.476), (CUT + 0.9, (-2.35, 1.46, -6.7), 0.92, 0.476, 'lin'), (T_48 + 0.8, (-0.35, 1.70, -10.4), 0.92, 0.575), (T_58 - 0.9, (-0.35, 1.70, -10.3), 0.92, 0.575, 'lin'),
                               (T_58 + 0.8, (-0.30, 1.90, -11.6), 0.92, 0.560), (606.2, (-0.30, 1.90, -11.3), 0.92, 0.560, 'lin')], t))
         E = self.era('1987', '2025', u)
         self.sky(E, sun=0.30, t=t)
@@ -198,7 +198,7 @@ class Scene(World):
         z = 1.7
         self.blocks(n, XH2, z, lab='OF HER INCOME')
         self.house('two', XH2, z + 0.05, 'cream', s=HS, y=top, t=t, shrubs=False, ppm=230)
-        yb = (0.415, 0.190, 0.17, 0.125)                                                       # the year hangs between her and the house, clear of both
+        yb = (0.415, 0.214, 0.17, 0.125)                                                       # the year hangs between her and the house, clear of both
         if u < 0.5:
             self.board(*yb, [('1987', 0.078, STEN, AMBER, 1.0, 0.5)], d=t - CUT + 0.0, on=t - CUT - 0.3)
         else:
