@@ -17,13 +17,15 @@ The finished film, 0:00 to 16:27.7 (29,631 frames, 30 fps). Machine checks: `qc/
 
 | File | Size | Picture | Sound | Loudness | SHA-256 |
 |---|---|---|---|---|---|
-| `EP006_film_1440p_single.mp4`, one complete MP4 | 489.5 MB | 2560 x 1440, H.264 High, two passes, 3757 kbit/s | AAC 192k 48 kHz | -16.2 LUFS, -4.3 dBTP | `ef834047b98885ab42fd4937fa3154b0d208fcb8ffae4f3cb4caf0ffa3de9777` |
+| `EP006_film_1440p_single_410MB.mp4`, one complete MP4, the file delivered | 410.0 MB | 2560 x 1440, H.264 High, two passes, 3113 kbit/s | AAC 192k 48 kHz | -16.2 LUFS, -4.3 dBTP | `228bac18061e1b4559a0b7e33ff446c0304f8df29f04015155b7242d8c6a3652` |
 | `EP006_film_1440p_upload.mp4`, the richer upload edition | 1897.7 MB | 2560 x 1440, H.264 High, CRF 19 capped at 16 Mbit/s, closed 2 s GOPs | AAC 320k 48 kHz | -16.2 LUFS, -4.4 dBTP | `474077c34628911fa3453e4dcc70a7cf05e2401f21bb48b53a8eada9bae1a797` |
+| `EP006_film_1440p_single.mp4`, the same at a higher rate | 489.5 MB | 2560 x 1440, H.264 High, two passes, 3757 kbit/s | AAC 192k 48 kHz | -16.2 LUFS, -4.3 dBTP | `ef834047b98885ab42fd4937fa3154b0d208fcb8ffae4f3cb4caf0ffa3de9777` |
 
-Both hold all 29,631 frames. The single file's sound sits 0 samples at 60 s, 0 samples at 500 s, 0 samples at 900 s from the film mix (48 samples are 1 ms).
-Both were downloaded back from the backup and are identical byte for byte. The single file decodes from the first to the last
-frame without an error, and compared with the upload edition frame by frame its picture is nearly the same (SSIM 0.984 on
-average, 0.924 at the lowest; 1 is identical): `qc/single_film_check.json`.
+All three hold all 29,631 frames, and all three were downloaded back from the backup and are identical byte for byte. The chat refused the
+489.5 MB file (its limit is 400 MiB for one file), so the film was encoded once more from the upload edition at 410.0 MB.
+The delivered file's sound sits 0 samples at 60 s, 0 samples at 500 s, 0 samples at 900 s from the film mix. It decodes from the first to the last frame without an
+error, and compared with the upload edition frame by frame its picture is nearly the same (SSIM 0.983 on average, 0.897 at the
+lowest, in a fade to black; 1 is identical): `qc/single_film_check.json`.
 
 ## Phone parts (1920 x 1080, AAC)
 

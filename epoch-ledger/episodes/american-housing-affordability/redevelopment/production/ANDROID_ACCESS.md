@@ -2,11 +2,11 @@
 
 ## The complete film, one file
 
-`EP006_film_1440p_single.mp4` (489.5 MB, 2560 x 1440, 30 fps, sound and captions in the picture) is the whole film. Tap it in the
+`EP006_film_1440p_single_410MB.mp4` (410.0 MB, 2560 x 1440, 30 fps, sound and captions in the picture) is the whole film. Tap it in the
 conversation, choose download, and open it from the Download folder in the gallery or VLC. It can be uploaded to YouTube as
 it is. Nothing has to be joined.
 
-SHA-256: `ef834047b98885ab42fd4937fa3154b0d208fcb8ffae4f3cb4caf0ffa3de9777`
+SHA-256: `228bac18061e1b4559a0b7e33ff446c0304f8df29f04015155b7242d8c6a3652`
 
 ## Smaller parts for a quick look
 

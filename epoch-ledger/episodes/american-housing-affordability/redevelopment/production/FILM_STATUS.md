@@ -9,7 +9,8 @@ The film (0:00 to 16:27.7, 29,631 frames, 30 fps) is complete and delivered for 
 
 - The captioned master, native 2560 x 1440, x264 CRF 16 with the film mix as FLAC, in 18 segments that join by stream copy
   (`join_master.sh`, `MASTER_SEGMENTS.json`, both in `finalC/delivery/`); every segment is a verified backup.
-- `EP006_film_1440p_single.mp4`, the whole film as one MP4 of 489.5 MB (`tools/single_edition.py`).
+- `EP006_film_1440p_single_410MB.mp4`, the whole film as one MP4 of 410.0 MB, the file delivered (`tools/single_edition.py`). The 489.5 MB version was too
+  large for the chat (400 MiB for one file) and stays backed up.
 - `EP006_film_1440p_upload.mp4`, the richer upload edition, 1.90 GB (`tools/upload_edition.py`).
 - Six phone parts (1920 x 1080), captions (SRT, VTT), the film mix (`finalC/sound/`).
 

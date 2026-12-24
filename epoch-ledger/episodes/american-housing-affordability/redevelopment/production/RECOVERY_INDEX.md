@@ -115,7 +115,7 @@ In `ep006-housing/redevelopment/finalC/`. This is the film. Nothing above was re
 | What | Where | Rebuild with |
 |---|---|---|
 | Captioned master, 18 segments, 6.85 GB | `master_1440p_c/`; the first segment, the first and third of Chapter 2 and the last in `master_1440p_e/`; the first of Chapter 6 in `master_1440p_d/`; one that did not change in `master_1440p/`; `delivery/MASTER_SEGMENTS.json` names each | `tools/assemble_final.py run`; join list in `delivery/` |
-| One complete MP4, 489.5 MB, and the upload edition, 1.90 GB | `upload_1440p_b/` (`upload_1440p/` holds an edition from before the last four corrections) | `tools/single_edition.py`, `tools/upload_edition.py` |
+| One complete MP4, 410.0 MB as delivered and 489.5 MB, and the upload edition, 1.90 GB | `upload_1440p_b/` (`upload_1440p/` holds an edition from before the last four corrections) | `tools/single_edition.py`, `tools/upload_edition.py` |
 | Phone parts | `review_1080p_c/`; the first, second and last in `review_1080p_e/` | with the master |
 | Film mix (FLAC) and its stems | `sound/` | `street/sound/`, `soft_final.py` |
 | 1440p pieces, opening and Chapter 1 | `1440p/section_a/`; drawn again: `1440p/section_a_b/` (13, 14), `1440p/section_a_c/` (14, 15), and last `1440p/section_a_d/`, with pieces 2 and 3 from `1440p/section_a_e/` and 5 and 6 from `1440p/section_a_f/` | `section_a.py chunks` |
