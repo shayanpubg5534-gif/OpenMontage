@@ -557,7 +557,7 @@ def srt():
     s, v = [], ['WEBVTT', '']
     for i, p in enumerate(P, 1):
         txt = ' '.join(w[2] for w in p['w'])
-        a, b = p['s'], min(p['s'] + p['d'], N / FPS)
+        a, b = p['s'], min([p['s'] + p['d'], N / FPS] + ([P[i]['s']] if i < len(P) else []))   # a cue ends before the next begins
         s += [str(i), '%s --> %s' % (ts(a, ','), ts(b, ',')), txt, '']
         v += ['%s --> %s' % (ts(a, '.'), ts(b, '.')), txt, '']
     open(os.path.join(OUT, 'EP006_captions.srt'), 'w').write('\n'.join(s))

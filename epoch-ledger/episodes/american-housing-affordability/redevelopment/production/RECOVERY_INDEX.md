@@ -1,7 +1,7 @@
 # Recovery index, Episode 006 (all chapters)
 
 Where every finished piece of "Why Buying a House in America Got So Hard" is kept, and how to get it back. Updated at
-each delivery. Chapter 2 and later add their rows here, whether they go to the renders repository below or to a second
+each delivery; the finished film is the last section. Chapter 2 and later add their rows here, whether they go to the renders repository below or to a second
 private renders repository.
 
 ## Repositories
@@ -107,3 +107,25 @@ render of the new scenes exists yet. Record and assessment: `REFINEMENT_2026-12-
 | New ending, sign-off and end screen | `coord_r2/EP006_r2_new_ending.mp4` | `street/render.py --only finale`, `street/reel.py` |
 | Changed passages: walls, box, investors, 35% and 28% | `coord_r2/EP006_r2_changed_passages.mp4` | `street/render.py`, `street/reel.py` |
 | Chapter 2 cut at 4:00, before and after | `coord_r2/EP006_r2_chapter_2_cut_before_and_after.mp4` | `improve/c2_pass.py` (239.0 to 242.4), `street/compare_cut.py` |
+
+## Final film, December 24, 2026 (0:00 to 16:27.7, 29,631 frames)
+
+In `ep006-housing/redevelopment/finalC/`. This is the film. Nothing above was replaced.
+
+| What | Where | Rebuild with |
+|---|---|---|
+| Captioned master, 18 segments, 6.85 GB | `master_1440p_c/`; the first segment, the first and third of Chapter 2 and the last in `master_1440p_e/`; the first of Chapter 6 in `master_1440p_d/`; one that did not change in `master_1440p/`; `delivery/MASTER_SEGMENTS.json` names each | `tools/assemble_final.py run`; join list in `delivery/` |
+| One complete MP4, 489.5 MB, and the upload edition, 1.90 GB | `upload_1440p_b/` (`upload_1440p/` holds an edition from before the last four corrections) | `tools/single_edition.py`, `tools/upload_edition.py` |
+| Phone parts | `review_1080p_c/`; the first, second and last in `review_1080p_e/` | with the master |
+| Film mix (FLAC) and its stems | `sound/` | `street/sound/`, `soft_final.py` |
+| 1440p pieces, opening and Chapter 1 | `1440p/section_a/`; drawn again: `1440p/section_a_b/` (13, 14), `1440p/section_a_c/` (14, 15), and last `1440p/section_a_d/`, with pieces 2 and 3 from `1440p/section_a_e/` and 5 and 6 from `1440p/section_a_f/` | `section_a.py chunks` |
+| 1440p pieces, Chapter 2 | `1440p/chapter_2/`; drawn again last: `1440p/chapter_2_b/`, with pieces 39 to 41 from `1440p/chapter_2_c/` and 8 to 10 and 40 from `1440p/chapter_2_d/` | `section_b.py chunks` |
+| 1440p pieces, Chapters 3 to 6 and the ending | `1440p/street/`; payment pieces 4 and 5 drawn again: `1440p/street_b/`; the last redraw: `1440p/street_c/`, one piece of Chapter 6 (`end_08_14`) in `1440p/street_d/` and two more (`end_09_14`, `end_10_14`) in `1440p/street_e/` | `street/render.py` |
+| Pieces kept from the Dec 21 film | `finalA/`, `finalB/` as listed above; `tools/assemble_final.py plan` names each | |
+| Captions (the ones to use: `delivery/captions_final/`), join list, checks, contact sheets, native frames, cleanup records | `delivery/` | `tools/assemble_final.py srt`, `tools/qc_film.py` |
+| Lessons, history and reference frames for later episodes | `standards/` at the top of the renders repository | |
+
+Local temporary copies removed under the standing authorization, each after its backup was verified by SHA-256 and size:
+106 files (8126.3 MB) and 47 restored copies (2827.7 MB), listed in `delivery/cleanup_local_copies.json` and
+`delivery/cleanup_restored_copies.json`. One older local copy (the first Section A phone file, 84.5 MB) went the same way when the container's disk
+allowance ran out: `delivery/cleanup_disk_dec24.json`. Nothing remote was removed.

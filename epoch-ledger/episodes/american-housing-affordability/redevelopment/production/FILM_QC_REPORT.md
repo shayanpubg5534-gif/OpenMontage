@@ -1,57 +1,93 @@
-# EP006 final QC report (Dec 21, 2026)
+# EP006 final QC report (December 24, 2026)
 
-The whole film, 0:00 to 16:06.5, after the Section A pass of Dec 21 and the chapter 2 fixes. Machine checks:
-`qc/film_qc.json`, `qc/film_transients.json`, `qc/film_sheet_1.jpg` to `_5.jpg`, `qc/join_tests_manual_2026-12-21.txt`.
-Earlier passes' QC is kept in `qc/film_r1/` and `qc/film_r2/`.
+The finished film, 0:00 to 16:27.7 (29,631 frames, 30 fps). Machine checks: `qc/film_qc.json`, `qc/film_transients.json`,
+`qc/film_sheet_1.jpg` to `_6.jpg`, `qc/RESTORE_CHECK.json`,
+`qc/single_film_check.json`. The Dec 21 film's report and checks are in `qc/film_r5/`.
 
 ## Master
 
-- 18 segments, 28,995 frames of 28,995, all native 2560 x 1440 at 30 fps, 4.80 GB;
-  18 of 18 verified backups; 9 of 9 restore checks (first, middle and last segments, six phone parts).
-- Joins: 15 tested during assembly; the other two (a_03 to c2_00, and c2_01 on both sides after its
-  re-encode) tested by hand from restored backups, packet counts exact.
+- 18 segments, 29,631 frames of 29,631, all native 2560 x 1440 at 30 fps, 6.85 GB, x264 CRF 16 with the film mix as FLAC. Drawn
+  at 1440p from the scene files; no part is an upscale.
+- Every one of the 18 segments was downloaded back from its backup and matched the encoded file byte for byte (SHA-256 and
+  size): `qc/RESTORE_CHECK.json`.
+- Joins by stream copy: 17 of 17 tested, packet counts exact. The 6 joins around the four remade segments were tested again.
 - No black and no frozen stretch in any part.
 
-## Upload edition (one continuous file)
+## Files to watch and upload
 
-`EP006_film_1440p_upload.mp4`: 1,340,208,402 bytes, 28,995 frames, 2560 x 1440, 30 fps, 966.5 s; H.264 High, CRF 19 capped at 12 Mbit/s, closed 2 s GOPs;
-AAC 256k 48 kHz, the film mix; -16.1 LUFS, true peak -4.3 dBTP. SHA-256:
-`fc1ccf106adc56dc5b5e24e3dd81ddd0b13c80d8b876960b9def35f0e9225911`. Backed up whole; delivered as 16 byte parts (`UPLOAD_EDITION.json` lists each part's
-SHA-256).
+| File | Size | Picture | Sound | Loudness | SHA-256 |
+|---|---|---|---|---|---|
+| `EP006_film_1440p_single.mp4`, one complete MP4 | 489.5 MB | 2560 x 1440, H.264 High, two passes, 3757 kbit/s | AAC 192k 48 kHz | -16.2 LUFS, -4.3 dBTP | `ef834047b98885ab42fd4937fa3154b0d208fcb8ffae4f3cb4caf0ffa3de9777` |
+| `EP006_film_1440p_upload.mp4`, the richer upload edition | 1897.7 MB | 2560 x 1440, H.264 High, CRF 19 capped at 16 Mbit/s, closed 2 s GOPs | AAC 320k 48 kHz | -16.2 LUFS, -4.4 dBTP | `474077c34628911fa3453e4dcc70a7cf05e2401f21bb48b53a8eada9bae1a797` |
+
+Both hold all 29,631 frames. The single file's sound sits 0 samples at 60 s, 0 samples at 500 s, 0 samples at 900 s from the film mix (48 samples are 1 ms).
+Both were downloaded back from the backup and are identical byte for byte. The single file decodes from the first to the last
+frame without an error, and compared with the upload edition frame by frame its picture is nearly the same (SSIM 0.984 on
+average, 0.924 at the lowest; 1 is identical): `qc/single_film_check.json`.
 
 ## Phone parts (1920 x 1080, AAC)
 
 | Part | Size | Loudness | True peak | Sync lag (samples) | SHA-256 (start) |
 |---|---|---|---|---|---|
-| a | 84.02 MB | -16.2 LUFS | -4.3 dBTP | 0 | `c172aca0a8c0bb93` |
-| c2 | 66.36 MB | -16.2 LUFS | -4.5 dBTP | -16 | `a67f7a7f224fdaca` |
-| c3 | 66.15 MB | -16.0 LUFS | -3.0 dBTP | 32 | `90d5170676e03eed` |
-| c4 | 39.14 MB | -16.2 LUFS | -4.4 dBTP | 0 | `c961108bc0c07a70` |
-| c5 | 84.34 MB | -16.2 LUFS | -4.4 dBTP | 0 | `b7e2466081318eaf` |
-| c6 | 43.57 MB | -16.1 LUFS | -4.4 dBTP | 0 | `62a83bac2b103f9c` |
+| a | 84.0 MB | -16.2 LUFS | -4.3 dBTP | 0 | `42a160ac2332c570` |
+| c2 | 66.1 MB | -16.2 LUFS | -4.4 dBTP | -16 | `5ea13f2c9c6489ff` |
+| c3 | 65.4 MB | -16.0 LUFS | -4.4 dBTP | 32 | `e23ae9cb9329f3bf` |
+| c4 | 39.5 MB | -16.1 LUFS | -4.5 dBTP | 0 | `b57d8a2c19f1cc18` |
+| c5 | 84.2 MB | -16.2 LUFS | -4.3 dBTP | 0 | `11fed4cc559a9239` |
+| c6 | 49.9 MB | -16.4 LUFS | -4.3 dBTP | -32 | `79991b501694edb3` |
 
-The approved level is about -16.2 LUFS with a true peak near -4.2 dBTP. Part c3's -3.0 dBTP is the AAC encoder's
-overshoot on that phone copy; the master's FLAC and the upload edition stay below -4 dBTP. Sync lags of 16 and 32
-samples are under 1 ms.
+The approved level is about -16.2 LUFS with a true peak near -4.2 dBTP.
 
-## Fixed in this pass
+## Looked at in the exported files
 
-- Section A (most of the brief was already fixed on Dec 20, commit 5e29057, and was checked again in the frames: the
-  gold $87,000 strip stepped along the $417,000 receipt, COST TO BUILD whole, the stacks' key):
-  - the stacks' plates read OF INCOME (the heading's and the narration's word) on bright cream with dark ink, unlike the
-    clock's black sign;
-  - the wide of cost to build, land and buyers sits a step left and wider, so COST TO BUILD has a margin at the edge;
-  - a deeper soft ground and glyph halo behind Section A's source labels (bright roofs, glass and blueprint).
-- Chapters 2 to 6: no in-between camera at 35 cuts; the label at 3:56 to 4:00 and the coupons lifted clear of the
-  captions; the gap frame at 5:24.20 now holds the old shot whole; the camera eases back at 5:21 so AMONG THE LOWEST IN
-  THIS DATA clears the caption box.
+- One frame every four seconds of the whole film, and the ten most abrupt moments of each part with their neighbors. All
+  are intended: boards and signs arriving, the stamp, the scissors, camera moves, years counting.
+- Every sign, card and label at large size, two readings that together show a frame about every 2 seconds to 6:28 and every 3 seconds after it.
+- The five corrected cuts of Chapter 2 (240.77, 275.50, 330.10, 350.40 and 375.37 s): each changes in one frame.
+- The 46 places where a redrawn piece meets an older one: 43 compared frame by frame in the exported parts, and the only two strong changes are planned cuts (7:51.5 and 10:20.3); the other three are the first frames of Chapters 2, 3 and 5, seen as clean cuts in the exported film.
+- The caption files: 420 cues, 1,905 words, no cue overlaps the next (43 did, by at most 16 ms; corrected on the last day in the files
+  only, the captions in the picture never overlapped).
+- Figures: 80 drawn figures compared with the evidence files by `tools/audit_figures.py`, none disagrees.
 
-## Checked and left as they are
+## Found and fixed during the final render
 
-- Remaining transient flags: Section A's stamp moves at 0:07 and 1:12 to 1:14 (intended), the cut to the chapter 5
-  card at 10:44.83, a board dropping at 11:59.33.
-- The receipt running toward the lens at 1:45 to 1:49 passes behind the opaque caption box; it is the shot's point.
-- Character walks (planted feet, the turn by steps, stride) after the r2 rework: no sliding found.
-- Archival photographs under the captions (for example 4:01 to 4:03): picture, not text.
-- Not checked by a person: the full 16 minutes at normal speed in one sitting. Final subjective sound approval stays
-  with the user.
+- The man in the opening looked bald at phone size for about four seconds near 0:57: his nape and hair were redrawn.
+- "In 2021 to 17," stood alone for three seconds at 9:45 before "and a half": one caption page now. The earlier claim that this
+  was fixed everywhere was wrong for this place; a script over all 420 final pages finds no other.
+- The income sign at 9:40 to 9:51 hung over the house and its door: it hangs in the open sky now, in a slightly wider shot.
+- The color conversion inside the two assembly encoders used the wrong matrix, a slight shift of the reds and greens in the
+  Dec 21 film: given explicitly now and measured against the scene files.
+
+- Small holes where tree limbs fork let the sky show through, in most street scenes: the limbs are one shape without holes
+  now (`closed_trees.py`). The approved previews had them too, and so did my earlier checks, which used reduced frames.
+- Chapters 1 and 2: five labels were wider than their paper (the clearest "One year of median household income = 100 coupons",
+  about 4:36 to 4:58), "Mortgage rates 1986" ran out of the frame at about 4:33, and six cards near 4:25 to 4:35 and 5:54 to 6:15 had dark
+  lettering on a dark card. The paper fits its words, the card stands in the frame, and the cards catch the table's light.
+  67 street pieces, 18 pieces of the opening and Chapter 1 and 27 of Chapter 2 were drawn again at 1440p for these faults
+  (`tools/redrawn.json`); each was compared with the piece it replaced.
+- On the opening sign "The household in the middle" (about 0:10 to 0:13) the two lines of lettering touched: the card is taller and they stand apart, and the
+  source note above it is on one line so that it clears the card.
+- The label "Newer series: a few tenths higher" in Chapter 2 (about 6:18 to 6:26) ran past both sides of the close shot and under the
+  caption: it is smaller and stands whole above the caption. The approved previews had this too, and two of my checks had passed it.
+- At about 15:32 the camera came to rest with half of the Northeast tower's sign at the left edge: it rests a little further right
+  now, and the two "2.9 years" boards hang clear of the roof.
+- At 15:17.4 the dark "28% of income" board vanished for one frame (a thirtieth of a second) between its lamps going out and its
+  folding away. It stands until it folds now. The approved preview had this too. A scan of the whole film for frames unlike both
+  neighbors marked 115 places; all were looked at, and this was the only fault.
+- Reading the finished file at large size, twice, one frame every two to three seconds, found four more. The approved previews had them too:
+  - 0:22 to 0:24: the arm of the clock sign covered the end of "5.4 years"; the card hangs clear above it.
+  - 4:14 to 4:23: the red rule of the "October 1979" card ran through "The Federal Reserve changes"; the words stand below it.
+  - 6:22 to 6:24: the bar for 14% and its number stood partly above the frame while the narrator compares 14 with six; both bars use one
+    smaller scale and stand whole.
+  - 15:25 to 15:30: half of the woman in red stood cut off at the right edge while the camera rested; it rests a little further left.
+  Eight pieces were drawn again and the four segments that show them were made again.
+
+## Left as it is
+
+- At about 1:13 a caption passes over the lower edge of the MODEL stamp for a moment, as in the approved version.
+
+## Not verified
+
+- Nobody has listened to the finished film or watched it at normal speed. Sound was measured (level, peaks, sync, the level of
+  every softened effect); picture was judged from still frames. Both judgments are the user's.
+- How YouTube's own compression treats the film.

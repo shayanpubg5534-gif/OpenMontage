@@ -84,3 +84,9 @@ owners and crowds should stay as they are: they are small, seen briefly, and wor
 Each now changes in a single frame: 4:00 (film 240.77 s), 4:35 (275.50), 5:30 (330.10), 5:50 (350.40), 6:15 (375.37).
 The neighbors of each cut change by less than 3.6 of 255 on average, against 74 to 89 at the cut. The sweep into
 Chapter 3 at 383.9 s is a camera move and is meant.
+
+## Closed, December 24
+
+All six previews were approved on December 23 (`USER_NOTES_2026-12-23_final_production.md`). The film was then drawn at 1440p and
+checked: `FILM_QC_REPORT.md`. One line of the table above was wrong until that day: "17 and / a half" was still split at 9:45,
+because of a comma in the transcript. It is on one page in the finished film.
