@@ -170,9 +170,9 @@ class Scene(Stage):
         ]
         # the three sheets' tabs (parents)
         self.tabs += [
-            self.tab(self.two('41%', 'PAYMENT' + DOT + '1981', 48.0, 15.0), (SHEETS['1981'][0], SHEETS['1981'][1] + 250.0, 0.0), '1981', PAR81 - 0.3, PAY81, lean=45.0, gone=SIGNED - 3.47),
-            self.tab(self.two('28%', 'PAYMENT' + DOT + '2025', 48.0, 15.0), (SHEETS['2025'][0], SHEETS['2025'][1] + 250.0, 0.0), '2025', PAR81 - 0.3, PAY81 + 0.25, lean=45.0, gone=SIGNED - 3.47),
-            self.tab(self.two('ABOUT 19%', 'PAYMENT' + DOT + '1970', 48.0, 15.0), (SHEETS['1970'][0], SHEETS['1970'][1] + 250.0, 0.0), '1970', PAR70 - 0.3, P19, lean=45.0, gone=SIGNED - 3.47),
+            self.tab(self.two('41%', 'PAYMENT' + DOT + '1981', 48.0, 15.0), (SHEETS['1981'][0], SHEETS['1981'][1] + 250.0, 0.0), '1981', PAR81 - 0.3, PAY81, lean=45.0, known=True, gone=SIGNED - 3.47),
+            self.tab(self.two('28%', 'PAYMENT' + DOT + '2025', 48.0, 15.0), (SHEETS['2025'][0], SHEETS['2025'][1] + 250.0, 0.0), '2025', PAR81 - 0.3, PAY81 + 0.25, lean=45.0, known=True, gone=SIGNED - 3.47),
+            self.tab(self.two('ABOUT 19%', 'PAYMENT' + DOT + '1970', 48.0, 15.0), (SHEETS['1970'][0], SHEETS['1970'][1] + 250.0, 0.0), '1970', PAR70 - 0.3, P19, lean=45.0, known=True, gone=SIGNED - 3.47),
         ]
         self.adv = [(UNDER3, 'PRICE: UNDER 3 YEARS OF INCOME'), (R8, 'RATE: A LITTLE OVER 8%'), (LOWEST, 'AMONG THE LOWEST IN THIS DATA')]
         self.wall_tabs = [
@@ -339,12 +339,12 @@ class Scene(Stage):
                 n *= u
             self.coupons(c, through, x, y, 0.0, 10, 10, n, era, cell=CELL)
             self.gel(c, through, era, skia.Rect.MakeLTRB(x - 220, y - 150, x + 220, y + 160), 0.35)
-        # 1970's advantages, one at a time
+        # 1970's advantages, one at a time (Dec 24: under the 1970 board; they lay under 1981's)
         for i, (tw, txt) in enumerate(self.adv):
             if t < tw - 0.3:
                 break
             u = eout(clamp((t - (tw - 0.3)) / 0.35), 3.0)
-            self.card_flat(c, through, -168.0 + 120 * (1 - u), 250.0 + 62 * i, -1.0 + i, 512, 52, [(txt, 18.0, F_LABB, (62, 52, 14))],
+            self.card_flat(c, through, -452.0 + 120 * (1 - u), 250.0 + 62 * i, -1.0 + i, 512, 52, [(txt, 18.0, F_LABB, (62, 52, 14))],
                            seed=110 + i, stock=LEDGER, lift=8 * (1 - u))
 
     def flat_contract(self, c, t, through):

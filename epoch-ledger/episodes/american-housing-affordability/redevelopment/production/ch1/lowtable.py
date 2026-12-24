@@ -241,7 +241,8 @@ class Tab:
     """A split-flap tab standing on the glass, leaning back. rows: [(text, cap mm, font, weight, track)].
     Blank from `appear` until six frames before `land`, when every row flips at once and lands on `land`."""
 
-    def __init__(self, kit, rows, at, era, appear, land, gone=1e9, lean=24.0, fold=1e9, paper=False, slide=None, glow=False):
+    def __init__(self, kit, rows, at, era, appear, land, gone=1e9, lean=24.0, fold=1e9, paper=False, slide=None, glow=False, known=False):
+        self.known = known                                          # Dec 24: what the figure is and its year are printed from the start; only the figure waits
         self.at, self.era, self.appear, self.land, self.lean, self.fold = at, era, appear, land, lean, fold
         self.slide = slide                                          # (t0, t1, dx, dy): drawn off the glass, out of shot
         self.paper = paper                                          # finishing pass: cream card, dark ink (the stacks' tabs)
@@ -320,8 +321,8 @@ class Tab:
                 g.setShader(skia.GradientShader.MakeLinear([(0, 0), (0, h)], [lin4(*(0.060 * k)), lin4(*(0.016 * k))]))
             c.drawPath(body, g)
             c.drawRect(skia.Rect.MakeLTRB(3.0, 2.2, w - 3.0, 4.6 if not paper else 5.6), fill(lin4(*(np.asarray(ACCENT[era]) * (0.9 + 0.6 * kk)))))
-            for p, (x0, y0, x1, y1), cap in self.rows:
-                self._row(c, p, x0, y0, x1, y1, cap, u, k, paper)
+            for i, (p, (x0, y0, x1, y1), cap) in enumerate(self.rows):
+                self._row(c, p, x0, y0, x1, y1, cap, 1.0 if self.known and i else u, k, paper)
             c.drawPath(body, stroke(lin4(*(np.asarray((0.94, 0.70, 0.34)) * 0.35 * k)), 1.1))
             c.restore()
 
