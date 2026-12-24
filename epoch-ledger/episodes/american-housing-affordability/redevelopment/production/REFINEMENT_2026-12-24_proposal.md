@@ -44,7 +44,7 @@ brass pins, mitten hands and flat faces.
   them too. The shortest caption is now 0.70 seconds. All 1,894 words and their times are unchanged.
 - 1:13: the camera sits slightly higher, so the MODEL stamp clears the caption.
 - 2:08: the dashed line no longer crosses GARAGE.
-- 13:02: GAO's wording is "more than 1,000", so the board and the source line now both say that. "5,000+" at 13:27 stays,
+- 13:02: GAO's wording is "more than 1,000", so the board says that and the source line says "over 1,000". "5,000+" at 13:27 stays,
   because the narration there says "5,000 homes or more".
 
 ## What I found on my own

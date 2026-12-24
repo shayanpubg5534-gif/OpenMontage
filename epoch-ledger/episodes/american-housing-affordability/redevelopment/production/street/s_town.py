@@ -736,7 +736,7 @@ class Scene:
 
 
 TAG = [(757.7, C1 - 0.1, 'ILLUSTRATION', 'Large investors in rental houses  \u00b7  GAO'),
-       (C1 + 0.2, T_CLU, 'MEASURED', 'Owners of more than 1,000 homes  \u00b7  Urban Institute, via GAO'),
+       (C1 + 0.2, T_CLU, 'MEASURED', 'Owners of over 1,000 homes  \u00b7  Urban Institute, via GAO'),
        (T_ATL, T_SIX - 0.5, 'MEASURED', 'Large investors, Atlanta, 2022  \u00b7  Urban Institute, via GAO'),
        (T_SIX, C2 - 0.1, 'MEASURED', 'Six metro areas examined, 2024; not nationwide  \u00b7  GAO'),
        (C2 + 0.1, C3 - 0.1, 'ILLUSTRATION', 'Findings of the research GAO reviewed'),
