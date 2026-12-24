@@ -1,16 +1,24 @@
-"""retake.py PART SEGMENT WHY: after a part is finished, encode one of its master segments again (only its own pieces are read), then make the
-part's phone copy again from the finished master segments, restored from their backups and checked. New backups go to master_1440p_d and
-review_1080p_d; the earlier ones stay. Resumes. Used on Dec 23 for:
+"""retake.py PART SEGMENT WHY [TAKE] [--later]: after a part is finished, encode one of its master segments again (only its own pieces are read), then make the
+part's phone copy again from the finished master segments, restored from their backups and checked. New backups go to master_1440p_TAKE and
+review_1080p_TAKE (d unless given; a part retaken again needs the next letter); the earlier ones stay. Resumes.
+--later leaves the phone copy to the next retake of the same part. Used on Dec 23 for:
     a 0    the source tag of 9.10 s on one line, clear of the middle household's sign
     c2 2   the "newer series" label at 6:18 whole in the frame and clear of the caption
-    c6 0   (Dec 24) the 28% board at 15:17 was missing for one frame between going dark and folding away"""
+    c6 0   (Dec 24) the 28% board at 15:17 was missing for one frame between going dark and folding away
+    a 0 e  (Dec 24) 5.4 YEARS at 0:22 clear of the arm of the clock sign
+    c2 0 e (Dec 24) the words of the October 1979 card at 4:14 below its red rule
+    c2 2 e (Dec 24) the 14% bar at 6:22 whole in the frame
+    c6 1 e (Dec 24) nobody cut in half at the right edge, 15:25 to 15:30"""
 import json
 import os
 import subprocess
 import sys
 import time
 
-os.environ['FILM_TAKE'] = '_d'
+LATER = '--later' in sys.argv
+sys.argv = [v for v in sys.argv if v != '--later']
+TAKE = sys.argv[4] if len(sys.argv) > 4 else 'd'
+os.environ['FILM_TAKE'] = '_' + TAKE
 os.environ.setdefault('FILM_DRAW_WORKERS', '4')
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, P + 'tools')
@@ -22,7 +30,7 @@ part = next(p for p in F.PARTS if p[0] == NAME)
 a, b = part[1], part[2] + 1
 segs = F.segments_of(part)
 seg = segs[K]
-SEG, rev, KEY = F.seg_name(seg), F.OUT + '/EP006_review_1080p_%s.mp4' % NAME, NAME + ' second take'
+SEG, rev, KEY = F.seg_name(seg), F.OUT + '/EP006_review_1080p_%s.mp4' % NAME, NAME + (' second take' if TAKE == 'd' else ' take %s, segment %d' % (TAKE, K))
 
 
 def save(d):
@@ -40,8 +48,8 @@ if SEG not in d['segments']:
     assert os.path.exists(rev) and NAME in d['parts']        # so the phone copy is not begun here
     F.run([NAME])
 d = json.load(open(PR))
-assert d['segments'][SEG]['vault'].endswith('master_1440p_d/' + SEG)
-if not d['parts'][NAME]['vault'].startswith(F.VR):
+assert d['segments'][SEG]['vault'].endswith('master_1440p_%s/%s' % (TAKE, SEG))
+if not LATER and not d['parts'][NAME]['vault'].startswith(F.VR):
     out, n, fb = rev + '.part.mp4', 0, F.W * F.H * 3
     enc = F.review_encoder(out, a, b, 'The Epoch Ledger, Episode 006: Why buying a house in America got so hard, %s, phone review copy' % part[3])
     for s in segs:
@@ -66,7 +74,7 @@ if not d['parts'][NAME]['vault'].startswith(F.VR):
     info = F.check_video(out, b - a, 1920, 1080)
     info['sha256'] = F.sha256(out)
     assert info['bytes'] < 90e6
-    old = F.OUT + '/superseded/' + time.strftime('%m%d_') + os.path.basename(rev)
+    old = F.OUT + '/superseded/' + time.strftime('%m%d_%H%M_') + os.path.basename(rev)
     os.makedirs(os.path.dirname(old), exist_ok=True)
     assert not os.path.exists(old)
     os.replace(rev, old)

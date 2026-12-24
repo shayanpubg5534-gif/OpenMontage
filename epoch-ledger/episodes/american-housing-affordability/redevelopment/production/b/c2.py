@@ -304,13 +304,14 @@ class Scene(Stage):
             self.slip(c, through, x + 820 * q2, y + h / 2 + 46 - 40 * q2, 1.5 + 5 * q2, ['PAUL VOLCKER AT THE SENATE BANKING COMMITTEE,', 'FEBRUARY 16, 1983  \u00b7  CHICK HARRITY  \u00b7  LIBRARY OF CONGRESS'], cap=11.0)
         if t > OCT - 0.2:
             u = eout(clamp((t - (OCT - 0.2)) / 0.45), 3.0)
-            lines = [('OCTOBER 1979', 30.0, F_CUT, INK['1981'])]
-            if t > FED - 0.2:
-                lines.append(('THE FEDERAL RESERVE CHANGES', 15.0, F_LABB, INK['ink']))
-                lines.append(('HOW IT RUNS MONETARY POLICY', 15.0, F_LABB, INK['ink']))
-            if t > BRING - 0.25:
-                lines.append(('AIM: BRING INFLATION DOWN', 17.0, F_LABB, INK['red']))
-            self.card_flat(c, through, 520 + 200 * (1 - u), -60.0, 2.0, 440, 240, lines, seed=95, stock=LEDGER, lift=8 * (1 - u), ledger=True)
+            def under_rule(c, through):          # the typed legend stands below the card's red rule, never on it
+                if t > FED - 0.2:
+                    self.lines_on(c, [('THE FEDERAL RESERVE CHANGES', 15.0, F_LABB, INK['ink']),
+                                      ('HOW IT RUNS MONETARY POLICY', 15.0, F_LABB, INK['ink'])], through, -28.0, gap=1.75)
+                if t > BRING - 0.25:
+                    self.lines_on(c, [('AIM: BRING INFLATION DOWN', 17.0, F_LABB, INK['red'])], through, 50.0)
+            self.card_flat(c, through, 520 + 200 * (1 - u), -60.0, 2.0, 440, 240, [('OCTOBER 1979', 30.0, F_CUT, INK['1981'])], seed=95, stock=LEDGER,
+                           lift=8 * (1 - u), ledger=True, after=under_rule)
 
     def flat_sheets(self, c, t, through):
         if t < PAR81 - 0.3:                      # one sheet, the payment's share torn off in coupons
@@ -483,8 +484,9 @@ class Scene(Stage):
         elif t >= TENTHS - 3.17:
             p = ramp(t, NEXT14 - 0.4, NEXT14 + 0.6)
             if p > 0 and t < CARD3:
-                out.append(self.bar(cam, -300.0, -200.0, 0.0, 120.0, 14.0 * 24.0 * ss(p), _alb(INK['1981']), label='14%'))
-                out.append(self.bar(cam, -120.0, -200.0, 0.0, 120.0, 6.0 * 24.0 * ss(p), _alb(INK['2025']), label='6%'))
+                # Dec 24: the red bar and its number stood partly above the frame; one shared, smaller scale keeps both whole
+                out.append(self.bar(cam, -270.0, -150.0, 0.0, 130.0, 14.0 * 15.0 * ss(p), _alb(INK['1981']), label='14%', cap=36.0))
+                out.append(self.bar(cam, -100.0, -150.0, 0.0, 130.0, 6.0 * 15.0 * ss(p), _alb(INK['2025']), label='6%', cap=36.0))
         return out
 
     def bars(self, cam, t):

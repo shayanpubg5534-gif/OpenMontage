@@ -903,8 +903,9 @@ class Street:
             e = self.ep(*th.proj(0, 1.2, z))
             self.doorframe(0.0, z, GOLD, (168, 146, 62), e, y_off=hoist)
             if 22.35 <= t < T_B:                                               # the placard goes up before the cut to the buyers' backs
+                # hung clear above the clock's arm: at 3.55 the arm crossed the end of 5.4 YEARS (found Dec 24 in the finished film)
                 drop = 7.0 * (1 - eout((t - 22.35) / 0.60)) + 9.0 * ein((t - 24.20) / 0.55, 2.0)
-                self.placard(5.9, 3.55, Z70, 4.7, 1.95, [('1970', 'Fraunces-600.ttf', 0.56, -0.10, 0.0), ('5.4 YEARS', 'Inter-SemiBold.otf', 0.40, 0.66, 0.10)],
+                self.placard(5.9, 4.32, Z70, 4.7, 1.95, [('1970', 'Fraunces-600.ttf', 0.56, -0.10, 0.0), ('5.4 YEARS', 'Inter-SemiBold.otf', 0.40, 0.66, 0.10)],
                              GOLD, e, y_off=drop, lead=th.proj(0.70, 2.20, Z70) if drop < 0.3 else None)
         # the door of 1981
         if t >= T_B + 5.2 and t < T_DOOR1 + 0.4:

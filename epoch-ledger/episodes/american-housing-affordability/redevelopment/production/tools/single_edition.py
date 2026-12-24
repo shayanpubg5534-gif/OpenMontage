@@ -16,7 +16,7 @@ import upload_edition as U
 import numpy as np
 
 NAME = 'EP006_film_1440p_single.mp4'
-REMOTE = 'ep006-housing/redevelopment/finalC/upload_1440p/' + NAME
+REMOTE = os.path.dirname(U.REMOTE) + '/' + NAME
 AUDIO = 192
 
 

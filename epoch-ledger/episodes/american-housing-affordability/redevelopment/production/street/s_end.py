@@ -419,7 +419,7 @@ class Years(World):
     def frame(self, f):
         t = f / FPS
         T = self.T
-        self.start(self.path([(KD, (-2.35, 2.20, -13.1), 0.92, 0.552), (T['two'] - 0.9, (-2.15, 2.20, -12.8), 0.92, 0.550, 'lin'), (T['two'] + 0.5, (7.10, 1.70, -8.3), 0.92, 0.495), (KE, (7.15, 1.70, -8.0), 0.92, 0.488, 'lin')], t))    # past the Northeast tower: no half of its sign at the edge
+        self.start(self.path([(KD, (-2.95, 2.20, -13.1), 0.92, 0.552), (T['two'] - 0.9, (-2.95, 2.20, -12.8), 0.92, 0.550, 'lin'), (T['two'] + 0.5, (7.10, 1.70, -8.3), 0.92, 0.495), (KE, (7.15, 1.70, -8.0), 0.92, 0.488, 'lin')], t))    # past the Northeast tower: no half of its sign at the edge
         E = self.era('2025')
         self.sky(E, sun=0.4, t=t)
         self.hills(E)

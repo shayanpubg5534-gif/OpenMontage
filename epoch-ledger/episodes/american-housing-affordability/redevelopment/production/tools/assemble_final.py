@@ -53,10 +53,13 @@ L_S2 = os.environ.get('STREET_DIR_B', '/dev/shm/w/fin/street_b')
 REDRAWN = json.load(open(os.path.join(HERE, 'redrawn.json')))
 L_LAST = {'section_a': ('/1440p/section_a_d/', os.environ.get('SECTION_A_D', '/dev/shm/w/fin/section_a_d/work/2560x1440')),
           'section_a_e': ('/1440p/section_a_e/', os.environ.get('SECTION_A_E', '/dev/shm/w/fin/section_a_e/work/2560x1440')),
+          'section_a_f': ('/1440p/section_a_f/', os.environ.get('SECTION_A_F', '/dev/shm/w/fin/section_a_f/work/2560x1440')),   # Dec 24: 5.4 YEARS clear of the clock's arm
           'chapter_2': ('/1440p/chapter_2_b/', os.environ.get('CHAPTER_2_B', '/dev/shm/w/fin/chapter_2_b/work/2560x1440')),
           'chapter_2_c': ('/1440p/chapter_2_c/', os.environ.get('CHAPTER_2_C', '/dev/shm/w/fin/chapter_2_c/work/2560x1440')),
+          'chapter_2_d': ('/1440p/chapter_2_d/', os.environ.get('CHAPTER_2_D', '/dev/shm/w/fin/chapter_2_d/work/2560x1440')),   # Dec 24: the October 1979 card, its words below the red rule; the 14% bar whole
           'street': ('/1440p/street_c/', os.environ.get('STREET_DIR_C', '/dev/shm/w/fin/street_c')),
-          'street_d': ('/1440p/street_d/', os.environ.get('STREET_DIR_D', '/dev/shm/w/fin/street_d'))}   # Dec 24: the 28% board was missing for one frame at 15:17
+          'street_d': ('/1440p/street_d/', os.environ.get('STREET_DIR_D', '/dev/shm/w/fin/street_d')),   # Dec 24: the 28% board was missing for one frame at 15:17
+          'street_e': ('/1440p/street_e/', os.environ.get('STREET_DIR_E', '/dev/shm/w/fin/street_e'))}   # Dec 24: nobody cut in half at the right edge, 15:25 to 15:30
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
 
@@ -74,9 +77,8 @@ def chunks():
                 rel, loc = VC + '/1440p/section_a_c/' + name, os.path.join(L_A3, name)
         elif a >= F.B_FIRST and (a - F.B_FIRST) // F.B_CHUNK in B_NEW:
             rel, loc = VC + '/1440p/chapter_2/' + name, os.path.join(L_B, name)
-        for part, c in (('section_a', a // F.A_CHUNK if a < F.A_N else -1), ('section_a_e', a // F.A_CHUNK if a < F.A_N else -1),
-                        ('chapter_2', (a - F.B_FIRST) // F.B_CHUNK if a >= F.B_FIRST else -1),
-                        ('chapter_2_c', (a - F.B_FIRST) // F.B_CHUNK if a >= F.B_FIRST else -1)):
+        ca, cb = a // F.A_CHUNK if a < F.A_N else -1, (a - F.B_FIRST) // F.B_CHUNK if a >= F.B_FIRST else -1
+        for part, c in (('section_a', ca), ('section_a_e', ca), ('section_a_f', ca), ('chapter_2', cb), ('chapter_2_c', cb), ('chapter_2_d', cb)):
             if c in REDRAWN[part]:
                 rel, loc = VC + L_LAST[part][0] + name, os.path.join(L_LAST[part][1], name)
         out.append((a, min(n, STREET0 - a), rel, loc))
@@ -87,7 +89,7 @@ def chunks():
             x, y = R.split(n, i, k)
             p = '%s_%02d_%02d.mp4' % (name, i, k)
             fo, lo = ('/1440p/street_b/', L_S2) if p in STREET_AGAIN else ('/1440p/street/', L_S)
-            for part in ('street', 'street_d'):
+            for part in ('street', 'street_d', 'street_e'):
                 fo, lo = L_LAST[part] if p in REDRAWN[part] else (fo, lo)
             out.append((f0 + x, y - x, VC + fo + p, os.path.join(lo, p)))
     assert all(p[0] + p[1] == q[0] for p, q in zip(out, out[1:])) and out[-1][0] + out[-1][1] == F.N
