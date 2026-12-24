@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""One complete 1440p MP4 small enough to send in a chat as a single file (about 490 MB): no joining on the phone.
+"""One complete 1440p MP4 small enough to send in a chat as a single file (410 MB): no joining on the phone.
+
+The chat accepts at most 400 MiB (419 MB) for one file: a 490 MB film was refused on December 24, 2026.
 
 The whole film from the upload edition, two-pass H.264 High (preset slow) at the bitrate that gives the wanted size, the
 film mix encoded again from its FLAC as AAC 192k. Checked (frames, size, rate, loudness, sync against the mix), backed up.
 The upload edition keeps more of the paper texture and stays the better file for YouTube.
 
-    FILM_OUT=/dev/shm/w/filmC FILM_MIX=/dev/shm/w/snd3/EP006_film_mix.flac python3 tools/single_edition.py [MEGABYTES]
+    FILM_OUT=/dev/shm/w/filmC FILM_MIX=/dev/shm/w/snd3/EP006_film_mix.flac python3 tools/single_edition.py [MEGABYTES] [--stats]
+
+--stats: use the first pass already on disk (it serves any size), which saves about a third of the time.
 """
 import json
 import os
@@ -15,7 +19,8 @@ import sys
 import upload_edition as U
 import numpy as np
 
-NAME = 'EP006_film_1440p_single.mp4'
+MB = float(next((a for a in sys.argv[1:] if a[0] != '-'), 410))
+NAME = 'EP006_film_1440p_single_%dMB.mp4' % MB
 REMOTE = os.path.dirname(U.REMOTE) + '/' + NAME
 AUDIO = 192
 
@@ -35,17 +40,17 @@ def lag(p, at):
 
 
 def main():
-    mb = float(sys.argv[1]) if len(sys.argv) > 1 else 490.0
     src, out = os.path.join(U.OUT, U.NAME), os.path.join(U.OUT, NAME)
     dur = U.N / 30.0
-    kbit = int((mb * 8e6 / dur - AUDIO * 1000) / 1000 * 0.995)
+    kbit = int((MB * 8e6 / dur - AUDIO * 1000) / 1000 * 0.995)
     log = os.path.join(U.W, 'twopass')
     os.makedirs(U.W, exist_ok=True)
     v = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % kbit, '-maxrate', '14M', '-bufsize', '28M', '-profile:v', 'high', '-level', '5.1',
          '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-g', '120', '-aq-mode', '3'] + U.COLOR
     if not os.path.exists(out):
-        U.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map', '0:v'] + v + ['-pass', '1', '-passlogfile', log, '-f', 'null', '-'])
-        U.say('first pass done, %d kbit/s' % kbit)
+        if '--stats' not in sys.argv or not os.path.exists(log + '-0.log'):
+            U.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map', '0:v'] + v + ['-pass', '1', '-passlogfile', log, '-f', 'null', '-'])
+        U.say('second pass at %d kbit/s' % kbit)
         U.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-i', U.MIX, '-map', '0:v', '-map', '1:a'] + v +
               ['-pass', '2', '-passlogfile', log, '-c:a', 'aac', '-b:a', '%dk' % AUDIO, '-ar', '48000', '-shortest', '-movflags', '+faststart',
                '-metadata', 'title=The Epoch Ledger, Episode 006: Why buying a house in America got so hard (1440p)', out + '.part.mp4'])

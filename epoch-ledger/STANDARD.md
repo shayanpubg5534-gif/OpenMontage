@@ -613,7 +613,8 @@ Use what serves the scene, and build new parts when nothing fits (then index the
    storytelling and explanation reviews and the director's review (`QUALITY.md`), then ask for approval. Whoever cannot
    watch or listen at normal speed says so, and names the moments the reviewer should judge.
 7. **Deliver** (§3I.7): the native master with lossless sound, one upload-ready MP4, a phone copy, captions (SRT, VTT), the
-   checks and the recovery index. Choose the delivery route and its size limits before rendering.
+   checks and the recovery index. Choose the delivery route and its size limits before rendering (one chat file: at most
+   400 MiB on 2026-12-24; limits change, so test the route before the last encode).
 8. **Learn.** After the user approves a finished film, review it against these documents, with their feedback.
    - Add or change a rule only when it would prevent a recurring problem or raise quality on a different subject. Replace the
      old rule instead of adding a second one beside it.
