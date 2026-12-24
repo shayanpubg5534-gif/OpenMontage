@@ -37,6 +37,7 @@ checklist to run before asking for approval. It adds no creative rules of its ow
 - [ ] Key figures are big enough and on screen long enough to read (§2.3); frames are not overcrowded (§3).
 - [ ] Captions match `presets/captions.json` (compare with the reference frame in `presets/`), the caption band is clear,
       and `scripts/layout_check.mjs` is clean (§2.4). Source labels fit on one or two short lines and touch nothing (§3I.2).
+      The whole low-resolution film was read at 640 px a frame, one frame every two seconds (`tools/read_sheets.py`, §3I.2).
 - [ ] Every figure on screen was recomputed from the source tables by a script, and its words fit it: "nearly", "over",
       "about", combined or average, which year, which group (§3I.3).
 - [ ] Continuity of characters, objects and indicators (§2.5).
