@@ -519,6 +519,10 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
    - Where a camera comes to rest, no half sign or cut number stays at the edge of the frame. Contact sheets of the exported
      film show this best: read all four edges and the strip above the caption on every sheet, one frame every two seconds.
    - After a sign grows or moves, look again at the source label above it and the caption below it.
+   - An object that changes in two steps (its light goes out, then it folds away) can vanish for one frame between them. Sheets
+     every two seconds miss it. Scan the finished parts for frames unlike both neighbours and look at every group it marks,
+     before, during and after, cropped to the change (example: the Episode 006 `tools/check_pop.py`). A fault that an earlier
+     approved version also had is still a fault: a comparison with that version cannot clear it.
    - A number stays on one caption page with its unit and its fraction. Scan the final pages by script, commas included: a
      transcript's "17, and a half" once got past the rule and read "to 17," for three seconds.
 3. **A figure says exactly what it counts.**

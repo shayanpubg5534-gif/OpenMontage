@@ -374,7 +374,7 @@ class Walls(SW.Scene):
         # each wall says its own year: they do not reach 2025 at the same moment
         off = ss((t - T['one'] + 1.25) / 0.35)                                                   # a household's figure: its lamps go out and the board folds away before the single earner comes
         down = ein(clamp((t - T['one'] + 0.90) / 0.60), 2.0)
-        bill = lambda: self.sign(2.18, hp, '%d%%' % round(p), 'OF INCOME, 1981' if u < 0.02 else 'OF INCOME, 2025' if u > 0.98 else 'OF INCOME', AMBER if u < 0.5 else TEAL, g * (1 - off), sub='LOAN PAYMENT', fold=down)
+        bill = lambda: self.sign(2.18, hp, '%d%%' % round(p), 'OF INCOME, 1981' if u < 0.02 else 'OF INCOME, 2025' if u > 0.98 else 'OF INCOME', AMBER if u < 0.5 else TEAL, g * (1 - off), sub='LOAN PAYMENT', fold=max(down, 1e-4) if off > 0 else 0.0)          # dark but standing until it folds: without the floor it was missing for one frame
         self.wall(*SW.W2, hp, 'p', ('MONTHLY', 'PAYMENT'), (186, 104, 78), 1.0)
         more = ss((t - T['sin'] + 0.25) / 1.0)
         he1 = lerp(he, 11.5 * SW.YR, more)

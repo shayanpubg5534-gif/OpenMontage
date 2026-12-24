@@ -2,7 +2,8 @@
 part's phone copy again from the finished master segments, restored from their backups and checked. New backups go to master_1440p_d and
 review_1080p_d; the earlier ones stay. Resumes. Used on Dec 23 for:
     a 0    the source tag of 9.10 s on one line, clear of the middle household's sign
-    c2 2   the "newer series" label at 6:18 whole in the frame and clear of the caption"""
+    c2 2   the "newer series" label at 6:18 whole in the frame and clear of the caption
+    c6 0   (Dec 24) the 28% board at 15:17 was missing for one frame between going dark and folding away"""
 import json
 import os
 import subprocess

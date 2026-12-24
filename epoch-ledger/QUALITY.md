@@ -51,7 +51,7 @@ checklist to run before asking for approval. It adds no creative rules of its ow
 
 ## The exported file (STANDARD §3I.7: run on the file that will be delivered)
 - [ ] `scripts/check_frames.py`: no stray or frozen frames that are not intended, and the cuts match the edit list. Look at
-      the frames on both sides of every cut and join.
+      the frames on both sides of every cut and join. Look at every frame it marks as unlike both neighbours.
 - [ ] Frame count, length, 2560×1440, 30 fps, BT.709; `scripts/check_color.py` against a drawn frame.
 - [ ] Effects measured with `scripts/audit_effects.py`; the flagged moments heard in the mix. Loudness and true peak
       measured on the decoded AAC as well as on the master.
