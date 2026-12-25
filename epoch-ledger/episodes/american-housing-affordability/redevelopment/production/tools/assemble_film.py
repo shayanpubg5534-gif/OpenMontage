@@ -444,7 +444,7 @@ def run(only=None, limit=None):
         for s in segs:
             adopt(s, prog, limit)
         todo_segs = [s for s in segs if seg_name(s) not in prog.d['segments']]
-        rev_done = name in prog.d['parts'] and os.path.exists(rev) and not limit
+        rev_done = name in prog.d['parts'] and os.path.exists(rev) and not limit or os.environ.get('FILM_REVIEW') == '0'      # '0': no phone copies, and only the segments that are missing are read
         if rev_done and not todo_segs:
             say('part %s: done' % name)
             continue
@@ -452,6 +452,8 @@ def run(only=None, limit=None):
         say('part %s: frames %d to %d, %d segments to encode, review %s, headroom %s' % (
             name, a, b1 - 1, len(todo_segs), 'done' if rev_done else 'to encode', 'unknown' if room is None else '%.2f GiB' % (room / GiB)))
         items = [c for c in allc if c[0] + c[1] > a and c[0] < b1]
+        if rev_done:
+            items = [c for c in items if any(c[0] + c[1] > s[2] and c[0] < s[3] for s in todo_segs)]
         renc = None if rev_done else review_encoder(rev + '.part.mp4', a, b1, 'The Epoch Ledger, Episode 006: Why buying a house in America got so hard, %s, phone review copy' % label)
         menc, cur = None, None
         t0, n = time.time(), 0
@@ -462,6 +464,8 @@ def run(only=None, limit=None):
                     continue
                 if f >= b1:
                     return
+                if rev_done and not any(s[2] <= f < s[3] for s in todo_segs):
+                    continue
                 yield f, arr
         for f, img in drawn(wanted()):
             s = next(x for x in segs if x[2] <= f < x[3])
