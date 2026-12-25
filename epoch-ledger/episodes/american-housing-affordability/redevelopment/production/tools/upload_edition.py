@@ -23,7 +23,7 @@ W = os.path.join(OUT, 'upload')
 MIX = os.environ.get('FILM_MIX', '/dev/shm/w/snd3/EP006_film_mix.flac')
 VAULT = os.path.join(PROD, 'tools', 'vault.py')
 NAME = 'EP006_film_1440p_upload.mp4'
-REMOTE = 'ep006-housing/redevelopment/finalC/upload_1440p%s/' % os.environ.get('UPLOAD_TAKE', '') + NAME      # a corrected edition gets its own folder
+REMOTE = 'ep006-housing/redevelopment/%s/upload_1440p%s/' % (os.environ.get('FILM_PASS', 'finalD'), os.environ.get('UPLOAD_TAKE', '')) + NAME      # a corrected edition gets its own folder
 PART = 88_000_000
 N = 29631
 # film frames kept at full size while each restored master segment is at hand (review, and the reference set of the standards)

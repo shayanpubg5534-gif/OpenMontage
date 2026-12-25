@@ -529,9 +529,19 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
      approved version also had is still a fault: a comparison with that version cannot clear it.
    - A number stays on one caption page with its unit and its fraction. Scan the final pages by script, commas included: a
      transcript's "17, and a half" once got past the rule and read "to 17," for three seconds.
+   - No caption page stays for less than about 0.7 s: a shorter one joins the page it belongs to in the sentence, and every word
+     keeps its locked times. Compare the finished captions with the locked narration and the last approved files word for word
+     (example: the Episode 006 `tools/audit_captions.py`), and say which words each count includes: the spoken sign-off is not
+     part of the narration list.
 3. **A figure says exactly what it counts.**
    - The picture shows the unit, the group and the period, and whether the figure is a total, an average or a share.
    - When the year or the group changes, the old value leaves on the same beat as the new one arrives, or both are labelled.
+   - A figure leaves with its year (Episode 006, December 25). The display is blank while the picture changes; the new year
+     lights first, and its figure comes in as it is spoken. A figure tied to a year or a group never counts through the values
+     in between: 9.5 becomes 11.5 on the frame the change lands, because 10.3 was never true of anyone. The year, the group, the
+     number and the object that shows it change together.
+   - A board names what it measures and when from the moment it arrives, and a fact lies under the board of its own year.
+   - Read every such change frame by frame, not only before and after it.
    - The words match the arithmetic: "nearly" is below, "over" is above, "about" rounds to the digits shown. Recompute every
      figure from the source tables with one script before the final render (example: the Episode 006 `audit_figures.py`).
    - An indicator is never worded as a cause or a shortage unless the source says so.
@@ -541,8 +551,21 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
    - Feet stay planted, weight shifts before a step, the eyes lead the head, hands meet what they hold. Check these frame by
      frame and at normal speed.
    - Prefer one clear gesture at the turn of the argument to constant small movement.
+   - The supporting cast is built on the same skeleton as the leads, with its own faces, builds and clothes (Episode 006
+     `street/cast.py`). A second, simpler kind of figure beside them looks like an error. Crowds, silhouettes and people used as
+     units of a chart may stay simple.
+   - A held thing sits between the fingers and the thumb, in the same hand through a turn; the arm on the far side of a face
+     lifts it, so nothing crosses the eyes. A tool meets the surface it works on, on the frame of its sound.
+   - Steps fall on a beat that is set first, so picture and sound agree. Someone who leaves is out of the frame before the
+     scene changes; someone who enters never walks through the people already there. Let the first group leave, or bring the
+     newcomer from the other side.
+   - Meet a new person close, then pull back to the comparison they stand in.
 5. **Places and cuts.**
    - Neighbouring passages change place, scale or light when the argument moves on (§3F).
+   - Plan the variety of devices over the whole film. In Episode 006 a sign hanging on two threads carries most years and
+     figures, and Chapter 2 explains at one table for almost three minutes: each scene works alone, and together they repeat.
+     In the treatment, list the device that carries each figure and the place of each passage, use the same device for no
+     more than two passages in a row, and give a long explanation a new place, a person or an action about every 40 seconds.
    - A cut happens between two frames. The outgoing shot holds its camera, objects, light and labels to its last frame and
      the incoming shot is complete on its first; no blended or half-moved frame in between. Put the cut time on the frame
      grid. `scripts/check_frames.py` finds violations.
@@ -560,6 +583,9 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
    - Everything that runs at once shares one memory limit: renders, the assembly's two encoders, pieces held in a memory
      disk and the backup of the last segment. Queue renders by free memory, let the assembly wait for room, fetch pieces
      two ahead at most, and never let git compress video (`scripts/vault.py` turns that off).
+   - Before a redraw, let the code say what changed: draw every fifteenth frame of the whole film small with the old and the
+     new version and compare (example: the Episode 006 `tools/changed.py`). What must change is on the list, and nothing that
+     should have stayed is.
    - Before the native render, look at one still every three seconds of the whole film, with captions and signs drawn, one
      frame at a time at 1280 x 720 or larger. Contact sheets hide small faults: holes in tree trunks and labels wider than
      their paper went through six approved previews of Episode 006 and were seen only at full size.
