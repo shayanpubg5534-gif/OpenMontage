@@ -35,6 +35,7 @@ def main():
             a.append(v.split('=', 1))
     import check_pop
     while True:
+        last = all(os.path.exists(os.path.join(d, 'STOP')) for d, _ in a)       # read first, so a piece finished during this pass is not missed
         man = entries()
         for d, r in a:
             os.makedirs(d, exist_ok=True)
@@ -46,7 +47,7 @@ def main():
                 row = {'t': time.strftime('%H:%M:%S'), 'piece': n, 'frames': k, 'bytes': os.path.getsize(p), 'stray': pops, 'frozen': still, 'cuts': cuts, 'backup': 'verified' if q.returncode == 0 else 'FAILED ' + q.stderr[-300:]}
                 with open(os.path.join(d, 'shelf.jsonl'), 'a') as f:
                     f.write(json.dumps(row) + '\n')
-        if all(os.path.exists(os.path.join(d, 'STOP')) for d, _ in a):
+        if last:
             return
         time.sleep(every)
 
