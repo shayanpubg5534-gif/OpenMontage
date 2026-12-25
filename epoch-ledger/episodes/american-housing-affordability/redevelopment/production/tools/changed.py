@@ -3,6 +3,11 @@
 
     changed.py hash PROD_DIR OUT.json [STEP] [--jobs 4]     md5 of every STEP-th frame of the whole film at 480x270, as PROD_DIR draws it
     changed.py diff OLD.json NEW.json                       the spans that differ
+    changed.py text PROD_DIR OUT.json                       the source lines and caption pages of the whole film, with their times
+    changed.py textdiff OLD.json NEW.json                   the spans where those differ, as an --also list for tools/redraw.py
+
+hash looks at the scenes alone: source lines and captions are laid over them later. On Dec 25 a corrected source line reached the
+pieces drawn again for other reasons and not their neighbors, and it changed back in mid-sentence at 12:58. Run both.
 
 Run it before a re-render: what must change is in the list, and nothing that should have stayed is.
 """
@@ -30,7 +35,39 @@ def work(job):
     return out
 
 
+def text(prod, out):
+    os.chdir(prod)
+    sys.path[:0] = [os.path.join(prod, d) for d in ('street', 'opening', 'ch1', 'b', '')]
+    import captions
+    import render as R
+    import section_b
+    import tags
+    captions.LAST, captions._P, captions.READABLE = 1e9, None, True
+    T = [list(x[:4]) for x in list(tags.TAGS) + [t for t in section_b.TAGS if t not in tags.TAGS] if x[0] * 30 < NEW[0][2]]
+    for _, cmd, _, _ in R.PARTS:
+        m = importlib.import_module(cmd[0][:-3])
+        T += [list(x[:4]) for x in (m.PARTS[cmd[1]][3] if len(cmd) > 1 and isinstance(getattr(m, 'PARTS', None), dict) and cmd[1] in m.PARTS else m.TAG)]
+    pages = [[p['s'], p['s'] + p['d'], ' '.join(w[2] for w in p['w']), p['w'][0][0]] for p in captions.pages()]
+    json.dump({'lines': [[round(float(a), 3), round(float(b), 3), k, t] for a, b, k, t in T], 'pages': pages}, open(out, 'w'))
+    print(len(T), 'source lines,', len(pages), 'caption pages')
+
+
+def textdiff(a, b):
+    a, b = (json.load(open(p)) for p in (a, b))
+    span = []
+    for k in ('lines', 'pages'):
+        x, y = ({json.dumps(v) for v in d[k]} for d in (a, b))
+        for v in sorted(json.loads(q) for q in x ^ y):
+            span.append((max(0, int((v[0] - 0.4) * 30)), int((v[1] + 0.4) * 30) + 1))
+            print('%6d - %6d  %s  %s' % (*span[-1], 'before' if json.dumps(v) in x else 'after ', ' '.join(str(q) for q in v[2:4])))
+    print('--also', ','.join('%d-%d' % s for s in span))
+
+
 def main():
+    if sys.argv[1] == 'text':
+        return text(os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]))
+    if sys.argv[1] == 'textdiff':
+        return textdiff(*sys.argv[2:4])
     if sys.argv[1] == 'diff':
         a, b = ({int(k): v for k, v in json.load(open(p)).items()} for p in sys.argv[2:4])
         ks = sorted(set(a) & set(b))

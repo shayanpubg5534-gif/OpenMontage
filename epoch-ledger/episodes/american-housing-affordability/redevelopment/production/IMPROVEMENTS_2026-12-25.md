@@ -26,6 +26,7 @@ figures and the staging of the three alternatives stay as they were, as agreed.
 | Time | Change |
 |---|---|
 | 5:08 to 5:24 | 1970's price and rate lie under the 1970 board. About 19% lights on 1970 as it is spoken; 41% stays on 1981, 28% on 2025 |
+| 6:42 to 6:47 | 2020's 20.5% leaves as the narration says 2021. The sky stays clear until 3.1%, the 2021 rate, arrives, and the source line names the rate series |
 | 9:58 to 9:59 | 4.8 leaves with 1987. The sign is blank, 2025 lights, then 5.8 appears |
 | 14:06 | The three-year stack leaves together with its own label |
 | 15:09 to 15:14 | 41% goes dark before the wall sinks, and 28% lights with 2025 |
@@ -47,4 +48,4 @@ figures and the staging of the three alternatives stay as they were, as agreed.
 - 0:11, 8:28, 9:10 and two more: five very short caption pages joined the phrase beside them. No word or time changed.
 - 1:13: the MODEL stamp clears the caption.
 - 2:08: the dashed outline no longer crosses the word GARAGE.
-- 13:02: the board and the source line say "more than 1,000", as the government report does.
+- 12:57 to 13:11: the board says "more than 1,000 homes each" and the source line "over 1,000 homes", as the government report does ("1,000+" before).

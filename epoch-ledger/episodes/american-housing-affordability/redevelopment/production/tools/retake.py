@@ -1,21 +1,23 @@
 """retake.py PART SEGMENT WHY [TAKE] [--later]: after a part is finished, encode one of its master segments again (only its own pieces are read), then make the
 part's phone copy again from the finished master segments, restored from their backups and checked. New backups go to master_1440p_TAKE and
 review_1080p_TAKE (d unless given; a part retaken again needs the next letter); the earlier ones stay. Resumes.
---later leaves the phone copy to the next retake of the same part. Used on Dec 23 for:
+--later leaves the phone copy to the next retake of the same part; with FILM_REVIEW=0 (a pass without phone copies) there is none.
+Used on Dec 23 for:
     a 0    the source tag of 9.10 s on one line, clear of the middle household's sign
     c2 2   the "newer series" label at 6:18 whole in the frame and clear of the caption
     c6 0   (Dec 24) the 28% board at 15:17 was missing for one frame between going dark and folding away
     a 0 e  (Dec 24) 5.4 YEARS at 0:22 clear of the arm of the clock sign
     c2 0 e (Dec 24) the words of the October 1979 card at 4:14 below its red rule
     c2 2 e (Dec 24) the 14% bar at 6:22 whole in the frame
-    c6 1 e (Dec 24) nobody cut in half at the right edge, 15:25 to 15:30"""
+    c6 1 e (Dec 24) nobody cut in half at the right edge, 15:25 to 15:30
+    c3 0 b (Dec 25, finalD) the 20.5% board leaves before "In 2021" is spoken, 6:43"""
 import json
 import os
 import subprocess
 import sys
 import time
 
-LATER = '--later' in sys.argv
+LATER = '--later' in sys.argv or os.environ.get('FILM_REVIEW') == '0'
 sys.argv = [v for v in sys.argv if v != '--later']
 TAKE = sys.argv[4] if len(sys.argv) > 4 else 'd'
 os.environ['FILM_TAKE'] = '_' + TAKE
@@ -41,11 +43,11 @@ def save(d):
 d = json.load(open(PR))
 sup = d.setdefault('superseded', {})
 if KEY not in sup:
-    sup[KEY] = {'why': WHY, 'segments': {SEG: d['segments'].pop(SEG)}, 'parts': {NAME: d['parts'][NAME]}}
+    sup[KEY] = {'why': WHY, 'segments': {SEG: d['segments'].pop(SEG)}, 'parts': {NAME: d.get('parts', {}).get(NAME)}}
     save(d)
 if SEG not in d['segments']:
     F.chunks = lambda: [c for c in A.ALL if c[0] + c[1] > seg[2] and c[0] < seg[3]]
-    assert os.path.exists(rev) and NAME in d['parts']        # so the phone copy is not begun here
+    assert os.environ.get('FILM_REVIEW') == '0' or (os.path.exists(rev) and NAME in d['parts'])        # so the phone copy is not begun here
     F.run([NAME])
 d = json.load(open(PR))
 assert d['segments'][SEG]['vault'].endswith('master_1440p_%s/%s' % (TAKE, SEG))

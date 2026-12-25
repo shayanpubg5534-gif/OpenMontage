@@ -590,7 +590,11 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
      two ahead at most, and never let git compress video (`scripts/vault.py` turns that off).
    - Before a redraw, let the code say what changed: draw every fifteenth frame of the whole film small with the old and the
      new version and compare (example: the Episode 006 `tools/changed.py`). What must change is on the list, and nothing that
-     should have stayed is.
+     should have stayed is. Source lines and captions are laid over the scene, so compare them as well (`tools/changed.py text`,
+     `textdiff`): in Episode 006 a corrected source line reached the pieces drawn again for other reasons and not their
+     neighbors, and went back to its old wording in mid-sentence.
+   - In the export, look at the frame at every year the narration speaks and at the frame a second later (`tools/look_years.py`).
+     A figure on screen either belongs to that year or carries its own year beside it; if neither is true it leaves first.
    - Before the native render, look at one still every three seconds of the whole film, with captions and signs drawn, one
      frame at a time at 1280 x 720 or larger. Contact sheets hide small faults: holes in tree trunks and labels wider than
      their paper went through six approved previews of Episode 006 and were seen only at full size.
