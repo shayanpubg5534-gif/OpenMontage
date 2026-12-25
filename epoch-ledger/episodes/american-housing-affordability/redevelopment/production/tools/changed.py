@@ -49,6 +49,9 @@ def main():
     n = int(a[a.index('--jobs') + 1]) if '--jobs' in a else 4
     prod, out, step = os.path.abspath(a[0]), os.path.abspath(a[1]), int(a[2]) if len(a) > 2 and a[2].isdigit() else 10
     parts = [('section_a', 'Film', 0, 6625), ('section_b', 'Film', 6626, 11617)] + NEW
+    if '--span' in a:                                        # only these frames, for a finer grid where the first pass saw no change
+        sp = [tuple(int(v) for v in q.split('-')) for q in a[a.index('--span') + 1].split(',')]
+        parts = [(m, c, max(x, p), min(y, q)) for m, c, x, y in parts for p, q in sp if x <= q and y >= p]
     jobs = []
     for m, c, x, y in parts:
         k = max(1, round((y - x + 1) / 900))
