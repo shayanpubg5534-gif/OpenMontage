@@ -13,7 +13,7 @@ import world as WD
 
 F0, F1 = 11618, 13687
 A1, A2, A3, B1, B2, C1, C2, C3, D1 = 'c3_01.1', 'c3_01.2', 'c3_01.3', 'c3_02.1', 'c3_02.2', 'c3_03.1', 'c3_03.2', 'c3_03.3', 'c3_04.1'
-T_DROP, T_205, T_LOW, T_31 = w(A1, 'dropped'), w(A2, '20'), w(A2, 'lowest'), w(A3, '3.1')
+T_DROP, T_205, T_LOW, T_21, T_31 = w(A1, 'dropped'), w(A2, '20'), w(A2, 'lowest'), w(A3, '2021'), w(A3, '3.1')
 T_OTHER, T_49 = w(B1, 'other'), w(B2, '4.9')
 T_BACK, T_52, T_63 = w(C1, 'came'), w(C2, '52'), w(C3, '6.3')
 T_SAME, T_33, T_63B, T_41 = w(D1, 'same'), w(D1, '3.3'), w(D1, '6.3'), w(D1, '41')
@@ -182,7 +182,7 @@ class Scene(World):
             if t < T_OTHER + 0.2 + LEAVE:
                 low = t > T_LOW - 0.05
                 self.board(0.200, 0.240, 0.33, 0.225, [('ABOUT 20.5%', 0.088, STEN, GOLD, 1.0, 0.38), ('LOWEST SINCE 1972' if low else 'OF INCOME  \u00b7  2020', 0.032, INTER, GOLD if low else CREAM, 1.0 if low else 0.85, 0.78)],
-                           d=t - T_205 + 0.30, on=t - T_205, out=t - T_31 + 0.55)
+                           d=t - T_205 + 0.30, on=t - T_205, out=t - T_21 + 0.40)         # 2020's share leaves with 2020
                 self.print(0.200, 0.225, 0.32, 0.165, [('ABOUT 3.1%', 0.060, STEN, RED, 0.36), ('AVERAGE RATE  \u00b7  2021', 0.030, INTER, INK, 0.76)], d=t - T_31 + 0.15, up=0.35, out=t - T_OTHER - 0.2)
             else:
                 self.board(0.200, 0.228, 0.36, 0.210, [('ALMOST 4.9 YEARS', 0.074, STEN, CREAM, 1.0, 0.36), ('OF INCOME, FOR THE MEDIAN NEW HOME', 0.029, INTER, CREAM, 0.9, 0.76)], d=t - T_49 + 0.30, on=t - T_49, out=t - T_BACK + 0.40)
@@ -236,7 +236,8 @@ class Scene(World):
 
 
 TAG = [
-    (387.6, T_OTHER - 0.3, 'ILLUSTRATION', 'Principal and interest as a share of median household income  \u00b7  Census, FHFA'),
+    (387.6, T_21 - 0.3, 'ILLUSTRATION', 'Principal and interest as a share of median household income  \u00b7  Census, FHFA'),
+    (T_21, T_OTHER - 0.3, 'MEASURED', 'Average rate on purchase mortgages  \u00b7  FHFA'),
     (T_OTHER, T_BACK - 0.3, 'MEASURED', 'Median new-home price in years of median household income  \u00b7  Census'),
     (T_BACK, T_63 + 2.0, 'MEASURED', 'All-transactions house price index; average purchase rates  \u00b7  FHFA'),
     (T_63 + 2.4, 456.2, 'ILLUSTRATION', 'The same loan, 2020 and 2025 average rates; sheet heights to scale  \u00b7  FHFA'),

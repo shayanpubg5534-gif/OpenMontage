@@ -7,7 +7,10 @@ whole master: RESTORE_CHECK.json lists every segment. Then it
 is checked (frames, size, duration, loudness) and backed up in the vault; with --parts it is also cut into byte parts under
 90 MB, which join with one command (ANDROID_ACCESS.md). The master stays the full-quality original.
 
-    FILM_OUT=/dev/shm/w/filmC FILM_MIX=/dev/shm/w/snd3/EP006_film_mix.flac python3 tools/upload_edition.py
+    FILM_OUT=/dev/shm/w/filmC FILM_MIX=/dev/shm/w/snd3/EP006_film_mix.flac python3 tools/upload_edition.py [--pieces]
+
+With --pieces it stops after encoding: look at the pieces first (the joined file copies them unchanged), correct what needs
+correcting one segment at a time, then run it again without the flag.
 """
 import hashlib
 import json
@@ -92,6 +95,9 @@ def main():
         os.replace(piece + '.part.mp4', piece)
         os.remove(src)
         say('%s: %.1f MB in %.0f s' % (os.path.basename(piece), os.path.getsize(piece) / 1e6, time.time() - t0))
+    if '--pieces' in sys.argv:                                # keep the encoded pieces for viewing; a later run without the flag joins them
+        say('%d pieces encoded' % len(pieces))
+        return 0
     lst = os.path.join(W, 'pieces.txt')
     open(lst, 'w').write(''.join("file '%s'\n" % p for p in pieces))
     final = os.path.join(OUT, NAME)
