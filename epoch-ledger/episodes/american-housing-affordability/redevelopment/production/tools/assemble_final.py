@@ -69,6 +69,9 @@ D25 = {'a': ('/1440p/section_a/', os.path.join(L_D, 'section_a/work/2560x1440'))
 DEC25_B = REDRAWN['dec25_b']
 L_D2 = os.environ.get('DEC25_DIR_B', '/dev/shm/w/fin_d2')
 D25B = {'a': ('/1440p/section_a_b/', os.path.join(L_D2, 'section_a/work/2560x1440')), 'b': ('/1440p/chapter_2_b/', os.path.join(L_D2, 'section_b/work/2560x1440')), 's': ('/1440p/street_b/', os.path.join(L_D2, 'street'))}
+# a third take: the leaves at 12:43 dissolve
+DEC25_C = REDRAWN['dec25_c']
+D25C = {'s': ('/1440p/street_c/', os.path.join(os.environ.get('DEC25_DIR_C', '/dev/shm/w/fin_d3'), 'street'))}
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
 
@@ -106,7 +109,7 @@ def chunks():
             for part in ('street', 'street_d', 'street_e'):
                 fo, lo = L_LAST[part] if p in REDRAWN[part] else (fo, lo)
             new = p in DEC25['s'] or p in DEC25_B['s']
-            fo, lo = D25B['s'] if p in DEC25_B['s'] else D25['s'] if new else (fo, lo)
+            fo, lo = D25C['s'] if p in DEC25_C['s'] else D25B['s'] if p in DEC25_B['s'] else D25['s'] if new else (fo, lo)
             out.append((f0 + x, y - x, (VD if new else VC) + fo + p, os.path.join(lo, p)))
     assert all(p[0] + p[1] == q[0] for p, q in zip(out, out[1:])) and out[-1][0] + out[-1][1] == F.N
     return out

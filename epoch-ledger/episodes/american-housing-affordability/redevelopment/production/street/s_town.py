@@ -51,11 +51,12 @@ class Row(World):
         self.field(E, [(x, 1.0, 3.6, 2.2, tuple(0.60 * own[i] * v for v in CY)) for i, x in enumerate(HX)] + [(0, 1.2, 0, 3.5, (0.22, 0.20, 0.17))])
         for k, (x, h) in enumerate(((-8.8, 4.6), (-4.2, 3.9), (0.0, 4.3), (4.3, 4.0), (8.8, 4.6))):
             leaf = ss((back - 0.30) / 0.40) if k % 2 == 0 else 0.0              # two of them lose their leaves as the light turns to 2011
-            if leaf < 1:
-                self.tree('r%d' % k, x, 8.0, h, 3 + 4 * k, t, E)
-            if leaf > 0:
-                with self.fade(leaf):
+            if leaf > 0:                                                       # the branches first, behind the leaves, then the leaves dissolve off them
+                with self.fade(leaf / 0.35):
                     self.tree('r%d' % k, x, 8.0, h, 3 + 4 * k, t, E, bare=True)
+            if leaf < 1:
+                with self.fade(1 - leaf):
+                    self.tree('r%d' % k, x, 8.0, h, 3 + 4 * k, t, E)
         self.ground(E, walk=(1.0, -5.0), paths=[((x, 4.0), (x, 0.9), 0.3) for x in HX])
         for i, x in enumerate(HX):
             self.house('q%d' % i, x, 4.6, ('sage', 'grey', 'rose', 'white')[i], s=0.27, t=t, win=(0, 0), lit=0.0, ppm=190, gain=lerp(0.8, 1.0, own[i]))
