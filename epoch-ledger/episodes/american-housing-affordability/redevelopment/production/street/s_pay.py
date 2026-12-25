@@ -181,7 +181,7 @@ class Scene(World):
     # ---- one paycheck ----------------------------------------------------------------------------------------------------
     def single(self, t):
         u = ss((t - T_58 + 1.3) / 1.3)
-        n = lerp(4.8, 5.8, back_out((t - T_58 + 0.55) / 0.9, 1.0))
+        n = lerp(4.8, 5.8, ss((t - T_58 + 0.55) / 0.75))
         # December 24: we meet her first, close enough to know her, and only then see how high the house stands
         self.start(self.path([(CUT, (-2.95, 1.45, -6.5), 0.92, 0.476), (CUT + 0.9, (-2.35, 1.46, -6.7), 0.92, 0.476, 'lin'), (T_48 + 0.8, (-0.35, 1.70, -10.4), 0.92, 0.575), (T_58 - 0.9, (-0.35, 1.70, -10.3), 0.92, 0.575, 'lin'),
                               (T_58 + 0.8, (-0.30, 1.90, -11.6), 0.92, 0.560), (606.2, (-0.30, 1.90, -11.3), 0.92, 0.560, 'lin')], t))
@@ -199,14 +199,15 @@ class Scene(World):
         self.blocks(n, XH2, z, lab='OF HER INCOME')
         self.house('two', XH2, z + 0.05, 'cream', s=HS, y=top, t=t, shrubs=False, ppm=230)
         yb = (0.415, 0.214, 0.17, 0.125)                                                       # the year hangs between her and the house, clear of both
-        if u < 0.5:
-            self.board(*yb, [('1987', 0.078, STEN, AMBER, 1.0, 0.5)], d=t - CUT + 0.0, on=t - CUT - 0.3)
+        # December 25: 1987 goes and takes its 4.8 with it; the sign is blank until 2025 is lit; 5.8 comes as it is spoken
+        if t < T_58 - 0.77:
+            self.board(*yb, [('1987', 0.078, STEN, AMBER, 1.0, 0.5)], d=t - CUT + 0.0, on=t - CUT - 0.3, out=t - T_58 + 1.13)
         else:
             self.board(*yb, [('2025', 0.078, STEN, TEAL, 1.0, 0.5)], d=t - T_58 + 0.75, on=t - T_58 + 0.40)
         self.one.draw(self, t, 0.0, light=(0.96, 0.84, 0.70), rim=0.75)
-        a = ss((t - T_48 + 0.1) / 0.25)                                                         # the figure changes once 2025 is lit (December 24)
+        a = ss((t - T_48 + 0.1) / 0.25) * (1 - ss((t - T_58 + 1.15) / 0.22)) + ss((t - T_58 + 0.10) / 0.22)
         if a > 0.01:
-            self.measure(XH2 + 1.25 + 0.30, z, top, '4.8' if t < T_58 - 0.15 else '5.8', a)
+            self.measure(XH2 + 1.25 + 0.30, z, top, '4.8' if t < T_58 - 0.5 else '5.8', a)
         if t > T_11 - 0.4:
             self.print(0.168, 0.300, 0.30, 0.190, [('11.5 YEARS', 0.074, STEN, RED, 0.36), ('HER DOWN-PAYMENT CLOCK  \u00b7  2025', 0.026, INTER, INK, 0.79)], d=t - T_11 + 0.2, up=0.5, threads=True)
         return 1.0 - 0.0

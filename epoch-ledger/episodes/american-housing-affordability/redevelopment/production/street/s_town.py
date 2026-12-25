@@ -699,7 +699,6 @@ class Before(World):
         t0, t1 = w(H2, 'gap') - 0.3, T_2008 + 0.1
         u = clamp((t - t0) / (t1 - t0))
         n = lerp(2.7, 4.6, ss(u))
-        yr = int(round(lerp(1970, 2008, ss(u))))
         self.start(self.path([(C3, (0.35, 1.60, -8.9), 0.92, 0.530), (t0, (0.35, 1.62, -9.2), 0.92, 0.535, 'lin'), (t1, (0.35, 1.75, -10.0), 0.92, 0.555), (859.7, (0.35, 1.75, -9.8), 0.92, 0.555, 'lin')], t))
         E = self.era('1970', '1987', clamp(2 * u)) if u < 0.5 else self.era('1987', '2005', clamp(2 * u - 1))
         self.sky(E, sun=0.25, t=t)
@@ -713,8 +712,16 @@ class Before(World):
         self.fence(4.6, -14, 14, h=0.75, gain=0.8)
         self.blocks(n, xh, z, lab='OF INCOME')
         self.house('b4', xh, z + 0.05, 'cream', s=0.40, y=top, t=t, shrubs=False, ppm=230)
-        self.measure(xh + 1.55, z, top, '%.1f' % n, ss((t - C3 + 0.4) / 0.4))
-        self.board(0.185, 0.235, 0.22, 0.150, [(str(yr), 0.090, STEN, AMBER, 1.05, 0.5)], d=t - C3 + 0.1, on=t - C3 - 0.2)
+        # December 25: 1970 leaves with its 2.7; the years between have no figure in the narration, so none is shown; 2008
+        # comes in when the blocks are down, and the measure when its figure is spoken
+        a0 = ss((t - C3 + 0.4) / 0.4) * (1 - ss((t - t0 + 0.05) / 0.25))
+        a1 = ss((t - T_46 + 0.18) / 0.3)
+        if max(a0, a1) > 0.01:
+            self.measure(xh + 1.55, z, top, '2.7' if u < 0.5 else '4.6', max(a0, a1))
+        if t < t0 + 0.4:
+            self.board(0.185, 0.235, 0.22, 0.150, [('1970', 0.090, STEN, AMBER, 1.05, 0.5)], d=t - C3 + 0.1, on=t - C3 - 0.2, out=t - t0 + 0.05)
+        else:
+            self.board(0.185, 0.235, 0.22, 0.150, [('2008', 0.090, STEN, AMBER, 1.05, 0.5)], d=t - t1 + 0.42, on=t - t1 + 0.05)
         L = (0.96, 0.86, 0.72)
         self.woman.draw(self, t, 0.10, light=L, rim=0.7)
         self.man.draw(self, t, 0.0, light=L, rim=0.7)

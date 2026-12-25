@@ -325,21 +325,24 @@ class Walls(SW.Scene):
         self.T = dict(y81=w(C2, '1981'), bill=w(C2, 'takes'), less=w(C2, 'less'), y25=w(C2, '2025'), lon=w(C2, 'getting'), price=w(C2, 'price'), one=w(C2, 'most'), sin=w(C2, 'single'), rate=w(C2, 'rates'))
         T = self.T
         self.man, self.woman = Actor('man', -1.72, 2.0, yaw=0.62), Actor('woman', -2.38, 4.4, yaw=0.62)
-        self.s = Actor('single_w', -5.6, 1.2, yaw=0.62)
-        self.man.walk(-3.30, T['one'] - 0.75, step=0.40, tstep=0.40)
-        self.woman.walk(-3.95, T['one'] - 0.85, step=0.40, tstep=0.40)
-        self.s.walk(-1.62, T['one'] - 0.9, step=0.52, tstep=0.36)
+        self.s = Actor('single_w', -6.45, 1.2, yaw=0.62)
+        # December 25: the couple look up at the price that has pulled away, turn, and leave the street to her; nobody crosses
+        self.woman.walk(-6.90, 914.80, step=0.62, tstep=0.42)
+        self.man.walk(-6.90, 915.15, step=0.60, tstep=0.42)
+        self.s.walk(-2.10, 917.12, step=0.62, tstep=0.42)
+        self.TL = T['sin'] + 0.73                                                              # the single earner's block is down: every label changes on it
         for a, k in ((self.man, 0.0), (self.woman, 0.2)):
             a.look(890, yaw=0.72, pitch=0.18, gy=0.35, gx=0.4, smile=-0.1, worry=0.3)
             a.look(T['bill'] + 0.3 + k, brow=0.7, smile=0.4, pitch=0.08, worry=0.0)
             a.look(T['lon'] + 0.5 + k, pitch=0.36, gy=0.7, brow=0.7, open=0.2, smile=-0.3, worry=0.6)
-            a.look(T['one'] - 0.4 + k, yaw=0.30, pitch=0.05, gy=0.0, open=0.0)
+            a.look(914.80 + k, yaw=-0.80, gx=-0.3, pitch=-0.10, gy=-0.25, open=0.0, brow=0.1, smile=-0.35, worry=0.6, slump=0.25)
         self.s.look(890, yaw=0.80, smile=0.1)
-        self.s.look(T['sin'], pitch=0.42, gy=0.85, brow=0.8, open=0.25, worry=0.5, smile=-0.3)
+        self.s.look(T['sin'] - 0.15, pitch=0.36, gy=0.85, brow=0.8, open=0.25, worry=0.5, smile=-0.3)
         self.s.look(T['rate'] + 0.6, open=0.0, worry=0.9, smile=-0.5, slump=0.3)
 
-    def sign(self, x, h, big, small, col, a, sub=None, sa=1.0, ssz=0.100, fold=0.0):
-        """A figure over a wall, what it is a share of, and what is counted in it. fold: the dark board folds down flat onto the wall, 1: gone."""
+    def sign(self, x, h, big, small, col, a, sub=None, ssz=0.100, fold=0.0, known=1.0):
+        """A figure over a wall, what it is a share of, and what is counted in it. fold: the dark board folds down flat onto the wall, 1: gone.
+        known: how far the figure and the year it belongs to are lit; what the wall measures stays lit."""
         if a <= 0.01 and not 0 < fold < 1:
             return
         z = SW.Z0 - 0.03
@@ -347,10 +350,10 @@ class Walls(SW.Scene):
         self.rect(z, x - 0.76, x + 0.76, h + 0.14, h + 0.14 + (0.66 + y) * (1 - fold), (20, 24, 32), r=0.04, light=0.92)
         if a <= 0.01:
             return
-        self.lamps(big, x, h + 0.42 + y, z - 0.01, 0.27, col, g=1.2 * a)
-        self.lamps(small, x, h + 0.235 + y, z - 0.01, 0.100, CREAM, font=INTER, g=0.95 * a, track=0.03)
+        self.lamps(big, x, h + 0.42 + y, z - 0.01, 0.27, col, g=1.2 * a * known)
+        self.lamps(small, x, h + 0.235 + y, z - 0.01, 0.100, CREAM, font=INTER, g=0.95 * a * (known if small[-1:].isdigit() else 1.0), track=0.03)
         if sub:
-            self.lamps(sub, x, h + 0.215 - 0.9 * (ssz - 0.100), z - 0.01, ssz, col, font=INTER, g=0.95 * a * sa, track=0.02)
+            self.lamps(sub, x, h + 0.215 - 0.9 * (ssz - 0.100), z - 0.01, ssz, col, font=INTER, g=0.95 * a * (known if sub[-1:].isdigit() else 1.0), track=0.02)
 
     def frame(self, f):
         t = f / FPS
@@ -374,19 +377,22 @@ class Walls(SW.Scene):
         # each wall says its own year: they do not reach 2025 at the same moment
         off = ss((t - T['one'] + 1.25) / 0.35)                                                   # a household's figure: its lamps go out and the board folds away before the single earner comes
         down = ein(clamp((t - T['one'] + 0.90) / 0.60), 2.0)
-        bill = lambda: self.sign(2.18, hp, '%d%%' % round(p), 'OF INCOME, 1981' if u < 0.02 else 'OF INCOME, 2025' if u > 0.98 else 'OF INCOME', AMBER if u < 0.5 else TEAL, g * (1 - off), sub='LOAN PAYMENT', fold=max(down, 1e-4) if off > 0 else 0.0)          # dark but standing until it folds: without the floor it was missing for one frame
+        # a figure is lit only while it is true: dark while its wall moves, and back with its year when the wall is down
+        known = lambda q: max(1 - ss(q / 0.02), ss((q - 0.97) / 0.03))
+        solo = t >= self.TL
+        bill = lambda: self.sign(2.18, hp, '41%' if u < 0.5 else '28%', 'OF INCOME, 1981' if u < 0.5 else 'OF INCOME, 2025', AMBER if u < 0.5 else TEAL, g * (1 - off), known=known(u), sub='LOAN PAYMENT', fold=max(down, 1e-4) if off > 0 else 0.0)          # dark but standing until it folds: without the floor it was missing for one frame
         self.wall(*SW.W2, hp, 'p', ('MONTHLY', 'PAYMENT'), (186, 104, 78), 1.0)
         more = ss((t - T['sin'] + 0.25) / 1.0)
         he1 = lerp(he, 11.5 * SW.YR, more)
         self.wall(*SW.W1, he1, 'e', ('MONEY TO', 'GET IN'), (122, 128, 140), 0.5)
         if more > 0:                                                                          # the part a single earner adds
             self.rect(SW.Z0 - 0.015, SW.W1[0] - 0.02, SW.W1[1] + 0.02, 9.5 * SW.YR, he1 + 0.06, (214, 96, 66), edge=0.6, light=0.85, shadow=None)
-            self.ink('ONE EARNER', sum(SW.W1) / 2, 9.5 * SW.YR + 0.17, SW.Z0 - 0.03, 0.155, (255, 244, 226), light=1.0, a=ss((more - 0.62) / 0.3), maxw=SW.W1[1] - SW.W1[0] - 0.16)
+            self.ink('ONE EARNER', sum(SW.W1) / 2, 9.5 * SW.YR + 0.17, SW.Z0 - 0.03, 0.155, (255, 244, 226), light=1.0, a=ss((t - self.TL + 0.04) / 0.10) if solo else 0.0, maxw=SW.W1[1] - SW.W1[0] - 0.16)
         if down < 1:
             bill()
         wait = ss((t - T['bill'] + 0.35) / 0.4) * (1 - ss((t - T['lon'] + 0.25) / 0.3))          # dimmed while the bill is the story, lit again on "getting in"
-        self.sign(-0.06, he1, '%.1f' % lerp(yrs, 11.5, more), 'YEARS TO SAVE', AMBER if v < 0.5 else CORAL if more > 0.5 else TEAL, g * (1 - 0.55 * wait),
-                  sub='IN 1981' if v < 0.5 else 'IN 2025', sa=max(1 - ss(v / 0.04), ss((v - 0.90) / 0.06)) * max(1 - ss(more / 0.04), ss((more - 0.97) / 0.03)), ssz=0.128)
+        self.sign(-0.06, he1, '7.2' if v < 0.5 else '11.5' if solo else '9.5', 'YEARS TO SAVE', AMBER if v < 0.5 else CORAL if solo else TEAL, g * (1 - 0.55 * wait), known=known(v) * (1 + (0.7 * math.exp(-((t - self.TL - 0.04) / 0.14) ** 2) if solo else 0.0)),
+                  sub='IN 1981' if v < 0.5 else 'IN 2025', ssz=0.128)
         L = (0.80, 0.76, 0.70)
         for a, z in ((self.woman, 0.12), (self.man, 0.0)):
             a.draw(self, t, z, light=L, rim=0.6)
@@ -394,9 +400,8 @@ class Walls(SW.Scene):
             self.s.draw(self, t, -0.10, light=L, rim=0.6)
         if t < T['rate'] - 0.5 + LEAVE:
             s = '1981' if u < 0.01 else '2025' if v > 0.90 else '1981 TO 2025'               # one year only when everything on the picture is of that year
-            solo = t > T['sin'] - 0.25                                                        # whose figures these are, always beside the year
             self.board(0.140, 0.225, 0.235, 0.185, [(s, 0.084 if len(s) == 4 else 0.047, STEN, AMBER if v < 0.55 else TEAL, 1.05, 0.36), ('ONE-EARNER HOUSEHOLD' if solo else 'MEDIAN HOUSEHOLD', 0.030, INTER, CORAL if solo else CREAM, 1.1 if solo else 0.95, 0.80)],
-                       d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else t - T['sin'] + 0.25 if solo else 9, out=t - T['rate'] + 0.5)
+                       d=t - KC - 0.1, on=t - KC - 0.4 if u < 0.55 else t - self.TL + 0.06 if solo else 9, out=t - T['rate'] + 0.5)
         if t < T['lon'] + 0.4:                                                                # the bill at the kitchen table had more in it than this wall
             self.print(0.140, 0.435, 0.235, 0.190, [('LOAN PAYMENT ONLY', 0.040, STEN, INK, 0.22), ('THE 35% ALSO COUNTED', 0.027, INTER, RED, 0.55), ('TAX AND INSURANCE', 0.027, INTER, RED, 0.81)],
                        d=t - KC - 0.45, slide=-0.4, out=t - T['lon'] + 0.1)
