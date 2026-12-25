@@ -494,12 +494,18 @@ class World:
                     c.drawLine(X + sx * bw, r.top() + 2, X + sx * bw, -10, tp)
             c.drawPath(p, th.paper(face, tile_px=300))
             th.edge(c, p, rgb255=rim, width=2.4, a=0.75)
-        th.sheet(card, blur=(0.0, 10.0 * k) if 0 < d < T * 0.8 else 0.0, shadow=(6 * k, 13 * k, 13 * k, 0.5), light=0.95, box=(r.left() - 20, -14 if threads else r.top() - 20, r.right() + 20, r.bottom() + 20))
+
+        def faded(c):                                                      # a board that dissolves takes its threads, shadow and lamps with it
+            c.saveLayer(None, skia.Paint(Alphaf=a))
+            card(c)
+            c.restore()
+        th.sheet(card if a >= 1 else faded, blur=(0.0, 10.0 * k) if 0 < d < T * 0.8 else 0.0, shadow=(6 * k, 13 * k, 13 * k, 0.5 * min(a, 1.0)), light=0.95, box=(r.left() - 20, -14 if threads else r.top() - 20, r.right() + 20, r.bottom() + 20))
         for (s, cap, font, col, g, row, *o) in lines:
             tr = o[0] if o else 0.03
             cp = self.fit(s, cap * H, font, bw * 0.90, tr)
             n, _ = self.letters(s, X, r.top() + row * bh + cp / 2, cp, font=font, track=tr, maxw=0.90 * bw)
             gg = g * lit * clamp(on / 0.12) * (1 + 0.8 * math.exp(-((on - 0.16) / 0.14) ** 2)) if on < 1.5 else g * lit
+            gg = gg if a >= 1 else gg * a
             th.lamp(lambda c: c.drawPath(n, th.flat((1, 1, 1))), (r.left() - 10, r.top() - 10, r.right() + 10, r.bottom() + 10), col, gain=gg, soft=11.0, softgain=0.22)
 
     def print(self, cx, cy, w_, h_, lines, d=9.0, paper=(232, 222, 198), rot=0.0, a=1.0, up=0.0, slide=0.0, threads=False, light=1.0, out=None):

@@ -330,7 +330,7 @@ class Region(World):
         E = dict(E, amb=tuple(v * 0.95 for v in E['amb']))
         rise = {n: ss((t - TBY - 0.4) / 0.6) * lerp(0.0, 1.0, 0) + ss((t - r[5] + 0.65) / 0.9) for n, r in RG.items()}
         self.field(E, [(r[1], 1.6, r[2], 2.4, tuple(0.62 * v for v in GOLD)) for n, r in RG.items()] + [(0, 0, 4, 8.0, (0.16, 0.13, 0.09))])
-        self.ground(E, walk=None, lawn=(30, 66, 82) if u > 0.5 else (52, 78, 72))
+        self.ground(E, walk=None, lawn=tuple(int(round(lerp(a_, b_, u))) for a_, b_ in zip((52, 78, 72), (30, 66, 82))))
         if self.map is None:
             self.map = self.mapimg()
         im = self.map
@@ -352,9 +352,8 @@ class Region(World):
         L = tuple(lerp(a, b, u) for a, b in zip((1.0, 0.86, 0.66), (0.90, 0.88, 0.84)))
         for n, r in sorted(RG.items(), key=lambda v: -v[1][2]):
             self.ps[n].draw(self, t, r[2] - 0.25, light=L, rim=0.6)
-        a = 1 - ss((t - TBY + 0.1) / 0.3)
-        if a > 0:
-            self.board(0.735, 0.180, 0.42, 0.225, [('ABOUT 3 TO 3.5 YEARS', 0.066, STEN, GOLD, 1.1, 0.37), ('EVERY REGION, 1975', 0.033, INTER, CREAM, 0.95, 0.79)], d=t - T3 + 0.3, on=t - T3, a=a)
+        if t < TBY:                                                                                 # 1975's figure lifts away before 2025 drops in
+            self.board(0.735, 0.180, 0.42, 0.225, [('ABOUT 3 TO 3.5 YEARS', 0.066, STEN, GOLD, 1.1, 0.37), ('EVERY REGION, 1975', 0.033, INTER, CREAM, 0.95, 0.79)], d=t - T3 + 0.3, on=t - T3, out=t - TBY + 0.36)
         if t > TBY:
             self.board(0.092, 0.195, 0.145, 0.100, [('2025', 0.062, STEN, TEAL, 1.1, 0.5)], d=t - TBY, on=t - TBY - 0.3)
         for n, r in RG.items():                                                                     # the name of each region at the foot; its figure over its roof

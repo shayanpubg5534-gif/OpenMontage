@@ -511,9 +511,9 @@ class Tower(World):
             q.draw(self, t, z, light=L, rim=0.7, po=lift(q.pose(t), y1))
         # the names, on the foot of each column's first blocks; the counts, beside their tops
         a1, a2 = ss((t - T['ten'] + 0.15) / 0.3), ss((t - T['e18'] + 0.1) / 0.3)
-        if t < T['inc'] + 0.4:
+        if t < T['inc'] + 0.5:
             yr = int(round(lerp(1970, 2025, ss((t - T['y0'] - 0.5) / (T['y1'] - T['y0'])))))
-            self.board(0.5, 0.215, 0.24, 0.165, [(str(yr), 0.100, STEN, GOLD if yr < 2000 else TEAL, 1.1, 0.5)], d=t - T['y0'] + 0.3, on=t - T['y0'], a=1 - ss((t - T['inc'] - 0.1) / 0.3))
+            self.board(0.5, 0.215, 0.24, 0.165, [(str(yr), 0.100, STEN, GOLD if yr < 2000 else TEAL, 1.1, 0.5)], d=t - T['y0'] + 0.3, on=t - T['y0'], out=t - T['inc'] - 0.1)
         for x, s in ((-2.4, 'INCOME'), (2.3, 'HOME PRICE')):
             self.ink(s, x, 0.11, 1.38, 0.21, INK, light=1.0)
         if a1 > 0:
