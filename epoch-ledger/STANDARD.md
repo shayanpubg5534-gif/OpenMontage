@@ -523,6 +523,11 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
      captions and tags in place (example: the Episode 006 `tools/read_sheets.py`). Look for a rule or an arm through letters, an
      object over letters, a bar or number that leaves the frame while the narrator compares it, and a person or sign cut in half
      where the camera rests. Small contact sheets passed four such faults that these sheets showed at once.
+   - Between two cuts, nothing appears, vanishes or jumps from one frame to the next. A sign leaves the way it came, a plate
+     fades in ahead of its lamps, a person dissolves or walks off, a loop of motion ends where it begins. Two faults hide this:
+     a drawing that ignores its own fade value, and an `if t < X` that ends a drawing while its fade is still running. Scan every
+     export for such steps and look at each mark as a pair of frames (example: the Episode 006 `tools/check_step.py`); boards that
+     light up, lamps, laid cards and cuts are intended.
    - An object that changes in two steps (its light goes out, then it folds away) can vanish for one frame between them. Sheets
      every two seconds miss it. Scan the finished parts for frames unlike both neighbors and look at every group it marks,
      before, during and after, cropped to the change (example: the Episode 006 `tools/check_pop.py`). A fault that an earlier

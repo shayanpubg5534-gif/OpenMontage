@@ -37,7 +37,7 @@ The values live in `presets/`; the code reads them. Rules: STANDARD §3I. Start 
 | Supporting cast; `Go`, `Back`, `envelope`, `hammer`, `grip` | same folder, `cast.py`, `duo.py` | a cast of distinct people on the leads' skeleton; walks with a set beat and planted feet, turning steps, a step back; paper, tools and keys held between fingers and thumb |
 | Caption audit (pattern) | same episode, `tools/audit_captions.py` | captions against the locked words, the timing file and the last approved SRT and VTT, word for word |
 | What did the code change | same episode, `tools/changed.py` | hashes every n-th frame of the film drawn by two versions of the code and lists the spans that differ |
-| Paper street: `World`, `Sheet`, `Actor`; `Fast` | same folder, `world.py`, `fast.py` (`fast.c`) | sheets, lamps and camera composited in C, about 3 CPU seconds per 1440p frame |
+| Paper street: `World`, `Sheet`, `Actor`; `Fast`; `with self.fade(a):` makes everything drawn inside it come or go together | same folder, `world.py`, `fast.py` (`fast.c`) | sheets, lamps and camera composited in C, about 3 CPU seconds per 1440p frame |
 | Render, back up, assemble | same episode, `street/render.py`, `tools/shelve.py`, `tools/assemble_final.py` | pieces rendered in parallel and resumable; each scanned and backed up as it appears; assembly that waits for pieces still being rendered |
 
 ## Motion kit (series-wide; guide: `skills/creative/epoch-ledger-motion-craft.md`)
