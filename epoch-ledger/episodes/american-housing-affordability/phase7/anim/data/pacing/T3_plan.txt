@@ -1,0 +1,4 @@
+MEDIUM plan        32.9s  "lock-in" readable for 0.7 s; minimum ≈ 0.8 s
+HIGH   plan        0–33s  cognitive load 1.8× the budget for its pace (compositions, elements, motion, text and captions together)
+MEDIUM plan       28–52s  cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)
+{"pacing": {"high": 1, "medium": 2, "info": 0}}

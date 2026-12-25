@@ -17,15 +17,19 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 KIT_ROOT = HERE.parents[1]
 sys.path.insert(0, str(KIT_ROOT))
+sys.path.insert(0, str(KIT_ROOT / "scripts"))
 
 from kit.assemble import Scene, assemble, prepare_workspace  # noqa: E402
 from kit.gates import Gates  # noqa: E402
 from kit.treatment import require  # noqa: E402
-from kit.characters import maya_svg  # noqa: E402
+from kit import peeps  # noqa: E402   people: Open Peeps 2.5D (config/capabilities.json "characters")
+from preflight import require as preflight  # noqa: E402
 from kit.sets import bank_street, street_foreground  # noqa: E402
 
 require(HERE)   # STANDARD §3A: no animation before the treatment checks and the hero storyboard is approved
 WORKSPACE = Path(sys.argv[1]) if len(sys.argv) > 1 else KIT_ROOT.parent / "projects" / "__SLUG__" / "hyperframes"
+prepare_workspace(WORKSPACE)
+preflight(HERE, [WORKSPACE])   # mandatory: runtime, assets, capabilities, scene plan, pacing, visual map, figures Ledger
 ART = HERE / "artifacts"
 timing = json.loads((ART / "narration_timing.json").read_text())
 words = json.loads((ART / "words.json").read_text())
@@ -49,6 +53,14 @@ def word(text, after=0.0):
     return next(w["start"] for w in words if w["start"] >= after and w["word"].lower().strip(".,!?") == t)
 
 
+# The episode's people: one locked identity each (head parts, skin, hair, wardrobe by garment role), wearing only
+# bodies that depict the same garments. Role maps come from `node epoch-ledger/charlab/p10/wardrobe2.mjs IN.svg --probe`.
+# Legacy custom rigs (kit/characters.py, rig v3/v4) need an approved exception in the decision log.
+BODIES = {"pose/standing/pointing_finger-1": {0: "skin", 1: "shoes", 2: "top"}}
+CAST = peeps.Cast(BODIES, {"customer": dict(
+    head={"HEAD": "head/Short 4", "FACIAL HAIR": "facial-hair/* None", "ACCESORIES": "accessories/* None"},
+    skin="#c8946d", hair="#2a1d16", wardrobe={"top": "#2f5d73", "shoes": "#3a2a20"}, bodies=list(BODIES))})
+
 XF = 0.3  # crossfade overlap between scenes
 h0, h1 = line("hook")
 c0, c1 = line("customer")
@@ -59,11 +71,13 @@ scenes = [
           html='<div class="label" id="s1-kicker" style="position:absolute;left:110px;top:100px;color:#d4a24c">The question</div>',
           js=f"tl.fromTo('#s1-kicker',{{opacity:0,y:16}},{{opacity:1,y:0,duration:.5,ease:'power3.out'}},0.1);"),
     Scene("s2", round(c0 - 0.1, 2), round(r0 - c0 + XF, 2),
-          html=bank_street("s2") + '<div id="s2-wrap" style="position:absolute;inset:0">'
-               + maya_svg("m2", "walk").replace('class="char "', 'class="char" style="left:150px;top:418px;width:270px;height:450px"')
-               + "</div>" + street_foreground("s2"),
+          html=bank_street("s2") + '<div class="stage" style="position:absolute;inset:0"></div>' + street_foreground("s2"),
+          # act on the narration: walk in, look up at the bank (face), point as the line lands (elbow joint)
           js=(f"tl.fromTo('#s2',{{opacity:0}},{{opacity:1,duration:{XF}}},{c0 - 0.1});"
-              f"walk('m2','#s2-wrap',{c0 + 0.8},6,.31,540);blink('#m2 .lid',[{c0 + 0.4},{c0 + 2.5}]);")),
+              + CAST.add_js("s2-customer", "customer", "pose/standing/pointing_finger-1", host="#s2 .stage", x=520, y=900,
+                            height=460, rig="pointing_finger-1", disc_role="top", path=[[c0, 300, 900], [c0 + 2.4, 520, 900]],
+                            faces=[[c0, "Calm"], [c0 + 2.6, "Serious"]], blinks=peeps.blinks(2, c0, r0), nods=[[c0 + 3.0, .5]],
+                            joints={"fore": [[c0, 0], [c0 + 3.2, 0], [c0 + 3.7, -32]]}))),
 ]
 
 vault = {"shots": [
@@ -79,8 +93,9 @@ engine = CONFIG["captions"]["engine"]
 # 1080p is the default; EPOCH_RESOLUTION=1440p builds the optional QHD variant (not default until benchmarked).
 resolution = os.environ.get("EPOCH_RESOLUTION", CONFIG["render"]["default_resolution"])
 html = assemble(title="__TITLE__", duration=D, scenes=scenes, vault=vault, resolution=resolution,
-                caption_pages=pages if engine == "hyperframes" else None)
-prepare_workspace(WORKSPACE)
+                caption_pages=pages if engine == "hyperframes" else None, head_scripts=["vendor/peeps.js"], ready_gate=["peeps"])
+# the people layer registers once for the whole film; the gate holds the timeline until every layer is rasterised
+html = html.replace('window.__timelines["main"] = tl;', f'Peeps.bind(tl, {D:.3f});\nPeeps.ready();\nwindow.__timelines["main"] = tl;', 1)
 (WORKSPACE / "index.html").write_text(html)
 gates = G.write(WORKSPACE, scenes=scenes, video=WORKSPACE.parent / "renders" / "final.mp4")
 print("wrote", WORKSPACE / "index.html")

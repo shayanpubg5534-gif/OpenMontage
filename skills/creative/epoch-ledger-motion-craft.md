@@ -168,8 +168,11 @@ characters who act like people. Craft notes from the reviewed previews:
 
 Motivated only: a match cut on shape or action, a push into a screen or cutaway (circular iris),
 a seam split, a dip on a beat, or a whip with the action. Keep one transition family per sequence.
+Put every cut on the frame grid. Up to its last frame the outgoing shot keeps its own camera, objects, light and labels;
+the incoming shot is complete on its first. If camera and content switch from different clocks, one frame shows the new
+camera on the old set. `scripts/check_frames.py` finds such frames in a rendered file.
 Remotion techniques (frame-pure `interpolate` and `spring` thinking, typed props) apply directly to
-GSAP on our timeline. The Remotion caption pass stays available (`config → captions`). Standalone
+GSAP on our timeline. Captions are drawn with the frames (`presets/captions.json`). Standalone
 Remotion templates from other skill packs are **not** used.
 
 ## 10. End screen (YouTube)

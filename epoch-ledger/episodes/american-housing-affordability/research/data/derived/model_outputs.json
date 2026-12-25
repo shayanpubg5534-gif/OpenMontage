@@ -1,0 +1,482 @@
+{
+ "assumptions": {
+  "loan_term_years": 30,
+  "down_payment_pct": 20,
+  "savings_rate_pct_of_gross": 10,
+  "full_time_hours_per_year": 2080,
+  "weeks_per_year": 52,
+  "dual_income_multiplier": 2,
+  "property_tax_pct_of_price_range": [
+   0.8,
+   1.1,
+   1.5
+  ],
+  "insurance_pct_of_price_range": [
+   0.3,
+   0.5,
+   0.8
+  ],
+  "cpi_base_year": 2025
+ },
+ "periods": [
+  {
+   "year": 1970,
+   "new_home_median_usd": 23400.0,
+   "new_home_median_real_2025usd": 194161.5,
+   "median_sqft": null,
+   "median_lot_sqft": null,
+   "rate_pct": 8.27,
+   "rate_source": "FHFA MIRS Table 10 contract rate (conventional, purchase)",
+   "rate_other_source_pct": null,
+   "ind_median_weekly_x52": null,
+   "ind_weekly_basis": "not available",
+   "prod_nonsup_ahe_x2080": 7080.666666666667,
+   "ahe_basis": "mean of 12 published monthly values (computed)",
+   "price_to_individual_income": null,
+   "price_to_prod_worker_income": 3.3047735618115053,
+   "pi_monthly_20down": 140.90040206435827,
+   "pi_monthly_20down_real_2025usd": 1169.1210861290128,
+   "pi_monthly_10down": 158.51295232240307,
+   "pi_monthly_20down_at_mirs_avg_term": 147.70054027365694,
+   "mirs_avg_term_years": 25.1,
+   "pi_share_individual_income_pct": null,
+   "pi_share_dual_income_pct": null,
+   "pi_share_prod_worker_income_pct": 23.879175568764232,
+   "down20_usd": 4680.0,
+   "years_to_save_down20_individual": null,
+   "years_to_save_down20_prod_worker": 6.609547123623011,
+   "ownership_rate_pct": null,
+   "under35_ownership_rate_pct": null,
+   "cpi_u_annual": 38.8
+  },
+  {
+   "year": 1981,
+   "new_home_median_usd": 68900.0,
+   "new_home_median_real_2025usd": 244025.00220022,
+   "median_sqft": 1560.0,
+   "median_lot_sqft": 8650.0,
+   "rate_pct": 14.13,
+   "rate_source": "FHFA MIRS Table 10 contract rate (conventional, purchase)",
+   "rate_other_source_pct": null,
+   "ind_median_weekly_x52": 14768.0,
+   "ind_weekly_basis": "published annual average (Q05)",
+   "prod_nonsup_ahe_x2080": 15461.333333333334,
+   "ahe_basis": "mean of 12 published monthly values (computed)",
+   "price_to_individual_income": 4.665492957746479,
+   "price_to_prod_worker_income": 4.45627802690583,
+   "pi_monthly_20down": 658.7770944622412,
+   "pi_monthly_20down_real_2025usd": 2333.208736220652,
+   "pi_monthly_10down": 741.1242312700214,
+   "pi_monthly_20down_at_mirs_avg_term": 662.6337789992778,
+   "mirs_avg_term_years": 27.7,
+   "pi_share_individual_income_pct": 53.530099766704325,
+   "pi_share_dual_income_pct": 26.765049883352162,
+   "pi_share_prod_worker_income_pct": 51.1296468623678,
+   "down20_usd": 13780.0,
+   "years_to_save_down20_individual": 9.330985915492958,
+   "years_to_save_down20_prod_worker": 8.912556053811658,
+   "ownership_rate_pct": null,
+   "under35_ownership_rate_pct": null,
+   "cpi_u_annual": 90.9
+  },
+  {
+   "year": 1982,
+   "new_home_median_usd": 69300.0,
+   "new_home_median_real_2025usd": 231198.44455958548,
+   "median_sqft": 1530.0,
+   "median_lot_sqft": 8265.0,
+   "rate_pct": 14.49,
+   "rate_source": "FHFA MIRS Table 10 contract rate (conventional, purchase)",
+   "rate_other_source_pct": null,
+   "ind_median_weekly_x52": 15704.0,
+   "ind_weekly_basis": "published annual average (Q05)",
+   "prod_nonsup_ahe_x2080": 16359.199999999999,
+   "ahe_basis": "mean of 12 published monthly values (computed)",
+   "price_to_individual_income": 4.412888436067244,
+   "price_to_prod_worker_income": 4.236148466917698,
+   "pi_monthly_20down": 678.4526435500724,
+   "pi_monthly_20down_real_2025usd": 2263.4516002325486,
+   "pi_monthly_10down": 763.2592239938315,
+   "pi_monthly_20down_at_mirs_avg_term": 682.4358575489064,
+   "mirs_avg_term_years": 27.5,
+   "pi_share_individual_income_pct": 51.84304459119249,
+   "pi_share_dual_income_pct": 25.921522295596244,
+   "pi_share_prod_worker_income_pct": 49.76668616192032,
+   "down20_usd": 13860.0,
+   "years_to_save_down20_individual": 8.825776872134487,
+   "years_to_save_down20_prod_worker": 8.472296933835395,
+   "ownership_rate_pct": 64.8,
+   "under35_ownership_rate_pct": 41.2,
+   "cpi_u_annual": 96.5
+  },
+  {
+   "year": 2008,
+   "new_home_median_usd": 232100.0,
+   "new_home_median_real_2025usd": 347059.5871864303,
+   "median_sqft": 2234.0,
+   "median_lot_sqft": 8854.0,
+   "rate_pct": 5.93,
+   "rate_source": "FHFA MIRS Table 10 contract rate (conventional, purchase)",
+   "rate_other_source_pct": 6.3,
+   "ind_median_weekly_x52": 37544.0,
+   "ind_weekly_basis": "published annual average (Q05)",
+   "prod_nonsup_ahe_x2080": 37575.200000000004,
+   "ahe_basis": "mean of 12 published monthly values (computed)",
+   "price_to_individual_income": 6.182079693160025,
+   "price_to_prod_worker_income": 6.176946496625433,
+   "pi_monthly_20down": 1104.9027998783934,
+   "pi_monthly_20down_real_2025usd": 1652.163333075942,
+   "pi_monthly_10down": 1243.0156498631925,
+   "pi_monthly_20down_at_mirs_avg_term": 1117.6171617020557,
+   "mirs_avg_term_years": 29.1,
+   "pi_share_individual_income_pct": 35.31545279815875,
+   "pi_share_dual_income_pct": 17.657726399079376,
+   "pi_share_prod_worker_income_pct": 35.28612914512956,
+   "down20_usd": 46420.0,
+   "years_to_save_down20_individual": 12.36415938632005,
+   "years_to_save_down20_prod_worker": 12.353892993250867,
+   "ownership_rate_pct": 67.8,
+   "under35_ownership_rate_pct": 41.0,
+   "cpi_u_annual": 215.303
+  },
+  {
+   "year": 2020,
+   "new_home_median_usd": 330900.0,
+   "new_home_median_real_2025usd": 411616.7346055616,
+   "median_sqft": 2318.0,
+   "median_lot_sqft": 7906.0,
+   "rate_pct": 3.3,
+   "rate_source": "FHFA NMDB average interest rate (all purchase mortgages)",
+   "rate_other_source_pct": null,
+   "ind_median_weekly_x52": 51168.0,
+   "ind_weekly_basis": "published annual average (Q05)",
+   "prod_nonsup_ahe_x2080": 51343.06666666667,
+   "ahe_basis": "mean of 12 published monthly values (computed)",
+   "price_to_individual_income": 6.4669324577861165,
+   "price_to_prod_worker_income": 6.4448818795397225,
+   "pi_monthly_20down": 1159.3550501957266,
+   "pi_monthly_20down_real_2025usd": 1442.1575702932364,
+   "pi_monthly_10down": 1304.2744314701924,
+   "pi_monthly_20down_at_mirs_avg_term": null,
+   "mirs_avg_term_years": null,
+   "pi_share_individual_income_pct": 27.18937734980597,
+   "pi_share_dual_income_pct": 13.594688674902985,
+   "pi_share_prod_worker_income_pct": 27.096668558329295,
+   "down20_usd": 66180.0,
+   "years_to_save_down20_individual": 12.933864915572233,
+   "years_to_save_down20_prod_worker": 12.889763759079445,
+   "ownership_rate_pct": 66.6,
+   "under35_ownership_rate_pct": 39.1,
+   "cpi_u_annual": 258.811
+  },
+  {
+   "year": 2021,
+   "new_home_median_usd": 383500.0,
+   "new_home_median_real_2025usd": 455641.3643576779,
+   "median_sqft": 2315.0,
+   "median_lot_sqft": 8010.0,
+   "rate_pct": 3.1,
+   "rate_source": "FHFA NMDB average interest rate (all purchase mortgages)",
+   "rate_other_source_pct": null,
+   "ind_median_weekly_x52": 51896.0,
+   "ind_weekly_basis": "published annual average (Q05)",
+   "prod_nonsup_ahe_x2080": 53892.8,
+   "ahe_basis": "mean of 12 published monthly values (computed)",
+   "price_to_individual_income": 7.389779559118236,
+   "price_to_prod_worker_income": 7.115978386723272,
+   "pi_monthly_20down": 1310.086311839594,
+   "pi_monthly_20down_real_2025usd": 1556.530676800289,
+   "pi_monthly_10down": 1473.8471008195434,
+   "pi_monthly_20down_at_mirs_avg_term": null,
+   "mirs_avg_term_years": null,
+   "pi_share_individual_income_pct": 30.293347737928023,
+   "pi_share_dual_income_pct": 15.146673868964012,
+   "pi_share_prod_worker_income_pct": 29.170938867669015,
+   "down20_usd": 76700.0,
+   "years_to_save_down20_individual": 14.779559118236472,
+   "years_to_save_down20_prod_worker": 14.231956773446546,
+   "ownership_rate_pct": 65.5,
+   "under35_ownership_rate_pct": 38.2,
+   "cpi_u_annual": 270.97
+  },
+  {
+   "year": 2025,
+   "new_home_median_usd": 417400.0,
+   "new_home_median_real_2025usd": 417400.0,
+   "median_sqft": 2194.0,
+   "median_lot_sqft": 8307.0,
+   "rate_pct": 6.3,
+   "rate_source": "FHFA NMDB average interest rate (all purchase mortgages)",
+   "rate_other_source_pct": null,
+   "ind_median_weekly_x52": 62608.0,
+   "ind_weekly_basis": "published annual average (Q05)",
+   "prod_nonsup_ahe_x2080": 65183.73333333334,
+   "ahe_basis": "mean of 12 published monthly values (computed)",
+   "price_to_individual_income": 6.666879631995911,
+   "price_to_prod_worker_income": 6.403438076575341,
+   "pi_monthly_20down": 2066.8739385744416,
+   "pi_monthly_20down_real_2025usd": 2066.8739385744416,
+   "pi_monthly_10down": 2325.2331808962467,
+   "pi_monthly_20down_at_mirs_avg_term": null,
+   "mirs_avg_term_years": null,
+   "pi_share_individual_income_pct": 39.61552399516564,
+   "pi_share_dual_income_pct": 19.80776199758282,
+   "pi_share_prod_worker_income_pct": 38.050117712742185,
+   "down20_usd": 83480.0,
+   "years_to_save_down20_individual": 13.333759263991821,
+   "years_to_save_down20_prod_worker": 12.806876153150682,
+   "ownership_rate_pct": 65.2,
+   "under35_ownership_rate_pct": 37.0,
+   "cpi_u_annual": 321.943
+  }
+ ],
+ "sensitivity_2025": {
+  "rate": {
+   "3.0": 26.983520114286986,
+   "4.0": 30.555554969682667,
+   "5.0": 34.35768138695637,
+   "6.0": 38.37245937113633,
+   "6.3": 39.61552399516564,
+   "7.0": 42.58071988057103,
+   "8.0": 46.962432885855215
+  },
+  "price": {
+   "-30%": 27.73086679661595,
+   "-20%": 31.692419196132512,
+   "-10%": 35.653971595649075,
+   "+0%": 39.61552399516564,
+   "+10%": 43.5770763946822
+  },
+  "monthly_pi_by_down_payment": {
+   "3.5%": 2493.1666884054202,
+   "10%": 2325.2331808962467,
+   "20%": 2066.8739385744416
+  },
+  "years_to_save_20pct_by_savings_rate": {
+   "5%": 26.667518527983642,
+   "10%": 13.333759263991821,
+   "15%": 8.889172842661214,
+   "20%": 6.6668796319959105
+  },
+  "rate_to_match_2020_burden": 3.059512222733704,
+  "price_to_match_2020_burden": 286474.7190317093,
+  "income_to_match_2020_burden": 91221.24035352467,
+  "burden_2020_pct": 27.18937734980597,
+  "piti_share_individual_income_pct": {
+   "2020": {
+    "tax0.8_ins0.3": 34.303003053370695,
+    "tax1.1_ins0.5": 37.53646928226375,
+    "tax1.5_ins0.8": 42.06332200271404
+   },
+   "2025": {
+    "tax0.8_ins0.3": 46.949091590361135,
+    "tax1.1_ins0.5": 50.28253140635909,
+    "tax1.5_ins0.8": 54.949347148756225
+   }
+  }
+ },
+ "cross_checks": {
+  "growth_2020_2025_pct": {
+   "census_new_home_median": 26.140828044726504,
+   "fhfa_hpi_all_transactions_annual_mean": 52.32316189687667,
+   "nmdb_avg_purchase_price": 34.54038997214484,
+   "median_new_home_price_per_sqft": 37.62781186094068,
+   "median_weekly_earnings": 22.357723577235777,
+   "cpi_u": 24.39308993821747
+  },
+  "growth_2002_2025_pct": {
+   "census_new_home_median": 122.49466950959489,
+   "median_new_home_price_per_sqft": 119.9033953686603,
+   "fhfa_hpi_all_transactions_annual_mean": 159.22726092921505
+  },
+  "growth_1976_2025_hpi_vs_new_median_pct": {
+   "fhfa_hpi_all_transactions_annual_mean": 971.9257896350813,
+   "census_new_home_median": 844.3438914027149,
+   "cpi_u": 465.80492091388396
+  },
+  "rate_2008_mirs_vs_nmdb": [
+   5.93,
+   6.3
+  ],
+  "rate_2018_mirs_vs_nmdb": [
+   4.53274480348274,
+   4.8
+  ],
+  "nmdb_payment_check_2025": {
+   "reported_AVE_PAYMENT": 2874.0,
+   "computed_PI_on_AVE_LOANAMT_at_AVE_INTRATE_30y": 2339.7171441696782
+  },
+  "nmdb_payment_check_2021": {
+   "reported_AVE_PAYMENT": 1883.0,
+   "computed_PI_on_AVE_LOANAMT_at_AVE_INTRATE_30y": 1409.1541163854827
+  },
+  "concept_gap_1970": {
+   "census_new_home_median": 23400.0,
+   "mirs_avg_purchase_price_conventional": 35500.0
+  },
+  "concept_gap_2008": {
+   "census_new_home_median": 232100.0,
+   "mirs_avg_purchase_price_conventional": 350600.0,
+   "nmdb_avg_purchase_price": 252000.0
+  }
+ },
+ "supply": [
+  {
+   "span": "1982-1990",
+   "completions_total_k": 12431.6,
+   "completions_1unit_k": 8341.2,
+   "household_change_k": 10493.0,
+   "completions_per_new_household": 1.1847517392547413
+  },
+  {
+   "span": "1990-2000",
+   "completions_total_k": 13566.7,
+   "completions_1unit_k": 10983.2,
+   "household_change_k": 11495.0,
+   "completions_per_new_household": 1.1802261852979556
+  },
+  {
+   "span": "2000-2010",
+   "completions_total_k": 14719.2,
+   "completions_1unit_k": 11842.8,
+   "household_change_k": 6141.0,
+   "completions_per_new_household": 2.396873473375672
+  },
+  {
+   "span": "2010-2020",
+   "completions_total_k": 9790.0,
+   "completions_1unit_k": 6954.9,
+   "household_change_k": 14060.0,
+   "completions_per_new_household": 0.6963015647226174
+  },
+  {
+   "span": "2020-2025",
+   "completions_total_k": 7295.7,
+   "completions_1unit_k": 5014.0,
+   "household_change_k": 6831.0,
+   "completions_per_new_household": 1.068028107158542
+  }
+ ],
+ "lock_in": {
+  "2013Q1": {
+   "avg_outstanding_rate": 5.4,
+   "share_below_3": 2.4,
+   "share_below_4": 19.9,
+   "share_6_plus": 32.3
+  },
+  "2019Q4": {
+   "avg_outstanding_rate": 4.5,
+   "share_below_3": 3.5,
+   "share_below_4": 37.4,
+   "share_6_plus": 11.1
+  },
+  "2021Q4": {
+   "avg_outstanding_rate": 3.9,
+   "share_below_3": 24.3,
+   "share_below_4": 64.2,
+   "share_6_plus": 7.8
+  },
+  "2023Q4": {
+   "avg_outstanding_rate": 4.1,
+   "share_below_3": 22.0,
+   "share_below_4": 57.7,
+   "share_6_plus": 13.5
+  },
+  "2025Q4": {
+   "avg_outstanding_rate": 4.4,
+   "share_below_3": 19.5,
+   "share_below_4": 50.1,
+   "share_6_plus": 21.9
+  },
+  "2026Q2": {
+   "avg_outstanding_rate": 4.4,
+   "share_below_3": 19.2,
+   "share_below_4": 49.099999999999994,
+   "share_6_plus": 22.5
+  },
+  "new_purchase_rate_2025Q4": 6.1
+ },
+ "latest_partial": {
+  "nrs_monthly": [
+   [
+    2026,
+    5,
+    414300.0,
+    527600.0
+   ],
+   [
+    2026,
+    6,
+    410200.0,
+    499400.0
+   ],
+   [
+    2026,
+    7,
+    397000.0,
+    529800.0
+   ],
+   [
+    2026,
+    8,
+    388900.0,
+    477000.0
+   ],
+   [
+    2026,
+    9,
+    392600.0,
+    470200.0
+   ],
+   [
+    2026,
+    10,
+    391300.0,
+    459900.0
+   ]
+  ],
+  "bls_latest": {
+   "CUUR0000SA0": [
+    2026,
+    "M10",
+    337.511
+   ],
+   "CES0500000008": [
+    2026,
+    "M11",
+    32.86
+   ],
+   "LEU0252881500": [
+    2026,
+    "Q03",
+    1232.0
+   ],
+   "CUUR0000SAH": [
+    2026,
+    "M10",
+    361.843
+   ],
+   "CUUR0000SEHC": [
+    2026,
+    "M10",
+    446.813
+   ],
+   "WPUIP2311001": [
+    2026,
+    "M10",
+    355.005
+   ],
+   "CUUR0000SEHD": [
+    2026,
+    "M10",
+    175.294
+   ]
+  },
+  "hpi_purchase_only_latest": [
+   2026,
+   9,
+   448.99,
+   444.44
+  ]
+ }
+}

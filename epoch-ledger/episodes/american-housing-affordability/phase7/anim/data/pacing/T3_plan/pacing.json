@@ -1,0 +1,394 @@
+{
+ "plan": {
+  "findings": [
+   {
+    "severity": "medium",
+    "where": "32.9s",
+    "msg": "\"lock-in\" readable for 0.7 s; minimum ≈ 0.8 s"
+   },
+   {
+    "severity": "high",
+    "where": "0–33s",
+    "msg": "cognitive load 1.8× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "28–52s",
+    "msg": "cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)"
+   }
+  ],
+  "series": [
+   {
+    "a": 0,
+    "load": 13.0,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 1,
+    "load": 13.0,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 2,
+    "load": 14.5,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 3,
+    "load": 14.4,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 4,
+    "load": 10.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 5,
+    "load": 11.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 6,
+    "load": 14.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 7,
+    "load": 14.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 8,
+    "load": 11.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 9,
+    "load": 14.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 10,
+    "load": 12.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 11,
+    "load": 12.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 12,
+    "load": 10.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 13,
+    "load": 13.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 14,
+    "load": 17.7,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 15,
+    "load": 16.1,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 16,
+    "load": 13.2,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 17,
+    "load": 13.3,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 18,
+    "load": 13.3,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 19,
+    "load": 11.2,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 20,
+    "load": 11.4,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 21,
+    "load": 11.5,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 22,
+    "load": 13.0,
+    "budget": 9.6,
+    "compositions": 2,
+    "comp_budget": 2.1
+   },
+   {
+    "a": 23,
+    "load": 11.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 24,
+    "load": 10.5,
+    "budget": 10.5,
+    "compositions": 2,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 25,
+    "load": 9.5,
+    "budget": 10.6,
+    "compositions": 2,
+    "comp_budget": 2.5
+   },
+   {
+    "a": 26,
+    "load": 10.6,
+    "budget": 10.7,
+    "compositions": 2,
+    "comp_budget": 2.5
+   },
+   {
+    "a": 27,
+    "load": 10.4,
+    "budget": 10.8,
+    "compositions": 2,
+    "comp_budget": 2.5
+   },
+   {
+    "a": 28,
+    "load": 11.6,
+    "budget": 10.9,
+    "compositions": 2,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 29,
+    "load": 11.5,
+    "budget": 11.0,
+    "compositions": 2,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 30,
+    "load": 11.5,
+    "budget": 11.1,
+    "compositions": 2,
+    "comp_budget": 2.3
+   },
+   {
+    "a": 31,
+    "load": 14.1,
+    "budget": 11.2,
+    "compositions": 2,
+    "comp_budget": 2.2
+   },
+   {
+    "a": 32,
+    "load": 12.9,
+    "budget": 10.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 33,
+    "load": 14.6,
+    "budget": 10.4,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 34,
+    "load": 11.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 35,
+    "load": 11.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 36,
+    "load": 10.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 37,
+    "load": 13.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 38,
+    "load": 12.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 39,
+    "load": 13.9,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 40,
+    "load": 13.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 41,
+    "load": 11.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 42,
+    "load": 11.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 43,
+    "load": 8.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 44,
+    "load": 7.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 45,
+    "load": 7.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 46,
+    "load": 7.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   }
+  ],
+  "cadence": [
+   {
+    "shot": "porch",
+    "pace": "character",
+    "developments": 1,
+    "longest_gap_s": 3.8,
+    "at": 0.0
+   },
+   {
+    "shot": "street",
+    "pace": "mechanism",
+    "developments": 8,
+    "longest_gap_s": 7.67,
+    "at": 7.32
+   },
+   {
+    "shot": "porch_payment",
+    "pace": "character",
+    "developments": 4,
+    "longest_gap_s": 3.78,
+    "at": 24.94
+   },
+   {
+    "shot": "deadbolt",
+    "pace": "transition",
+    "developments": 2,
+    "longest_gap_s": 1.24,
+    "at": 31.5
+   },
+   {
+    "shot": "street_2",
+    "pace": "mechanism",
+    "developments": 9,
+    "longest_gap_s": 8.49,
+    "at": 47.85
+   }
+  ],
+  "summary": {
+   "high": 1,
+   "medium": 2,
+   "info": 0
+  }
+ }
+}

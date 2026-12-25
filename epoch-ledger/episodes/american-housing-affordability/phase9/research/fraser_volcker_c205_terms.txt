@@ -1,0 +1,26 @@
+Federal Reserve press release, October 6, 1979 (in the Paul A. Volcker Papers, Princeton University Library, via FRASER)
+URL (supplied by the producer): https://fraser.stlouisfed.org/files/docs/historical/volckerpapers/volckerpapers_s06_b29_c205.pdf#page=23
+Retrieved 2026-12-17 with User-Agent OpenMontage-asset-check/1.0; 32,419,723 bytes; 88 pages;
+SHA-256 c476360c7683598ceab847f43b911af608e28b967af2fc87fa060c25387db262
+Preferred citation (cover page): "Federal Reserve: October 6, 1979 Action, 1979-1980; Paul A. Volcker Papers, Box 29;
+Public Policy Papers, Department of Rare Books and Special Collections, Princeton University Library"
+
+Terms on the cover page (verbatim):
+"These documents can only be used for educational and research purposes ("fair use") as per United States copyright law.
+By accessing this file, all users agree that their use falls within fair use as defined by the copyright law of the
+United States. They further agree to request permission of the Princeton University Library (and pay any fees, if
+applicable) if they plan to publish, broadcast, or otherwise disseminate this material. This includes all forms of
+electronic distribution."
+
+Text of the release, PDF page 23 (verbatim excerpts):
+"For immediate release  October 6, 1979"
+"The Federal Reserve today announced a series of complementary actions that should assure better control over the
+expansion of money and bank credit, help curb speculative excesses in financial, foreign exchange and commodity markets
+and thereby serve to dampen inflationary forces."
+"3. A change in the method used to conduct monetary policy to support the objective of containing growth in the
+monetary aggregates over the remainder of this year within the ranges previously adopted by the Federal Reserve."
+
+Decision for Act 2: the scan is not shown and the PDF is not copied to the backup repository, because the file's terms
+ask for Princeton's permission before any broadcast or electronic distribution. The release's own words are quoted as
+typeset text on the G legend plate, credited "Federal Reserve press release, October 6, 1979". The scan can replace the
+typeset quote if permission is obtained. The local copy stays outside both repositories for research reference.

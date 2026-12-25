@@ -1,0 +1,212 @@
+{
+ "k01": {
+  "sentence": "c0_01.1",
+  "t": 1.9,
+  "words": [
+   "Nine",
+   "and",
+   "a",
+   "half",
+   "years."
+  ],
+  "active": 4
+ },
+ "k02": {
+  "sentence": "c0_01.3",
+  "t": 8.72,
+  "words": [
+   "Just",
+   "to",
+   "save",
+   "the",
+   "down",
+   "payment."
+  ],
+  "active": 5
+ },
+ "k03": {
+  "sentence": "c0_03.1",
+  "t": 25.55,
+  "words": [
+   "the",
+   "same",
+   "model",
+   "gives",
+   "five",
+   "point"
+  ],
+  "active": 4
+ },
+ "k04": {
+  "sentence": "c0_04.2",
+  "t": 40.0,
+  "words": [
+   "Mortgage",
+   "rates",
+   "averaged",
+   "more",
+   "than",
+   "fourteen",
+   "percent."
+  ],
+  "active": 5
+ },
+ "k05": {
+  "sentence": "c0_05.1",
+  "t": 52.46,
+  "words": [
+   "two",
+   "years",
+   "sooner."
+  ],
+  "active": 2
+ },
+ "k06": {
+  "sentence": "c1_08.2",
+  "t": 206.47,
+  "words": [
+   "eleven",
+   "and",
+   "a",
+   "half."
+  ],
+  "active": 0
+ },
+ "k07": {
+  "sentence": "c1_08.3",
+  "t": 217.99,
+  "words": [
+   "and",
+   "nearly",
+   "fourteen",
+   "by",
+   "2025."
+  ],
+  "active": 2
+ },
+ "k08": {
+  "sentence": "c1_09.2",
+  "t": 231.95,
+  "words": [
+   "It",
+   "has",
+   "two."
+  ],
+  "active": 2
+ },
+ "k09": {
+  "sentence": "c2_09.1",
+  "t": 381.05,
+  "words": [
+   "Think",
+   "of",
+   "two",
+   "walls",
+   "every",
+   "buyer"
+  ],
+  "active": 3
+ },
+ "k10": {
+  "sentence": "c2_09.2",
+  "t": 394.0,
+  "words": [
+   "the",
+   "1981",
+   "buyer",
+   "faced",
+   "a",
+   "higher"
+  ],
+  "active": 5
+ },
+ "k11": {
+  "sentence": "c3_06.1",
+  "t": 505.78,
+  "words": [
+   "The",
+   "cheap",
+   "loans",
+   "of",
+   "that",
+   "window"
+  ],
+  "active": 1
+ },
+ "k12": {
+  "sentence": "c3_06.2",
+  "t": 513.48,
+  "words": [
+   "almost",
+   "two-thirds",
+   "of",
+   "outstanding",
+   "mortgages",
+   "carried"
+  ],
+  "active": 1
+ },
+ "k13": {
+  "sentence": "c5_02.2",
+  "t": 717.68,
+  "words": [
+   "builders",
+   "started",
+   "about",
+   "one",
+   "point",
+   "seven",
+   "million"
+  ],
+  "active": 6
+ },
+ "k14": {
+  "sentence": "c5_02.3",
+  "t": 726.81,
+  "words": [
+   "to",
+   "about",
+   "four",
+   "hundred",
+   "thirty",
+   "thousand."
+  ],
+  "active": 5
+ },
+ "k15": {
+  "sentence": "c5_02.4",
+  "t": 733.09,
+  "words": [
+   "they",
+   "were",
+   "still",
+   "forty-five",
+   "percent",
+   "below"
+  ],
+  "active": 3
+ },
+ "k16": {
+  "sentence": "c6_01.1",
+  "t": 935.85,
+  "words": [
+   "nine",
+   "and",
+   "a",
+   "half",
+   "in",
+   "2025."
+  ],
+  "active": 0
+ },
+ "k17": {
+  "sentence": "c6_06.4",
+  "t": 1029.19,
+  "words": [
+   "eighteen",
+   "against",
+   "ten,"
+  ],
+  "active": 0
+ }
+}

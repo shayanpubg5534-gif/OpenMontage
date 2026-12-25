@@ -14,3 +14,24 @@ our derived renders and the notes below are in the repository.
 
 Renders of the Fab asset are images, which the Fab Standard License permits. Open Peeps derivatives are CC0 (no
 attribution required; we credit the artist anyway).
+
+## Restoring the Open Peeps originals in a new session
+
+The originals are kept in the **private** repository `shayanpubg5534-gif/openmontage-renders` (`sources/open-peeps/`,
+branch `claude/pensive-darwin-9kc9yq`), never in this public repository. CC0 permits storing and redistributing them;
+they stay private only to keep this repository small and consistent with the asset rules.
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `open-peeps.fig` | 7,057,755 | `d32f1937a6a8e7ab54c1acbb1fbedb008ff8a565d5461701c1f0362e6b437dd9` |
+| `Flat Assets.zip` | 43,935,130 | `2e0a4e79c868ae71f7d1b010ecd111c5015103e097d712955964636cad89ceb5` |
+
+1. Attach the private repository to the session (Claude Code on the web: `add_repo` owner `shayanpubg5534-gif`,
+   repo `openmontage-renders`, or select it when starting the session).
+2. `python3 epoch-ledger/scripts/restore_assets.py` — clones or pulls it beside this checkout, verifies size and SHA-256
+   and installs into `.runtime/charlab/p8/src/` (git-ignored). `--check` only reports; `--from DIR` installs from an
+   uploaded copy instead.
+3. Verify the pipeline: `python3 epoch-ledger/charlab/p12/cast.py .runtime/charlab/p8/src/open-peeps.fig OUT`
+   (expects `"mismatches": {}`) and `pytest tests/epoch_ledger/test_charlab_p8.py test_charlab_p9.py test_charlab_p10.py`.
+
+Restored and verified 2026-12-03 (both checksums match the P8 register; P8 cast and P12 continuity reproduced).

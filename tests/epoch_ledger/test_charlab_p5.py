@@ -17,7 +17,8 @@ THREE = ".runtime/charlab/three/r0.186.1"
 CHARS = ".runtime/charlab/out_p3"
 
 needs_runtime = pytest.mark.skipif(not (REPO / THREE).exists() or not (REPO / CHARS / "snow_cv.glb").exists() or shutil.which("node") is None,
-                                   reason="charlab runtime assets (.runtime) not present")
+                                   reason="pilot-only artefact absent (P3 GLB character, experimental, not used in production): "
+                                   ".runtime/charlab/out_p3/snow_cv.glb, or three r0.186.1 / node missing")
 
 
 def fingerprint(demo_rel: str) -> dict:

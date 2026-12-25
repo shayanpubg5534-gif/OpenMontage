@@ -1,0 +1,24 @@
+{
+ "EP006_film_1440p_single.mp4": {
+  "compared": "EP006_film_1440p_single.mp4 with EP006_film_1440p_upload.mp4, every frame, luma at 1280 x 720",
+  "frames": 29631,
+  "ssim_mean": 0.984,
+  "ssim_lowest": 0.9241,
+  "at_frame": 16519,
+  "decoded_without_error": true,
+  "restored_from_backup": {
+   "EP006_film_1440p_single.mp4": "identical byte for byte",
+   "EP006_film_1440p_upload.mp4": "identical byte for byte"
+  },
+  "checked": "2026-12-24 08:50 UTC"
+ },
+ "EP006_film_1440p_single_410MB.mp4": {
+  "compared": "with EP006_film_1440p_upload.mp4, every frame, luma at 1280 x 720",
+  "frames": 29631,
+  "ssim_mean": 0.983,
+  "ssim_lowest": 0.8974,
+  "at_frame": 16519,
+  "decoded_without_error": true,
+  "restored_from_backup": "identical byte for byte"
+ }
+}

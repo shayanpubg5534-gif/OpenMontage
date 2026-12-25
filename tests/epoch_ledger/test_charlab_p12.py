@@ -19,6 +19,7 @@ sys.path.insert(0, str(P12)); sys.path.insert(0, str(REPO / "epoch-ledger/charla
 import cast as CAST  # noqa: E402
 import visual_map as VM  # noqa: E402
 import visuals as V  # noqa: E402
+from tests.epoch_ledger.pilot import needs_pilot_narration
 
 SVG = ('<svg viewBox="0 0 10 10"><g id="character"><g id="BODY" data-symbol="body/Test"><path d="M0 0" fill="#111111"/><path d="M1 1" fill="#222222"/>'
        '<path d="M2 2" fill="#1e1b19"/></g><g id="HEAD" data-symbol="head/X"><path d="M3 3" fill="#1e1b19"/></g></g></svg>')
@@ -45,6 +46,7 @@ def test_dress_recolours_by_role_and_check_reports_mismatch():
         CAST.BODIES.pop("body/Test"); CAST.KIND.pop("body/Test"); CAST.CAST.pop("probe")
 
 
+@needs_pilot_narration("p12")
 def test_p12_map_passes_and_is_varied():
     m = json.loads((P12 / "map_p12.json").read_text()); words = VM.load_words(REPO / m["words"])
     r = VM.check(m, words)
@@ -73,6 +75,7 @@ def _seq():
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
 
+@needs_pilot_narration("p12")
 def test_sequence_tiles_the_film():
     seq = _seq(); mp = {s["id"]: s for s in json.loads((P12 / "map_p12.json").read_text())["shots"]}
     video = {s["id"] for s in seq.SHOTS}

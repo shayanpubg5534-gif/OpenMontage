@@ -109,20 +109,22 @@
   },
   "captions": {
     "whisper_model": "small.en",
-    "engine": "remotion",
+    "engine": "hyperframes",
+    "preset": "epoch-ledger/presets/captions.json",
     "engine_options": [
       "remotion",
       "hyperframes"
     ],
-    "engine_note": "remotion = approved pilot path (separate burn pass). hyperframes = kit/captions.py, same look, no extra pass — switch after approval.",
+    "engine_note": "hyperframes = kit/captions.py, the look approved with Episode 006 (presets/captions.json, which holds the values). Renderers that write frames use kit/plate_captions.py. remotion = the 2026-11 pilot look, a separate burn pass, kept to reproduce the pilot.",
     "max_words_per_page": 6,
-    "font_size": 46,
+    "font_size": 52,
     "color": "#F8FAFC",
     "highlight": "#f2c66d",
-    "background": "rgba(20,33,61,0.82)",
+    "background": "rgba(11,19,40,0.94)",
     "font_family": "Inter, system-ui, sans-serif",
     "bottom_offset": 60,
     "remotion_burn_inputs": {
+      "_note": "2026-11 pilot only",
       "break_pages_at_segments": true,
       "words_per_page": 7,
       "font_size": 46,
@@ -144,9 +146,9 @@
         "width": 2560,
         "height": 1440,
         "hyperframes_resolution": "landscape-1440p",
-        "status": "optional — not the default until benchmarked on a real episode",
+        "status": "the delivery resolution since Episode 005 (native, never upscaled); not the default for drafts, which stay at 1080p",
         "how": "render.py render WS -o OUT --resolution 1440p (separate cache keys; compositions stay authored at 1920x1080 and are rasterised at 2560x1440)",
-        "captions": "use captions.engine = hyperframes (rendered with the frames); the Remotion burn pass has not been validated at 1440p"
+        "captions": "captions.engine = hyperframes (rendered with the frames)"
       }
     },
     "hyperframes_version": "0.9.88",

@@ -1,0 +1,8 @@
+EP006_sectionA_r2_1440p_master.mkv  2654.7 MB  duration 220.867 s
+  video h264 2560x1440 30/1 fps, 6626 frames
+  audio flac 48000 Hz, 2 channels
+EP006_sectionA_r2_1440p_clean_master.mkv: not made
+EP006_sectionA_r2_review_1080p.mp4  84.5 MB  duration 220.867 s
+  video h264 1920x1080 30/1 fps, 6626 frames
+  audio aac 48000 Hz, 2 channels
+MASTER IS NATIVE 2560x1440 30 fps, 6626 frames: YES

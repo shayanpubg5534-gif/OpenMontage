@@ -1,0 +1,68 @@
+{
+ "upload": {
+  "span": [
+   23338,
+   23697
+  ],
+  "changed": [
+   23367,
+   23678
+  ],
+  "frames_encoded_again": 360,
+  "frames": 29631,
+  "same_count": true,
+  "every_frame_on_its_time": true,
+  "same_frame_rate": true,
+  "same_decoder_settings": true,
+  "packets_outside": 29271,
+  "packets_outside_identical": true,
+  "span_mb_before_after": [
+   23.26,
+   24.52
+  ]
+ },
+ "android": {
+  "span": [
+   23295,
+   23750
+  ],
+  "changed": [
+   23367,
+   23678
+  ],
+  "frames_encoded_again": 456,
+  "frames": 29631,
+  "same_count": true,
+  "every_frame_on_its_time": true,
+  "same_frame_rate": true,
+  "same_decoder_settings": true,
+  "packets_outside": 29175,
+  "packets_outside_identical": true,
+  "span_mb_before_after": [
+   4.92,
+   4.9
+  ]
+ },
+ "master_segment_c5_02": {
+  "span": [
+   677,
+   1132
+  ],
+  "changed": [
+   749,
+   1060
+  ],
+  "frames_encoded_again": 456,
+  "frames": 1585,
+  "same_count": true,
+  "every_frame_on_its_time": true,
+  "same_frame_rate": true,
+  "same_decoder_settings": true,
+  "packets_outside": 1129,
+  "packets_outside_identical": true,
+  "span_mb_before_after": [
+   157.35,
+   156.91
+  ]
+ }
+}

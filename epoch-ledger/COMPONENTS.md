@@ -12,11 +12,37 @@ and are copied/promoted into `kit/` when a second episode needs them.
 | Component | Where | Use |
 |---|---|---|
 | `assemble`, `Scene`, `RESOLUTIONS` | `kit/assemble.py` | build a cache-friendly HyperFrames `index.html`; per-clip zoom for 540p/1080p/1440p |
-| `caption_layer` | `kit/captions.py` | HyperFrames-native word-highlight captions (approved pilot look) |
+| `caption_layer` | `kit/captions.py` | HyperFrames-native word-highlight captions in the approved look (`presets/captions.json`); `style="pilot"` draws the 2026-11 pilot look |
 | `narrate.py` | `scripts/narrate.py` | per-line Kokoro TTS (content-addressed cache), Whisper words, caption pages, SRT, audio check |
 | `render.py` (`plan`, `scene`, `range`, `render`) | `scripts/render.py` | scene-cached chunk renders; `range --start --end` for preview clips. Cache keys follow asset references through CSS/JS/HTML; stale HyperFrames locks (dead pid) are removed and orphaned renders of the workspace stopped before rendering (`--keep-orphans` to only report); each chunk runs under a watchdog; `--isolate` renders scene-aligned chunks from reduced documents in parallel HyperFrames slots (verified against the full document by `scripts/isolate_check.mjs`, full-document fallback), `--jobs N` now runs N chunks at once |
 | `L`, `W`, `WE` | episode `timeline.py` | line windows and Whisper word times — **every beat keys to `W(word, line)`** |
-| `sfx.py` | episode `sfx.py` | synthesised original sound design + mix (no music) |
+| `sfx.py` | episode `sfx.py` | synthesised original sound design + mix (Episode 005, no music) |
+
+## Presets, sound and checks (from Episode 006, approved 2026-12-23)
+
+The values live in `presets/`; the code reads them. Rules: STANDARD §3I. Start at `presets/README.md`.
+
+| Component | Where | Use |
+|---|---|---|
+| `captions.json`, `source_tags.json`, `sound.json` | `presets/` | approved caption, source-label and sound values, with reference frames |
+| `draw`, `draw_tag`, `phrase`, `chain`, `sample` | `kit/plate_captions.py` | the approved captions and source labels drawn onto finished frames (numpy, Pillow); page breaks that keep numbers with their units; `python3 kit/plate_captions.py sample OUT.jpg` makes the reference frame |
+| `glide`, `settle`, `sheet`, `soften` | `kit/soft_sound.py` | soft instruments for heavy things that move under speech, and a bus that holds sharp edges |
+| `audit_effects.py` | `scripts/` | each sound event measured against the voice; lists what may stand out |
+| `raw`, `to709`, `from709` | `kit/encode.py` | ffmpeg arguments with the color matrix named (without them RGB is converted with BT.601 and colors drift) |
+| `check_color.py` | `scripts/` | encoded frame against the drawn frame |
+| `check_frames.py` | `scripts/` | stray single frames, freezes and the cuts of a rendered file |
+| `ear_check.py` | `scripts/` | reads a script or caption file without the picture: marks "each" beside a total, too many quantities, words that need the screen |
+| `replace_span.py` | `scripts/` | corrects a few seconds of a finished export; every other compressed frame is copied and checked |
+| `parts.py` | `scripts/` | a file too large for one attachment as numbered pieces of its own bytes, with a phone page and note to join them |
+| `vault.py` | `scripts/` | verified backups to the private repository with a recovery manifest; put, verify, restore |
+| Figure audit (pattern) | `episodes/american-housing-affordability/redevelopment/production/tools/audit_figures.py` | every figure on screen recomputed from the source tables and set against its wording; write one per film |
+| Paper people: `Folk`, `lay`, `clasp`; `Person`, `Stride`, `seat`, `grip`, `draw_pair` | `episodes/american-housing-affordability/redevelopment/production/street/folk.py`, `duo.py` | jointed people for paper-theater worlds: turn, walk along any heading, sit, hold things, join hands |
+| Supporting cast; `Go`, `Back`, `envelope`, `hammer`, `grip` | same folder, `cast.py`, `duo.py` | a cast of distinct people on the leads' skeleton; walks with a set beat and planted feet, turning steps, a step back; paper, tools and keys held between fingers and thumb |
+| Caption audit (pattern) | same episode, `tools/audit_captions.py` | captions against the locked words, the timing file and the last approved SRT and VTT, word for word |
+| What did the code change | same episode, `tools/changed.py` | hashes every n-th frame of the film drawn by two versions of the code and lists the spans that differ; `text` and `textdiff` do the same for source lines and caption pages |
+| Do figures match the year being spoken | same episode, `tools/look_years.py` | a sheet of the exported film with the frame at every spoken year and the frame 0.9 s later |
+| Paper street: `World`, `Sheet`, `Actor`; `Fast`; `with self.fade(a):` makes everything drawn inside it come or go together | same folder, `world.py`, `fast.py` (`fast.c`) | sheets, lamps and camera composited in C, about 3 CPU seconds per 1440p frame |
+| Render, back up, assemble | same episode, `street/render.py`, `tools/shelve.py`, `tools/assemble_final.py` | pieces rendered in parallel and resumable; each scanned and backed up as it appears; assembly that waits for pieces still being rendered |
 
 ## Motion kit (series-wide; guide: `skills/creative/epoch-ledger-motion-craft.md`)
 
@@ -49,6 +75,8 @@ and are copied/promoted into `kit/` when a second episode needs them.
 | `motion_demo.py` | `scripts/` | reference composition exercising every helper |
 
 ## Art direction v2: illustrated 3D, light, characters, diegetic data (plan first: `kit/scene_plan.py`)
+
+The rig v3/v4 character rows in this section are **legacy** (people are Open Peeps 2.5D, above); sets, light, depth and diegetic data remain production.
 
 Use these for new or regenerated scenes. Approval stills live in `episodes/ai-bubble-vs-dot-com/styleframes/`
 (`sf1_establishing.py`, `sf2_medium.py`, `sf3_closeup.py`, shared `common.py`; outputs in `styleframes/out/`).
@@ -88,7 +116,22 @@ Use these for new or regenerated scenes. Approval stills live in `episodes/ai-bu
 | CC0 textures + `LICENSES.md` | `kit/assets/textures/`, `kit/assets/LICENSES.md` | brick, wood_floor, plaster, asphalt, concrete, carpet (Poly Haven, CC0); every new asset gets its own licence row |
 | `still.mjs` | `scripts/still.mjs` | `node scripts/still.mjs page.html out.png` — 1920×1080 style-frame stills (no video render) |
 
-## Characters and acting
+## People (production): Open Peeps 2.5D — `config/capabilities.json` "characters"
+
+The approved way to show people. The artist's own multicolour hand-drawn parts (Open Peeps, CC0; source restored by
+`scripts/restore_assets.py`), never redrawn or warped. Promoted from P10 (joints, faces, light, shadows) and P12
+(identity and wardrobe continuity) by `PRODUCTION_AUDIT.md` A1.
+
+| Component | Where | Use |
+|---|---|---|
+| `Cast`, `blinks`, `composer`, `MissingAsset` | `kit/peeps.py` | `Cast(BODIES, IDENTITIES)` locks each person (head parts, skin, hair, wardrobe by garment role) and validates every variant; only bodies that depict the same garments; `add_js(sid, cid, body, host, x, y, height, faces, blinks, nods, tilts, shifts, joints, path, rig, light)` places them in a shot; a missing source raises (no fallback) |
+| `Peeps.add`, `Peeps.bind`, `Peeps.ready`, `Peeps.frame` | `kit/peeps.js` (head script, `ready_gate=["peeps"]`) | rasterises each person once into lit layers (contact + cast shadow, body, one head per expression, rig pieces); per frame only transforms: face swaps, blinks, nods, tilts, breathing, weight shifts, a walk path, jointed limbs |
+| rig specs | `charlab/p10/rigs/*.json` | cut-out joints for a specific pose (`pointing_finger-1`: elbow; `robot_dance-1`: open palm; `mid-2`: crouched worker's hanging forearm, `hole` fills the cut beneath it, keep angles about −14…+8°); a new gesture = a new rig cut for its pose |
+| safety gear, held props, hand points, true scale | `kit/peeps.js`, `kit/peeps.py` | `gear` (identity default; `gear=None` takes it off): hard hat on the head, hi-vis vest clipped to the top garment, drawn before rasterising and measured out of the figure's scale; `props=[{svg, joint, show, moves}]` in the person's root units, carried by a joint; `Peeps.at(id, [x, y], joint)` a hand point in host px (cables, tools); `unit` px per root unit (episode helper `common.unit_at` gives true scale from a camera) |
+| `wardrobe2.mjs --probe` | `charlab/p10/wardrobe2.mjs` | a body's fill indices, for its garment-role map |
+| `preflight.py`, `capabilities.json` | `scripts/`, `config/` | mandatory before scene builds: runtime, assets, capabilities, plans |
+
+## Legacy characters and acting (custom rigs; only with an approved exception in the decision log)
 
 | Component | Where | Use |
 |---|---|---|

@@ -1,0 +1,219 @@
+{
+ "open-peeps.fig": {
+  "bytes": 7057755,
+  "sha256": "d32f1937a6a8e7ab54c1acbb1fbedb008ff8a565d5461701c1f0362e6b437dd9",
+  "private": "sources/open-peeps/open-peeps.fig",
+  "install": ".runtime/charlab/p8/src/open-peeps.fig",
+  "licence": "CC0 (Pablo Stanley, openpeeps.com)",
+  "kind": "character-source"
+ },
+ "Flat Assets.zip": {
+  "bytes": 43935130,
+  "sha256": "2e0a4e79c868ae71f7d1b010ecd111c5015103e097d712955964636cad89ceb5",
+  "private": "sources/open-peeps/Flat Assets.zip",
+  "install": ".runtime/charlab/p8/src/Flat Assets.zip",
+  "licence": "CC0 (Pablo Stanley, openpeeps.com)",
+  "kind": "character-source"
+ },
+ "three-0.186.1.tgz": {
+  "bytes": 4648523,
+  "sha256": "8cd068708ea44f2c73c944b1cead2ba2f0d5c15c8fc194e5700f4e4f4a033fe7",
+  "private": "sources/runtime/three-0.186.1.tgz",
+  "install": ".runtime/charlab/three/r0.186.1/three-0.186.1.tgz",
+  "licence": "MIT (three.js authors)",
+  "kind": "runtime",
+  "extract": ".runtime/charlab/three/r0.186.1"
+ },
+ "three186-char.js": {
+  "bytes": 792755,
+  "sha256": "109fae2921f33b08f93bf77f26efffdfe5b4397d58374cefb18b4e836139a868",
+  "private": "sources/runtime/three186-char.js",
+  "install": ".runtime/charlab/bundle/three186-char.js",
+  "licence": "MIT (three.js authors; esbuild bundle of r0.186.1)",
+  "kind": "runtime"
+ },
+ "three-0.160.0.min.js": {
+  "bytes": 669884,
+  "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa",
+  "private": "sources/runtime/three-0.160.0.min.js",
+  "install": "{WS}/vendor/three.min.js",
+  "licence": "MIT (three.js authors)",
+  "kind": "workspace-runtime"
+ },
+ "gsap-3.15.0.min.js": {
+  "bytes": 72927,
+  "sha256": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+  "private": "sources/runtime/gsap-3.15.0.min.js",
+  "install": "{WS}/vendor/gsap.min.js",
+  "licence": "GSAP standard licence (no-charge)",
+  "kind": "workspace-runtime"
+ },
+ "textures/brown_leather/diff.jpg": {
+  "bytes": 503348,
+  "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1",
+  "private": "sources/textures/brown_leather/diff.jpg",
+  "install": ".runtime/charlab/textures/brown_leather/diff.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/brown_leather/nor.jpg": {
+  "bytes": 863280,
+  "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d",
+  "private": "sources/textures/brown_leather/nor.jpg",
+  "install": ".runtime/charlab/textures/brown_leather/nor.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/brown_leather/rough.jpg": {
+  "bytes": 686142,
+  "sha256": "f9739ef2da2e3d17b9ec253f5042f61b10dc10f3ae28f6cf6491650d3d1b0ca3",
+  "private": "sources/textures/brown_leather/rough.jpg",
+  "install": ".runtime/charlab/textures/brown_leather/rough.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/dark_wood/diff.jpg": {
+  "bytes": 754754,
+  "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+  "private": "sources/textures/dark_wood/diff.jpg",
+  "install": ".runtime/charlab/textures/dark_wood/diff.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/dark_wood/nor.jpg": {
+  "bytes": 344338,
+  "sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+  "private": "sources/textures/dark_wood/nor.jpg",
+  "install": ".runtime/charlab/textures/dark_wood/nor.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/dark_wood/rough.jpg": {
+  "bytes": 574415,
+  "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+  "private": "sources/textures/dark_wood/rough.jpg",
+  "install": ".runtime/charlab/textures/dark_wood/rough.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/dirty_carpet/diff.jpg": {
+  "bytes": 978020,
+  "sha256": "b0ef2b248cb7dfa1d33f1b2215fb3b83e815527d4091a2c3a423bdcd63bef60a",
+  "private": "sources/textures/dirty_carpet/diff.jpg",
+  "install": ".runtime/charlab/textures/dirty_carpet/diff.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/dirty_carpet/nor.jpg": {
+  "bytes": 1089297,
+  "sha256": "ba96f6f098ac64456f4cc310469200ff702596a9070d2553f990da8f7b86d29f",
+  "private": "sources/textures/dirty_carpet/nor.jpg",
+  "install": ".runtime/charlab/textures/dirty_carpet/nor.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/dirty_carpet/rough.jpg": {
+  "bytes": 434062,
+  "sha256": "a2e13692bd7e5af9875150130ce9904c11879e693e70753d417b93121cf65be4",
+  "private": "sources/textures/dirty_carpet/rough.jpg",
+  "install": ".runtime/charlab/textures/dirty_carpet/rough.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/grey_plaster_02/diff.jpg": {
+  "bytes": 772312,
+  "sha256": "c455b6513a37908480eedd59f697719649aca97d3c76525718a77d7d600e2d22",
+  "private": "sources/textures/grey_plaster_02/diff.jpg",
+  "install": ".runtime/charlab/textures/grey_plaster_02/diff.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/grey_plaster_02/nor.jpg": {
+  "bytes": 636432,
+  "sha256": "f827876a78beebdbfca173ded1cd448117b433a0f9772a7c866bca91cb27884a",
+  "private": "sources/textures/grey_plaster_02/nor.jpg",
+  "install": ".runtime/charlab/textures/grey_plaster_02/nor.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/grey_plaster_02/rough.jpg": {
+  "bytes": 626062,
+  "sha256": "bc72ae4ba0d4330af80bc140dab4e3d97f850b9e545b36d21ccb9d9ffa5ef420",
+  "private": "sources/textures/grey_plaster_02/rough.jpg",
+  "install": ".runtime/charlab/textures/grey_plaster_02/rough.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/oak_veneer_01/diff.jpg": {
+  "bytes": 641756,
+  "sha256": "c14681f72f59f17bff568cae7a837641443b607b899f0c279cd64a5638f877a7",
+  "private": "sources/textures/oak_veneer_01/diff.jpg",
+  "install": ".runtime/charlab/textures/oak_veneer_01/diff.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/oak_veneer_01/nor.jpg": {
+  "bytes": 484844,
+  "sha256": "1297acf7b4476d5ccd83cc8b27be96aa6110f7a9c3a40be0bd767bf81b17db01",
+  "private": "sources/textures/oak_veneer_01/nor.jpg",
+  "install": ".runtime/charlab/textures/oak_veneer_01/nor.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/oak_veneer_01/rough.jpg": {
+  "bytes": 865194,
+  "sha256": "ca2af5649b628ef05f196793d68cdca874c12ceb6e9ae566976546d9dd5a2604",
+  "private": "sources/textures/oak_veneer_01/rough.jpg",
+  "install": ".runtime/charlab/textures/oak_veneer_01/rough.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/oak_wood_planks/diff.jpg": {
+  "bytes": 696814,
+  "sha256": "f715ed3e4346e94f971ef8dd61221ff6cc774886c20f65381e01e1dc0bb0a634",
+  "private": "sources/textures/oak_wood_planks/diff.jpg",
+  "install": ".runtime/charlab/textures/oak_wood_planks/diff.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/oak_wood_planks/nor.jpg": {
+  "bytes": 392213,
+  "sha256": "b4272cb2818f8f33f2620a2dc093c962f34920e9d485a4e132eb6d69de1ba950",
+  "private": "sources/textures/oak_wood_planks/nor.jpg",
+  "install": ".runtime/charlab/textures/oak_wood_planks/nor.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/oak_wood_planks/rough.jpg": {
+  "bytes": 845590,
+  "sha256": "10ced559145df3c537bf1ccef6dc767ef6c47e134c21a9650bab261fa95ecacf",
+  "private": "sources/textures/oak_wood_planks/rough.jpg",
+  "install": ".runtime/charlab/textures/oak_wood_planks/rough.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/rough_linen/diff.jpg": {
+  "bytes": 835801,
+  "sha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57",
+  "private": "sources/textures/rough_linen/diff.jpg",
+  "install": ".runtime/charlab/textures/rough_linen/diff.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/rough_linen/nor.jpg": {
+  "bytes": 916843,
+  "sha256": "e2402166d1a489f7414814e69e1836ab672aa24e30bec2d41fea356f81687e53",
+  "private": "sources/textures/rough_linen/nor.jpg",
+  "install": ".runtime/charlab/textures/rough_linen/nor.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ },
+ "textures/rough_linen/rough.jpg": {
+  "bytes": 1083725,
+  "sha256": "734ad6718841a6e296aacaa6e9ee2e1686eed5f62bb8d71c915c5605e162bcb4",
+  "private": "sources/textures/rough_linen/rough.jpg",
+  "install": ".runtime/charlab/textures/rough_linen/rough.jpg",
+  "licence": "CC0 1.0 (Poly Haven)",
+  "kind": "texture"
+ }
+}

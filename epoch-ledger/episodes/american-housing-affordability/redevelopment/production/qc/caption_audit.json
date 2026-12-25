@@ -1,0 +1,90 @@
+{
+ "words drawn on the film": 1893,
+ "words in the locked list": 1893,
+ "drawn times identical to the locked list": true,
+ "spelling changed on purpose": [
+  [
+   "9,000",
+   "$9,000",
+   93.45
+  ],
+  [
+   "87,000.",
+   "$87,000.",
+   110.65
+  ],
+  [
+   "17,",
+   "17",
+   586.81
+  ]
+ ],
+ "words in the narration timing": 1893,
+ "largest start difference, narration against captions, ms": 1.0,
+ "text differences, narration against captions": [],
+ "old srt": {
+  "cues": 415,
+  "words": 1905,
+  "narration": 1894,
+  "sign_off": true
+ },
+ "old vtt": {
+  "cues": 415,
+  "words": 1905,
+  "narration": 1894,
+  "sign_off": true
+ },
+ "new srt": {
+  "cues": 415,
+  "words": 1904,
+  "narration": 1893,
+  "sign_off": true
+ },
+ "new vtt": {
+  "cues": 415,
+  "words": 1904,
+  "narration": 1893,
+  "sign_off": true
+ },
+ "old srt against old vtt": [],
+ "new srt against new vtt": [],
+ "old against new, words": [
+  [
+   "June 2022, the 32 with",
+   "June 2022, 32 investors"
+  ],
+  [
+   "the 32 with more than",
+   "2022, 32 investors each owned more than"
+  ],
+  [
+   "a thousand homes each held nearly 450,000",
+   "a thousand homes. Together, nearly 450,000:"
+  ],
+  [
+   "held nearly 450,000 homes: about 3%",
+   "Together, nearly 450,000: about 3%"
+  ]
+ ],
+ "new file against the words drawn on the film": [],
+ "cues that start more than 0.35 s from their first word, or end before their last": [],
+ "shortest cues, s": [
+  [
+   0.7,
+   "That gap,"
+  ],
+  [
+   0.766,
+   "Nationally,"
+  ],
+  [
+   0.784,
+   "five and a half"
+  ],
+  [
+   0.791,
+   "almost two-thirds"
+  ]
+ ],
+ "overlapping cues": 0
+}

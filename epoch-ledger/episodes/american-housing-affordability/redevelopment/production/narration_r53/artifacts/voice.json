@@ -1,0 +1,38 @@
+{
+ "line": "c5_06.4",
+ "text": "By June 2022, thirty-two investors each owned more than a thousand homes. Together, nearly four hundred fifty thousand: about three percent of single-family rentals nationally.",
+ "voice": "kokoro bm_george, speed 0.95 (unchanged)",
+ "old_line_voiced_again_is_the_same_file": true,
+ "old_line_through_this_chain_against_the_track_db": -39.6,
+ "chain_delay_samples": 0,
+ "raw_s": 13.259,
+ "final_s": 12.949,
+ "pauses_at_was_now_s": [
+  [
+   1.97,
+   0.34,
+   0.33
+  ],
+  [
+   3.5,
+   0.32,
+   0.2
+  ],
+  [
+   6.14,
+   0.5,
+   0.46
+  ],
+  [
+   7.12,
+   0.34,
+   0.25
+  ],
+  [
+   9.5,
+   0.42,
+   0.37
+  ]
+ ],
+ "old_line_s": 12.883
+}

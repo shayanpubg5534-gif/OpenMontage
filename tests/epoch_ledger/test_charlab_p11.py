@@ -18,6 +18,7 @@ REPO = Path(__file__).resolve().parents[2]
 P11 = REPO / "epoch-ledger/charlab/p11"
 sys.path.insert(0, str(P11))
 import visual_map as VM  # noqa: E402
+from tests.epoch_ledger.pilot import needs_pilot_narration
 
 W = [{"word": w, "start": s, "end": s + .3} for w, s in
      [("The", 0.0), ("vault", 0.4), ("stays", 0.8), ("shut,", 1.2), ("and", 2.0), ("cash", 2.4), ("stays.", 2.8)]]
@@ -55,6 +56,7 @@ def test_checker_rejects_bad_maps():
     assert any("introduces" in e for e in VM.check(m, W)["errors"])
 
 
+@needs_pilot_narration("p10")
 def test_p11_map_passes_and_p10_as_delivered_does_not():
     m11 = json.loads((P11 / "map_p11.json").read_text()); words = VM.load_words(REPO / m11["words"])
     r = VM.check(m11, words); assert r["errors"] == [] and r["warnings"] == []
@@ -70,6 +72,7 @@ def _seq():
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
 
+@needs_pilot_narration("p10")
 def test_sequence_is_a_controlled_comparison():
     seq = _seq()
     p10 = (REPO / "epoch-ledger/charlab/sequences/p10_test.py").read_text()

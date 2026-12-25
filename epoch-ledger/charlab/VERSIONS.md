@@ -1,11 +1,16 @@
 # Character versions (reproducible register)
 
-The approved production character system is **Rig v4**. It is unchanged and remains the production default. The
-MPFB character layer stays experimental until it passes visual, motion, interaction and performance approval.
+The approved production character system is **Open Peeps 2.5D** (`kit/peeps.py` + `kit/peeps.js`), promoted on
+2026-12-03 under `PRODUCTION_AUDIT.md` (AI-bubble episode) action A1 from the approved 2.5D direction, the P10
+foundation and P12 continuity. **Rig v4** and the earlier custom rigs are **legacy**: kept unchanged, never deleted,
+usable only with an approved exception recorded in an episode's decision log. The single register of approved
+implementations is `epoch-ledger/config/capabilities.json`; `scripts/preflight.py` enforces it. The MPFB/GLB character
+layer stays experimental until it passes visual, motion, interaction and performance approval.
 
 | Version | Status | What it is | Where | How to reproduce |
 |---|---|---|---|---|
-| **Rig v4** | **Production** (unchanged) | Hand-authored vector characters (founder, investor) | `epoch-ledger/kit/rig4.js`, `kit/rig4.py` | As used by the existing episode builds; nothing in the character lab touches these files |
+| **Open Peeps 2.5D (production layer)** | **Production** (2026-12-03, audit A1) | The artist's own parts (CC0) composed per locked identity with wardrobe by garment role and continuity validation (P12 rules); in-page HyperFrames runtime from the P10 compositor: lit layers rasterised once, contact and cast shadows, face swaps, blinks, nods, tilts, breathing, weight shifts, walk paths, cut-out joints (P10 rigs); asset-gated | `epoch-ledger/kit/peeps.py`, `kit/peeps.js`, `charlab/p8/peeps_compose.py`, `charlab/p10/rigs/` | `python3 epoch-ledger/scripts/restore_assets.py`; `pytest tests/epoch_ledger/test_peeps.py` |
+| **Rig v4** | **Legacy** (was production until 2026-12-03; unchanged) | Hand-authored vector characters (founder, investor) | `epoch-ledger/kit/rig4.js`, `kit/rig4.py` | As used by the existing episode builds; only with an approved exception |
 | **M2.3b** | Technical milestone (approved); superseded as a look | MPFB characters (`elias`, `nadia`) with stock MakeHuman heads and hair; three treatments | commit `c2215dc`; specs `charlab/specs/elias.json`, `nadia.json`; viewer `viewer/lookdev2.html` | `charlab/README.md`, section "M2.3b". Rebuilding `elias.json` with today's `build_dressed.py` gives an identical report (checked in M2.3c) |
 | **M2.3c** | **Provisional visual baseline** (approved for the next milestone, not for production) | Designed faces, original procedural hair, designed brows, lash lines, illustrated eyes; flat editorial | commit `736fc94`; specs `elias_c.json`, `nadia_c.json`; `stylise.py`; viewer `viewer/lookdev3.html` | `P2_M23C_REPORT.md`, "Reproducibility" |
 | **M3 (motion lab)** | Conditionally accepted as a technical foundation (not a visual standard) | M2.3c characters with mocap clips, a deterministic performance compiler and animated demos | `charlab/motion/` (`elmotion.js`, `stage.js`, `demos/`), `viewer/motion.html`, `motion_render.mjs`; Nadia's spec adds `cloth_follow_legs` | `P2_M3_REPORT.md`, "Reproducibility" |

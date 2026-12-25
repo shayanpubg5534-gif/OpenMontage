@@ -1,6 +1,17 @@
 # Handover: "Is the AI Bubble Bigger Than the Dot-Com Bubble?" (first full production)
 
 Written 2026-11-28, from main at `299f7ca` (PR #6). Read this before doing anything on this documentary.
+
+> **Corrected 2026-12-03 (production audit, approved by the user).** Read
+> `episodes/is-the-ai-bubble-bigger-than-the-dot-com-bubble/PRODUCTION_AUDIT.md` first. Binding corrections:
+> - **People are Open Peeps 2.5D** (`kit/peeps.py` + `kit/peeps.js`), a fresh episode-specific cast in the approved
+>   multicolour hand-drawn style. Rig v3/v4 (`kit/rig3.*`, `kit/rig4.*`) and `kit/characters.py` are legacy and were
+>   rejected for this film; they are not to be used.
+> - **Delivery is native 2560×1440 at 30 fps** (no upscaling); 540p drafts for previews.
+> - **Step 0:** `scripts/restore_assets.py`, then `scripts/preflight.py EPISODE --tests`; the episode build runs the
+>   same preflight and stops on any failure. The capability register is `config/capabilities.json`.
+> - Selective Three.js where 3D genuinely helps comprehension (three.js runtimes and textures restore from the
+>   private repository).
 Nothing has been produced yet: no narration, renders, treatment or storyboard exist for the new production.
 
 ## Decisions made by the user (binding)
@@ -11,7 +22,7 @@ Nothing has been produced yet: no narration, renders, treatment or storyboard ex
    scene compositions or creative sequences. The previous pilots were development experiments, not templates.
 3. **Reuse capabilities and standards, not creative execution.** Create new characters, environments, visual
    concepts, examples, metaphors and sequences specifically for this documentary. Preserve the channel identity
-   (palette, Fraunces/Inter type, gold-highlight captions, Kokoro `bm_george` at 0.95, 1080p30, no music, no logo
+   (palette, Fraunces/Inter type, gold-highlight captions, Kokoro `bm_george` at 0.95, 30 fps (this film: native 1440p), no music, no logo
    intro) and the technical kit. Creative direction is not restricted to previous pilots.
 4. **Fresh episode folder.** Scaffold a new folder; keep `episodes/ai-bubble-vs-dot-com/` untouched as an archive
    (see its `ARCHIVED.md`).
@@ -52,7 +63,7 @@ Recovered in `episodes/ai-bubble-vs-dot-com/` (committed):
 `kit/captions.py`, `scripts/narrate.py`, `scripts/render.py`; `kit/treatment.py`, `kit/scene_plan.py`,
 `kit/pacing.py`, `scripts/quality_gates.py`, `layout_check.mjs`, `figure_check.mjs`, `contact_check.mjs`, `qc.mjs`;
 `kit/motion.js`/`motion.py`, `kit/three_kit.js`, `kit/scene3d.js`, `kit/depth.py`/`depth.js`, `kit/lightfx.py`,
-`kit/plates.py`, `kit/rig3.*`, `kit/rig4.*`, `kit/finstate.py`, `kit/finmodel.py`, `kit/gates.py`, the general chart
+`kit/plates.py`, `kit/peeps.py`/`peeps.js` (people), `kit/finstate.py`, `kit/finmodel.py`, `kit/gates.py`, the general chart
 and diegetic-data builders (`kit/explain.py`, `kit/diegetic.py`), maps (`kit/data/`), CC0 textures. Use them for new
 designs, re-staged.
 
@@ -100,4 +111,4 @@ source cited); the NBER paper itself (not opened).
 8. Scene plan (`"direction": 2`) and `python -m kit.pacing plan` ✋.
 9. Narration (`scripts/narrate.py`), after the script is final.
 10. Build, previews, checks and reviews (QC, gates, first viewing, storytelling, explanation, director's review) ✋.
-11. Final render (≈ 4.3 h first 1080p render for ~18 min on 4 vCPU) and publish ✋.
+11. Final render at native 1440p (the 1080p estimate was ≈ 4.3 h first render for ~18 min on 4 vCPU) and publish ✋.

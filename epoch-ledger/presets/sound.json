@@ -1,0 +1,10 @@
+{
+ "_doc": "Sound reference (Episode 006, approved 2026-12-23). The narration leads; music and effects serve it. Read by scripts/audit_effects.py and kit/soft_sound.py. Starting points for a new film, to be judged by ear; not a mix to copy.",
+ "revision": "ep006-r1",
+ "program": {"integrated_lufs": -16.2, "true_peak_dbtp_max": -4.2, "format": "48 kHz stereo; FLAC in the master, AAC 256 kbit/s in the upload", "why": "speech at -16 LUFS stays clear on a phone; the low ceiling leaves the encoder room. Decoded AAC is measured too."},
+ "balance_during_speech": {"narration_lufs": -16.0, "music_lufs": -44, "effects_lufs": -42, "note": "measured over Chapters 3 and 4: music and effects sit 26 to 28 dB under the voice"},
+ "balance_in_pauses": {"music_lufs": -34, "effects_lufs": -37, "note": "the music rises about 10 dB where nobody speaks; nothing jumps"},
+ "effects_limits_dbfs": {"loud_50ms": -31, "edge_over_2500hz_10ms": -40, "attack_jump_db_15ms": 16, "story_sound_may_exceed_by_db": 6},
+ "bus_hold_dbfs": {"loud": -30, "edge": -38, "look_ahead_ms": 12},
+ "rules": ["a sound marks a meaningful action; routine movement is silent", "heavy things glide and settle; paper and whoosh sounds are for paper and wind only", "no sound repeats at a fixed interval; vary level, tone and side", "one action has one sound"]
+}

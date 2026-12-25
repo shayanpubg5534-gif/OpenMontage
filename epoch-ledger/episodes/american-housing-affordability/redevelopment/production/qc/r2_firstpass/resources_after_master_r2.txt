@@ -1,0 +1,3 @@
+memory (cgroup v1): limit 13.35 GiB, process RSS 0.01 GiB, shmem (files in /dev/shm) 9.11 GiB, headroom 4.24 GiB
+storage /dev/shm size 15.7 GiB, used 9.1 GiB, free 6.6 GiB
+storage /        size 252.0 GiB, used 68.2 GiB, free 0.6 GiB

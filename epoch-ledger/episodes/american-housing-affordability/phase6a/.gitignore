@@ -1,0 +1,5 @@
+# Phase 6A media lives in the private renders repo (ep006-housing/phase6a); regenerate with keyframes/r.sh
+frames/
+sheets/
+keyframes/cast/
+*.png

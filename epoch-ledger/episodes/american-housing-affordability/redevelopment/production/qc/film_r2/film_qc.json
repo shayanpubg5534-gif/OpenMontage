@@ -1,0 +1,192 @@
+{
+ "segments": {
+  "count": 18,
+  "all_present": true,
+  "frames": 28995,
+  "frames_expected": 28995,
+  "all_2560x1440_30fps": true,
+  "join_tests_ok": 16,
+  "verified_backups": 18,
+  "bytes": 4824949378
+ },
+ "parts": {
+  "a": {
+   "frames": 6626,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "audio": "aac",
+   "duration_s": 220.867,
+   "bytes": 84041480,
+   "sha256": "99154d8fe7948781d36d913ba0b4e51587ad651db7ba2c7e69c5d7491b0eb635",
+   "vault": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_a.mp4",
+   "frames_expected": 6626,
+   "loudness": {
+    "integrated_lufs": -16.2,
+    "true_peak_dbtp": -4.3
+   },
+   "sync_lag_samples": 0,
+   "black": [],
+   "frozen_6s_or_more_starts": [],
+   "backup": true
+  },
+  "c2": {
+   "frames": 4992,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "audio": "aac",
+   "duration_s": 166.4,
+   "bytes": 66383726,
+   "sha256": "79b610f758c1f1f37e72d692d0f02305b9cc0861264f49f63b9b08cbc96ea36f",
+   "vault": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c2.mp4",
+   "frames_expected": 4992,
+   "loudness": {
+    "integrated_lufs": -16.2,
+    "true_peak_dbtp": -4.5
+   },
+   "sync_lag_samples": -16,
+   "black": [],
+   "frozen_6s_or_more_starts": [],
+   "backup": true
+  },
+  "c3": {
+   "frames": 4903,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "audio": "aac",
+   "duration_s": 163.433,
+   "bytes": 66147010,
+   "sha256": "9fbc4086d530f842e7429af71341864940e89533e99f73267825ee054dfbea11",
+   "vault": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c3.mp4",
+   "frames_expected": 4903,
+   "loudness": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -3.0
+   },
+   "sync_lag_samples": 32,
+   "black": [],
+   "frozen_6s_or_more_starts": [],
+   "backup": true
+  },
+  "c4": {
+   "frames": 2925,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "audio": "aac",
+   "duration_s": 97.5,
+   "bytes": 39130255,
+   "sha256": "07aa7de12610937f97ebfe75ba412d3513dc8990dd8d56ad990dbd1369ff3edf",
+   "vault": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c4.mp4",
+   "frames_expected": 2925,
+   "loudness": {
+    "integrated_lufs": -16.2,
+    "true_peak_dbtp": -4.4
+   },
+   "sync_lag_samples": 0,
+   "black": [],
+   "frozen_6s_or_more_starts": [],
+   "backup": true
+  },
+  "c5": {
+   "frames": 6354,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "audio": "aac",
+   "duration_s": 211.8,
+   "bytes": 84337872,
+   "sha256": "dc7c2da55ad5c0b720ace35041efdb62613ab53e2612b6febd8bd77ce8aa8a6e",
+   "vault": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c5.mp4",
+   "frames_expected": 6354,
+   "loudness": {
+    "integrated_lufs": -16.2,
+    "true_peak_dbtp": -4.4
+   },
+   "sync_lag_samples": 0,
+   "black": [],
+   "frozen_6s_or_more_starts": [],
+   "backup": true
+  },
+  "c6": {
+   "frames": 3195,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "audio": "aac",
+   "duration_s": 106.5,
+   "bytes": 43570875,
+   "sha256": "ed69f8aef811e1335675e6d9384953a9b86511217e5fd3de6449b374a4a189c1",
+   "vault": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c6.mp4",
+   "frames_expected": 3195,
+   "loudness": {
+    "integrated_lufs": -16.1,
+    "true_peak_dbtp": -4.4
+   },
+   "sync_lag_samples": 0,
+   "black": [],
+   "frozen_6s_or_more_starts": [],
+   "backup": true
+  }
+ },
+ "restore_checks": [
+  {
+   "rel": "ep006-housing/redevelopment/finalB/master_1440p_r2/EP006_master_1440p_a_00_f00000-01655.mkv",
+   "ok": true,
+   "out": [
+    "RESTORE CHECK PASSED: ep006-housing/redevelopment/finalB/master_1440p_r2/EP006_master_1440p_a_00_f00000-01655.mkv, 677614656 bytes, sha256 d847163baaef684d253d9e0336e1a0dfd2036c24477f717ae0db252586ee1e6b, identical to the manifest (43 s)"
+   ]
+  },
+  {
+   "rel": "ep006-housing/redevelopment/finalB/master_1440p_r2/EP006_master_1440p_c3_02_f14887-16520.mkv",
+   "ok": true,
+   "out": [
+    "RESTORE CHECK PASSED: ep006-housing/redevelopment/finalB/master_1440p_r2/EP006_master_1440p_c3_02_f14887-16520.mkv, 197641436 bytes, sha256 e91fa87fabd89fb87d048d89a6578e78758199d8e927d36dcaa1c80d08ed2aaf, identical to the manifest (13 s)"
+   ]
+  },
+  {
+   "rel": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_a.mp4",
+   "ok": true,
+   "out": [
+    "RESTORE CHECK PASSED: ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_a.mp4, 84041480 bytes, sha256 99154d8fe7948781d36d913ba0b4e51587ad651db7ba2c7e69c5d7491b0eb635, identical to the manifest (5 s)"
+   ]
+  },
+  {
+   "rel": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c2.mp4",
+   "ok": true,
+   "out": [
+    "RESTORE CHECK PASSED: ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c2.mp4, 66383726 bytes, sha256 79b610f758c1f1f37e72d692d0f02305b9cc0861264f49f63b9b08cbc96ea36f, identical to the manifest (4 s)"
+   ]
+  },
+  {
+   "rel": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c3.mp4",
+   "ok": true,
+   "out": [
+    "RESTORE CHECK PASSED: ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c3.mp4, 66147010 bytes, sha256 9fbc4086d530f842e7429af71341864940e89533e99f73267825ee054dfbea11, identical to the manifest (5 s)"
+   ]
+  },
+  {
+   "rel": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c4.mp4",
+   "ok": true,
+   "out": [
+    "RESTORE CHECK PASSED: ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c4.mp4, 39130255 bytes, sha256 07aa7de12610937f97ebfe75ba412d3513dc8990dd8d56ad990dbd1369ff3edf, identical to the manifest (3 s)"
+   ]
+  },
+  {
+   "rel": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c5.mp4",
+   "ok": true,
+   "out": [
+    "RESTORE CHECK PASSED: ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c5.mp4, 84337872 bytes, sha256 dc7c2da55ad5c0b720ace35041efdb62613ab53e2612b6febd8bd77ce8aa8a6e, identical to the manifest (5 s)"
+   ]
+  },
+  {
+   "rel": "ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c6.mp4",
+   "ok": true,
+   "out": [
+    "RESTORE CHECK PASSED: ep006-housing/redevelopment/finalB/review_1080p_r2/EP006_review_1080p_c6.mp4, 43570875 bytes, sha256 ed69f8aef811e1335675e6d9384953a9b86511217e5fd3de6449b374a4a189c1, identical to the manifest (3 s)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7705 @@
+{
+ "plan": {
+  "findings": [
+   {
+    "severity": "medium",
+    "where": "5.9s",
+    "msg": "\"9.5 years\" readable for 1.0 s; minimum ≈ 1.2 s"
+   },
+   {
+    "severity": "high",
+    "where": "0–37s",
+    "msg": "cognitive load 2.5× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "36–47s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "high",
+    "where": "39–73s",
+    "msg": "cognitive load 2.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "65–79s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "71–91s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "84–94s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "91–103s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "96–108s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "107–120s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "112–123s",
+    "msg": "cognitive load 1.2× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "136–152s",
+    "msg": "cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "157–167s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "173–188s",
+    "msg": "cognitive load 1.2× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "180–190s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "193–203s",
+    "msg": "cognitive load 1.2× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "235–245s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "242–252s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "262–273s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "266–279s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "279–289s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "284–294s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "286–298s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "306–317s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "325–338s",
+    "msg": "cognitive load 1.2× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "331–341s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "333–344s",
+    "msg": "cognitive load 1.2× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "337–347s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "345–360s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "361–380s",
+    "msg": "cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "406–417s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "438–448s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "449–466s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "486–496s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "491–502s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "508–526s",
+    "msg": "cognitive load 1.4× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "567–579s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "575–586s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "582–593s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "585–596s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "590–601s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "602–613s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "614–626s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "655–668s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "661–674s",
+    "msg": "cognitive load 1.2× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "666–676s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "669–685s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "high",
+    "where": "687–706s",
+    "msg": "cognitive load 1.9× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "high",
+    "where": "698–719s",
+    "msg": "cognitive load 1.7× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "711–723s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "725–736s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "high",
+    "where": "730–750s",
+    "msg": "cognitive load 1.6× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "744–755s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "748–758s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "750–763s",
+    "msg": "cognitive load 1.5× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "759–769s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "765–783s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "786–797s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "794–805s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "815–834s",
+    "msg": "cognitive load 1.3× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "835–845s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "895–905s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "897–908s",
+    "msg": "cognitive load 1.1× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "918–933s",
+    "msg": "cognitive load 1.2× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "926–937s",
+    "msg": "cognitive load 1.0× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "high",
+    "where": "935–952s",
+    "msg": "cognitive load 1.9× the budget for its pace (compositions, elements, motion, text and captions together)"
+   },
+   {
+    "severity": "medium",
+    "where": "18–29s",
+    "msg": "new compositions 1.5× the budget for its pace: develop within a composition instead of replacing it"
+   },
+   {
+    "severity": "medium",
+    "where": "46–58s",
+    "msg": "new compositions 1.1× the budget for its pace: develop within a composition instead of replacing it"
+   },
+   {
+    "severity": "medium",
+    "where": "54–65s",
+    "msg": "new compositions 1.2× the budget for its pace: develop within a composition instead of replacing it"
+   },
+   {
+    "severity": "medium",
+    "where": "938–949s",
+    "msg": "new compositions 1.2× the budget for its pace: develop within a composition instead of replacing it"
+   },
+   {
+    "severity": "medium",
+    "where": "a1 0.0s",
+    "msg": "4.4 s with no meaningful development (hook: at most ≈4 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "d1 66.0s",
+    "msg": "6.4 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "e2 131.4s",
+    "msg": "6.9 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "e3 150.3s",
+    "msg": "7.2 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "f3 193.3s",
+    "msg": "8.6 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "g1 208.1s",
+    "msg": "6.8 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "h1 275.5s",
+    "msg": "6.6 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "h2 295.0s",
+    "msg": "6.9 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "j2 355.3s",
+    "msg": "7.5 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "j3 380.8s",
+    "msg": "6.1 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "k1 398.8s",
+    "msg": "8.4 s with no meaningful development (diagram: at most ≈8 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "k4 447.8s",
+    "msg": "6.8 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "m1 550.7s",
+    "msg": "6.4 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "m5 623.4s",
+    "msg": "8.7 s with no meaningful development (diagram: at most ≈8 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "o1 726.7s",
+    "msg": "6.1 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "p1 760.7s",
+    "msg": "7.5 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "p6 824.8s",
+    "msg": "6.2 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "p7 844.2s",
+    "msg": "7.9 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "q2 877.9s",
+    "msg": "7.0 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "q4 932.9s",
+    "msg": "6.7 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "q6 947.5s",
+    "msg": "8.7 s with no meaningful development (illustration: at most ≈6 s)"
+   },
+   {
+    "severity": "medium",
+    "where": "hook 0.0–7.2s",
+    "msg": "one development every 1.8 s on average: denser than the 2–4 s target; let each idea land"
+   }
+  ],
+  "series": [
+   {
+    "a": 0,
+    "load": 16.2,
+    "budget": 12.5,
+    "compositions": 2,
+    "comp_budget": 3.4
+   },
+   {
+    "a": 1,
+    "load": 15.9,
+    "budget": 12.0,
+    "compositions": 2,
+    "comp_budget": 3.2
+   },
+   {
+    "a": 2,
+    "load": 16.0,
+    "budget": 11.5,
+    "compositions": 2,
+    "comp_budget": 3.0
+   },
+   {
+    "a": 3,
+    "load": 16.3,
+    "budget": 11.0,
+    "compositions": 2,
+    "comp_budget": 2.8
+   },
+   {
+    "a": 4,
+    "load": 19.3,
+    "budget": 10.5,
+    "compositions": 2,
+    "comp_budget": 2.6
+   },
+   {
+    "a": 5,
+    "load": 15.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.4
+   },
+   {
+    "a": 6,
+    "load": 14.5,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.2
+   },
+   {
+    "a": 7,
+    "load": 16.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 8,
+    "load": 10.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 9,
+    "load": 14.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 10,
+    "load": 16.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 11,
+    "load": 15.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 12,
+    "load": 17.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 13,
+    "load": 19.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 14,
+    "load": 16.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 15,
+    "load": 21.0,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 16,
+    "load": 21.5,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 17,
+    "load": 19.9,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 18,
+    "load": 22.9,
+    "budget": 9.0,
+    "compositions": 3,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 19,
+    "load": 21.8,
+    "budget": 9.0,
+    "compositions": 3,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 20,
+    "load": 17.8,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 21,
+    "load": 17.8,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 22,
+    "load": 15.7,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 23,
+    "load": 14.0,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 24,
+    "load": 14.2,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 25,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 26,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 27,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 28,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 29,
+    "load": 5.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 30,
+    "load": 7.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 31,
+    "load": 6.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 32,
+    "load": 7.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 33,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 34,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 35,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 36,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 37,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 38,
+    "load": 8.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 39,
+    "load": 12.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 40,
+    "load": 10.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 41,
+    "load": 11.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 42,
+    "load": 12.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 43,
+    "load": 12.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 44,
+    "load": 13.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 45,
+    "load": 13.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 46,
+    "load": 14.7,
+    "budget": 8.7,
+    "compositions": 2,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 47,
+    "load": 14.6,
+    "budget": 8.4,
+    "compositions": 2,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 48,
+    "load": 16.9,
+    "budget": 8.1,
+    "compositions": 2,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 49,
+    "load": 13.4,
+    "budget": 7.8,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 50,
+    "load": 13.4,
+    "budget": 7.5,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 51,
+    "load": 14.1,
+    "budget": 7.2,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 52,
+    "load": 12.8,
+    "budget": 6.9,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 53,
+    "load": 12.7,
+    "budget": 6.6,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 54,
+    "load": 13.5,
+    "budget": 6.6,
+    "compositions": 2,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 55,
+    "load": 15.2,
+    "budget": 6.6,
+    "compositions": 2,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 56,
+    "load": 11.3,
+    "budget": 6.9,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 57,
+    "load": 12.4,
+    "budget": 7.2,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 58,
+    "load": 10.2,
+    "budget": 7.5,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 59,
+    "load": 10.1,
+    "budget": 7.8,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 60,
+    "load": 11.6,
+    "budget": 8.1,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 61,
+    "load": 9.2,
+    "budget": 8.4,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 62,
+    "load": 9.5,
+    "budget": 8.7,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 63,
+    "load": 10.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 64,
+    "load": 7.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 65,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 66,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 67,
+    "load": 10.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 68,
+    "load": 10.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 69,
+    "load": 10.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 70,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 71,
+    "load": 10.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 72,
+    "load": 11.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 73,
+    "load": 10.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 74,
+    "load": 11.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 75,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 76,
+    "load": 11.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 77,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 78,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 79,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 80,
+    "load": 11.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 81,
+    "load": 10.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 82,
+    "load": 8.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 83,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 84,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 85,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 86,
+    "load": 6.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 87,
+    "load": 6.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 88,
+    "load": 6.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 89,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 90,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 91,
+    "load": 9.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 92,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 93,
+    "load": 9.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 94,
+    "load": 7.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 95,
+    "load": 7.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 96,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 97,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 98,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 99,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 100,
+    "load": 7.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 101,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 102,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 103,
+    "load": 5.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 104,
+    "load": 7.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 105,
+    "load": 7.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 106,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 107,
+    "load": 9.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 108,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 109,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 110,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 111,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 112,
+    "load": 10.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 113,
+    "load": 10.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 114,
+    "load": 8.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 115,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 116,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 117,
+    "load": 4.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 118,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 119,
+    "load": 5.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 120,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 121,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 122,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 123,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 124,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 125,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 126,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 127,
+    "load": 7.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 128,
+    "load": 5.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 129,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 130,
+    "load": 7.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 131,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 132,
+    "load": 5.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 133,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 134,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 135,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 136,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 137,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 138,
+    "load": 13.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 139,
+    "load": 12.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 140,
+    "load": 12.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 141,
+    "load": 11.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 142,
+    "load": 11.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 143,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 144,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 145,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 146,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 147,
+    "load": 6.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 148,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 149,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 150,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 151,
+    "load": 6.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 152,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 153,
+    "load": 8.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 154,
+    "load": 8.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 155,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 156,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 157,
+    "load": 9.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 158,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 159,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 160,
+    "load": 5.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 161,
+    "load": 8.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 162,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 163,
+    "load": 6.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 164,
+    "load": 5.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 165,
+    "load": 6.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 166,
+    "load": 6.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 167,
+    "load": 4.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 168,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 169,
+    "load": 7.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 170,
+    "load": 7.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 171,
+    "load": 5.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 172,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 173,
+    "load": 9.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 174,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 175,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 176,
+    "load": 11.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 177,
+    "load": 11.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 178,
+    "load": 10.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 179,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 180,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 181,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 182,
+    "load": 5.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 183,
+    "load": 4.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 184,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 185,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 186,
+    "load": 6.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 187,
+    "load": 6.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 188,
+    "load": 6.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 189,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 190,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 191,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 192,
+    "load": 7.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 193,
+    "load": 10.4,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 194,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 195,
+    "load": 6.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 196,
+    "load": 6.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 197,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 198,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 199,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 200,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 201,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 202,
+    "load": 6.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 203,
+    "load": 3.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 204,
+    "load": 3.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 205,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 206,
+    "load": 5.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 207,
+    "load": 5.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 208,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 209,
+    "load": 3.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 210,
+    "load": 3.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 211,
+    "load": 7.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 212,
+    "load": 7.6,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 213,
+    "load": 7.7,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 214,
+    "load": 8.1,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 215,
+    "load": 5.7,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 216,
+    "load": 5.8,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 217,
+    "load": 5.9,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 218,
+    "load": 6.0,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 219,
+    "load": 6.1,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 220,
+    "load": 7.8,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 221,
+    "load": 3.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 222,
+    "load": 5.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 223,
+    "load": 5.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 224,
+    "load": 4.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 225,
+    "load": 4.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 226,
+    "load": 6.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 227,
+    "load": 6.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 228,
+    "load": 6.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 229,
+    "load": 6.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 230,
+    "load": 9.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 231,
+    "load": 9.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 232,
+    "load": 7.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 233,
+    "load": 9.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 234,
+    "load": 9.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 235,
+    "load": 10.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 236,
+    "load": 8.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 237,
+    "load": 9.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 238,
+    "load": 9.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 239,
+    "load": 9.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 240,
+    "load": 5.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 241,
+    "load": 5.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 242,
+    "load": 11.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 243,
+    "load": 9.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 244,
+    "load": 9.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 245,
+    "load": 8.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 246,
+    "load": 8.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 247,
+    "load": 7.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 248,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 249,
+    "load": 8.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 250,
+    "load": 8.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 251,
+    "load": 10.0,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 252,
+    "load": 3.9,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 253,
+    "load": 4.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 254,
+    "load": 7.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 255,
+    "load": 7.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 256,
+    "load": 9.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 257,
+    "load": 9.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 258,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 259,
+    "load": 8.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 260,
+    "load": 9.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 261,
+    "load": 8.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 262,
+    "load": 10.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 263,
+    "load": 10.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 264,
+    "load": 6.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 265,
+    "load": 9.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 266,
+    "load": 10.0,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 267,
+    "load": 9.9,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 268,
+    "load": 10.2,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 269,
+    "load": 10.3,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 270,
+    "load": 9.0,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 271,
+    "load": 9.3,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 272,
+    "load": 7.2,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 273,
+    "load": 8.3,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 274,
+    "load": 8.5,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 275,
+    "load": 7.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 276,
+    "load": 5.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 277,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 278,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 279,
+    "load": 9.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 280,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 281,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 282,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 283,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 284,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 285,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 286,
+    "load": 9.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 287,
+    "load": 9.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 288,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 289,
+    "load": 5.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 290,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 291,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 292,
+    "load": 6.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 293,
+    "load": 6.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 294,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 295,
+    "load": 3.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 296,
+    "load": 3.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 297,
+    "load": 2.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 298,
+    "load": 6.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 299,
+    "load": 6.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 300,
+    "load": 6.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 301,
+    "load": 6.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 302,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 303,
+    "load": 5.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 304,
+    "load": 7.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 305,
+    "load": 7.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 306,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 307,
+    "load": 10.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 308,
+    "load": 6.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 309,
+    "load": 6.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 310,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 311,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 312,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 313,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 314,
+    "load": 6.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 315,
+    "load": 6.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 316,
+    "load": 4.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 317,
+    "load": 4.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 318,
+    "load": 4.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 319,
+    "load": 8.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 320,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 321,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 322,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 323,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 324,
+    "load": 7.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 325,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 326,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 327,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 328,
+    "load": 10.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 329,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 330,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 331,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 332,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 333,
+    "load": 10.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 334,
+    "load": 10.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 335,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 336,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 337,
+    "load": 9.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 338,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 339,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 340,
+    "load": 7.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 341,
+    "load": 8.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 342,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 343,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 344,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 345,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 346,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 347,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 348,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 349,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 350,
+    "load": 11.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 351,
+    "load": 7.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 352,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 353,
+    "load": 8.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 354,
+    "load": 6.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 355,
+    "load": 7.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 356,
+    "load": 5.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 357,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 358,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 359,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 360,
+    "load": 6.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 361,
+    "load": 12.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 362,
+    "load": 12.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 363,
+    "load": 11.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 364,
+    "load": 11.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 365,
+    "load": 10.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 366,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 367,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 368,
+    "load": 10.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 369,
+    "load": 10.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 370,
+    "load": 9.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 371,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 372,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 373,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 374,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 375,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 376,
+    "load": 4.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 377,
+    "load": 7.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 378,
+    "load": 7.5,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 379,
+    "load": 7.2,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 380,
+    "load": 7.1,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 381,
+    "load": 5.7,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 382,
+    "load": 6.1,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 383,
+    "load": 5.9,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 384,
+    "load": 6.0,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 385,
+    "load": 6.1,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 386,
+    "load": 9.0,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 387,
+    "load": 6.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 388,
+    "load": 5.9,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 389,
+    "load": 7.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 390,
+    "load": 7.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 391,
+    "load": 6.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 392,
+    "load": 5.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 393,
+    "load": 5.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 394,
+    "load": 5.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 395,
+    "load": 5.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 396,
+    "load": 2.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 397,
+    "load": 2.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 398,
+    "load": 4.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 399,
+    "load": 3.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 400,
+    "load": 7.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 401,
+    "load": 7.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 402,
+    "load": 7.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 403,
+    "load": 7.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 404,
+    "load": 8.1,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 405,
+    "load": 8.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 406,
+    "load": 10.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 407,
+    "load": 10.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 408,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 409,
+    "load": 8.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 410,
+    "load": 4.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 411,
+    "load": 4.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 412,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 413,
+    "load": 8.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 414,
+    "load": 8.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 415,
+    "load": 8.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 416,
+    "load": 6.0,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 417,
+    "load": 8.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 418,
+    "load": 8.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 419,
+    "load": 8.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 420,
+    "load": 8.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 421,
+    "load": 8.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 422,
+    "load": 5.9,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 423,
+    "load": 5.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 424,
+    "load": 5.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 425,
+    "load": 5.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 426,
+    "load": 5.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 427,
+    "load": 2.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 428,
+    "load": 2.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 429,
+    "load": 3.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 430,
+    "load": 3.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 431,
+    "load": 3.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 432,
+    "load": 8.1,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 433,
+    "load": 8.2,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 434,
+    "load": 8.2,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 435,
+    "load": 8.1,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 436,
+    "load": 8.4,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 437,
+    "load": 8.5,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 438,
+    "load": 10.1,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 439,
+    "load": 8.9,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 440,
+    "load": 8.6,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 441,
+    "load": 8.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 442,
+    "load": 3.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 443,
+    "load": 3.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 444,
+    "load": 3.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 445,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 446,
+    "load": 4.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 447,
+    "load": 9.0,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 448,
+    "load": 7.5,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 449,
+    "load": 10.3,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 450,
+    "load": 10.1,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 451,
+    "load": 10.3,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 452,
+    "load": 10.3,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 453,
+    "load": 10.3,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 454,
+    "load": 10.5,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 455,
+    "load": 10.7,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 456,
+    "load": 10.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 457,
+    "load": 7.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 458,
+    "load": 6.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 459,
+    "load": 4.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 460,
+    "load": 4.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 461,
+    "load": 4.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 462,
+    "load": 7.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 463,
+    "load": 7.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 464,
+    "load": 7.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 465,
+    "load": 5.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 466,
+    "load": 5.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 467,
+    "load": 5.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 468,
+    "load": 5.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 469,
+    "load": 7.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 470,
+    "load": 7.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 471,
+    "load": 7.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 472,
+    "load": 4.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 473,
+    "load": 4.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 474,
+    "load": 4.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 475,
+    "load": 4.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 476,
+    "load": 3.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 477,
+    "load": 5.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 478,
+    "load": 5.9,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 479,
+    "load": 3.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 480,
+    "load": 3.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 481,
+    "load": 3.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 482,
+    "load": 3.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 483,
+    "load": 5.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 484,
+    "load": 5.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 485,
+    "load": 9.7,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 486,
+    "load": 9.9,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 487,
+    "load": 8.2,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 488,
+    "load": 8.3,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 489,
+    "load": 9.3,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 490,
+    "load": 9.2,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 491,
+    "load": 9.5,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 492,
+    "load": 9.6,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 493,
+    "load": 7.5,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 494,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 495,
+    "load": 4.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 496,
+    "load": 7.7,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 497,
+    "load": 8.7,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 498,
+    "load": 8.5,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 499,
+    "load": 7.7,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 500,
+    "load": 7.6,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 501,
+    "load": 7.6,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 502,
+    "load": 7.4,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 503,
+    "load": 7.7,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 504,
+    "load": 8.2,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 505,
+    "load": 8.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 506,
+    "load": 5.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 507,
+    "load": 6.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 508,
+    "load": 10.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 509,
+    "load": 10.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 510,
+    "load": 10.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 511,
+    "load": 10.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 512,
+    "load": 10.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 513,
+    "load": 13.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 514,
+    "load": 11.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 515,
+    "load": 11.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 516,
+    "load": 11.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 517,
+    "load": 9.1,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 518,
+    "load": 8.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 519,
+    "load": 8.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 520,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 521,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 522,
+    "load": 8.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 523,
+    "load": 6.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 524,
+    "load": 6.9,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 525,
+    "load": 8.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 526,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 527,
+    "load": 8.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 528,
+    "load": 5.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 529,
+    "load": 6.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 530,
+    "load": 6.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 531,
+    "load": 8.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 532,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 533,
+    "load": 6.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 534,
+    "load": 7.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 535,
+    "load": 6.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 536,
+    "load": 6.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 537,
+    "load": 6.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 538,
+    "load": 6.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 539,
+    "load": 4.3,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 540,
+    "load": 4.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 541,
+    "load": 5.5,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 542,
+    "load": 5.4,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 543,
+    "load": 5.4,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 544,
+    "load": 4.3,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 545,
+    "load": 4.2,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 546,
+    "load": 4.4,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 547,
+    "load": 4.5,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 548,
+    "load": 6.9,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 549,
+    "load": 6.9,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 550,
+    "load": 7.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 551,
+    "load": 4.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 552,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 553,
+    "load": 5.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 554,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 555,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 556,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 557,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 558,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 559,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 560,
+    "load": 7.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 561,
+    "load": 7.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 562,
+    "load": 6.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 563,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 564,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 565,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 566,
+    "load": 5.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 567,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 568,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 569,
+    "load": 10.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 570,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 571,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 572,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 573,
+    "load": 6.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 574,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 575,
+    "load": 9.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 576,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 577,
+    "load": 5.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 578,
+    "load": 5.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 579,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 580,
+    "load": 5.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 581,
+    "load": 5.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 582,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 583,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 584,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 585,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 586,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 587,
+    "load": 8.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 588,
+    "load": 8.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 589,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 590,
+    "load": 9.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 591,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 592,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 593,
+    "load": 5.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 594,
+    "load": 7.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 595,
+    "load": 4.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 596,
+    "load": 4.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 597,
+    "load": 7.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 598,
+    "load": 7.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 599,
+    "load": 8.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 600,
+    "load": 7.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 601,
+    "load": 7.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 602,
+    "load": 9.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 603,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 604,
+    "load": 7.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 605,
+    "load": 7.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 606,
+    "load": 7.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 607,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 608,
+    "load": 5.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 609,
+    "load": 4.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 610,
+    "load": 4.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 611,
+    "load": 8.7,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 612,
+    "load": 7.0,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 613,
+    "load": 7.0,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 614,
+    "load": 9.7,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 615,
+    "load": 9.7,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 616,
+    "load": 9.7,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 617,
+    "load": 8.3,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 618,
+    "load": 8.4,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 619,
+    "load": 8.7,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 620,
+    "load": 8.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 621,
+    "load": 4.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 622,
+    "load": 4.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 623,
+    "load": 5.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 624,
+    "load": 2.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 625,
+    "load": 3.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 626,
+    "load": 4.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 627,
+    "load": 5.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 628,
+    "load": 5.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 629,
+    "load": 6.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 630,
+    "load": 6.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 631,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 632,
+    "load": 8.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 633,
+    "load": 7.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 634,
+    "load": 8.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 635,
+    "load": 7.9,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 636,
+    "load": 6.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 637,
+    "load": 5.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 638,
+    "load": 7.9,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 639,
+    "load": 7.2,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 640,
+    "load": 7.2,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 641,
+    "load": 4.8,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 642,
+    "load": 6.4,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 643,
+    "load": 6.2,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 644,
+    "load": 6.3,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 645,
+    "load": 6.3,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 646,
+    "load": 7.1,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 647,
+    "load": 7.4,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 648,
+    "load": 7.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 649,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 650,
+    "load": 8.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 651,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 652,
+    "load": 7.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 653,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 654,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 655,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 656,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 657,
+    "load": 12.0,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 658,
+    "load": 9.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 659,
+    "load": 7.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 660,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 661,
+    "load": 10.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 662,
+    "load": 10.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 663,
+    "load": 9.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 664,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 665,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 666,
+    "load": 11.8,
+    "budget": 9.1,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 667,
+    "load": 8.7,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 668,
+    "load": 8.8,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 669,
+    "load": 11.3,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 670,
+    "load": 11.1,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 671,
+    "load": 10.3,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 672,
+    "load": 10.1,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 673,
+    "load": 10.2,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 674,
+    "load": 12.9,
+    "budget": 9.9,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 675,
+    "load": 13.1,
+    "budget": 10.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 676,
+    "load": 9.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 677,
+    "load": 10.0,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 678,
+    "load": 9.9,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 679,
+    "load": 7.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 680,
+    "load": 7.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 681,
+    "load": 5.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 682,
+    "load": 7.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 683,
+    "load": 7.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 684,
+    "load": 3.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 685,
+    "load": 5.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 686,
+    "load": 8.0,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 687,
+    "load": 15.2,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 688,
+    "load": 15.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 689,
+    "load": 16.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 690,
+    "load": 16.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 691,
+    "load": 19.1,
+    "budget": 10.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 692,
+    "load": 17.4,
+    "budget": 9.9,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 693,
+    "load": 17.5,
+    "budget": 9.8,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 694,
+    "load": 17.4,
+    "budget": 9.7,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 695,
+    "load": 15.8,
+    "budget": 9.6,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 696,
+    "load": 15.6,
+    "budget": 9.5,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 697,
+    "load": 8.5,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 698,
+    "load": 12.1,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 699,
+    "load": 11.1,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 700,
+    "load": 14.2,
+    "budget": 9.1,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 701,
+    "load": 13.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 702,
+    "load": 13.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 703,
+    "load": 12.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 704,
+    "load": 15.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 705,
+    "load": 15.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 706,
+    "load": 12.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 707,
+    "load": 15.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 708,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 709,
+    "load": 11.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 710,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 711,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 712,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 713,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 714,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 715,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 716,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 717,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 718,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 719,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 720,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 721,
+    "load": 4.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 722,
+    "load": 4.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 723,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 724,
+    "load": 7.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 725,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 726,
+    "load": 9.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 727,
+    "load": 7.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 728,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 729,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 730,
+    "load": 10.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 731,
+    "load": 13.7,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 732,
+    "load": 14.0,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 733,
+    "load": 10.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 734,
+    "load": 10.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 735,
+    "load": 10.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 736,
+    "load": 11.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 737,
+    "load": 11.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 738,
+    "load": 11.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 739,
+    "load": 12.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 740,
+    "load": 10.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 741,
+    "load": 7.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 742,
+    "load": 7.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 743,
+    "load": 7.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 744,
+    "load": 11.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 745,
+    "load": 10.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 746,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 747,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 748,
+    "load": 9.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 749,
+    "load": 7.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 750,
+    "load": 12.0,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 751,
+    "load": 13.1,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 752,
+    "load": 13.0,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 753,
+    "load": 12.8,
+    "budget": 9.0,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 754,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 755,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 756,
+    "load": 8.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 757,
+    "load": 8.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 758,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 759,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 760,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 761,
+    "load": 4.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 762,
+    "load": 4.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 763,
+    "load": 4.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 764,
+    "load": 8.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 765,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 766,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 767,
+    "load": 9.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 768,
+    "load": 9.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 769,
+    "load": 11.3,
+    "budget": 9.1,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 770,
+    "load": 11.0,
+    "budget": 9.2,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 771,
+    "load": 12.0,
+    "budget": 9.3,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 772,
+    "load": 12.0,
+    "budget": 9.4,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 773,
+    "load": 12.4,
+    "budget": 9.5,
+    "compositions": 2,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 774,
+    "load": 8.2,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 775,
+    "load": 8.0,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 776,
+    "load": 7.9,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 777,
+    "load": 7.8,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 778,
+    "load": 9.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 779,
+    "load": 5.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 780,
+    "load": 5.9,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 781,
+    "load": 4.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 782,
+    "load": 8.9,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 783,
+    "load": 8.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 784,
+    "load": 8.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 785,
+    "load": 7.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 786,
+    "load": 10.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 787,
+    "load": 10.9,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 788,
+    "load": 8.9,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 789,
+    "load": 8.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 790,
+    "load": 8.7,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 791,
+    "load": 8.8,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 792,
+    "load": 4.7,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 793,
+    "load": 6.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 794,
+    "load": 10.6,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 795,
+    "load": 10.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 796,
+    "load": 7.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 797,
+    "load": 7.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 798,
+    "load": 7.3,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 799,
+    "load": 7.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 800,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 801,
+    "load": 8.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 802,
+    "load": 8.5,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 803,
+    "load": 6.9,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 804,
+    "load": 2.8,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 805,
+    "load": 4.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 806,
+    "load": 4.5,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 807,
+    "load": 4.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 808,
+    "load": 4.6,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 809,
+    "load": 7.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 810,
+    "load": 6.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 811,
+    "load": 6.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 812,
+    "load": 6.2,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 813,
+    "load": 6.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 814,
+    "load": 8.1,
+    "budget": 10.0,
+    "compositions": 0,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 815,
+    "load": 10.4,
+    "budget": 10.0,
+    "compositions": 1,
+    "comp_budget": 1.5
+   },
+   {
+    "a": 816,
+    "load": 10.3,
+    "budget": 9.9,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 817,
+    "load": 10.3,
+    "budget": 9.8,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 818,
+    "load": 12.2,
+    "budget": 9.7,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 819,
+    "load": 9.9,
+    "budget": 9.6,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 820,
+    "load": 9.9,
+    "budget": 9.5,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 821,
+    "load": 10.9,
+    "budget": 9.4,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 822,
+    "load": 10.7,
+    "budget": 9.3,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 823,
+    "load": 11.8,
+    "budget": 9.2,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 824,
+    "load": 9.8,
+    "budget": 9.1,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 825,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 826,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 827,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 828,
+    "load": 5.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 829,
+    "load": 7.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 830,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 831,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 832,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 833,
+    "load": 5.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 834,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 835,
+    "load": 9.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 836,
+    "load": 7.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 837,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 838,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 839,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 840,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 841,
+    "load": 6.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 842,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 843,
+    "load": 8.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 844,
+    "load": 8.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 845,
+    "load": 4.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 846,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 847,
+    "load": 6.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 848,
+    "load": 6.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 849,
+    "load": 6.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 850,
+    "load": 6.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 851,
+    "load": 5.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 852,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 853,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 854,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 855,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 856,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 857,
+    "load": 7.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 858,
+    "load": 7.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 859,
+    "load": 7.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 860,
+    "load": 7.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 861,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 862,
+    "load": 6.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 863,
+    "load": 5.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 864,
+    "load": 4.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 865,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 866,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 867,
+    "load": 7.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 868,
+    "load": 8.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 869,
+    "load": 8.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 870,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 871,
+    "load": 6.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 872,
+    "load": 7.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 873,
+    "load": 7.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 874,
+    "load": 7.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 875,
+    "load": 5.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 876,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 877,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 878,
+    "load": 5.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 879,
+    "load": 6.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 880,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 881,
+    "load": 6.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 882,
+    "load": 6.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 883,
+    "load": 6.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 884,
+    "load": 6.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 885,
+    "load": 4.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 886,
+    "load": 5.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 887,
+    "load": 3.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 888,
+    "load": 3.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 889,
+    "load": 4.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 890,
+    "load": 4.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 891,
+    "load": 4.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 892,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 893,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 894,
+    "load": 7.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 895,
+    "load": 9.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 896,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 897,
+    "load": 10.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 898,
+    "load": 10.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 899,
+    "load": 7.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 900,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 901,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 902,
+    "load": 7.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 903,
+    "load": 7.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 904,
+    "load": 7.1,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 905,
+    "load": 4.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 906,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 907,
+    "load": 3.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 908,
+    "load": 4.0,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 909,
+    "load": 5.4,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 910,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 911,
+    "load": 5.5,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 912,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 913,
+    "load": 5.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 914,
+    "load": 7.8,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 915,
+    "load": 7.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 916,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 917,
+    "load": 6.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 918,
+    "load": 10.6,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 919,
+    "load": 10.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 920,
+    "load": 10.5,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 921,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 922,
+    "load": 9.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 923,
+    "load": 11.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 924,
+    "load": 8.9,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 925,
+    "load": 9.0,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 926,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 927,
+    "load": 9.2,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 928,
+    "load": 5.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 929,
+    "load": 4.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 930,
+    "load": 8.4,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 931,
+    "load": 8.3,
+    "budget": 8.7,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 932,
+    "load": 8.4,
+    "budget": 8.4,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 933,
+    "load": 7.5,
+    "budget": 8.1,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 934,
+    "load": 7.6,
+    "budget": 7.8,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 935,
+    "load": 8.7,
+    "budget": 7.5,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 936,
+    "load": 8.4,
+    "budget": 7.2,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 937,
+    "load": 9.4,
+    "budget": 6.9,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 938,
+    "load": 13.4,
+    "budget": 6.9,
+    "compositions": 2,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 939,
+    "load": 13.3,
+    "budget": 6.9,
+    "compositions": 2,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 940,
+    "load": 9.1,
+    "budget": 6.9,
+    "compositions": 1,
+    "comp_budget": 1.6
+   },
+   {
+    "a": 941,
+    "load": 8.8,
+    "budget": 7.2,
+    "compositions": 1,
+    "comp_budget": 1.7
+   },
+   {
+    "a": 942,
+    "load": 8.8,
+    "budget": 7.5,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 943,
+    "load": 7.7,
+    "budget": 7.8,
+    "compositions": 1,
+    "comp_budget": 1.8
+   },
+   {
+    "a": 944,
+    "load": 7.6,
+    "budget": 8.1,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 945,
+    "load": 7.1,
+    "budget": 8.4,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 946,
+    "load": 7.0,
+    "budget": 8.7,
+    "compositions": 1,
+    "comp_budget": 1.9
+   },
+   {
+    "a": 947,
+    "load": 7.3,
+    "budget": 9.0,
+    "compositions": 1,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 948,
+    "load": 3.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 949,
+    "load": 3.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 950,
+    "load": 4.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 951,
+    "load": 4.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 952,
+    "load": 4.2,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 953,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 954,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 955,
+    "load": 6.1,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 956,
+    "load": 6.3,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 957,
+    "load": 4.9,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 958,
+    "load": 5.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 959,
+    "load": 5.6,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   },
+   {
+    "a": 960,
+    "load": 4.7,
+    "budget": 9.0,
+    "compositions": 0,
+    "comp_budget": 2.0
+   }
+  ],
+  "cadence": [
+   {
+    "shot": "a1",
+    "pace": "hook",
+    "developments": 1,
+    "longest_gap_s": 4.4,
+    "at": 0.0
+   },
+   {
+    "shot": "a2",
+    "pace": "hook",
+    "developments": 3,
+    "longest_gap_s": 1.34,
+    "at": 5.81
+   },
+   {
+    "shot": "a3",
+    "pace": "illustration",
+    "developments": 9,
+    "longest_gap_s": 3.4,
+    "at": 13.31
+   },
+   {
+    "shot": "b1",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 2.22,
+    "at": 22.55
+   },
+   {
+    "shot": "b2",
+    "pace": "illustration",
+    "developments": 3,
+    "longest_gap_s": 2.24,
+    "at": 25.11
+   },
+   {
+    "shot": "b3",
+    "pace": "illustration",
+    "developments": 9,
+    "longest_gap_s": 3.96,
+    "at": 39.41
+   },
+   {
+    "shot": "c1",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 1.88,
+    "at": 53.27
+   },
+   {
+    "shot": "c2",
+    "pace": "emotional",
+    "developments": 4,
+    "longest_gap_s": 3.01,
+    "at": 60.2
+   },
+   {
+    "shot": "d1",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 6.38,
+    "at": 66.01
+   },
+   {
+    "shot": "d2",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 3.81,
+    "at": 76.41
+   },
+   {
+    "shot": "d3",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 5.17,
+    "at": 93.45
+   },
+   {
+    "shot": "d4",
+    "pace": "illustration",
+    "developments": 6,
+    "longest_gap_s": 5.2,
+    "at": 105.45
+   },
+   {
+    "shot": "e1",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 5.78,
+    "at": 121.33
+   },
+   {
+    "shot": "e2",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 6.88,
+    "at": 131.42
+   },
+   {
+    "shot": "e3",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 7.16,
+    "at": 150.32
+   },
+   {
+    "shot": "e4",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 5.48,
+    "at": 161.04
+   },
+   {
+    "shot": "f1",
+    "pace": "character",
+    "developments": 4,
+    "longest_gap_s": 7.95,
+    "at": 170.61
+   },
+   {
+    "shot": "f2",
+    "pace": "character",
+    "developments": 4,
+    "longest_gap_s": 4.54,
+    "at": 185.32
+   },
+   {
+    "shot": "f3",
+    "pace": "illustration",
+    "developments": 3,
+    "longest_gap_s": 8.57,
+    "at": 193.34
+   },
+   {
+    "shot": "g1",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 6.77,
+    "at": 208.08
+   },
+   {
+    "shot": "g2",
+    "pace": "diagram",
+    "developments": 6,
+    "longest_gap_s": 5.34,
+    "at": 223.7
+   },
+   {
+    "shot": "g3",
+    "pace": "diagram",
+    "developments": 4,
+    "longest_gap_s": 5.27,
+    "at": 239.21
+   },
+   {
+    "shot": "g4",
+    "pace": "diagram",
+    "developments": 5,
+    "longest_gap_s": 5.82,
+    "at": 251.65
+   },
+   {
+    "shot": "g5",
+    "pace": "diagram",
+    "developments": 5,
+    "longest_gap_s": 4.46,
+    "at": 265.24
+   },
+   {
+    "shot": "h1",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 6.61,
+    "at": 275.48
+   },
+   {
+    "shot": "h2",
+    "pace": "illustration",
+    "developments": 6,
+    "longest_gap_s": 6.92,
+    "at": 294.98
+   },
+   {
+    "shot": "h3",
+    "pace": "illustration",
+    "developments": 6,
+    "longest_gap_s": 5.98,
+    "at": 307.71
+   },
+   {
+    "shot": "i1",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 6.0,
+    "at": 328.85
+   },
+   {
+    "shot": "j1",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 4.0,
+    "at": 342.68
+   },
+   {
+    "shot": "j2",
+    "pace": "illustration",
+    "developments": 7,
+    "longest_gap_s": 7.47,
+    "at": 355.28
+   },
+   {
+    "shot": "j3",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 6.14,
+    "at": 380.8
+   },
+   {
+    "shot": "k1",
+    "pace": "diagram",
+    "developments": 6,
+    "longest_gap_s": 8.37,
+    "at": 398.83
+   },
+   {
+    "shot": "k2",
+    "pace": "diagram",
+    "developments": 3,
+    "longest_gap_s": 6.51,
+    "at": 415.31
+   },
+   {
+    "shot": "k3",
+    "pace": "diagram",
+    "developments": 5,
+    "longest_gap_s": 6.6,
+    "at": 431.58
+   },
+   {
+    "shot": "k4",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 6.76,
+    "at": 447.78
+   },
+   {
+    "shot": "k5",
+    "pace": "diagram",
+    "developments": 5,
+    "longest_gap_s": 6.0,
+    "at": 458.48
+   },
+   {
+    "shot": "l1",
+    "pace": "diagram",
+    "developments": 5,
+    "longest_gap_s": 7.87,
+    "at": 478.22
+   },
+   {
+    "shot": "l2",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 4.96,
+    "at": 498.88
+   },
+   {
+    "shot": "l3",
+    "pace": "diagram",
+    "developments": 5,
+    "longest_gap_s": 6.22,
+    "at": 506.81
+   },
+   {
+    "shot": "l4",
+    "pace": "diagram",
+    "developments": 3,
+    "longest_gap_s": 5.08,
+    "at": 517.45
+   },
+   {
+    "shot": "l5",
+    "pace": "diagram",
+    "developments": 7,
+    "longest_gap_s": 6.81,
+    "at": 543.58
+   },
+   {
+    "shot": "m1",
+    "pace": "illustration",
+    "developments": 7,
+    "longest_gap_s": 6.41,
+    "at": 550.69
+   },
+   {
+    "shot": "m2",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 4.4,
+    "at": 586.81
+   },
+   {
+    "shot": "m3",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 4.7,
+    "at": 594.69
+   },
+   {
+    "shot": "m4",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 5.44,
+    "at": 606.36
+   },
+   {
+    "shot": "m5",
+    "pace": "diagram",
+    "developments": 6,
+    "longest_gap_s": 8.74,
+    "at": 623.4
+   },
+   {
+    "shot": "n0",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 3.62,
+    "at": 651.41
+   },
+   {
+    "shot": "n1",
+    "pace": "illustration",
+    "developments": 3,
+    "longest_gap_s": 4.73,
+    "at": 662.08
+   },
+   {
+    "shot": "n2",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 4.36,
+    "at": 670.99
+   },
+   {
+    "shot": "n3",
+    "pace": "diagram",
+    "developments": 4,
+    "longest_gap_s": 2.97,
+    "at": 680.87
+   },
+   {
+    "shot": "n4",
+    "pace": "diagram",
+    "developments": 5,
+    "longest_gap_s": 7.86,
+    "at": 683.93
+   },
+   {
+    "shot": "n5",
+    "pace": "diagram",
+    "developments": 3,
+    "longest_gap_s": 2.38,
+    "at": 698.47
+   },
+   {
+    "shot": "n6",
+    "pace": "illustration",
+    "developments": 3,
+    "longest_gap_s": 4.56,
+    "at": 700.85
+   },
+   {
+    "shot": "n7",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 3.59,
+    "at": 710.05
+   },
+   {
+    "shot": "o1",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 6.05,
+    "at": 726.71
+   },
+   {
+    "shot": "o2",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 5.22,
+    "at": 734.26
+   },
+   {
+    "shot": "o3",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 5.6,
+    "at": 748.1
+   },
+   {
+    "shot": "o4",
+    "pace": "illustration",
+    "developments": 3,
+    "longest_gap_s": 4.08,
+    "at": 753.8
+   },
+   {
+    "shot": "p1",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 7.47,
+    "at": 760.71
+   },
+   {
+    "shot": "p2",
+    "pace": "illustration",
+    "developments": 2,
+    "longest_gap_s": 4.99,
+    "at": 773.32
+   },
+   {
+    "shot": "p3",
+    "pace": "diagram",
+    "developments": 4,
+    "longest_gap_s": 6.46,
+    "at": 778.41
+   },
+   {
+    "shot": "p4",
+    "pace": "diagram",
+    "developments": 4,
+    "longest_gap_s": 6.8,
+    "at": 795.39
+   },
+   {
+    "shot": "p5",
+    "pace": "mechanism",
+    "developments": 5,
+    "longest_gap_s": 8.58,
+    "at": 809.5
+   },
+   {
+    "shot": "p6",
+    "pace": "illustration",
+    "developments": 6,
+    "longest_gap_s": 6.16,
+    "at": 824.76
+   },
+   {
+    "shot": "p7",
+    "pace": "illustration",
+    "developments": 4,
+    "longest_gap_s": 7.89,
+    "at": 844.18
+   },
+   {
+    "shot": "q1",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 3.66,
+    "at": 866.79
+   },
+   {
+    "shot": "q2",
+    "pace": "illustration",
+    "developments": 8,
+    "longest_gap_s": 7.04,
+    "at": 877.92
+   },
+   {
+    "shot": "q3",
+    "pace": "illustration",
+    "developments": 7,
+    "longest_gap_s": 5.85,
+    "at": 905.09
+   },
+   {
+    "shot": "q4",
+    "pace": "illustration",
+    "developments": 3,
+    "longest_gap_s": 6.75,
+    "at": 932.95
+   },
+   {
+    "shot": "q5",
+    "pace": "emotional",
+    "developments": 4,
+    "longest_gap_s": 4.74,
+    "at": 939.79
+   },
+   {
+    "shot": "q6",
+    "pace": "illustration",
+    "developments": 5,
+    "longest_gap_s": 8.67,
+    "at": 947.54
+   },
+   {
+    "shot": "hook",
+    "pace": "hook",
+    "developments": 4,
+    "mean_interval_s": 1.79
+   }
+  ],
+  "summary": {
+   "high": 6,
+   "medium": 86,
+   "info": 0
+  }
+ }
+}

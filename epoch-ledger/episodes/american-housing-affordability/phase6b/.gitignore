@@ -1,0 +1,5 @@
+# Phase 6B media lives in the private renders repo (ep006-housing/phase6b); regenerate with keyframes/r.sh
+frames/
+sheets/
+keyframes/cast/
+*.png

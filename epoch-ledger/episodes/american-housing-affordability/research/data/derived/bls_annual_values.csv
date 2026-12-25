@@ -1,0 +1,322 @@
+series_id,year,value,basis,periods_observed
+CUUR0000SA0,1965,31.5,published annual average (M13),12
+CUUR0000SA0,1966,32.4,published annual average (M13),12
+CUUR0000SA0,1967,33.4,published annual average (M13),12
+CUUR0000SA0,1968,34.8,published annual average (M13),12
+CUUR0000SA0,1969,36.7,published annual average (M13),12
+CUUR0000SA0,1970,38.8,published annual average (M13),12
+CUUR0000SA0,1971,40.5,published annual average (M13),12
+CUUR0000SA0,1972,41.8,published annual average (M13),12
+CUUR0000SA0,1973,44.4,published annual average (M13),12
+CUUR0000SA0,1974,49.3,published annual average (M13),12
+CUUR0000SA0,1975,53.8,published annual average (M13),12
+CUUR0000SA0,1976,56.9,published annual average (M13),12
+CUUR0000SA0,1977,60.6,published annual average (M13),12
+CUUR0000SA0,1978,65.2,published annual average (M13),12
+CUUR0000SA0,1979,72.6,published annual average (M13),12
+CUUR0000SA0,1980,82.4,published annual average (M13),12
+CUUR0000SA0,1981,90.9,published annual average (M13),12
+CUUR0000SA0,1982,96.5,published annual average (M13),12
+CUUR0000SA0,1983,99.6,published annual average (M13),12
+CUUR0000SA0,1984,103.9,published annual average (M13),12
+CUUR0000SA0,1985,107.6,published annual average (M13),12
+CUUR0000SA0,1986,109.6,published annual average (M13),12
+CUUR0000SA0,1987,113.6,published annual average (M13),12
+CUUR0000SA0,1988,118.3,published annual average (M13),12
+CUUR0000SA0,1989,124.0,published annual average (M13),12
+CUUR0000SA0,1990,130.7,published annual average (M13),12
+CUUR0000SA0,1991,136.2,published annual average (M13),12
+CUUR0000SA0,1992,140.3,published annual average (M13),12
+CUUR0000SA0,1993,144.5,published annual average (M13),12
+CUUR0000SA0,1994,148.2,published annual average (M13),12
+CUUR0000SA0,1995,152.4,published annual average (M13),12
+CUUR0000SA0,1996,156.9,published annual average (M13),12
+CUUR0000SA0,1997,160.5,published annual average (M13),12
+CUUR0000SA0,1998,163.0,published annual average (M13),12
+CUUR0000SA0,1999,166.6,published annual average (M13),12
+CUUR0000SA0,2000,172.2,published annual average (M13),12
+CUUR0000SA0,2001,177.1,published annual average (M13),12
+CUUR0000SA0,2002,179.9,published annual average (M13),12
+CUUR0000SA0,2003,184.0,published annual average (M13),12
+CUUR0000SA0,2004,188.9,published annual average (M13),12
+CUUR0000SA0,2005,195.3,published annual average (M13),12
+CUUR0000SA0,2006,201.6,published annual average (M13),12
+CUUR0000SA0,2007,207.342,published annual average (M13),12
+CUUR0000SA0,2008,215.303,published annual average (M13),12
+CUUR0000SA0,2009,214.537,published annual average (M13),12
+CUUR0000SA0,2010,218.056,published annual average (M13),12
+CUUR0000SA0,2011,224.939,published annual average (M13),12
+CUUR0000SA0,2012,229.594,published annual average (M13),12
+CUUR0000SA0,2013,232.957,published annual average (M13),12
+CUUR0000SA0,2014,236.736,published annual average (M13),12
+CUUR0000SA0,2015,237.017,published annual average (M13),12
+CUUR0000SA0,2016,240.007,published annual average (M13),12
+CUUR0000SA0,2017,245.12,published annual average (M13),12
+CUUR0000SA0,2018,251.107,published annual average (M13),12
+CUUR0000SA0,2019,255.657,published annual average (M13),12
+CUUR0000SA0,2020,258.811,published annual average (M13),12
+CUUR0000SA0,2021,270.97,published annual average (M13),12
+CUUR0000SA0,2022,292.655,published annual average (M13),12
+CUUR0000SA0,2023,304.702,published annual average (M13),12
+CUUR0000SA0,2024,313.689,published annual average (M13),12
+CUUR0000SA0,2025,321.943,published annual average (M13),12
+CUUR0000SA0,2026,332.7694,mean of 10 published monthly values (computed),10
+CES0500000008,1965,2.629166666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1966,2.734166666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1967,2.855,mean of 12 published monthly values (computed),12
+CES0500000008,1968,3.0241666666666664,mean of 12 published monthly values (computed),12
+CES0500000008,1969,3.2175,mean of 12 published monthly values (computed),12
+CES0500000008,1970,3.404166666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1971,3.626666666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1972,3.9,mean of 12 published monthly values (computed),12
+CES0500000008,1973,4.138333333333333,mean of 12 published monthly values (computed),12
+CES0500000008,1974,4.4375,mean of 12 published monthly values (computed),12
+CES0500000008,1975,4.738333333333333,mean of 12 published monthly values (computed),12
+CES0500000008,1976,5.059166666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1977,5.4375,mean of 12 published monthly values (computed),12
+CES0500000008,1978,5.8758333333333335,mean of 12 published monthly values (computed),12
+CES0500000008,1979,6.339166666666666,mean of 12 published monthly values (computed),12
+CES0500000008,1980,6.845833333333334,mean of 12 published monthly values (computed),12
+CES0500000008,1981,7.433333333333334,mean of 12 published monthly values (computed),12
+CES0500000008,1982,7.864999999999999,mean of 12 published monthly values (computed),12
+CES0500000008,1983,8.198333333333332,mean of 12 published monthly values (computed),12
+CES0500000008,1984,8.487499999999999,mean of 12 published monthly values (computed),12
+CES0500000008,1985,8.734166666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1986,8.924166666666666,mean of 12 published monthly values (computed),12
+CES0500000008,1987,9.141666666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1988,9.435833333333333,mean of 12 published monthly values (computed),12
+CES0500000008,1989,9.804166666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1990,10.1975,mean of 12 published monthly values (computed),12
+CES0500000008,1991,10.513333333333334,mean of 12 published monthly values (computed),12
+CES0500000008,1992,10.770000000000001,mean of 12 published monthly values (computed),12
+CES0500000008,1993,11.0475,mean of 12 published monthly values (computed),12
+CES0500000008,1994,11.334166666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1995,11.6475,mean of 12 published monthly values (computed),12
+CES0500000008,1996,12.038333333333334,mean of 12 published monthly values (computed),12
+CES0500000008,1997,12.501666666666667,mean of 12 published monthly values (computed),12
+CES0500000008,1998,13.005,mean of 12 published monthly values (computed),12
+CES0500000008,1999,13.485833333333334,mean of 12 published monthly values (computed),12
+CES0500000008,2000,14.008333333333333,mean of 12 published monthly values (computed),12
+CES0500000008,2001,14.536666666666667,mean of 12 published monthly values (computed),12
+CES0500000008,2002,14.96,mean of 12 published monthly values (computed),12
+CES0500000008,2003,15.36,mean of 12 published monthly values (computed),12
+CES0500000008,2004,15.683333333333332,mean of 12 published monthly values (computed),12
+CES0500000008,2005,16.115,mean of 12 published monthly values (computed),12
+CES0500000008,2006,16.739166666666666,mean of 12 published monthly values (computed),12
+CES0500000008,2007,17.4075,mean of 12 published monthly values (computed),12
+CES0500000008,2008,18.065,mean of 12 published monthly values (computed),12
+CES0500000008,2009,18.605833333333333,mean of 12 published monthly values (computed),12
+CES0500000008,2010,19.051666666666666,mean of 12 published monthly values (computed),12
+CES0500000008,2011,19.4375,mean of 12 published monthly values (computed),12
+CES0500000008,2012,19.724166666666665,mean of 12 published monthly values (computed),12
+CES0500000008,2013,20.1325,mean of 12 published monthly values (computed),12
+CES0500000008,2014,20.595833333333335,mean of 12 published monthly values (computed),12
+CES0500000008,2015,21.025833333333335,mean of 12 published monthly values (computed),12
+CES0500000008,2016,21.53916666666667,mean of 12 published monthly values (computed),12
+CES0500000008,2017,22.043333333333333,mean of 12 published monthly values (computed),12
+CES0500000008,2018,22.700833333333335,mean of 12 published monthly values (computed),12
+CES0500000008,2019,23.50583333333333,mean of 12 published monthly values (computed),12
+CES0500000008,2020,24.68416666666667,mean of 12 published monthly values (computed),12
+CES0500000008,2021,25.91,mean of 12 published monthly values (computed),12
+CES0500000008,2022,27.564999999999998,mean of 12 published monthly values (computed),12
+CES0500000008,2023,28.9175,mean of 12 published monthly values (computed),12
+CES0500000008,2024,30.121666666666666,mean of 12 published monthly values (computed),12
+CES0500000008,2025,31.338333333333335,mean of 12 published monthly values (computed),12
+CES0500000008,2026,32.38818181818181,mean of 11 published monthly values (computed),11
+LEU0252881500,1979,241.0,published annual average (Q05),4
+LEU0252881500,1980,262.0,published annual average (Q05),4
+LEU0252881500,1981,284.0,published annual average (Q05),4
+LEU0252881500,1982,302.0,published annual average (Q05),4
+LEU0252881500,1983,313.0,published annual average (Q05),4
+LEU0252881500,1984,326.0,published annual average (Q05),4
+LEU0252881500,1985,344.0,published annual average (Q05),4
+LEU0252881500,1986,359.0,published annual average (Q05),4
+LEU0252881500,1987,374.0,published annual average (Q05),4
+LEU0252881500,1988,385.0,published annual average (Q05),4
+LEU0252881500,1989,399.0,published annual average (Q05),4
+LEU0252881500,1990,412.0,published annual average (Q05),4
+LEU0252881500,1991,426.0,published annual average (Q05),4
+LEU0252881500,1992,440.0,published annual average (Q05),4
+LEU0252881500,1993,459.0,published annual average (Q05),4
+LEU0252881500,1994,467.0,published annual average (Q05),4
+LEU0252881500,1995,479.0,published annual average (Q05),4
+LEU0252881500,1996,490.0,published annual average (Q05),4
+LEU0252881500,1997,503.0,published annual average (Q05),4
+LEU0252881500,1998,523.0,published annual average (Q05),4
+LEU0252881500,1999,549.0,published annual average (Q05),4
+LEU0252881500,2000,576.0,published annual average (Q05),4
+LEU0252881500,2001,596.0,published annual average (Q05),4
+LEU0252881500,2002,608.0,published annual average (Q05),4
+LEU0252881500,2003,620.0,published annual average (Q05),4
+LEU0252881500,2004,638.0,published annual average (Q05),4
+LEU0252881500,2005,651.0,published annual average (Q05),4
+LEU0252881500,2006,671.0,published annual average (Q05),4
+LEU0252881500,2007,695.0,published annual average (Q05),4
+LEU0252881500,2008,722.0,published annual average (Q05),4
+LEU0252881500,2009,739.0,published annual average (Q05),4
+LEU0252881500,2010,747.0,published annual average (Q05),4
+LEU0252881500,2011,756.0,published annual average (Q05),4
+LEU0252881500,2012,768.0,published annual average (Q05),4
+LEU0252881500,2013,776.0,published annual average (Q05),4
+LEU0252881500,2014,791.0,published annual average (Q05),4
+LEU0252881500,2015,809.0,published annual average (Q05),4
+LEU0252881500,2016,832.0,published annual average (Q05),4
+LEU0252881500,2017,860.0,published annual average (Q05),4
+LEU0252881500,2018,886.0,published annual average (Q05),4
+LEU0252881500,2019,917.0,published annual average (Q05),4
+LEU0252881500,2020,984.0,published annual average (Q05),4
+LEU0252881500,2021,998.0,published annual average (Q05),4
+LEU0252881500,2022,1059.0,published annual average (Q05),4
+LEU0252881500,2023,1117.0,published annual average (Q05),4
+LEU0252881500,2024,1159.0,published annual average (Q05),4
+LEU0252881500,2025,1204.0,published annual average (Q05),4
+LEU0252881500,2026,1239.3333333333333,mean of 3 published quarterly values (computed),3
+CUUR0000SAH,1967,30.8,published annual average (M13),12
+CUUR0000SAH,1968,32.0,published annual average (M13),12
+CUUR0000SAH,1969,34.0,published annual average (M13),12
+CUUR0000SAH,1970,36.4,published annual average (M13),12
+CUUR0000SAH,1971,38.0,published annual average (M13),12
+CUUR0000SAH,1972,39.4,published annual average (M13),12
+CUUR0000SAH,1973,41.2,published annual average (M13),12
+CUUR0000SAH,1974,45.8,published annual average (M13),12
+CUUR0000SAH,1975,50.7,published annual average (M13),12
+CUUR0000SAH,1976,53.8,published annual average (M13),12
+CUUR0000SAH,1977,57.4,published annual average (M13),12
+CUUR0000SAH,1978,62.4,published annual average (M13),12
+CUUR0000SAH,1979,70.1,published annual average (M13),12
+CUUR0000SAH,1980,81.1,published annual average (M13),12
+CUUR0000SAH,1981,90.4,published annual average (M13),12
+CUUR0000SAH,1982,96.9,published annual average (M13),12
+CUUR0000SAH,1983,99.5,published annual average (M13),12
+CUUR0000SAH,1984,103.6,published annual average (M13),12
+CUUR0000SAH,1985,107.7,published annual average (M13),12
+CUUR0000SAH,1986,110.9,published annual average (M13),12
+CUUR0000SAH,1987,114.2,published annual average (M13),12
+CUUR0000SAH,1988,118.5,published annual average (M13),12
+CUUR0000SAH,1989,123.0,published annual average (M13),12
+CUUR0000SAH,1990,128.5,published annual average (M13),12
+CUUR0000SAH,1991,133.6,published annual average (M13),12
+CUUR0000SAH,1992,137.5,published annual average (M13),12
+CUUR0000SAH,1993,141.2,published annual average (M13),12
+CUUR0000SAH,1994,144.8,published annual average (M13),12
+CUUR0000SAH,1995,148.5,published annual average (M13),12
+CUUR0000SAH,1996,152.8,published annual average (M13),12
+CUUR0000SAH,1997,156.8,published annual average (M13),12
+CUUR0000SAH,1998,160.4,published annual average (M13),12
+CUUR0000SAH,1999,163.9,published annual average (M13),12
+CUUR0000SAH,2000,169.6,published annual average (M13),12
+CUUR0000SAH,2001,176.4,published annual average (M13),12
+CUUR0000SAH,2002,180.3,published annual average (M13),12
+CUUR0000SAH,2003,184.8,published annual average (M13),12
+CUUR0000SAH,2004,189.5,published annual average (M13),12
+CUUR0000SAH,2005,195.7,published annual average (M13),12
+CUUR0000SAH,2006,203.2,published annual average (M13),12
+CUUR0000SAH,2007,209.586,published annual average (M13),12
+CUUR0000SAH,2008,216.264,published annual average (M13),12
+CUUR0000SAH,2009,217.057,published annual average (M13),12
+CUUR0000SAH,2010,216.256,published annual average (M13),12
+CUUR0000SAH,2011,219.102,published annual average (M13),12
+CUUR0000SAH,2012,222.715,published annual average (M13),12
+CUUR0000SAH,2013,227.351,published annual average (M13),12
+CUUR0000SAH,2014,233.215,published annual average (M13),12
+CUUR0000SAH,2015,238.06,published annual average (M13),12
+CUUR0000SAH,2016,243.973,published annual average (M13),12
+CUUR0000SAH,2017,251.229,published annual average (M13),12
+CUUR0000SAH,2018,258.478,published annual average (M13),12
+CUUR0000SAH,2019,265.952,published annual average (M13),12
+CUUR0000SAH,2020,271.773,published annual average (M13),12
+CUUR0000SAH,2021,280.72,published annual average (M13),12
+CUUR0000SAH,2022,300.803,published annual average (M13),12
+CUUR0000SAH,2023,320.172,published annual average (M13),12
+CUUR0000SAH,2024,334.157,published annual average (M13),12
+CUUR0000SAH,2025,346.675,published annual average (M13),12
+CUUR0000SAH,2026,357.9311,mean of 10 published monthly values (computed),10
+CUUR0000SEHC,1982,100.0,mean of 1 published monthly values (computed),1
+CUUR0000SEHC,1983,102.5,published annual average (M13),12
+CUUR0000SEHC,1984,107.3,published annual average (M13),12
+CUUR0000SEHC,1985,113.2,published annual average (M13),12
+CUUR0000SEHC,1986,119.4,published annual average (M13),12
+CUUR0000SEHC,1987,124.8,published annual average (M13),12
+CUUR0000SEHC,1988,131.1,published annual average (M13),12
+CUUR0000SEHC,1989,137.4,published annual average (M13),12
+CUUR0000SEHC,1990,144.8,published annual average (M13),12
+CUUR0000SEHC,1991,150.4,published annual average (M13),12
+CUUR0000SEHC,1992,155.5,published annual average (M13),12
+CUUR0000SEHC,1993,160.5,published annual average (M13),12
+CUUR0000SEHC,1994,165.8,published annual average (M13),12
+CUUR0000SEHC,1995,171.3,published annual average (M13),12
+CUUR0000SEHC,1996,176.8,published annual average (M13),12
+CUUR0000SEHC,1997,181.9,published annual average (M13),12
+CUUR0000SEHC,1998,187.8,published annual average (M13),12
+CUUR0000SEHC,1999,192.9,published annual average (M13),12
+CUUR0000SEHC,2000,198.7,published annual average (M13),12
+CUUR0000SEHC,2001,206.3,published annual average (M13),12
+CUUR0000SEHC,2002,214.7,published annual average (M13),12
+CUUR0000SEHC,2003,219.9,published annual average (M13),12
+CUUR0000SEHC,2004,224.9,published annual average (M13),12
+CUUR0000SEHC,2005,230.2,published annual average (M13),12
+CUUR0000SEHC,2006,238.2,published annual average (M13),12
+CUUR0000SEHC,2007,246.235,published annual average (M13),12
+CUUR0000SEHC,2008,252.426,published annual average (M13),12
+CUUR0000SEHC,2009,256.61,published annual average (M13),12
+CUUR0000SEHC,2010,256.584,published annual average (M13),12
+CUUR0000SEHC,2011,259.57,published annual average (M13),12
+CUUR0000SEHC,2012,264.838,published annual average (M13),12
+CUUR0000SEHC,2013,270.685,published annual average (M13),12
+CUUR0000SEHC,2014,277.832,published annual average (M13),12
+CUUR0000SEHC,2015,285.926,published annual average (M13),12
+CUUR0000SEHC,2016,295.365,published annual average (M13),12
+CUUR0000SEHC,2017,305.1,published annual average (M13),12
+CUUR0000SEHC,2018,315.151,published annual average (M13),12
+CUUR0000SEHC,2019,325.635,published annual average (M13),12
+CUUR0000SEHC,2020,334.776,published annual average (M13),12
+CUUR0000SEHC,2021,343.4,published annual average (M13),12
+CUUR0000SEHC,2022,363.086,published annual average (M13),12
+CUUR0000SEHC,2023,390.191,published annual average (M13),12
+CUUR0000SEHC,2024,411.548,published annual average (M13),12
+CUUR0000SEHC,2025,427.633,published annual average (M13),12
+CUUR0000SEHC,2026,440.7551,mean of 10 published monthly values (computed),10
+WPUIP2311001,2005,162.6,published annual average (M13),12
+WPUIP2311001,2006,173.0,published annual average (M13),12
+WPUIP2311001,2007,177.2,published annual average (M13),12
+WPUIP2311001,2008,186.9,published annual average (M13),12
+WPUIP2311001,2009,185.2,published annual average (M13),12
+WPUIP2311001,2010,191.3,published annual average (M13),12
+WPUIP2311001,2011,202.6,published annual average (M13),12
+WPUIP2311001,2012,207.6,published annual average (M13),12
+WPUIP2311001,2013,211.1,published annual average (M13),12
+WPUIP2311001,2014,214.7,published annual average (M13),12
+WPUIP2311001,2015,208.7,published annual average (M13),12
+WPUIP2311001,2016,206.1,published annual average (M13),12
+WPUIP2311001,2017,214.3,published annual average (M13),12
+WPUIP2311001,2018,228.3,published annual average (M13),12
+WPUIP2311001,2019,227.9,published annual average (M13),12
+WPUIP2311001,2020,226.3,published annual average (M13),12
+WPUIP2311001,2021,266.382,published annual average (M13),12
+WPUIP2311001,2022,312.357,published annual average (M13),12
+WPUIP2311001,2023,311.403,published annual average (M13),12
+WPUIP2311001,2024,315.199,published annual average (M13),12
+WPUIP2311001,2025,322.069,published annual average (M13),12
+WPUIP2311001,2026,342.88890000000004,mean of 10 published monthly values (computed),10
+CUUR0000SEHD,2005,117.6,published annual average (M13),12
+CUUR0000SEHD,2006,116.5,published annual average (M13),12
+CUUR0000SEHD,2007,117.004,published annual average (M13),12
+CUUR0000SEHD,2008,118.843,published annual average (M13),12
+CUUR0000SEHD,2009,121.487,published annual average (M13),12
+CUUR0000SEHD,2010,125.682,published annual average (M13),12
+CUUR0000SEHD,2011,127.379,published annual average (M13),12
+CUUR0000SEHD,2012,131.271,published annual average (M13),12
+CUUR0000SEHD,2013,135.372,published annual average (M13),12
+CUUR0000SEHD,2014,141.867,published annual average (M13),12
+CUUR0000SEHD,2015,146.409,published annual average (M13),12
+CUUR0000SEHD,2016,147.747,published annual average (M13),12
+CUUR0000SEHD,2017,148.799,published annual average (M13),12
+CUUR0000SEHD,2018,150.734,published annual average (M13),12
+CUUR0000SEHD,2019,151.763,published annual average (M13),12
+CUUR0000SEHD,2020,151.075,published annual average (M13),12
+CUUR0000SEHD,2021,150.694,published annual average (M13),12
+CUUR0000SEHD,2022,150.539,published annual average (M13),12
+CUUR0000SEHD,2023,153.264,published annual average (M13),12
+CUUR0000SEHD,2024,158.278,published annual average (M13),12
+CUUR0000SEHD,2025,165.684,published annual average (M13),12
+CUUR0000SEHD,2026,174.1012,mean of 10 published monthly values (computed),10

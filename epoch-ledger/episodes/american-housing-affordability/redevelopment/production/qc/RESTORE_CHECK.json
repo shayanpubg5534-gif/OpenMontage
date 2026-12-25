@@ -1,0 +1,48 @@
+{
+ "when": "2026-12-25, after the narration correction",
+ "how": "downloaded from the private repository with vault.py restore and hashed again",
+ "files": [
+  {
+   "file": "ep006-housing/redevelopment/finalE/sound/narration_r53.flac",
+   "bytes": 29851514,
+   "sha256": "fa25c410d8501820b818a93e7b01df1d339df6bd10185ce24152040947d94d14",
+   "identical": true
+  },
+  {
+   "file": "ep006-housing/redevelopment/finalE/sound/EP006_film_mix.flac",
+   "bytes": 132430685,
+   "sha256": "fa1f06878167ec52664653321b84ba0810036047fcab200c54ad1efed1d9e3da",
+   "identical": true
+  },
+  {
+   "file": "ep006-housing/redevelopment/finalE/1440p/street/town_03_15.mp4",
+   "bytes": 118947921,
+   "sha256": "09977a1db988cc291859fdcd3175f73e840a02ae2d0ce8695b12719de82ad31c",
+   "identical": true
+  },
+  {
+   "file": "ep006-housing/redevelopment/finalE/1440p/street/town_04_15.mp4",
+   "bytes": 119457710,
+   "sha256": "816a6cf37aa7178eaffc50b31ddf0b4c9affb147cd3b20dcd964a7a342899372",
+   "identical": true
+  },
+  {
+   "file": "ep006-housing/redevelopment/finalE/master_1440p/EP006_master_1440p_c5_02_f22618-24202.mkv",
+   "bytes": 476752345,
+   "sha256": "e13ed79ef37a6f72e4735e1460994dc4535929050f7b9cbde5fbf89f5826e025",
+   "identical": true
+  },
+  {
+   "file": "ep006-housing/redevelopment/finalE/upload_1440p/EP006_film_1440p_android.mp4",
+   "bytes": 409996051,
+   "sha256": "31b26706484f9e3e9fd7a1ab66bf7d75b7c5c0f9f13910e81553bf929b54956d",
+   "identical": true
+  },
+  {
+   "file": "ep006-housing/redevelopment/finalE/upload_1440p/EP006_film_1440p_upload.mp4",
+   "bytes": 1899036873,
+   "sha256": "9ed9391354f0f503dd40e52e6a674e74fb1ae3ad6ef0402fb205eb08bd8ce830",
+   "identical": true
+  }
+ ]
+}

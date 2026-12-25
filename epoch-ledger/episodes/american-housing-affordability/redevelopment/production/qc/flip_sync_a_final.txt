@@ -1,0 +1,29 @@
+   16.70  the down-payment clock flaps clatter twice (to blank, then  word "2025."   16.71 (c0_02.1)  gap -0.01   opening.street
+   22.43  the down-payment clock flaps clatter twice (to blank, then  word "5.4"   22.45 (c0_03.1)  gap -0.01   opening.street
+   24.20  placard 1970 / 5.4 YEARS comes down on threads; goes up at  word "5.4"   22.45 (c0_03.1)  gap +1.75  <-- CHECK   opening.street
+   29.65  a teal thread marks the 2025 height; tabs 1981 (29.70) and  word "2025,"   30.29 (c0_04.1)  gap -0.64  <-- CHECK   opening.street
+   44.10  the down-payment clock flaps clatter twice (to blank, then  word "their"   44.11 (c0_05.1)  gap -0.01   opening.street
+   44.05  placard 1981 / 7.2 YEARS comes down on threads (with the c  (no spoken match)   opening.street
+   51.15  placard MORE THAN 2 YEARS SOONER comes down; goes up at 51  (no spoken match)   opening.street
+   51.20  placard 1981 / 7.2 YEARS goes up                            (no spoken match)   opening.street
+   52.10  the down-payment clock flaps clatter twice (to blank, then  word "itself:"   52.09 (c0_06.1)  gap +0.01   opening.street
+   57.30  tab DOOR IN 1987 falls open on its threads (card flap)      (no spoken match)   opening.couple
+   57.59  tab DOOR IN 2025 falls open on its threads (card flap)      (no spoken match)   opening.couple
+   89.25  flip: ABOUT $23,000 / MEDIAN NEW HOME, 1970                 word "$23,000,"   89.25 (c1_03.1)  gap -0.00   ch1.lowtable
+   93.45  flip: UNDER $9,000 A YEAR / MEDIAN HOUSEHOLD, 1970          word "9,000"   93.45 (c1_03.1)  gap -0.00   ch1.lowtable
+   98.62  flip: 5.4 · 1970                                            word "5.4"   98.62 (c1_03.2)  gap +0.00   ch1.lowtable
+  105.45  flip: ABOUT $417,000 / MEDIAN NEW HOME, 2025                word "$417,000,"  105.45 (c1_04.1)  gap -0.00   ch1.lowtable
+  110.65  flip: ABOUT $87,000 A YEAR / MEDIAN HOUSEHOLD, 2025         word "87,000."  110.65 (c1_04.1)  gap -0.00   ch1.lowtable
+  113.50  flip: 9.5 · 2025                                            word "nine"  113.50 (c1_04.2)  gap -0.00   ch1.lowtable
+  121.53  the size label lands on the blueprint (card tap): ABOUT 1,  word "1981"  124.47 (c1_05.2)  gap -2.94  <-- CHECK   ch1.blueprint
+  127.38  split-flap: value and year flip together (clack), landing   word "2,500"  127.11 (c1_05.2)  gap +0.27   ch1.blueprint
+  140.48  label lands on "38%": NEARLY +38% | 2020 TO 2025 (card tap  word "38%."  140.42 (c1_05.3)  gap +0.06   ch1.blueprint
+  161.04  flip: 2.7 · 1970                                            word "2.7"  161.04 (c1_07.1)  gap +0.00   ch1.lowtable
+  166.52  flip: 4.8 · 2025                                            word "4.8"  166.52 (c1_07.1)  gap +0.00   ch1.lowtable
+  178.57  sign flaps turn (two turns), landing 5.2 . 1970 at 178.567  word "5.2"  178.56 (c1_08.2)  gap +0.01   ch1.single_pay
+  180.30  sign flaps turn, landing 11.5 . 2025 at 180.300             word "11"  180.30 (c1_08.2)  gap -0.00   ch1.single_pay
+  185.33  sign flaps turn, landing 8.8 . 1970 at 185.333              word "8.8"  185.32 (c1_08.3)  gap +0.01   ch1.single_pay
+  189.60  sign flaps turn, landing NEARLY 14 . 2025 at 189.600        word "14"  189.87 (c1_08.3)  gap -0.27  <-- CHECK   ch1.single_pay
+  214.85  flip: 3.6 · 1981                                            word "3.6"  214.85 (c1_10.2)  gap +0.00   ch1.lowtable
+
+4 flagged of 27 numeric events (early > 0.25s or late > 0.6s).

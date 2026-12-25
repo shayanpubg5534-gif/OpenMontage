@@ -1,0 +1,146 @@
+{
+ "EP006_master_1440p_a_00_f00000-01655.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_e/EP006_master_1440p_a_00_f00000-01655.mkv",
+  "bytes": 641729650,
+  "sha256_encoded": "66981e06a46879ca572bcfa09af417a211caec43f4c3b998a831b6b905637ec3",
+  "sha256_restored": "66981e06a46879ca572bcfa09af417a211caec43f4c3b998a831b6b905637ec3",
+  "identical": true,
+  "checked": "2026-12-24 06:58:39"
+ },
+ "EP006_master_1440p_a_01_f01656-03312.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_a_01_f01656-03312.mkv",
+  "bytes": 295594348,
+  "sha256_encoded": "41acd34ade4cb43ea2bb6527c0a5a9581a687fd75f3061bfe3e69f54110d2f41",
+  "sha256_restored": "41acd34ade4cb43ea2bb6527c0a5a9581a687fd75f3061bfe3e69f54110d2f41",
+  "identical": true,
+  "checked": "2026-12-24 02:37:01"
+ },
+ "EP006_master_1440p_a_02_f03313-04969.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p/EP006_master_1440p_a_02_f03313-04969.mkv",
+  "bytes": 326542455,
+  "sha256_encoded": "603b5f447d5e3107e7f6a3a46b911078ad76886529ef81df9b92da89dba4cffa",
+  "sha256_restored": "603b5f447d5e3107e7f6a3a46b911078ad76886529ef81df9b92da89dba4cffa",
+  "identical": true,
+  "checked": "2026-12-24 02:44:06"
+ },
+ "EP006_master_1440p_a_03_f04970-06625.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_a_03_f04970-06625.mkv",
+  "bytes": 448435791,
+  "sha256_encoded": "a7b06ff6a9e14594bd0f5a1d0c5d2a2b3a5939b951e1b25f9b2c2686d43683d9",
+  "sha256_restored": "a7b06ff6a9e14594bd0f5a1d0c5d2a2b3a5939b951e1b25f9b2c2686d43683d9",
+  "identical": true,
+  "checked": "2026-12-24 02:49:56"
+ },
+ "EP006_master_1440p_c2_00_f06626-08289.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_e/EP006_master_1440p_c2_00_f06626-08289.mkv",
+  "bytes": 280660952,
+  "sha256_encoded": "4006bb1f8a34a7f8c4ec0d33de8bc84dea75589c9197f9fe566feb7f28849572",
+  "sha256_restored": "4006bb1f8a34a7f8c4ec0d33de8bc84dea75589c9197f9fe566feb7f28849572",
+  "identical": true,
+  "checked": "2026-12-24 07:03:49"
+ },
+ "EP006_master_1440p_c2_01_f08290-09953.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c2_01_f08290-09953.mkv",
+  "bytes": 240968848,
+  "sha256_encoded": "c0546a1617f47d0bfa032489e1024c46549e429f48793cce8c0db1a402cbd5fd",
+  "sha256_restored": "c0546a1617f47d0bfa032489e1024c46549e429f48793cce8c0db1a402cbd5fd",
+  "identical": true,
+  "checked": "2026-12-24 03:06:09"
+ },
+ "EP006_master_1440p_c2_02_f09954-11617.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_e/EP006_master_1440p_c2_02_f09954-11617.mkv",
+  "bytes": 178393862,
+  "sha256_encoded": "81e8d788f23a60c24080ca54fbd1b82cc4ef7cbec01d21af65ee744dbe6f5a74",
+  "sha256_restored": "81e8d788f23a60c24080ca54fbd1b82cc4ef7cbec01d21af65ee744dbe6f5a74",
+  "identical": true,
+  "checked": "2026-12-24 07:07:44"
+ },
+ "EP006_master_1440p_c3_00_f11618-13251.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c3_00_f11618-13251.mkv",
+  "bytes": 297616595,
+  "sha256_encoded": "f2811f2bf6c21076407567f19056ebd9da25ee720f8e4e934046664b32e4f9cd",
+  "sha256_restored": "f2811f2bf6c21076407567f19056ebd9da25ee720f8e4e934046664b32e4f9cd",
+  "identical": true,
+  "checked": "2026-12-24 03:19:02"
+ },
+ "EP006_master_1440p_c3_01_f13252-14886.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c3_01_f13252-14886.mkv",
+  "bytes": 411806998,
+  "sha256_encoded": "347162f55a56a56778a33e9840a6a06427bb2890cabc6e2ed41d02a5da1f036e",
+  "sha256_restored": "347162f55a56a56778a33e9840a6a06427bb2890cabc6e2ed41d02a5da1f036e",
+  "identical": true,
+  "checked": "2026-12-24 03:25:55"
+ },
+ "EP006_master_1440p_c3_02_f14887-16520.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c3_02_f14887-16520.mkv",
+  "bytes": 392902957,
+  "sha256_encoded": "5b1b387a5f545b12312991903c64914eee6092aeb478884cea3e0c8626f7e7e0",
+  "sha256_restored": "5b1b387a5f545b12312991903c64914eee6092aeb478884cea3e0c8626f7e7e0",
+  "identical": true,
+  "checked": "2026-12-24 03:30:39"
+ },
+ "EP006_master_1440p_c4_00_f16521-17982.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c4_00_f16521-17982.mkv",
+  "bytes": 312127074,
+  "sha256_encoded": "393024bda8cbfd8206db49e1a1b87d1f5a9a87fe4358b1d44f3cb8d2a7859ce3",
+  "sha256_restored": "393024bda8cbfd8206db49e1a1b87d1f5a9a87fe4358b1d44f3cb8d2a7859ce3",
+  "identical": true,
+  "checked": "2026-12-24 03:34:54"
+ },
+ "EP006_master_1440p_c4_01_f17983-19445.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c4_01_f17983-19445.mkv",
+  "bytes": 441286235,
+  "sha256_encoded": "5d03eecf42095c3cbca70faa3f1c52f981734153a57a92ecc0e4f56e09f0a84e",
+  "sha256_restored": "5d03eecf42095c3cbca70faa3f1c52f981734153a57a92ecc0e4f56e09f0a84e",
+  "identical": true,
+  "checked": "2026-12-24 03:38:34"
+ },
+ "EP006_master_1440p_c5_00_f19446-21031.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c5_00_f19446-21031.mkv",
+  "bytes": 400359894,
+  "sha256_encoded": "686e2d7d001ab585b2e7976866cb043eabe3ac041d61eef850790f43764c0c90",
+  "sha256_restored": "686e2d7d001ab585b2e7976866cb043eabe3ac041d61eef850790f43764c0c90",
+  "identical": true,
+  "checked": "2026-12-24 03:42:35"
+ },
+ "EP006_master_1440p_c5_01_f21032-22617.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c5_01_f21032-22617.mkv",
+  "bytes": 365659523,
+  "sha256_encoded": "8549bd798da243ad0cf05ec0e0ea7be61b8a58ea59a554cf18dd747fb569ffb6",
+  "sha256_restored": "8549bd798da243ad0cf05ec0e0ea7be61b8a58ea59a554cf18dd747fb569ffb6",
+  "identical": true,
+  "checked": "2026-12-24 03:46:57"
+ },
+ "EP006_master_1440p_c5_02_f22618-24202.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c5_02_f22618-24202.mkv",
+  "bytes": 478424088,
+  "sha256_encoded": "2d173c7039eb44d1cc5c0872ef4e3ae5c151033a4a25333451a8746f30187d08",
+  "sha256_restored": "2d173c7039eb44d1cc5c0872ef4e3ae5c151033a4a25333451a8746f30187d08",
+  "identical": true,
+  "checked": "2026-12-24 03:51:27"
+ },
+ "EP006_master_1440p_c5_03_f24203-25788.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_c/EP006_master_1440p_c5_03_f24203-25788.mkv",
+  "bytes": 405509388,
+  "sha256_encoded": "bd763a3197a1c62ccf8a3dfec61d3c7574822de14c37329a8a5b733926aa6215",
+  "sha256_restored": "bd763a3197a1c62ccf8a3dfec61d3c7574822de14c37329a8a5b733926aa6215",
+  "identical": true,
+  "checked": "2026-12-24 03:55:54"
+ },
+ "EP006_master_1440p_c6_00_f25789-27709.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_d/EP006_master_1440p_c6_00_f25789-27709.mkv",
+  "bytes": 448575771,
+  "sha256_encoded": "4cdea363c02a04cdf26ab21bbb5c31402ed581a43120aed07ce2089db42dc63c",
+  "sha256_restored": "4cdea363c02a04cdf26ab21bbb5c31402ed581a43120aed07ce2089db42dc63c",
+  "identical": true,
+  "checked": "2026-12-24 04:00:08"
+ },
+ "EP006_master_1440p_c6_01_f27710-29630.mkv": {
+  "vault": "ep006-housing/redevelopment/finalC/master_1440p_e/EP006_master_1440p_c6_01_f27710-29630.mkv",
+  "bytes": 480422808,
+  "sha256_encoded": "370a07b4cce1e27a3dcab0ee410bddce4ae44cb921462c11cda2d9ee13cff1d8",
+  "sha256_restored": "370a07b4cce1e27a3dcab0ee410bddce4ae44cb921462c11cda2d9ee13cff1d8",
+  "identical": true,
+  "checked": "2026-12-24 07:11:45"
+ }
+}
