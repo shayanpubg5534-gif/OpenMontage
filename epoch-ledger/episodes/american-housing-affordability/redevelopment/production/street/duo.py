@@ -575,6 +575,33 @@ def card_items(wd, dst, w, h, L, sc):
     th.sheet(dr, shadow=(1.5 * k, 3.0 * k, 3.5 * k, 0.40), light=L, box=P.bounds([tuple(q) for q in dst], 14))
 
 
+def hammer(wd, F, S, po, s, tip=0.0, L=1.0):
+    """A claw hammer in the fist: the handle through it, the head on the thumb's side. tip leans the head from there
+    towards the fingers (radians), so it hangs from an arm that is down."""
+    th = wd.th
+    wr, d, n, tb = F.hand_frame(S, po, s)
+    c, q = math.cos(tip), math.sin(tip)
+    u, v = tb * c + d * q, d * c - tb * q                                                    # up the handle, and out of its face
+    o = wr + d * 0.080 * F.k + n * 0.016
+    A, B = o - u * 0.095, o + u * 0.270
+    pt = lambda x: F.pr(np.array([x]))[0]
+
+    def slab(a, b, w, up):
+        g = up * w / 2
+        return [tuple(pt(x)) for x in (a - g, b - g, b + g, a + g)]
+    hand = slab(A, B, 0.036, v)
+    head = slab(B - v * 0.030, B + v * 0.078, 0.052, u)
+    claw = [tuple(pt(x)) for x in (B - v * 0.026 - u * 0.020, B - v * 0.026 + u * 0.022, B - v * 0.070 + u * 0.012, B - v * 0.108 - u * 0.022, B - v * 0.064 - u * 0.012)]
+
+    def dr(cv):
+        for pts, rgb in ((hand, (188, 134, 78)), (claw, (132, 138, 146)), (head, (150, 156, 164))):
+            g = K.ppath(np.array(pts))
+            cv.drawPath(g, th.paper(rgb, tile_px=120))
+            th.edge(cv, g, a=0.55)
+    k = th.k
+    th.sheet(dr, shadow=(1.5 * k, 2.6 * k, 3.0 * k, 0.38), light=L, box=P.bounds(hand + head + claw, 10))
+
+
 def lift(po, y):
     """Stand a pose on something y metres up."""
     d = V(0, y, 0)

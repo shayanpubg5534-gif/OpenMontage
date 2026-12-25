@@ -34,13 +34,7 @@ class Row(World):
         a = self.a = Actor('p4', -6.6, 1.7, yaw=0.7)
         a.walk(6.5, T_FORE - 1.3, step=0.66, tstep=0.33)
         a.look(700, yaw=0.85, body=0.8, gx=0.4, smile=0.1)
-        wk = a.walks[0][0]
-        self.pas = [next((q / 30 for q in range(int(wk.t0 * 30), int(wk.t_end * 30) + 2) if wk.pelvis_x(q / 30) > x * 0.62 - 0.6), wk.t_end) for x in HX]
-
-        def key(t, po):
-            px, py = po['pelvis']
-            return (px + 0.30, py + 0.38 + 0.02 * math.sin(9 * t), 0.9, (-0.4, -1.0))
-        a.hands['near'] = key
+        self.pas = [772.8667, 773.9, 774.9333, 775.9667]                                            # each house changes hands as he passes it, on its sound
         self.m, self.k_ = Actor('p3', -0.35, 0.8, yaw=0.5), Actor('p1', 0.50, 2.6, yaw=-0.5)
         for q, y in ((self.m, 0.35), (self.k_, -0.35)):
             q.look(700, yaw=y, pitch=0.05, smile=0.1)
@@ -67,24 +61,32 @@ class Row(World):
             for q in (self.m, self.k_):
                 q.draw(self, t, 0.1, light=tuple(v * (1 - ss((t - T_GAO) / 0.7)) for v in (0.72, 0.84, 0.88)), rim=0.4) if t < T_GAO + 0.1 else None
         if T_FORE - 1 < t:
-            po = self.a.draw(self, t, 0.25, light=(0.86, 0.84, 0.80), rim=0.7)
-            wx, wy = self.a.p.joints(po)['wrist_near']
+            a = self.a
+            po = a.pose(t)
+            po = dict(po, arms=dict(po['arms']))
+            sway = math.sin(math.pi * (t - a.walks[0].t0) / a.walks[0].T)
+            a.reach(po, 'near', po['pelvis'][0] + 0.31, po['pelvis'][1] + 0.24 + 0.012 * sway, 1.0, (-0.55, -0.9), dict(z=-0.19, bz=-0.30, hand=(0.92, 0.16, -0.10), palm=(0.10, -0.75, 0.65), curl=0.80, spread=0.05))
 
-            def ring(c, X, s):                                                         # a ring of keys, one more for each house
+            def ring(c, X, s, wx, wy):                                                 # a ring of keys, one more for each house
                 p = self.th.paper((226, 182, 92), tile_px=100)
                 p.setStyle(skia.Paint.kStroke_Style)
                 p.setStrokeWidth(0.020 * s)
-                o = X(wx + 0.05, wy - 0.10)
+                o = X(wx + 0.010 * sway, wy - 0.080)
                 c.drawCircle(*o, 0.085 * s, p)
                 n = 2 + 2 * sum(t > q for q in self.pas)
                 for i in range(n):
-                    an = math.pi * (0.15 + 0.7 * i / max(1, n - 1)) + 0.10 * math.sin(10 * t + i)
+                    an = math.pi * (0.15 + 0.7 * i / max(1, n - 1)) + 0.13 * math.sin(math.pi * (t - a.walks[0].t0) / a.walks[0].T - 0.8 + 0.25 * i)
                     a0 = (o[0] + 0.085 * s * math.cos(an), o[1] + 0.085 * s * math.sin(an))
                     a1 = (o[0] + 0.225 * s * math.cos(an), o[1] + 0.225 * s * math.sin(an))
                     p.setStrokeWidth(0.024 * s)
                     c.drawLine(*a0, *a1, p)
                     c.drawCircle(*a0, 0.018 * s, p)
-            self.card(0.22, ring, (wx - 0.3, wx + 0.4, wy - 0.45, wy + 0.1), light=1.0, shadow=(0.01, 0.015, 0.02, 0.3))
+
+            def keys(wd, F, S, p_, s_):                                                # over his fingers, under his thumb
+                wr, d, n, _ = F.hand_frame(S, p_, s_)
+                g = wr + d * 0.085 * F.k + n * 0.020
+                self.card(g[2], lambda c, X, s: ring(c, X, s, g[0], g[1]), (g[0] - 0.4, g[0] + 0.4, g[1] - 0.45, g[1] + 0.1), light=1.0, shadow=(0.01, 0.015, 0.02, 0.3))
+            a.draw(self, t, 0.25, light=(0.86, 0.84, 0.80), rim=0.7, po=po, held={'near': keys})
         if t < T_GAO - 0.1:
             self.board(0.700, 0.170, 0.46, 0.215, [('LARGE INVESTORS', 0.076, STEN, TEAL, 1.1, 0.37), ('OWNERS OF THOUSANDS OF RENTAL HOUSES', 0.028, INTER, CREAM, 0.9, 0.79)], d=t - w(V1, 'large') + 0.2, on=t - w(V1, 'large') - 0.1, out=t - T_GAO + 0.46)
         elif t < T_FORE - 0.1:
@@ -618,14 +620,6 @@ class Two(World):
         self.r.look(800, yaw=0.8, pitch=0.1, gy=0.2)
         self.r.look(T_STAB + 1.4, yaw=-0.4, smile=0.7, gx=-0.3)
 
-        def ham(t, po):
-            u = ss((t - T_HELP + 0.6) / 0.4) * (1 - ss((t - T_STAB - 1.1) / 0.4))
-            ph = (t * 2.0) % 1.0
-            sw = ss(ph / 0.55) if ph < 0.55 else 1 - ein((ph - 0.55) / 0.18, 2.0) if ph < 0.73 else 0.0
-            px, py = po['pelvis']
-            return (px + lerp(0.48, 0.30, sw), py + lerp(0.46, 0.88, sw), u, (-0.6, -0.6)) if u > 0 else None
-        self.r.hands['near'] = ham
-
     def frame(self, f):
         t = f / FPS
         self.start(self.path([(C2, (-1.6, 1.60, -7.0), 0.92, 0.450), (T_MOST + 1.5, (-1.5, 1.60, -6.8), 0.92, 0.450, 'lin'), (T_HELP + 0.8, (0.35, 1.60, -8.2), 0.92, 0.460), (C3, (0.35, 1.60, -8.0), 0.92, 0.460, 'lin')], t))
@@ -669,11 +663,17 @@ class Two(World):
             self.ink(nm, x, h - 0.115, 1.64, 0.23, (255, 242, 222), light=1.05)
         self.l.draw(self, t, 0.1, light=(0.84, 0.88, 0.88), rim=0.6, side=-1)
         if t > T_MOST:
-            po = self.r.draw(self, t, 0.9, light=(0.9, 0.84, 0.76), rim=0.6)
-            self.hat(self.r, po, 0.88, (0.92, 0.88, 0.8))
-            if t < T_STAB + 1.2:
-                from s_site import Site
-                Site.tool(self, self.r, po, 0.87, (0.92, 0.88, 0.8), t)
+            import duo
+            from s_site import Site
+            u = ss((t - T_HELP + 0.6) / 0.4) * (1 - ss((t - T_STAB - 1.1) / 0.45))                  # the nails, on their sounds; then the hammer hangs
+            ph = (t * 2.0) % 1.0
+            sw = ss(ph / 0.55) if ph < 0.55 else 1 - ein((ph - 0.55) / 0.18, 2.0) if ph < 0.73 else 0.0
+            po, s_ = self.r.pose(t), self.r.side
+            po = dict(po, arms=dict(po['arms']))
+            po['arms'][s_(po)] = dict(po['arms'][s_(po)], curl=0.95, spread=0.0)
+            if u > 0:
+                po = Site.strike(self.r, po, sw, u, 0.44)
+            self.r.draw(self, t, 0.9, light=(0.9, 0.84, 0.76), rim=0.6, po=po, held={'near': lambda wd, F, S, p, s: duo.hammer(wd, F, S, p, s, tip=0.95 * (1 - u), L=(0.92, 0.88, 0.8))})
         nq = 1 - ss((t - T_20s + 0.35) / 0.3)
         if t < T_20s:
             self.print(0.275, 0.205, 0.42, 0.140, [('MAY HAVE ADDED TO PRICES AND RENTS', 0.035, STEN, INK, 0.33), ('MOSTLY WHERE THEY CONCENTRATED', 0.027, INTER, RED, 0.76)], d=t - T_MAY, up=0.45, threads=True, a=nq)

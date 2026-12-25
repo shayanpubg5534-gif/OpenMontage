@@ -6,6 +6,7 @@
      (the crews leave, the crane stops), 9.4 in 2025, with the missing ones left as outlines.
 """
 from world import *                                                                                      # noqa: F401,F403
+import duo                                                                                                # noqa: E402
 
 F0, F1 = 19446, 20513
 Q1, Q2 = 'c5_01.1', 'c5_01.2'
@@ -66,31 +67,48 @@ class Site(World):
     def __init__(self, W, H):
         super().__init__(W, H)
         A = lambda kind, x, s, y: Actor(kind, x, s, yaw=y)
-        self.crew = [(A('crew1', -5.15, 1.1, 0.8), 1.75, True), (A('crew2', -2.05, 2.7, -0.8), 1.70, True), (A('builder', 1.10, 3.9, -0.5), 1.35, False), (A('crew1', 4.05, 5.2, 0.8), 1.65, True), (A('crew2', 7.0, 0.7, -0.8), 1.5, True)]
+        self.crew = [(A('crew1', -5.28, 1.1, 0.8), 1.75, True), (A('crew2', -2.78, 2.7, -0.8), 1.70, True), (A('builder', 1.30, 3.9, -0.5), 1.35, False), (A('crew1', 3.86, 5.2, 0.8), 1.65, True), (A('crew2', 6.12, 0.7, -0.8), 1.5, True)]
         for i, (a, z, ham) in enumerate(self.crew):
             a.look(640, pitch=0.12, gy=0.2, smile=0.2, lean=0.04)
             tq = T_CRASH - 0.2 + 0.28 * i
             a.look(tq, yaw=0.5, pitch=0.25, gy=0.5, brow=0.8, open=0.3, smile=-0.2, worry=0.4)
             a.look(tq + 1.0, slump=0.7, pitch=-0.25, gy=-0.4, open=0.0, worry=0.8, smile=-0.5)
-            if ham:
-                a.hands['near'] = self.hammer(a, tq, i)
-            a.walk(a.x + (9.5 if i > 1 else -9.5), tq + 0.95, step=0.40, tstep=0.44)
+            a.quit, a.beat = tq, i
+            a.walk(a.x + (9.5 if i > 1 else -9.5), tq + 0.95, step=0.54, tstep=0.44)
         self.new = [(A('crew2', -7.4, 1.6, 0.8), 1.65), (A('crew1', -9.0, 4.2, 0.8), 1.70)]
         self.new[0][0].walk(-0.4, T_25 - 0.2, step=0.44, tstep=0.40)
         self.new[1][0].walk(-3.2, T_25 + 0.2, step=0.44, tstep=0.40)
 
     @staticmethod
-    def hammer(a, tq, i):
-        def fn(t, po):
-            u = 1 - ss((t - tq) / 0.3)
-            if u <= 0:
-                return None
-            ph = (t * 1.9 + 0.31 * i) % 1.0
-            sw = ss(ph / 0.55) if ph < 0.55 else 1 - ein((ph - 0.55) / 0.18, 2.0) if ph < 0.73 else 0.0
-            px, py = po['pelvis']
-            d = 1 if po['yaw'] >= 0 else -1
-            return (px + d * lerp(0.48, 0.30, sw), py + lerp(0.40, 0.86, sw), u, (-0.6 * d, -0.6))
-        return fn
+    def swing(t, i):
+        """0 on the nail, 1 at the top of the swing. It lands at 0.73 of each beat, where its sound is."""
+        ph = (t * 1.9 + 0.31 * i) % 1.0
+        return ss(ph / 0.55) if ph < 0.55 else 1 - ein((ph - 0.55) / 0.18, 2.0) if ph < 0.73 else 0.0
+
+    @staticmethod
+    def strike(a, po, sw, u, y=0.40):
+        """The near arm with a hammer: elbow in front of the ribs, the fist up by the ear and down onto the nail."""
+        po = dict(po, arms=dict(po['arms']))
+        px, py = po['pelvis'][:2]
+        d = 1 if po['h'] >= 0 else -1
+        a.reach(po, 'near', px + d * lerp(0.44, 0.36, sw), py + lerp(y, y + 0.25, sw), u, (-0.55 * d, -0.85),
+                dict(z=-0.20, bz=-0.30, hand=(d * lerp(0.98, 0.42, sw), lerp(-0.12, 0.90, sw), 0.0), palm=(0.0, 0.0, 1.0), curl=0.95, spread=0.0))
+        po['lean'] = po.get('lean', 0.0) + u * (0.05 - 0.05 * sw)
+        return po
+
+    def worker(self, a, t, z, L, rim, ham):
+        """One of the crew; those with a hammer drive nails until the crash, then let it hang and carry it off the site."""
+        po, held = a.pose(t), None
+        if ham:
+            u = 1 - ss((t - a.quit) / 0.45)
+            if u > 0:
+                po = self.strike(a, po, self.swing(min(t, a.quit), a.beat), u)
+            else:                                                                                   # it hangs from the fist
+                po = dict(po, arms=dict(po['arms']))
+                s = a.side(po)
+                po['arms'][s] = dict(po['arms'][s], curl=0.95, spread=0.0)
+            held = {'near': lambda wd, F, S, p, s: duo.hammer(wd, F, S, p, s, tip=0.95 * (1 - u), L=L)}
+        a.draw(self, t, z, light=L, rim=rim, po=po, held=held)
 
     def timber(self):
         """A framed house: plates, studs, a doorway, rafters. 4 m wide, 3.2 high."""
@@ -217,7 +235,11 @@ class Site(World):
                 e = 1.0 if i == 4 else back_out((t - T_25 - 2.6) / 0.42, 1.5)
                 self.lay(third, z, x=x, s=0.5, sy=max(0.03, e), light=self.F, gain=1.15, drop=(0.05, -0.02))
             elif v > 0.02:
+                if i == 1 and t < UP[1] + 0.42:
+                    self.lay(third, z, x=x, s=0.5, sy=1.0, light=self.F, gain=1.15, drop=(0.05, -0.02))
                 self.lay(full, z, x=x, s=0.5, sy=max(0.03, v), light=self.F, gain=1.15, drop=(0.05, -0.02))
+            elif i == 1:                                                               # its first wall is being nailed as we arrive
+                self.lay(third, z, x=x, s=0.5, sy=1.0, light=self.F, gain=1.15, drop=(0.05, -0.02))
             elif t > UP[i]:                                                            # what is left lying on the slab
                 self.lay(full, z, x=x, s=0.5, sy=0.07, light=self.F, gain=0.75, drop=(0.03, -0.01))
             if ghost > 0 and i >= 9 and not part:
@@ -226,16 +248,10 @@ class Site(World):
         L = tuple(lerp(a, b, u) for a, b in zip((1.0, 0.90, 0.76), (0.66, 0.70, 0.76)))
         for a, z, ham in sorted(self.crew, key=lambda r: -r[1]):
             if t < T_CRASH + 7:
-                po = a.pose(t)
-                held = {'near': ('hammer', 0.0)} if False else None
-                a.draw(self, t, z, light=L, rim=0.6 * (1 - u) + 0.1, po=po)
-                self.hat(a, po, z - 0.01, L)
-                if ham:
-                    self.tool(a, po, z - 0.02, L, t)
+                self.worker(a, t, z, L, 0.6 * (1 - u) + 0.1, ham)
         if t > T_25 - 0.3:
             for a, z in self.new:
-                po = a.draw(self, t, z, light=(0.90, 0.88, 0.80), rim=0.6)
-                self.hat(a, po, z - 0.01, (0.9, 0.88, 0.8))
+                a.draw(self, t, z, light=(0.90, 0.88, 0.80), rim=0.6)
         # the count
         if t < T_CRASH - 0.3:
             self.board(0.760, 0.175, 0.40, 0.245, [('1.7 MILLION', 0.100, STEN, AMBER, 1.1, 0.40), ('SINGLE-FAMILY STARTS  \u00b7  2005', 0.030, INTER, CREAM, 0.9, 0.80)], d=t - T_17 + 0.30, on=t - T_17, out=t - T_CRASH + 0.66)
@@ -248,26 +264,6 @@ class Site(World):
         if 660.6 < t < T_CRASH:
             self.print(0.190, 0.200, 0.30, 0.100, [('1 FRAME = 100,000 HOMES', 0.034, INTER, INK, 0.5)], d=t - 660.6, slide=-0.4, out=t - T_CRASH + 0.36)
         return self.done(f)
-
-    def tool(self, a, po, z, L, t):
-        J = a.p.joints(po)
-        wr, el = J['wrist_near'], J['elbow_near']
-        ang = math.atan2(wr[1] - el[1], wr[0] - el[0])
-        d = 1 if po['yaw'] >= 0 else -1
-        ux, uy = math.cos(ang + 0.9 * d), math.sin(ang + 0.9 * d)
-        hx, hy = wr[0] + 0.06 * math.cos(ang), wr[1] + 0.06 * math.sin(ang)
-
-        def dr(c, X, s):
-            p = self.th.paper((190, 140, 86), tile_px=100)
-            p.setStyle(skia.Paint.kStroke_Style)
-            p.setStrokeWidth(0.035 * s)
-            c.drawLine(*X(hx - 0.05 * ux, hy - 0.05 * uy), *X(hx + 0.27 * ux, hy + 0.27 * uy), p)
-            q = self.th.paper((150, 154, 160), tile_px=100)
-            q.setStyle(skia.Paint.kStroke_Style)
-            q.setStrokeWidth(0.075 * s)
-            ex, ey = hx + 0.27 * ux, hy + 0.27 * uy
-            c.drawLine(*X(ex + 0.075 * uy, ey - 0.075 * ux), *X(ex - 0.075 * uy, ey + 0.075 * ux), q)
-        self.card(z, dr, (hx - 0.4, hx + 0.4, hy - 0.4, hy + 0.4), light=L, shadow=(0.01, 0.015, 0.02, 0.35))
 
     def outline(self, x, z, s, a):
         th = self.th

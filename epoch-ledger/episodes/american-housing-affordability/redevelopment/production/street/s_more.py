@@ -11,6 +11,8 @@ region   620.27 to 647.95 (18608-19445)  the four Census regions on their map, e
     s_more.py PART still T[,T...] OUT.jpg [W H COLS]  |  s_more.py PART chunk I N OUT.mp4 [W H]
 """
 from world import *                                                                                      # noqa: F401,F403
+import duo                                                                                                # noqa: E402
+from folk import V                                                                                         # noqa: E402
 import s_end as SE
 import s_walls as SW
 
@@ -72,35 +74,66 @@ HX = [-5.6, -2.8, 0.0, 2.8, 5.6]
 T6, TMORE, TTRI = w(S2, '6%'), w(S2, 'more', 1), w(S2, 'tripled')
 
 
+class Mover(duo.Person):
+    """The homeowner of the lock-in, walking on with the same box: both hands under it, and it settles at every footfall."""
+    WB, HB = 0.62, 0.40                                                                             # the box, its width and height
+
+    def __init__(self, x):
+        super().__init__('owner', x, 1.7, yaw=0.5)
+
+    def base(self, t):
+        self.raw = True
+        po = super().pose(t)
+        self.raw = False
+        return self.heft(po, t)
+
+    def heft(self, po, t):
+        po['pelvis'] = po['pelvis'] + V(-0.030, -0.018, 0)
+        po['lean'] = po.get('lean', 0.0) - 0.085
+        return po
+
+    def act(self, po, S, S1, t):
+        return po if getattr(self, 'raw', False) else super().act(po, S, S1, t)
+
+    def jolt(self, t):
+        return sum(math.exp(-8 * (t - c)) * math.sin(16 * (t - c)) for wk in self.walks for c, _ in wk.land if 0 < t - c < 0.6)
+
+    def box_at(self, t, po=None):
+        px, py = self.base(t)['pelvis'][:2]
+        return px + 0.500, py + 0.045 - 0.020 * self.jolt(t)
+
+    def pose(self, t):
+        if getattr(self, 'raw', False):
+            return super().pose(t)
+        po = self.heft(super().pose(t), t)
+        bx, by = self.box_at(t)
+        po = dict(po, arms=dict(po['arms']))
+        n = self.reach(po, 'near', bx - 0.255, by - 0.030, 1.0, (-0.75, -0.75), dict(z=-0.13, bz=-0.30, hand=(0.92, 0.10, -0.12), palm=(-0.1, 1.0, 0.05), curl=0.30, spread=0.22))
+        q = self.reach(po, 'far', bx + 0.285, by - 0.045, 1.0, (0.1, -1.0), dict(z=0.02, bz=0.35, hand=(0.80, 0.30, -0.55), palm=(-0.25, 1.0, 0.25), curl=0.30, spread=0.35))
+        n['layer'], q['layer'] = False, True
+        return po
+
+
 class Loose(World):
     """Five mortgages, five houses. The owner who stayed put picks his box up and moves; the new loan is at 6% or more."""
-    XB, WB, HB = 0.40, 0.62, 0.40                                                                   # how far ahead he holds the box, its width and height
+    WB, HB = Mover.WB, Mover.HB
 
     def __init__(self, W, H):
         super().__init__(W, H)
-        sys.path.insert(0, os.path.join(PROD, 'improve'))
-        import lockin                                                                              # noqa: F401  (adds 'owner')
-        o = self.o = Actor('owner', -4.75, 1.7, yaw=0.5)
+        o = self.o = Mover(-4.75)
         self.t_there = o.walk(-1.36, 516.70, step=0.38, tstep=0.45)
         o.look(510, yaw=0.80, smile=0.15, worry=0.1)
         o.look(w(S1, 'loosening'), smile=0.35, brow=0.3, worry=0.0)
         o.look(self.t_there + 0.1, yaw=0.62, body=0.60, pitch=0.10, gx=0.35, smile=0.45)
         o.look(TTRI + 0.2, yaw=0.40, pitch=0.16, gy=0.3, brow=0.6)
-        for side, dx, dy, bend in (('near', -0.245, 0.02, (-0.95, -0.55)), ('far', 0.305, 0.10, (-0.6, -0.9))):
-            o.hands[side] = lambda t, po, dx=dx, dy=dy, bend=bend: (self.box_at(t, po)[0] + dx, self.box_at(t, po)[1] + dy, 1.0, bend)
         self.n = [Actor('p2', 3.64, 0.6, yaw=-0.4)]
         for q, k in zip(self.n, (0.0,)):
             q.look(510, yaw=-0.60, worry=0.1, smile=0.0, gx=-0.3)
             q.look(T6 + 0.2 + k, brow=0.6, smile=0.15)
             q.look(TTRI + 0.2 + k, yaw=-0.25, pitch=0.16, gx=0.0, gy=0.3, brow=0.5)
 
-    def box_at(self, t, po):
-        px, py = po['pelvis']
-        j = 0.012 * math.sin((t - 516.7) / 0.45 * math.pi * 2) * (1 - ss((t - self.t_there) / 0.3))
-        return px + self.XB, py + 0.02 + j
-
     def box(self, t, po, z):
-        bx, by = self.box_at(t, po)
+        bx, by = self.o.box_at(t)
         a, b, y0, y1 = bx - self.WB / 2, bx + self.WB / 2, by, by + self.HB
         L = (0.92, 0.80, 0.66)
         self.rect(z, b - 0.01, b + 0.05, y0 + 0.02, y1 + 0.02, (124, 88, 52), light=L, shadow=None)
@@ -145,9 +178,10 @@ class Loose(World):
         for q in self.n:
             q.draw(self, t, 0.45, light=(0.66, 0.68, 0.68), rim=0.45)
         po, L = self.o.pose(t), (1.0, 0.88, 0.72)
-        self.o.draw(self, t, 0.30, light=L, rim=0.8, po=po, layers=('back', 'body', 'hair'))
+        q, kw = self.o.place(po, 0.30), dict(key=(0.55, -0.75), rim=0.68)
+        S = duo.draw_one(self, self.o.f, q, L, kw, 0.6, only='body')
         self.box(t, po, 0.29)
-        self.o.draw(self, t, 0.30, light=L, rim=0.8, po=po, contact=0.0, layers=('front',))
+        duo.draw_one(self, self.o.f, q, L, kw, 0.0, only='arms', S=S)
         self.board(0.745, 0.180, 0.44, 0.235, [('MORE THAN 1 IN 5', 0.080, STEN, CORAL, 1.15, 0.37), ('NEARLY TRIPLE THE SHARE IN 2021', 0.030, INTER, CREAM, 0.95, 0.79)], d=t - TTRI + 0.4, on=t - TTRI)
         return self.done(f)
 
@@ -372,9 +406,8 @@ class Night(World):
     def __init__(self, W, H):
         super().__init__(W, H)
         q = self.q = Actor('single_m', 7.4, 2.2, yaw=-0.6)
-        q.walk(2.30, TNEW - 1.7, step=0.44, tstep=0.44)
+        te = q.walk(2.30, TNEW - 1.7, step=0.44, tstep=0.44)
         q.look(480, yaw=-0.6, smile=0.2)
-        te = q.walks[0][0].t_end
         q.look(te + 0.1, yaw=0.55, pitch=0.14, gx=0.4, gy=0.3, smile=0.35)
         q.look(T61, brow=0.75, smile=-0.35, worry=0.6)
 
@@ -439,9 +472,6 @@ class Young(World):
 
     def __init__(self, W, H):
         super().__init__(W, H)
-        for k_, b, o in (('y1', 'single_m', dict(coat=(38, 116, 122), coat2=(26, 86, 92), hair=(36, 26, 24), skin=(196, 146, 112))), ('y2', 'woman', dict(coat=(214, 122, 84), coat2=(168, 90, 60), hair=(52, 34, 28), skin=(214, 168, 134))),
-                         ('y3', 'man', dict(coat=(110, 74, 104), coat2=(84, 54, 80), tie=(196, 150, 70), hair=(82, 54, 36), skin=(232, 196, 168)))):
-            P.KINDS.setdefault(k_, dict(P.KINDS[b], **o))
         self.ps = []
         for i, kind in enumerate(('p5', 'y1', 'p3', 'single_m', 'y2', 'p1', 'single_w', 'y3', 'p2', 'p6')):
             x = (i - 4.5) * 1.17
@@ -450,11 +480,6 @@ class Young(World):
             q.look(607, yaw=0.12 if i % 2 else -0.12, body=0.0, smile=0.15, gx=0.0)
             if i < 4:
                 q.look(T41 - 0.6 + 0.12 * i, smile=0.7, brow=0.4, pitch=0.05)
-
-                def up(t, po, i=i):
-                    px, py = po['pelvis']
-                    return (px + 0.30, py + 0.92, ss((t - T41 + 0.75 - 0.12 * i) / 0.4), (1.0, -0.2))
-                q.hands['near'] = up
             else:
                 q.look(T41 + 0.2 + 0.04 * i, yaw=-0.55, gx=-0.4, smile=-0.1, worry=0.3)
             if i == 3:
@@ -517,11 +542,20 @@ class Young(World):
         self.fence(4.4, -16, 16, col=(196, 200, 190), h=0.75)
         L = tuple(lerp(a, b, u) for a, b in zip((0.96, 0.80, 0.62), (0.86, 0.84, 0.80)))
         for i, q in enumerate(self.ps):
-            po = q.draw(self, t, 0.35, light=tuple(v * (1.0 if i < 4 else 0.80) for v in L), rim=0.75 if i < 4 else 0.45)
-            fr = 1.0 if i < 3 else lerp(1.0, 0.70, ss((t - T37 + 0.25) / 0.5)) if i == 3 else lerp(0.10, 0.0, ss((t - T37 + 0.25) / 0.4)) if i == 4 else 0.0
-            if i < 4 and ka[i] > 0:
-                px, py = po['pelvis']
-                self.key(px + 0.32, py + 0.80 - 0.35 * (1 - ka[i]), 0.30, fr, ka[i])
+            po, held = q.pose(t), None
+            fr = 1.0 if i < 3 else lerp(1.0, 0.70, ss((t - T37 + 0.25) / 0.5)) if i == 3 else 0.0
+            if i < 4 and ka[i] > 0:                                                                 # the key goes up in the hand, by its ring
+                u = ss((t - T41 + 0.75 - 0.12 * i) / 0.45)
+                po = dict(po, arms=dict(po['arms']))
+                px, py = po['pelvis'][:2]
+                q.reach(po, 'L', px + 0.345, py + 0.80, u, (0.95, -0.55), dict(z=-0.10, bz=-0.20, hand=(0.06, 1.0, -0.06), palm=(-0.15, 0.0, -0.98), curl=0.55, spread=0.05))
+
+                def held(wd, F, S, p, s, i=i, fr=fr):
+                    wr, d, n, _ = F.hand_frame(S, p, s)
+                    g = wr + d * 0.085 * F.k
+                    self.key(g[0], g[1] - 0.045, g[2], fr, ka[i])
+                held = {'L': held}
+            q.draw(self, t, 0.35, po=po, held=held, light=tuple(v * (1.0 if i < 4 else 0.80) for v in L), rim=0.75 if i < 4 else 0.45)
         if t < T37 - 0.6:
             self.print(0.760, 0.215, 0.42, 0.170, [('EACH PERSON = 10 HOUSEHOLDS', 0.036, INTER, INK, 0.31), ('A KEY = THEY OWN THEIR HOME', 0.036, INTER, (120, 48, 6), 0.71)], d=t - TU + 0.2, up=0.4, threads=True, a=1 - ss((t - T37 + 0.95) / 0.3))
         self.board(0.250, 0.250, 0.40, 0.225, [('ABOUT 41%', 0.082, STEN, GOLD, 1.2, 0.37), ('OWNED THEIR HOME, 1982', 0.034, INTER, CREAM, 0.95, 0.79)], d=t - T41 + 0.35, on=t - T41)

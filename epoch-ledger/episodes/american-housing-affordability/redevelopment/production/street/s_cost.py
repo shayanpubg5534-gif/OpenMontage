@@ -88,7 +88,6 @@ class Cost(World):
             if hot > 0 and hb > hp:
                 self.rail(zp - 0.05, [(xp, hp), (xp, hb)], 0.10 * hot, col=(236, 88, 52), gain=1.3)
         po = self.b.draw(self, t, 0.25, light=(1.0 - 0.25 * off, 0.90 - 0.2 * off, 0.76 - 0.1 * off), rim=0.75 * (1 - off) + 0.1)
-        self.hat(self.b, po, 0.24, (1.0 - 0.25 * off, 0.92 - 0.2 * off, 0.8 - 0.1 * off))
         J = self.b.p.joints(po)
         wx, wy = J['wrist_near']
 
