@@ -233,6 +233,16 @@ class People:
         return [q for q, a, b in ((self.m, 0.0, 184.6), (self.w, 183.0, 999.0)) if a < t < b]
 
 
+def _mix(a, b, u):
+    if isinstance(a, dict):
+        return {k_: (_mix(a[k_], b[k_], u) if k_ in b else a[k_]) for k_ in a}
+    if isinstance(a, tuple) and a and isinstance(a[0], (int, float)) and len(a) == len(b):
+        return tuple(lerp(p, q, u) for p, q in zip(a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
+        return lerp(a, b, u)
+    return b if u >= 0.5 else a
+
+
 # ---- the scene -------------------------------------------------------------------------------------------------------
 ERA_C = {
     # lawn paper, lawn light (rgb multiplier), sky glow at the top, paving, fence paper, edge colour, tint for paper

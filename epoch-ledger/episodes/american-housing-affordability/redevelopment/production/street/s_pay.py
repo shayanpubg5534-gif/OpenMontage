@@ -89,7 +89,7 @@ class Scene(World):
         # the year, over the street
         L = (0.98, 0.86, 0.70)
         if u < 0.5:
-            self.board(0.860, 0.135, 0.20, 0.135, [('1987', 0.085, STEN, AMBER, 1.0, 0.5)], d=t - T_87 + 0.35, on=t - T_87)
+            self.board(0.860, 0.135, 0.20, 0.135, [('1987', 0.085, STEN, AMBER, 1.0, 0.5)], d=t - T_87 + 0.35, on=t - T_87, out=t - T_25 + 0.71)
         elif t < T_PAY - 0.7:
             self.board(0.860, 0.135, 0.20, 0.135, [('2025', 0.085, STEN, TEAL, 1.0, 0.5)], d=t - T_25 + 0.35, on=t - T_25, out=t - T_CLK + 0.95)
         self.woman.draw(self, t, 0.10, light=L, rim=0.8)

@@ -34,7 +34,8 @@ OLD = F.chunks()                                             # the verified chun
 VC = 'ep006-housing/redevelopment/finalC'
 F.N = 29631
 TAKE = os.environ.get('FILM_TAKE', '')                       # '_b': a part assembled again (backups are never overwritten)
-F.VM, F.VR = VC + '/master_1440p' + TAKE, VC + '/review_1080p' + TAKE
+VD = 'ep006-housing/redevelopment/finalD'                      # December 25: the approved refinement; everything before it stays in finalC
+F.VM, F.VR = VD + '/master_1440p' + TAKE, VD + '/review_1080p' + TAKE
 EDGE = {'c5': (19446, 25788), 'c6': (25789, 29630)}             # chapter 6 now opens on its first new scene
 F.PARTS = [(n, *EDGE.get(n, (a, b)), t.replace('16:06', '16:28')) for n, a, b, t in F.PARTS]
 F.captions.READABLE = F.tags.READABLE = True
@@ -60,6 +61,10 @@ L_LAST = {'section_a': ('/1440p/section_a_d/', os.environ.get('SECTION_A_D', '/d
           'street': ('/1440p/street_c/', os.environ.get('STREET_DIR_C', '/dev/shm/w/fin/street_c')),
           'street_d': ('/1440p/street_d/', os.environ.get('STREET_DIR_D', '/dev/shm/w/fin/street_d')),   # Dec 24: the 28% board was missing for one frame at 15:17
           'street_e': ('/1440p/street_e/', os.environ.get('STREET_DIR_E', '/dev/shm/w/fin/street_e'))}   # Dec 24: nobody cut in half at the right edge, 15:25 to 15:30
+# December 25: the people of Chapters 1 to 6 on the couple's skeleton, figures that leave with their year, joined caption pages
+DEC25 = REDRAWN['dec25']
+L_D = os.environ.get('DEC25_DIR', '/dev/shm/w/fin_d')
+D25 = {'a': ('/1440p/section_a/', os.path.join(L_D, 'section_a/work/2560x1440')), 'b': ('/1440p/chapter_2/', os.path.join(L_D, 'section_b/work/2560x1440')), 's': ('/1440p/street/', os.path.join(L_D, 'street'))}
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
 
@@ -81,6 +86,9 @@ def chunks():
         for part, c in (('section_a', ca), ('section_a_e', ca), ('section_a_f', ca), ('chapter_2', cb), ('chapter_2_c', cb), ('chapter_2_d', cb)):
             if c in REDRAWN[part]:
                 rel, loc = VC + L_LAST[part][0] + name, os.path.join(L_LAST[part][1], name)
+        for k, c in (('a', ca), ('b', cb)):
+            if c in DEC25[k]:
+                rel, loc = VD + D25[k][0] + name, os.path.join(D25[k][1], name)
         out.append((a, min(n, STREET0 - a), rel, loc))
     for name, _, f0, f1 in R.PARTS:
         n = f1 - f0 + 1
@@ -91,7 +99,9 @@ def chunks():
             fo, lo = ('/1440p/street_b/', L_S2) if p in STREET_AGAIN else ('/1440p/street/', L_S)
             for part in ('street', 'street_d', 'street_e'):
                 fo, lo = L_LAST[part] if p in REDRAWN[part] else (fo, lo)
-            out.append((f0 + x, y - x, VC + fo + p, os.path.join(lo, p)))
+            new = p in DEC25['s']
+            fo, lo = D25['s'] if new else (fo, lo)
+            out.append((f0 + x, y - x, (VD if new else VC) + fo + p, os.path.join(lo, p)))
     assert all(p[0] + p[1] == q[0] for p, q in zip(out, out[1:])) and out[-1][0] + out[-1][1] == F.N
     return out
 
