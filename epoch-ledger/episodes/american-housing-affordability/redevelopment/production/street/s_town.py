@@ -50,16 +50,22 @@ class Row(World):
         own = [max(1 - ss((t - T_GAO + 0.1 - 0.16 * i) / 0.25), ss((t - self.pas[i] - 0.25) / 0.2)) for i in range(4)]
         self.field(E, [(x, 1.0, 3.6, 2.2, tuple(0.60 * own[i] * v for v in CY)) for i, x in enumerate(HX)] + [(0, 1.2, 0, 3.5, (0.22, 0.20, 0.17))])
         for k, (x, h) in enumerate(((-8.8, 4.6), (-4.2, 3.9), (0.0, 4.3), (4.3, 4.0), (8.8, 4.6))):
-            self.tree('r%d' % k, x, 8.0, h, 3 + 4 * k, t, E, bare=back > 0.5 and k % 2 == 0)
+            leaf = ss((back - 0.30) / 0.40) if k % 2 == 0 else 0.0              # two of them lose their leaves as the light turns to 2011
+            if leaf < 1:
+                self.tree('r%d' % k, x, 8.0, h, 3 + 4 * k, t, E)
+            if leaf > 0:
+                with self.fade(leaf):
+                    self.tree('r%d' % k, x, 8.0, h, 3 + 4 * k, t, E, bare=True)
         self.ground(E, walk=(1.0, -5.0), paths=[((x, 4.0), (x, 0.9), 0.3) for x in HX])
         for i, x in enumerate(HX):
             self.house('q%d' % i, x, 4.6, ('sage', 'grey', 'rose', 'white')[i], s=0.27, t=t, win=(0, 0), lit=0.0, ppm=190, gain=lerp(0.8, 1.0, own[i]))
             self.cyan(x, 4.6, 0.27, own[i], t)
             fo = back * (1 - ss((t - self.pas[i]) / 0.2))
             self.sale(x * 0.80 - 0.62, 2.0, t, s=0.72, words=('FORE-', 'CLOSURE') if own[i] < 0.5 else ('FOR', 'RENT'), face=(116, 60, 44) if own[i] < 0.5 else (36, 112, 128), lit=0.35 * own[i])
-        if t < T_GAO + 0.8:
-            for q in (self.m, self.k_):
-                q.draw(self, t, 0.1, light=tuple(v * (1 - ss((t - T_GAO) / 0.7)) for v in (0.72, 0.84, 0.88)), rim=0.4) if t < T_GAO + 0.1 else None
+        if t < T_GAO + 0.35:                                                   # the years run back, and the two of them are not there yet
+            with self.fade(1 - ss((t - T_GAO + 0.10) / 0.42)):
+                for q in (self.m, self.k_):
+                    q.draw(self, t, 0.1, light=(0.72, 0.84, 0.88), rim=0.4)
         if T_FORE - 1 < t:
             a = self.a
             po = a.pose(t)

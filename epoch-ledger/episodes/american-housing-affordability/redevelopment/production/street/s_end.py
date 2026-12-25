@@ -294,7 +294,7 @@ class Kitchen(World):
             self.print(cx, 0.385, 0.375, 0.505, L, d=t - T['bef'] + 0.1, slide=0.5, light=0.95, paper=(244, 224, 190))
         a = t - T['p35'] + 0.45
         if a > 0:
-            self.board(cx, 0.747, 0.375, 0.210, [('ABOUT 35% OF MEDIAN INCOME', 0.0335, INTER, CREAM, 1.05, 0.19)], d=a, up=0.0, threads=False)
+            self.board(cx, 0.747, 0.375, 0.210, [('ABOUT 35% OF MEDIAN INCOME', 0.0335, INTER, CREAM, 1.05, 0.19)], d=a, up=0.0, threads=False, a=ss(a / 0.26))
             th, W, H = self.th, self.W, self.H
             # twenty parts of a month's median household income, to scale: $2,067 of principal and interest is 28.4%, and with
             # property tax and insurance $2,514 is 34.5% (claims register 13d; the loan at 6.3% on 80% of $417,400)
@@ -438,9 +438,10 @@ class Years(World):
             self.blocks(n, x, z, lab='OF INCOME')
             self.house(key, x, z + 0.05, pal, s=0.40, y=n * BL, t=t, shrubs=False, ppm=230)
             if key != 'y3' and a > 0:
-                self.rect(z - 0.04, x - 1.18, x + 1.18, n * BL - 1.12, n * BL - 0.08, (20, 24, 32), r=0.04, light=0.95)
-                self.lamps(num, x, n * BL - 0.60, z - 0.05, 0.355, CORAL, g=1.2 * a)
-                self.lamps(l1, x, n * BL - 0.93, z - 0.05, 0.150, CREAM, font=INTER, g=0.95 * a)
+                with self.fade(min(1.0, 2.5 * a)):
+                    self.rect(z - 0.04, x - 1.18, x + 1.18, n * BL - 1.12, n * BL - 0.08, (20, 24, 32), r=0.04, light=0.95)
+                    self.lamps(num, x, n * BL - 0.60, z - 0.05, 0.355, CORAL, g=1.2 * a)
+                    self.lamps(l1, x, n * BL - 0.93, z - 0.05, 0.150, CREAM, font=INTER, g=0.95 * a)
         if t < T['two'] + 0.5:
             self.s.draw(self, t, 0.0, light=(0.80, 0.76, 0.70), rim=0.6)
         for q, zz in ((self.w_, 0.10), (self.m, 0.0)):
@@ -518,14 +519,16 @@ class Tower(World):
             self.ink(s, x, 0.11, 1.38, 0.21, INK, light=1.0)
         if a1 > 0:
             x = -5.55
-            self.rect(1.30, x - 1.80, x + 1.80, y1 - 2.00, y1 + 0.12, (20, 24, 32), r=0.05, light=0.95)
-            self.lamps('\u00d710', x, y1 - 1.13, 1.29, 1.00, (0.45, 1.0, 0.55), g=1.2 * a1)
-            self.lamps('INCOME', x, y1 - 1.70, 1.29, 0.31, CREAM, font=INTER, g=1.0 * a1)
+            with self.fade(min(1.0, 2.5 * a1)):                                                    # the plate comes in ahead of its lamps
+                self.rect(1.30, x - 1.80, x + 1.80, y1 - 2.00, y1 + 0.12, (20, 24, 32), r=0.05, light=0.95)
+                self.lamps('\u00d710', x, y1 - 1.13, 1.29, 1.00, (0.45, 1.0, 0.55), g=1.2 * a1)
+                self.lamps('INCOME', x, y1 - 1.70, 1.29, 0.31, CREAM, font=INTER, g=1.0 * a1)
         if a2 > 0:
             x = 6.05
-            self.rect(1.30, x - 2.15, x + 2.15, y2 - 2.05, y2 + 0.12, (20, 24, 32), r=0.05, light=0.95)
-            self.lamps('\u00d717.8', x, y2 - 1.15, 1.29, 1.02, CORAL, g=1.25 * a2)
-            self.lamps('HOME PRICE', x, y2 - 1.75, 1.29, 0.31, CREAM, font=INTER, g=1.0 * a2)
+            with self.fade(min(1.0, 2.5 * a2)):
+                self.rect(1.30, x - 2.15, x + 2.15, y2 - 2.05, y2 + 0.12, (20, 24, 32), r=0.05, light=0.95)
+                self.lamps('\u00d717.8', x, y2 - 1.15, 1.29, 1.02, CORAL, g=1.25 * a2)
+                self.lamps('HOME PRICE', x, y2 - 1.75, 1.29, 0.31, CREAM, font=INTER, g=1.0 * a2)
         return self.done(f)
 
 

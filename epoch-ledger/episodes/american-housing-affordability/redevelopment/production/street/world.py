@@ -4,6 +4,7 @@ Chapter 1's paper theater (opening/theater.py, people.py, couple.py) with the sh
 and laid down again wherever the camera is, so a whole street costs little. Metres; x right, y up, z away; the people
 stand near z = 0. Every scene module gives a class with frame(f) -> (H, W, 3) uint8; f is a film frame.
 """
+import contextlib
 import json
 import math
 import os
@@ -582,6 +583,20 @@ class World:
         a, b = X(box[0], box[3]), X(box[1], box[2])
         sh = None if not shadow else (shadow[0] * s, shadow[1] * s, max(0.6, shadow[2] * s), shadow[3])
         th.sheet(lambda c: draw(c, X, s), shadow=sh, light=self.F if light is None else light, gain=gain, blur=blur, box=(a[0] - 4, a[1] - 4, b[0] + 4, b[1] + 4))
+
+    @contextlib.contextmanager
+    def fade(self, a):
+        """Everything drawn inside comes or goes together: a = 0 nothing of it, 1 all of it. For a plate, its lamps and its
+        shadow, or a person, that would otherwise be there from one frame to the next."""
+        if a >= 1:
+            yield
+            return
+        keep = self.th.L.copy()
+        yield
+        L = self.th.L
+        L *= max(0.0, float(a))
+        keep *= 1.0 - max(0.0, float(a))
+        L += keep
 
     def rect(self, z, x0, x1, y0, y1, col, tile=220, r=0.0, edge=0.5, **kw):
         th = self.th

@@ -228,11 +228,18 @@
  "dec25_why": "supporting people on the couple's skeleton, figures that leave with their year, the opening fade (chunk 2, frames 258 to 262), joined caption pages",
  "dec25_b": {
   "a": [],
-  "b": [],
+  "b": [
+   16,
+   26
+  ],
   "s": [
    "region_01_04.mp4",
-   "end_12_14.mp4"
+   "ratio_03_05.mp4",
+   "town_00_15.mp4",
+   "end_05_14.mp4",
+   "end_12_14.mp4",
+   "end_13_14.mp4"
   ]
  },
- "dec25_b_why": "signs that vanished in one frame now lift away (10:32 and 15:51), and the lawn behind the map turns from 1975 to 2025 with the light"
+ "dec25_b_why": "things that came, went or jumped from one frame to the next: the 1975 sign at 10:32 and the 2025 sign at 15:51 lift away; the stamp at 5:25 makes three prints without dropping back; the 41% sign and its coupons leave with 1981 at 4:48; the gray house stands at 11:47 from the start; two people dissolve as the years run back at 12:43; plates come in at 14:55, 15:53 and 15:57"
 }

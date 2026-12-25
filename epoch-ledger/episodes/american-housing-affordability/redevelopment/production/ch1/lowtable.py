@@ -334,6 +334,8 @@ class Tab:
 
         def shadow(c, through):
             x, y, d = self.at
+            if self.slide is not None and self.fold < 1e8:                 # a tab that is laid down and carried off takes its shadow along
+                x, y = float(base[0]), float(base[1])
             a = math.radians(d)
             c.save()
             c.translate(x, y)

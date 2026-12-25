@@ -60,6 +60,8 @@ R8 = wt('8%,', 315)
 P19 = wt('19%', 318)
 LOWEST = wt('lowest', 321)
 SIGNED = wt('signed.', 325)
+STAMPP = 3.5 / 3.0                                        # the stamp: one print every 1.17 s
+STAMP0 = SIGNED - 3.3 + 0.3 * STAMPP                      # when it first touches the paper
 WHO = math.ceil(wt('who', 328.8) * 30 - 1e-6) / 30
 ACCESS = wt('access', 331)
 MODEL = wt('model', 336)
@@ -163,7 +165,8 @@ class Scene(Stage):
                      slide=(OCT - 2.65, OCT - 1.9, 1100.0, 0.0), gone=OCT - 1.85),
             self.tab(self.two('ABOUT 3%', 'INFLATION' + DOT + '1983', 40.0, 14.0), (BARS['inf'][0] - 250.0, BARS['inf'][1] + 40.0, 6.0), '1970', P3 - 0.5, P3, lean=22.0, paper=True, glow=True, gone=ILLU),
             self.tab(self.two('UNDER 10%', 'RATES' + DOT + '1986', 40.0, 14.0), (BARS['rate'][0] + 236.0, BARS['rate'][1] + 40.0, -6.0), '1981', UNDER10 - 0.6, UNDER10, lean=22.0, paper=True, glow=True, gone=ILLU),
-            self.tab(self.two('41%', 'OF INCOME' + DOT + '1981', 56.0, 15.0), (390.0, 60.0, -10.0), '1981', P41 - 0.6, P41, lean=26.0, gone=SAME - 0.3),
+            self.tab(self.two('41%', 'OF INCOME' + DOT + '1981', 56.0, 15.0), (390.0, 60.0, -10.0), '1981', P41 - 0.6, P41, lean=26.0, fold=SAME - 0.3,
+                     slide=(SAME - 0.3, SAME, 430.0, 0.0), gone=SAME + 0.02),                    # Dec 25: laid down and taken off the table (on its sound), not gone in one frame
             self.tab(self.two('28%', 'OF INCOME' + DOT + '2025', 56.0, 15.0), (390.0, 60.0, -10.0), '2025', P28 - 0.6, P28, lean=26.0, gone=PAR81 - 0.3),
             self.tab([('7.2' + DOT + '1981', 56.0, F_CUT, 800, 0.08)], (330.0, 150.0, 0.0), '1981', C72 - 0.6, C72, lean=40.0, gone=WALLS - 0.56),
             self.tab([('9.5' + DOT + '2025', 56.0, F_CUT, 800, 0.08)], (330.0, 270.0, 0.0), '2025', C95 - 0.6, C95, lean=40.0, gone=WALLS - 0.56),
@@ -318,12 +321,14 @@ class Scene(Stage):
             lab_a = ramp(t, ILLU - 0.3, ILLU + 0.4)
             n = 0.0
             era = '1981'
-            if t < SAME - 0.3:
+            wash = 1.0
+            if t < SAME:
                 n = 41.0 * ss(ramp(t, DOWN20, P41 + 0.1))
+                wash = 1.0 - ss(ramp(t, SAME - 0.32, SAME))          # the color leaves the coupons as 1981's light goes
             else:
                 era = '2025'
                 n = 28.0 * ss(ramp(t, SAME + 0.4, P28 + 0.1))
-            self.coupons(c, through, 0.0, -40.0, 0.0, 10, 10, n, era, cell=(64.0, 40.0))
+            self.coupons(c, through, 0.0, -40.0, 0.0, 10, 10, n, era, cell=(64.0, 40.0), wash=wash)
             self.card_flat(c, through, 0.0, -290.0, 0.0, 600, 70, [('ONE YEAR OF MEDIAN HOUSEHOLD INCOME  =  100 COUPONS', 19.0)], seed=97,
                            stock=LEDGER, lift=10 * (1 - lab_a))
             if t > DOWN20 - 0.3:
@@ -368,8 +373,8 @@ class Scene(Stage):
                 c.drawPath(sp, pp)
             # the year the stamp prints
             yrs = ('1970', '1981', '2025')
-            k = min(2, int(ramp(t, SIGNED - 3.3, SIGNED + 0.2) * 3))
-            if t > SIGNED - 3.3 + 0.35:
+            k = min(2, int((t - STAMP0) / STAMPP))                    # a year changes only while the stamp is down on it
+            if t > STAMP0:
                 p, _ = self.tp(yrs[k], 44.0, F_CUT, 'c', 0.1)
                 c.save()
                 c.translate(170, -10)
@@ -536,13 +541,12 @@ class Scene(Stage):
 
     def stamp(self, cam, t):
         # the rubber stamp comes down three times, once a year: 1970, 1981, 2025
-        t0 = SIGNED - 3.3
-        ph = (t - t0) / ((SIGNED + 0.2 - t0) / 3.0)
-        k = int(clamp(ph / 3.0) * 3) if ph < 3 else 2
+        # (Dec 25: between two prints it waits, raised, over the year it has printed; it used to drop back in one frame)
+        ph = (t - (SIGNED - 3.3)) / STAMPP
         f = ph - math.floor(ph) if ph < 3 else 1.0
-        lift = 140.0 * (1 - math.sin(math.pi * clamp(f / 0.6))) if f < 0.6 else 140.0 * ss(clamp((f - 0.6) / 0.4))
+        lift = 140.0 * (1 - math.sin(math.pi * clamp(f / 0.6)))
         if t > SIGNED + 0.2:
-            lift = 140.0 * ss(ramp(t, SIGNED + 0.2, SIGNED + 0.7)) + 40.0
+            lift = 140.0 + 40.0 * ss(ramp(t, SIGNED + 0.2, SIGNED + 0.7))
         return craft.stamp_item(cam, 170.0, 50.0, lift, -6.0, 1.6)
 
 

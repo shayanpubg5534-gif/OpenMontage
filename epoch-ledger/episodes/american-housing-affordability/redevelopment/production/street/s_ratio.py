@@ -321,12 +321,12 @@ class Post(World):
         xh, zh = 3.5, 4.4
         if ('h', 'dm', 'grey') not in self.pics:
             self.house('dm', xh, zh, 'grey', s=0.40, t=t, win=(0, 0), lit=0, ppm=180, shrubs=False, a=0.0)
-        if t > T_DEMO - 1.0:
+        if True:                                                                  # it stands there from the first frame, half out of the picture
             sh = 0.03 * math.sin(38 * t) * bump(t, T_DEMO + 0.5, T_DEMO + 1.8)
             self.house('dm', xh + sh, zh, 'grey', s=0.40, y=-1.75 * dm, t=t, win=(0, 0), lit=0, ppm=180, shrubs=False) if dm < 0.02 else self.falling(xh + sh, zh, dm, t)
             ph = clamp((t - T_DEMO + 0.35) / 0.9)
             ang = -0.95 * math.cos(math.pi * ph) * (1 if ph < 1 else math.cos(3 * (t - T_DEMO - 0.55)) * math.exp(-0.7 * (t - T_DEMO - 0.55)))
-            px, py = xh - 0.6, 6.4
+            px, py = xh - 0.6, 6.4 + 2.6 * (1 - ss((t - T_DEMO + 1.15) / 0.8))    # the ball is let down on its cable
             bx, by = px + 4.7 * math.sin(ang), py - 4.7 * math.cos(ang)
             self.rail(zh - 0.6, [(px, 9.0), (px, py), (bx, by)], 0.03, col=(90, 92, 96))
             self.card(zh - 0.62, lambda c, X, s: c.drawCircle(*X(bx, by), 0.27 * s, self.th.paper((70, 74, 82), tile_px=140)), (bx - 0.3, bx + 0.3, by - 0.3, by + 0.3))
@@ -354,8 +354,9 @@ class Post(World):
         a = ss((t - T_NOT + 0.05) / 0.25)
         if a > 0:
             y = 1.52
-            self.rect(0.30, -1.06, 1.12, y - 0.34, y + 0.20, (70, 74, 82), r=0.02, light=0.9 * a)
-            self.ink('NOT A SHORTAGE COUNT', 0.03, y - 0.142, 0.29, 0.142, (240, 236, 226), light=1.0, a=a)
+            with self.fade(a):
+                self.rect(0.30, -1.06, 1.12, y - 0.34, y + 0.20, (70, 74, 82), r=0.02, light=0.9)
+                self.ink('NOT A SHORTAGE COUNT', 0.03, y - 0.142, 0.29, 0.142, (240, 236, 226), light=1.0)
         self.a.draw(self, t, 0.0, light=(0.94, 0.84, 0.72), rim=0.8)
         self.print(0.745, 0.225, 0.44, 0.175, [('SHORTAGE ESTIMATES', 0.050, STEN, INK, 0.32), ('NONE CLEARED OUR CHECKS', 0.034, INTER, RED, 0.74)], d=t - T_NONE + 0.1, up=0.4, threads=True)
         return self.done(f)

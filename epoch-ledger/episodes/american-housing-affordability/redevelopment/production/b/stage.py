@@ -201,8 +201,9 @@ class Stage:
         (c.drawOval if oval else c.drawRect)(rect, p)
 
     def coupons(self, c, through, x, y, deg, cols, rows, n_lit, era, cell=(46.0, 30.0), label=None, tear=0.0, lift_lit=0.0, seed=41,
-                lit_from=0):
-        """A perforated sheet of coupons; the first n_lit (row by row) carry the era's gel (the lamp shows through them)."""
+                lit_from=0, wash=1.0):
+        """A perforated sheet of coupons; the first n_lit (row by row) carry the era's gel (the lamp shows through them).
+        wash: how much of that color is left, for a sheet that is cleared."""
         cw, chh = cell
         w, h = cols * cw, rows * chh
         c.save()
@@ -219,7 +220,7 @@ class Stage:
             rr = skia.Rect.MakeLTRB(cx0 + 2.5, cy0 + 2.5, cx0 + cw - 2.5, cy0 + chh - 2.5)
             kk = k - lit_from
             if 0 <= kk < n_full or (kk == n_full and frac > 0.02):
-                f = 1.0 if kk < n_full else frac
+                f = (1.0 if kk < n_full else frac) * wash
                 if through:
                     c.drawRect(rr, fill(skia.Color4f(*[lerp(1.0, v, f) for v in GEL[era]], 1.0), skia.BlendMode.kModulate))
                 else:
