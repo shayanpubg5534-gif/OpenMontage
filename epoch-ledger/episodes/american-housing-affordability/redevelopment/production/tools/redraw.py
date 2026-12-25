@@ -47,7 +47,8 @@ def claim(dst):
     c = dst + '.claim'
     os.makedirs(os.path.dirname(c), exist_ok=True)
     try:
-        if not os.path.exists('/proc/' + open(c).read().strip()):
+        who = open(c).read().strip()
+        if not os.path.exists('/proc/' + who) or who == os.environ.get('CLAIM_OWNER'):       # CLAIM_OWNER: a queue holding pieces for its own runner
             os.remove(c)
     except OSError:
         pass
