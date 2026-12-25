@@ -110,7 +110,7 @@ render of the new scenes exists yet. Record and assessment: `REFINEMENT_2026-12-
 
 ## Final film, December 24, 2026 (0:00 to 16:27.7, 29,631 frames)
 
-In `ep006-housing/redevelopment/finalC/`. This is the film. Nothing above was replaced.
+In `ep006-housing/redevelopment/finalC/`. Superseded by the film of December 25 (below), kept whole. Nothing above was replaced.
 
 | What | Where | Rebuild with |
 |---|---|---|
@@ -129,3 +129,21 @@ Local temporary copies removed under the standing authorization, each after its 
 106 files (8126.3 MB) and 47 restored copies (2827.7 MB), listed in `delivery/cleanup_local_copies.json` and
 `delivery/cleanup_restored_copies.json`. One older local copy (the first Section A phone file, 84.5 MB) went the same way when the container's disk
 allowance ran out: `delivery/cleanup_disk_dec24.json`. Nothing remote was removed.
+
+## Final refinement, December 25, 2026 (0:00 to 16:27.7, 29,631 frames): the film
+
+In `ep006-housing/redevelopment/finalD/`. It replaces nothing: `finalB/` and `finalC/` stay whole. What changed: `IMPROVEMENTS_2026-12-25.md`.
+
+| What | Where | Rebuild with |
+|---|---|---|
+| Captioned master, 18 segments, 6.84 GB | 14 in `finalD/master_1440p/`; the first of Chapter 3 and the third of Chapter 5 in `finalD/master_1440p_b/` (corrected at 6:43 and 12:58; their first takes stay in `master_1440p/`); the first and third of Chapter 2 did not change and are read from `finalC/master_1440p_e/`. `finalD/delivery/MASTER_SEGMENTS.json` names each with its SHA-256 | `FILM_REVIEW=0 tools/assemble_final.py run --only PART`; join: `finalD/delivery/join_master.sh` |
+| The delivered MP4 (410.0 MB) and the upload edition (1.90 GB) | `finalD/upload_1440p/` | `tools/upload_edition.py`, then `tools/single_edition.py 410` |
+| 1440p pieces drawn for this pass | `finalD/1440p/section_a/` (15), `chapter_2/` (8), `street/` (49) | `tools/redraw.py run DIR --key dec25` |
+| Later takes, which count before the first | `finalD/1440p/chapter_2_b/` (2), `street_b/` (6, of which `town_00_15` is superseded), `street_c/` (`town_00_15`), `street_d/` (`walls_02_10`, `walls_03_10`, `town_03_15`, `town_04_15`) | `tools/redraw.py run DIR --key dec25_b`, `--key dec25_c`, `--key dec25_d` |
+| Every other piece | as listed above under finalA, finalB and finalC; `tools/assemble_final.py plan` names the source of each | |
+| Film mix, narration | `finalC/sound/`, unchanged | |
+| Captions, reports, evidence, checks | `finalD/delivery/` | `tools/assemble_final.py srt`, `tools/audit_captions.py`, `tools/qc_export.py`, `tools/evidence.py` |
+| The before-and-after preview of December 24 | `finalD/preview/` | `tools/preview/` |
+
+Since December 25 GitHub answers each push to the renders repository with "Repository is approaching its size quota" (about 101 GB). Nothing was removed.
+Settle where the next production is backed up before it renders.

@@ -5,7 +5,7 @@
         the container (codecs, profile, size, rate, color, index at the front), every frame's time stamp, a complete decode
         with its error count, black and frozen stretches, loudness and true peak, the lag of the sound against the film mix
         at twelve places, and with REFERENCE (another export of the same film) that every frame is the same frame: a missing,
-        repeated or swapped frame would match its neighbour better than its own number
+        repeated or swapped frame would match its neighbor better than its own number (rule and its limits: same_frames)
     qc_export.py sheets FILE OUTDIR [--step 8]   contact sheets, one frame every 8 s, 24 to a sheet
 
 FILM_MIX names the film mix (FLAC). Needs numpy and Pillow (PYTHONPATH=/dev/shm/pylib)."""
@@ -18,7 +18,7 @@ import numpy as np
 
 MIX = os.environ.get('FILM_MIX', '/dev/shm/w/snd3/EP006_film_mix.flac')
 N, FPS, SR = 29631, 30, 48000
-TW, TH = 64, 36
+TW, TH = 96, 54
 
 
 def out(cmd):
@@ -53,9 +53,9 @@ def stamps(p):
 def decode(p):
     """One complete decode: errors, black and frozen stretches, and a thumbnail of every frame."""
     r = subprocess.Popen(['ffmpeg', '-hide_banner', '-nostats', '-v', 'info', '-i', p, '-an', '-vf',
-                          'scale=640:360:flags=area,blackdetect=d=0.3:pix_th=0.06,freezedetect=n=0.0008:d=2,scale=%d:%d:flags=area,format=gray' % (TW, TH),
+                          'scale=640:360:flags=area,blackdetect=d=0.3:pix_th=0.06,freezedetect=n=0.0008:d=2,scale=%d:%d:flags=area,format=gray16le' % (TW, TH),
                           '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, stderr=open(p + '.qc.log', 'w'))
-    v = np.frombuffer(r.stdout.read(), np.uint8).reshape(-1, TH, TW)
+    v = np.frombuffer(r.stdout.read(), np.uint16).reshape(-1, TH, TW).astype(np.float32) / 257
     r.wait()
     log = open(p + '.qc.log').read()
     os.remove(p + '.qc.log')
@@ -84,15 +84,23 @@ def sound(p):
 
 
 def same_frames(v, w):
-    """Frames whose neighbour in the other export fits better than their own number (still stretches cannot tell and are skipped)."""
+    """Is every frame of v the frame of the same number in w? A frame that was dropped, repeated or swapped is as far from its own number as
+    the picture moved, so a neighbor must win by more than half of that movement. Where the picture hardly moves (under STILL levels) the grain
+    of a small file outweighs the movement and a neighbor can win by a hair: those frames are counted apart, and a shift that begins there shows
+    in the next moving frame."""
+    STILL = 0.5
     v, w = v.astype(np.float32), w.astype(np.float32)
     n = min(len(v), len(w))
     d0 = np.abs(v[1:n - 1] - w[1:n - 1]).mean((1, 2))
     dm, dp = np.abs(v[1:n - 1] - w[:n - 2]).mean((1, 2)), np.abs(v[1:n - 1] - w[2:n]).mean((1, 2))
-    bad = np.where(np.minimum(dm, dp) < d0 - 0.05)[0] + 1
-    return {'frames_compared': int(n), 'lengths': [len(v), len(w)], 'frames_that_fit_a_neighbour_better': [int(x) for x in bad[:20]],
+    move, own = np.abs(w[1:n - 1] - w[:n - 2]).mean((1, 2)), np.abs(v[1:n - 1] - v[:n - 2]).mean((1, 2))
+    lead = d0 - np.minimum(dm, dp)
+    bad = np.where((move > STILL) & (lead > 0.5 * move))[0] + 1
+    rep = np.where((move > STILL) & (own < 0.1 * move))[0] + 1
+    return {'frames_compared': int(n), 'lengths': [len(v), len(w)], 'frames_that_fit_a_neighbour_better': [int(x) for x in bad[:20]], 'repeated_frames': [int(x) for x in rep[:20]],
             'mean_difference_levels': round(float(d0.mean()), 3), 'largest_difference_levels': [round(float(d0.max()), 2), int(d0.argmax()) + 1],
-            'frames_with_enough_motion_to_tell': int((np.minimum(dm, dp) > d0 + 0.05).sum())}
+            'frames_with_enough_motion_to_tell': int((move > STILL).sum()), 'longest_stretch_without': int(max(np.diff(np.concatenate([[0], np.where(move > STILL)[0], [n]])))),
+            'nearly_still_frames_where_grain_favors_a_neighbour': [int(((move <= STILL) & (lead > 0.05)).sum()), round(float(lead[move <= STILL].max()), 2)]}
 
 
 def check(p, ref=None, rep=None):
@@ -105,7 +113,7 @@ def check(p, ref=None, rep=None):
     c = r['container']
     r['ok'] = (c['video']['width'], c['video']['height'], c['video']['r_frame_rate']) == (2560, 1440, '30/1') and r['time_stamps']['frames'] == N \
         and r['time_stamps']['gaps_other_than_one_frame'] == 0 and r['decode']['frames_decoded'] == N and r['decode']['decoder_errors'] == 0 and r['decode']['exit_code'] == 0 \
-        and max(abs(x) for x in r['sound']['lag_against_the_mix_samples'].values()) <= 48 and not (ref and r['against']['frames_that_fit_a_neighbour_better'])
+        and max(abs(x) for x in r['sound']['lag_against_the_mix_samples'].values()) <= 48 and not (ref and (r['against']['frames_that_fit_a_neighbour_better'] or r['against']['repeated_frames']))
     print(json.dumps(r, indent=1))
     if rep:
         json.dump(r, open(rep, 'w'), indent=1)
