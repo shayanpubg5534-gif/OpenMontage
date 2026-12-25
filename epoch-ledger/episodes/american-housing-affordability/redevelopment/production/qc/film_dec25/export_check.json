@@ -1,0 +1,120 @@
+{
+ "file": "EP006_film_1440p_single_410MB.mp4",
+ "container": {
+  "bytes": 410006434,
+  "duration_s": 987.7,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "level": 51,
+   "width": 2560,
+   "height": 1440,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1",
+   "avg_frame_rate": "30/1",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_primaries": "bt709",
+   "color_transfer": "bt709"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "profile": "LC",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "197085",
+   "duration": "987.700000"
+  },
+  "index_at_the_front": true
+ },
+ "time_stamps": {
+  "frames": 29631,
+  "first": 0.0,
+  "last": 987.666667,
+  "gaps_other_than_one_frame": 0
+ },
+ "decode": {
+  "exit_code": 0,
+  "frames_decoded": 29631,
+  "decoder_errors": 0,
+  "black": [
+   [
+    647.9,
+    0.3
+   ]
+  ],
+  "still_2s_or_more": []
+ },
+ "sound": {
+  "integrated_lufs": -16.2,
+  "true_peak_dbtp": -4.3,
+  "lag_against_the_mix_samples": {
+   "5": 0,
+   "90": 0,
+   "175": 0,
+   "260": 0,
+   "345": 0,
+   "430": 0,
+   "515": 0,
+   "600": 0,
+   "685": 0,
+   "770": 0,
+   "855": 0,
+   "940": 0
+  },
+  "likeness_to_the_mix": {
+   "5": 0.99985,
+   "90": 0.99983,
+   "175": 0.99986,
+   "260": 0.99989,
+   "345": 0.99988,
+   "430": 0.99991,
+   "515": 0.99991,
+   "600": 0.99991,
+   "685": 0.99992,
+   "770": 0.99991,
+   "855": 0.99991,
+   "940": 0.99992
+  }
+ },
+ "against": {
+  "frames_compared": 29631,
+  "lengths": [
+   29631,
+   29631
+  ],
+  "frames_that_fit_a_neighbour_better": [],
+  "repeated_frames": [],
+  "mean_difference_levels": 0.198,
+  "largest_difference_levels": [
+   0.91,
+   16510
+  ],
+  "frames_with_enough_motion_to_tell": 8827,
+  "longest_stretch_without": 318,
+  "nearly_still_frames_where_grain_favors_a_neighbour": [
+   240,
+   0.13
+  ],
+  "reference": "EP006_film_1440p_upload.mp4",
+  "reference_decode": {
+   "exit_code": 0,
+   "frames_decoded": 29631,
+   "decoder_errors": 0,
+   "black": [
+    [
+     647.9,
+     0.3
+    ]
+   ],
+   "still_2s_or_more": []
+  },
+  "planted_faults_found_of_60": {
+   "swapped": 14,
+   "repeated": 14,
+   "shifted_2_seconds": 52,
+   "places_where_the_picture_moves": 14
+  }
+ },
+ "ok": true
+}

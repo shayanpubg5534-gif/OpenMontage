@@ -550,6 +550,15 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
    - The words match the arithmetic: "nearly" is below, "over" is above, "about" rounds to the digits shown. Recompute every
      figure from the source tables with one script before the final render (example: the Episode 006 `audit_figures.py`).
    - An indicator is never worded as a cause or a shortage unless the source says so.
+   - The narration is judged alone, without the picture, before it is locked (Episode 006, December 25). Many people listen
+     while doing something else, and a sign cannot repair a sentence they misheard. "The 32 with more than a thousand homes
+     each held nearly 450,000 homes" passed the script review, the source check and four picture reviews; the producer heard
+     450,000 homes for every one of the 32. The sign said "combined", the voice did not.
+   - What each one has and what all of them have together go in two sentences, and the total opens with the word that says
+     so: "32 investors each owned more than a thousand homes. Together, nearly 450,000." The same care goes to a share of
+     what, a rate per whom, and a change since when.
+   - Run `scripts/ear_check.py` on the script and on the finished captions, then read or play the whole narration without
+     the picture and ask after every number: how many, of what, for one or for all? A person decides about what it marks.
 4. **People carry the consequences.**
    - A recurring person keeps one design, wardrobe and proportion from the first scene to the last. If a better version of a
      character is approved late, every earlier scene gets it.
@@ -604,6 +613,18 @@ The rules. The reasons and the starting checklist are in §0A of the retrospecti
      dark hair needs a lighter ground or one shade of light on it.
    - The exported file itself is checked: frame count, cuts, freezes, sync, captions, ending, loudness of the decoded AAC,
      colors against a drawn frame (`scripts/check_color.py`), and a master restored from backup and compared byte for byte.
+   - A late correction touches only its own seconds. Copy every compressed frame that did not change and encode only the
+     stretch around the change (`scripts/replace_span.py`): the rest stays the approved film bit for bit, which proves more
+     than any comparison, and it takes a minute or two in place of hours. The tool refuses a result with a missing frame, a frame off
+     its time, other decoder settings or one changed packet outside the stretch. On December 25 these checks caught a join that
+     was one frame late and would have played almost correctly.
+   - One line of narration can be voiced again without the listener noticing if three things are shown first: the old line voiced
+     again gives the recording in the film (same narrator, same settings), the old line sent through the level chain gives the
+     film's track (same loudness and tone), and the new line fits its time at the narrator's own speed. If it does not fit, change the
+     words, never the speed. Every sample outside the line stays as it was; music and effects are changed only where they
+     follow the voice. Example: Episode 006 `narration_r53/CHANGE.md`.
+   - Prove a check by giving it the fault: a damaged part, a shifted frame, the old sentence. A check that has never failed has
+     shown nothing yet.
    - Say plainly what was measured, what was looked at and what nobody has yet watched or heard.
 
 ## 4. Capabilities
@@ -649,7 +670,9 @@ Use what serves the scene, and build new parts when nothing fits (then index the
    watch or listen at normal speed says so, and names the moments the reviewer should judge.
 7. **Deliver** (§3I.7): the native master with lossless sound, one upload-ready MP4, a phone copy, captions (SRT, VTT), the
    checks and the recovery index. Choose the delivery route and its size limits before rendering (one chat file: at most
-   400 MiB on 2026-12-24; limits change, so test the route before the last encode).
+   400 MiB on 2026-12-24; limits change, so test the route before the last encode). A larger file goes as numbered pieces of its own
+   bytes with one checksum for the whole and a way to join them on a phone (`scripts/parts.py`). Where finished media is
+   kept, what it costs and how it is recovered: `STORAGE.md`.
 8. **Learn.** After the user approves a finished film, review it against these documents, with their feedback.
    - Add or change a rule only when it would prevent a recurring problem or raise quality on a different subject. Replace the
      old rule instead of adding a second one beside it.

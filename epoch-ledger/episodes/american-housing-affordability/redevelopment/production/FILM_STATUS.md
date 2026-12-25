@@ -1,19 +1,20 @@
 # EP006 full production: status and recovery
 
-Last updated Dec 25, 2026. Approval: `USER_NOTES_2026-12-25_final_approval.md`. What changed last: `IMPROVEMENTS_2026-12-25.md`. QC:
+Last updated Dec 25, 2026, evening. What changed last: one line of narration at 12:56 (`narration_r53/CHANGE.md`), ordered in
+`USER_NOTES_2026-12-25_narration_correction.md`. The pass before: `IMPROVEMENTS_2026-12-25.md`. QC:
 `FILM_QC_REPORT.md`. Phone access: `ANDROID_ACCESS.md`. Every backup: `RECOVERY_INDEX.md`. The films of Dec 21 (`finalB/`) and Dec 24
-(`finalC/`) stay backed up whole.
+(`finalC/`) and the film of Dec 25 before the correction (`finalD/`) stay backed up whole.
 
 ## Final state
 
 The film (0:00 to 16:27.7, 29,631 frames, 30 fps) is complete and delivered for the user's final review. It is not published.
 
 - The captioned master, native 2560 x 1440, x264 CRF 16 with the film mix as FLAC, in 18 segments that join by stream copy
-  (`join_master.sh`, `MASTER_SEGMENTS.json`, both in `finalD/delivery/`); every segment is a verified backup.
-- `EP006_film_1440p_single_410MB.mp4`, the whole film as one MP4 of 410.0 MB, the file delivered (`tools/single_edition.py 410`; the chat takes
-  400 MiB for one file).
-- `EP006_film_1440p_upload.mp4`, the richer upload edition, 1.90 GB (`tools/upload_edition.py`).
-- Captions (SRT, VTT) in `finalD/delivery/`; the film mix in `finalC/sound/`, unchanged.
+  (`join_master.sh`, `MASTER_SEGMENTS.json`, both in `finalE/delivery/`); every segment is a verified backup.
+- `EP006_film_1440p_android.mp4`, the whole film as one MP4 of 410.0 MB, in `finalE/upload_1440p/` (the chat takes 400 MiB for one file).
+- `EP006_film_1440p_upload.mp4`, the richer upload edition for YouTube, 1.90 GB, beside it; delivered in five parts (`epoch-ledger/scripts/parts.py`).
+- Both were made from the approved files of `finalD/` with `epoch-ledger/scripts/replace_span.py`: about 99 percent of their frames are the same bytes.
+- Captions (SRT, VTT) in `finalE/delivery/`; the film mix and the narration track (Revision 5.3) in `finalE/sound/`.
 - No new 1080p phone parts were made: the single MP4 replaces them.
 
 ## The passes, and which one counts
@@ -22,9 +23,10 @@ The film (0:00 to 16:27.7, 29,631 frames, 30 fps) is complete and delivered for 
 |---|---|---|
 | r1 to r5 (Dec 20 and 21, `finalB/`) | the first full film and its corrections, 28,995 frames | superseded, kept |
 | Dec 23 and 24 (`finalC/`) | new Chapters 3 to 6 and ending, the corrected Chapter 2 cuts, the enhanced couple, the revised sound, the spoken sign-off, 29,631 frames | superseded, kept |
-| final refinement (Dec 25, `finalD/`) | every supporting character on the couple's construction, figures that stay with their year, one-frame jumps, five caption pages | the film |
+| final refinement (Dec 25, `finalD/`) | every supporting character on the couple's construction, figures that stay with their year, one-frame jumps, five caption pages | superseded at 12:56, kept |
+| narration correction (Dec 25, evening, `finalE/`) | the line at 12:56, its captions, sign and sound; everything else copied | the film |
 
-Which take of a piece counts is written in `tools/redrawn.json`: the keys `dec25`, `dec25_b`, `dec25_c` and `dec25_d` name the pieces drawn on
+Which take of a piece counts is written in `tools/redrawn.json`: the keys `dec25`, `dec25_b`, `dec25_c`, `dec25_d` and `dec25_e` name the pieces drawn on
 December 25 (later letter before earlier, all before the takes of December 24), and `tools/assemble_final.py` holds the folder of each key.
 `tools/assemble_final.py plan` prints the source of every piece and `MASTER_SEGMENTS.json` the backup of every segment. The takes
 within the December 24 pass are listed in `RECOVERY_INDEX.md`.

@@ -19,7 +19,7 @@ OUT = os.path.join(PJ, 'redevelopment', 'opening_r1')        # finished passes o
 WORK = os.path.join(OUT, 'work')
 PHOTOS = os.path.join(PJ, 'phase7b', 'work', 'use')          # registered working copies of the authentic photographs
 NARRATION = os.path.join(PJ, 'phase7', 'hyperframes_r52', 'narration.wav')   # the locked recording
-TIMING = os.path.join(EP, 'phase8', 'narration_r52', 'data', 'timing.json')
+TIMING = os.path.join(EP, 'redevelopment', 'production', 'narration_r53', 'data', 'timing.json')
 SCRIPT = os.path.join(EP, 'phase8', 'narration_r52', 'script.json')
 
 FPS = 30

@@ -31,6 +31,9 @@ The values live in `presets/`; the code reads them. Rules: STANDARD §3I. Start 
 | `raw`, `to709`, `from709` | `kit/encode.py` | ffmpeg arguments with the color matrix named (without them RGB is converted with BT.601 and colors drift) |
 | `check_color.py` | `scripts/` | encoded frame against the drawn frame |
 | `check_frames.py` | `scripts/` | stray single frames, freezes and the cuts of a rendered file |
+| `ear_check.py` | `scripts/` | reads a script or caption file without the picture: marks "each" beside a total, too many quantities, words that need the screen |
+| `replace_span.py` | `scripts/` | corrects a few seconds of a finished export; every other compressed frame is copied and checked |
+| `parts.py` | `scripts/` | a file too large for one attachment as numbered pieces of its own bytes, with a phone page and note to join them |
 | `vault.py` | `scripts/` | verified backups to the private repository with a recovery manifest; put, verify, restore |
 | Figure audit (pattern) | `episodes/american-housing-affordability/redevelopment/production/tools/audit_figures.py` | every figure on screen recomputed from the source tables and set against its wording; write one per film |
 | Paper people: `Folk`, `lay`, `clasp`; `Person`, `Stride`, `seat`, `grip`, `draw_pair` | `episodes/american-housing-affordability/redevelopment/production/street/folk.py`, `duo.py` | jointed people for paper-theater worlds: turn, walk along any heading, sit, hold things, join hands |

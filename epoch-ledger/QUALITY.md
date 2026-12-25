@@ -71,6 +71,11 @@ diagnostic; these questions are answered by watching.
 - [ ] Did emotional moments breathe, and did the film stay alive and engaging (not a slideshow)?
 - [ ] Is the narration long enough for what it explains, or was anything crammed?
 
+## First hearing (STANDARD §3I.3: the narration alone, without the picture; before it is locked and again on the final film)
+- [ ] After every number: how many, of what, for one or for all together? Is a total opened by "together", "combined" or "in all"?
+- [ ] `scripts/ear_check.py` was run on the script and on the finished captions, and every mark was decided by a person.
+- [ ] Does any sentence need the screen to be understood correctly? If so, is the sentence fixed and not only the sign?
+
 ## Storytelling (STANDARD §3C: answered by watching, not by the checks)
 - [ ] Does every important narrative beat land? Is what happens shown or felt, not only the place where it happens?
 - [ ] Was each method chosen because it communicates best (action, reaction, object, metaphor, composition,

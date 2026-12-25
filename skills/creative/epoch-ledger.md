@@ -197,6 +197,10 @@ Narration is an independent voice-over, not character dialogue.
   stay in the kit as an optional capability; do not remove them, and do not add them to
   narrator-only scenes.
 - Captions still follow the voice: narration and dialogue alike.
+- **Judge the narration by ear, without the picture, before it is locked** (STANDARD §3I.3): what each one has and what all have
+  together go in two sentences. `epoch-ledger/scripts/ear_check.py` marks likely misreadings; a person decides.
+- **A late change of one line** follows Episode 006 `narration_r53/CHANGE.md` (same voice shown first, the words fitted to the
+  time, everything else bit-identical) and `epoch-ledger/scripts/replace_span.py` for the finished films (STANDARD §3I.7).
 
 ## Known limits (say them up front)
 

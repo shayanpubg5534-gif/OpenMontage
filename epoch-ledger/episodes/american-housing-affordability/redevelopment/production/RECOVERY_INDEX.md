@@ -1,7 +1,7 @@
 # Recovery index, Episode 006 (all chapters)
 
 Where every finished piece of "Why Buying a House in America Got So Hard" is kept, and how to get it back. Updated at
-each delivery; the finished film is the last section. Chapter 2 and later add their rows here, whether they go to the renders repository below or to a second
+each delivery; the current film is always the last section. Chapter 2 and later add their rows here, whether they go to the renders repository below or to a second
 private renders repository.
 
 ## Repositories
@@ -147,3 +147,32 @@ In `ep006-housing/redevelopment/finalD/`. It replaces nothing: `finalB/` and `fi
 
 Since December 25 GitHub answers each push to the renders repository with "Repository is approaching its size quota" (about 101 GB). Nothing was removed.
 Settle where the next production is backed up before it renders.
+
+## Narration correction, December 25, 2026, evening (0:00 to 16:27.7, 29,631 frames): the film
+
+In `ep006-housing/redevelopment/finalE/`. It replaces nothing: `finalD/` stays whole. What changed: `narration_r53/CHANGE.md`. This section is
+the current film; the one above is the film before it.
+
+| What | Where | Rebuild with |
+|---|---|---|
+| Captioned master, 18 segments, 6.84 GB | the third segment of Chapter 5 in `finalE/master_1440p/`; the other 17 as in the section above. `finalE/delivery/MASTER_SEGMENTS.json` names each with its SHA-256 | join: `finalE/delivery/join_master.sh` |
+| The Android film (410.0 MB) and the upload edition (1.90 GB) | `finalE/upload_1440p/` | `epoch-ledger/scripts/replace_span.py` on the files of `finalD/upload_1440p/` (commands below) |
+| The two pieces drawn again | `finalE/1440p/street/town_03_15.mp4`, `town_04_15.mp4` | `tools/redraw.py run DIR --key dec25_e` |
+| Film mix, narration Revision 5.3, score held under the new line, effects and effect times of Chapters 3 to 6 | `finalE/sound/` | below |
+| The new line as voiced | `finalE/sound/c5_06.4_r53_raw_24k.wav`, with its pauses cut `c5_06.4_r53_24k.wav` | `narration_r53/build_r53.py voice` |
+| Captions, reports, checks | `finalE/delivery/` | `tools/assemble_final.py srt`, `tools/audit_captions.py`, `tools/qc_export.py` |
+
+The sound: `narration_r53/build_r53.py track` puts the line into the 5.2 track. `street/sound/mix_r2.py` with `NARRATION` set to the new track, the moved
+effect times and `music_ch2_6.flac`, then `street/sound/air.py`, gives Chapters 3 to 6. The score is the approved stem plus the difference between the
+score made again under the new and under the old voice, because a score made again is not bit-identical everywhere. The film mix is the approved
+mix with only 776.35 to 790.25 s taken from the new one. With the old narration the same steps give the approved mix bit for bit.
+
+The exports (frames 23367 to 23678 changed; the lossless master segment starts at frame 22618):
+
+    replace_span.py OLD_c5_02.mkv SPAN.mkv 749 1060 EP006_film_mix.flac NEW_c5_02.mkv --as master --sound-from 36188800 --encoded
+    replace_span.py OLD_upload.mp4 NEW_c5_02.mkv 23367 23678 EP006_film_mix.flac EP006_film_1440p_upload.mp4 --as upload --start 22618
+    replace_span.py OLD_single.mp4 EP006_film_1440p_upload.mp4 23367 23678 EP006_film_mix.flac EP006_film_1440p_android.mp4 --as single
+
+SPAN.mkv is film frames 23295 to 23750, joined from four pieces (`town_02_15` to `town_05_15`) and encoded with the master's settings.
+All files of this section were downloaded from the backup again and matched by SHA-256 (`qc/RESTORE_CHECK.json`). The repository holds about
+103 GB and GitHub still warns about its quota: `epoch-ledger/STORAGE.md`.

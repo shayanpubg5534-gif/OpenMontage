@@ -85,7 +85,8 @@ def main():
         y[i:i + len(x)] = x
         return y
     narr = pad(cut(NARR, a, END), 0)
-    ref = lufs(narr[:at(END)])
+    # the sign-off keeps the level it was approved at: measured on the 5.2 recording, also when a later revision is mixed
+    ref = lufs((narr if NARR == common.NARRATION or not os.path.exists(common.NARRATION) else pad(cut(common.NARRATION, a, END), 0))[:at(END)])
     for f, q in (('vt_7012c7538f00.wav', V1), ('vt_e924d0e06a89.wav', V2)):
         v = cut(os.path.join(VOX, f), 0.0, sf.info(os.path.join(VOX, f)).duration)
         g = 10 ** ((ref - lufs(v)) / 20)

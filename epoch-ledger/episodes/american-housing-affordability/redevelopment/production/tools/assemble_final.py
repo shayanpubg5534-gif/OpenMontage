@@ -73,6 +73,10 @@ D25B = {'a': ('/1440p/section_a_b/', os.path.join(L_D2, 'section_a/work/2560x144
 DEC25_C = REDRAWN['dec25_c']
 DEC25_D = REDRAWN['dec25_d']
 D25D = {'s': ('/1440p/street_d/', os.path.join(os.environ.get('DEC25_DIR_D', '/dev/shm/w/fin_d4'), 'street'))}
+# the narration correction of 12:56 (Revision 5.3): two pieces whose captions and sign follow the new line
+DEC25_E = REDRAWN['dec25_e']
+VE = VD.replace('/finalD', '/finalE')
+D25E = {'s': ('/1440p/street/', os.path.join(os.environ.get('DEC25_DIR_E', '/dev/shm/w/filmE/new'), 'street'))}
 D25C = {'s': ('/1440p/street_c/', os.path.join(os.environ.get('DEC25_DIR_C', '/dev/shm/w/fin_d3'), 'street'))}
 SIGN = [(968.15, 970.25, 'This is The Epoch Ledger.'), (970.79, 973.95, 'Understanding the past. Decoding the present.')]
 
@@ -112,7 +116,9 @@ def chunks():
                 fo, lo = L_LAST[part] if p in REDRAWN[part] else (fo, lo)
             new = p in DEC25['s'] or p in DEC25_B['s'] or p in DEC25_D['s']
             fo, lo = D25D['s'] if p in DEC25_D['s'] else D25C['s'] if p in DEC25_C['s'] else D25B['s'] if p in DEC25_B['s'] else D25['s'] if new else (fo, lo)
-            out.append((f0 + x, y - x, (VD if new else VC) + fo + p, os.path.join(lo, p)))
+            if p in DEC25_E['s']:
+                fo, lo = D25E['s']
+            out.append((f0 + x, y - x, (VE if p in DEC25_E['s'] else VD if new else VC) + fo + p, os.path.join(lo, p)))
     assert all(p[0] + p[1] == q[0] for p, q in zip(out, out[1:])) and out[-1][0] + out[-1][1] == F.N
     return out
 
@@ -230,7 +236,7 @@ if __name__ == '__main__':
         F.write_join()
         p = os.path.join(F.OUT, 'MASTER_SEGMENTS.json')
         d = json.load(open(p))
-        d['audio'] = 'FLAC 48 kHz, the final mix (finalC/sound/EP006_film_mix.flac)'
+        d['audio'] = 'FLAC 48 kHz, the final mix (finalE/sound/EP006_film_mix.flac)'
         json.dump(d, open(p, 'w'), indent=1)
     elif cmd == 'plan':
         for c in ALL:

@@ -28,7 +28,7 @@ import closed_trees                                                             
 
 FPS = 30
 EP = os.path.dirname(os.path.dirname(PROD))
-_T = json.load(open(os.path.join(EP, 'phase8', 'narration_r52', 'data', 'timing.json')))
+_T = json.load(open(os.path.join(PROD, 'narration_r53', 'data', 'timing.json')))          # Revision 5.2 with one line changed, at 12:56
 STEN, FRAU, INTER = 'BigShouldersStencil-VF.ttf', 'Fraunces-600.ttf', 'Inter-SemiBold.otf'
 GOLD, TEAL, CORAL, CREAM, AMBER = (1.0, 0.62, 0.17), (0.10, 0.86, 0.90), (1.0, 0.24, 0.12), (1.0, 0.90, 0.72), (1.0, 0.46, 0.10)
 INK, RED, GREEN = (38, 34, 32), (156, 44, 32), (70, 104, 76)

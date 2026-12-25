@@ -4,7 +4,7 @@ used at the approved 52 px; pages that start after the opening's last narration 
 
 The look is the channel's approved caption (epoch-ledger/STANDARD.md, Captions; epoch-ledger/config/production.json):
 Inter Bold, a navy plate rgba(20,33,61,0.82), text #F8FAFC, the word being spoken in gold #f2c66d, pages of at most
-six or seven words. The pages and word times are the locked ones in phase8/narration_r52/data/caps.json (421 pages,
+six or seven words. The pages and word times are the locked ones in narration_r53/data/caps.json (422 pages,
 word times in milliseconds of film time), so nothing here re-times the narration.
 
 Refinements proposed for the light-table film, all optional:
@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EP = os.path.abspath(os.path.join(HERE, '..', '..'))                  # production/ sits beside handover/, so EP is the same
-CAPS = os.path.join(EP, 'phase8', 'narration_r52', 'data', 'caps.json')
+CAPS = os.path.join(HERE, 'narration_r53', 'data', 'caps.json')
 FONT = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'          # Debian/Ubuntu package fonts-inter (SIL OFL 1.1)
 PLATE, PLATE_A = (20, 33, 61), 0.82
 TEXT, GOLD, HAIR = (248, 250, 252), (242, 198, 109), (246, 238, 222)
