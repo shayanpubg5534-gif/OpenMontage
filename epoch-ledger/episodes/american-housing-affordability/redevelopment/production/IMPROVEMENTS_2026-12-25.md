@@ -9,10 +9,10 @@ Against the film delivered on December 24 (`finalC/`). Narration, sound mix, run
 |---|---|
 | 0:08 to 0:10 | The first shot fades out in one smooth fall in brightness |
 | 0:54 to 0:57 | The walk past the mailbox has a natural stride and speed, and far less bobbing |
-| 8:13 to 8:25 | The homeowner carries the box with both hands, sets it down, sits on it and looks at the 3% key |
+| 8:13 to 8:25 | The homeowner carries the box from below (his far hand is behind it), sets it down, sits on it and looks at the 3% key |
 | 9:31 to 9:38 | "1987: 5.7 years" and "2025: 5.9 years" stand together, one under the other |
 | 9:51 to 10:06 | We meet the one-income woman up close, then pull back to the house she is looking at |
-| 11:41 to 11:48 | The buyers and renters are six different people who walk, hold papers and raise signs |
+| 11:41 to 11:48 | The buyers and renters are six different people who walk in with offers and leases and raise them |
 
 ## Supporting characters, now all on the couple's construction
 
@@ -28,7 +28,7 @@ figures and the staging of the three alternatives stay as they were, as agreed.
 | 5:08 to 5:24 | 1970's price and rate lie under the 1970 board. About 19% lights on 1970 as it is spoken; 41% stays on 1981, 28% on 2025 |
 | 6:42 to 6:47 | 2020's 20.5% leaves as the narration says 2021. The sky stays clear until 3.1%, the 2021 rate, arrives, and the source line names the rate series |
 | 9:58 to 9:59 | 4.8 leaves with 1987. The sign is blank, 2025 lights, then 5.8 appears |
-| 14:06 | The three-year stack leaves together with its own label |
+| 14:07 to 14:11 | 1970 leaves with its 2.7 before the tower grows. Years and values no longer run past in between; 2008 arrives, then its figure |
 | 15:09 to 15:14 | 41% goes dark before the wall sinks, and 28% lights with 2025 |
 | 15:18 to 15:20 | 9.5 changes once, to 11.5, in the same moment as the ONE EARNER block and the household label. She enters after the couple has left |
 

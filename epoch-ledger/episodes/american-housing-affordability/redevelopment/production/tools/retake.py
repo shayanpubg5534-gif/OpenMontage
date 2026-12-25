@@ -10,7 +10,8 @@ Used on Dec 23 for:
     c2 0 e (Dec 24) the words of the October 1979 card at 4:14 below its red rule
     c2 2 e (Dec 24) the 14% bar at 6:22 whole in the frame
     c6 1 e (Dec 24) nobody cut in half at the right edge, 15:25 to 15:30
-    c3 0 b (Dec 25, finalD) the 20.5% board leaves before "In 2021" is spoken, 6:43"""
+    c3 0 b (Dec 25, finalD) the 20.5% board leaves before "In 2021" is spoken, 6:43
+    c5 2 b (Dec 25, finalD) one wording of the source line for the 32 owners, 12:57 to 13:11"""
 import json
 import os
 import subprocess
